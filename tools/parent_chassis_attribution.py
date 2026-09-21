@@ -94,8 +94,16 @@ def decompose(steps, seat):
                 market["sell_fills"][item] += filled
                 price = int(observation["market"]["prices"].get(item, 0))
                 market["sell_value_quoted"] += filled * price
+                shed[item] = held - filled
             elif operation == "BUY_PRODUCT" and len(order) > 2:
-                market["buy_wheat"] += max(0, int(order[2] or 0))
+                item = str(order[1])
+                quantity = max(0, int(order[2] or 0))
+                market["buy_wheat"] += quantity
+                # Costs are not re-derived here. The engine quotes a buy at the post-buy
+                # inventory and can refuse on cash or capacity, so the exact split lives in
+                # tools/terminal_exit_replay.py, which is validated against real steps;
+                # duplicating that arithmetic in two places is how a silent drift starts.
+                market["cash_out_unresolved"] += quantity
         final = steps[min(step, len(steps) - 1)][seat]["observation"]["farms"][seat]
         bucket["money_end"] = float(final["money"])
     return {day: _plain(bucket) for day, bucket in sorted(profile.items())}

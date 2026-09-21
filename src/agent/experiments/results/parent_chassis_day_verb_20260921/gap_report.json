@@ -1,0 +1,816 @@
+{
+  "kind": "parent_chassis_gap_report",
+  "captured_at": "2026-09-21T08:32:11.096370+00:00",
+  "source": "python tools/parent_chassis_gap_report.py --ledger src\\agent\\experiments\\results\\parent_chassis_day_verb_20260921\\attribution_ledger.jsonl",
+  "correction": "attribution.json computed its daily column with a formula that mixed the chassis end level with the parent own-day gain; that file stays for the audit trail and this report supersedes its daily reading",
+  "clusters": 8,
+  "per_cluster": [
+    {
+      "seed": 1160000,
+      "margin_parent_minus_chassis": -4615.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 381.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": 118.0,
+        "10": 1221.0,
+        "11": -486.0,
+        "12": 1116.0,
+        "13": -727.0,
+        "14": -8.0,
+        "15": -342.0,
+        "16": 472.0,
+        "17": 437.0,
+        "18": -646.0,
+        "19": 652.0,
+        "20": -42.0,
+        "21": -710.0,
+        "22": -116.0,
+        "23": 99.0,
+        "24": 9.0,
+        "25": 6.0,
+        "26": 4828.0,
+        "27": -3937.0,
+        "28": 4960.0,
+        "29": -2385.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 144.0,
+        "12": 1995.0,
+        "15": 918.0,
+        "20": 1791.0,
+        "25": 1079.0,
+        "29": 4545.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 18.0,
+        "movement": 108.0,
+        "needs_different_tile": 4.0,
+        "other": 56.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 10.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -11.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16916.0,
+        "EGG": -7986.0,
+        "FERTILIZER": -9995.0,
+        "MELON": -6000.0,
+        "MILK": -8010.0,
+        "STRAWBERRY": -5953.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16857.0,
+        "WOOL": -5996.0
+      },
+      "sell_quoted_value": {
+        "chassis": 69652.0,
+        "parent": 80735.0
+      },
+      "buy_wheat_units": {
+        "chassis": 252.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 258.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 45,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      }
+    },
+    {
+      "seed": 1160001,
+      "margin_parent_minus_chassis": -5341.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 583.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": 116.0,
+        "10": 1169.0,
+        "11": -615.0,
+        "12": 626.0,
+        "13": -125.0,
+        "14": -749.0,
+        "15": -274.0,
+        "16": 450.0,
+        "17": 99.0,
+        "18": 304.0,
+        "19": 368.0,
+        "20": 551.0,
+        "21": -491.0,
+        "22": -607.0,
+        "23": 615.0,
+        "24": -98.0,
+        "25": 135.0,
+        "26": 1172.0,
+        "27": 579.0,
+        "28": 2629.0,
+        "29": -1214.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 344.0,
+        "12": 1524.0,
+        "15": 376.0,
+        "20": 2148.0,
+        "25": 1702.0,
+        "29": 4868.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 21.0,
+        "movement": 92.0,
+        "needs_different_tile": 2.0,
+        "other": 51.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 0.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -1.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16952.0,
+        "EGG": -7926.0,
+        "FERTILIZER": -9996.0,
+        "MELON": -6000.0,
+        "MILK": -8009.0,
+        "STRAWBERRY": -5963.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16828.0,
+        "WOOL": -6026.0
+      },
+      "sell_quoted_value": {
+        "chassis": 54550.0,
+        "parent": 56885.0
+      },
+      "buy_wheat_units": {
+        "chassis": 243.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 257.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 46,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      }
+    },
+    {
+      "seed": 1160002,
+      "margin_parent_minus_chassis": -4556.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 383.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": 119.0,
+        "10": 1304.0,
+        "11": -390.0,
+        "12": 853.0,
+        "13": -468.0,
+        "14": -121.0,
+        "15": -238.0,
+        "16": 282.0,
+        "17": -74.0,
+        "18": 230.0,
+        "19": 103.0,
+        "20": 384.0,
+        "21": -965.0,
+        "22": 114.0,
+        "23": -120.0,
+        "24": 265.0,
+        "25": -189.0,
+        "26": 4881.0,
+        "27": -3216.0,
+        "28": 4967.0,
+        "29": -3169.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 147.0,
+        "12": 1914.0,
+        "15": 1087.0,
+        "20": 2012.0,
+        "25": 1117.0,
+        "29": 4580.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 11.0,
+        "movement": 99.0,
+        "needs_different_tile": 4.0,
+        "other": 51.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 0.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -1.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16951.0,
+        "EGG": -7988.0,
+        "FERTILIZER": -9994.0,
+        "MELON": -6000.0,
+        "MILK": -7978.0,
+        "STRAWBERRY": -5958.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16819.0,
+        "WOOL": -6020.0
+      },
+      "sell_quoted_value": {
+        "chassis": 70590.0,
+        "parent": 79418.0
+      },
+      "buy_wheat_units": {
+        "chassis": 247.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 257.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 45,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      }
+    },
+    {
+      "seed": 1160003,
+      "margin_parent_minus_chassis": -6097.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 380.0,
+        "7": -376.0,
+        "8": 1.0,
+        "9": 95.0,
+        "10": 850.0,
+        "11": -781.0,
+        "12": 1315.0,
+        "13": -943.0,
+        "14": 191.0,
+        "15": -1213.0,
+        "16": -6.0,
+        "17": 450.0,
+        "18": 2592.0,
+        "19": 992.0,
+        "20": 952.0,
+        "21": -736.0,
+        "22": -409.0,
+        "23": 474.0,
+        "24": 93.0,
+        "25": -449.0,
+        "26": 3456.0,
+        "27": -2014.0,
+        "28": 4859.0,
+        "29": -3693.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 120.0,
+        "12": 1504.0,
+        "15": -461.0,
+        "20": 4519.0,
+        "25": 3492.0,
+        "29": 6100.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 41.0,
+        "movement": 83.0,
+        "needs_different_tile": 4.0,
+        "other": 17.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 0.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": -1.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16952.0,
+        "EGG": -8043.0,
+        "FERTILIZER": -9993.0,
+        "MELON": -6000.0,
+        "MILK": -7965.0,
+        "STRAWBERRY": -5947.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16868.0,
+        "WOOL": -5958.0
+      },
+      "sell_quoted_value": {
+        "chassis": 93447.0,
+        "parent": 104552.0
+      },
+      "buy_wheat_units": {
+        "chassis": 237.0,
+        "parent": 201.0
+      },
+      "hires_per_season": {
+        "chassis": 256.0,
+        "parent": 249.0
+      },
+      "shed_peak": {
+        "chassis": 45,
+        "parent": 58
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      }
+    },
+    {
+      "seed": 1160004,
+      "margin_parent_minus_chassis": -12290.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 29.0,
+        "7": -29.0,
+        "11": 2.0,
+        "12": -3542.0,
+        "13": -368.0,
+        "14": -1259.0,
+        "15": -2888.0,
+        "16": 1793.0,
+        "17": -1658.0,
+        "18": 8292.0,
+        "19": -198.0,
+        "20": -198.0,
+        "21": 4875.0,
+        "22": 349.0,
+        "23": -1611.0,
+        "24": 6444.0,
+        "25": -2347.0,
+        "26": 738.0,
+        "27": 2959.0,
+        "28": 1264.0,
+        "29": -347.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 19.0,
+        "9": -10.0,
+        "12": -3550.0,
+        "15": -8065.0,
+        "20": -34.0,
+        "25": 7676.0,
+        "29": 12290.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 323.0,
+        "movement": 177.0,
+        "needs_different_tile": 28.0,
+        "other": 38.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 0.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": 0.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16962.0,
+        "EGG": -8018.0,
+        "FERTILIZER": -9927.0,
+        "MELON": -6000.0,
+        "MILK": -8009.0,
+        "STRAWBERRY": -5954.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16845.0,
+        "WOOL": -5853.0
+      },
+      "sell_quoted_value": {
+        "chassis": 68516.0,
+        "parent": 71966.0
+      },
+      "buy_wheat_units": {
+        "chassis": 333.0,
+        "parent": 196.0
+      },
+      "hires_per_season": {
+        "chassis": 291.0,
+        "parent": 265.0
+      },
+      "shed_peak": {
+        "chassis": 28,
+        "parent": 33
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      }
+    },
+    {
+      "seed": 1160005,
+      "margin_parent_minus_chassis": -5228.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 29.0,
+        "7": -29.0,
+        "12": 3813.0,
+        "13": -238.0,
+        "14": -954.0,
+        "15": -2604.0,
+        "16": 2495.0,
+        "17": -2309.0,
+        "18": 650.0,
+        "19": 380.0,
+        "20": 70.0,
+        "21": -54.0,
+        "22": 275.0,
+        "23": -1080.0,
+        "24": -36.0,
+        "25": 487.0,
+        "26": 448.0,
+        "27": 1289.0,
+        "28": 3415.0,
+        "29": -808.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 19.0,
+        "9": -10.0,
+        "12": 3803.0,
+        "15": 7.0,
+        "20": 1293.0,
+        "25": 885.0,
+        "29": 5229.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 21.0,
+        "movement": 120.0,
+        "needs_different_tile": -1.0,
+        "other": 28.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": 0.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": 0.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -16959.0,
+        "EGG": -8018.0,
+        "FERTILIZER": -9988.0,
+        "MELON": -6000.0,
+        "MILK": -8005.0,
+        "STRAWBERRY": -5977.0,
+        "TOMATO": -6000.0,
+        "WHEAT": -16817.0,
+        "WOOL": -5969.0
+      },
+      "sell_quoted_value": {
+        "chassis": 66531.0,
+        "parent": 66325.0
+      },
+      "buy_wheat_units": {
+        "chassis": 254.0,
+        "parent": 196.0
+      },
+      "hires_per_season": {
+        "chassis": 273.0,
+        "parent": 265.0
+      },
+      "shed_peak": {
+        "chassis": 28,
+        "parent": 33
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      }
+    },
+    {
+      "seed": 1160006,
+      "margin_parent_minus_chassis": -4712.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 285.0,
+        "7": -343.0,
+        "8": 563.0,
+        "9": 869.0,
+        "10": -638.0,
+        "11": -271.0,
+        "12": 2862.0,
+        "13": -1472.0,
+        "14": -2536.0,
+        "15": -1475.0,
+        "16": 3863.0,
+        "17": -1123.0,
+        "18": 2045.0,
+        "19": -955.0,
+        "20": 611.0,
+        "21": -509.0,
+        "22": 489.0,
+        "23": -785.0,
+        "24": 348.0,
+        "25": -1498.0,
+        "26": 17.0,
+        "27": 1252.0,
+        "28": 3756.0,
+        "29": -657.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 1394.0,
+        "12": 3347.0,
+        "15": -2136.0,
+        "20": 2305.0,
+        "25": 350.0,
+        "29": 4718.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 13.0,
+        "movement": 6.0,
+        "needs_different_tile": 4.0,
+        "other": 102.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": -3.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "WHEAT": 2.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -17961.0,
+        "EGG": -9070.0,
+        "FERTILIZER": -18007.0,
+        "MELON": -7000.0,
+        "MILK": -9066.0,
+        "STRAWBERRY": -12988.0,
+        "TOMATO": -7000.0,
+        "WHEAT": -23857.0,
+        "WOOL": -11357.0
+      },
+      "sell_quoted_value": {
+        "chassis": 66473.0,
+        "parent": 63634.0
+      },
+      "buy_wheat_units": {
+        "chassis": 240.0,
+        "parent": 166.0
+      },
+      "hires_per_season": {
+        "chassis": 271.0,
+        "parent": 265.0
+      },
+      "shed_peak": {
+        "chassis": 25,
+        "parent": 35
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      }
+    },
+    {
+      "seed": 1160007,
+      "margin_parent_minus_chassis": -19886.0,
+      "gain_gap_by_day": {
+        "0": 19.0,
+        "1": -29.0,
+        "3": 30.0,
+        "6": 285.0,
+        "7": -343.0,
+        "8": 563.0,
+        "9": 830.0,
+        "10": -638.0,
+        "11": -271.0,
+        "12": 2848.0,
+        "13": -1399.0,
+        "14": -2428.0,
+        "15": -1049.0,
+        "16": 3378.0,
+        "17": -1167.0,
+        "18": -3366.0,
+        "19": -743.0,
+        "20": 22.0,
+        "21": -551.0,
+        "22": 446.0,
+        "23": -846.0,
+        "24": -787.0,
+        "25": -46.0,
+        "26": 5975.0,
+        "27": 2256.0,
+        "28": 12421.0,
+        "29": 4694.0
+      },
+      "level_gap_by_day": {
+        "2": -10.0,
+        "5": 20.0,
+        "9": 1355.0,
+        "12": 3294.0,
+        "15": -1582.0,
+        "20": -3458.0,
+        "25": -5242.0,
+        "29": 20104.0
+      },
+      "verb_class_balance_chassis_minus_parent": {
+        "in_place": 113.0,
+        "movement": 104.0,
+        "needs_different_tile": 24.0,
+        "other": 188.0
+      },
+      "harvest_balance_chassis_minus_parent": {},
+      "plant_balance_chassis_minus_parent": {
+        "CARROT": -3.0,
+        "MELON": 0.0,
+        "STRAWBERRY": 0.0,
+        "TOMATO": 10.0,
+        "WHEAT": 2.0
+      },
+      "sell_unit_balance_chassis_minus_parent": {
+        "CARROT": -17963.0,
+        "EGG": -9070.0,
+        "FERTILIZER": -18013.0,
+        "MELON": -7000.0,
+        "MILK": -9062.0,
+        "STRAWBERRY": -12988.0,
+        "TOMATO": -6920.0,
+        "WHEAT": -23858.0,
+        "WOOL": -11372.0
+      },
+      "sell_quoted_value": {
+        "chassis": 61267.0,
+        "parent": 58372.0
+      },
+      "buy_wheat_units": {
+        "chassis": 244.0,
+        "parent": 166.0
+      },
+      "hires_per_season": {
+        "chassis": 282.0,
+        "parent": 264.0
+      },
+      "shed_peak": {
+        "chassis": 25,
+        "parent": 35
+      },
+      "day_reaching_three_quadrants": {
+        "parent": 12,
+        "chassis": 12
+      }
+    }
+  ],
+  "terminal_window": {
+    "window_days": [
+      26,
+      27,
+      28,
+      29
+    ],
+    "clusters": [
+      {
+        "seed": 1160000,
+        "season_gap": 4615.0,
+        "terminal_window_gain": 3466.0,
+        "share": 0.751
+      },
+      {
+        "seed": 1160001,
+        "season_gap": 5341.0,
+        "terminal_window_gain": 3166.0,
+        "share": 0.593
+      },
+      {
+        "seed": 1160002,
+        "season_gap": 4556.0,
+        "terminal_window_gain": 3463.0,
+        "share": 0.76
+      },
+      {
+        "seed": 1160003,
+        "season_gap": 6097.0,
+        "terminal_window_gain": 2608.0,
+        "share": 0.428
+      },
+      {
+        "seed": 1160004,
+        "season_gap": 12290.0,
+        "terminal_window_gain": 4614.0,
+        "share": 0.375
+      },
+      {
+        "seed": 1160005,
+        "season_gap": 5228.0,
+        "terminal_window_gain": 4344.0,
+        "share": 0.831
+      },
+      {
+        "seed": 1160006,
+        "season_gap": 4712.0,
+        "terminal_window_gain": 4368.0,
+        "share": 0.927
+      },
+      {
+        "seed": 1160007,
+        "season_gap": 19886.0,
+        "terminal_window_gain": 25346.0,
+        "share": 1.275
+      }
+    ],
+    "median_window_gain_coins": 4344.0,
+    "clusters_where_window_carries_the_gap": 8,
+    "clusters_evaluated": 8
+  },
+  "verdict": {
+    "funding_line_coins_per_cluster": 3000,
+    "mean_gap_coins_per_cluster": -7840.6,
+    "largest_gain_days_chassis_ahead": [
+      {
+        "day": 28,
+        "gain_gap": 4783.9
+      },
+      {
+        "day": 26,
+        "gain_gap": 2689.4
+      },
+      {
+        "day": 16,
+        "gain_gap": 1590.9
+      },
+      {
+        "day": 18,
+        "gain_gap": 1262.6
+      },
+      {
+        "day": 15,
+        "gain_gap": -1260.4
+      },
+      {
+        "day": 12,
+        "gain_gap": 1236.4
+      },
+      {
+        "day": 14,
+        "gain_gap": -983.0
+      },
+      {
+        "day": 29,
+        "gain_gap": -947.4
+      }
+    ],
+    "verb_class_balance": {
+      "in_place": 70.1,
+      "movement": 98.6,
+      "needs_different_tile": 8.6,
+      "other": 66.4
+    },
+    "harvest_balance": {},
+    "sell_unit_balance": {
+      "CARROT": -17202.0,
+      "EGG": -8264.88,
+      "FERTILIZER": -11989.12,
+      "MELON": -6250.0,
+      "MILK": -8263.0,
+      "STRAWBERRY": -7716.0,
+      "TOMATO": -6240.0,
+      "WHEAT": -18593.62,
+      "WOOL": -7318.88
+    },
+    "extra_tile_bound_work_units_per_game": -8.6,
+    "reading": "the verb balance is a description of where the two programs differ, not a price tag. Only a difference that can be produced through the market channel or on a tile a worker already stands on counts toward the reachable line."
+  }
+}

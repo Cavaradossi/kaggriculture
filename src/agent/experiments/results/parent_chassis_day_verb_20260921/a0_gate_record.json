@@ -1,0 +1,35 @@
+{
+  "kind": "parent_chassis_a0_gate_record",
+  "card_id": "CARD-PARENT-CHASSIS-DAY-VERB-ATTRIBUTION-20260921",
+  "recorded_at_utc": "2026-09-21T08:35:00Z",
+  "gate": "A0 attribution and reachability",
+  "measurement": {
+    "design": "16 paired games, 8 seed clusters, both seat orders per seed, repository entry against the adopted package file from the in-slot archive, single process, PYTHONHASHSEED=0 on the launch command, band 1160000 to 1160007",
+    "instrument_control": "entry against itself on seed 1160000 gave margin exactly zero in both seat orders and identical 30-day profiles",
+    "status": "32 of 32 arms DONE, no crashes"
+  },
+  "findings": {
+    "season_gap_coins_per_cluster": {"mean_parent_minus_chassis": -7840.6,
+                                     "standard_deviation": 5147.6,
+                                     "bootstrap_5_percent": -11323.0,
+                                     "clusters_chassis_ahead": "8 of 8"},
+    "where_it_is_earned": "the final four days carry a positive gain for the chassis in 8 of 8 clusters, median +4,344 coins, which is above the frozen +3,000 reachable line",
+    "not_a_land_or_herding_difference": "both sides reach three quadrants on day 12 in every cluster, and hire totals differ by about eight hands a season",
+    "not_extra_physical_output_in_the_window": "window harvest verbs differ by +2.9 a game while the level gap is thousands",
+    "holding_difference": "the entry ends the season holding a mean 15.4 saleable units against 0.1 for the chassis, and its window fills are 160.3 against 184.6",
+    "revenue_side_only_partially_explains": "quoted window sell value differs by about +936 a game, which is roughly a fifth of the window gap"
+  },
+  "instrument_corrections_recorded": [
+    "attribution.json's per-day column used a formula mixing the chassis end level with the entry's own-day gain; it stays on disk and gap_report.json supersedes that reading",
+    "a harvest-by-crop counter was specified but the action grammar carries no crop argument on HARVEST, so that column is empty by construction rather than by finding",
+    "sell-unit balances are request-side and dominated by thousand-unit sentinel requests, so fills and quoted value are the readable columns",
+    "cost accounting was deliberately not re-implemented in the decomposition; the engine-exact replay module that already matches per-step cash is the single place for it"
+  ],
+  "gate_verdict": "A0_PASS_WINDOW_LOCATED_MECHANISM_NOT_YET_NAMED",
+  "what_still_blocks_A1": "the window gap is not yet split into revenue against spending, and a fifth of it is explained on the revenue side. Naming a mechanism before that split would repeat this lane's earlier mistake of building on an unattributed signal, so the next action is the spending split through the validated replay module, on the same recorded games rather than new ones.",
+  "authorized_by_this_record": "nothing beyond continuing this card's A0 work; no candidate, no package, no upload, and the A2 band 1160016 to 1160031 stays unopened",
+  "instruments_added_this_stage": [
+    "tools/parent_chassis_attribution.py, per-day paired profile writer with the identity control",
+    "tools/parent_chassis_gap_report.py, day, verb-class and product decomposition plus the terminal window share"
+  ]
+}
