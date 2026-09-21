@@ -45,12 +45,7 @@ def cli_rows(*args):
 
 
     completed = run_kaggle(*args, "--csv")
-    raw = getattr(completed, "stdout", None)
-    if raw is None or getattr(completed, "returncode", 0) != 0:
-        # A listing that comes back empty is a data gap, not an empty history: the caller records it
-        # as a failed listing so nobody reads zero episodes as evidence that a submission is new.
-        return None
-    text = raw if isinstance(raw, str) else raw.decode("utf-8", "replace")
+    text = completed.stdout if isinstance(completed.stdout, str) else completed.stdout.decode("utf-8", "replace")
     lines = [line for line in text.splitlines() if line.strip()]
     header = next((index for index, line in enumerate(lines) if "," in line), None)
     if header is None:
@@ -71,7 +66,7 @@ def parse_time(value):
 
 
 def leaderboard(top_n):
-    rows = cli_rows("competitions", "leaderboard", COMPETITION, "-s", "--page-size", str(max(20, top_n))) or []
+    rows = cli_rows("competitions", "leaderboard", COMPETITION, "-s", "--page-size", str(max(20, top_n)))
     teams = []
     for row in rows[:top_n]:
         team_id = row.get("teamId") or row.get("TeamId")
@@ -88,16 +83,12 @@ def submission_summary(team_id, episode_cap):
     """Every submission this team has ranked with, plus how much play each one accumulated."""
     rows = cli_rows("competitions", "team-submissions", str(team_id))
     summaries = []
-    if rows is None:
-        return [{"submission_id": 0, "listing_failed": True}]
     for row in rows:
         submission_id = row.get("id") or row.get("submissionId") or row.get("Ref")
         if not submission_id:
             continue
-        uploaded = parse_time(row.get("dateSubmitted") or row.get("date") or row.get("submissionDate") or "")
+        uploaded = parse_time(row.get("date") or row.get("submissionDate") or "")
         episodes = cli_rows("competitions", "episodes", str(submission_id))
-        listing_failed = episodes is None
-        episodes = episodes or []
         times = [time for time in (parse_time(item.get("createTime") or item.get("endTime") or "")
                                    for item in episodes) if time]
         completed = sum(1 for item in episodes
@@ -108,7 +99,6 @@ def submission_summary(team_id, episode_cap):
                           "age_days": round((datetime.now(timezone.utc) - uploaded).total_seconds() / 86400.0, 2)
                           if uploaded else None,
                           "episodes_listed": len(episodes),
-                          "listing_failed": listing_failed,
                           "episodes_completed": completed,
                           "first_episode_at": min(times).isoformat() if times else None,
                           "last_episode_at": max(times).isoformat() if times else None,
@@ -121,8 +111,6 @@ def submission_summary(team_id, episode_cap):
 
 def admit(submission, our_team_ids):
     """Admission by the operator's rule, with the reason kept next to the verdict."""
-    if submission.get("listing_failed"):
-        return False, "listing_failed"
     if int(submission.get("team_id") or 0) in our_team_ids:
         return False, "our_own_submission"
     if submission.get("uploaded_at") is None:
