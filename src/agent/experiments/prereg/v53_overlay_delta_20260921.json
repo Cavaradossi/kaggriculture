@@ -1,0 +1,35 @@
+{
+  "card_id": "CARD-V53-OVERLAY-DELTA-20260921",
+  "card_number": 33,
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "two stages: local paired gain vs pipe16 (this card), then a separately preregistered live-confirmation card with fresh bands; upload only by operator decision",
+  "registered_at": "2026-09-21T07:31:00+00:00",
+  "branch": "exp/win/v53-overlay-census",
+  "question": "On the resolved promotion control (V53, card 32 R1), do the two census-feasible order-addition deltas - front-loaded BUY_LAND at step 0 and mid-season strawberry sell-fronting - flip the local margin against the field-dominant pack pipe16 from -724 mean to positive?",
+  "stage0_fact": "07:13Z census (16 games vs pipe16, zero anomalies): V53 cash >= 2400 only at steps 0-1 (start 3000, by day 1 down to 25); 97.5% of turns have a free market-order slot. Day-1 hire and day-2+ land windows do not exist on this parent - registered out of scope before any candidate run.",
+  "hypothesis": "H1 (front-load): one BUY_LAND appended at step 0 converts opening capital into land the package's own schedule then works; if V53's day-0 allocation is already land-optimal this must show as zero or negative margin. H2 (sell-front): card 31's M4 on a richer parent realizes mid-season flow earlier; the parent already leaves order slots open so the guard rarely binds.",
+  "agent": "Overlay33 wrapping frozen V53 bytes; one mutation per candidate; identity is the control",
+  "environment": "pinned kaggle_environments 1.32.7 local; examiner pipe16 sha 827ddf29 (field-dominant hurdle) and secondary V50 sha 044a2660 (must not regress vs the demoted in-slot pack)",
+  "observation_action": "legal agent observation only; market appends guarded by the ten-order cap; unit slots untouched (card 31 lesson: movement desynchronises tape players)",
+  "reward_return_metric": "terminal cash, gamma=1; paired margin (candidate_cash - examiner_cash) - (identity_cash - examiner_cash) per seed cluster over both mirrored seats",
+  "policy_search": "no learning; two registered candidates vs control; exploration is the enumerated pair itself",
+  "seeds": "stage0 done: 1640200-07. S0 identity: 1640300-03. S1 live: 1640300-15 (16 clusters). S2 gain: 1640400-31 (32 clusters, fresh, disjoint from all prior blocks in this repo's ledgers)",
+  "gates": {
+    "S0": "identity overlay final cash == bare V53 exactly on 4 seeds x both seats vs pipe16; any mismatch = TOOLING stop 0",
+    "S1": "each mutation on 16 clusters: executable iff >= 14/16 games DONE zero-anomaly AND census shows >= 1 own edit per game on >= 8/16 games (N1 is a one-shot edit by design; the card-31 >=3 rule was calibrated for a different trigger shape and is replaced here explicitly before runs)",
+    "S2": "each executable mutation vs pipe16 on 32 fresh clusters: pass iff mean paired margin > 0 AND > 0 in >= 24/32 clusters; secondary check vs V50 must not have mean margin < -2% of V50-mean cash (no regression against the demoted in-slot pack)"
+  },
+  "stop_conditions": [
+    "0 TOOLING at S0",
+    "1 NOT_LIVE: 0/2 mutations executable -> close representation",
+    "2 NO_FLIP: no S2 pass -> DECIDED_V53_DELTA_NO_FLIP with numbers; the -724 vs pipe16 deficit stands as in-slot ceiling for this method family",
+    "3 BUDGET: > 4x measured throughput"
+  ],
+  "on_pass": "the delta is ours (open-source parent + self-researched increment, attribution split as in card 30); propose a live-confirmation card to the operator. No upload from this card.",
+  "budget": "S0 16 games + S1 2x32 + S2 2 mutations x 64 + controls 64 + 64 (V50 secondary 2x64 folded) ~ 384 games at ~12-15 s / 6 workers ~ 13-16 min split across two background segments",
+  "deliverables": "prereg json, src/agent/experiments/v53_overlay/overlay33.py, tools/v53_overlay_screen.py, results dir s0/s1/s2 jsons + decision",
+  "status": "PLAN_READY",
+  "decision": null,
+  "decision_ref": null
+}
