@@ -34,5 +34,6 @@
   "evaluation_episodes_used": 236,
   "wall_hours_cap_5": 2.3,
   "overruns": "none"
- }
+ },
+ "disclosure_20260921": "Instrument defect found later by CARD-ONPOLICY-DISTILLATION: choose_worker_action referenced WorkerState without importing it; the engine swallows in-process agent exceptions, so during collection the bc_mirror OPPONENT leg silently degraded to plain tape behaviour (candidate-side greedy/collector path uses a local import and is unaffected; P1 control-side unaffected). Verdict stands; the one-line import fix lives on exp/win/onpolicy-distillation and must ride along at merge time."
 }
