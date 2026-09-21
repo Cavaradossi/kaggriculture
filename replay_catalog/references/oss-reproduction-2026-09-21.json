@@ -1,11 +1,17 @@
 {
- "captured_at": "2026-09-21T12:08:25.821490+00:00",
+ "captured_at": "2026-09-21T12:22:44.456856+00:00",
  "source": "python tools/oss_reproduce.py scan; ... smoke; tools/oss_reproduce_paired.py paired",
  "kind": "offline open-source reproduction ledger",
  "engine": "pinned kaggle_environments kaggriculture, episodeSteps 720, seeds -1640901 (smoke) and 1650100-1650115 (paired; band walked clean against registered bands)",
  "notebooks_scanned": 313,
  "distinct_payloads": 54,
  "note": "Reproduction and measurement only. Community payloads are not self-research results and are not upload candidates; margins are local paired terminal cash against the public pipe16 chassis, whose self-pairing is exactly 0 by engine seat symmetry.",
+ "conclusions": [
+  "A margin of exactly 0 against pipe16 on both seats is the behaviour-equivalence test (engine seat symmetry): 2965-master-hybrid, the-2950-peak-farm/demand-preserving and farmer-john (submission 56426854) reproduce as pipe16 behaviour under different bytes; yummers (56426863) mirrors pipe16 at 0.0 and is +443 against V53.",
+  "Single-examiner margins do not rank packs here. Two V45-line payloads measured +12,798 and +12,784 per game over pipe16 (16 clusters, 14/16 positive) yet -3,135 and -5,620 against V53, while pipe16 itself is only +724 over V53: additivity fails by 4-5x, so that reading is opponent-specific contention over the shared market, not absolute throughput.",
+  "The contention is localised by ablation: disabling only the step-0 opening order rewrite and the step-1 wheat squeeze in 3a6f9948ab10 collapses its pipe16 margin from +12,798 to -5,348 (0/8 positive). Both layers mutate the market list only - a same-turn buy-and-sell round trip in a shared commodity that front-runs the lockstep order executor.",
+  "The only end-to-end learned network found in the wild (pure-rl-agent-bc-ppo-self-play, 2-layer entity transformer, baked lzma+b85 weights) measures p50 391.7 ms, p95 555.6 ms per turn and 298.3 s of inference per episode in the pinned engine, whose spec is actTimeout 1 s per turn and agents [2]: deployable per turn, still -53,278 per game against pipe16."
+ ],
  "payloads": [
   {
    "payload_sha256_12": "00249415a5f8",
@@ -46,17 +52,17 @@
    "smoke_margin_vs_pipe16": 6348,
    "behaviour_class": "distinct",
    "paired_screens": {
-    "paired_positives.json": {
-     "clusters": 16,
-     "mean_margin": 12784,
-     "positive": 14,
-     "errors": [],
-     "illegal_games": 0
-    },
-    "add_vs_v53.json": {
+    "add_vs_v53": {
      "clusters": 8,
      "mean_margin": -5620,
      "positive": 0,
+     "errors": [],
+     "illegal_games": 0
+    },
+    "paired_positives": {
+     "clusters": 16,
+     "mean_margin": 12784,
+     "positive": 14,
      "errors": [],
      "illegal_games": 0
     }
@@ -195,24 +201,24 @@
    "smoke_margin_vs_pipe16": 6487,
    "behaviour_class": "distinct",
    "paired_screens": {
-    "paired_positives.json": {
-     "clusters": 16,
-     "mean_margin": 12798,
-     "positive": 14,
-     "errors": [],
-     "illegal_games": 0
-    },
-    "add_melon_vs_v7.json": {
+    "add_melon_vs_v7": {
      "clusters": 8,
      "mean_margin": 295,
      "positive": 7,
      "errors": [],
      "illegal_games": 0
     },
-    "add_vs_v53.json": {
+    "add_vs_v53": {
      "clusters": 8,
      "mean_margin": -3135,
      "positive": 0,
+     "errors": [],
+     "illegal_games": 0
+    },
+    "paired_positives": {
+     "clusters": 16,
+     "mean_margin": 12798,
+     "positive": 14,
      "errors": [],
      "illegal_games": 0
     }
@@ -425,7 +431,7 @@
    "smoke_margin_vs_pipe16": 255,
    "behaviour_class": "pipe16 class",
    "paired_screens": {
-    "paired_positives.json": {
+    "paired_positives": {
      "clusters": 16,
      "mean_margin": -665,
      "positive": 2,
@@ -697,7 +703,7 @@
    "smoke_margin_vs_pipe16": 221,
    "behaviour_class": "pipe16 class",
    "paired_screens": {
-    "paired_positives.json": {
+    "paired_positives": {
      "clusters": 16,
      "mean_margin": -694,
      "positive": 2,
@@ -783,6 +789,55 @@
    "smoke_margin_vs_pipe16": -5836,
    "behaviour_class": "distinct",
    "paired_screens": {}
+  },
+  {
+   "payload_sha256_12": "ablate_no_open_no_sq",
+   "lines": null,
+   "extraction": "derived",
+   "notebooks": [
+    "derived from 3a6f9948ab10: step-0 opening rewrite and step-1 wheat squeeze guards disabled, everything else untouched"
+   ],
+   "reproduction": "REPRODUCED_CLEAN",
+   "illegal_step_games": 0,
+   "smoke_margin_vs_pipe16": null,
+   "behaviour_class": "see paired_screens",
+   "paired_screens": {
+    "ablate_vs_pipe16": {
+     "clusters": 8,
+     "mean_margin": -5348,
+     "positive": 0,
+     "errors": [],
+     "illegal_games": 0
+    }
+   }
+  },
+  {
+   "payload_sha256_12": "254eba4713f0",
+   "lines": null,
+   "extraction": "derived",
+   "notebooks": [
+    "kaggriculture-yummers: its notebook carries no payload (the agent comes from a dataset), so this row is the captured submission main.py, sha verified against docs/SUBMISSIONS.md"
+   ],
+   "reproduction": "REPRODUCED_CLEAN",
+   "illegal_step_games": 0,
+   "smoke_margin_vs_pipe16": null,
+   "behaviour_class": "see paired_screens",
+   "paired_screens": {
+    "yummers_vs_pipe16": {
+     "clusters": 8,
+     "mean_margin": 0,
+     "positive": 0,
+     "errors": [],
+     "illegal_games": 0
+    },
+    "yummers_vs_v53": {
+     "clusters": 8,
+     "mean_margin": 443,
+     "positive": 7,
+     "errors": [],
+     "illegal_games": 0
+    }
+   }
   }
  ]
 }

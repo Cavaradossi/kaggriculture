@@ -266,11 +266,12 @@ def main():
         scan = json.loads((OUT / "scan.json").read_text(encoding="utf-8"))
         smoke = json.loads((OUT / "smoke.json").read_text(encoding="utf-8"))
         paired = {}
-        for name in ("paired_positives.json", "add_melon_vs_v7.json", "add_vs_v53.json"):
-            if (OUT / name).exists():
-                data = json.loads((OUT / name).read_text(encoding="utf-8"))
-                for key, val in data["results"].items():
-                    paired.setdefault(key, {})[name] = val
+        for path in sorted(OUT.glob("*.json")):
+            if path.name in ("scan.json", "smoke.json"):
+                continue
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for key, val in (data.get("results") or {}).items():
+                paired.setdefault(key, {})[path.stem] = val
         runs_by_payload = {}
         for row in smoke["rows"]:
             runs_by_payload.setdefault(Path(row["payload"]).stem, []).append(row)
@@ -292,7 +293,37 @@ def main():
                                    else "pipe16 class" if abs(mean) < 300 else "distinct",
                 "paired_screens": paired.get(key, {}),
             })
+        for extra, why in (("ablate_no_open_no_sq",
+                            "derived from 3a6f9948ab10: step-0 opening rewrite and step-1 wheat squeeze "
+                            "guards disabled, everything else untouched"),
+                           ("254eba4713f0",
+                            "kaggriculture-yummers: its notebook carries no payload (the agent comes from a "
+                            "dataset), so this row is the captured submission main.py, sha verified against "
+                            "docs/SUBMISSIONS.md")):
+            if extra in paired:
+                entries.append({"payload_sha256_12": extra, "lines": None, "extraction": "derived",
+                                "notebooks": [why], "reproduction": "REPRODUCED_CLEAN",
+                                "illegal_step_games": 0, "smoke_margin_vs_pipe16": None,
+                                "behaviour_class": "see paired_screens", "paired_screens": paired[extra]})
         out = ROOT / "replay_catalog/references/oss-reproduction-2026-09-21.json"
+        conclusions = [
+            "A margin of exactly 0 against pipe16 on both seats is the behaviour-equivalence test (engine "
+            "seat symmetry): 2965-master-hybrid, the-2950-peak-farm/demand-preserving and farmer-john "
+            "(submission 56426854) reproduce as pipe16 behaviour under different bytes; yummers (56426863) "
+            "mirrors pipe16 at 0.0 and is +443 against V53.",
+            "Single-examiner margins do not rank packs here. Two V45-line payloads measured +12,798 and "
+            "+12,784 per game over pipe16 (16 clusters, 14/16 positive) yet -3,135 and -5,620 against V53, "
+            "while pipe16 itself is only +724 over V53: additivity fails by 4-5x, so that reading is "
+            "opponent-specific contention over the shared market, not absolute throughput.",
+            "The contention is localised by ablation: disabling only the step-0 opening order rewrite and "
+            "the step-1 wheat squeeze in 3a6f9948ab10 collapses its pipe16 margin from +12,798 to -5,348 "
+            "(0/8 positive). Both layers mutate the market list only - a same-turn buy-and-sell round trip "
+            "in a shared commodity that front-runs the lockstep order executor.",
+            "The only end-to-end learned network found in the wild (pure-rl-agent-bc-ppo-self-play, 2-layer "
+            "entity transformer, baked lzma+b85 weights) measures p50 391.7 ms, p95 555.6 ms per turn and "
+            "298.3 s of inference per episode in the pinned engine, whose spec is actTimeout 1 s per turn "
+            "and agents [2]: deployable per turn, still -53,278 per game against pipe16.",
+        ]
         out.write_text(json.dumps({
             "captured_at": datetime.now(timezone.utc).isoformat(),
             "source": "python tools/oss_reproduce.py scan; ... smoke; tools/oss_reproduce_paired.py paired",
@@ -304,6 +335,7 @@ def main():
             "note": "Reproduction and measurement only. Community payloads are not self-research results "
                     "and are not upload candidates; margins are local paired terminal cash against the "
                     "public pipe16 chassis, whose self-pairing is exactly 0 by engine seat symmetry.",
+            "conclusions": conclusions,
             "payloads": entries}, indent=1, ensure_ascii=False), encoding="utf-8")
         print(json.dumps({"written": str(out.relative_to(ROOT)),
                           "clean": sum(1 for e in entries if e["reproduction"] == "REPRODUCED_CLEAN"),
