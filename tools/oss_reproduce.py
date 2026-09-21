@@ -90,6 +90,14 @@ def compiles(text: str):
         return False
 
 
+def compile_ok(text: str):
+    try:
+        compile(text, "<payload>", "exec")
+        return True
+    except Exception:
+        return False
+
+
 def usable(text: str):
     body = strip_magics(text)
     return body if AGENT_DEF.search(body) and compiles(body) else None
@@ -119,6 +127,15 @@ def package_from_text(text: str):
             # A submission file is kept only as real Python: as written, or after decoding the
             # blob the notebook packed around it. Anything else is dropped and reported.
             body = usable(blob) or _decoded(blob)
+            if not body and key.endswith(".py"):
+                # A submission can carry helper modules with no agent symbol at all
+                # (the fieldcraft pack's route table lives in mirror_plan), and the
+                # shipped main.py may be minified so "def agent(" is not at a line
+                # start. For those, compiling is the test; the agent requirement is
+                # enforced on main.py below.
+                plain = _decoded(blob)
+                if plain and compile_ok(plain):
+                    body = plain
             if body:
                 files[Path(key).name] = body
         if "main.py" in files and len(files) > 1:
@@ -210,8 +227,10 @@ def classify(notebook: Path):
         files = package_from_text(text)
         if not files:
             continue
-        bundle = {k: v for k, v in files.items() if usable(v) or k != "main.py"}
-        if "main.py" not in bundle or not usable(bundle["main.py"]):
+        def keeps(name, body):
+            return name != "main.py" or bool(usable(body) or (compile_ok(body) and "agent" in body))
+        bundle = {k: v for k, v in files.items() if keeps(k, v)}
+        if "main.py" not in bundle:
             continue
         key = sha(json.dumps(bundle, sort_keys=True))
         folder = OUT / "payloads" / key[:12]

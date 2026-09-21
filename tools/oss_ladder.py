@@ -82,8 +82,10 @@ def one(job):
     finally:
         for name in names:
             sys.modules.pop(name, None)
-    if "cash" in row:
-        CACHE.mkdir(parents=True, exist_ok=True)
+    # Persist failures as well: an error row that never reaches disk makes a pair look
+    # like it was never played, which is how a whole tier ended up with no data.
+    CACHE.mkdir(parents=True, exist_ok=True)
+    if "cash" in row or row.get("error"):
         key.write_text(json.dumps(row), encoding="utf-8")
     return row
 
