@@ -95,6 +95,37 @@ def usable(text: str):
     return body if AGENT_DEF.search(body) and compiles(body) else None
 
 
+def _decoded(joined: str):
+    """Try the two standard chunked encodings community kernels use, then raw zlib."""
+    for letter in (base64.b85decode, base64.b64decode):
+        try:
+            body = usable(zlib.decompress(letter(joined)).decode("utf-8", "replace"))
+        except Exception:
+            continue
+        if body:
+            return body
+    return None
+
+
+def package_from_text(text: str):
+    """Return {filename: source} when a cell carries a whole multi-file submission."""
+    for name, value in top_level_assignments(text):
+        if not isinstance(value, dict) or len(value) < 1:
+            continue
+        files = {}
+        for key, blob in value.items():
+            if not isinstance(key, str) or not isinstance(blob, str):
+                continue
+            # A submission file is kept only as real Python: as written, or after decoding the
+            # blob the notebook packed around it. Anything else is dropped and reported.
+            body = usable(blob) or _decoded(blob)
+            if body:
+                files[Path(key).name] = body
+        if "main.py" in files and len(files) > 1:
+            return files
+    return None
+
+
 def payload_from_text(text: str):
     """Return (source, pattern) for an agent payload inside one cell, else None."""
     for blob in B64_RUN.findall(text):
@@ -110,6 +141,14 @@ def payload_from_text(text: str):
                 if body:
                     return body, f"embedded-archive:{name}"
     for name, value in top_level_assignments(text):
+        if isinstance(value, dict):
+            for key, blob in value.items():
+                if not isinstance(blob, str):
+                    continue
+                body = usable(blob) or _decoded(blob)
+                if body:
+                    return body, f"payload-mapping:{name}[{key}]"
+            continue
         if isinstance(value, str) and len(value) > 4000:
             body = usable(value)
             if body:
@@ -119,13 +158,9 @@ def payload_from_text(text: str):
             joined = "".join(v for v in value if isinstance(v, str))
         else:
             continue
-        for letter in (base64.b85decode, base64.b64decode):
-            try:
-                body = usable(zlib.decompress(letter(joined)).decode("utf-8", "replace"))
-            except Exception:
-                continue
-            if body:
-                return body, f"chunked-{letter.__name__}:{name}"
+        body = _decoded(joined)
+        if body:
+            return body, f"chunked:{name}"
     if len(text.splitlines()) > 120:
         body = usable(text)
         if body:
@@ -140,7 +175,8 @@ def top_level_assignments(text: str):
         return []
     out = []
     for node in tree.body:
-        if isinstance(node, ast.Assign) and isinstance(node.value, (ast.Constant, ast.List, ast.Tuple)):
+        if isinstance(node, ast.Assign) and isinstance(node.value,
+                                                         (ast.Constant, ast.List, ast.Tuple, ast.Dict)):
             for target in node.targets:
                 if not isinstance(target, ast.Name):
                     continue
@@ -170,6 +206,26 @@ def classify(notebook: Path):
         source["verdict"] = "ANALYSIS (no runnable agent payload extracted)"
         return [source]
     rows = []
+    for text in cells(notebook):
+        files = package_from_text(text)
+        if not files:
+            continue
+        bundle = {k: v for k, v in files.items() if usable(v) or k != "main.py"}
+        if "main.py" not in bundle or not usable(bundle["main.py"]):
+            continue
+        key = sha(json.dumps(bundle, sort_keys=True))
+        folder = OUT / "payloads" / key[:12]
+        if not folder.exists():
+            folder.mkdir(parents=True)
+            for name, body in bundle.items():
+                (folder / name).write_text(body, encoding="utf-8")
+        rows.append({"path": str(notebook.relative_to(ROOT)), "title": notebook.stem,
+                     "file_sha": sha(notebook.read_text(encoding="utf-8", errors="replace"))[:12],
+                     "payload_sha": key[:12], "bytes": sum(len(v) for v in bundle.values()),
+                     "lines": len(bundle["main.py"].splitlines()),
+                     "pattern": "submission-package:" + ",".join(sorted(bundle)),
+                     "family": FAMILIES.get(sha(bundle["main.py"])[:8], "unknown"),
+                     "verdict": "SUBMITTABLE"})
     for body, pattern in found.items():
         head = sha(body)
         rows.append(dict(source, payload_sha=head[:12], bytes=len(body), pattern=pattern,
@@ -212,15 +268,25 @@ def run_job(args):
 
 
 def load(path, name):
-    resolved = Path(path)
-    if not resolved.is_absolute():
-        resolved = ROOT / path
-    spec = importlib.util.spec_from_file_location(name, str(resolved))
+    """Import a payload, reproducing Kaggle's submission-root import context for multi-file packs."""
+    import importlib.util
+    target = Path(path)
+    if not target.is_absolute():
+        target = ROOT / path
+    added = None
+    if target.is_dir():
+        sys.path.insert(0, str(target))
+        added = str(target)
+        target = target / "main.py"
+    spec = importlib.util.spec_from_file_location(name, str(target))
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
-    spec.loader.exec_module(module)
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        if added is not None and added in sys.path:
+            sys.path.remove(added)
     return module
-
 
 def main():
     stage = sys.argv[1]
