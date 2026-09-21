@@ -1,0 +1,87 @@
+{
+  "kind": "tape_routing_coverage_census",
+  "stage": "coverage",
+  "card_id": "CARD-TAPE-ROUTING-COVERAGE-20260921",
+  "captured_at": "2026-09-21T19:49:02.384523+00:00",
+  "source": "python tools/tape_routing_coverage_probe.py --stage coverage --opponent tests\\fixtures\\opponents\\king-buy30-sell25\\main.py --seeds 6296 6297 6298 6299 6300 6301 6302 6303",
+  "seed_note": "already-consumed seeds; this census claims no unseen data",
+  "routing_table": {
+    "keys": 15,
+    "keys_naming_yarn_store": 15
+  },
+  "fell_through_to_default": "7 of 8",
+  "routes": [
+    {
+      "seed": 6296,
+      "first_two_shops": [
+        "PET_CAFE",
+        "ICE_CREAM_SHOP"
+      ],
+      "plan": 0,
+      "terminal_cash": 103417.0
+    },
+    {
+      "seed": 6297,
+      "first_two_shops": [
+        "BRUNCH_SPOT",
+        "PET_CAFE"
+      ],
+      "plan": 0,
+      "terminal_cash": 92728.0
+    },
+    {
+      "seed": 6298,
+      "first_two_shops": [
+        "BAKERY",
+        "SMOOTHIE_SHOP"
+      ],
+      "plan": 0,
+      "terminal_cash": 100668.0
+    },
+    {
+      "seed": 6299,
+      "first_two_shops": [
+        "SMOOTHIE_SHOP",
+        "SMOOTHIE_SHOP"
+      ],
+      "plan": 0,
+      "terminal_cash": 143658.0
+    },
+    {
+      "seed": 6300,
+      "first_two_shops": [
+        "SMOOTHIE_SHOP",
+        "YARN_STORE"
+      ],
+      "plan": 8,
+      "terminal_cash": 138606.0
+    },
+    {
+      "seed": 6301,
+      "first_two_shops": [
+        "SMOOTHIE_SHOP",
+        "PET_CAFE"
+      ],
+      "plan": 0,
+      "terminal_cash": 132137.0
+    },
+    {
+      "seed": 6302,
+      "first_two_shops": [
+        "BRUNCH_SPOT",
+        "FARMERS_MARKET"
+      ],
+      "plan": 0,
+      "terminal_cash": 112534.0
+    },
+    {
+      "seed": 6303,
+      "first_two_shops": [
+        "SMOOTHIE_SHOP",
+        "FARMERS_MARKET"
+      ],
+      "plan": 0,
+      "terminal_cash": 145753.0
+    }
+  ]
+}
