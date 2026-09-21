@@ -114,7 +114,12 @@ def main():
             unique.append(edge)
     dag["edges"] = unique
     dag["schema_version"] = 2
-    dag["edge_types"] = sorted({edge["type"] for edge in dag["edges"]})
+    # edge_types is the declared vocabulary the contract test pins, not the set of types
+    # that happen to appear in edges: the prior graph declared "wraps" and never used it.
+    vocabulary = {"derived_from", "shares_payload_with", "wraps", "behaviorally_same_as",
+                  "behaviorally_distinct_from"}
+    dag["edge_types"] = sorted(vocabulary | {edge["type"] for edge in dag["edges"]}
+                               | set(dag.get("edge_types") or []))
     dag["captured_at"] = datetime.now(timezone.utc).isoformat()
     dag["source"] = (dag["source"][:400] + " | python tools/oss_lineage_grow.py reusing "
                      ".research/oss_reproduce_20260921/{scan,fingerprint}.json and the behaviour dedupe file")

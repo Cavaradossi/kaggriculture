@@ -1,7 +1,7 @@
 {
  "schema_version": 2,
  "kind": "oss_lineage_dag",
- "captured_at": "2026-09-21T12:42:06.513534+00:00",
+ "captured_at": "2026-09-21T15:07:41.090626+00:00",
  "source": "oss-lineage-dag.json prior content | python tools/build_oss_lineage_dag.py --insight replay_catalog/references/insight-oss-2026-09-21.json | python tools/oss_lineage_grow.py reusing .research/oss_reproduce_20260921/{scan,fingerprint}.json and the behaviour dedupe file",
  "engine_pin": "kaggle-environments==1.32.7",
  "note": "Provenance graph, not a ranking and not a promotion gate. Payload nodes are third-party reproductions: they are reference material and examiners, never self-research results or upload candidates. behaviorally_same_as and outcome_same_as edges come from executed play in the pinned engine, so they survive repackaging that changes file hashes.",
@@ -11,7 +11,8 @@
   "derived_from",
   "extracted_to",
   "outcome_same_as",
-  "shares_payload_with"
+  "shares_payload_with",
+  "wraps"
  ],
  "nodes": [
   {
@@ -4415,7 +4416,7 @@
   }
  ],
  "last_rebuild": {
-  "at": "2026-09-21T12:42:06.513534+00:00",
+  "at": "2026-09-21T15:07:41.090626+00:00",
   "from": "oss-lineage-dag.json schema 1 (2026-09-21T05:53Z)",
   "added_nodes": 125,
   "added_edges": 339,

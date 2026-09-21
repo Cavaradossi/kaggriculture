@@ -17,6 +17,15 @@ ALLOWED_EDGES = {
     "wraps",
     "behaviorally_same_as",
     "behaviorally_distinct_from",
+    # Added 2026-09-21 with the reproduced payload layer, and only after the
+    # ad-hoc names (behaviour_identical, effect_identical, self_declared_derivation,
+    # shares_component) had been folded back into the vocabulary above:
+    # "extracted_to" links a downloaded kernel to the agent payload taken out of it,
+    # "outcome_same_as" links payloads that realise the same terminal cash pair while
+    # issuing different action streams - which is weaker than behaviorally_same_as and
+    # must not be merged into it.
+    "extracted_to",
+    "outcome_same_as",
 }
 
 
