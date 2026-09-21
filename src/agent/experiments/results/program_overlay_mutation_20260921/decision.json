@@ -1,0 +1,20 @@
+{
+ "card_id": "CARD-PROGRAM-OVERLAY-MUTATION-20260921",
+ "status": "DECIDED_SMALL_BATCH_NO_GAIN",
+ "stop_condition": "2 NO_GAIN",
+ "decided_at": "2026-09-21T06:47:00+00:00",
+ "gates": {
+  "S0": "PASS identity==parent exact on 8 games vs pipe16; 6.2 s/game/worker measured",
+  "S1": "M1 executable-live 16/16 (mean dev gain -11,081); M4 live 16/16 (mean +327); M2/M3 census-triggered 0/16 -> not expressible at registered parameters (parent establishment spending never leaves the registered cash window open); executable count = 2/4, above the representation stop",
+  "S2": "M1: pipe16 -10,656 (3/32 positive), king -13,053 (3/32) -> strongly negative. M4: pipe16 +74 = +0.082% (22/32 positive), king -585 = -0.543% (7/32) -> no pass on either examiner. No mutation reaches >+1% on both."
+ },
+ "mechanism_reading": [
+  "Idle-hand movement is NOT a neutral additive edit on a tape player: tile verbs act on the standing tile, so relocating a PASS hand re-anchors every later tape verb of that worker. The -12% M1 result is the price of that desynchronisation, and it explains why the public idle-worker opening (V54 family) is safe only in executors that track positions themselves. Transplanting it onto the 0909 tape player is now measured, not assumed.",
+  "Market-order appends (M4) are positional-neutral and cheap to screen, but the registered trigger (held>=12 strawberry from day 8) sits inside flow the parent advance_sales already manages; the residual edge is +0.08% against the mid-tier and negative against pipe16 - the same drain-competition asymmetry card 30 found from the stream side.",
+  "Cash-threshold purchase mutations (M2/M3) never fired: the frozen parent holds <2400 uncommitted cash while tiles<8 in days 0-3 and <1600 on day 1 with an open order slot. Any future early-realisation card must first print a per-step trigger-census of the parent before registering thresholds."
+ ],
+ "relation_to_prior_evidence": "Prices direction A's small-batch first step: program overlay edits on THIS parent are either destructive (unit-moving), sub-noise (order-adding), or unreachable (cash-gated) at the registered vocabulary. Direction A's larger claim (continuous generation of dependency-closed full-season programs) requires an executor-layer representation that owns positions - the same conclusion the card-30 successor review reached from the expressiveness side, now with numbers on the overlay side.",
+ "assets": "tools/program_mutation_screen.py (cached mirror-paired local screen), src/agent/experiments/program_mutation/overlay.py (parent wrapper + census), dev/train seed blocks 1633000-07/1633100-31 fresh",
+ "upload_line": "unchanged; no candidate; production defaults untouched",
+ "next_question": "if direction A is retried at all, the registered change must be the executor representation that owns worker positions (multi-day C++ port already priced as operator-fundable), or program families whose edits are provably position-neutral"
+}

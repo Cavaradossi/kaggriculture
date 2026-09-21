@@ -8,12 +8,15 @@
   "class": "PRODUCTION_CANDIDATE",
   "submission_capable": false,
   "distance_to_upload": "three measured stages remain: S1 viability, S2 paired local gain, then a separately preregistered live-confirmation card with fresh bands; this card authorises none of them by implication",
-  "problem_map_contracts": ["TAPE-01", "SCHED-01", "ECON-01", "POLICY-01", "EVAL-01"],
-
+  "problem_map_contracts": [
+    "TAPE-01",
+    "SCHED-01",
+    "ECON-01",
+    "POLICY-01",
+    "EVAL-01"
+  ],
   "question": "Card 30 showed edits on one emitted (world-blind) action stream gain ~+0.3% and split on examiner strength. A program overlay sees the live observation, so its chain edits can carry preconditions and reconnect to the parent continuation. Question: does an enumerated small batch of dependency-closed overlay mutations on the frozen parent program produce (a) at least 2/4 executable full-season variants and (b) any variant with a reproducible local paired gain over the parent against both examiners?",
-
   "hypothesis": "H1 (viability): the overlay interface on our own entry program can carry production-chain mutations (idle-worker early crop chain, earlier land purchase, financing-timed hire, sell-front shift) that complete 720 steps with zero crashes and change at least 3 actions per episode. H2 (gain): at least one viable mutation beats the parent by more than +1.0% mean terminal cash margin on 32 fresh seed clusters against both examiners. Null expectation carried from evidence: card 30's stream-editing gain was +960/+1,118 mean cash on a ~250k base (~+0.4%), and the community idle-worker variant of one of these mutations (V54) has no independent confirmation yet, so the prior for H2 is weak and the card is designed to price it cheaply.",
-
   "agent": {
     "parent": "root main.py (shop-router-0909 plan player plus our four reactive overlays), sha256 118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5 at registration",
     "candidate": "parent plus exactly one named overlay mutation from the registry; identity overlay (no mutation) is the parent control",
@@ -32,14 +35,12 @@
   "transition_termination": "engine-native 720-step episode",
   "exploration": "exhaustive enumeration of the registered mutation families with the named parameter values below; no stochastic search until a hypothetical stage 3",
   "algorithm": "staged gate evaluation (S0 instrument, S1 viability, S2 paired gain screen); outcome is a decision, not a fit",
-
   "mutation_registry": {
     "M1_idle_worker_wheat": "on days 0-2, hand slots the parent leaves PASS while the farmer is adjacent to an owned empty tile with wheat seed in inventory get [PLANT, WATER] follow-ups scheduled by the overlay across steps; harvested wheat is routed by the parent's existing sell logic. Concept credited to the public idle-worker opening (V54/pipe16 family); implementation, gates and attribution are ours. Parameters: days 0-2, crop WHEAT.",
     "M2_early_second_land": "if day < 4 and own farms[0] cash >= 2400 and owned tiles < 2, append BUY_LAND as the first market order; relies on the parent plan library to digest the extra tile with its existing plant schedule. Parameters: day<4, cash>=2400.",
     "M3_early_hire_capacity": "on day 1 only, if cash >= 1600, append HIRE before other orders to widen parent execution capacity during the establishment phase. Parameters: day==1, cash>=1600.",
     "M4_sell_front_ripe_surplus": "from day 8, if a harvestable-to-ripe crop count for product P exceeds 12 held units, prepend one SELL P min(6, held) order to advance realisation of mid-season flow. Parameters: day>=8, threshold 12, batch 6, P = STRAWBERRY (the parent's dominant mid-season cash crop)."
   },
-
   "gates": {
     "S0_instrument": "identity overlay (all mutations off) must reproduce the bare parent's final cash exactly for 4 dev seeds x both seats vs pipe16 (determinism check); any mismatch is TOOLING stop condition 0; also records measured seconds/episode/worker for the budget ledger",
     "S1_viability": "each mutation vs pipe16, 8 dev seeds x both seats (16 games per mutation, 64 total): executable iff >= 14/16 games complete DONE with zero crashes, zero illegal actions, and >= 3 per-episode action diffs vs parent on the same seed (proves the mutation is live, not a silent no-op); a mutation that only edits purchases or breaks the remainder (DONE but fewer realized cash sources, census recorded) counts non-executable",
@@ -52,7 +53,6 @@
     "3 BUDGET: stage runtimes exceed 4x the measured stage-0 projection"
   ],
   "on_pass": "record evidence and propose to the operator a separate live-confirmation card (fresh Kaggle bands, G2/G3 pattern of card 30); no upload, no production default change, no promotion from this card",
-
   "budget": "local engine only, dedicated worker pool <= 6 (16 GB RAM; card-25 lesson: no nested pools, retry only harness MemoryError/Timeout), PYTHONIOENCODING=utf-8 on children; projected games: S0 8, S1 72 (incl. parent controls), S2 = (#executable x 2 examiners x 64) + 2 examiners x 64 parent controls, at most 640 at 4 executable; at the ~5.6 s/episode/worker historical rate this is <= 2.5 worker-hours across <= 6 workers; recompute after S0 measurement",
   "splits": "dev (1633000-07) tunes nothing, only reports; train (1633100-31) is the S2 decision set; holdout untouched; no Kaggle band is consumed by this card",
   "deliverables": [
@@ -62,8 +62,8 @@
     "src/agent/experiments/results/program_overlay_mutation_20260921/ (s0.json, s1_census.json, s2_gain.json, decision.json)",
     "docs/RESEARCH.md card entry with decision"
   ],
-  "status": "PLAN_READY",
-  "decision": null,
-  "decision_ref": null,
+  "status": "DECIDED",
+  "decision": "DECIDED_SMALL_BATCH_NO_GAIN (stop condition 2): M1 position-breaking -12%, M4 sub-noise split by examiner, M2/M3 triggers never fire",
+  "decision_ref": "src/agent/experiments/results/program_overlay_mutation_20260921/decision.json",
   "attribution": "parent behavior is the open-source shop-router-0909 chassis plus our audited overlays; mutation concepts credited where public (M1); any measured increment, gates, and tooling are self-researched"
 }
