@@ -194,6 +194,9 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 | 26 / `exp/win/shaped-horizon-ppo` | `ecbb1ad` | `shaped_horizon_ppo_20260921/decision.json` | 被测 shaping 未修复长程生产；同一训练对手缺陷 |
 | 27 / `exp/win/onpolicy-distillation` | `58dce02` | `onpolicy_distillation_20260921/decision.json` | 教师在学生状态可标域不足；止于聚合前 |
 | 28 / `exp/win/final-route-selector` | `f54c793` | `final_route_selector_20260921/decision.json` | 仅三条独特尾段，小额收益未过资助线；未训练学习器 |
+| 35 / `exp/win/parent-chassis-day-verb-attribution` | `7831c6c` | `parent_chassis_day_verb_20260921/decision.json` | 逐金币核实：差距是对手多投多产（季节收入 +23654、多支出 −14396，合计零残差），市场通道无可达分量；A2 带未开 |
+
+第35卡序号为暂计：该分支切于第29–34卡合入之前，合并顺序变化时序号在本文件重排，不进分支名或 tag。
 
 跨分支资产只在选择性集成并复核协议后才能成为 main 依赖。第28卡注册文本存在
 “下界 >0”与“均值 +2000”资助口径差异，后续比较必须先解释，不能改旧阈值追认结果。

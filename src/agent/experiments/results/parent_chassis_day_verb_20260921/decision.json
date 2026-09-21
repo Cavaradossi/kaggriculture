@@ -1,0 +1,78 @@
+{
+  "kind": "parent_chassis_decision",
+  "card_id": "CARD-PARENT-CHASSIS-DAY-VERB-ATTRIBUTION-20260921",
+  "topic": "parent-chassis-day-verb-attribution",
+  "class": "PRODUCTION_CANDIDATE",
+  "decided_at_utc": "2026-09-21T12:20:00Z",
+  "verdict": "DECIDED_NO_REACHABLE_COMPONENT",
+  "one_sentence": "The repository entry loses to the adopted package because it invests and produces less, not because it sells worse: the whole season gap is reproducible as 23,654 coins of extra sale revenue for the package against 14,396 coins of extra spending, and every part of that difference that a market-channel layer could act on has already been measured inert on this chassis.",
+  "measurement": {
+    "design": "16 paired seed clusters, band 1160000 to 1160015, both seat orders per seed, 32 arms, repository entry against the adopted in-slot package file, single process, PYTHONHASHSEED=0",
+    "statuses": "32 of 32 arms DONE, no crashes",
+    "mean_margin_parent_minus_chassis_coins_per_cluster": -9258.0,
+    "margin_standard_deviation": 6072.0,
+    "margin_bootstrap_5_percent": -11962.1,
+    "clusters_where_chassis_ahead": "16 of 16",
+    "note_on_the_earlier_reading": "this is the full frozen band; the first reading on this card used 8 of the 16 clusters and measured -7,840.6, so the band was replayed rather than extended"
+  },
+  "instrument_validity": {
+    "coin_source": "tools/market_cash_recorder.py, which watches the three engine functions that move money, so no pricing arithmetic is duplicated in this repository's own code",
+    "daily_cash_identity": "satisfied on 32 of 32 arms and all 1,920 seat-days; 170,101 coin movements and 6,070 refused orders recorded",
+    "components_reproduce_the_gap": "revenue gap plus spending gap equals the observed season gap with 0.0 coins unexplained per cluster",
+    "volume_and_price_split_is_exact": "reconciliation 0.0 coins per cluster in both the season and the terminal window",
+    "reproducibility": "the replayed band returned identical rewards, identical coin-movement counts and identical refusal counts for all 32 arms",
+    "rejected_instrument": "an offline queue replay from the recording was written, measured 169 of 718 steps adrift with a worst case of 5,818 coins on real play, and removed: a turn's field verbs run before its market phase, so a sell can be filled by produce harvested in the same turn and the snapshot before the turn cannot see it"
+  },
+  "where_the_gap_is": {
+    "revenue_against_spending_season_coins_per_cluster": {"sell_revenue": 23654.0,
+                                                        "spend_total": -14396.0},
+    "spending_composition_season_coins_per_cluster": {"product": -11117.5, "hire": -1627.6,
+                                                      "land": -1000.0, "animal": -468.8,
+                                                      "seed": -182.2},
+    "clusters_where_package_earns_more_and_spends_more": "16 of 16 on both counts",
+    "units_sold_per_cluster": {"parent": 1522.4, "package": 1862.4},
+    "terminal_window_days_26_to_29_coins_per_cluster": {"sell_revenue": 7546.5,
+                                                        "spend_total": -1459.2},
+    "volume_against_price_decomposition_coins_per_cluster": {
+      "season": {"volume": 11170.6, "same_product_price": 12483.4},
+      "window": {"volume": 3040.1, "same_product_price": 4506.4}
+    },
+    "largest_same_product_price_components_coins_per_cluster": {
+      "WOOL": 5998.1, "MILK": 2521.4, "TOMATO": 2151.4, "WHEAT": 1579.2
+    },
+    "wool_is_equal_volume_different_realization": "the entry sells 189.5 wool units a cluster at 95.07 coins each, the package 186.6 units at 127.21",
+    "tomato_is_production_not_sale_behaviour": "the entry sells no tomatoes at all, so its 2,151 coins are a basket difference, not a market-channel one",
+    "extra_work_is_walking": "verb balance per game, package minus entry: movement +114.2, in-place +74.2, other +62.8, needs-a-different-tile +8.7",
+    "refused_sell_attempts_per_cluster": {"parent": 137.5, "package": 52.2}
+  },
+  "why_the_price_component_is_not_a_reachable_component": "the only large quantity in this table that a market-channel layer could act on is the same-product price differential, and the actions that would capture it are releasing the same goods in different turns or in different per-turn quantities. That family is already measured on this chassis and this entry: the mid-season price-conditioned release came in at -0.096 percent against a +2.0 percent floor, the front-loaded release in the opposite direction at -0.345 percent, a monotone reschedule census over 112 executable schedules found no gain, and the market-order policy layer with hold and planned arms over product, day quartile and price bucket returned +21.2 coins against a registered +2,000 line. The differential is therefore an observation about two policies with different baskets and different market impact, not a transferable gain, and this card does not re-price a closed channel.",
+  "largest_reachable_component_tested": {
+    "candidate": "goods the entry still holds at the end of the season, which could be released by a market order alone",
+    "size": "about 15.4 saleable units a game in the earlier reading, roughly 1,200 coins at the entry's own realized 77 coins per unit",
+    "frozen_line": 3000,
+    "second_frozen_line_no_component_above": 1500,
+    "result": "below both lines"
+  },
+  "consequences_for_this_branch": {
+    "A1_not_built": "no candidate code layer is named, so none was written",
+    "A2_band": "1160016 to 1160031 stays unopened and unwalked",
+    "A3_band": "reservation released",
+    "upload": "nothing is authorized; the branch produces instruments and a reading only"
+  },
+  "corrections_this_card_makes_to_earlier_readings": [
+    "the earlier note on this card said the revenue side explains about a fifth of the terminal window gap, from a quoted window sell value differing by +936. That column priced each sale against the previous snapshot's published price and the shed visible before the turn's field work, so it under-stated the coin-exact figure of +7,546; the fifth is superseded",
+    "the repository note that a unit which cannot be committed voids that player's remaining orders for the turn is wrong. In 4,840 recorded coin events of one paired game, 246 committed units followed a refusal in the same turn and the same seat, which is what the source does: it re-parses each queue position, so a failed unit drops only that position",
+    "the committed instrument could not reproduce the ledger committed beside it because of a leftover cost column that raised KeyError on any BUY_PRODUCT order; fixed with a regression test on that order branch"
+  ],
+  "open_question_this_reading_leaves_for_the_portfolio": "the package converts 14,396 coins of extra spending, mostly bought-back wheat as feed, into 340 extra units sold and a 9,258 net gain per cluster. Reaching that is a capital-commitment and labour-throughput question, and the actions are legal market orders plus in-place verbs, so this card cannot close it; what has to be established first is whether the entry has any cash window in which such a purchase is affordable, since the same package's own cash profile was measured at 2,400 coins or more only in steps 0 and 1, and whether extra livestock and land can actually be tended by a tape that does not move workers.",
+  "evidence": {
+    "ledger": "src/agent/experiments/results/parent_chassis_day_verb_20260921/cash_split_ledger.jsonl",
+    "gap_report": "src/agent/experiments/results/parent_chassis_day_verb_20260921/cash_split_gap_report.json",
+    "cluster_summary": "src/agent/experiments/results/parent_chassis_day_verb_20260921/cash_split_attribution.json",
+    "first_reading_retained": [
+      "src/agent/experiments/results/parent_chassis_day_verb_20260921/attribution_ledger.jsonl",
+      "src/agent/experiments/results/parent_chassis_day_verb_20260921/a0_gate_record.json"
+    ],
+    "preregistration_amendments": "src/agent/experiments/prereg/parent_chassis_day_verb_20260921.json"
+  }
+}
