@@ -210,6 +210,19 @@ def main():
     results = []
     workspace = tempfile.mkdtemp(prefix="affordability_")
     try:
+        for seed in args.seeds:
+            parent = audit_episode(str(args.entry), str(args.opponent), 0, seed)
+            results.append({"delta": 0, "seed": seed, "prohibition_rejections": [],
+                            "purchases": parent["purchases"],
+                            "land_committed": parent["purchases"].get("BUY_LAND:", {}).get("committed", 0),
+                            "terminal_cash": parent["terminal_cash"],
+                            "identity_exact": parent["identity"]["daily_identity_ok"],
+                            "first_unsolvent_day": parent["first_unsolvent_day"],
+                            "statuses": parent["statuses"]})
+            print("parent      seed %d: land committed %s of %s, terminal %.0f"
+                  % (seed, parent["purchases"].get("BUY_LAND:", {}).get("committed", 0),
+                     parent["purchases"].get("BUY_LAND:", {}).get("attempts", 0),
+                     parent["terminal_cash"]))
         for rewrite in drawn:
             mutated = apply_rewrite(tapes, rewrite)
             entry = build_package(args.entry, mutated, pathlib.Path(workspace) / ("d%d" % rewrite["delta"]))
@@ -217,13 +230,18 @@ def main():
                 episode = audit_episode(str(entry), str(args.opponent), 0, seed)
                 results.append({"delta": rewrite["delta"], "seed": seed,
                                 "prohibition_rejections": rejections_by_delta[rewrite["delta"]],
+                                "purchases": episode["purchases"],
+                                "land_committed": episode["purchases"].get("BUY_LAND:", {})
+                                                     .get("committed", 0),
                                 "terminal_cash": episode["terminal_cash"],
                                 "identity_exact": episode["identity"]["daily_identity_ok"],
                                 "first_unsolvent_day": episode["first_unsolvent_day"],
                                 "statuses": episode["statuses"]})
-                print("delta %d seed %d: first unsolvent day %s, terminal %.0f, identity %s"
-                      % (rewrite["delta"], seed, episode["first_unsolvent_day"],
-                         episode["terminal_cash"], episode["identity"]["daily_identity_ok"]))
+                print("delta %d seed %d: land committed %s, first unsolvent day %s, terminal %.0f, "
+                      "identity %s"
+                      % (rewrite["delta"], seed, episode["purchases"].get("BUY_LAND:", {}).get("committed", 0),
+                         episode["first_unsolvent_day"], episode["terminal_cash"],
+                         episode["identity"]["daily_identity_ok"]))
     finally:
         shutil.rmtree(workspace, ignore_errors=True)
     report = {"kind": "affordability_audit_play",

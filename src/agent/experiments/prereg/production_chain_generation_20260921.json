@@ -166,7 +166,17 @@
         "evidence": "src/agent/experiments/results/production_chain_generation_20260921/g1_checker_calibration_on_the_parent.json and g1_offline_draw_and_prohibition.json"
       },
       "reading": "the premise of this gate is inverted in a useful direction. It assumed a conservative affordability model might be over-blocking feasible chains. What is measured now is that the model was not conservative, it was blind: it cannot price planting, so every negative-money verdict it gave about a stream that plants, which any production chain does, was a statement about its own verb list. The recorded 20 of 25 rejections cannot be cited as affordability evidence, and the route it closed has never been priced by the engine",
-      "next_measurement_under_same_gate": "run the drawn rewrites on the engine itself, the only affordability oracle here, and report which finish the season without a negative day and how much they change terminal cash and unit volume"
+      "next_measurement_under_same_gate": "run the drawn rewrites on the engine itself, the only affordability oracle here, and report which finish the season without a negative day and how much they change terminal cash and unit volume",
+      "second_measurement": {
+        "played_at_utc": "2026-09-21T18:32:14.373570+00:00",
+        "episodes": 14,
+        "question": "when the engine declines to move a purchase earlier, is it because the money is not there?",
+        "answer": "yes, and only at the instant. The parent pays for its first plot out of 1,114 coins at step 151. Moved one step earlier the buy still pays out of 1,261 and the season ends exactly where the parent does, at 113,954. Moved two or more steps earlier the cash at that instant is 976, the price of the next quadrant is not covered, the order is refused silently, the plot is never bought and the season ends at 67,439, which is 46,515 below the parent. 11 of 12 played rewrites lost the purchase.",
+        "why_the_first_reading_was_wrong": "the balance never goes negative in any of these runs, which is what this gate was written to look for, so a daily or seasonal test calls every one of them feasible: all 12 rewrites pass that test while most lost a commitment anyway. The engine rule is per-instant, in _do_buy_land at engine line 712 of pinned kaggle_environments 1.32.7, which returns without an error when cash is below the price of the next quadrant. A second early guess, that the destination rows were over the ten-order cap, was measured away as well: those rows are empty of orders",
+        "instrument_change": "the audit now carries committed against attempted for every purchase, the cash series per step, and the unmutated parent as a control in the same run",
+        "consequence_for_the_route": "affordability is real here and it is thin, twenty-four coins of margin at the failing step, so moving a commitment forward needs income to arrive earlier too, not a cheaper estimate of the same plan. That is a re-sequencing requirement, and no price forecast at daily granularity can see it",
+        "evidence": "src/agent/experiments/results/production_chain_generation_20260921/g1_engine_feasibility_of_earlier_purchases.json"
+      }
     },
     "note": "G0 is instrument acceptance on the unchanged parent. G1, the audit that decides whether the route continues, has not been run and is what the operator's decision is about."
   }

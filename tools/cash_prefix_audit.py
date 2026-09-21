@@ -84,10 +84,18 @@ def audit_episode(entry_path, opponent_path, seat, seed, turns=DEFAULT_TURNS):
     summary = cash_summary(rows, steps)
     days = daily_prefix(steps, seat)
     terminal = money_at(steps[-1], seat)
+    purchases = {}
+    for step, row_seat, operation, item, _coins, committed in rows:
+        if row_seat == seat and str(operation).startswith("BUY_"):
+            key = "%s:%s" % (operation, item or "")
+            record = purchases.setdefault(key, {"attempts": 0, "committed": 0, "first_step": step})
+            record["attempts"] += 1
+            record["committed"] += int(bool(committed))
     return {"seed": seed, "seat": seat, "terminal_cash": terminal,
             "statuses": [steps[-1][0].status, steps[-1][1].status],
             "identity": summary["checks"],
             "cash_series": cash_series(steps, seat),
+            "purchases": purchases,
             "entry_days": {str(day): value for day, value in sorted(days.items())},
             "first_unsolvent_day": first_unsolvent_step(days),
             "coin_rows": len(rows)}
