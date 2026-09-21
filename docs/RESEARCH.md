@@ -196,6 +196,9 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 | 26 / `exp/win/shaped-horizon-ppo` | `ecbb1ad` | `shaped_horizon_ppo_20260921/decision.json` | 被测 shaping 未修复长程生产；同一训练对手缺陷 |
 | 27 / `exp/win/onpolicy-distillation` | `58dce02` | `onpolicy_distillation_20260921/decision.json` | 教师在学生状态可标域不足；止于聚合前 |
 | 28 / `exp/win/final-route-selector` | `f54c793` | `final_route_selector_20260921/decision.json` | 仅三条独特尾段，小额收益未过资助线；未训练学习器 |
+| 38 / `exp/win/idle-feed-capacity-census` | `c4b51cc` | `idle_feed_capacity_census_20260921/decision.json` | 入口在第 12–29 天连续持现金 >5000 而日支出 <500，但小麦/肥料取货几乎不缺货（787.25 单位尝试、仅 0.75 短缺）、FEED/FERTILIZE 从不因缺料失败、零牲畜逃逸 ⇒ 闲置资本不是可买输入的缺口，无候选 |
+
+序号说明：本表止于第28卡，第29–37卡已决定或已合入但未在此登记；第38卡按注册顺序暂计，合入时由本文件统一重排。
 
 跨分支资产只在选择性集成并复核协议后才能成为 main 依赖。第28卡注册文本存在
 “下界 >0”与“均值 +2000”资助口径差异，后续比较必须先解释，不能改旧阈值追认结果。
