@@ -88,9 +88,12 @@ def audit_episode(entry_path, opponent_path, seat, seed, turns=DEFAULT_TURNS):
     for step, row_seat, operation, item, _coins, committed in rows:
         if row_seat == seat and str(operation).startswith("BUY_"):
             key = "%s:%s" % (operation, item or "")
-            record = purchases.setdefault(key, {"attempts": 0, "committed": 0, "first_step": step})
+            record = purchases.setdefault(key, {"attempts": 0, "committed": 0, "first_step": step,
+                                                "first_committed_step": None})
             record["attempts"] += 1
             record["committed"] += int(bool(committed))
+            if committed and record["first_committed_step"] is None:
+                record["first_committed_step"] = step
     return {"seed": seed, "seat": seat, "terminal_cash": terminal,
             "statuses": [steps[-1][0].status, steps[-1][1].status],
             "identity": summary["checks"],

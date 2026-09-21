@@ -1,0 +1,3318 @@
+{
+  "kind": "joint_forward_edit_probe",
+  "card_id": "CARD-PRODUCTION-CHAIN-GENERATION-20260921",
+  "registered_gate": "none: run after the card's stop condition 1 fired, booked as a diagnostic",
+  "question": "does moving a plot together with the sells that fund it in the same row buy the plot earlier, and what does that cost the rest of the season",
+  "captured_at": "2026-09-21T18:59:07.065101+00:00",
+  "source": "python tools/joint_forward_edit.py --opponent tests\\fixtures\\opponents\\king-buy30-sell25\\main.py --seeds 1700002 1700003 1700004 --steps-back 1 2 3 4 5 6",
+  "entry_facts": {
+    "route_step": 144,
+    "tape_funding_structure": {
+      "0": {
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ]
+        ]
+      },
+      "1": {
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ]
+      },
+      "2": {
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ]
+        ]
+      },
+      "3": {
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ]
+      },
+      "4": {
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ]
+      },
+      "5": {
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ]
+      },
+      "6": {
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ]
+      },
+      "7": {
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ]
+      },
+      "8": {
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ]
+      },
+      "9": {
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            12
+          ]
+        ]
+      },
+      "10": {
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ]
+      },
+      "11": {
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ]
+      },
+      "12": {
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "moves": {
+    "149": {
+      "0": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ]
+        ],
+        "target_row": 149
+      },
+      "1": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 149
+      },
+      "2": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ]
+        ],
+        "target_row": 149
+      },
+      "3": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 149
+      },
+      "4": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 149
+      },
+      "5": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 149
+      },
+      "6": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 149
+      },
+      "7": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 149
+      },
+      "8": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 149
+      },
+      "9": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            12
+          ]
+        ],
+        "target_row": 149
+      },
+      "10": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 149
+      },
+      "11": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 149
+      },
+      "12": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 149
+      }
+    },
+    "148": {
+      "0": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ]
+        ],
+        "target_row": 148
+      },
+      "1": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 148
+      },
+      "2": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ]
+        ],
+        "target_row": 148
+      },
+      "3": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 148
+      },
+      "4": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 148
+      },
+      "5": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 148
+      },
+      "6": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 148
+      },
+      "7": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 148
+      },
+      "8": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 148
+      },
+      "9": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            12
+          ]
+        ],
+        "target_row": 148
+      },
+      "10": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 148
+      },
+      "11": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 148
+      },
+      "12": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 148
+      }
+    },
+    "147": {
+      "0": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ]
+        ],
+        "target_row": 147
+      },
+      "1": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 147
+      },
+      "2": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ]
+        ],
+        "target_row": 147
+      },
+      "3": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 147
+      },
+      "4": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 147
+      },
+      "5": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 147
+      },
+      "6": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 147
+      },
+      "7": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 147
+      },
+      "8": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 147
+      },
+      "9": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            12
+          ]
+        ],
+        "target_row": 147
+      },
+      "10": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 147
+      },
+      "11": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 147
+      },
+      "12": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 147
+      }
+    },
+    "146": {
+      "0": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ]
+        ],
+        "target_row": 146
+      },
+      "1": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 146
+      },
+      "2": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ]
+        ],
+        "target_row": 146
+      },
+      "3": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 146
+      },
+      "4": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 146
+      },
+      "5": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 146
+      },
+      "6": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 146
+      },
+      "7": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 146
+      },
+      "8": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 146
+      },
+      "9": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            12
+          ]
+        ],
+        "target_row": 146
+      },
+      "10": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 146
+      },
+      "11": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 146
+      },
+      "12": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 146
+      }
+    },
+    "145": {
+      "0": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ]
+        ],
+        "target_row": 145
+      },
+      "1": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 145
+      },
+      "2": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ]
+        ],
+        "target_row": 145
+      },
+      "3": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 145
+      },
+      "4": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 145
+      },
+      "5": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 145
+      },
+      "6": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 145
+      },
+      "7": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 145
+      },
+      "8": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 145
+      },
+      "9": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            12
+          ]
+        ],
+        "target_row": 145
+      },
+      "10": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 145
+      },
+      "11": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 145
+      },
+      "12": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 145
+      }
+    },
+    "144": {
+      "0": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ]
+        ],
+        "target_row": 144
+      },
+      "1": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 144
+      },
+      "2": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            4
+          ]
+        ],
+        "target_row": 144
+      },
+      "3": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 144
+      },
+      "4": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 144
+      },
+      "5": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 144
+      },
+      "6": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 144
+      },
+      "7": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 144
+      },
+      "8": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 144
+      },
+      "9": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            12
+          ]
+        ],
+        "target_row": 144
+      },
+      "10": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 144
+      },
+      "11": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 144
+      },
+      "12": {
+        "moved": true,
+        "land_row": 150,
+        "funding_sells": [
+          [
+            "SELL",
+            "WOOL",
+            10
+          ],
+          [
+            "SELL",
+            "FERTILIZER",
+            1
+          ]
+        ],
+        "target_row": 144
+      }
+    }
+  },
+  "episodes": [
+    {
+      "seed": 1700002,
+      "steps_back": 0,
+      "land_committed": 2,
+      "land_attempts": 2,
+      "first_plot_step": 151,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 155,
+          "committed": 155,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 8,
+          "committed": 8,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 163,
+          "committed": 163,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 33,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 2,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 46,
+          "committed": 46,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_ANIMAL:GOOSE": {
+          "attempts": 3,
+          "committed": 3,
+          "first_step": 242,
+          "first_committed_step": 242
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 113954.0,
+      "identity_exact": true,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "seed": 1700003,
+      "steps_back": 0,
+      "land_committed": 2,
+      "land_attempts": 2,
+      "first_plot_step": 151,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 129,
+          "committed": 129,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 11,
+          "committed": 11,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 167,
+          "committed": 167,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 33,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 2,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 36,
+          "committed": 36,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 115473.0,
+      "identity_exact": true,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "seed": 1700004,
+      "steps_back": 0,
+      "land_committed": 2,
+      "land_attempts": 2,
+      "first_plot_step": 151,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 155,
+          "committed": 155,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 8,
+          "committed": 8,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 163,
+          "committed": 163,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 33,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 2,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 46,
+          "committed": 46,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_ANIMAL:GOOSE": {
+          "attempts": 3,
+          "committed": 3,
+          "first_step": 242,
+          "first_committed_step": 242
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 125425.0,
+      "identity_exact": true,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "seed": 1700002,
+      "steps_back": 1,
+      "target_step": 149,
+      "land_committed": 2,
+      "land_attempts": 2,
+      "first_plot_step": 150,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 155,
+          "committed": 155,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 8,
+          "committed": 7,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 163,
+          "committed": 163,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 32,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 2,
+          "first_step": 150,
+          "first_committed_step": 150
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 46,
+          "committed": 46,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_ANIMAL:GOOSE": {
+          "attempts": 3,
+          "committed": 3,
+          "first_step": 242,
+          "first_committed_step": 242
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 127408.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": 13454.0,
+      "plot_bought_earlier": true,
+      "lost_the_plot": false,
+      "purchases_differ_from_parent": {
+        "BUY_ANIMAL:COW": {
+          "parent": 8,
+          "edit": 7
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "parent": 33,
+          "edit": 32
+        }
+      }
+    },
+    {
+      "seed": 1700003,
+      "steps_back": 1,
+      "target_step": 149,
+      "land_committed": 2,
+      "land_attempts": 2,
+      "first_plot_step": 150,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 129,
+          "committed": 129,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 11,
+          "committed": 10,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 167,
+          "committed": 167,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 32,
+          "committed": 31,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 2,
+          "first_step": 150,
+          "first_committed_step": 150
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 36,
+          "committed": 36,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 101790.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -13683.0,
+      "plot_bought_earlier": true,
+      "lost_the_plot": false,
+      "purchases_differ_from_parent": {
+        "BUY_ANIMAL:SHEEP": {
+          "parent": 11,
+          "edit": 10
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "parent": 33,
+          "edit": 31
+        }
+      }
+    },
+    {
+      "seed": 1700004,
+      "steps_back": 1,
+      "target_step": 149,
+      "land_committed": 2,
+      "land_attempts": 2,
+      "first_plot_step": 150,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 155,
+          "committed": 154,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 8,
+          "committed": 7,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 163,
+          "committed": 163,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 32,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 2,
+          "first_step": 150,
+          "first_committed_step": 150
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 46,
+          "committed": 46,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_ANIMAL:GOOSE": {
+          "attempts": 3,
+          "committed": 3,
+          "first_step": 242,
+          "first_committed_step": 242
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 88984.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -36441.0,
+      "plot_bought_earlier": true,
+      "lost_the_plot": false,
+      "purchases_differ_from_parent": {
+        "BUY_PRODUCT:WHEAT": {
+          "parent": 155,
+          "edit": 154
+        },
+        "BUY_ANIMAL:COW": {
+          "parent": 8,
+          "edit": 7
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "parent": 33,
+          "edit": 32
+        }
+      }
+    },
+    {
+      "seed": 1700002,
+      "steps_back": 2,
+      "target_step": 148,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 155,
+          "committed": 155,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 8,
+          "committed": 8,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 163,
+          "committed": 163,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 33,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 149,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 46,
+          "committed": 46,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_ANIMAL:GOOSE": {
+          "attempts": 3,
+          "committed": 3,
+          "first_step": 242,
+          "first_committed_step": 242
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 67273.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -46681.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        }
+      }
+    },
+    {
+      "seed": 1700003,
+      "steps_back": 2,
+      "target_step": 148,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 128,
+          "committed": 127,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 11,
+          "committed": 10,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 166,
+          "committed": 164,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 30,
+          "committed": 28,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 149,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 36,
+          "committed": 36,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 70555.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -44918.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_PRODUCT:WHEAT": {
+          "parent": 129,
+          "edit": 127
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "parent": 11,
+          "edit": 10
+        },
+        "BUY_SEED:WHEAT": {
+          "parent": 167,
+          "edit": 164
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "parent": 33,
+          "edit": 28
+        },
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        }
+      }
+    },
+    {
+      "seed": 1700004,
+      "steps_back": 2,
+      "target_step": 148,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 155,
+          "committed": 154,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 8,
+          "committed": 8,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 163,
+          "committed": 163,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 33,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 149,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 46,
+          "committed": 45,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_ANIMAL:GOOSE": {
+          "attempts": 3,
+          "committed": 3,
+          "first_step": 242,
+          "first_committed_step": 242
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 55899.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -69526.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_PRODUCT:WHEAT": {
+          "parent": 155,
+          "edit": 154
+        },
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "parent": 46,
+          "edit": 45
+        }
+      }
+    },
+    {
+      "seed": 1700002,
+      "steps_back": 3,
+      "target_step": 147,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 155,
+          "committed": 155,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 8,
+          "committed": 8,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 163,
+          "committed": 163,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 33,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 148,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 46,
+          "committed": 46,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_ANIMAL:GOOSE": {
+          "attempts": 3,
+          "committed": 3,
+          "first_step": 242,
+          "first_committed_step": 242
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 67273.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -46681.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        }
+      }
+    },
+    {
+      "seed": 1700003,
+      "steps_back": 3,
+      "target_step": 147,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 128,
+          "committed": 127,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 11,
+          "committed": 10,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 166,
+          "committed": 164,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 30,
+          "committed": 28,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 148,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 36,
+          "committed": 36,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 70555.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -44918.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_PRODUCT:WHEAT": {
+          "parent": 129,
+          "edit": 127
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "parent": 11,
+          "edit": 10
+        },
+        "BUY_SEED:WHEAT": {
+          "parent": 167,
+          "edit": 164
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "parent": 33,
+          "edit": 28
+        },
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        }
+      }
+    },
+    {
+      "seed": 1700004,
+      "steps_back": 3,
+      "target_step": 147,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 155,
+          "committed": 154,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 8,
+          "committed": 8,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 163,
+          "committed": 163,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 33,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 148,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 46,
+          "committed": 45,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_ANIMAL:GOOSE": {
+          "attempts": 3,
+          "committed": 3,
+          "first_step": 242,
+          "first_committed_step": 242
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 55899.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -69526.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_PRODUCT:WHEAT": {
+          "parent": 155,
+          "edit": 154
+        },
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "parent": 46,
+          "edit": 45
+        }
+      }
+    },
+    {
+      "seed": 1700002,
+      "steps_back": 4,
+      "target_step": 146,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 155,
+          "committed": 155,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 8,
+          "committed": 8,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 163,
+          "committed": 163,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 33,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 147,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 46,
+          "committed": 46,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_ANIMAL:GOOSE": {
+          "attempts": 3,
+          "committed": 3,
+          "first_step": 242,
+          "first_committed_step": 242
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 67273.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -46681.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        }
+      }
+    },
+    {
+      "seed": 1700003,
+      "steps_back": 4,
+      "target_step": 146,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 128,
+          "committed": 127,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 11,
+          "committed": 10,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 166,
+          "committed": 164,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 30,
+          "committed": 28,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 147,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 36,
+          "committed": 36,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 70555.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -44918.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_PRODUCT:WHEAT": {
+          "parent": 129,
+          "edit": 127
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "parent": 11,
+          "edit": 10
+        },
+        "BUY_SEED:WHEAT": {
+          "parent": 167,
+          "edit": 164
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "parent": 33,
+          "edit": 28
+        },
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        }
+      }
+    },
+    {
+      "seed": 1700004,
+      "steps_back": 4,
+      "target_step": 146,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 155,
+          "committed": 154,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 8,
+          "committed": 8,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 163,
+          "committed": 163,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 33,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 147,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 46,
+          "committed": 45,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_ANIMAL:GOOSE": {
+          "attempts": 3,
+          "committed": 3,
+          "first_step": 242,
+          "first_committed_step": 242
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 55899.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -69526.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_PRODUCT:WHEAT": {
+          "parent": 155,
+          "edit": 154
+        },
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "parent": 46,
+          "edit": 45
+        }
+      }
+    },
+    {
+      "seed": 1700002,
+      "steps_back": 5,
+      "target_step": 145,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 155,
+          "committed": 155,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 8,
+          "committed": 8,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 163,
+          "committed": 163,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 33,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 146,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 46,
+          "committed": 46,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_ANIMAL:GOOSE": {
+          "attempts": 3,
+          "committed": 3,
+          "first_step": 242,
+          "first_committed_step": 242
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 67273.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -46681.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        }
+      }
+    },
+    {
+      "seed": 1700003,
+      "steps_back": 5,
+      "target_step": 145,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 128,
+          "committed": 127,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 11,
+          "committed": 10,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 166,
+          "committed": 164,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 30,
+          "committed": 28,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 146,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 36,
+          "committed": 36,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 70555.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -44918.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_PRODUCT:WHEAT": {
+          "parent": 129,
+          "edit": 127
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "parent": 11,
+          "edit": 10
+        },
+        "BUY_SEED:WHEAT": {
+          "parent": 167,
+          "edit": 164
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "parent": 33,
+          "edit": 28
+        },
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        }
+      }
+    },
+    {
+      "seed": 1700004,
+      "steps_back": 5,
+      "target_step": 145,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 155,
+          "committed": 154,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 8,
+          "committed": 8,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 163,
+          "committed": 163,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 33,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 146,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 46,
+          "committed": 45,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_ANIMAL:GOOSE": {
+          "attempts": 3,
+          "committed": 3,
+          "first_step": 242,
+          "first_committed_step": 242
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 55899.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -69526.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_PRODUCT:WHEAT": {
+          "parent": 155,
+          "edit": 154
+        },
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "parent": 46,
+          "edit": 45
+        }
+      }
+    },
+    {
+      "seed": 1700002,
+      "steps_back": 6,
+      "target_step": 144,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 155,
+          "committed": 155,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 8,
+          "committed": 8,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 163,
+          "committed": 163,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 33,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 145,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 46,
+          "committed": 46,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_ANIMAL:GOOSE": {
+          "attempts": 3,
+          "committed": 3,
+          "first_step": 242,
+          "first_committed_step": 242
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 67273.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -46681.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        }
+      }
+    },
+    {
+      "seed": 1700003,
+      "steps_back": 6,
+      "target_step": 144,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 128,
+          "committed": 127,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 11,
+          "committed": 10,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 166,
+          "committed": 164,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 30,
+          "committed": 28,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 145,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 36,
+          "committed": 36,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 70555.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -44918.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_PRODUCT:WHEAT": {
+          "parent": 129,
+          "edit": 127
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "parent": 11,
+          "edit": 10
+        },
+        "BUY_SEED:WHEAT": {
+          "parent": 167,
+          "edit": 164
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "parent": 33,
+          "edit": 28
+        },
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        }
+      }
+    },
+    {
+      "seed": 1700004,
+      "steps_back": 6,
+      "target_step": 144,
+      "land_committed": 1,
+      "land_attempts": 2,
+      "first_plot_step": 266,
+      "purchases": {
+        "BUY_PRODUCT:WHEAT": {
+          "attempts": 155,
+          "committed": 154,
+          "first_step": 1,
+          "first_committed_step": 1
+        },
+        "BUY_ANIMAL:COW": {
+          "attempts": 8,
+          "committed": 8,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_ANIMAL:SHEEP": {
+          "attempts": 6,
+          "committed": 6,
+          "first_step": 2,
+          "first_committed_step": 2
+        },
+        "BUY_SEED:MELON": {
+          "attempts": 12,
+          "committed": 12,
+          "first_step": 7,
+          "first_committed_step": 7
+        },
+        "BUY_SEED:WHEAT": {
+          "attempts": 163,
+          "committed": 163,
+          "first_step": 13,
+          "first_committed_step": 13
+        },
+        "BUY_SEED:STRAWBERRY": {
+          "attempts": 33,
+          "committed": 33,
+          "first_step": 131,
+          "first_committed_step": 131
+        },
+        "BUY_LAND:": {
+          "attempts": 2,
+          "committed": 1,
+          "first_step": 145,
+          "first_committed_step": 266
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "attempts": 46,
+          "committed": 45,
+          "first_step": 151,
+          "first_committed_step": 151
+        },
+        "BUY_ANIMAL:GOOSE": {
+          "attempts": 3,
+          "committed": 3,
+          "first_step": 242,
+          "first_committed_step": 242
+        },
+        "BUY_SEED:CARROT": {
+          "attempts": 31,
+          "committed": 31,
+          "first_step": 591,
+          "first_committed_step": 591
+        }
+      },
+      "terminal_cash": 55899.0,
+      "identity_exact": true,
+      "first_unsolvent_day": null,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "cash_against_parent": -69526.0,
+      "plot_bought_earlier": false,
+      "lost_the_plot": true,
+      "purchases_differ_from_parent": {
+        "BUY_PRODUCT:WHEAT": {
+          "parent": 155,
+          "edit": 154
+        },
+        "BUY_LAND:": {
+          "parent": 2,
+          "edit": 1
+        },
+        "BUY_PRODUCT:FERTILIZER": {
+          "parent": 46,
+          "edit": 45
+        }
+      }
+    }
+  ],
+  "earlier_plot_bought": [
+    1
+  ],
+  "cash_when_earlier": {
+    "1": -36441.0
+  }
+}
