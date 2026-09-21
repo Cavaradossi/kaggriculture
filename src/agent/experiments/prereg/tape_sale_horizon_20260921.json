@@ -1,0 +1,47 @@
+{
+ "card_id": "CARD-TAPE-SALE-HORIZON-20260921",
+ "card_number": 37,
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": false,
+ "distance_to_upload": "a pass would still need the EVAL-01 closed-loop gate and an operator slot decision; nothing here authorises an upload",
+ "registered_at": "2026-09-21T14:47:00+00:00",
+ "branch": "exp/win/tape-sale-horizon",
+ "question": "The shipped entry only ever looks one turn ahead of its own tape when it pulls a planned sale forward. Community reservation layers use horizons of 24 to 40 turns. Does reading further into our own tape raise paired terminal cash, and how much room does the longer window actually contain?",
+ "why_not_already_priced": "Card 23 fitted an emission layer whose forward window was one to two turns; cards 31/33/34 priced sell-fronting variants on three parents within one turn; card 36 priced placement inside a single turn. No card has ever varied the horizon over which our own tape's future sell intent is read. The community's strongest packs (RACE horizon 40 / margin 12, and the V45 advance/front-load overlay at horizon 24) all claim the value is in the longer window, which is exactly the parameter we never moved.",
+ "decision_process": {
+  "agent": "a horizon-parameterised replacement of advance_sales and subtract_advanced_sales compiled into a patched copy of the shipped entry",
+  "environment": "pinned kaggle_environments 1.32.7 kaggriculture, 720 turns, two players",
+  "observation": "own farm, own private shed and inventories, public prices and market inventory, town unlocked shops - no opponent actions",
+  "action": "append a SELL for an item the tape plans to sell within the next L turns, subject to the existing abstain guard, the WHEAT and FERTILIZER exclusions, the already-selling exclusion, the shed projection and the ten-order cap",
+  "reward_return": "terminal cash, gamma=1, evaluated only as a paired difference against the unmodified parent on the same seed and mirrored seat",
+  "policy_arms": "L in {1, 2, 4, 24, 40}; L=1 is the shipped behaviour and doubles as the identity control",
+  "state_bookkeeping": "advanced sales become a map keyed by the due step so several horizons can be outstanding at once; this is the only permitted state change",
+  "transition_termination": "engine steps; termination at step 718 with the shipped liquidation",
+  "exploration": "none - the engine is deterministic and arms are enumerated, not learned",
+  "algorithm_hyperparameters": "no fitting; the arms differ only in the forward window length"
+ },
+ "single_behaviour_change": "the forward window L used to decide an early sale; quantities, price gates, exclusions and worker verbs stay as shipped",
+ "promotion_control": "the unmodified shipped entry on identical seeds and seats, cached per episode",
+ "examiners": "pipe16 (827ddf29) and V53 (20fe549d), fixed in advance because the tier round-robin measured a non-transitive triangle rather than a strength order",
+ "seeds": "G0 1650600-1650603; G1 room census 1650604-1650611; G2 screen 1650612-1650627; G3 confirmation 1650628-1650659 (mission_chain_seed_walk.py 1650600 1650663 -> band_clean true, 1545 files)",
+ "gates": {
+  "G0_identity": "the L=1 re-implementation must issue a byte-identical 720-step action stream to the verbatim control on 4 clusters both seats, with zero errors and the release seed-0 canary unchanged; two failures = TOOLING stop",
+  "G1_room_and_ceiling": "before any arm is scored, a census run over 8 clusters records per game how many turns a longer window would fire on and the engine-priced advantage of each such pull measured against the price actually realised at the tape's planned turn; the summed per-game ceiling must exceed +2,000 or the card closes as DECIDED_SALE_HORIZON_NO_ROOM with zero screen games",
+  "G2_screen": "16 fresh clusters, mirrored seats, both examiners: mean paired gain >= +2,000, one-sided 95% lower bound > 0, >= 11/16 positive clusters on each examiner, zero crash and zero illegal step",
+  "G3_confirmation": "32 fresh clusters on the single best L only, same lines on both examiners; only confirmation is promotion-relevant"
+ },
+ "stop_conditions": [
+  "0 TOOLING: G0 fails twice",
+  "1 NO_ROOM: G1 ceiling below +2,000 per game",
+  "2 NO_GAIN: G2 misses any line",
+  "3 CONTRADICTED: passes one examiner and fails the other - report as measured non-transitivity, no promotion, and no follow-up card chosen from the passing examiner alone",
+  "4 BUDGET: more than 500 engine games"
+ ],
+ "hypothesis_prior": "low. Every sibling measurement landed at or below hundreds of cash: card 23 emission layer +21.2, card 31 sell fronting +0.08%/-0.54%, card 33 N2 +181, card 34 P2 -7 and -2,372, card 36 best placement +82. Card 36 also found that the shipped interleaving is fragile - mis-placing costs 30 to 40 times what the best tweak gains - which argues the tape's sell schedule is already near a local optimum. This card exists because the horizon is the one parameter in that family we never moved, and because the community claims it.",
+ "budget": "G0 16 games, G1 32 (census plus control), G2 3 arms x 16 clusters x 2 seats x 2 examiners = 192 plus 64 cached control games, G3 128: about 300 games typical, 500 hard cap, run in chunks under ten minutes with per-episode caching",
+ "deliverables": "this prereg, tools/tape_sale_horizon_overlay.py, tools/tape_sale_horizon_screen.py, tests/t0_contract/test_tape_sale_horizon.py, src/agent/experiments/results/tape_sale_horizon_20260921/ with g0/g1_room/g2_gain/g3_gain and decision.json",
+ "attribution": "the tape and the entry are the licensed public shop-router-0909 lineage; the horizon parameterisation and its bookkeeping are self-research; a measured increment is parent plus self-researched delta, never an OSS repackage",
+ "status": "PLAN_READY",
+ "decision": null,
+ "decision_ref": null
+}
