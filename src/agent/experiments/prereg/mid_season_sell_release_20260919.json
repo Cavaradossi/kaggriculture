@@ -1,0 +1,166 @@
+{
+ "card_id": "CARD-MID-SEASON-SELL-RELEASE-20260919",
+ "title": "Price-conditioned sell release in the largest measured pool of the season",
+ "branch": "exp/win/mid-season-sell-release",
+ "preregistered_at_utc": "2026-09-18T17:12:12Z",
+ "class": "PRODUCTION_CANDIDATE",
+ "status": "DECIDED_REJECT_STAGE0_NO_MEASURABLE_GAIN",
+ "submission_capable": true,
+ "distance_to_upload": "Stage 0 executable schedule gate, Stage P train and validation non-inferiority, Stage S holdout improvement, direct promotion-control head to head, release verification, and a fresh latest-two safety audit",
+ "problem_ids": [
+  "MARKET-01",
+  "VALUE-01",
+  "EVAL-01",
+  "POLICY-01",
+  "MECH-01"
+ ],
+ "why_this_target_and_not_another": {
+  "portfolio_position": "three consecutive non-production cards have now closed the cheap axes by measurement. This card is the funded production candidate, not a fourth probe.",
+  "largest_measured_pool": "exact engine-recorded fills put the sell-timing headroom at 12.13 percent of final cash median in steps 432-576, up to 16.26 percent, versus 3.38 percent in the terminal window. See src/agent/experiments/results/sell_timing_ceiling_20260919/realised_fills_exact.json on branch exp/win/oracle-ceiling-probe.",
+  "why_not_a_knob": "112 engine-executed coarse whole-window reschedules of the parent's sells captured none of that headroom: zero of 112 improved final cash, and collapses cost up to -34 percent. So the opportunity is real but is not reachable by shifting a schedule wholesale. It requires a rule that conditions on price relative to current market inventory, which is exactly a deployable selector rather than a constant.",
+  "detection_feasibility": "a pool of this size only has to be partially captured to clear the floor. Taking even one sixth of 12.13 percent is 2.0 percent of cash, which is resolvable at roughly 74 seed clusters; Stage 0 therefore tests realizability cheaply before any promotion seed is spent."
+ },
+ "observation": [
+  "the parent sells a fixed quantity of each product at tape-driven steps, ignoring where the price sits inside the day",
+  "prices are driven by a shared inventory that both players move, and town demand arrives in pulses every four steps, so the same unit can realise very different prices depending on when it is released",
+  "exact fill records show the parent's realised mean price sits well below the best price available inside the same window for the products that dominate its revenue, namely wool at 143 mean against a higher window maximum and milk at 103",
+  "revenue concentration is measurable: wool 24.6 percent, strawberry 21.2 percent, milk 16.1 percent of all sell cash, so a rule that only touches the top products moves a material share of income"
+ ],
+ "assumption": "holding a bounded quantity of an already-produced unit for a short, checked interval and releasing it when the quoted price is high relative to the interval's own history raises realised cash without changing what is produced, when it is produced, or how the season ends.",
+ "falsifiable_prediction": "inside steps 432-576, replacing only the released quantity of the three highest-revenue products with a price-conditioned release rule raises final cash by at least 2.0 percent of the parent's mean cash in at least half of the Stage 0 cells, with zero non-DONE results and zero terminal leak, against live heterogeneous examiners. If Stage 0 fails, the window is not reachable by this rule family and the card stops without reading any promotion seed.",
+ "unique_change": "for at most three named products, the quantity placed in a SELL order at a step inside the pinned window may be reduced below the parent's tape quantity, with the withheld stock released on a later in-window step. Nothing else changes: no planting, watering, harvesting, building, feeding, hiring, land purchase, movement, order for any other product, out-of-window behaviour, and the parent's terminal liquidation path is untouched. The parent's own schedule is the zero candidate and the fallback.",
+ "algorithm": {
+  "window": "steps 432 to 576 inclusive, pinned before any run and not re-tuned afterwards",
+  "eligible_products": "the three products with the largest measured sell-cash share on the frozen parent, fixed from the recorded exact-fill evidence rather than chosen at run time",
+  "observable_inputs": [
+   "own shed quantity per product",
+   "own carried inventory and unit positions, used only for capacity safety",
+   "current quoted public prices for all products",
+   "current public market inventory per product",
+   "remaining turns until the window closes and until season end"
+  ],
+  "forbidden_inputs": [
+   "hidden episode seed or episode identifier",
+   "opponent private inventory, hidden state, or any future shop or price value",
+   "outcomes of any episode used for selection",
+   "any online search, fitting, network access, file access, or unbounded scan"
+  ],
+  "release_rule": "hold at most a capped fraction of one step's sellable quantity for a product; release the withheld quantity on the earliest later step whose quoted price is at or above a threshold defined against the running maximum quoted price for that product inside the window so far; if the shed is within one step of its capacity, or the window is within a capped number of steps of closing, release everything at once. The threshold and caps are frozen constants, declared before the run, never tuned on a seed that later feeds any gate.",
+  "safety": "withheld quantity is bounded by a cap, by remaining window steps, and by shed headroom, so no unit can survive the window unsold. The rule is a no-op whenever the parent already sells at or above the threshold, and it never sells a quantity the engine would reject as absent stock."
+ },
+ "controls_and_examiners": {
+  "frozen_parent": {
+   "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+   "submission_id": 56280528,
+   "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+   "role": "frozen parent, mechanism control, and the operator-designated hard promotion control from docs/STRATEGY.md section 4.2"
+  },
+  "promotion_control": "immediately before the promotion head to head, re-query latest-two with the repository Kaggle wrapper. The repaired Pipe7 package is mandatory, and any stronger or distinct recoverable in-slot package found at that moment is an additional mandatory direct control. The current in-slot stronger package by recorded head to head is the isolated V46 lineage, submission 56289850, source sha256 735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6.",
+  "mechanism_control": "the frozen parent alone, for attribution of this rule only. It never substitutes for the promotion control.",
+  "heterogeneous_examiners": [
+   "tests/fixtures/submissions/tschinkel/main.py sha256 e83be8fa5291f5d42600aba5ae3739ff75d3a0ea856530aa9cae094e177b997e",
+   "isolated V46 capture sha256 735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "one further live examiner that verifies against its registered hash at run time. The oss-two-coins, oss-shop-router-0909 and king-buy30-sell25 shelf rows currently register hashes that do not match their own files, so a row may be used only after it verifies."
+  ],
+  "examiner_rules": [
+   "King-family variants may not be used to authorise upload, per docs/PROBLEM_MAP.md EVAL-01",
+   "mirror or same-family head to head may discover a candidate but never ranks members, because identical policies produce exactly tied cash",
+   "self-play is excluded from every gate statistic",
+   "candidate and control runs use PYTHONHASHSEED pinned before the child starts and reload-on-reset isolation, since these packages are non-deterministic across processes otherwise"
+  ]
+ },
+ "data": {
+  "design_seeds_already_read": "6340-6355 by the ceiling card and 6356-6359 for design-time parent economics. Neither set may be reused for any gate.",
+  "stage_0_executable": {
+   "lo": 6372,
+   "hi": 6379,
+   "sealed_unread": true
+  },
+  "stage_p_train": {
+   "lo": 6380,
+   "hi": 6387,
+   "sealed_unread": true
+  },
+  "stage_p_validation": {
+   "lo": 6388,
+   "hi": 6395,
+   "sealed_unread": true
+  },
+  "stage_s_holdout": {
+   "lo": 6396,
+   "hi": 6403,
+   "sealed_unread": true
+  },
+  "promotion_h2h": {
+   "lo": 6404,
+   "hi": 6419,
+   "sealed_unread": true
+  },
+  "held_unused": {
+   "lo": 6360,
+   "hi": 6371
+  },
+  "seats": "both, treated as one cluster per seed rather than two independent samples",
+  "split_rules": "Stage 0 may inspect trigger behaviour, realised cash delta, capacity events and runtime, and selects only the frozen rule constants declared above. No seed read at Stage 0 may reappear in Stage P, S or promotion. Thresholds are never re-cut after seeing a gate result."
+ },
+ "metrics": [
+  "trigger rate: in-window steps where the rule withheld anything, and share of cells with any trigger",
+  "withheld units, released units, and units still held when the window closes, which must be zero",
+  "realised mean price per product against the parent's, from engine-recorded fills rather than shed differencing",
+  "paired final-cash difference against the frozen parent, per seed cluster",
+  "paired win-draw-loss per seed cluster with its Wilson lower bound, reported per examiner and never pooled alone",
+  "mean paired margin and worst-decile margin, as risk rather than as the gate",
+  "per-step and per-episode runtime, and count of silent no-op actions after the rule fires",
+  "zero crash, zero illegal action, zero timeout, zero non-DONE result"
+ ],
+ "gates": {
+  "stage_0_executable": "four seeds, both seats, three live examiners, 24 cells. Every cell must be DONE and DONE with zero terminal leak, at least one trigger must occur per cell, and mean paired cash gain must be at least 2.0 percent of parent cash. Failure means the rule family cannot reach the measured headroom: record the decision, keep the instrument, and stop without reading any promotion seed.",
+  "stage_p_train": "candidate must differ from the parent under the fixed probe and must be non-inferior, not merely not-significantly-worse. Requires paired win-draw-loss score at least 0.5 overall and for every individual examiner, mean paired margin not negative, and zero hard failures. Eight seeds, both seats, at least three examiners.",
+  "stage_p_validation": "repeat the identical frozen gate on eight unread validation seeds. Any failure stops the card.",
+  "stage_s_holdout": "eight unread seeds must show strict improvement, not non-inferiority, with no examiner stratum collapsing to a loss pattern, and no protected situation degrading.",
+  "promotion_h2h": "sixteen seeds, both seats, direct head to head against the repaired Pipe7 package and against every other mandatory in-slot control found by a fresh query. A result that is not a strict paired win pattern stops the upload.",
+  "release": "the full repository release contract, plus the fail-closed submission guard on the canonical package hash and a fixed-probe behaviour fingerprint, plus a fresh latest-two and quota check immediately before any upload."
+ },
+ "budgets": {
+  "stage_0": "24 cells x 2 packages per comparison, roughly 96 games, about 8 minutes at four workers",
+  "stage_p_train": "8 seeds x 2 seats x 3 examiners x 2 packages, 96 games",
+  "stage_p_validation": "96 games",
+  "stage_s_holdout": "96 games",
+  "promotion_h2h": "16 seeds x 2 seats per mandatory control",
+  "wall_clock_rule": "each batch is priced first from the measured 4 to 6 seconds per game and stopped if it exceeds its estimate by half",
+  "online": "no network, credential, file write, fitting, or dev-only environment dependency in submitted code, and the candidate must stay inside the measured budget with a schema-valid fallback"
+ },
+ "stop_conditions": [
+  "stage 0 shows no trigger, any terminal leak, or mean gain below the measurable floor",
+  "any shared-price dependency that needs hidden information, or any dependence on seed or episode identity",
+  "Stage P train or validation non-inferiority failure",
+  "Stage S strict improvement failure, or a protected situation that degrades",
+  "promotion control, runtime, package, latest-two, recoverability or submission guard failure",
+  "any source hash mismatch against the registry for the parent, a control, or an examiner"
+ ],
+ "deliverables": [
+  "a candidate wrapper around the frozen parent with an explicit parent fallback",
+  "an offline exact-fill recorder so price claims are never inferred from shed differences again",
+  "focused contract tests for the window, the capacity guards, the no-op path, and the terminal-leak guarantee",
+  "Stage 0, P and S result artefacts with realised prices and trigger telemetry",
+  "a decision recorded on this card, and docs/SUBMISSIONS.md touched only if an upload actually happens"
+ ],
+ "explicit_non_goals": [
+  "no re-tuning of the released thresholds after any gate result is seen",
+  "no promotion, acceptance or medal claim from Stage 0 alone, which is a realizability gate",
+  "no production default change while any gate is unmet",
+  "no new tape generation in this card; if this rule family fails, the generator question returns as a separate card"
+ ],
+ "known_limitations": [
+  "the headroom figure is measured against a single live examiner set and one parent, so it may not carry to a different field mix",
+  "the rule treats the opponent's future sells as fixed, and a reactive opponent that dumps into the same interval can erase the gain, which is why the gate is live paired cash and not a price statistic",
+  "withholding stock raises shed occupancy, so the capacity guard is load-bearing and must be tested for the overflow case that measurement shows really occurs"
+ ],
+ "decision": {
+  "status": "DECIDED_REJECT_STAGE0_NO_MEASURABLE_GAIN",
+  "mean_gain_pct": -0.096,
+  "floor_pct": 2.0,
+  "promotion_seeds_read": false,
+  "next": "stop; mix and volume axis returns to portfolio synthesis as a separate card"
+ }
+}
