@@ -8,6 +8,7 @@ default; v1/v2 remain available for explicit compatibility checks.
 import argparse
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,6 +23,16 @@ from tools.package import (canonical_content_sha256,  # noqa: E402
 
 DEFAULT_REGISTRY = os.path.join(ROOT, "replay_catalog", "submission_artifacts.json")
 ROLES = ("challenger", "incumbent_restore")
+
+# fingerprint_v1: pinned env 1.32.7, seats [candidate, "pass"], seeds 424242 and
+# 777001, sha256 over the sorted-key both-seat action stream, hex16 per seed.
+# Fingerprints recorded under older ad-hoc probes (bare hex without the prefix)
+# are not comparable with v1 digests and never authorize a dedup block.
+FINGERPRINT_V1 = re.compile(r"\Afingerprint_v1:[0-9a-f]{16}:[0-9a-f]{16}\Z")
+
+
+def _is_fingerprint_v1(value):
+    return bool(value) and FINGERPRINT_V1.match(value) is not None
 
 
 def _blocked(reason, **facts):
@@ -54,12 +65,21 @@ def submission_plan(limits, role, artifact_id, canonical_sha256,
                 (canonical_sha256_v1 is not None
                  and a.get("canonical_sha256_v1") == canonical_sha256_v1))]
     same_behavior = [a for a in known_artifacts
-                     if behavior_fingerprint
+                     if _is_fingerprint_v1(behavior_fingerprint)
+                     and _is_fingerprint_v1(a.get("behavior_fingerprint"))
                      and a.get("behavior_fingerprint") == behavior_fingerprint]
+    blind_spots = [a.get("artifact_id") for a in known_artifacts
+                   if a.get("behavior_fingerprint")
+                   and not _is_fingerprint_v1(a.get("behavior_fingerprint"))]
 
     if role == "challenger":
         if not behavior_fingerprint:
             return _blocked("challenger requires a fixed-probe behavior fingerprint")
+        if not _is_fingerprint_v1(behavior_fingerprint):
+            return _blocked(
+                "challenger fingerprint is not fingerprint_v1 grammar "
+                "(fingerprint_v1:<16hex>:<16hex>); string equality across probe "
+                "definitions certifies nothing")
         if exact:
             return _blocked("exact package was already submitted",
                             duplicate_artifact_ids=[a.get("artifact_id") for a in exact])
@@ -71,6 +91,7 @@ def submission_plan(limits, role, artifact_id, canonical_sha256,
             "reason": "new challenger package and behavior fingerprint",
             "role": role,
             "artifact_id": artifact_id,
+            "behavior_dedup_blind_spot_artifact_ids": blind_spots,
         }
 
     # Restore is an exception to duplicate rejection, never a standing upload order.
