@@ -1,0 +1,27 @@
+{
+  "card": "CARD-PPO-FROM-BC-TAPE-EXECUTOR-20260921",
+  "prereg": "src/agent/experiments/prereg/ppo_from_bc_executor_20260921.json",
+  "at": "2026-09-20T19:56:22+00:00",
+  "level": "p0",
+  "report": {
+    "checks": [
+      {
+        "seed": 1070032,
+        "card24_t0_cash": 916.0,
+        "ppo_runner_replay_cash": 916.0,
+        "within_2_percent": true
+      },
+      {
+        "seed": 1070033,
+        "card24_t0_cash": 1706.5,
+        "ppo_runner_replay_cash": 1706.5,
+        "within_2_percent": true
+      }
+    ],
+    "funding_lines_passed": true,
+    "candidate_mean_cash": 1311.2,
+    "control_mean_cash": 105610.2,
+    "episodes": 8
+  },
+  "multiprocessing_note": "spawn pool; workers sized to free RAM by the driver command; gate and checkpoint playthroughs use map_episodes (dedicated 6-worker pool plus one harness-error retry)"
+}
