@@ -1,0 +1,314 @@
+{
+ "captured_at": "2026-09-21T12:34:23.766613+00:00",
+ "source": "python tools/oss_reproduce_fingerprint.py --seats 1 --workers 5 (emit-only rerun)",
+ "kind": "behavioural de-duplication of reproduced open-source agents",
+ "method": "identical 720-step issued action stream in the same world (same seed, same opponent) proves identical play; an identical terminal cash pair with a different stream proves identical effect only. File sha256 is deliberately not used as the equivalence test.",
+ "reference_rows": {
+  "pipe16-self-play": "main 1b07211015e7",
+  "our-git-entry": "main 2a3df26445af"
+ },
+ "identical_play_groups": [
+  [
+   "0178d2945804",
+   "48eb7535e9f6",
+   "9b6ca560acda",
+   "d659d5813157",
+   "e8813b3720e1"
+  ],
+  [
+   "08afd8d9d5ef",
+   "13a983a78b7b"
+  ],
+  [
+   "17b8413e838d",
+   "4f3ca95dd12d"
+  ],
+  [
+   "3b1cb91feb45",
+   "ce9b6b5caa98"
+  ],
+  [
+   "72f9c0b2a850",
+   "cd54eaf11241"
+  ],
+  [
+   "7a0fda1d5203",
+   "cb511b00bf3d"
+  ],
+  [
+   "8899270239d0",
+   "a52d4c4bf3f6"
+  ],
+  [
+   "ce5ea20e8067",
+   "ed06b1fe758b"
+  ],
+  [
+   "254eba4713f0",
+   "613245d98c50",
+   "a44235908334",
+   "main"
+  ]
+ ],
+ "identical_effect_groups": [
+  [
+   "0178d2945804",
+   "48eb7535e9f6",
+   "9b6ca560acda",
+   "d659d5813157",
+   "e8813b3720e1"
+  ],
+  [
+   "08afd8d9d5ef",
+   "13a983a78b7b",
+   "f7bace97fed3"
+  ],
+  [
+   "17b8413e838d",
+   "4f3ca95dd12d"
+  ],
+  [
+   "3b1cb91feb45",
+   "ce9b6b5caa98"
+  ],
+  [
+   "72f9c0b2a850",
+   "cd54eaf11241"
+  ],
+  [
+   "7a0fda1d5203",
+   "cb511b00bf3d"
+  ],
+  [
+   "8899270239d0",
+   "a52d4c4bf3f6"
+  ],
+  [
+   "ce5ea20e8067",
+   "ed06b1fe758b"
+  ],
+  [
+   "254eba4713f0",
+   "37128151d939",
+   "613245d98c50",
+   "a44235908334",
+   "main"
+  ]
+ ],
+ "shared_embedded_blobs": {
+  "0516696da984": [
+   "072bb2ca7332",
+   "08afd8d9d5ef",
+   "13a983a78b7b",
+   "151061d50b3c",
+   "17b8413e838d",
+   "254eba4713f0",
+   "2d579f59a494",
+   "37128151d939",
+   "3a49727f9b57",
+   "3a6f9948ab10",
+   "3eff5d86576f",
+   "44eac6e5aa70",
+   "4f3ca95dd12d",
+   "613245d98c50",
+   "6f11989b9f94",
+   "72f9c0b2a850",
+   "77d1a9f56e46",
+   "788aa0492805",
+   "8899270239d0",
+   "a44235908334",
+   "a52d4c4bf3f6",
+   "ablate_no_open_no_sq",
+   "c983bad36ed7",
+   "cd54eaf11241",
+   "ce5ea20e8067",
+   "e1c988dccf2c",
+   "e4dd123ef40a",
+   "eb6cc6b1751c",
+   "ed06b1fe758b",
+   "edea55ab3995",
+   "f7bace97fed3"
+  ],
+  "54fe156ea720": [
+   "0178d2945804",
+   "072bb2ca7332",
+   "17b8413e838d",
+   "254eba4713f0",
+   "37128151d939",
+   "3a6f9948ab10",
+   "48eb7535e9f6",
+   "4f3ca95dd12d",
+   "613245d98c50",
+   "72f9c0b2a850",
+   "76995191c6e6",
+   "77d1a9f56e46",
+   "788aa0492805",
+   "8899270239d0",
+   "8a0984af195c",
+   "a44235908334",
+   "a52d4c4bf3f6",
+   "ablate_no_open_no_sq",
+   "cd54eaf11241",
+   "d659d5813157",
+   "e4dd123ef40a",
+   "e8813b3720e1",
+   "eb6cc6b1751c",
+   "edea55ab3995"
+  ],
+  "5df1c8469900": [
+   "08afd8d9d5ef",
+   "13a983a78b7b",
+   "151061d50b3c",
+   "2d579f59a494",
+   "3a49727f9b57",
+   "3eff5d86576f",
+   "44eac6e5aa70",
+   "6f11989b9f94",
+   "c983bad36ed7",
+   "ce5ea20e8067",
+   "e1c988dccf2c",
+   "ed06b1fe758b",
+   "f7bace97fed3"
+  ],
+  "ae45d4e22a7f": [
+   "0178d2945804",
+   "48eb7535e9f6",
+   "76995191c6e6",
+   "8a0984af195c",
+   "9b6ca560acda",
+   "d659d5813157",
+   "e8813b3720e1"
+  ],
+  "c03e8c5cd104": [
+   "0178d2945804",
+   "072bb2ca7332",
+   "08afd8d9d5ef",
+   "13a983a78b7b",
+   "151061d50b3c",
+   "17b8413e838d",
+   "254eba4713f0",
+   "2d579f59a494",
+   "37128151d939",
+   "3a49727f9b57",
+   "3a6f9948ab10",
+   "3eff5d86576f",
+   "44eac6e5aa70",
+   "48eb7535e9f6",
+   "4f3ca95dd12d",
+   "613245d98c50",
+   "6f11989b9f94",
+   "72f9c0b2a850",
+   "76995191c6e6",
+   "77d1a9f56e46",
+   "788aa0492805",
+   "8899270239d0",
+   "8a0984af195c",
+   "9b6ca560acda",
+   "a44235908334",
+   "a52d4c4bf3f6",
+   "ablate_no_open_no_sq",
+   "c983bad36ed7",
+   "cd54eaf11241",
+   "ce5ea20e8067",
+   "d659d5813157",
+   "e1c988dccf2c",
+   "e4dd123ef40a",
+   "e8813b3720e1",
+   "eb6cc6b1751c",
+   "ed06b1fe758b",
+   "edea55ab3995",
+   "f7bace97fed3"
+  ],
+  "c51facaac9f0": [
+   "3b1cb91feb45",
+   "ce9b6b5caa98"
+  ],
+  "c763cf363e56": [
+   "17b8413e838d",
+   "4f3ca95dd12d",
+   "788aa0492805",
+   "e4dd123ef40a"
+  ],
+  "ed12793156bf": [
+   "0178d2945804",
+   "48eb7535e9f6",
+   "76995191c6e6",
+   "8a0984af195c",
+   "9b6ca560acda",
+   "d659d5813157",
+   "e8813b3720e1"
+  ],
+  "ff342367af67": [
+   "254eba4713f0",
+   "37128151d939",
+   "613245d98c50",
+   "77d1a9f56e46",
+   "8899270239d0",
+   "a44235908334",
+   "a52d4c4bf3f6"
+  ]
+ },
+ "embedded_blob_counts": {
+  "00249415a5f8": 0,
+  "0178d2945804": 4,
+  "072bb2ca7332": 3,
+  "07e39f3d8500": 1,
+  "08afd8d9d5ef": 3,
+  "10f4982e85c0": 1,
+  "13a983a78b7b": 3,
+  "151061d50b3c": 3,
+  "17b8413e838d": 4,
+  "254eba4713f0": 4,
+  "2d579f59a494": 3,
+  "37128151d939": 4,
+  "3a49727f9b57": 3,
+  "3a6f9948ab10": 3,
+  "3b1cb91feb45": 1,
+  "3eff5d86576f": 3,
+  "44eac6e5aa70": 3,
+  "44ec8cf2d0f4": 0,
+  "48eb7535e9f6": 4,
+  "4f3ca95dd12d": 4,
+  "51e95337f5b1": 12,
+  "54612108800f": 1,
+  "613245d98c50": 4,
+  "6f11989b9f94": 3,
+  "70c9f84309a3": 0,
+  "72f9c0b2a850": 3,
+  "76995191c6e6": 4,
+  "77d1a9f56e46": 4,
+  "788aa0492805": 4,
+  "7a0fda1d5203": 0,
+  "83897dd5df6e": 0,
+  "8899270239d0": 4,
+  "8a0984af195c": 4,
+  "9b6ca560acda": 3,
+  "a44235908334": 4,
+  "a52d4c4bf3f6": 4,
+  "a5a9ac1cc6e7": 2,
+  "ablate_no_open_no_sq": 3,
+  "c92d3346dee9": 1,
+  "c983bad36ed7": 3,
+  "cb511b00bf3d": 0,
+  "cd54eaf11241": 3,
+  "ce5ea20e8067": 3,
+  "ce9b6b5caa98": 1,
+  "d047bdc97925": 0,
+  "d659d5813157": 4,
+  "d93baf1ffb6d": 2,
+  "dd7147aaa732": 0,
+  "e1c988dccf2c": 3,
+  "e4dd123ef40a": 4,
+  "e8813b3720e1": 4,
+  "eb6cc6b1751c": 3,
+  "ed06b1fe758b": 3,
+  "edea55ab3995": 3,
+  "eff2b7d671e3": 0,
+  "f7bace97fed3": 3
+ },
+ "seeds": [
+  1650300,
+  1650301
+ ],
+ "examiner": "pipe16"
+}
