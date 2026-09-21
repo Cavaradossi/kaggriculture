@@ -27,7 +27,10 @@ sys.path.insert(0, os.path.join(HERE, "fastsim"))
 import fastsim_search as fs
 import fastsim_gate as fg
 
-EXAMINER = os.path.join(ROOT, "tests", "fixtures", "submissions", "tschinkel", "main.py")
+EXAMINERS = {"tschinkel": os.path.join(ROOT, "tests", "fixtures", "submissions",
+                                       "tschinkel", "main.py"),
+             "pipe16": r"D:\project\kaggriculture\.research\community_chassis_20260921"
+                       r"\pipe16\main.py"}
 WORKDIR = os.path.join(ROOT, "src", "agent", "experiments", "results",
                        "fastsim_rollout_search_20260921")
 SEEDS = list(range(1200200, 1200216))
@@ -52,7 +55,7 @@ def streams_for(seed):
 
 
 def play(job):
-    seed, our_seat, arm = job
+    seed, our_seat, arm, examiner_path = job
     from kaggle_environments import make
     from tools.isolated_file_agent import IsolatedFileAgent
     stream = streams_for(seed)[arm]
@@ -65,7 +68,7 @@ def play(job):
     note = ""
     our_cash = opp_cash = 0.0
     try:
-        with IsolatedFileAgent(EXAMINER, reload_on_reset=True) as examiner:
+        with IsolatedFileAgent(examiner_path, reload_on_reset=True) as examiner:
             env = make("kaggriculture", configuration={"seed": int(seed)})
             players = [ours, examiner] if our_seat == 0 else [examiner, ours]
             env.run(players)
@@ -83,7 +86,15 @@ def play(job):
 
 def main():
     os.environ["PYTHONHASHSEED"] = "0"
-    jobs = [(s, seat, arm) for s in SEEDS for seat in (0, 1) for arm in ("cand", "base")]
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--examiner", default="tschinkel", choices=sorted(EXAMINERS))
+    parser.add_argument("--band", type=int, nargs=2, default=[1200200, 1200215])
+    parser.add_argument("--out", default="g2_screen.json")
+    args = parser.parse_args()
+    seeds = list(range(args.band[0], args.band[1] + 1))
+    jobs = [(s, seat, arm, EXAMINERS[args.examiner])
+            for s in seeds for seat in (0, 1) for arm in ("cand", "base")]
     results = []
     started = time.time()
     with ProcessPoolExecutor(max_workers=6, mp_context=multiprocessing.get_context("spawn")) as pool:
@@ -96,7 +107,7 @@ def main():
     for row in results:
         per[(row["seed"], row["arm"])][row["seat"]] = row["margin"]
     deltas, cand_m, base_m = [], [], []
-    for s in SEEDS:
+    for s in seeds:
         c = sum(per[(s, "cand")].values()) / 2
         b = sum(per[(s, "base")].values()) / 2
         cand_m.append(c)
@@ -108,8 +119,9 @@ def main():
     se = sd / n ** 0.5
     payload = {
         "kind": "g2_live_screen_card30",
+        "examiner": args.examiner,
         "captured_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "seeds": SEEDS, "games": len(results),
+        "seeds": seeds, "games": len(results),
         "crash_count": sum(1 for r in results if r["crash"]),
         "crashes": [r for r in results if r["crash"]][:4],
         "candidate_margin_vs_tschinkel": {"mean": round(sum(cand_m) / n, 1)},
@@ -121,7 +133,7 @@ def main():
         "per_cluster_delta": [round(d, 1) for d in deltas],
         "gates_registered": "pass = LB>0 and >=12/16 positive",
         "seconds_total": round(time.time() - started, 1)}
-    out = os.path.join(WORKDIR, "g2_screen.json")
+    out = os.path.join(WORKDIR, args.out)
     json.dump(payload, open(out, "w", encoding="utf-8"), indent=1)
     print("wrote", out)
     print(json.dumps(payload["delta_candidate_minus_control"]))
