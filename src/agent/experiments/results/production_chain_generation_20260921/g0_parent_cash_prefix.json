@@ -1,0 +1,814 @@
+{
+  "kind": "parent_cash_prefix_audit",
+  "card_id": "CARD-PRODUCTION-CHAIN-GENERATION-20260921",
+  "gate": "G0 instrument identity. The parent's unchanged season, no candidate and no intervention",
+  "captured_at": "2026-09-21T18:13:15.157299+00:00",
+  "source": "python tools/cash_prefix_audit.py --seeds 1700000 1700001 --opponent tests\\fixtures\\opponents\\king-buy30-sell25\\main.py",
+  "entry_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+  "tape_sha256": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+  "tape_hash_note": "hashed bytes are the working copy this run parsed. With core.autocrlf on Windows that copy is CRLF and differs from the committed blob, so compare against the packaged bytes, not git cat-file output, before calling a mismatch a drift",
+  "episodes": [
+    {
+      "seed": 1700000,
+      "seat": 0,
+      "terminal_cash": 84958.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "identity": {
+        "daily_identity_ok": true,
+        "days_checked": 60,
+        "failed_days": [],
+        "rows": 4678,
+        "refused_orders": 219
+      },
+      "entry_days": {
+        "0": {
+          "opening": 3000.0,
+          "closing": 45.0,
+          "lowest": 45.0,
+          "spent_since_open": 2955.0
+        },
+        "1": {
+          "opening": 45.0,
+          "closing": 107.0,
+          "lowest": 25.0,
+          "spent_since_open": 20.0
+        },
+        "2": {
+          "opening": 107.0,
+          "closing": 221.0,
+          "lowest": 107.0,
+          "spent_since_open": 0.0
+        },
+        "3": {
+          "opening": 221.0,
+          "closing": 304.0,
+          "lowest": 178.0,
+          "spent_since_open": 43.0
+        },
+        "4": {
+          "opening": 304.0,
+          "closing": 711.0,
+          "lowest": 304.0,
+          "spent_since_open": 0.0
+        },
+        "5": {
+          "opening": 711.0,
+          "closing": 828.0,
+          "lowest": 552.0,
+          "spent_since_open": 159.0
+        },
+        "6": {
+          "opening": 828.0,
+          "closing": 837.0,
+          "lowest": 750.0,
+          "spent_since_open": 78.0
+        },
+        "7": {
+          "opening": 837.0,
+          "closing": 639.0,
+          "lowest": 639.0,
+          "spent_since_open": 198.0
+        },
+        "8": {
+          "opening": 639.0,
+          "closing": 1609.0,
+          "lowest": 639.0,
+          "spent_since_open": 0.0
+        },
+        "9": {
+          "opening": 1609.0,
+          "closing": 2343.0,
+          "lowest": 1138.0,
+          "spent_since_open": 471.0
+        },
+        "10": {
+          "opening": 2343.0,
+          "closing": 15100.0,
+          "lowest": 1351.0,
+          "spent_since_open": 992.0
+        },
+        "11": {
+          "opening": 15100.0,
+          "closing": 14794.0,
+          "lowest": 14417.0,
+          "spent_since_open": 683.0
+        },
+        "12": {
+          "opening": 14794.0,
+          "closing": 17291.0,
+          "lowest": 14794.0,
+          "spent_since_open": 0.0
+        },
+        "13": {
+          "opening": 17291.0,
+          "closing": 21154.0,
+          "lowest": 17291.0,
+          "spent_since_open": 0.0
+        },
+        "14": {
+          "opening": 21154.0,
+          "closing": 26337.0,
+          "lowest": 21066.0,
+          "spent_since_open": 88.0
+        },
+        "15": {
+          "opening": 26337.0,
+          "closing": 33989.0,
+          "lowest": 26734.0,
+          "spent_since_open": -397.0
+        },
+        "16": {
+          "opening": 33989.0,
+          "closing": 42047.0,
+          "lowest": 33989.0,
+          "spent_since_open": 0.0
+        },
+        "17": {
+          "opening": 42047.0,
+          "closing": 45725.0,
+          "lowest": 42047.0,
+          "spent_since_open": 0.0
+        },
+        "18": {
+          "opening": 45725.0,
+          "closing": 51861.0,
+          "lowest": 45945.0,
+          "spent_since_open": -220.0
+        },
+        "19": {
+          "opening": 51861.0,
+          "closing": 54873.0,
+          "lowest": 52112.0,
+          "spent_since_open": -251.0
+        },
+        "20": {
+          "opening": 54873.0,
+          "closing": 57847.0,
+          "lowest": 54848.0,
+          "spent_since_open": 25.0
+        },
+        "21": {
+          "opening": 57847.0,
+          "closing": 60934.0,
+          "lowest": 57847.0,
+          "spent_since_open": 0.0
+        },
+        "22": {
+          "opening": 60934.0,
+          "closing": 63539.0,
+          "lowest": 60859.0,
+          "spent_since_open": 75.0
+        },
+        "23": {
+          "opening": 63539.0,
+          "closing": 66392.0,
+          "lowest": 63539.0,
+          "spent_since_open": 0.0
+        },
+        "24": {
+          "opening": 66392.0,
+          "closing": 68474.0,
+          "lowest": 66392.0,
+          "spent_since_open": 0.0
+        },
+        "25": {
+          "opening": 68474.0,
+          "closing": 70976.0,
+          "lowest": 68475.0,
+          "spent_since_open": -1.0
+        },
+        "26": {
+          "opening": 70976.0,
+          "closing": 72795.0,
+          "lowest": 70976.0,
+          "spent_since_open": 0.0
+        },
+        "27": {
+          "opening": 72795.0,
+          "closing": 75467.0,
+          "lowest": 72799.0,
+          "spent_since_open": -4.0
+        },
+        "28": {
+          "opening": 75467.0,
+          "closing": 77933.0,
+          "lowest": 75382.0,
+          "spent_since_open": 85.0
+        },
+        "29": {
+          "opening": 77933.0,
+          "closing": 84958.0,
+          "lowest": 78152.0,
+          "spent_since_open": -219.0
+        }
+      },
+      "first_unsolvent_day": null,
+      "coin_rows": 4678
+    },
+    {
+      "seed": 1700000,
+      "seat": 1,
+      "terminal_cash": 84958.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "identity": {
+        "daily_identity_ok": true,
+        "days_checked": 60,
+        "failed_days": [],
+        "rows": 4678,
+        "refused_orders": 219
+      },
+      "entry_days": {
+        "0": {
+          "opening": 3000.0,
+          "closing": 45.0,
+          "lowest": 45.0,
+          "spent_since_open": 2955.0
+        },
+        "1": {
+          "opening": 45.0,
+          "closing": 107.0,
+          "lowest": 25.0,
+          "spent_since_open": 20.0
+        },
+        "2": {
+          "opening": 107.0,
+          "closing": 221.0,
+          "lowest": 107.0,
+          "spent_since_open": 0.0
+        },
+        "3": {
+          "opening": 221.0,
+          "closing": 304.0,
+          "lowest": 178.0,
+          "spent_since_open": 43.0
+        },
+        "4": {
+          "opening": 304.0,
+          "closing": 711.0,
+          "lowest": 304.0,
+          "spent_since_open": 0.0
+        },
+        "5": {
+          "opening": 711.0,
+          "closing": 828.0,
+          "lowest": 552.0,
+          "spent_since_open": 159.0
+        },
+        "6": {
+          "opening": 828.0,
+          "closing": 837.0,
+          "lowest": 750.0,
+          "spent_since_open": 78.0
+        },
+        "7": {
+          "opening": 837.0,
+          "closing": 639.0,
+          "lowest": 639.0,
+          "spent_since_open": 198.0
+        },
+        "8": {
+          "opening": 639.0,
+          "closing": 1609.0,
+          "lowest": 639.0,
+          "spent_since_open": 0.0
+        },
+        "9": {
+          "opening": 1609.0,
+          "closing": 2343.0,
+          "lowest": 1138.0,
+          "spent_since_open": 471.0
+        },
+        "10": {
+          "opening": 2343.0,
+          "closing": 15100.0,
+          "lowest": 1351.0,
+          "spent_since_open": 992.0
+        },
+        "11": {
+          "opening": 15100.0,
+          "closing": 14794.0,
+          "lowest": 14417.0,
+          "spent_since_open": 683.0
+        },
+        "12": {
+          "opening": 14794.0,
+          "closing": 17291.0,
+          "lowest": 14794.0,
+          "spent_since_open": 0.0
+        },
+        "13": {
+          "opening": 17291.0,
+          "closing": 21154.0,
+          "lowest": 17291.0,
+          "spent_since_open": 0.0
+        },
+        "14": {
+          "opening": 21154.0,
+          "closing": 26337.0,
+          "lowest": 21066.0,
+          "spent_since_open": 88.0
+        },
+        "15": {
+          "opening": 26337.0,
+          "closing": 33989.0,
+          "lowest": 26734.0,
+          "spent_since_open": -397.0
+        },
+        "16": {
+          "opening": 33989.0,
+          "closing": 42047.0,
+          "lowest": 33989.0,
+          "spent_since_open": 0.0
+        },
+        "17": {
+          "opening": 42047.0,
+          "closing": 45725.0,
+          "lowest": 42047.0,
+          "spent_since_open": 0.0
+        },
+        "18": {
+          "opening": 45725.0,
+          "closing": 51861.0,
+          "lowest": 45945.0,
+          "spent_since_open": -220.0
+        },
+        "19": {
+          "opening": 51861.0,
+          "closing": 54873.0,
+          "lowest": 52112.0,
+          "spent_since_open": -251.0
+        },
+        "20": {
+          "opening": 54873.0,
+          "closing": 57847.0,
+          "lowest": 54848.0,
+          "spent_since_open": 25.0
+        },
+        "21": {
+          "opening": 57847.0,
+          "closing": 60934.0,
+          "lowest": 57847.0,
+          "spent_since_open": 0.0
+        },
+        "22": {
+          "opening": 60934.0,
+          "closing": 63539.0,
+          "lowest": 60859.0,
+          "spent_since_open": 75.0
+        },
+        "23": {
+          "opening": 63539.0,
+          "closing": 66392.0,
+          "lowest": 63539.0,
+          "spent_since_open": 0.0
+        },
+        "24": {
+          "opening": 66392.0,
+          "closing": 68474.0,
+          "lowest": 66392.0,
+          "spent_since_open": 0.0
+        },
+        "25": {
+          "opening": 68474.0,
+          "closing": 70976.0,
+          "lowest": 68475.0,
+          "spent_since_open": -1.0
+        },
+        "26": {
+          "opening": 70976.0,
+          "closing": 72795.0,
+          "lowest": 70976.0,
+          "spent_since_open": 0.0
+        },
+        "27": {
+          "opening": 72795.0,
+          "closing": 75467.0,
+          "lowest": 72799.0,
+          "spent_since_open": -4.0
+        },
+        "28": {
+          "opening": 75467.0,
+          "closing": 77933.0,
+          "lowest": 75382.0,
+          "spent_since_open": 85.0
+        },
+        "29": {
+          "opening": 77933.0,
+          "closing": 84958.0,
+          "lowest": 78152.0,
+          "spent_since_open": -219.0
+        }
+      },
+      "first_unsolvent_day": null,
+      "coin_rows": 4678
+    },
+    {
+      "seed": 1700001,
+      "seat": 0,
+      "terminal_cash": 101217.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "identity": {
+        "daily_identity_ok": true,
+        "days_checked": 60,
+        "failed_days": [],
+        "rows": 4687,
+        "refused_orders": 228
+      },
+      "entry_days": {
+        "0": {
+          "opening": 3000.0,
+          "closing": 45.0,
+          "lowest": 45.0,
+          "spent_since_open": 2955.0
+        },
+        "1": {
+          "opening": 45.0,
+          "closing": 107.0,
+          "lowest": 25.0,
+          "spent_since_open": 20.0
+        },
+        "2": {
+          "opening": 107.0,
+          "closing": 221.0,
+          "lowest": 107.0,
+          "spent_since_open": 0.0
+        },
+        "3": {
+          "opening": 221.0,
+          "closing": 301.0,
+          "lowest": 176.0,
+          "spent_since_open": 45.0
+        },
+        "4": {
+          "opening": 301.0,
+          "closing": 712.0,
+          "lowest": 301.0,
+          "spent_since_open": 0.0
+        },
+        "5": {
+          "opening": 712.0,
+          "closing": 827.0,
+          "lowest": 551.0,
+          "spent_since_open": 161.0
+        },
+        "6": {
+          "opening": 827.0,
+          "closing": 839.0,
+          "lowest": 768.0,
+          "spent_since_open": 59.0
+        },
+        "7": {
+          "opening": 839.0,
+          "closing": 641.0,
+          "lowest": 641.0,
+          "spent_since_open": 198.0
+        },
+        "8": {
+          "opening": 641.0,
+          "closing": 1664.0,
+          "lowest": 641.0,
+          "spent_since_open": 0.0
+        },
+        "9": {
+          "opening": 1664.0,
+          "closing": 2442.0,
+          "lowest": 1218.0,
+          "spent_since_open": 446.0
+        },
+        "10": {
+          "opening": 2442.0,
+          "closing": 15315.0,
+          "lowest": 1450.0,
+          "spent_since_open": 992.0
+        },
+        "11": {
+          "opening": 15315.0,
+          "closing": 15046.0,
+          "lowest": 14698.0,
+          "spent_since_open": 617.0
+        },
+        "12": {
+          "opening": 15046.0,
+          "closing": 17376.0,
+          "lowest": 15046.0,
+          "spent_since_open": 0.0
+        },
+        "13": {
+          "opening": 17376.0,
+          "closing": 21196.0,
+          "lowest": 17376.0,
+          "spent_since_open": 0.0
+        },
+        "14": {
+          "opening": 21196.0,
+          "closing": 24945.0,
+          "lowest": 21108.0,
+          "spent_since_open": 88.0
+        },
+        "15": {
+          "opening": 24945.0,
+          "closing": 32899.0,
+          "lowest": 25345.0,
+          "spent_since_open": -400.0
+        },
+        "16": {
+          "opening": 32899.0,
+          "closing": 38643.0,
+          "lowest": 32899.0,
+          "spent_since_open": 0.0
+        },
+        "17": {
+          "opening": 38643.0,
+          "closing": 43134.0,
+          "lowest": 38643.0,
+          "spent_since_open": 0.0
+        },
+        "18": {
+          "opening": 43134.0,
+          "closing": 49587.0,
+          "lowest": 43334.0,
+          "spent_since_open": -200.0
+        },
+        "19": {
+          "opening": 49587.0,
+          "closing": 54616.0,
+          "lowest": 49838.0,
+          "spent_since_open": -251.0
+        },
+        "20": {
+          "opening": 54616.0,
+          "closing": 60921.0,
+          "lowest": 54616.0,
+          "spent_since_open": 0.0
+        },
+        "21": {
+          "opening": 60921.0,
+          "closing": 67259.0,
+          "lowest": 60921.0,
+          "spent_since_open": 0.0
+        },
+        "22": {
+          "opening": 67259.0,
+          "closing": 71113.0,
+          "lowest": 67259.0,
+          "spent_since_open": 0.0
+        },
+        "23": {
+          "opening": 71113.0,
+          "closing": 74006.0,
+          "lowest": 71113.0,
+          "spent_since_open": 0.0
+        },
+        "24": {
+          "opening": 74006.0,
+          "closing": 76134.0,
+          "lowest": 73919.0,
+          "spent_since_open": 87.0
+        },
+        "25": {
+          "opening": 76134.0,
+          "closing": 79865.0,
+          "lowest": 76135.0,
+          "spent_since_open": -1.0
+        },
+        "26": {
+          "opening": 79865.0,
+          "closing": 82270.0,
+          "lowest": 79865.0,
+          "spent_since_open": 0.0
+        },
+        "27": {
+          "opening": 82270.0,
+          "closing": 86260.0,
+          "lowest": 82220.0,
+          "spent_since_open": 50.0
+        },
+        "28": {
+          "opening": 86260.0,
+          "closing": 89419.0,
+          "lowest": 86175.0,
+          "spent_since_open": 85.0
+        },
+        "29": {
+          "opening": 89419.0,
+          "closing": 101217.0,
+          "lowest": 89533.0,
+          "spent_since_open": -114.0
+        }
+      },
+      "first_unsolvent_day": null,
+      "coin_rows": 4687
+    },
+    {
+      "seed": 1700001,
+      "seat": 1,
+      "terminal_cash": 111759.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "identity": {
+        "daily_identity_ok": true,
+        "days_checked": 60,
+        "failed_days": [],
+        "rows": 4688,
+        "refused_orders": 227
+      },
+      "entry_days": {
+        "0": {
+          "opening": 3000.0,
+          "closing": 45.0,
+          "lowest": 45.0,
+          "spent_since_open": 2955.0
+        },
+        "1": {
+          "opening": 45.0,
+          "closing": 107.0,
+          "lowest": 25.0,
+          "spent_since_open": 20.0
+        },
+        "2": {
+          "opening": 107.0,
+          "closing": 221.0,
+          "lowest": 107.0,
+          "spent_since_open": 0.0
+        },
+        "3": {
+          "opening": 221.0,
+          "closing": 301.0,
+          "lowest": 176.0,
+          "spent_since_open": 45.0
+        },
+        "4": {
+          "opening": 301.0,
+          "closing": 712.0,
+          "lowest": 301.0,
+          "spent_since_open": 0.0
+        },
+        "5": {
+          "opening": 712.0,
+          "closing": 827.0,
+          "lowest": 551.0,
+          "spent_since_open": 161.0
+        },
+        "6": {
+          "opening": 827.0,
+          "closing": 840.0,
+          "lowest": 764.0,
+          "spent_since_open": 63.0
+        },
+        "7": {
+          "opening": 840.0,
+          "closing": 642.0,
+          "lowest": 642.0,
+          "spent_since_open": 198.0
+        },
+        "8": {
+          "opening": 642.0,
+          "closing": 1647.0,
+          "lowest": 642.0,
+          "spent_since_open": 0.0
+        },
+        "9": {
+          "opening": 1647.0,
+          "closing": 2409.0,
+          "lowest": 1192.0,
+          "spent_since_open": 455.0
+        },
+        "10": {
+          "opening": 2409.0,
+          "closing": 15167.0,
+          "lowest": 1417.0,
+          "spent_since_open": 992.0
+        },
+        "11": {
+          "opening": 15167.0,
+          "closing": 14779.0,
+          "lowest": 14420.0,
+          "spent_since_open": 747.0
+        },
+        "12": {
+          "opening": 14779.0,
+          "closing": 17124.0,
+          "lowest": 14779.0,
+          "spent_since_open": 0.0
+        },
+        "13": {
+          "opening": 17124.0,
+          "closing": 20779.0,
+          "lowest": 17124.0,
+          "spent_since_open": 0.0
+        },
+        "14": {
+          "opening": 20779.0,
+          "closing": 24332.0,
+          "lowest": 20691.0,
+          "spent_since_open": 88.0
+        },
+        "15": {
+          "opening": 24332.0,
+          "closing": 31394.0,
+          "lowest": 24732.0,
+          "spent_since_open": -400.0
+        },
+        "16": {
+          "opening": 31394.0,
+          "closing": 36667.0,
+          "lowest": 31394.0,
+          "spent_since_open": 0.0
+        },
+        "17": {
+          "opening": 36667.0,
+          "closing": 41331.0,
+          "lowest": 36667.0,
+          "spent_since_open": 0.0
+        },
+        "18": {
+          "opening": 41331.0,
+          "closing": 46596.0,
+          "lowest": 41551.0,
+          "spent_since_open": -220.0
+        },
+        "19": {
+          "opening": 46596.0,
+          "closing": 51256.0,
+          "lowest": 46842.0,
+          "spent_since_open": -246.0
+        },
+        "20": {
+          "opening": 51256.0,
+          "closing": 57937.0,
+          "lowest": 51219.0,
+          "spent_since_open": 37.0
+        },
+        "21": {
+          "opening": 57937.0,
+          "closing": 65537.0,
+          "lowest": 57937.0,
+          "spent_since_open": 0.0
+        },
+        "22": {
+          "opening": 65537.0,
+          "closing": 70830.0,
+          "lowest": 65537.0,
+          "spent_since_open": 0.0
+        },
+        "23": {
+          "opening": 70830.0,
+          "closing": 76249.0,
+          "lowest": 70830.0,
+          "spent_since_open": 0.0
+        },
+        "24": {
+          "opening": 76249.0,
+          "closing": 81150.0,
+          "lowest": 76162.0,
+          "spent_since_open": 87.0
+        },
+        "25": {
+          "opening": 81150.0,
+          "closing": 85476.0,
+          "lowest": 81150.0,
+          "spent_since_open": 0.0
+        },
+        "26": {
+          "opening": 85476.0,
+          "closing": 87382.0,
+          "lowest": 85476.0,
+          "spent_since_open": 0.0
+        },
+        "27": {
+          "opening": 87382.0,
+          "closing": 95246.0,
+          "lowest": 87366.0,
+          "spent_since_open": 16.0
+        },
+        "28": {
+          "opening": 95246.0,
+          "closing": 98240.0,
+          "lowest": 95246.0,
+          "spent_since_open": 0.0
+        },
+        "29": {
+          "opening": 98240.0,
+          "closing": 111759.0,
+          "lowest": 98418.0,
+          "spent_since_open": -178.0
+        }
+      },
+      "first_unsolvent_day": null,
+      "coin_rows": 4688
+    }
+  ],
+  "all_identities_exact": true,
+  "any_terminal_status_not_done": []
+}

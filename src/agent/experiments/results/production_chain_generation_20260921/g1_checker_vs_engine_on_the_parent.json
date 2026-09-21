@@ -1,0 +1,41 @@
+{
+  "kind": "affordability_audit_checker_calibration",
+  "card_id": "CARD-PRODUCTION-CHAIN-GENERATION-20260921",
+  "captured_at": "2026-09-21T18:25:24.094043+00:00",
+  "checker_under_test": "tools/expansion_option_extraction.py:252 onward, the same cost model that reported negative money for 20 of 25 archived expansion candidates",
+  "tape_used": "tape 0; the thirteen tapes share every purchase step and differ only in which optional sells are appended from step 96 or 144",
+  "episodes": [
+    {
+      "seed": 1700002,
+      "identity_exact": true,
+      "engine_terminal": 113954.0,
+      "comparison": {
+        "anchored_at_step": 1,
+        "cash_read_shifted_by_one_step": true,
+        "steps_compared": 718,
+        "smallest_gap": -257419796.0,
+        "largest_gap": 445.0,
+        "median_gap": -133018135.0,
+        "first_step_checker_calls_it_unaffordable_while_engine_is_not": 3,
+        "checker_terminal": -250160227.0,
+        "engine_terminal": 113954.0
+      }
+    },
+    {
+      "seed": 1700003,
+      "identity_exact": true,
+      "engine_terminal": 115473.0,
+      "comparison": {
+        "anchored_at_step": 1,
+        "cash_read_shifted_by_one_step": true,
+        "steps_compared": 718,
+        "smallest_gap": -257421884.0,
+        "largest_gap": 445.0,
+        "median_gap": -133015963.0,
+        "first_step_checker_calls_it_unaffordable_while_engine_is_not": 3,
+        "checker_terminal": -250160227.0,
+        "engine_terminal": 115473.0
+      }
+    }
+  ]
+}

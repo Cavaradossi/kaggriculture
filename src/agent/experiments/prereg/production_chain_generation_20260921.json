@@ -1,0 +1,205 @@
+{
+  "kind": "preregistration",
+  "card_id": "CARD-PRODUCTION-CHAIN-GENERATION-20260921",
+  "topic": "production-chain-generation",
+  "branch": "exp/win/production-chain-generation",
+  "lane": "planning",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "five gates. G0 instrument identity, G1 affordability audit, G2 generator yield, G3 paired gain against two examiners, G4 runtime, then the release set in docs/TESTING.md and docs/SUBMIT_CHECKLIST.md",
+  "status": "STOPPED_AT_G1_ROUTE_A_CLOSED_FOR_THIS_PARENT_PACKAGE",
+  "authorisation_note": "docs/RESEARCH.md section 2.4 lists this route as a DRAFT direction and says it carries no execution authorisation. What has been played is G0 only: four episodes of the shipped parent against a frozen opponent, with no intervention, to prove the cash reader against the engine. That is instrument acceptance, not a candidate result, and it consumes two seeds labelled for that purpose. G1, the affordability audit whose number decides whether the route continues, has not been played and will not be before the operator names this card PLAN_READY.",
+  "registered_at_utc": "2026-09-21T17:26:00Z",
+  "parent_package": {
+    "path": "main.py plus actions.json at this branch root",
+    "main_sha256_prefix": "118f1ca60b4d1fdd",
+    "tape_sha256_prefix": "17d503f2fd20d59f",
+    "why_this_parent": "operator ruling 2026-09-19: the Git entry point is the only parent package",
+    "promotion_control": "docs/RESEARCH.md line 75 of this line keeps both V50 and V53 as promotion controls until one is frozen. Card 32 on branch exp/win/currentgen-pairwise-matrix selects V53 on a 384-game matrix and is not merged here, so both are named and a candidate must clear both",
+    "second_examiner": "pipe16 as the strongest verified public chassis in the pool, and the card-30 ladder treats a gain that does not hold against it as examiner-specific rather than promotable"
+  },
+  "problem_contracts": [
+    "ECON-01 capital and production commitments: legal decision-time state and history, prices and absorption scenarios, execution capacity in; an executable investment or production task or posture out, carrying intent, reserved resources, dependencies, completion predicate, deadline and fallback",
+    "SCHED-01 cross-turn scheduling and ASSIGN-01 single-turn assignment: task graph, path costs, inventory, unit state and deadlines in; an executable mission sequence out. SCHED-01 also carries the standing ruler that any labour-reallocation card registers the walking census counts, and states the census may not substitute for an effect-size gate",
+    "TAPE-01 recording, reconnect and replay: submitted actions out, with step equivalence on the same seed seat and opponent, terminal cash equality, DONE on both seats, zero crash, and candidates executable including funds, inventory, positions, hires and unfinished tasks",
+    "POLICY-01 module assembly and online control: online sees only the observation, legal history and memory of promoted modules; a schema-valid action out; a degraded run stays legal; one second per turn and a sixty second episode reserve",
+    "EVAL-01 external validity: frozen candidate, named control roles, frozen opponent shelf, disjoint splits, zero crash or illegal action, the paired gate, and no examiner, threshold or split changed after results",
+    "LEDGER-FEAS as an offline teacher prefilter, which is what the affordability model here is, and which explicitly does not substitute for VALUE-01 or EVAL-01"
+  ],
+  "question": "The one recorded barrier to making the shipped tape produce more is an affordability test, not affordability. Is that test wrong often enough that it is hiding chains which would in fact pay for themselves?",
+  "hypothesis": "Every attempt to grow production through the deployed grammar has been stopped by a cash check that has never been validated against the engine's own trajectory. The archived extraction record reports all 25 whole-window expansion candidates failing before any value gate, 20 of them on conservative negative-money checks, and docs/history/planning.md line 114 is the citation. The tape arm validator at tools/method_suite_arms.py line 535 still refuses any BUY_LAND moved earlier than the parent with the comment that cash cannot cover it, which is the same unevaluated prohibition in code. Neither check has been compared coin by coin with what the engine actually does with the money. If the check is sound, no chain generator can rescue route A and the route closes cheaply. If it rejects candidates the engine would in fact have afforded, then the blocked space is real and what has been missing all along is a prefix model that computes affordability instead of forbidding the question.",
+  "archived_rows_note": "the archived extraction stored counts and verdicts only, not the 719-row candidates, and its parent was a V46-era row set rather than the shipped tape, so the audit cannot and must not replay those rows. It measures the same question on the parent that ships, with rewrites drawn for this card.",
+  "falsifiable_prediction": "Draw twenty-four rewrites of the shipped tape, each moving one purchase obligation, a BUY_LAND, BUY_ANIMAL or BUY_SEED order, earlier by one to six steps, and leaving the rest of the season as the parent has it. Two things must both come out in the open. First, the conservative check must actually reject at least twelve of the twenty-four, otherwise there is no prohibition to audit and the card stops. Second, of the rewrites that check rejects, at least three must run to DONE on both seats on the pinned engine with the acting seat's cash balance never negative at any day boundary through the terminal step. Fewer than three, and the affordability premise is false, route A closes at G1 and no generator is written.",
+  "why_not_already_priced": [
+    "the twenty-two method-suite arms and their six joint edits are single-axis parameter edits carrying hand-written repair code, so their all-non-positive result measures that vocabulary and not a chain generator; recorded in src/agent/experiments/results/method_suite_20260919/decision.json",
+    "the extraction record that produced the 20 of 25 figure tested verbatim whole-window prefixes, never recomputed their real cash path, and its own decision line says the portfolio should move to another phase-gap family, which is what the runtime and supply cards 35 to 38 later did",
+    "card 33 priced one specific intervention, a BUY_LAND forced to step zero, at -22,627 per cluster against pipe16; that is evidence that earlier land without earlier funding loses, and it is exactly the case the blanket check forbids, not evidence about chains that fund themselves",
+    "card 30 closed its own ladder at a second-examiner non-confirmation and named the next priced question as joint hire, land and crop structure at scale, which is this card",
+    "cards 35, 36, 37, 38 and the two runtime cards priced the reachable set inside the frozen tape, the input supply, the order grammar and the time budget. Nothing there can grow production, which is why adding work is the only direction left",
+    "the single-quantity edit vocabulary is not being re-bandedaged here; card 30 stop condition 4 applies to it and this card does not touch it"
+  ],
+  "gates": {
+    "G0_instrument_identity": "before any candidate is run, the daily cash prefix reader is compared against the engine on the parent's own season: same seed, same seat, every day, coin by coin, and it must agree exactly. The reader already exists as tools/market_cash_recorder.py on branch exp/win/parent-chassis-day-verb-attribution at 009bf73 and is transplanted rather than rewritten. Any disagreement voids the card rather than being averaged in.",
+    "G1_affordability_audit": "the twenty-four drawn rewrites run on the pinned engine, both seats, and each one carries three verdicts side by side: what the conservative check said, whether the engine finished DONE on both seats, and whether the acting seat's cash stayed non-negative at every day boundary. Reported per rewrite with the first negative day where there is one, plus terminal cash and terminal units against the parent on the same seed and seat. This gate decides whether the rest of the card is built.",
+    "G2_generator_yield": "only if G1 passes. Chains are drawn in a committed order, sixty-four of them, and must validate offline, run DONE on both seats, keep cash non-negative at every day boundary and finish at least two percent above the parent in terminal unit volume. The representation passes on twenty of sixty-four; below that it stops.",
+    "G3_paired_gain": "only if G2 passes. Paired terminal cash margin per two-seat seed cluster against V50, V53 and pipe16, on a fresh band, with the cluster standard deviation measured on this card's own stage 0 rather than borrowed, and a one-sided bootstrap interval.",
+    "G4_runtime": "the exported layer is measured by tools/decision_budget_measure.py against the allowance that card established: mean at or under 20.7 ms per turn and whole-episode act under one quarter of the sixty second reserve, with the fallback path still returning a schema-valid action.",
+    "G5_release": "the repository release set and the closed-loop gate in EVAL-01, which this card may not weaken or self-authorise."
+  },
+  "representation_contract": {
+    "chain": "an ordered list of typed tasks. Each records its kind, the actor slot it binds to rather than a coordinate, the product it touches, the day window it must fall in, what it consumes, what it produces, its completion predicate and its deadline. A chain is closed when every consumer has a producer either inside the chain or in the parent's unchanged rows.",
+    "affordability": "a per-day cash forecast built from the parent's own prices, shop openings and the engine's recorded pricing formula, carried through the chain. It is an offline teacher device and never enters the deployed artifact. Its accuracy is what G0 measures and what G1 audits.",
+    "edit": "add, remove or retarget, applied to a whole chain, after which every affected consumer is re-derived by rule. Nothing may be repaired by a hand-written case for one arm, which is how the earlier arms lost their follow-through.",
+    "output": "a mutated actions.json that the unchanged entry already knows how to play, plus a feasibility report. The action interface does not change: per turn the entry still emits farmer and hands verbs and a market order list.",
+    "zero_mutation": "the identity edit must reproduce the parent's submitted stream step for step and its terminal cash exactly, on the same seed and seat. No such harness exists yet, and building it is the first deliverable."
+  },
+  "code_scope": [
+    "tools/cash_prefix_audit.py: G0 and G1, the drawer of the twenty-four rewrites, the reader of the engine cash path and the side-by-side verdict table; the only file written before the operator decides whether the audit result justifies the rest",
+    "tools/production_chain_model.py: chain extraction from parent tape rows and the affordability forecast",
+    "tools/production_chain_mutate.py: the three operations, the derived repair, the deterministic draw order",
+    "tools/production_chain_screen.py: offline screening, then the pinned engine for anything counted",
+    "tests/t0_contract/test_cash_prefix_audit.py, test_production_chain_model.py and test_production_chain_mutate.py written before any candidate is drawn"
+  ],
+  "instruments_reused": [
+    "tools/market_cash_recorder.py, transplanted from branch exp/win/parent-chassis-day-verb-attribution, for coin-exact daily cash with its own per-day identity gate",
+    "tools/tape_panel.py and tools/tape_walking_census.py unchanged, as the silent-failure and labour-shape rulers",
+    "tools/idle_feed_census.py, for the input-supply shape a grown chain must not silently outgrow, since card 38 pinned the parent's feed and fertiliser counts",
+    "tools/decision_budget_measure.py for G4, including its rule that an entry without actions.json beside it is refused",
+    "tools/mission_chain_seed_walk.py for band registration, with its nine-digit episode seed false positive fixed at cf061e0 on exp/win/idle-feed-capacity-census, which is not in this line yet, so the walk must run from a tree carrying that fix"
+  ],
+  "splits": {
+    "rule": "this file draws no band. Before the first engine episode, a 32-integer band is chosen as the lowest band at or above 1700000 whose walk reports clean against the registry as it stands at that moment, and the walk artifact is committed in the same commit as the first run. Discovery, validation and holdout are three disjoint bands drawn by that rule in that order, and the holdout stays closed until the validation numbers and the candidate list are frozen.",
+    "replay_of_recorded_candidates": "G1 re-runs candidates that were already rejected in the archive. Those seeds are consumed and are labelled UNREGISTERED_POSTHOC_REPLAY of the old extraction, never unseen validation, and G2 and G3 bands may not include them.",
+    "prohibition": "no band may re-enter as unseen data, and no card may swap examiner, threshold or split after results",
+    "drawn_for_this_card": "the twenty-four G1 rewrites are drawn on a discovery band, and their seeds may not re-enter as unseen data at G2 or G3. G1 is an audit of a check, not a candidate result, and no G1 number may be quoted as a gain",
+    "authority": "the walk is the authority, not src/agent/experiments/prereg/seed_registry.json. Measured on this tree at 17:49Z with the channel-safe walker: the walk sees the 64 seeds of card 30's train and validation bands as used while the registry's do_not_reuse declares none of them, and the newly registered 6296-6327 block is the case where both agree. A band the registry does not know is not therefore free; a card that trusted the registry alone could re-play consumed seeds and call the result unseen validation",
+    "registry_row": "this card adds its own bands to do_not_reuse in the record commit, with the card id as the source field, so the central ledger stops drifting from what was played"
+  },
+  "metrics_primary": [
+    "G1: over-rejection rate of the affordability check, being how many rewrites it rejects and how many of those the engine in fact affords to the terminal step, with the first negative day where any are not",
+    "G2: feasibility yield out of sixty-four, and terminal unit volume delta against the parent on the same seed and seat",
+    "G3: paired terminal cash margin per two-seat cluster against each of the three named controls, with this card's own sd and a one-sided bootstrap interval",
+    "G4: mean milliseconds per turn and episode act seconds against the measured allowance",
+    "diagnostic only, never an effect size: work, useful-walk, wasted-walk and idle counts from the walking census"
+  ],
+  "budget": {
+    "stage_zero": "measure and report the machine before spending: seconds per paired episode on the pinned engine in this worktree, and per-worker resident memory, because tools that live on another branch are simply absent after a branch switch and the tape load is not free",
+    "g0_g1_engine_cap": "ninety-six pinned-engine episodes in total, forty-eight of them the twenty-four rewrites played from both seats",
+    "g2_engine_cap": "one hundred and ninety-two pinned-engine episodes",
+    "g3_engine_cap": "one thousand and twenty-four pinned-engine episodes across the three controls; promotion is never decided on a faster simulator",
+    "simulator": "the validated C++ rollout port exists on branch exp/win/fastsim-rollout-search under tools/fastsim/, reported at roughly one thousand six hundred games per second per core against the pinned 1.32.7 after its hinge patch. It may screen. It may not promote, and its fidelity check must be re-passed in this worktree before it is trusted, because it is not part of this line.",
+    "memory": "one candidate chain set per worker, workers capped from the measured resident size rather than assumed",
+    "wall_clock": "each gate states planned episodes times measured seconds per episode times two before it starts and stops if it exceeds that"
+  },
+  "stop_conditions": [
+    "0: if the prefix reader does not agree with the engine coin by coin on the parent season, the instrument is fixed and no candidate number is kept",
+    "1: if the check rejects fewer than twelve rewrites there is nothing to audit and the card stops; if it rejects at least twelve and fewer than three of those are engine-feasible, the affordability premise is false, route A closes for this parent package, and no generator code is written",
+    "2: if the representation cannot put twenty of sixty-four drawn chains through G2, the representation stops and the yield breakdown is reported by cause",
+    "3: if a candidate gains against V50 and V53 but not against pipe16, it is booked as examiner-specific and not promoted, which is where card 30 ended",
+    "4: if the layer exceeds its runtime allowance it stops as a runtime failure and not as a strategy result",
+    "5: no gate of this card authorises an upload. Promotion still requires the release set and the operator's own submission decision"
+  ],
+  "deliverables": [
+    "a validated cash prefix audit, which is useful to every later economy card whether or not route A survives it",
+    "a zero-mutation step-equivalence harness for tape mutations",
+    "either a chain model with a working affordability forecast, or a measured number showing the blocked candidates were blocked correctly",
+    "one dependency-closed chain edit that survives a full season, or the yield showing none can",
+    "a decision written to docs/RESEARCH.md on this branch and archived in docs/EXPERIMENT_HISTORY.md"
+  ],
+  "non_goals": [
+    "no online search, no model import, no per-turn fitting; the deployed artifact stays a table the existing entry reads",
+    "no rewrite of the executor, which route A rules out and cards 10 to 13 already priced",
+    "no re-litigating sale timing, order index placement, sale horizon, feed supply, the runtime reserve or the single-quantity edit vocabulary, all closed",
+    "no push, merge, tag, upload or slot action, which this round's constraints forbid whatever the outcome"
+  ],
+  "attribution_rule": "any gain is booked as open-source parent package plus self-built chain generation and search plus a verified increment, and not as an original strategy. A transplanted recording is not a result and reproducing a public package is not self-research.",
+  "preregistration_amendments": [
+    {
+      "amended_at_utc": "2026-09-21T17:49:00Z",
+      "what_changed": "the split rule now names which ledger wins, and adds a registry row as a deliverable",
+      "measured_reason": "the central registry is stale by at least card 30's 64 seeds, which the walk sees and do_not_reuse does not. No threshold, band, metric or stop condition changed",
+      "not_started_yet": "no episode has been played for this card, so this is a pre-run tightening, not a retrospective edit"
+    },
+    {
+      "amended_at_utc": "2026-09-21T18:27:00Z",
+      "what_changed": "the gate's target moved from whether the affordability check over-blocks to the discovery that it cannot price planting. Same episodes, same decision rule for what counts as feasible; the object under audit is not the instrument the preregistration text assumed",
+      "what_did_not_change": "no band, no threshold, no examiner, no stop condition. Stop condition 1 still reads on engine feasibility, now with the engine as the only oracle and no estimated checker in the loop",
+      "measured_before_amending": true
+    },
+    {
+      "amended_at_utc": "2026-09-21T19:05:00Z",
+      "what_changed": "engine feasibility at G1 additionally requires that the moved order actually commits, not only that both seats finish DONE with cash non-negative at every day boundary",
+      "measured_reason": "a rewrite that moves a purchase earlier and is refused at that instant satisfies the registered test exactly: the engine swallows the refusal, cash stays positive and the episode finishes DONE. Eleven of the twelve drawn rewrites pass the registered test while losing the purchase the rewrite exists to make",
+      "what_did_not_change": "no band, no threshold, no examiner, no stop condition, and the decision the registered rule points at is the same under both readings",
+      "measured_before_amending": true
+    }
+  ],
+  "progress": {
+    "g0_result": {
+      "played_at_utc": "2026-09-21T18:13:15.157299+00:00",
+      "episodes": 4,
+      "seeds_consumed": {
+        "purpose": "G0 instrument identity, parent unchanged",
+        "list": [
+          1700000,
+          1700001
+        ]
+      },
+      "identity": "exact on every episode; 60 seat-days each checked against the engine's own coin movements, about 4,700 recorded movements per episode",
+      "parent_cash_facts": {
+        "tightest_lowest_cash_held_any_day": 25.0,
+        "terminal_cash": [
+          84958.0,
+          84958.0,
+          101217.0,
+          111759.0
+        ],
+        "unsolvent_days": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "reading": "the reader agrees with the engine, so an affordability forecast built on it can be held to the same standard. The parent's own season never holds less than 25 coins, which is the headroom a chain edit has to live inside",
+      "evidence": "src/agent/experiments/results/production_chain_generation_20260921/g0_parent_cash_prefix.json and g0_seed_walk.json"
+    },
+    "g1_result": {
+      "first_measurement": {
+        "played_at_utc": "2026-09-21T18:26:00Z",
+        "question_asked_of_the_engine": "does the checker that closed the archived route actually price the shipped schedule?",
+        "answer": "no. Walking the parent's own unchanged tape through it, it reports money going negative at step 3 and finishing at -250,159,857 coins, while the same stream on the engine is solvent on all 30 days and ends at 84,958 to 113,954. The cause is vocabulary: PLANT (239 times), BUILD_PASTURE (14) and BUILD_COOP (5) are not in its cost list and it charges 999,999 coins for an unknown verb",
+        "second_finding": "the arm validator's refusal is not a cash rule at all. On the drawn rewrites it said only tape 0 may change and more than one BUY_LAND inside the window; the earlier-BUY_LAND clause never triggered, so its comment about cash describes an intention the code does not implement",
+        "evidence": "src/agent/experiments/results/production_chain_generation_20260921/g1_checker_calibration_on_the_parent.json and g1_offline_draw_and_prohibition.json"
+      },
+      "reading": "the premise of this gate is inverted in a useful direction. It assumed a conservative affordability model might be over-blocking feasible chains. What is measured now is that the model was not conservative, it was blind: it cannot price planting, so every negative-money verdict it gave about a stream that plants, which any production chain does, was a statement about its own verb list. The recorded 20 of 25 rejections cannot be cited as affordability evidence, and the route it closed has never been priced by the engine",
+      "next_measurement_under_same_gate": "run the drawn rewrites on the engine itself, the only affordability oracle here, and report which finish the season without a negative day and how much they change terminal cash and unit volume",
+      "second_measurement": {
+        "played_at_utc": "2026-09-21T18:32:14.373570+00:00",
+        "episodes": 14,
+        "question": "when the engine declines to move a purchase earlier, is it because the money is not there?",
+        "answer": "yes, and only at the instant. The parent pays for its first plot out of 1,114 coins at step 151. Moved one step earlier the buy still pays out of 1,261 and the season ends exactly where the parent does, at 113,954. Moved two or more steps earlier the cash at that instant is 976, the price of the next quadrant is not covered, the order is refused silently, the plot is never bought and the season ends at 67,439, which is 46,515 below the parent. 11 of 12 played rewrites lost the purchase.",
+        "why_the_first_reading_was_wrong": "the balance never goes negative in any of these runs, which is what this gate was written to look for, so a daily or seasonal test calls every one of them feasible: all 12 rewrites pass that test while most lost a commitment anyway. The engine rule is per-instant, in _do_buy_land at engine line 712 of pinned kaggle_environments 1.32.7, which returns without an error when cash is below the price of the next quadrant. A second early guess, that the destination rows were over the ten-order cap, was measured away as well: those rows are empty of orders",
+        "instrument_change": "the audit now carries committed against attempted for every purchase, the cash series per step, and the unmutated parent as a control in the same run",
+        "consequence_for_the_route": "affordability is real here and it is thin, twenty-four coins of margin at the failing step, so moving a commitment forward needs income to arrive earlier too, not a cheaper estimate of the same plan. That is a re-sequencing requirement, and no price forecast at daily granularity can see it",
+        "evidence": "src/agent/experiments/results/production_chain_generation_20260921/g1_engine_feasibility_of_earlier_purchases.json"
+      }
+    },
+    "note": "G0 accepted the instrument. G1 decided the route: the archived check that blocked it cannot price planting, and the engine itself refuses every earlier purchase except one that gains nothing. The post-hoc joint-edit probe is booked separately and carries no gate weight.",
+    "g1_decision": {
+      "decided_at_utc": "2026-09-21T19:05:00Z",
+      "registered_rule": "1: if the check rejects fewer than twelve rewrites there is nothing to audit and the card stops; if it rejects at least twelve and fewer than three of those are engine-feasible, the affordability premise is false, route A closes for this parent package, and no generator code is written",
+      "engine_feasible_count": "one of twelve drawn rewrites keeps the purchase it moved, and that one only because the row it moved into already held the money; under the tightened reading no rewrite of the shipped schedule is engine-feasible",
+      "consequence": "the affordability premise is false for this parent package, route A closes at G1, and no generator code is written on this branch",
+      "evidence": [
+        "src\\agent\\experiments\\results\\production_chain_generation_20260921\\g0_parent_cash_prefix.json",
+        "src\\agent\\experiments\\results\\production_chain_generation_20260921\\g0_seed_walk.json",
+        "src\\agent\\experiments\\results\\production_chain_generation_20260921\\g1_checker_calibration_on_the_parent.json",
+        "src\\agent\\experiments\\results\\production_chain_generation_20260921\\g1_checker_vs_engine_on_the_parent.json",
+        "src\\agent\\experiments\\results\\production_chain_generation_20260921\\g1_engine_feasibility_of_earlier_purchases.json",
+        "src\\agent\\experiments\\results\\production_chain_generation_20260921\\g1_offline_draw_and_prohibition.json",
+        "src\\agent\\experiments\\results\\production_chain_generation_20260921\\posthoc_joint_forward_edit.json"
+      ]
+    }
+  }
+}

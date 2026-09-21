@@ -1,0 +1,50 @@
+{
+  "kind": "affordability_checker_calibration",
+  "card_id": "CARD-PRODUCTION-CHAIN-GENERATION-20260921",
+  "gate": "G1 first measurement",
+  "captured_at": "2026-09-21T18:26:33.519686+00:00",
+  "checker_under_test": "tools/expansion_option_extraction.py _conservative_action_cost, fail-closed 999999 coins on any verb it does not know",
+  "walked_input": "the shipped parent's own tape 0, unchanged. Its engine cash path is already known from G0: solvent on every day of 30, terminal 84,958 to 113,954",
+  "verb_counts": {
+    "WATER": 1110,
+    "NORTH": 896,
+    "WEST": 837,
+    "EAST": 559,
+    "SOUTH": 490,
+    "HARVEST": 476,
+    "PASS": 422,
+    "CARE": 417,
+    "SELL": 395,
+    "FEED": 367,
+    "COLLECT_FERTILIZER": 367,
+    "HIRE": 260,
+    "UNKNOWN_PLANT": 239,
+    "PICKUP": 201,
+    "BUY_SEED": 189,
+    "PLACE": 99,
+    "BUY_PRODUCT": 63,
+    "FERTILIZE": 61,
+    "DROP": 47,
+    "DIG": 35,
+    "UNKNOWN_BUILD_PASTURE": 14,
+    "BUY_ANIMAL": 12,
+    "UNKNOWN_BUILD_COOP": 5,
+    "BUY_LAND": 2
+  },
+  "verbs_it_cannot_price": {
+    "PLANT": 239,
+    "BUILD_PASTURE": 14,
+    "BUILD_COOP": 5
+  },
+  "commands_per_unpriced_encounter": "each one costs 999999 coins in its ledger",
+  "first_step_it_calls_unaffordable": {
+    "step": 3,
+    "verb": "UNKNOWN_BUILD_PASTURE",
+    "money_after": -998109.0
+  },
+  "its_terminal_money": -250159857.0,
+  "engine_terminal_money_on_the_same_stream": "84958 to 113954 across the G0 seeds",
+  "reading": "the walk reports the parent's own schedule going negative at step 3 on UNKNOWN_BUILD_PASTURE and ending at -250159857 coins, where the engine spends the season never below 25 coins. The reason is vocabulary, not arithmetic: PLANT, BUILD_PASTURE and BUILD_COOP are not in its cost list, and fail-closed prices an unknown verb at 999999. Any verdict this checker gave about a candidate that plants, which every production chain does, is therefore about its own blind spot and not about money.",
+  "consequence_for_the_recorded_history": "the archived 20 of 25 negative-money rejections cannot be cited as affordability evidence; the route was closed by an artifact",
+  "consequence_for_this_card": "G1 continues, with the engine as the only affordability oracle. A replacement checker would have to price PLANT and the build verbs, and the point of the audit is that it would be checked coin by coin against the engine before it was allowed to reject anything"
+}
