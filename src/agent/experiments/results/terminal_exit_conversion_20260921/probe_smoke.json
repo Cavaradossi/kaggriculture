@@ -1,0 +1,36 @@
+{
+  "kind": "terminal_exit_paired_probe",
+  "captured_at": "2026-09-21T08:00:20.261905+00:00",
+  "source": "python tools/terminal_exit_probe.py --examiner tests\\fixtures\\opponents\\king-buy30-sell25\\main.py --band-base 1140900 --clusters 1 --out src\\agent\\experiments\\results\\terminal_exit_conversion_20260921\\probe_smoke.json",
+  "parent_entry_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+  "candidate_main_sha256": "fc3dab471d663fac9ab49cfa13b82fe3b296c950c43032313020708220564a17",
+  "examiner_sha256": "708a5f03b54bc6ecc5414f502b2ff0b56cdc83ac3c900448a7286d82fbb47f48",
+  "seeds": {
+    "base": 1140900,
+    "clusters": 1,
+    "seats": [
+      0,
+      1
+    ]
+  },
+  "games": {
+    "parent_rows": 2,
+    "candidate_rows": 2,
+    "unusable_pairs": 0
+  },
+  "clusters": [
+    {
+      "seed": 1140900,
+      "paired_score": 0.0,
+      "margin_delta": -994.0,
+      "cells": 2
+    }
+  ],
+  "mean_paired_margin_delta": -994.0,
+  "clusters_positive": 0,
+  "clusters_evaluated": 1,
+  "paired_score_wins": 0,
+  "paired_score_regressions": 1,
+  "wilson_lower_90_on_wins": 0.0,
+  "reading": "margin deltas are per-seed cash differences between the candidate and its own parent on the same seed and seat. A probe this small is a direction check, not a promotion gate."
+}

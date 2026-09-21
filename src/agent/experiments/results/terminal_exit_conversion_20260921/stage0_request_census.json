@@ -1,0 +1,26 @@
+{
+  "kind": "terminal_exit_request_census",
+  "captured_at": "2026-09-21T07:40:02.676462+00:00",
+  "source": "python tools/terminal_exit_request_census.py --replay-dir replay\\submissions\\56401279\\episodes",
+  "episodes": 125,
+  "seat_audits": 250,
+  "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+  "short_units_per_seat_audit": {
+    "mean": 4467.11,
+    "median": 149.5,
+    "max": 30992,
+    "audits_with_at_least_one": 247
+  },
+  "follow_on_orders_dropped_per_audit": {
+    "mean": 49.23,
+    "max": 217,
+    "audits_affected": 247
+  },
+  "dropped_sellable_value_last_day_per_audit": {
+    "mean": 443.74,
+    "max": 5740,
+    "audits_affected": 218
+  },
+  "note": "short units are requested minus the shed visible in the previous step snapshot. That snapshot is taken before the step's field work, while the engine commits market orders after it, so goods harvested or dropped to the shed in the same turn are missing from the denominator and an apparently unfillable request may in fact fill. Kept for the audit trail; do not cite the 444 mean or the 5,740 maximum as lost cash.",
+  "reading_status": "INVALID_INSTRUMENT_OUTPUT_NOT_A_FINDING"
+}

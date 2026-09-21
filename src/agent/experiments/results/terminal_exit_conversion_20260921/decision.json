@@ -1,0 +1,56 @@
+{
+  "card_id": "CARD-TERMINAL-EXIT-CONVERSION-20260921",
+  "class": "PRODUCTION_CANDIDATE",
+  "lane": "market",
+  "branch": "exp/win/terminal-exit-conversion",
+  "decided_at_utc": "2026-09-21T08:06:05+00:00",
+  "decision": "DECIDED_CLAMP_SYNTAX_LOSES_EIGHT_OF_EIGHT_AND_THE_LANE_CLOSES_ON_ITS_FROZEN_LINE",
+  "submission_capable": true,
+  "authorises": "nothing: no build, no S2 or S3 band was opened, no package, no upload, no slot change",
+  "question": "Does solving the final market exit jointly, rather than dumping greedily at step 718, turn into a deployable non-reinforcement-learning capability that beats the parent chassis?",
+  "what_was_tested": {
+    "mechanism": "clamp every sell inside the final window to the goods our own shed reports at the moment we are asked to decide, carry the remainder forward, leave non-sell orders untouched",
+    "parent": "repository entry point main.py plus its 13 action tapes, sha256 118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+    "candidate_shape": "self-contained submission-shaped main.py with the layer inlined, 13,829 bytes, sha256 recorded in probe_s0c_8clusters.json",
+    "examiner": "tests/fixtures/opponents/king-buy30-sell25/main.py, a legacy heterogeneous file opponent",
+    "design": "16 games parent and 16 candidate, 8 seed clusters, both seats, paired on identical seed and seat, PYTHONHASHSEED=0 on the launch command, band 1140908 to 1140915"
+  },
+  "result": {
+    "mean_paired_margin_delta_coins": -837.38,
+    "clusters_positive": 0,
+    "clusters_evaluated": 8,
+    "paired_score_wins": 0,
+    "paired_score_regressions": 8,
+    "unusable_pairs": 0,
+    "sign_test_two_sided_p": 0.0078,
+    "frozen_rule_applied": "below +100 mean closes the lane; between +100 and +300 would have been reported as INCONCLUSIVE_LOW_POWER",
+    "cost": "32 games, about four minutes single process, no engine pool contention with the other session"
+  },
+  "mechanism_reading": {
+    "finding": "the sign is the result. A sell request larger than the shed we can currently see is not waste: the engine runs a step's unit actions before its market phase, so goods harvested or dropped to the shed later in the same turn arrive in time to fill that request. The parent's over-request therefore behaves like a reservation on its own incoming supply, and clamping it releases the reservation a turn late.",
+    "what_would_have_been_wrong_without_the_probe": "the recording-side census had already produced a plausible opposite story, mean 444 and maximum 5,740 coins of value allegedly killed by unfilled requests, which was an artifact of comparing requests against the previous step's shed snapshot",
+    "engine_rules_that_were_pinned_before_trusting_anything": "quote at pre-commit inventory, sales at the price floor add no supply, a sell that finds the shed short aborts the rest of that turn's orders, town consumption runs after the market phase, and state i records the action decided from state i-1"
+  },
+  "closed_and_not_closed": {
+    "closed_by_this_card": "the clamp-and-carry syntax on this parent, and the lane as this card froze it, because the funding line was not reached",
+    "not_closed": "that terminal exit is worthless in general. What was measured is one mechanism with the wrong sign. A later card may legitimately test the opposite direction, keeping the reservation request and adding the incoming quantity instead of trimming it, or planning the exit without ever asking for less than the request already asks for. Reopening needs that as new evidence with its own preregistration, not a retune of this implementation.",
+    "explicitly_not_claimed": "that 8 clusters establishes the magnitude for the field, that this speaks about the in-slot V53 package rather than the repository entry, and that the frozen S2 and S3 bands were ever read: bands 1140000 to 1140063 stay untouched and sealed"
+  },
+  "instrument_by_products_kept": [
+    "tools/terminal_exit_clamp.py with tests/t0_contract/test_terminal_exit_clamp.py, 12 contract checks including non-trigger equality and corrupt-observation safety",
+    "tools/terminal_exit_probe.py, a paired parent-versus-candidate probe over submission-shaped files, reusable by any later candidate card",
+    "tools/terminal_exit_solver.py with its engine differential tests, and the recording-side ceiling and census, both marked where their premises failed",
+    "tools/kaggle_cli.py now resolves the interpreter through the main checkout so a linked worktree can call the Kaggle CLI at all"
+  ],
+  "discipline_notes": [
+    "the first ceiling reading, minus 159,589 coins per state, was kept on disk as stage0_first_run_pool_mismatch.json rather than deleted: the two sides were not the same physical units and the number is impossible, which is the point of keeping it",
+    "the census reading was retracted in place after the same class of error was found, and its file carries reading_status INVALID_INSTRUMENT_OUTPUT_NOT_A_FINDING",
+    "two preregistration amendments are recorded with their predecessors intact; funding lines were never edited after a reading",
+    "one defect found while building the candidate assembler, an inlined from __future__ statement that made the file uncompilable, was caught by compiling the generated candidate before spending any game on it"
+  ],
+  "next_card_status": "STOP_AND_REPORT for this lane. The branch stops here. Any successor needs a fresh portfolio selection from current evidence, a different mechanism direction than the one falsified here, and its own preregistration and bands.",
+  "operator_decisions_left_open": [
+    "whether the slot question is answered by the other session's recovery and matrix work rather than by this lane",
+    "whether the reusable paired probe is worth merging to main now or only when a candidate card needs it"
+  ]
+}

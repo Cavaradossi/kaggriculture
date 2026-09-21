@@ -1,0 +1,110 @@
+{
+  "card_id": "CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "instrumentation, Stage P train/validation, Stage S holdout, direct promotion-control H2H, release verification, and current latest-two safety audit",
+  "problem_ids": [
+    "MECH-01",
+    "SCHED-01",
+    "VALUE-01",
+    "EVAL-01",
+    "POLICY-01"
+  ],
+  "hypothesis": {
+    "observation": "The audited stable top-50 cohort reaches liquidation around day 27, while the current terminal code already has deadline-aware harvest/drop/sell safety checks. This leaves a narrower testable boundary than the rejected day6-to-day9 prefix transplant: the order of one worker's already-feasible terminal bundles.",
+    "assumption": "In some observable day27+ states, the frozen parent terminal plan contains two or more individually feasible bundles for the same worker, but its inherited order leaves a lower-value bundle ahead of a bundle with tighter completion slack. Reordering only that worker's bundles can increase completed terminal sales without changing production, market-price assumptions, or other workers.",
+    "falsifiable_prediction": "Fresh instrumentation will find at least one seed cluster in which a single-worker, one-swap ordering differs from the frozen parent, passes an exact pinned-engine completion certificate, and strictly increases completed sold units or certified own-state liquidation value. If no such cluster exists, or if the candidate is behavior-equivalent, this card stops before Stage P.",
+    "solution": "Wrap the frozen parent terminal planner. At the parent terminal decision boundary, enumerate at most one canonical adjacent or pairwise reorder for one worker over bundles already present in the complete parent schedule. Accept only a pinned-engine certificate showing no new overflow, no loss of non-target worker acquisitions, all required harvest/drop/sell deadlines met, and a strict improvement in completed sold units or certified own-state value. All unknown, unsupported, or non-improving states execute the parent unchanged."
+  },
+  "controls": {
+    "frozen_parent": {
+      "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
+      "submission_id": 56280528,
+      "source_sha256": "5f558cd39f30a4ef3425a7bc0baf97e4787e1a26248edc554cbafb2fde8b95d0",
+      "canonical_sha256_v3": "37fed1c1b83d1f9351fb0b7ff0202276f678d96696bfbf35d6631ecb4fcdb23a",
+      "role": "frozen parent continuation and mandatory direct promotion control"
+    },
+    "promotion_control": "Immediately before promotion H2H and upload, query latest-two. Pipe7 repaired 56280528 is mandatory; any stronger or distinct recoverable in-slot artifact is an additional mandatory direct control.",
+    "heterogeneous_opponents": [
+      "tests/fixtures/submissions/tschinkel/main.py",
+      "tests/fixtures/submissions/king/main.py",
+      "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py"
+    ],
+    "engine": "kaggle-environments==1.32.7"
+  },
+  "unique_behavioral_change": "Only at the parent terminal planning boundary, replace one worker's complete parent bundle order with one certificate-gated single-worker reorder. No opening, land, hiring, production, animal, market-price, sell-quantity, other-worker, or pre-terminal behavior changes. The parent terminal schedule is candidate zero and the fallback.",
+  "algorithm": {
+    "window": "Pinned terminal planning window only; no action changes before day27+ and no changes after the certified schedule diverges.",
+    "observable_inputs": [
+      "own state and public market prices available at the terminal planning boundary",
+      "complete frozen-parent terminal schedule",
+      "worker positions, carried inventory, mature resources, shed capacity, and remaining turns"
+    ],
+    "forbidden_inputs": [
+      "seed or episode ID",
+      "opponent identity or hidden state",
+      "future prices, future shops, replay outcomes, or terminal reward",
+      "any candidate search after the online planning budget"
+    ],
+    "candidate_count": 1,
+    "selection": "Canonical worker index, bundle pair, and action JSON ordering fixed before instrumentation; select only a strict certificate winner. Parent continuation remains an explicit candidate.",
+    "fallback": "Any missing parent plan, unsupported state, simulator exception, certificate failure, runtime overage, or observed-state divergence returns the frozen parent action."
+  },
+  "data": {
+    "instrumentation_seeds": [6296, 6297, 6298, 6299],
+    "stage_p_train_seeds": [6300, 6301, 6302, 6303, 6304, 6305, 6306, 6307],
+    "stage_p_validation_seeds": [6308, 6309, 6310, 6311, 6312, 6313, 6314, 6315],
+    "stage_s_holdout_seeds": [6316, 6317, 6318, 6319, 6320, 6321, 6322, 6323],
+    "promotion_h2h_seeds": [6324, 6325, 6326, 6327, 6328, 6329, 6330, 6331, 6332, 6333, 6334, 6335, 6336, 6337, 6338, 6339],
+    "seats": "both",
+    "split_rules": "Instrumentation may inspect trigger, certificate, behavior difference, and runtime telemetry but may not select by terminal reward. Train is the first outcome-bearing split. Validation is unread until train passes; holdout is unread until validation passes; promotion is unread until Stage S passes."
+  },
+  "metrics": [
+    "parent source and artifact identity",
+    "eligible states, candidate behavior differences, accepted certificates, and fallback count",
+    "completed sold-unit delta and certified own-state value delta",
+    "seed-cluster paired W/D/L and Wilson interval",
+    "opponent-stratified score, mean paired margin, and CVaR10",
+    "runtime p50/p95/p99/max",
+    "zero crash, illegal action, timeout, and identity failure"
+  ],
+  "gates": {
+    "instrumentation": "All 4 seeds x both seats x 3 heterogeneous opponents finish DONE/DONE with zero hard failures; at least one seed cluster has an eligible state, an accepted certificate, and a behavior-different candidate. Otherwise reject before outcome-bearing train.",
+    "stage_p_train": "Candidate differs from parent under the fixed probe; seed-cluster paired score is >= 0.5 overall and for every opponent; mean paired margin delta is >= 0; CVaR10 margin delta is >= -2500; zero hard failures.",
+    "stage_p_validation": "Repeat the frozen Stage P train gate on unread validation. Any failure stops before holdout.",
+    "stage_s_holdout": "Seed-cluster Wilson 95% lower bound > 0.5, every opponent score >= 0.5, mean paired margin delta > 0, CVaR10 margin delta >= -2500, and zero hard failures.",
+    "promotion_h2h": "Against Pipe7 and every additional current stronger recoverable control, the candidate must pass the same-protocol direct H2H with seed-cluster Wilson lower bound > 0.5, positive mean margin, CVaR10 delta >= -2500, and zero crash/illegal/timeout/identity failures. Saturated or inconclusive does not pass.",
+    "release": "Only after all prior gates: full TESTING.md and SUBMIT_CHECKLIST.md suite, package audit, canonical package hash, same-probe behavior fingerprint, quota/latest-two/ejection/recoverability audit, and submission_guard."
+  },
+  "budgets": {
+    "instrumentation": "4 seeds x 2 seats x 3 opponents x candidate = 24 games",
+    "stage_p_train": "8 seeds x 2 seats x 3 opponents x {candidate,parent} = 96 games",
+    "stage_p_validation": "96 games",
+    "stage_s_holdout": "96 games",
+    "promotion_h2h": "16 seeds x 2 seats per direct control",
+    "search": "At most one single-worker reorder proposal per eligible state; no Cartesian product or online search.",
+    "workers": "Start at 1; increase only after deterministic equivalence is demonstrated.",
+    "online": "No network, credential, replay, file-write, fitting, or dev-only environment variable."
+  },
+  "stop_conditions": [
+    "seed registry, source, fixture, or engine identity mismatch",
+    "no eligible terminal state, no accepted certificate, or no behavior difference in instrumentation",
+    "any shared-price or opponent-hidden-state dependency",
+    "Stage P train or validation non-inferiority failure",
+    "Stage S strict-improvement failure",
+    "promotion control, runtime, package, latest-two, recoverability, or submission_guard failure"
+  ],
+  "deliverables": [
+    "self-developed candidate wrapper with explicit parent fallback",
+    "bounded offline certificate/evaluation tool",
+    "focused contract and terminal safety tests",
+    "instrumentation and Stage P/S result artifacts",
+    "docs/RESEARCH.md and docs/EXPERIMENT_HISTORY.md updates",
+    "docs/SUBMISSIONS.md only after an actual upload"
+  ],
+  "decision": {
+    "status": "PLAN_READY",
+    "next": "Implement only after preregistration and seed-registry update are committed; begin with instrumentation and stop before Stage P if the behavior-difference gate fails."
+  }
+}

@@ -1,0 +1,22 @@
+{
+ "card_id": "CARD-FASTSIM-ROLLOUT-SEARCH-20260921",
+ "decision": "DECIDED_SECOND_EXAMINER_NOT_CONFIRMED_STOP_CONDITION_3",
+ "decided_utc": "2026-09-21T05:58:29+00:00",
+ "gate_chain": {
+  "substrate": "fastsim validated 18/18 vs pinned 1.32.7 after hinge patch; ECHO 0 on 32 train + 32 validation refs; G0 winner-stream engine equivalence 3/3 seeds exact",
+  "train": "search_train.json: winner 3 sell-quantity edits, mean +960 on 32 seeds, 28/32 positive",
+  "g1_validation": "g1_validation_scores.json: mean +1,118, sd 731, 29/32 positive (criterion: gain>+1%base on >=75% and mean>2sd of gain sd)",
+  "g2_live_tschinkel": "g2_screen.json: delta +159/cluster, LB +80, 12/16 positive, 0 crashes - PASS registered criteria",
+  "g3_tschinkel": "g3_tschinkel.json: delta +325, LB +221, 27/32 positive, 0 crashes",
+  "g3_pipe16": "g3_pipe16.json: delta +112, LB -26.8, 21/32 positive, 0 crashes - FAILS LB>0"
+ },
+ "mechanism_reading": "The edits sell strawberry (early) and wool (late) at doubled quantities. Against the mid-strength examiner this is a durable +325; against pipe16 - which competes for the same town drain - the edge compresses to +112 and the interval spans zero. Same wall as the pipe16-vs-entry head-to-head: our margin against market-stronger opponents is thinner, and a +0.1k edit does not move that.",
+ "magnitude_context": "Even the passing tschinkel delta is +0.36% of control cash, ~ +6 BT points if extrapolated naively; nowhere near the ~660-900 gap to the leader. This card closes the entry grammar with a POSITIVE datapoint (search in the live engine is real but small) rather than a new wall.",
+ "reusable_assets": [
+  "tools/fastsim/ validated + patched port (rollout.exe batch oracle, validate.exe)",
+  "fastsim_record_refs / fastsim_search / fastsim_gate / fastsim_g2_screen (examiner-parameterised)",
+  "full gate protocol: ECHO on recorded refs -> fastsim train/validation -> G0 stream equivalence -> live paired deltas"
+ ],
+ "upload_line": "no candidate, no slot action, incumbent registry untouched (current_incumbent_artifact_id=null). STOP_AND_REPORT for the upload line stands; card 31+ would need a materially larger effect size (vocabulary beyond +-2 quantity factors) which the operator has not authorised and which this card measured as not-yet-present.",
+ "next_reading": "Do not re-bandage the same edit vocabulary with more generations (stop condition 4 of the ladder applies to this card). If the lane continues, the priced question is effect size at joint scale: hire+land+crop-structure edits simultaneously - a new card, new prereg, operator-level approval."
+}
