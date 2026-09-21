@@ -22,7 +22,7 @@ import importlib.util
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 PARENT_PATH = ROOT / ".research/currentgen_matrix_pack/v53_main.py"
 TURNS_PER_DAY = 24
 MAX_ORDERS = 10
