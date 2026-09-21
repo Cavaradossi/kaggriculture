@@ -28,11 +28,27 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.cash_prefix_audit import require_shipped_shape  # noqa: E402
+from tools.sell_price_calibration import load_engine_module, realised_sale  # noqa: E402
+
+_ENGINE = None
+
+
+def load_engine_source():
+    global _ENGINE
+    if _ENGINE is None:
+        _ENGINE, _path = load_engine_module()
+    return _ENGINE
+
+
+def realised_units(engine, product, start_inventory, quantity):
+    return realised_sale(engine, product, start_inventory, quantity)
 from tools.market_cash_recorder import recording  # noqa: E402
 
 STEPS_PER_DAY = 24
 PRODUCTS = ("WHEAT", "CARROT", "TOMATO", "STRAWBERRY", "MELON", "EGG",
             "MILK", "WOOL", "FERTILIZER")
+# The two products the registered card scopes in: held animal output, not an input we also buy.
+SCOPE = ("WOOL", "MILK")
 LAST_DAY = 27
 
 
@@ -59,6 +75,7 @@ def play(entry, opponent, seed, seat=0):
         sales.setdefault(item, []).append(((step - 1) // STEPS_PER_DAY, price))
     shed_rise_day = {}
     prices = {}
+    inventory = {}
     previous = {}
     for step in range(1, len(steps)):
         own = steps[step][0]
@@ -71,7 +88,9 @@ def play(entry, opponent, seed, seat=0):
             previous[item] = count
         for item, price in (own["observation"]["market"]["prices"] or {}).items():
             prices.setdefault(item, {})[day] = int(price)
-    return sales, shed_rise_day, prices
+        for item, stock in (own["observation"]["market"]["inventory"] or {}).items():
+            inventory.setdefault(item, {})[day] = int(stock)
+    return sales, shed_rise_day, prices, inventory
 
 
 def main():
@@ -80,13 +99,15 @@ def main():
     parser.add_argument("--opponent", type=pathlib.Path, required=True)
     parser.add_argument("--seeds", type=int, nargs="+", required=True)
     parser.add_argument("--late-from", type=int, default=28)
+    parser.add_argument("--stage", choices=("ceiling", "impact"), default="ceiling")
     parser.add_argument("--out", type=pathlib.Path)
     args = parser.parse_args()
     require_shipped_shape(args.entry)
 
     episodes = []
     for seed in args.seeds:
-        sales, arrived, prices = play(args.entry, args.opponent, seed)
+        sales, arrived, prices, inventory = play(args.entry, args.opponent, seed)
+        raw = (sales, arrived, prices, inventory)
         best_early = {item: max(price for day, price in units if day <= LAST_DAY)
                       for item, units in sales.items() if any(day <= LAST_DAY for day, _ in units)}
         # What a schedule could actually have done: sell only after the good exists, and only at a price
@@ -119,7 +140,7 @@ def main():
                          "units_sold_late": late_units, "coins_from_late_sales": round(realised_late, 1),
                          "ceiling_if_late_units_had_gone_at_earlier_best": round(ceiling_extra, 1),
                          "ceiling_only_after_the_good_existed": round(actionable, 1),
-                         "per_item": per_item})
+                         "per_item": per_item, "_raw": raw})
         print("seed %d: %d units sold in the season, %d on days %d+ bringing %.0f coins; "
               "ceiling for moving them earlier %+.0f coins"
               % (seed, episodes[-1]["units_sold_all_season"], late_units, args.late_from,
@@ -129,7 +150,54 @@ def main():
                   % (item, detail["late_units"], detail["late_mean_price"],
                      detail["best_earlier_price"], detail["ceiling_extra"]))
 
+    impact_rows = []
+    if args.stage == "impact":
+        engine_path = load_engine_source()
+        for row, seed in zip(episodes, args.seeds):
+            sales, arrived, prices, inventory = row["_raw"]
+            for product in SCOPE:
+                late = [price for day, price in sales.get(product, []) if day >= args.late_from]
+                if not late:
+                    continue
+                options = []
+                for day in range(arrived.get(product, 0), LAST_DAY + 1):
+                    if day not in inventory.get(product, {}):
+                        continue
+                    options.append((day, realised_units(engine_path, product, inventory[product][day],
+                                                        len(late))))
+                if not options:
+                    continue
+                best_day, best = max(options, key=lambda entry: entry[1]["proceeds"])
+                actual_day = max(day for day, price in sales.get(product, [])
+                                 if day >= args.late_from)
+                actual = realised_units(engine_path, product,
+                                        inventory.get(product, {}).get(actual_day, 10000), len(late))
+                impact_rows.append({"seed": seed, "product": product, "late_units": len(late),
+                                    "realised_mean_in_the_game": round(sum(late) / len(late), 2),
+                                    "model_mean_for_those_units": actual["mean_unit_price"],
+                                    "earliest_day_it_existed": arrived.get(product),
+                                    "best_release_day": best_day,
+                                    "gain_allowing_for_our_own_impact":
+                                        round(best["proceeds"] - actual["proceeds"], 1),
+                                    "naive_ceiling_for_this_product":
+                                        row["per_item"].get(product, {}).get("ceiling_extra", 0.0)})
+                print("seed %d %-5s %d late units at a realised mean of %.2f; the model says %.2f for the "
+                      "same units from that inventory; moving them to day %d with our own impact allowed "
+                      "gains %+.0f coins (naive ceiling was %+.0f)"
+                      % (seed, product, len(late), impact_rows[-1]["realised_mean_in_the_game"],
+                         actual["mean_unit_price"], best_day,
+                         impact_rows[-1]["gain_allowing_for_our_own_impact"],
+                         impact_rows[-1]["naive_ceiling_for_this_product"]))
+        gains = [row["gain_allowing_for_our_own_impact"] for row in impact_rows]
+        naive = [row["naive_ceiling_for_this_product"] for row in impact_rows]
+        share = (sum(gains) / sum(naive)) if naive else None
+        print("impact-respecting gain: %s coins, median %.0f, = %.0f%% of the zero-impact ceiling"
+              % ([round(g) for g in gains], sorted(gains)[len(gains) // 2] if gains else 0,
+                 100 * share if share else 0))
+
     ceilings = [row["ceiling_if_late_units_had_gone_at_earlier_best"] for row in episodes]
+    for row in episodes:
+        row.pop("_raw", None)
     report = {"kind": "endgame_sell_ceiling", "card_id": "CARD-ENDGAME-SELL-CEILING-20260921",
               "captured_at": dt.datetime.now(dt.timezone.utc).isoformat(),
               "source": "python tools/endgame_sell_ceiling.py --opponent %s --seeds %s"
@@ -137,6 +205,7 @@ def main():
               "note": "per-unit committed sales only; zero market impact allowed for, so this is a "
                       "ceiling and not a forecast",
               "episodes": episodes,
+              "impact_respecting": impact_rows,
               "ceiling_per_seed": ceilings,
               "median_ceiling": sorted(ceilings)[len(ceilings) // 2] if ceilings else None,
               "actionable_per_seed": [row["ceiling_only_after_the_good_existed"] for row in episodes],
