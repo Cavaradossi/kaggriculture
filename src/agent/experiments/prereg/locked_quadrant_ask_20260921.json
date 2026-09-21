@@ -8,7 +8,19 @@
   "submission_capable": true,
   "distance_to_upload": "one built chain, one paired gate, one runtime gate and one package audit away; nothing is built yet",
   "registered_at_utc": "2026-09-21T21:15:00Z",
-  "status": "S0_PASSED_BUILD_NEXT",
+  "status": "G1A_PLUMBING_PASSED_BAR_RAISED_BY_COLLATERAL",
+
+  "g1a_purchase_control": {
+    "run_at_utc": "2026-09-21T21:24:00Z",
+    "file": "src/agent/experiments/results/locked_quadrant_ask_20260921/g1a_purchase_control.json",
+    "handle_proved_first": "tests/t1_capability/test_locked_quadrant_handle.py, four cases against the pinned engine, all passing: a locked tile refuses PLANT and still consumes no seed while movement over it is allowed; the three purchases cost exactly 1000, 2000 and 4000; a fourth is a silent no-op at any cash; and on ground only the third purchase unlocks, a unit plants, waters inside the yield window and harvests wheat into its own knapsack.",
+    "plumbing": "one BUY_LAND spliced into row 300 of all 13 tapes (that row holds a single order on every tape, so nothing was crowded and the 10-order clip never bit). All four seeds ended with SE unlocked, which is the observable the guard checks before any cash figure is printed.",
+    "cash_deltas": [-4147, -4216, -16014, -7590],
+    "collateral": "the purchase price is 4,000 and the measured cost of buying the ground and doing nothing on it is 150 to 12,000 beyond that, mean -7,992. The shipped plan is not sitting on 100,000 of free budget: it spends to the edge, so a discretionary 4,000 at day 12 silently refuses some of its own later commitments.",
+    "revised_bar_for_g2": "the work chain on the new quadrant must beat the collateral, not the price. On this band it has to add more than roughly 8,000 of terminal cash on average, and more than 16,000 on a seed like 6298, before it is a candidate at all.",
+    "what_still_has_to_be_built": "hands, seeds and a compiled mission chain over the 25 new tiles, inside the 3% idle share of back-half unit-turns or against the displacement of work the plan already does. That is the expensive part and it is not yet attempted."
+  },
+
   "s0_result": {
     "run_at_utc": "2026-09-21T21:17:00Z",
     "file": "src/agent/experiments/results/locked_quadrant_ask_20260921/s0_census.json",
