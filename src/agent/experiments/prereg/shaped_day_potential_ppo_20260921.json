@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "card": "CARD-SHAPED-DAY-POTENTIAL-PPO-20260921",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "train improvement, fresh screen band, fresh confirm band with heterogeneous examiner, then standard release verification",
+  "registered_at_utc": "2026-09-20T21:45:00Z",
+  "branch": "exp/win/shaped-horizon-ppo",
+  "problem_map_contracts": ["POLICY-01", "EVAL-01", "TAPE-01", "SCHED-01", "ECON-01"],
+
+  "question": "Card 25 priced terminal-cash-only PPO on the burned executor and it failed with a named mechanism (farm dies day 14 under harvest spam; the agent never ties the multi-day production chain to the single end-of-season credit). Keeping the return IDENTICAL but moving credit placement to the day the engine actually moved the cash (cash-potential shaping, which telescopes to the same terminal money), does the same registered 150-update schedule produce a worker policy that BEATS the shipped tape control on paired cash?",
+
+  "why_this_is_the_registered_continuation": "Card 25's decision scoped exactly this: 'Any continuation of the burned-net line must be a new preregistration naming what changes (reward horizon, episodes, or action scope).' This card names ONE change: the reward horizon. It is also step 5 of the operator goal's RL research order (reward/gamma/action-granularity ablation), the only research-order step the lane has not executed. It is not a gate move: the funding lines are identical to card 25 (P2 mean >= +2,000), the schedule and hyperparameters are identical, and the comparison against card 25's recorded curve is the ablation reading. Potential-based shaping (Ng-Harada-Russell 1999, gamma 1 case) provably preserves the optimal policy; here it is the same return decomposed per worker chain, so nothing else in the objective changes.",
+
+  "mechanism_being_attacked_measured": "card 25 gate_p1/diagnose evidence: with per-chain credit only at the terminal row (cash ~0-70 across the whole collapsed distribution, advantage sd before normalisation 220 -> 7 as the value head fits near-zero returns), the learner converged to a low-activity fixed point; PLANT spam WAS fixed (988 -> 162) proving reward is the right teacher, but the 29-step plant-water-harvest-sell loop plus multi-day regrowth never became credit. The engine's own daily cash path on the same seed (teacher 301/642/28,449/87,978 at days 3/7/14/21) shows the signal exists every few days; dense placement is the specific untested lever.",
+
+  "rl_problem_specification": {
+    "agent": "same StudentNetwork and mission memory as cards 24-25 (pure-Python forward at deployment, greedy argmax export); initialised from the same BC warm start (sha 6d1d1579e6b1e473, 80 dims, 41-key vocab); PPO modifies only the parameter arrays",
+    "environment": "pinned kaggle-environments 1.32.7 kaggriculture; training opponent mix per batch IDENTICAL to card 25 (50 percent frozen king-buy30-sell25 shelf row seat-mixed, 25 percent shipped tape mirror, 25 percent BC snapshot mirror); market orders and shipped repairs active and untouched (single behaviour change stays: worker decisions)",
+    "observation": "online-legal only, identical 80-dim feature layout; the cash-potential values used for shaping are read from the same observation the policy sees (farm money), so no oracle input is introduced anywhere - neither at collection nor at deployment",
+    "action": "per worker per step: one candidate from the enumerated legal set (moves, PASS, position-relative work verbs, PLANT crop, PICKUP/PLACE item, DROP); market emission untouched (card 23 priced the market layer separately and closed it at +21)",
+    "reward": "CHANGED THIS CARD: per decision row, r_t = own-farm cash at that worker's NEXT row minus cash at this row (cash_end minus cash_at_row on the chain's last row); gamma 1; sums per worker chain to (terminal cash - starting cash), i.e. the terminal-money return of card 25 redistributed to the steps where cash moved; no intermediate bonuses, no shaped term for activity counts - the only potential is money the engine actually booked",
+    "return_and_discount": "finite-horizon undiscounted terminal return, IDENTICAL in total to card 25; GAE(lambda 0.95) against the learned value head for variance reduction; value head now predicts cash-to-go from the row",
+    "policy_value_model": "policy softmax over candidate scores (same arithmetic as export); value head linear on the 32-wide body; advantage normalised per update batch; clip 0.2 with gradient zeroed on held rows",
+    "transition_termination": "engine steps to DONE 718",
+    "exploration_exploitation": "on-policy sampling from the softmax during collection (temperature 1.0); greedy at checkpoint evaluation, screen, confirm, and in the exported package",
+    "learning_algorithm": "PPO clipped surrogate, numpy mirror reusing the finite-difference-verified assembly of card 25 (tools/tape_executor_ppo_gradient_check.py must report GRADIENTS_MATCH on the modified collector before any engine minute is spent in the full schedule)",
+    "hyperparameters": {
+      "updates": 150,
+      "episodes_per_update": 64,
+      "gradient_rows_per_episode": 320,
+      "checkpoint_every_updates": 15,
+      "checkpoint_eval_clusters": 8,
+      "checkpoint_selection": "highest greedy mean cash on the checkpoint band; ties keep earlier",
+      "random_seed": 20260921,
+      "adam_lr": 2.5e-4,
+      "clip": 0.2,
+      "entropy_bonus": 0.01,
+      "value_coefficient": 0.5,
+      "gae_lambda": 0.95,
+      "passes_per_batch": 4,
+      "minibatch_rows": 512,
+      "export": "same student_package path: overlay of worker decisions on the shipped entry, pure-Python inference, shipped tape playback as exception fallback"
+    },
+    "evaluation_metrics_and_deployment_constraints": "paired cash difference per seed cluster versus the shipped control, dual seat averaged within cluster; crash/illegal count; verb and daily-cash census on the best checkpoint (tape_executor_diagnose); turn p99 under 10 ms in-run; behaviour fingerprint must differ from the control; submission-side budget class unchanged (no training, no network, fixed weights)"
+  },
+
+  "fixed_parent_and_controls": {
+    "parent": "Git shipped entry at main (origin/main 789eb3e ancestor of 39e6268 tape lineage); executor assets selectively transplanted from audited branch exp/win/ppo-executor-paired-gain per repository rule (that branch unmerged pending operator push)",
+    "promotion_control": "the shipped entry unchanged",
+    "examiners": {
+      "training_and_screen": "king-buy30-sell25 shelf row",
+      "confirm": "tschinkel tests/fixtures/submissions/tschinkel/main.py"
+    }
+  },
+
+  "single_behaviour_change": "worker decisions come from the shaped-reward trained net; market emission, repairs, routing, and liquidation unchanged; versus card 25 the only registered difference is reward placement (and the seed band offset), never the funding lines",
+
+  "data_splits_and_seed_bands": {
+    "checkpoint_eval_band": "1069048-1069055",
+    "collection_band": "1069056-1069255",
+    "train_improvement_band": "1069056-1069071 (evaluation consumption inside the training band; reporting gate)",
+    "screen_band": "1069256-1069271 (fresh)",
+    "confirm_band": "1069272-1069303 (fresh)",
+    "reserved_fresh": "1070304-1070511 (card 25 reservation, untouched)",
+    "card_25_consumed_never_reused": "1070048-1070303 fully marked consumed by cards 24-25",
+    "walk_evidence": "tools/mission_chain_seed_walk.py 1069000 1069399 on 2026-09-20T21:41Z: band_clean true, used_in_candidate_band {} (output recorded in results dir)"
+  },
+
+  "gates": {
+    "S0_instrument": "gradient check GRADIENTS_MATCH on the modified collector, then a 2-update smoke with non-degenerate advantage statistics; plus the BC warm start greedy baseline measured ONCE on band 1069048-055 for the early-stop comparison and for card 25 comparability (instrument readings, not outcome gates)",
+    "P1_train_improvement": "best checkpoint vs shipped control, 16 clusters dual seat on 1069056-071: mean paired cash difference strictly positive. Zero does not pass; reporting gate before spending fresh bands",
+    "P2_screen": "fresh 16 clusters dual seat king examiner: mean >= +2,000 AND one-sided 95 percent lower bound > 0 AND >= 11/16 clusters positive AND zero crashes AND turn p99 < 10 ms",
+    "P3_confirm": "fresh 32 clusters dual seat tschinkel: mean > 0 AND one-sided 95 percent lower bound > 0; only confirmation authorises packaging",
+    "release": "SUBMIT_CHECKLIST plus the four extra upload rules; upload date is a future day (09-20 quota consumed by the parallel session)"
+  },
+
+  "budget": "measured card 25 cost per update at 12 workers was 39-43 wall seconds with 9,600 episodes and zero crashes: 150 updates ~1.8 wall hours plus ~250 gate/checkpoint episodes. Hard caps identical to card 25: 12,000 collection episodes, 4 wall hours, lowered worker count under memory pressure, evaluation on its dedicated retried pool.",
+
+  "stop_conditions": [
+    "1. P1 after the full 150-update schedule is not strictly positive: DECIDED_SHAPED_HORIZON_NO_GAIN - the reward-horizon ablation is complete (terminal-only from card 25 versus day-potential here, same everything else) and the burned-net line closes at two horizons priced; no fresh bands are spent.",
+    "2. Internal time-saver with disclosure, gate lines untouched: if the greedy checkpoint band cash at update 75 AND at every later checkpoint stays below the S0 BC baseline on the same band, stop the schedule at 150 anyway but report; do NOT spend P2 before P1 exists.",
+    "3. P2 fails mean or lower-bound or positive-cluster line: DECIDED, no P3, no packaging; screen band becomes consumed and declared.",
+    "4. Any crash or illegal action in screen/confirm playthroughs: candidate dead (exporter repair attempts capped at three, gate lines untouched).",
+    "5. Collection budget exhaustion before P1 positive: stop at 12,000 episodes and report the best checkpoint honestly."
+  ],
+
+  "known_risks_disclosed_before_running": [
+    "Shaping can still lose: the collapsed student distribution may visit worlds where NO sequence of legal worker choices recovers the production chain within one season (covariate shift was measured at 988-plant scale in card 24); the honest prior is improvement from near-zero toward BC-level (hundreds), not toward the 80k control.",
+    "Cash deltas carry market noise (opponent-driven prices, card 23's two-order finding) so per-step credit is noisy even when correctly placed; GAE and advantage normalisation handle variance, not bias - but the telescoping identity keeps the bias at zero by construction.",
+    "The ceiling facts from cards 11/12 still hold: gains may not come from shorter paths; this card bets specifically on the production chain becoming visible in cash when it pays, which cards 11-12 did not touch (they re-optimised a fixed activity set)."
+  ],
+
+  "deliverables": [
+    "tools/tape_executor_shaped_ppo.py (day-potential collector and GAE on the card-25 audited mirror) plus the reused gradient check",
+    "src/agent/experiments/results/shaped_horizon_ppo_20260921/ (s0/p1/p2/p3 jsons, update curve, checkpoint evals, decision.json, seed walk output)",
+    "candidate package folder (kept out of Git) with parameter sha and behaviour fingerprint recorded",
+    "RESEARCH closing section whatever the outcome, including the side-by-side curve against card 25 (the ablation reading)"
+  ]
+}
