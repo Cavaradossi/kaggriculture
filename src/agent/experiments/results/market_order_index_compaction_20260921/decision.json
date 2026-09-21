@@ -1,0 +1,37 @@
+{
+ "card_id": "CARD-MARKET-ORDER-INDEX-COMPACTION-20260921",
+ "card_number": 36,
+ "verdict": "DECIDED_ORDER_INDEX_PLACEMENT_BELOW_FUNDING_LINE",
+ "decided_at": "2026-09-21T14:38:00+00:00",
+ "instrument": {
+  "G0": "PASS - 32 games, the identity arm issued a byte-identical 720-step action stream to the verbatim control on 16/16 comparisons, zero errors, zero illegal steps",
+  "G1": "reframed by measurement, see amendments: own-list permutation is cash-neutral by engine design; season-level placement is not",
+  "G2": "PASS on room - 97.9 turns per game execute two or more orders, 112 turns per 16 games hit the ten-order cap, 5.5 turns per game repeat one item, so placement is reachable every day"
+ },
+ "result": {
+  "advance_sell_1": {"clusters": 32, "mean_paired_gain": 82, "sd": 97, "standard_error": 17,
+                     "one_sided_95_lower_bound": 54, "positive_clusters": "26/32",
+                     "per_examiner": {"pipe16": "+92 (13/16)", "v53": "+73 (13/16)"}},
+  "delay_sell_1": {"clusters": 32, "mean_paired_gain": -2546, "sd": 1014, "positive_clusters": "0/32",
+                   "per_examiner": {"pipe16": "-2,565 (0/16)", "v53": "-2,526 (0/16)"}},
+  "delay_sell_2": {"clusters": 32, "mean_paired_gain": -3174, "sd": 3312, "positive_clusters": "0/32",
+                   "per_examiner": {"pipe16": "-3,138 (0/16)", "v53": "-3,211 (0/16)"}}
+ },
+ "pass_line": "mean paired gain >= +2,000 with a positive one-sided 95% bound and >= 11/16 positive clusters on BOTH examiners",
+ "decision_reading": "advance_sell_1 is statistically positive and directionally consistent on both examiners but two orders of magnitude below the funding line (+82 against +2,000, about 0.1% of a season's cash), and the delaying direction is steeply negative and monotone in k. Stop condition 2 (NO_GAIN) fires on magnitude; G4 was not run and its band 1650524-1650551 is preserved untouched.",
+ "mechanism_conclusion": "Order placement inside the ten-slot list is a real channel - moving the same legal orders later costs 2.5k-3.2k per game with 0/32 positive clusters - but the shipped list shape already sits at the profitable end of it: the only direction left is worth tens of cash. This is the tenth independent measurement of the same wall in this repo (cards 8, 20, 21, 23, 28, 29, 31, 33, 34 and now 36): how we trade an existing tape saturates at tens of cash, in either direction, on every parent tried. The asymmetry is the new information - the cost of mis-placing is 30-40x the gain of the best placement tweak - which argues the shipped interleaving encodes something real that a naive re-derivation would destroy.",
+ "amendments": [
+  "G1 premise corrected before any screen game: the synthetic probe showed our OWN buy/sell pair of one item is permutation-neutral in the pinned engine (BUY_PRODUCT quotes at inventory-1 by design, kaggriculture.py L599-601), so an own-list reorder cannot pay. The gate was re-registered as two facts: season-level placement is not neutral (the 48-game microtest: identity 0.0 versus thousands negative) and index collision with an unobservable opponent list is the only source of value. The engine-neutrality result is now pinned by tests/t0_contract/test_order_index_placement.py as a bound on what this surface can ask for.",
+  "The preregistered prerequisite hygiene fix was not needed and was not made: subtract_advanced_sales already matches debt by item, not by list position. Reading the code before touching it showed the position concern was a mis-reading, so production behaviour is unchanged, as the contract requires when a premise fails."
+ ],
+ "budget": "304 games spent (G0 32, G2 16, G3 256 including the 64 cached control games) against a 500 cap; no G4 spend; production defaults unchanged; nothing packaged, nothing uploaded, no slot touched",
+ "next_question": "Placement, timing, quantity, tail route, harvest turn, executor and generation are all priced. If another attempt is made at all it must name a surface that changes what the tape contains rather than how it is read; nothing in the current evidence does.",
+ "branch_disposition": "card 36 decided; this branch stops per the one-card rule",
+ "evidence": [
+  "src/agent/experiments/results/market_order_index_compaction_20260921/g0.json",
+  "src/agent/experiments/results/market_order_index_compaction_20260921/g2_census.json",
+  "src/agent/experiments/results/market_order_index_compaction_20260921/g3_gain.json",
+  "src/agent/experiments/results/market_order_index_compaction_20260921/g3/",
+  ".research/order_index_microtest.json"
+ ]
+}

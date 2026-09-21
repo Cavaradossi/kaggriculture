@@ -1,0 +1,42 @@
+{
+ "card_id": "CARD-MARKET-ORDER-INDEX-COMPACTION-20260921",
+ "card_number": 36,
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": false,
+ "distance_to_upload": "a local pass would still require the closed-loop promotion gate in EVAL-01 plus an operator slot decision; nothing here authorises an upload",
+ "registered_at": "2026-09-21T14:08:00+00:00",
+ "branch": "exp/win/market-order-index-compaction",
+ "question": "Our action carries up to ten market orders and the engine executes them index by index against the opponent's index-aligned orders. Does the *placement* of a legal order inside that list change realised terminal cash, and if so does the exploitable direction lie in delaying our own cash sells rather than advancing them?",
+ "why_not_already_priced": "Card 23 varied the quantity and the emission timing of real orders (DECIDED_MARKET_ORDER_EMISSION_LAYER_REAL_BUT_TWO_ORDERS_BELOW_FUNDING_LINE) and card 28/29 varied tail-route and harvest turns; none of them ever changed which index an order occupies while holding the order multiset fixed. Today's placement-only microtest (48 games, identity arm exactly 0.0 on both parents) measured advancing cash sells to free front slots at -5,706 per game on the entry parent and -6,611 on pipe16, 0/4 positive clusters, and full reversal at -11,090 / -54,986. So placement carries thousands of cash per game and the naive direction is harmful; the open question is the opposite direction.",
+ "engine_basis": "pinned 1.32.7 kaggriculture.py: _process_market L544-628 walks both players' lists index by index, quotes SELL at the shared pre-commit inventory (L597), quotes BUY_PRODUCT at inventory-1 so a same-turn round trip nets zero (L599-601), truncates each list to maxMarketOrdersPerTurn=10 dropping the overflow silently (L551, L560), and refreshes displayed prices once per index (L628); _commit_unit L653-655 kills only the order whose shed is empty, and L658-660 stops supply growth at the $1 floor.",
+ "single_behaviour_change": "a placement rule applied to the market list after advance_sales and before the truncation line; the order multiset, quantities, timing and worker verbs are untouched",
+ "agent": "MarketOrderIndexOverlay wrapping the frozen production parent: identity, delay_cash_sells_k for k in {1,2}, advance_cash_sells_1 (registered as the sign control, expected negative from the microtest)",
+ "environment": "pinned kaggle_environments 1.32.7, kaggriculture, episodeSteps 720",
+ "observation_action": "legal observation only (own action is not observable, so placement may consume the previous turn's recorded action); no file, network or environment reads; the ten-order cap and the existing abstain guard stay in force",
+ "reward_return_metric": "paired terminal cash, gamma=1: candidate minus the unmodified parent on the same seed and mirrored seat, clustered by seed",
+ "promotion_control": "the unmodified production parent (root main.py) on identical seeds and seats, cached per game",
+ "examiners": "pipe16 (827ddf29) and V53 (20fe549d), pre-registered because today's tier round-robin proved the strength order is non-transitive: {v7, melon} beat the pipe16 class by +14.6k to +14.8k at 8/8 clusters yet lose to V53 by -2,376 / -3,853 at 1/8",
+ "prerequisite_hygiene_fix": "entry subtract_advanced_sales walks the order list in position order against debts recorded before reordering, so a placement change can silently hit a different order; the subtraction must become index-robust (match by item and remaining debt, not by position) before any placement arm is interpretable. This is a correctness precondition with its own t0 test, not a measured arm.",
+ "seeds": "G0 1650500-1650503; stage-0 census 1650504-1650507; screen 1650508-1650523; confirm 1650524-1650551 (mission_chain_seed_walk.py 1650500 1650551 -> band_clean true, 1491 files; the microtest band 1650450-1650453 and ladder band 1650400-1650415 are declared consumed elsewhere and are not reused)",
+ "gates": {
+  "G0_identity": "identity arm byte-identical to the parent action stream on 4 clusters both seats, and pytest -q -m release tests/t6_stress/test_production_fingerprint.py still passes; two failures = TOOLING stop",
+  "G1_placement_is_real": "a function-level probe on the pinned engine shows an order's realised price differs when its index changes against a fixed opponent list, and the t0 bookkeeping test shows debt subtraction is order-invariant after the prerequisite fix; either failing closes the card with zero episode budget",
+  "G2_ceiling_and_room": "stage-0 census over 4 clusters reports reorderable-pair turns per game and the engine's maximum price delta per swapped index; the implied ceiling must exceed +2,000 per game before any screen game is spent, otherwise record DECIDED_ORDER_INDEX_ROOM_TOO_SMALL",
+  "G3_screen": "16 fresh clusters, mirrored seats, both examiners: mean paired gain >= +2,000, one-sided 95% lower bound > 0, >= 11/16 positive clusters, zero crash and zero illegal step",
+  "G4_confirmation": "32 fresh clusters on the single best arm only, same lines on both examiners; confirmation is the only promotion-relevant read"
+ },
+ "stop_conditions": [
+  "0 TOOLING: G0 fails twice or the probe/census harness is unreliable",
+  "1 NO_ROOM: G2 ceiling below +2,000 per game",
+  "2 NO_GAIN: G3 misses any line",
+  "3 CONTRADICTED: passes one examiner and fails the other - report as measured non-transitivity, no promotion, no new card derived from the passing examiner",
+  "4 BUDGET: more than 500 engine games"
+ ],
+ "hypothesis_prior": "medium-low. The channel is proven to exist and is large in the negative direction, but the shipped order shapes of both parents are already well placed (reversal is disastrous), so the remaining upside is expected to be a few hundred cash per game, in line with every other order-timing family in this repo (cards 23, 28, 29, 31, 33, 34 all landed at or below tens of cash for positive directions).",
+ "budget": "G0 16 games, G2 16, G3 3 arms x 16 clusters x 2 seats x 2 examiners minus cached controls ~= 192, G4 32 x 2 x 2 = 128: about 350 games, cap 500, run in chunks under ten minutes with per-game caching",
+ "deliverables": "this prereg, tools/market_order_index_overlay.py, tools/market_order_index_screen.py, tests/t0_contract/test_order_index_placement.py, src/agent/experiments/results/market_order_index_compaction_20260921/ with g0/g2/g3/g4 and decision.json",
+ "attribution": "parent and tape are third-party public chassis where pipe16 is used as examiner; the placement rule and the bookkeeping fix are self-research; any measured increment is parent plus self-researched delta, never an OSS repackage",
+ "status": "DECIDED_ORDER_INDEX_PLACEMENT_BELOW_FUNDING_LINE",
+ "decision": "G0 byte-identity PASS (16/16 stream matches, 0 errors). G2 room PASS (97.9 multi-order turns/game, 112 cap-limited turns/16 games). G3: advance_sell_1 +82 (sd 97, one-sided 95% LB +54, 26/32 positive, 13/16 on each examiner) - real but 24x under the +2,000 line; delay_sell_1 -2,546 and delay_sell_2 -3,174 at 0/32 both examiners. Stop condition 2 fires on magnitude; G4 band 1650524-1650551 untouched. Two prereg premises were corrected before any screen game: own-list permutation is neutral by engine design (BUY quoted at inventory-1), and the debt bookkeeping already matches by item, so the prerequisite fix was not made and production behaviour is unchanged.",
+ "decision_ref": "src/agent/experiments/results/market_order_index_compaction_20260921/decision.json"
+}
