@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 PACKS = {
     "v53": ".research/currentgen_matrix_pack/v53_main.py",
     "v50": ".research/currentgen_matrix_pack/v50_main.py",

@@ -7,7 +7,10 @@
   "registered_at": "2026-09-21T07:14:30+00:00",
   "branch": "exp/win/currentgen-pairwise-matrix",
   "question": "On the current-generation pack set {V53, V50, pipe16, our-parent(0909+overlays)}, does a resolved best pure strategy exist under mirror-paired local play, and is the V50-vs-V53 promotion-control ambiguity resolvable or must both stay frozen (docs/RESEARCH.md section 2.2)?",
-  "problem_map_contracts": ["EVAL-01", "OPP-01"],
+  "problem_map_contracts": [
+    "EVAL-01",
+    "OPP-01"
+  ],
   "packs": {
     "v53": ".research/currentgen_matrix_pack/v53_main.py sha256 20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e (registry ART-OSS-V53, in-slot latest-two)",
     "v50": ".research/currentgen_matrix_pack/v50_main.py sha256 044a26601be23816d397c51c22c4d86b938f8bac4b914f9bea1fbe38bac1e8a5 (registry ART-OSS-V50, in-slot latest-two)",
@@ -24,6 +27,7 @@
   ],
   "budget": "192 games at ~10 s each on 6 workers, about 6 minutes wall; single dedicated pool, no nesting",
   "deliverables": "src/agent/experiments/results/currentgen_pairwise_matrix_20260921/matrix.json with per-pair rows and the R1-R3 verdicts",
-  "status": "RUNNING",
-  "decision": null
+  "status": "DECIDED",
+  "decision": "R1 promotion control resolves to V53 (14/16); R2 field-dominant pack is pipe16; ordering pipe16 > V53 > V50 > parent",
+  "decision_ref": "src\\agent\\experiments\\results\\currentgen_pairwise_matrix_20260921\\decision.json"
 }
