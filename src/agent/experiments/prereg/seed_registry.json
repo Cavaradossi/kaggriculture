@@ -637,17 +637,12 @@
     }
   },
   "reserved_future_blocks": {
-    "mid_season_sell_release_20260919": {
-      "card": "CARD-MID-SEASON-SELL-RELEASE-20260919",
-      "branch": "exp/win/mid-season-sell-release",
-      "stage_0_executable": {"lo": 6372, "hi": 6375, "consumed": true, "unused": {"lo": 6376, "hi": 6379}},
-      "stage_p_train": {"lo": 6380, "hi": 6387, "sealed_unread": true},
-      "stage_p_validation": {"lo": 6388, "hi": 6395, "sealed_unread": true},
-      "stage_s_holdout": {"lo": 6396, "hi": 6403, "sealed_unread": true},
-      "promotion_h2h": {"lo": 6404, "hi": 6419, "sealed_unread": true},
-      "held_unused": {"lo": 6360, "hi": 6371},
-      "status": "DECIDED_REJECT_STAGE0_NO_MEASURABLE_GAIN",
-      "note": "6372-6375 consumed by Stage 0. 6376-6383, 6388-6395, 6396-6403 and 6404-6419 were never read and stay reserved for any future card that re-enters this axis. Blocks 6340-6355 consumed by CARD-ORACLE-CEILING-PROBE-20260919, 6356-6359 by design-time parent economics. 6340-6355 were consumed by CARD-ORACLE-CEILING-PROBE-20260919 and 6356-6359 by design-time parent economics on the probe branch, so neither may serve as a gate sample here. No seed in 6360-6419 has been read."
+    "oracle_ceiling_probe_20260919": {
+      "card": "CARD-ORACLE-CEILING-PROBE-20260919",
+      "branch": "exp/win/oracle-ceiling-probe",
+      "probe": {"lo": 6340, "hi": 6355, "consumed": true},
+      "status": "DECIDED_CEILING_LIMITED_NOT_FUNDABLE",
+      "note": "Fresh disjoint block reserved before any outcome-bearing run. Blocks through 6263 are consumed and 6296-6339 are reserved by CARD-TERMINAL-BUNDLE-ORDER-OPTION-20260918, so 6340-6355 is the first free block. Seeds 6340-6355 consumed by the terminal-window ceiling measurement; 6340-6345 additionally reused by the same card for the window sweep. 6346-6355 remain unread by any other card."
     },
     "v46_module_attribution": {
       "card": "CARD-V46-MODULE-ATTRIBUTION",
@@ -1043,17 +1038,6 @@
       "pipe7_promotion_h2h": {"lo": 6280, "hi": 6295, "sealed_unread": true, "closed": true},
       "status": "DECIDED_REJECT_INSTRUMENTATION_NO_STEP0_TRANSFORM",
       "note": "Instrumentation completed 24/24 DONE/DONE with zero hard failure, but the preregistered step0 opening transform occurred in 0 seed clusters. Later splits remain unread and are closed."
-    },
-    "front_loaded_sale_release": {
-      "card": "CARD-FRONT-LOADED-SALE-RELEASE-20260919",
-      "branch": "exp/win/front-loaded-sale-release",
-      "stage_0_executable": {"lo": 6500, "hi": 6507, "consumed": true, "planned_use": "6500-6503"},
-      "stage_p_train": {"lo": 6508, "hi": 6515, "sealed_unread": true, "closed": true},
-      "stage_p_validation": {"lo": 6516, "hi": 6523, "sealed_unread": true, "closed": true},
-      "stage_s_holdout": {"lo": 6524, "hi": 6531, "sealed_unread": true, "closed": true},
-      "promotion_h2h": {"lo": 6532, "hi": 6547, "sealed_unread": true, "closed": true},
-      "status": "DECIDED_REJECT_STAGE0_NO_MEASURABLE_GAIN",
-      "note": "Registered 2026-09-19 before any implementation or outcome-bearing run. Stage 0 used 6500-6503 both seats against three examiners and rejected the rule at -0.345 percent mean own-cash gain; later blocks were closed unread. Seeds 6340-6355, 6356-6359, 6372-6375 and 6380-6419 were used by the ceiling probe and the rejected withhold card on their own branches; 6500+ is above every block registered anywhere."
     }
   },
   "e0_calibrate": [
