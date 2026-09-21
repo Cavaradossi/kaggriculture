@@ -80,6 +80,33 @@ raw 未含 team ID 等字段时，从对应 listing/selection 证据关联并记
 display name 推断。三类证据可以通过已证实的身份关联，但不能因标题、队名、
 版本号或行为相似而合并为同一实现。每个研究用 catalog 都须先通过相关审计。
 
+### OSS 语义去重与快速上线
+
+开源代码的去重分四层，按强度递增，不能把较弱层级写成较强结论：
+
+1. `EXACT_SOURCE_DUPLICATE`：源码字节或规范化解码后的 `main.py` 完全相同。
+2. `CANONICAL_PACKAGE_DUPLICATE`：规范化归档成员和内容哈希相同。
+3. `BEHAVIOR_EQUIVALENT`：同一固定探针协议、同一引擎 pin、同一 seed/座位安排下，
+   行为指纹相同，并通过受控多 seed 双座位复核。
+4. `BEHAVIOR_FAMILY_RELATED`：行为接近、共享载荷、共同底盘或血缘相近，但尚未
+   证明完整行为等价。
+
+只有前三层可以阻止重复上传候选；第四层只能合并到行为族或血缘 DAG，不能删除候选。
+尤其是线上 publicScore 的差异足以否定“行为等价”的断言，但不能单独证明机制差异。
+`submission_guard.py` 的固定指纹是去重门，不是强度门；所有强度结论仍须来自同一
+父包、同一考官和同一 seed-cluster 的配对评测。
+
+新增可运行 OSS 后，快速上线固定为以下顺序，任何一步失败都停止上传并保留证据：
+
+`discover -> capture -> extract -> static audit -> exact/canonical dedup ->
+behavior probe -> smoke -> paired screen -> package audit -> submission guard ->
+proxy-aware upload -> submission tag -> ledger/registry/DAG update -> public convergence wait`.
+
+快速筛选允许使用小批量 paired screen 淘汰明显退化者，但不能把低功效结果写成
+“无效”；上传记录必须注明是 `PRODUCTION_CANDIDATE` 严格晋级，还是操作者明确授权的
+`observation challenger`。上传后至少等待两小时 UTC 墙钟并收集足够公开局，再比较
+latest-two；早期分数和一次失败都不构成轮换依据。
+
 ## 目录契约
 
 ```text

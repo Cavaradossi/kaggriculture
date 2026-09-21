@@ -14,6 +14,38 @@
 | 当前在槽、production、缺失审计 | [RESEARCH.md](RESEARCH.md)；根入口与隔离上传包分别识别 |
 | 本地研究过程与负例 | [EXPERIMENT_HISTORY.md](EXPERIMENT_HISTORY.md)，不在此重复扩写 |
 
+### 2026-09-22 OSS refresh: Farmer Wheat and Pipe18
+
+- `56445003`: `lynnsakurai/farmer-john-and-the-wheat-seller`; uploaded
+  `2026-09-21T22:54:28.387000+00:00`; package
+  `dist/oss-refresh-20260922/farmer-wheat.tar.gz`; canonical v3
+  `d690b7c82ec27632be22695dcc04dae77deed929ea2d0b3a42385436d6c766d4`;
+  source/main SHA-256 `3abd40ee...9ceb5e`; behavior fingerprint
+  `fingerprint_v1:569cdbb0fc2d7dd1:cb6e12d23e3e2591`; role `observation challenger`;
+  license `UNVERIFIED_NO_LICENSE_CAPTURED`.
+- `56445007`: `nathanjacob/kaggriculture-pipe-18-six-layers`; uploaded
+  `2026-09-21T22:54:56.927000+00:00`; package
+  `dist/oss-refresh-20260922/pipe18.tar.gz`; canonical v3
+  `dca85cb116aa4cb7d7093e2a5cb9d19e3043f08b56053cb972abb764300fd478`;
+  source/main SHA-256 `a4a563c6...20d7`; behavior fingerprint
+  `fingerprint_v1:ce73bdd24de20e0b:0ad97762c07ac01a`; role `observation challenger`;
+  license `UNVERIFIED_NO_LICENSE_CAPTURED`.
+- At the `2026-09-21T22:56:17.8077747Z` CLI observation, both were `PENDING`;
+  the in-slot controls were Farmer John `56426854` at `2541.1` and Yummers
+  `56426863` at `2483.4`. Farmer Wheat screened `8W/0D/0L` seed clusters
+  against each control (15W/0D/1L games, zero crashes). Pipe18 screened
+  `7W/0D/1L` clusters against each (13W/0D/3L games, zero crashes; Wilson
+  lower `0.5291`). These are observation screens, not a claim that Pipe18
+  passed the strict promotion gate.
+- Both packages are single-file captures and have no captured license sidecar.
+  The upload preserves that caveat. The exact evidence and semantic-dedup
+  decision are in `replay_catalog/references/oss-refresh-2026-09-22.json`.
+
+| 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
+|---|---:|---|---|---|---|---|---|
+| 2026-09-22 | `56445003` | `ART-OSS-FARMER-WHEAT-20260922` | observation challenger | `sub/2026-09-22-farmer-wheat-56445003` | `lynnsakurai/farmer-john-and-the-wheat-seller`; single-file capture; new canonical package and fixed-probe behavior fingerprint | Uploaded **2026-09-21T22:54:28.387000+00:00**; `PENDING` at **2026-09-21T22:56:17.8077747Z**; latest-two then `{56426854, 56426863}`; remaining one slot | `UPLOADED_WAITING_PUBLIC`; strict promotion was not claimed |
+| 2026-09-22 | `56445007` | `ART-OSS-PIPE18-20260922` | observation challenger | `sub/2026-09-22-pipe18-56445007` | `nathanjacob/kaggriculture-pipe-18-six-layers`; single-file capture; new canonical package and fixed-probe behavior fingerprint | Uploaded **2026-09-21T22:54:56.927000+00:00**; `PENDING` at **2026-09-21T22:56:17.8077747Z**; latest-two then `{56426854, 56426863}`; remaining one slot | `UPLOADED_WAITING_PUBLIC`; 7/8 cluster screen is non-inferiority/observation evidence, not strict promotion |
+
 ## 1. 上传台账
 
 ### 2026-09-21 Farmer John and Yummers observation challengers

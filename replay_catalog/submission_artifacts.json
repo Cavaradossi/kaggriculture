@@ -488,6 +488,72 @@
    "note": "In-slot latest-two member uploaded 2026-09-20T16:33:42Z as 56401279. Direct adoption of public notebook ahmedberatozer/kaggriculture-v53-opening-signature; not a self-research result. Frozen source now clone-reproducible via the fixture path; package_commit/source_tag remain for the operator ledger pass. restore_eligible stays false until the operator names this artifact id in a restore request.",
    "package_commit": "696429c",
    "tag_note": "tag points at the registration commit carrying the clone-reproducible fixture bytes; package_commit is that commit, not a Kaggle build step"
+  },
+  {
+   "artifact_id": "ART-OSS-FARMER-WHEAT-20260922",
+   "submission_ids": [
+    "56445003"
+   ],
+   "canonical_sha256": "d690b7c82ec27632be22695dcc04dae77deed929ea2d0b3a42385436d6c766d4",
+   "canonical_sha256_v1": "a99ed2001a7d856a07f898096d0fc32e1d950806dbce629860a24c0b72beb6e3",
+   "canonical_sha256_v2": "2455d3411a3aa519bd47bdb47e08d8e918171a176b191654317c64d42f4cffa8",
+   "canonical_sha256_v3": "d690b7c82ec27632be22695dcc04dae77deed929ea2d0b3a42385436d6c766d4",
+   "source_sha256": "3abd40ee238911772bfc496d61283e119707f81a19797fe2f0b47aa3039ceb5e",
+   "package_sha256": "9db6046a9845c84b76ff346fed9ca8e8b279d8e358d04c5b354d4f64f7a03bb2",
+   "source": "dist/oss-refresh-20260922/farmer-wheat.tar.gz",
+   "behavior_fingerprint": "fingerprint_v1:569cdbb0fc2d7dd1:cb6e12d23e3e2591",
+   "source_tag": "sub/2026-09-22-farmer-wheat-56445003",
+   "status": "UPLOADED_WAITING_PUBLIC",
+   "restore_eligible": false,
+   "evidence": "src/agent/experiments/results/oss_refresh_20260922_farmer_wheat_vs_farmer_john_seed0_7.json",
+   "note": "OSS observation challenger from lynnsakurai/farmer-john-and-the-wheat-seller; direct 8-seed dual-seat screen against both latest-two controls. Single-file capture with no license sidecar; license status UNVERIFIED_NO_LICENSE_CAPTURED. This upload was explicitly operator-authorized and is not a strict promotion claim.",
+   "lineage": {
+    "source": "lynnsakurai/farmer-john-and-the-wheat-seller",
+    "behavior_family": "farmer-wheat-seller",
+    "license_status": "UNVERIFIED_NO_LICENSE_CAPTURED",
+    "dedup_status": "new canonical package and fixed-probe fingerprint; related families are not treated as equivalent"
+   },
+   "latest_public_observation": {
+    "captured_at": "2026-09-21T22:56:17.8077747Z",
+    "source": "kaggle competitions submissions -c kaggriculture --csv",
+    "kind": "submission_status_observation",
+    "submission_id": "56445003",
+    "status": "PENDING",
+    "latest_two": false
+   }
+  },
+  {
+   "artifact_id": "ART-OSS-PIPE18-20260922",
+   "submission_ids": [
+    "56445007"
+   ],
+   "canonical_sha256": "dca85cb116aa4cb7d7093e2a5cb9d19e3043f08b56053cb972abb764300fd478",
+   "canonical_sha256_v1": "4c905a06f2dc16a54b88bc281423639057fc17624c024e569c7a62357c55439e",
+   "canonical_sha256_v2": "f5b6d7771671de2960a29beab39d6f1e66720c08fca635fa7d40132a35be1539",
+   "canonical_sha256_v3": "dca85cb116aa4cb7d7093e2a5cb9d19e3043f08b56053cb972abb764300fd478",
+   "source_sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+   "package_sha256": "c4058314674046d76bd519e3e70bc89270cbe5fc57d9fdd4c03950e445ce6210",
+   "source": "dist/oss-refresh-20260922/pipe18.tar.gz",
+   "behavior_fingerprint": "fingerprint_v1:ce73bdd24de20e0b:0ad97762c07ac01a",
+   "source_tag": "sub/2026-09-22-pipe18-56445007",
+   "status": "UPLOADED_WAITING_PUBLIC",
+   "restore_eligible": false,
+   "evidence": "src/agent/experiments/results/oss_refresh_20260922_pipe18_vs_farmer_john_seed0_7.json",
+   "note": "OSS observation challenger from nathanjacob/kaggriculture-pipe-18-six-layers; direct 8-seed dual-seat screen against both latest-two controls. Single-file capture with no license sidecar; license status UNVERIFIED_NO_LICENSE_CAPTURED. This upload was explicitly operator-authorized and is not a strict promotion claim.",
+   "lineage": {
+    "source": "nathanjacob/kaggriculture-pipe-18-six-layers",
+    "behavior_family": "pipe18",
+    "license_status": "UNVERIFIED_NO_LICENSE_CAPTURED",
+    "dedup_status": "new canonical package and fixed-probe fingerprint; related families are not treated as equivalent"
+   },
+   "latest_public_observation": {
+    "captured_at": "2026-09-21T22:56:17.8077747Z",
+    "source": "kaggle competitions submissions -c kaggriculture --csv",
+    "kind": "submission_status_observation",
+    "submission_id": "56445007",
+    "status": "PENDING",
+    "latest_two": false
+   }
   }
  ],
  "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",

@@ -1,0 +1,64 @@
+{
+  "captured_at": "2026-09-21T22:56:17.8077747Z",
+  "source": "kaggle competitions code refresh plus local extraction and paired engine runs; exact commands recorded in the result files and upload ledger",
+  "kind": "oss_refresh_and_upload_observation",
+  "engine": "kaggle-environments==1.32.7",
+  "latest_two_at_capture": {
+    "captured_at": "2026-09-21T22:56:17.8077747Z",
+    "source": "kaggle competitions submissions -c kaggriculture --csv",
+    "submissions": [
+      {
+        "submission_id": "56426854",
+        "name": "Farmer John",
+        "public_score": 2541.1
+      },
+      {
+        "submission_id": "56426863",
+        "name": "Yummers",
+        "public_score": 2483.4
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "source": "lynnsakurai/farmer-john-and-the-wheat-seller",
+      "main_sha256": "3abd40ee...9ceb5e",
+      "behavior_family": "farmer-john-wheat-seller",
+      "screen": {
+        "farmer_john_56426854": "8W/0D/0L seed clusters; 15W/0D/1L games",
+        "yummers_56426863": "8W/0D/0L seed clusters; 15W/0D/1L games"
+      },
+      "result_paths": [
+        "src/agent/experiments/results/oss_refresh_20260922_farmer_wheat_vs_farmer_john_seed0_7.json",
+        "src/agent/experiments/results/oss_refresh_20260922_farmer_wheat_vs_yummers_seed0_7.json"
+      ],
+      "upload": {
+        "submission_id": "56445003",
+        "artifact_id": "ART-OSS-FARMER-WHEAT-20260922",
+        "tag": "sub/2026-09-22-farmer-wheat-56445003"
+      },
+      "license_status": "UNVERIFIED_NO_LICENSE_CAPTURED"
+    },
+    {
+      "source": "nathanjacob/kaggriculture-pipe-18-six-layers",
+      "main_sha256": "a4a563c6...20d7",
+      "behavior_family": "pipe18",
+      "screen": {
+        "farmer_john_56426854": "7W/0D/1L seed clusters; 13W/0D/3L games; Wilson lower 0.5291",
+        "yummers_56426863": "7W/0D/1L seed clusters; 13W/0D/3L games; Wilson lower 0.5291"
+      },
+      "result_paths": [
+        "src/agent/experiments/results/oss_refresh_20260922_pipe18_vs_farmer_john_seed0_7.json",
+        "src/agent/experiments/results/oss_refresh_20260922_pipe18_vs_yummers_seed0_7.json"
+      ],
+      "upload": {
+        "submission_id": "56445007",
+        "artifact_id": "ART-OSS-PIPE18-20260922",
+        "tag": "sub/2026-09-22-pipe18-56445007"
+      },
+      "license_status": "UNVERIFIED_NO_LICENSE_CAPTURED"
+    }
+  ],
+  "dedup_decision": "Farmer John and Yummers are behavior-family relatives, not behavior-equivalent: their 11-hour public scores differed by 66.7 and the local paired screen was 2W/6D/0L for Farmer John over Yummers. Related-family status does not suppress either upload.",
+  "upload_policy": "Both were uploaded as observation challengers under explicit operator request; this is not a strict self-research promotion claim."
+}

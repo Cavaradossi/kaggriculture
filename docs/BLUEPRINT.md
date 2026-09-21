@@ -82,6 +82,27 @@ module reaches a stable interface, a compatibility/safety screen changes a
 status, or the current productization parent changes.  It retires only if module
 assembly is replaced by a different current owner registered here.
 
+### OSS intake and semantic dedup contract
+
+The reusable OSS intake is deliberately separate from module assembly.  Each
+capture first receives source/package hashes, a fixed-probe behavior fingerprint,
+and a relationship classification in the lineage DAG.  Exact duplicates and
+behavior-equivalent artifacts are suppressed; related behavior families remain
+separate candidates until the paired screen establishes that they can be
+collapsed.  A score gap between two uploads is a reason to reopen an
+equivalence claim, not a mechanism attribution.
+
+The short operational path is:
+
+`discover -> capture -> extract -> audit -> dedup -> probe -> smoke -> paired
+screen -> package/guard -> upload -> tag -> ledger -> convergence`.
+
+The path is reusable for every new OSS refresh.  It must preserve the capture
+command, `captured_at`, `kind`, source/main/package hashes, license caveat,
+lineage family, paired result, and the exact upload tag.  It is a release
+workflow, not a replacement for the research card or the strict promotion
+gate.
+
 ## Production ownership
 
 The root `main.py` is the production shop-router-0909 policy after
