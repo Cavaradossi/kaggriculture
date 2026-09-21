@@ -16,6 +16,18 @@
 
 ## 1. 上传台账
 
+### 2026-09-21 Farmer John and Yummers observation challengers
+
+- `56426854`: `lynnsakurai/farmer-john-and-the-idle-seller`; package SHA-256 `a89970bfcc5ddacd2ee1ce88209b3a9450418cd4e858b6b2c7ef88f7281cf4ae`; `main.py` SHA-256 `2e614aa25ce95a8c854bc99e9081c24d0d1328ae59be2467bbee347ad6072f69`; uploaded `2026-09-21T11:06:56.610000+00:00`; status `PENDING`; observation challenger.
+- `56426863`: `romantamrazov/kaggriculture-yummers`; package SHA-256 `6f5dc6868618e39a9529e5a186b6d6352308020a4c23c4ce40fe46aef9eea962`; `main.py` SHA-256 `254eba4713f092e7bbdd6efe8b2b31ee8cf2873fcfbdf16ca7c530628a0f51ef`; uploaded `2026-09-21T11:07:13.233000+00:00`; status `PENDING`; observation challenger; captured `LICENSE.txt` and `NOTICE.txt`.
+- Both candidates completed the same local V53 paired screen on seeds `0..7`: `5W/0D/3L` seed clusters, `10W/0D/6L` games, zero crashes. Their identical outcome and margin profile is evidence of a shared behavior family or common semantic ancestry, not two independent trials; no exact-source equivalence has been established.
+- Farmer John was uploaded as a single `main.py` because no license file was present in the captured artifact; this is a provenance/license caveat, not an assertion of independent licensing clearance. Neither upload is an incumbent replacement or a self-research result. Wait at least two hours from each UTC upload time and collect a meaningful public window before comparing them.
+
+| 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
+|---|---:|---|---|---|---|---|---|
+| 2026-09-21 | `56426854` | `ART-OSS-FARMER-JOHN-IDLE-SELLER-20260921` | observation challenger | `sub/2026-09-21-farmer-john-idle-seller-56426854` | `lynnsakurai/farmer-john-and-the-idle-seller`; single-file capture; package SHA-256 `a89970bf...1cf4ae`; source SHA-256 `2e614aa2...d6072f69`; suspected shared behavior family with Yummers and the current strong OSS screen | Uploaded **2026-09-21T11:06:56.610000+00:00**; `PENDING` at capture; remaining submissions `4` immediately after upload | `UPLOADED_WAITING_PUBLIC`; local screen is an observation filter, not a strict promotion proof; no captured license file |
+| 2026-09-21 | `56426863` | `ART-OSS-YUMMERS-20260921` | observation challenger | `sub/2026-09-21-yummers-56426863` | `romantamrazov/kaggriculture-yummers`; `main.py` + `LICENSE.txt` + `NOTICE.txt`; package SHA-256 `6f5dc686...eea962`; source SHA-256 `254eba47...0f51ef`; suspected shared behavior family with Farmer John and the current strong OSS screen | Uploaded **2026-09-21T11:07:13.233000+00:00**; `PENDING` at capture; remaining submissions `3` immediately after upload | `UPLOADED_WAITING_PUBLIC`; local screen is an observation filter, not a strict promotion proof; upstream notice preserved |
+
 ### 2026-09-20 V53 opening signature
 
 - Kaggle submission: `56401279`, artifact `ART-OSS-V53-OPENING-SIGNATURE-20260921`, role `challenger`.
