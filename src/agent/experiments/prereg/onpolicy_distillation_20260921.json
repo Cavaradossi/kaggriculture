@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "card": "CARD-ONPOLICY-DISTILLATION-20260921",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "label census, aggregated distillation, closed-loop floor, paired improvement, fresh screen and confirm with heterogeneous examiner, then standard release verification",
+  "registered_at_utc": "2026-09-21T00:02:00Z",
+  "branch": "exp/win/onpolicy-distillation",
+  "problem_map_contracts": ["POLICY-01", "EVAL-01", "TAPE-01", "SCHED-01"],
+
+  "question": "Priority route 4 is the one route this lane never ran: card 24 failed behaviour cloning through covariate shift - the exact failure DAgger exists to fix - and the disposition record says the distillation premise was shelved, not falsified, because its own hour-level precondition was never measured. Does the SHIPPED TEACHER still carry an imitable plan ON THE STUDENT'S OWN VISITED STATES (census), and if so does aggregated on-policy distillation produce a burned executor that beats the shipped control by the registered paired gates?",
+
+  "staged_design_one_card_one_question": "Stage A is the census (cheap, ~16 episodes): per-worker-step labelability = the shipped entry's own action for that worker slot is inside the student's legal candidate set at the student-visited state. Measured on TWO student distributions: the card-24 BC warm start (the policy whose collapse mechanism this route must repair) and the card-25 terminal-PPO checkpoint 150 (a second, reward-shifted distribution). Funding line A: mean labelability >= 0.75 on at least one distribution. Below it the card closes route 4 with a number and NO training is spent - that is still the answer this route has never had. Only if A passes does stage B run: 8 aggregation rounds, each round collects 64 dual-seat episodes with the CURRENT student on fresh band seeds, appends every labelable (state, keys, teacher-index) sample to a reservoir (cap 120,000 rows, uniform resample beyond it), and retrains the same numpy BC mirror from the round's own weights (card 24's optimiser settings: 40 epochs, lr 5e-3, batch 32). Stage C1 is a closed-loop floor; C2/P2/P3 are the same paired gates as cards 25-26.",
+
+  "rl_problem_specification": {
+    "agent": "same StudentNetwork and mission memory (pure-Python forward, greedy argmax export), warm-started from bc_warm_start_parameters.json sha 6d1d1579e6b1e473",
+    "environment": "pinned kaggle-environments 1.32.7 kaggriculture; census and collection opponents: student drives our side over the shipped entry skeleton (tapes, repairs, market emission untouched); the teacher is that same shipped entry evaluated on the same observation - no second world, no opponent dependence inside the episode (single-seat rollouts vs the king shelf row for realistic drift)",
+    "observation": "online-legal only, identical 80-dim feature layout; the teacher acts on the same observation the student saw, so labels need no private information",
+    "action": "per worker per step, one candidate from the enumerated legal set (identical space to cards 24-26); market emission untouched",
+    "reward_and_return": "none - the supervised loss is cross-entropy against teacher indices; the RETURN that matters is terminal cash, measured only by the paired gates; the registered justification is the theorem-level relation: imitation on the learner's own state distribution removes the O(T^2) shift compounding that pure BC suffers, if teacher plans remain legal where the student drifts",
+    "policy_value_model": "policy softmax over candidate scores (export arithmetic unchanged); value head carried but untrained (no RL loss in this card)",
+    "transition_termination": "engine steps to DONE 718",
+    "exploration_exploitation": "collection rollouts are GREEDY student play (the deployment-time distribution); the only stochasticity is which band seeds each round draws, fixed by schedule",
+    "learning_algorithm": "DAgger-style aggregation (uniform beta over rounds: every round's samples enter the pooled set with equal weight, no discount) plus the card-24 supervised mirror; teacher-labelable row = candidate_key_for_action(teacher slot action) is in the student's key list",
+    "hyperparameters": {
+      "census_seeds": "1068000-1068007 dual seat, king examiner",
+      "census_labelability_funding_line": 0.75,
+      "aggregation_rounds": 8,
+      "episodes_per_round": 64,
+      "round_seeds": "1068016-1068079 both seats in round order (each round uses the next 8 clusters, never reused across rounds)",
+      "bc_retrain": "40 epochs from current weights, lr 5e-3, batch 32 (card 24 settings), validation split = samples from seeds where index mod 8 >= 6 within the pooled set",
+      "reservoir_cap_rows": 120000,
+      "random_seed": 20260921
+    },
+    "evaluation_metrics_and_deployment_constraints": "C1 floor: greedy package on 1068000-007 dual seat vs king, mean cash >= 10,000 AND verb census shows the shift pathology absent (PLANT <= 1.5x teacher, no single verb exceeding 25% of worker steps). C2: P1-shape paired vs shipped control, improvement band 1068064-1068079 clusters where collection did NOT use them (collection seeds are disjoint from the improvement band by the round schedule above - bands 1068064-079 are census/collection-overlap: therefore C2 uses 1068080-1068095 instead). P2 screen 1068112-127, P3 confirm 1068128-159 tschinkel; same funding lines as cards 25-26; crash/illegal, p99 < 10 ms, behaviour fingerprint differs from control; submission-side budget class unchanged."
+  },
+
+  "fixed_parent_and_controls": {
+    "parent": "Git shipped entry at origin/main 789eb3e (executor assets transplanted from exp/win/bc-ppo-tape-executor and exp/win/ppo-executor-paired-gain, both audited and unmerged pending operator push)",
+    "promotion_control": "the shipped entry unchanged",
+    "examiners": {"census_collection_c1_c2_screen": "king-buy30-sell25 shelf row", "confirm": "tschinkel tests/fixtures/submissions/tschinkel/main.py"}
+  },
+
+  "single_behaviour_change": "worker decisions come from the distilled net; market emission, repairs, routing, liquidation unchanged",
+
+  "data_splits_and_seed_bands": {
+    "census_band": "1068000-1068007",
+    "collection_band": "1068016-1068079 (rounds consume 8 clusters each, disjoint within the card)",
+    "c2_improvement_band": "1068080-1068095 (fresh vs collection)",
+    "reserved": "1068096-1068111",
+    "screen_band": "1068112-1068127 (fresh)",
+    "confirm_band": "1068128-1068159 (fresh)",
+    "unused_reserved": "1068160-1068499",
+    "walk_evidence": "tools/mission_chain_seed_walk.py 1068000 1068499 on 2026-09-20T23:59Z: band_clean true, used_in_candidate_band {} (output in results dir)"
+  },
+
+  "gates": {
+    "A_label_census": "mean labelable fraction >= 0.75 for at least one of the two student distributions (per-episode means over 16 census episodes; reported per distribution with per-verb starvation histogram)",
+    "B_aggregate": "runs only if A passes; per-round pooled sample count, training loss and held-out agreement reported (instrument, no funding line)",
+    "C1_closed_loop_floor": "mean greedy cash >= 10,000 on the census band vs king AND shift-pathology census clean (PLANT <= 1.5x teacher; max verb share <= 25%)",
+    "C2_paired_improvement": "best final-round weights vs shipped control, 16 clusters dual seat on 1068080-095: mean paired cash difference strictly positive",
+    "P2_screen": "fresh 16 clusters king: mean >= +2,000 AND one-sided 95 LB > 0 AND >= 11/16 positive AND zero crashes AND p99 < 10 ms",
+    "P3_confirm": "fresh 32 clusters tschinkel: mean > 0 AND one-sided 95 LB > 0; only confirmation authorises packaging"
+  },
+
+  "budget": "census 16 episodes; aggregation <= 512 episodes + 8 numpy BC retrains (card 24 measured 3.5 min for 40 epochs at 53k rows, pool grows to <= 120k so <= 8 min per round, all in-process); C1 16, C2 64, P2 64, P3 128 => hard cap 800 episodes and 4 wall hours; workers per RAM.",
+
+  "stop_conditions": [
+    "1. A below 0.75 on both distributions: DECIDED_TEACHER_PLAN_NOT_IMITABLE_ON_STUDENT_STATES - priority route 4 closes with its census number and the shelved-not-falsified disposition is retired honestly; no training minutes are spent.",
+    "2. C1 fails: DECIDED_ONPOLICY_DISTILLATION_BELOW_CLOSED_LOOP_FLOOR with per-round agreement curves; no paired bands are spent.",
+    "3. C2 not strictly positive: DECIDED_ONPOLICY_DISTILLATION_NO_GAIN; screen and confirm stay unconsumed.",
+    "4. Any crash or illegal action in C1/C2/P2/P3 playthroughs: candidate dead (exporter repair attempts capped at three).",
+    "5. Budget exhaustion before a registered decision: report the stage reached honestly; no extension without recording."
+  ],
+
+  "known_risks_disclosed_before_running": [
+    "Labelability can fail exactly where it matters: the states where the student drifts furthest from the tape are the states where the teacher's step-indexed verbs are illegal, so even a pass near the line could leave the informative tail unlabelled - the per-verb starvation histogram is registered as part of the census output to make that visible either way.",
+    "DAgger mitigates shift compounding, it does not remove it: with 720-step horizons and a stochastic opponent pool, eight aggregation rounds may still converge near BC-level behaviour; the honest prior for C1 is uncertain, and the C2 funding line is unchanged at strictly-positive paired.",
+    "The ceiling facts still stand (cards 11/12): even a faithful imitator inherits a tape whose internal waste is ~1%, so this route's upside over the control is NOT supposed to come from worker cleverness but from being a correct executor of the tape's plan at all - that is exactly what card 24 proved BC is not."
+  ],
+
+  "deliverables": [
+    "tools/onpolicy_distillation_census.py (labelability probe on two student distributions, per-verb starvation histogram)",
+    "tools/onpolicy_distillation_train.py (round-scheduled collection with in-episode teacher labelling, reservoir, retrain-from-weights, per-round reports and exported checkpoint parameters)",
+    "src/agent/experiments/results/onpolicy_distillation_20260921/ (census, rounds, C1/C2/P2/P3 jsons, decision.json)",
+    "RESEARCH closing section whatever the outcome, retiring or converting the shelved-not-falsified disposition for route 4"
+  ]
+}
