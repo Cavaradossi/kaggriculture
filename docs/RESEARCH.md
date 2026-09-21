@@ -219,7 +219,15 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 
 `CARD-PRODUCTION-CHAIN-GENERATION-20260921`（class `PRODUCTION_CANDIDATE`，lane `planning`，
 分支 `exp/win/production-chain-generation`，预注册 `src/agent/experiments/prereg/production_chain_generation_20260921.json`，
-状态 **`PREREGISTERED_NOT_AUTHORISED`**——一集未跑，等 §2.4 那条 DRAFT 路线被正式提名或否决）。
+状态 **`G0_DONE_G1_AWAITING_AUTHORISATION`**——只跑了 **G0 仪器接受**（父包不变，4 局），**G1 审计一集未开**，等 §2.4 那条 DRAFT 路线被正式提名或否决）。
+
+**G0 结果（18:12Z）**：父包原样对 `king-buy30-sell25` 打 2 个 seed × 双座位＝4 局，
+**逐日现金恒等式 4/4 全精确**（每局 60 座位-日、约 4,700 条引擎内金币事件）；
+入口终局现金 84,958 / 84,958 / 101,217 / 111,759；**父包自己最紧的一天盘中只留 25 金币**——
+这条就是"更早买"必须活下来的余量，也是后面任何现金预测要对齐的标尺。
+证据：`results/production_chain_generation_20260921/g0_parent_cash_prefix.json`（含 seed 走查登记与磁带字节哈希口径说明：
+Windows 工作副本是 CRLF 的 `978925b8…`，提交内 blob 是 `17d503f2…`，比之前先看清比的是哪一份）。
+常驻仪器：`tools/cash_prefix_audit.py`（+ 4 条契约测试），移植 `tools/market_cash_recorder.py`（+ 2 条）。
 
 卡问的不是"联合编辑会不会正好"，而是**挡住联合编辑的那道检查本身对不对**：
 `docs/history/planning.md:114` 记着当年 25 个扩张候选**全部在价值门之前死掉，20 个死于保守的负现金检查**；

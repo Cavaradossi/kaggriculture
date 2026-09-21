@@ -7,8 +7,8 @@
   "class": "PRODUCTION_CANDIDATE",
   "submission_capable": true,
   "distance_to_upload": "five gates. G0 instrument identity, G1 affordability audit, G2 generator yield, G3 paired gain against two examiners, G4 runtime, then the release set in docs/TESTING.md and docs/SUBMIT_CHECKLIST.md",
-  "status": "PREREGISTERED_NOT_AUTHORISED",
-  "authorisation_note": "docs/RESEARCH.md section 2.4 lists this route as a DRAFT direction and says it carries no execution authorisation. This file supplies the missing hypothesis, splits, metrics, gates, budget and stop conditions so the operator can promote or reject it on evidence. No episode has been played for this card and none will be before the operator names it PLAN_READY.",
+  "status": "G0_DONE_G1_AWAITING_AUTHORISATION",
+  "authorisation_note": "docs/RESEARCH.md section 2.4 lists this route as a DRAFT direction and says it carries no execution authorisation. What has been played is G0 only: four episodes of the shipped parent against a frozen opponent, with no intervention, to prove the cash reader against the engine. That is instrument acceptance, not a candidate result, and it consumes two seeds labelled for that purpose. G1, the affordability audit whose number decides whether the route continues, has not been played and will not be before the operator names this card PLAN_READY.",
   "registered_at_utc": "2026-09-21T17:26:00Z",
   "parent_package": {
     "path": "main.py plus actions.json at this branch root",
@@ -120,5 +120,38 @@
       "measured_reason": "the central registry is stale by at least card 30's 64 seeds, which the walk sees and do_not_reuse does not. No threshold, band, metric or stop condition changed",
       "not_started_yet": "no episode has been played for this card, so this is a pre-run tightening, not a retrospective edit"
     }
-  ]
+  ],
+  "progress": {
+    "g0_result": {
+      "played_at_utc": "2026-09-21T18:13:15.157299+00:00",
+      "episodes": 4,
+      "seeds_consumed": {
+        "purpose": "G0 instrument identity, parent unchanged",
+        "list": [
+          1700000,
+          1700001
+        ]
+      },
+      "identity": "exact on every episode; 60 seat-days each checked against the engine's own coin movements, about 4,700 recorded movements per episode",
+      "parent_cash_facts": {
+        "tightest_lowest_cash_held_any_day": 25.0,
+        "terminal_cash": [
+          84958.0,
+          84958.0,
+          101217.0,
+          111759.0
+        ],
+        "unsolvent_days": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "reading": "the reader agrees with the engine, so an affordability forecast built on it can be held to the same standard. The parent's own season never holds less than 25 coins, which is the headroom a chain edit has to live inside",
+      "evidence": "src/agent/experiments/results/production_chain_generation_20260921/g0_parent_cash_prefix.json and g0_seed_walk.json"
+    },
+    "g1_result": null,
+    "note": "G0 is instrument acceptance on the unchanged parent. G1, the audit that decides whether the route continues, has not been run and is what the operator's decision is about."
+  }
 }
