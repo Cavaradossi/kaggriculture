@@ -8,7 +8,7 @@
   "submission_capable": true,
   "distance_to_upload": "nothing has been built or run beyond the ceiling census; G2 candidate, G3 paired gate, G4 runtime and G5 release all ahead, and no gate of this card authorises an upload",
   "registered_at_utc": "2026-09-21T20:32:00Z",
-  "status": "G1_DONE_SHAPE_FUNDED_PENDING_PORTFOLIO_SELECTION",
+  "status": "DECIDED_NEGATIVE_FOR_THE_REGISTERED_SHAPE",
   "problem_contracts": [
     "PROBLEM_MAP.md MARKET-01 and ECON-01",
     "PROBLEM_MAP.md SCHED-01 standing measuring rule for any labour or release edit",
@@ -153,5 +153,45 @@
     ],
     "evidence": "src/agent/experiments/results/endgame_sell_ceiling_20260921/impact.json",
     "commit": "b131263"
-  }
+  },
+  "g2_g3_result": {
+    "run_at_utc": "2026-09-21T21:01:00Z",
+    "what_had_to_be_fixed_first": "the arm's first six readings were all exactly +0 because kaggle_environments picks the last callable inserted into the entry's namespace, and the layer's own `_BASE_AGENT = agent` was that callable. The wrapper now has a name the parent never used and the base sits in a list, and the arm refuses any run where the layer offered no in-scope unit.",
+    "g2_candidate": "one shape, the registered one: offer at half the best price the engine showed while the good existed (WOOL 109, MILK 120), at most 4 units a turn, from day 6 for wool and day 10 for milk. It ran to DONE on four seeds in both seat orders.",
+    "g3_paired_gain": {
+      "observations": 8,
+      "gain_per_observation": [
+        -3222.0,
+        -3222.0,
+        -4.0,
+        -4.0,
+        -223.0,
+        -223.0,
+        -653.0,
+        -653.0
+      ],
+      "mean": -1025.5,
+      "positive": "0 of 8",
+      "seat_effect_on_the_parent": "0.0 on every seed, measured not assumed"
+    },
+    "attribution": "the engine filled the same number of units of every product for layer and parent alike, and the coins moved through the shared price path, including products the rule never touches. G1's +84%-of-ceiling figure was a bound on a bulk move of units already sold, not what a per-turn rule keeps.",
+    "gates_not_reached": [
+      "G0_instrument_identity",
+      "G4_runtime",
+      "G5_release"
+    ],
+    "decision_file": "src/agent/experiments/results/endgame_clip_release_20260921/decision.json",
+    "evidence_files": [
+      "src/agent/experiments/results/endgame_clip_release_20260921/arm_seat_corrected.json",
+      "src/agent/experiments/results/endgame_clip_release_20260921/attribution.json"
+    ]
+  },
+  "amendments": [
+    {
+      "at_utc": "2026-09-21T21:05:00Z",
+      "what_changed": "the paired gate now reads the parent in both seat orders, so a gain is compared against the parent in the same seat order; and the arm refuses a run where the layer offered nothing.",
+      "why": "the first version compared layer-as-seat-1 against parent-as-seat-0. The measurement happened to show the parent's cash is identical in both seat orders here, so no earlier number changed, but the comparison was not defined correctly.",
+      "also": "two contract tests were added: the loader's last-callable rule, and that the production entry's last callable is its own `agent`."
+    }
+  ]
 }
