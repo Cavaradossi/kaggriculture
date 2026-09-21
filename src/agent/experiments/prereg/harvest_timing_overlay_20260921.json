@@ -32,5 +32,9 @@
  "budget": "<= 900 engine episodes total across gates; workers sized to free memory (4-8) per standing operator note.",
  "deliverables": "tools/harvest_timing_overlay.py (pure function, RERAISE test switch, fallback-by-construction), tools/harvest_timing_learn.py (resumable jsonl ledger at (table,seed,seat) grain), prereg + decision.json + per-gate JSONs under src/agent/experiments/, t0 tests for the eligibility guard, and an operator-menu line regardless of outcome.",
  "portfolio_note": "After any decided card in this lane the next registered action must be a PRODUCTION_CANDIDATE, STOP_AND_REPORT, or operator-synthesized line; this card is the PRODUCTION_CANDIDATE slot for the harvest-timing surface only and does not reopen plan generation, executor policies, or selection among shipped tapes.",
- "amendments": []
+ "amendments": [
+  "A1 (2026-09-21T03:57Z, before any outcome-bearing P0/G1 run): the pinned engine's tile verbs carry NO coordinates - WATER/HARVEST/PLANT operate on the tile the worker STANDS on (kaggriculture.py: farmer_ops act via unit position; farm.farmer=[x,y], farm.hands=[[x,y],...], tiles[y][x]). The registered eligibility guard 'next tape turn is PASS or a same-tile repeat' is implemented engine-faithfully as: lookahead turns are PASS or a repeat HARVEST for that slot (the only non-moving verb compatible with the delayed action itself), position-invariance is checked on standing coordinates, and market orders are confirmed to live in a separate action['market'] channel and never in worker slots. Hypothesis, arms, gates, bands, and budget unchanged."
+ ],
+ "status": "DECIDED_HARVEST_TIMING_CEILING_BELOW_SCREEN",
+ "decision_ref": "src/agent/experiments/results/harvest_timing_overlay_20260921/decision.json"
 }
