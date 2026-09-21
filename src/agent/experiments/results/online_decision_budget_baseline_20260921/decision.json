@@ -1,0 +1,186 @@
+{
+  "kind": "online_decision_budget_baseline_decision",
+  "card_id": "CARD-ONLINE-DECISION-BUDGET-BASELINE-20260921",
+  "topic": "online-decision-budget-baseline",
+  "class": "FOUNDATION",
+  "decided_at_utc": "2026-09-21T16:28:00Z",
+  "verdict": "DECIDED_BASELINE_MEASURED_THE_RESERVE_NOT_THE_TURN_LIMIT_BINDS",
+  "one_sentence": "The deployed entry, the tape player that ships, spends 0.031 milliseconds at the median and 0.14 to 0.26 seconds over a whole episode, a quarter of one percent of the sixty second reserve, so what an additive layer has to respect is the reserve and not the one second turn limit, and the reserve leaves about twenty milliseconds of mean work per turn.",
+  "validity": {
+    "wrapper_changes_nothing": "all four shapes produced the identical submitted-action digest and the identical terminal cash on both seeds (88,278 and 38,198), so the added milliseconds are the only difference",
+    "repeatability": "two independent child runs per seed and shape; p50 spread 0.03 ms, cold start spread 2.0 ms, so the figures are stable enough to be used as a denominator on this machine",
+    "fail_closed_guard_added": "the child now refuses to report if it saw fewer turns than the episode had, because the engine swallows an agent exception and the harness would otherwise publish a budget measured on an empty list; this caught a real broken variant during the build",
+    "caveats": [
+      "single machine, Windows 11, CPython 3.13.15; treat the numbers as this chassis' budget, not a Kaggle-confirmed one",
+      "the opponent seat ran from a file while the entry ran in-process, which is the deployed shape for the entry but means no cross-process overhead is included in the entry's own timings"
+    ]
+  },
+  "allowance_this_establishes": {
+    "arithmetic": "the reserve is 60 seconds; the deployed entry consumes 0.26 of it at the slower seed. A layer that runs on all 719 turns may therefore average (0.25 x 60 - 0.26) / 719 = 20.7 ms and still keep total episode use under a quarter of the reserve. The one second turn limit is not approached by the entry under either harness, worst turn 107 ms.",
+    "consequence_for_gates": "a p99 gate of 10 ms per turn, which recent candidate cards registered, is comfortably satisfiable for rule, table and market-edit shapes and is not what protects the episode; the mean is. Runtime gates should state a mean budget and a whole-episode fraction, and keep p99 as the shape check",
+    "consequence_for_models": "card 22 measured a student network at 602.7 ms mean per turn. Against this baseline that is 433 seconds of a 60 second reserve, seven times over, so the reason model inference is excluded on this path is the episode reserve and the mean, not the per-turn timeout"
+  },
+  "consumed_budget": "16 child episodes at about five seconds each, plus the 800-call fallback sweep; two timing seeds consumed, 1652000 and 1652001, walk recorded beside this file; the re-measurement opened no new band, it reused timing seeds 1652000 and 1652001 for sixteen further child episodes, one 800 call fallback sweep and one profiling run",
+  "consequences_for_this_branch": "no candidate, no screen band, no promotion control, and nothing that authorizes an upload or a slot change",
+  "what_a_later_builder_should_still_measure": "the 538th step's ~100 ms turn is the only structure in this data that a new layer could collide with, and no explanation for it exists yet. A gc callback probe or a run with the collector disabled would settle it in minutes",
+  "evidence": {
+    "budget": "src/agent/experiments/results/online_decision_budget_baseline_20260921/budget.json",
+    "walk": "src/agent/experiments/results/online_decision_budget_baseline_20260921/seed_band_walk.json",
+    "instrument": "tools/decision_budget_measure.py with five contract tests",
+    "preregistration": "src/agent/experiments/prereg/online_decision_budget_baseline_20260921.json",
+    "deployed_entry_reading": "budget_deployed_tape_entry.json",
+    "legacy_entry_reading_relabelled": "budget_legacy_policy_entry.json",
+    "slow_turn_attribution": "slow_turn_attribution.json"
+  },
+  "amendments": [
+    {
+      "amended_at_utc": "2026-09-21T16:43:00Z",
+      "what": "re-measured after fixing a wrapper defect, and one number in this card is now known to be instrument-dependent",
+      "wrapper_defect": "the shapes built their lookup table inside the timed call. Fixed to prepare once, with a test asserting one build across two hundred turns. Re-measuring changed nothing material: median 1.15 to 1.27 ms, p99 2.5 to 2.6 ms, episode 0.83 to 0.91 s",
+      "disagreement_kept_visible": "the profiling card measures the same call, inside the same live episode, at 0.031 ms median with two turns above one millisecond, where this harness reports 1.25 ms median and 444 of 719 turns above one millisecond. Neither instrument attributes the difference, so it is recorded as unresolved rather than explained, and this card's numbers are read as an upper bound on the entry's own cost",
+      "conclusion_that_survives": "the sixty second episode reserve, not the one second turn limit, is the binding allowance, and it is conservative under either reading: at the slower numbers the entry uses 1.5 percent of the reserve, at the faster ones under a tenth of a percent"
+    },
+    {
+      "amended_at_utc": "2026-09-21T17:00:00Z",
+      "what": "the card had measured the wrong agent, and the instrument disagreement left open by the previous amendment is closed",
+      "defect": "the default entry argument is the branch root main.py. On the line this branch was cut from, that file is the legacy policy, so all sixteen episodes priced the legacy planner while the text said deployed entry. The report did record the entry hash, and I read it as a number instead of as an identity check",
+      "fixed_at_source": "tools/decision_budget_measure.py now refuses any entry with no actions.json beside it, which is the discriminator between the two agents and part of the package contract in AGENTS.md, and the report records the tape hash as well. Test: test_the_loader_refuses_an_entry_that_is_not_the_shipped_package_shape",
+      "re_measured_on": "the deployed pair, main.py 118f1ca6 with actions.json 17d503f2, same two seeds, same opponent file, same four shapes, sixteen episodes",
+      "what_survived": "the conclusion, in a stronger form. The reserve binds rather than the turn limit and the mean is what protects the episode: the allowance is 20.7 ms a turn instead of 19.6, and the entry uses a quarter of a percent of the reserve instead of 1.5 percent",
+      "what_changed": "per turn cost is four times smaller than the first reading (0.031 ms median, not 1.25), the cold cost is a 31 to 38 ms first turn rather than a 25 ms import, the fallback worst case is 33 ms once rather than 0.065 ms, and the slow turn is now known not to be entry work",
+      "withdrawn": "the previous amendment recorded that two instruments measured the same call at 0.031 and 1.25 ms and left the gap unresolved. They were not measuring the same call, and the overage card carries the matching correction"
+    }
+  ],
+  "measured_on_deployed_entry": {
+    "entry_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+    "tape_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+    "what_these_bytes_are": "the pair the default package ships: the 257 line main.py plus the 5.1 megabyte actions.json it parses on its first agent call",
+    "per_turn_ms": {
+      "p50": [
+        0.0301,
+        0.0313
+      ],
+      "p95": [
+        0.0416,
+        0.1006
+      ],
+      "p99": [
+        0.1084,
+        0.136
+      ],
+      "turns_over_one_second": 0
+    },
+    "with_the_measured_shapes_applied": {
+      "p50_ms_range_over_sixteen_runs": [
+        0.0301,
+        0.0413
+      ],
+      "p99_ms_range_over_sixteen_runs": [
+        0.0993,
+        0.1546
+      ],
+      "meaning": "the submitted stream is identical in every run, so these are the layer shapes priced, not the entry changed"
+    },
+    "cold_import_ms": {
+      "excluding_the_first_child": [
+        0.35,
+        0.67
+      ],
+      "first_child_in_the_session": 13.05,
+      "correction": "the first reading called 22 to 26 milliseconds the tape load. The deployed entry imports in well under a millisecond and parses the tape inside its first call, measured here at 31 to 38 ms"
+    },
+    "episode_act_seconds": [
+      0.141,
+      0.258
+    ],
+    "reserve_fraction": [
+      0.0024,
+      0.0043
+    ],
+    "worst_single_turn_ms": [
+      81.7633,
+      107.2347
+    ],
+    "worst_turn": {
+      "steps": {
+        "226": "present in all sixteen runs",
+        "443": "every run on seed 1652001"
+      },
+      "attribution": "not entry work. The profiling card, pointed at the identical entry bytes, the identical opponent file and the identical seed, reports no turn above fifty milliseconds anywhere and 1.8 ms as its slowest turn other than the first, while this harness reports 82 to 107 ms at fixed steps. A cost that appears in one harness and not the other on the same bytes is collector or operating system state around the call. The entry itself reads 0.03 ms median under both",
+      "what_the_profiler_sees_inside_a_turn": "agent, then act, a deepcopy of the tape row, repair_weeds and advance_sales"
+    },
+    "fallback_path": {
+      "calls": 800,
+      "all_returned_schema_valid_actions": true,
+      "p99_ms": 0.0095,
+      "worst_ms": 33.126,
+      "note": "the worst fallback call is 33 ms, the first one in a fresh process, where the legacy entry showed 0.065 ms. A layer that traps an exception must not assume the trap is free once per episode"
+    },
+    "equivalence": {
+      "all_variants_identical_per_seed": true,
+      "seeds": {
+        "(1652000,)": [
+          [
+            "b5642902b12c890b",
+            "151694.0"
+          ]
+        ],
+        "(1652001,)": [
+          [
+            "b5642902b12c890b",
+            "86180.0"
+          ]
+        ]
+      }
+    }
+  },
+  "measured_on_legacy_policy_entry": {
+    "cold_start_ms": {
+      "range_over_sixteen_episodes": [
+        22.5,
+        26.4
+      ],
+      "meaning": "importing the entry, which loads the 5.1 megabyte action tape, in a process that has never seen it"
+    },
+    "per_turn_ms": {
+      "p50": 1.15,
+      "p95_range": [
+        1.85,
+        2.0
+      ],
+      "p99_range": [
+        2.14,
+        2.49
+      ],
+      "typical_max": 3.3,
+      "turns_over_one_second": 0
+    },
+    "worst_single_turn": {
+      "step": 538,
+      "ms": [
+        97.3,
+        111.4
+      ],
+      "reproduces": "the same step in both attempts on seed 1652000 and in all four wrapper shapes; seed 1652001 shows no turn above 3.3 ms",
+      "cause_not_established": "the entry contains no lazy load, no cache build and no gc call, so the likeliest explanation is a collector or OS pause under accumulated copies rather than planned work. This card records the size of it and not a reason"
+    },
+    "episode_act_seconds": {
+      "range": [
+        0.78,
+        0.89
+      ],
+      "fraction_of_reserve": [
+        0.0133,
+        0.0153
+      ]
+    },
+    "fallback_path": {
+      "calls": 800,
+      "all_returned_schema_valid_actions": true,
+      "worst_ms": 0.065,
+      "p99_ms": 0.018
+    },
+    "what_this_object_actually_is": "the root main.py of the integration line this branch was cut from, which imports src.agent.policy: the 34 layer legacy planner, not the tape agent that ships. Recorded entry sha 25496a327943a7a7 against the deployed 118f1ca60b4d1fdd. The card presented these numbers as the deployed entry and that presentation was wrong",
+    "kept_because": "it is a real measurement of a real thing, and the legacy planner is what a compiled table gets compared against in this repository"
+  }
+}
