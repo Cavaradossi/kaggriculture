@@ -1,0 +1,42 @@
+{
+ "card_id": "CARD-HARVEST-TIMING-OVERLAY-20260921",
+ "decided_at_utc": "2026-09-21T04:08:07+00:00",
+ "decision": "DECIDED_HARVEST_TIMING_CEILING_BELOW_SCREEN (stop condition 2 fired before condition 1)",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable_result": "no candidate produced; branch stops here",
+ "evidence": {
+  "g0": "g0_summary.json - identity/determinism/latency all pass; census over 4 base games: 1340/1902 harvest events grouped, wheat clean delay_1 eligible 2.5/game (all-crop 7.5)",
+  "p0": "p0_summary.json - fixed delay_1 wheat arm, seeds 1100000-7 x 2 seats vs tschinkel: mean margin 0.0, sd 0.0, LB 0.0, positives 0/8, delayed 2.1/game, zero crashes",
+  "p0_event_breakdown": {
+   "delay_blocked": 1952,
+   "delayed": 34,
+   "reemit": 2
+  },
+  "wheat_eligible_delay1_total_16_games": 34,
+  "episodes_consumed": {
+   "g0": 12,
+   "p0": 28,
+   "attribution_streamdiff": 2,
+   "total": 42,
+   "budget": 900
+  },
+  "streamdiff_attribution": {
+   "file": ".research_diag_streamdiff (untracked; rerun of seed 1100000 seat 0 overlay keeping both streams)",
+   "base_cash": 120044.0,
+   "overlay_cash": 120044.0,
+   "diff_steps": 5,
+   "pattern": "each swap shows HARVEST->PASS at step s and PASS->HARVEST at step s+1 for the same slot; leftover_pending 0"
+  }
+ },
+ "reading": [
+  "Both P0 registered conditions fail on their own data: mean margin 0.0 (not >0) across 8 clusters x 2 seats, and wheat clean-eligible swaps ~2.1-2.5/game (below the 8/game floor).",
+  "Mechanism attribution (stream diff, not the biased event counter): the swaps EXECUTE - harvest moves one turn later onto a provably idle same-worker turn, tile stands, zero pending left, zero crashes - and terminal cash is EXACTLY unchanged. One-turn harvest re-timing is economically inert on this tape: yields, watering windows, and market commits are day-granular enough that +-1 turn inside the same standing pattern moves no cash.",
+  "Third independent confirmation of the timing-not-totals wall from the emission side (after the market-order layer at tens-of-cash three times, and the pool-gap verb-attribution showing pipe16's edge in harvest timing with equal verb totals): the remaining harvest-timing edge of the pool leader is NOT reachable by online 1-2 turn swaps on our tape - it must live in WHICH tile/when-in-day the tape harvests, i.e. plan content, which is operator-owned tape surgery (cards 13-19 disposition)."
+ ],
+ "consequences": [
+  "G1/G2/G3 bands 1100008-1100071 are NOT opened; no fitted table; no candidate package.",
+  "The harvest-timing surface closes with numbers; per the card-29 portfolio_note the next registered action must be a PRODUCTION_CANDIDATE for a different bottleneck, STOP_AND_REPORT, or operator portfolio synthesis.",
+  "Operator menu: the two tape-owning decisions (merge queue items) are unchanged; this card adds no upload candidate."
+ ],
+ "instrument_caveat": "driver events dict keeps only the LAST overlay event of each emitted call, so delayed=34/reemit=2 was an undercount artifact of multi-slot calls; the stream diff proves swaps land and the CASH column (the registered reward) is unaffected. Fix (return an event list from decide) is filed as a follow-up for any future emission-layer card, not backfitted here."
+}

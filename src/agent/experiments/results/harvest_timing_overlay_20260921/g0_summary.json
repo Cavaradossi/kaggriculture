@@ -1,0 +1,76 @@
+{
+ "kind": "card29_harvest_timing_gate",
+ "gate": "g0",
+ "captured_at_utc": "2026-09-21T04:05:40+00:00",
+ "table": {},
+ "table_id": "4f53cda18c2baa0c",
+ "seeds": [
+  1100000,
+  1100001
+ ],
+ "clusters": 2,
+ "mean": 0.0,
+ "cluster_sd": 0.0,
+ "se": 0.0,
+ "one_sided_95_lower": 0.0,
+ "clusters_positive": 0,
+ "margin_per_cluster": [
+  0.0,
+  0.0
+ ],
+ "crash_or_incomplete": 0,
+ "delayed_events_per_game_min": 0,
+ "delayed_events_per_game_mean": 0.0,
+ "overlay_p99_ms_max": 0.0272,
+ "identity_and_determinism": [
+  {
+   "seed": 1100000,
+   "seat": 0,
+   "byte_identical": true,
+   "distinct_pids": true,
+   "aligned": true
+  },
+  {
+   "seed": 1100000,
+   "seat": 1,
+   "byte_identical": true,
+   "distinct_pids": true,
+   "aligned": true
+  },
+  {
+   "seed": 1100001,
+   "seat": 0,
+   "byte_identical": true,
+   "distinct_pids": true,
+   "aligned": true
+  },
+  {
+   "seed": 1100001,
+   "seat": 1,
+   "byte_identical": true,
+   "distinct_pids": true,
+   "aligned": true
+  }
+ ],
+ "empty_table_byte_identity": true,
+ "note": "census keys sum the 4 base games (2 seeds x 2 seats); eligible_delay1 = clean single-turn swap count from the callback-time census",
+ "harvest_census_per_base_game_sum": {
+  "WHEAT|d0": 68,
+  "ungrouped": 562,
+  "WHEAT|d1": 144,
+  "MELON|d1": 48,
+  "STRAWBERRY|d1": 16,
+  "STRAWBERRY|d2": 320,
+  "WHEAT|d2": 184,
+  "STRAWBERRY|d3": 184,
+  "WHEAT|d3": 252,
+  "CARROT|d3": 124
+ },
+ "eligible_delay1_per_base_game_sum": {
+  "WHEAT|d1": 2,
+  "STRAWBERRY|d2": 4,
+  "STRAWBERRY|d3": 8,
+  "CARROT|d3": 8,
+  "WHEAT|d3": 8
+ }
+}
