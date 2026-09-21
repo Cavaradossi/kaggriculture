@@ -1,0 +1,107 @@
+{
+  "card_id": "CARD-IDLE-FEED-CAPACITY-CENSUS-20260921",
+  "topic": "idle-feed-capacity-census",
+  "branch": "exp/win/idle-feed-capacity-census",
+  "lane": "planning",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "DECIDED",
+  "registered_at_utc": "2026-09-21T15:44:30Z",
+  "submission_capable": true,
+  "distance_to_upload": "S0 census must clear its line, then a candidate layer is built and passes runtime, non-trigger equivalence and a fresh paired screen; the 2026-09-21 13:5xZ constraint in docs/RESEARCH.md forbids pushing, merging, tagging and uploading this round, so the distance to upload is stated but not walkable by this branch",
+  "method_family": "engine-derived census of a capital window, then a market-order-only supply rule if the census funds it",
+  "problem_contracts": [
+    "ECON-01",
+    "MARKET-01",
+    "SCHED-01",
+    "MECH-01",
+    "EVAL-01",
+    "POLICY-01"
+  ],
+  "depends_on_contracts": [
+    "MECH-01"
+  ],
+  "question": "From day 11 the repository entry holds a day-minimum cash balance between 13,869 and 83,012 coins while spending 300 to 470 a day, and the adopted package spends 1,000 to 1,600 a day in the same phase and finishes 9,258 ahead per cluster. Is any part of that idle capital convertible without moving a worker, specifically: do the entry's own scheduled pickup and feed verbs run dry for want of wheat that a market order could have bought?",
+  "prior_evidence": {
+    "capital_window_measured": "card CARD-PARENT-CHASSIS-DAY-VERB-ATTRIBUTION-20260921, coin-exact daily ledger over 16 seed clusters and both seat orders: cumulative spending gap opens 93 percent after day 12, spend_product gap -11,118 of -14,396, while the entry's own day-minimum cash rises to 83,012",
+    "not_a_funding_window_on_other_parents": "the same package family was censused at 2,400 coins or more only in steps 0 and 1 (card 33 stage-0), so a day-1-and-later cash gate was empty there. That was a census of the adopted package's own discipline, not of the entry, and this card measures the entry",
+    "displacement_is_priced": "moving any worker slot re-anchors that worker's later taped field verbs and cost -11 to -13 percent on paired play (card 31), so a candidate may only edit the market order list",
+    "market_channel_is_not_the_gap": "same card: same-product realized price is the only large market-channel-looking quantity and both placement directions are now priced (card 36: advance +82 against a +2,000 line, delay -2,546 and -3,174 at 0/32)"
+  },
+  "engine_basis": [
+    "FEED consumes one wheat from the acting unit's carried inventory, kaggriculture.py:510 (_inv_take(inv, 'WHEAT', 1)); a failed FEED is a silent no-op, not a refusal the agent can see",
+    "PICKUP requires the unit to stand shed-adjacent, kaggriculture.py:358-360, and takes min(requested, shed available), so a shed that is short delivers a smaller pickup and a shed at zero delivers nothing",
+    "carried inventories are emptied into the shed and reset each end of day (_drop_inventories_to_shed, kaggriculture.py:843-856), so every day starts with empty hands",
+    "BUY_PRODUCT lands in the shed, not in a hand, and obeys shed capacity (_commit_unit, kaggriculture.py:662-672); only wheat and fertilizer can be bought back",
+    "an animal that goes two consecutive day refreshes unfed escapes irreversibly, and produce pays per ANIMALS interval: egg 1 day base 50, milk 2 days base 160, wool 3 days base 200"
+  ],
+  "information_boundary": "census reads the recorded game states offline, including private inventories and sheds, which is legal for measurement and illegal for deployment; any candidate may use only its own observation (private shed and inventories, own cash, public market prices and inventory, its own order count)",
+  "output": "a per-arm count of the two starvation categories with an engine-derived value bound, and either a funded candidate rule or a channel closing verdict with zero candidate games",
+  "stages_frozen_before_measurement": {
+    "S0_census": {
+      "design": "run the entry against the adopted package file on 8 fresh seed clusters with both seat orders, and for every unit verb that is a WHEAT pickup or a FEED, classify why it could not consume wheat at that step",
+      "bands": "1651000 to 1651007 for the census arms, both seats; walk recorded before registration",
+      "measures_per_arm": [
+        "pickup_short_units: requested wheat minus shed wheat at shed-adjacent pickups, summed",
+        "pickup_short_units_purchasable: the same, restricted to steps where own cash covered the engine quote for that quantity, the shed had room, and a market order slot was free",
+        "feed_blocked_units: FEED verbs on an animal tile whose unit carried no wheat",
+        "animals_lost_to_escape: structures that held an animal on one day and none on a later day with no dig between",
+        "idle_cash_days: days whose minimum cash exceeded 5,000 while own spending stayed under 500"
+      ],
+      "value_bound_per_coined_unit": "one delivered wheat unit may at most support one fed animal-day, worth at most the animal's base price divided by its interval, so 80 coins for milk, 67 for wool, 50 for egg; minus the wheat purchase cost, which the census reads as the engine's own quote at that step. The registered bound therefore uses 40 coins net per purchasable short unit, which is deliberately below every one of those three numbers",
+      "funding_line": "purchasable short wheat units at least 75 per game, equivalently 40 coins x 75 = 3,000 per cluster, matching the reachable-component line this lane has used since card 35",
+      "stop_if": "below 75 purchasable short units per game, or the units are concentrated in the two animals' first days rather than the idle-cash phase, then record DECIDED_NO_FEED_SUPPLY_CHANNEL and spend zero candidate games",
+      "reported_even_if_stopping": "feed_blocked_units and animals_lost_to_escape, because those are routing failures and belong to the executor question, not to this channel. They are not counted toward the line."
+    },
+    "S1_candidate": {
+      "only_if": "S0 cleared the line",
+      "code_layer_named_now": "a wrapper around the entry's returned action dict that may only append or enlarge a BUY_PRODUCT WHEAT order in the market list, sized to the wheat its own scheduled pickups will ask for that day, gated on own cash, shed room and a free order slot; no worker verb, no quantity of any sell, and no existing order is touched",
+      "requirements": "deterministic rule with an exported table or closed form; added decision time p99 at most 10 ms measured on the pinned engine; turns outside the named condition byte-identical to the parent; corrupt observation returns a schema-valid parent action"
+    },
+    "S2_screen": {
+      "band": "1651008 to 1651023, 16 fresh clusters, both seats, against the unmodified parent as mechanism control",
+      "pass_if": "mean paired gain at least +3,000 per cluster, one-sided 95 percent lower bound above 0, at least 11 of 16 positive clusters, zero crash and zero illegal step"
+    },
+    "S3_confirm": {
+      "band": "reserved and unopened until S2 passes; it will use fresh clusters against heterogeneous file examiners including the pool's strongest verified artifact",
+      "rule": "only confirmation counts; screen numbers are never restated as the result"
+    },
+    "sealed_holdout": "no band is sealed by this card; if a candidate reaches S3, that confirmation band becomes the sealed boundary"
+  },
+  "budget": "S0 16 arms at about 7 seconds per arm measured on card 35, so roughly two minutes single process. S1 build has no engine cost. S2 is 32 arms plus cached controls, about 5 minutes. S3 reserved at 64 arms. Whole card capped at 200 engine arms, run in chunks under ten minutes with per-arm caching.",
+  "worker_policy": "one process, because a parallel session runs engine work on this 16 GB machine and IsolatedFileAgent spawns an interpreter per arm",
+  "metrics_primary": "paired per-cluster cash gain against the unmodified parent, decided on the mean with a one-sided lower bound over seed clusters",
+  "metrics_secondary": "fed animal-days gained, produce units sold by item, idle cash days consumed, added decision time p99",
+  "stop_conditions": [
+    "S0 below its line: DECIDED_NO_FEED_SUPPLY_CHANNEL, no candidate is written, branch stops",
+    "S1 non-trigger stream not byte-identical: fix or stop, do not enter S2",
+    "S2 misses any line: S3 band stays untouched, branch stops",
+    "any arm crashes or issues an illegal step: stop the run and repair the instrument before reading margins",
+    "200 engine arms spent"
+  ],
+  "deliverables": [
+    "tools/idle_feed_census.py with its classification test",
+    "src/agent/experiments/results/idle_feed_capacity_census_20260921/census.json with per-arm counts and the value bound",
+    "a decision file naming the verdict, the measured short-wheat units per game, and what was excluded as routing-bound"
+  ],
+  "non_goals": [
+    "no reinforcement learning or imitation, which another conversation owns",
+    "no worker displacement and no tape re-orchestration: feed verbs that fail because a worker is not carrying wheat are a routing failure and are reported, not fixed here",
+    "no sell-timing, order-placement or selector change; those channels are priced by cards 23, 28, 29, 36 and 37",
+    "no push, merge, tag or upload, which this round's constraint forbids"
+  ],
+  "amendments": [
+    {
+      "id": "S0-second-commodity-and-idle-day-definition",
+      "amended_at_utc": "2026-09-21T16:02:30Z",
+      "class": "census scope extension inside S0, same band and same seeds; the funding line is unchanged",
+      "what_changed": "the census now follows fertilizer as well as wheat, and the idle-capital statistic is recomputed from recorded market spending instead of from net cash movement",
+      "why": "after the wheat reading came in, the verb counts already recorded by card CARD-PARENT-CHASSIS-DAY-VERB-ATTRIBUTION-20260921 showed the entry applies 122 FERTILIZE a game against the package's 246, while collecting a similar 736 and 763 fertilizer. That is a second input commodity with its own reachable question, and leaving it unmeasured would have closed the input-supply family on one commodity's evidence",
+      "what_the_gate_still_is": "the S0 funding line remains the wheat one: at least 75 purchasable shed-short wheat pickup units a game. Fertilizer is reported, and its blocked-verb counts are classified as routing because a fertilised field consumes carried fertilizer and the entry hoards more of it than it applies",
+      "definition_correction": "idle_cash_days was written as day minimum cash above 5,000 with day net movement inside 500 coins, which matched only day 11 because the entry earns several thousand coins a day in that phase and net movement is therefore large. The statistic now reads gross market spending below 500 a day against the same cash floor, which is what 'cash-rich and not investing' was meant to capture. No gate depends on it",
+      "cost": "the same 16 arms replayed; the recorded rewards, coin counts and refusal counts must come out unchanged"
+    }
+  ],
+  "attribution": "measurement is ours; the package under test is the adopted public artifact used only as a frozen comparison target",
+  "decision": "DECIDED_NO_FEED_SUPPLY_CHANNEL",
+  "decision_ref": "src/agent/experiments/results/idle_feed_capacity_census_20260921/decision.json"
+}
