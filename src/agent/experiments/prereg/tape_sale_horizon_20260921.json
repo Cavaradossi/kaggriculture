@@ -41,7 +41,7 @@
  "budget": "G0 16 games, G1 32 (census plus control), G2 3 arms x 16 clusters x 2 seats x 2 examiners = 192 plus 64 cached control games, G3 128: about 300 games typical, 500 hard cap, run in chunks under ten minutes with per-episode caching",
  "deliverables": "this prereg, tools/tape_sale_horizon_overlay.py, tools/tape_sale_horizon_screen.py, tests/t0_contract/test_tape_sale_horizon.py, src/agent/experiments/results/tape_sale_horizon_20260921/ with g0/g1_room/g2_gain/g3_gain and decision.json",
  "attribution": "the tape and the entry are the licensed public shop-router-0909 lineage; the horizon parameterisation and its bookkeeping are self-research; a measured increment is parent plus self-researched delta, never an OSS repackage",
- "status": "PLAN_READY",
- "decision": null,
- "decision_ref": null
+ "status": "DECIDED_SALE_HORIZON_NO_GAIN",
+ "decision": "G0 PASS: L=1 re-implementation byte-identical to the shipped control on 16/16 comparisons. G1 PASS on room: 49.6 extra pulls per game, absolute ceiling 3,262, naive signed move +1,277. G2 all arms negative: L4 -108 (9/32, LB -247), L24 -614 (7/32, LB -861), L40 -407 (14/32, LB -726); 256 games zero errors zero illegal. Stop condition 2 fires and G3 band 1650628-1650659 stays untouched. Mechanism: the open-loop ceiling overestimates because pulling a sale forward changes the shared inventory the tape's later plan then faces - the harm is interference, and it grows with the window.",
+ "decision_ref": "src/agent/experiments/results/tape_sale_horizon_20260921/decision.json"
 }

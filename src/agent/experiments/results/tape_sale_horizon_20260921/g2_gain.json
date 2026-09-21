@@ -1,0 +1,65 @@
+{
+ "captured_at": "2026-09-21T14:47:53.010704+00:00",
+ "stage": "g2",
+ "source": "tools/tape_sale_horizon_screen.py g2 --arms 4,24,40 --workers 5",
+ "kind": "paired horizon screen",
+ "results": {
+  "L4": {
+   "clusters": 32,
+   "mean_paired_gain": -108,
+   "standard_error": 84.8,
+   "one_sided_95_lower_bound": -247,
+   "positive": 9,
+   "by_examiner": {
+    "pipe16": {
+     "clusters": 16,
+     "mean": 14,
+     "positive": 7
+    },
+    "v53": {
+     "clusters": 16,
+     "mean": -229,
+     "positive": 2
+    }
+   }
+  },
+  "L24": {
+   "clusters": 32,
+   "mean_paired_gain": -614,
+   "standard_error": 150.4,
+   "one_sided_95_lower_bound": -861,
+   "positive": 7,
+   "by_examiner": {
+    "pipe16": {
+     "clusters": 16,
+     "mean": -670,
+     "positive": 3
+    },
+    "v53": {
+     "clusters": 16,
+     "mean": -557,
+     "positive": 4
+    }
+   }
+  },
+  "L40": {
+   "clusters": 32,
+   "mean_paired_gain": -407,
+   "standard_error": 193.8,
+   "one_sided_95_lower_bound": -726,
+   "positive": 14,
+   "by_examiner": {
+    "pipe16": {
+     "clusters": 16,
+     "mean": -467,
+     "positive": 6
+    },
+    "v53": {
+     "clusters": 16,
+     "mean": -347,
+     "positive": 8
+    }
+   }
+  }
+ }
+}

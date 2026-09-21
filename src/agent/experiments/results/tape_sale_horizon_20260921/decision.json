@@ -1,0 +1,32 @@
+{
+ "card_id": "CARD-TAPE-SALE-HORIZON-20260921",
+ "card_number": 37,
+ "verdict": "DECIDED_SALE_HORIZON_NO_GAIN",
+ "decided_at": "2026-09-21T14:52:00+00:00",
+ "instrument": {
+  "G0": "PASS - the L=1 re-implementation issued a byte-identical 720-step action stream to the verbatim control on 16/16 comparisons over both examiners and both seats, zero errors",
+  "G1": "PASS on room - the shipped one-turn window leaves 49.6 additional pulls per game for a longer window, valued at an absolute ceiling of 3,262 per game and a naive signed move of +1,277 per game from the recorded price path; this bound proved to be an overestimate, since it ignores the interference the pull itself creates",
+  "integrity": "256 screen games, 0 errors, 0 illegal steps, 0 crash statuses"
+ },
+ "result": {
+  "L4": {"clusters": 32, "mean_paired_gain": -108, "standard_error": 84.8, "one_sided_95_lower_bound": -247,
+         "positive": "9/32", "per_examiner": {"pipe16": "+14 (7/16)", "v53": "-229 (2/16)"}},
+  "L24": {"clusters": 32, "mean_paired_gain": -614, "standard_error": 150.4, "one_sided_95_lower_bound": -861,
+          "positive": "7/32", "per_examiner": {"pipe16": "-670 (3/16)", "v53": "-557 (4/16)"}},
+  "L40": {"clusters": 32, "mean_paired_gain": -407, "standard_error": 193.8, "one_sided_95_lower_bound": -726,
+          "positive": "14/32", "per_examiner": {"pipe16": "-467 (6/16)", "v53": "-347 (8/16)"}}
+ },
+ "pass_line": "mean paired gain >= +2,000 with a positive one-sided 95% bound and >= 11/16 positive clusters on both examiners",
+ "decision_reading": "No horizon clears any part of the line and every one is negative overall, with the harm growing as the window widens. Stop condition 2 fires; G3 was never run and its band 1650628-1650659 is preserved untouched. L=2 is registered but not run: the dose-response from 1 to 4 to 24 is already monotone enough that a 2-turn arm cannot reach +2,000 without contradicting three measured points.",
+ "mechanism_conclusion": "Reading further into our own tape makes the layer sell earlier than the tape's own schedule intended, and the realised price path is worse, not better: the single-run ceiling said +1,277 per game was available and the closed-loop outcome is -108 to -614. The gap is interference - pulling a sale forward changes the shared inventory the tape's later plan then faces, which no open-loop price path can see. This is the same asymmetry card 36 found for placement inside one turn (mis-placing costs 30-40x what the best tweak gains): the shipped interleaving encodes a coordinated schedule, and shortening its look-ahead by widening its pull-forward window destroys part of it. The community packs that advertise horizon 24-40 reservation layers are not reproducing a gain on our tape, and today's ladder work shows the +12.8k figures attached to them were opponent-specific contention, not the horizon.",
+ "family_closure": "The sell-timing and reservation family is now measured on four parents and five sub-surfaces: emission quantity and ordering (card 23, +21.2), tail route (28, +43), harvest turn (29, exactly 0), one-turn fronting on the entry (31, +0.08%/-0.54%), one-turn fronting on V53 (33, +181), one-turn fronting on pipe16 (34, -7 and -2,372), placement inside a turn (36, +82 with delay at -2,546/-3,174) and now horizon length (37, -108 to -614). Every direction that touches when or in what slot a live tape's sale is executed sits within a few hundred cash of zero, in either sign. Nothing in this family supports a production candidate.",
+ "budget": "304 games spent of a 500 cap (G0 32, G1 32, G2 256 including 64 cached control games); G4/G3 untouched; production behaviour unchanged - the overlay lives only in compiled candidate copies",
+ "next_question": "The only untested shape in this family is one that changes what the tape produces rather than when its sales are read - which is the tape-surgery surface that belongs to the operator, not to an overlay card.",
+ "branch_disposition": "card 37 decided; this branch stops per the one-card rule",
+ "evidence": [
+  "src/agent/experiments/results/tape_sale_horizon_20260921/g0.json",
+  "src/agent/experiments/results/tape_sale_horizon_20260921/g1_room.json",
+  "src/agent/experiments/results/tape_sale_horizon_20260921/g2_gain.json",
+  "src/agent/experiments/results/tape_sale_horizon_20260921/g2/"
+ ]
+}
