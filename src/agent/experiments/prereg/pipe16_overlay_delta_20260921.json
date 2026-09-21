@@ -1,0 +1,29 @@
+{
+ "card_id": "CARD-PIPE16-OVERLAY-DELTA-20260921",
+ "card_number": 34,
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": false,
+ "distance_to_upload": "local pass would still require the re-base decision plus a separately preregistered live-confirmation card; this card alone authorizes nothing online",
+ "registered_at": "2026-09-21T08:31:30+00:00",
+ "branch": "exp/win/pipe16-overlay-delta",
+ "question": "On the re-base line (pipe16, the field-dominant public chassis), does our sale-reservation mechanism family (P2: price-gated early realisation of STRAWBERRY/WOOL shed surplus) produce a reproducible paired gain over bare pipe16? This is the last registered-unconsumed delta interface: purchase-side mutations are infeasible on this parent by census.",
+ "stage0_census": "08:08Z, .research/pipe16_overlay_census.json, 16 games vs V53 zero anomalies: day-0 cash ~9 (all opening capital committed => land/animal/hire mutations structurally impossible, registered out of scope); open order-slot fraction 0.976; price>=1.3x-base with shed>=8 windows exist 2.1 per game => exactly one triggerable mutation.",
+ "agent": "Overlay34 wrapping frozen pipe16 (sha 827ddf29...); mutations: identity (control), P2 only",
+ "environment": "pinned kaggle_environments 1.32.7 local; examiners V53 (sha 20fe549d) and our parent entry main.py (sha 118f1ca6); controls: bare pipe16 on identical seeds/seats",
+ "observation_action": "legal observation only; market appends guarded by ten-order cap; unit slots untouched",
+ "reward_return_metric": "terminal cash gamma=1; paired margin (P2-vs-examiner cash gap) minus (pipe16-vs-examiner cash gap) per seed cluster over both mirrored seats",
+ "seeds": "S0 1640700-03; S1 1640700-15; S2 1640732-63 (fresh, disjoint from cards 31-33 blocks)",
+ "gates": {
+  "S0": "identity-wrapped pipe16 == bare pipe16 finals exact, 4 seeds x 2 seats vs V53; mismatch = TOOLING stop 0",
+  "S1": "P2 vs V53, 16 clusters: clean >= 30/32 games zero-anomaly and census sell_adds >= 1 on >= 8/32 games (census average 2.1/game makes >=3 impossible by construction; line set from stage-0, not results)",
+  "S2": "P2 and bare pipe16 both vs V53 and vs parent, 32 fresh clusters x both seats: PASS iff mean paired gain > 0 AND >= 24/32 positive on BOTH examiners; else DECIDED_PIPE16_DELTA_NO_GAIN"
+ },
+ "stop_conditions": ["0 TOOLING", "1 NOT_LIVE (S1)", "2 NO_GAIN (S2)", "3 BUDGET > 4x projection"],
+ "hypothesis_prior": "low: sell-timing channels saturated on 0909 (cards 30/31) and V53 (card 33), and the community mw probe showed reservation layers reach pipe16 parity but not beyond; P2 on pipe16 is the mirror test of that claim from our side",
+ "budget": "S0 16 games + S1 64 + S2 (2 examiners x 32 clusters x 2 seats x 2 programs) = 256; ~340 games at 10-15 s / 6 workers ~ 10-14 min across two segments",
+ "deliverables": "prereg json, overlay34.py, tools/pipe16_overlay_screen.py, results s0/s1/s2 + decision.json",
+ "attribution": "parent = public pipe16 chassis (third-party); delta mechanism = our sale-reservation family; any measured increment = open-source parent + self-researched delta",
+ "status": "PLAN_READY",
+ "decision": null,
+ "decision_ref": null
+}
