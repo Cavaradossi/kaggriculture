@@ -13,8 +13,9 @@ results, submission IDs, scores, hashes, and limits do not satisfy a current run
 ## Candidate Evidence
 
 - [ ] The card is `PRODUCTION_CANDIDATE`, its unique behavioral change is recorded, and all preregistered train/validation/holdout gates passed without retuning.
-- [ ] The candidate is `STRICTLY_BETTER` against every required frozen control; crash, illegal-action, timeout, disaster, and preregistered tail-risk gates pass.
-- [ ] A fixed-probe action trace differs from every prior submission lineage intended as a control, and its behavior fingerprint is recorded.
+- [ ] The candidate is `STRICTLY_BETTER` under the preregistered W/D/L promotion gates against every required frozen promotion control and passes the protection gates on diverse executable examiners. Local cash improvement, non-inferiority during capability reproduction, a saturated public screen, or a historical `STRICTLY_BETTER` result against a different control does not satisfy this item. Crash, illegal-action, timeout, disaster, and preregistered tail-risk gates pass.
+- [ ] Candidate/control source, package and payload hashes, lineage/payload/behavior families, engine version/source hash, seeds/seats, splits and external provenance are frozen in the card. Required missing opponents block the gate; an optional CI skip is not an experiment result. Panel refreshes belong to a new card and preserve historical panels.
+- [ ] A fixed-probe action trace differs from the prior submission lineages used for duplicate checking, and its behavior fingerprint is recorded. Compare the same probe inputs and digest definition; different source hashes, seeds, opponents or summary formats do not by themselves prove a behavior difference.
 
 ## Release Verification
 
@@ -25,10 +26,16 @@ results, submission IDs, scores, hashes, and limits do not satisfy a current run
 - [ ] `.venv/bin/python tools/print_build_id.py` records the current clean BUILD_ID.
 - [ ] `.venv/bin/python tools/package.py` creates `sub.tar.gz`, passes the empty-directory smoke, and prints its canonical SHA-256.
 
+These default commands exercise root production. When uploading an isolated file
+agent, additionally verify the actual candidate archive through the Kaggle loader,
+its required sidecars, runtime and package checks. Root production passing release
+tests is not evidence that a different uploaded archive passed them. Record fast
+and release results separately; the default pytest selection excludes release.
+
 ## Online And Duplicate Safety
 
 - [ ] Query current Kaggle submission limits and latest-two state; do not infer either from repository prose.
-- [ ] For every `PRODUCTION_CANDIDATE`, record separate `mechanism_control` and `promotion_control`. The promotion control is the strongest recoverable package currently in latest-two, its source/package identity is hash-verified, and a preregistered direct paired H2H gate against it has passed. A gate against an older mechanism control or heterogeneous examiners cannot substitute. If this evidence is absent, saturated, identity-mismatched, or losing, stop before upload.
+- [ ] For every `PRODUCTION_CANDIDATE`, record separate `mechanism_control` and `promotion_control` roles, following `TESTING.md §1.2`. Identify the strongest recoverable package currently in latest-two from relevant evidence, verify its source/package identity, and pass the preregistered direct paired H2H gate. A version label or dynamic publicScore does not establish the strongest package; if the two in-slot packages cannot be ranked, require both as frozen promotion controls. An older mechanism control or heterogeneous examiners cannot substitute. Missing, identity-mismatched or failing required evidence blocks upload.
 - [ ] Update or audit `replay_catalog/submission_artifacts.json` against `docs/SUBMISSIONS.md` and locally retained packages.
 - [ ] Run `tools/submission_guard.py` with the package, role, behavior fingerprint, current latest-two, and frozen incumbent identity; it returns `allowed: true`. That is not `kaggle submit`.
 - [ ] For `challenger`, neither canonical package hash nor behavior fingerprint matches a prior artifact.

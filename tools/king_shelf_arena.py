@@ -131,14 +131,12 @@ def select_opponents(catalog, root=ROOT, include_untracked=True):
             skipped.append({
                 "agent_id": agent_id,
                 "reason": "skip_self",
-                "license_status": row.get("license_status"),
             })
             continue
         if row.get("kind") == "research_untracked" and not include_untracked:
             skipped.append({
                 "agent_id": agent_id,
                 "reason": "untracked_disabled",
-                "license_status": row.get("license_status"),
             })
             continue
         ok, detail, path = file_ok(row, root)
@@ -146,7 +144,6 @@ def select_opponents(catalog, root=ROOT, include_untracked=True):
             skipped.append({
                 "agent_id": agent_id,
                 "reason": detail,
-                "license_status": row.get("license_status"),
                 "path": row.get("path"),
             })
             continue
@@ -154,7 +151,6 @@ def select_opponents(catalog, root=ROOT, include_untracked=True):
             "agent_id": agent_id,
             "path": str(path),
             "kind": row.get("kind"),
-            "license_status": row.get("license_status"),
             "g0_pass_digest": row.get("g0_pass_digest"),
             "fingerprint_family": fingerprint_family(row, catalog),
             "fingerprint_mates": [
@@ -198,7 +194,6 @@ def summarize_opponent(opponent, rows):
     score = clusters["paired_score"]
     return {
         "opponent_id": opponent["agent_id"],
-        "license_status": opponent.get("license_status"),
         "fingerprint_family": opponent.get("fingerprint_family"),
         "fingerprint_mates": opponent.get("fingerprint_mates", []),
         "kind": opponent.get("kind"),
@@ -235,19 +230,6 @@ def summarize_arena(opponents, rows, skipped):
         item["king_seed_score"],
         item["opponent_id"],
     ))
-    license_review = [
-        {
-            "opponent_id": item["opponent_id"],
-            "license_status": item["license_status"],
-            "fingerprint_family": item["fingerprint_family"],
-            "king_seed_score": item["king_seed_score"],
-        }
-        for item in reports
-        if item["point_estimate_opponent_ahead"]
-        and item["fingerprint_family"] not in (
-            "king-fingerprint", "tschinkel-fingerprint")
-        and item["license_status"] != "ours"
-    ]
     return {
         "split": "survey",
         "control": CONTROL_RELATIVE,
@@ -255,7 +237,6 @@ def summarize_arena(opponents, rows, skipped):
         "seeds": SEED_BLOCK,
         "skipped": skipped,
         "opponents": reports,
-        "license_review_candidates": license_review,
         "crashes": sum(item["crashes"] for item in reports),
     }
 
@@ -411,9 +392,6 @@ def cmd_survey(args):
         "crashes": report["crashes"],
         "playable": len(playable),
         "skipped": len(skipped),
-        "license_review_candidates": [
-            item["opponent_id"] for item in report["license_review_candidates"]
-        ],
         "out": str(out_dir / "survey.json"),
     }, indent=2, ensure_ascii=False))
     return 0 if report["crashes"] == 0 else 1

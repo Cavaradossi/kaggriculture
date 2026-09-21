@@ -1,12 +1,16 @@
 # Code hygiene inventory
 
-This is the phase-one inventory for the layered refactor. It is intentionally conservative: production behavior and historical evidence remain unchanged until each rename has an explicit reference audit.
+This file owns the legacy Hungarian tree's KEEP_ARCHIVE and rename inventory.
+Update it when the production path or removal gate changes; current experiments
+belong in RESEARCH.md. The historical rename phases below are closed and do not
+authorize new cleanup. Retire the inventory only when no supported legacy or
+recovery consumer remains, after the removal gate has passed.
 
 ## Baseline
 
 - Production path is root `main.py` shop-router-0909 plus `actions.json` and Apache `LICENSE.txt`. The Hungarian tree `src/agent/` (`policy → planner_day → scheduler_turn / market_planner`) is KEEP_ARCHIVE comparison code; it does not configure production.
 - Hungarian-era rename phases listed below are closed. This file is not a current-status report.
-- Production flags in `src/agent/params/strategy.json` configure the legacy policy only.
+- Parameters in `src/agent/params/strategy.json` configure the legacy policy only.
 - Existing user evidence files remain outside hygiene deletions. KEEP_ARCHIVE still forbids deleting `src/agent/` modules or catalog records for cleanliness.
 
 ## Rename classes
@@ -29,7 +33,7 @@ No file is removed unless `rg` and `git grep` show no effective reference, dynam
 
 `tools/code_hygiene_audit.py` provides a repeatable read-only inventory. Its output is advisory: zero textual references do not override dynamic import, packaging, or provenance checks.
 
-## Phase-two target order
+## Historical Phase-Two Order
 
 1. `policy.py`: session/profile lifecycle names and private state helpers.
 2. `planner_day.py`: local plan and market decision names.
@@ -47,14 +51,14 @@ The 2026-09-06 audit found 165 private functions/classes in `src/agent`. The fol
 | `policy._Session`, `policy._SESSIONS` | cross-turn state and tests | COMPAT_RENAME |
 | `strategy.L_*` including `E6`, `Q56`, `V2` labels | serialized configuration and experiment records | KEEP_ARCHIVE |
 | `ledger.*` private helpers | accounting source and differential tests | KEEP_ARCHIVE |
-| `market_planner.*`, `planner_day.*`, `scheduler_turn.*` | production path plus layered tests | SAFE_RENAME only per function |
+| `market_planner.*`, `planner_day.*`, `scheduler_turn.*` | legacy Hungarian path plus layered tests | SAFE_RENAME only per function |
 | `l0_starter`, `opening_book`, `e6_consumer`, `market_impact`, `meta_controller` | explicit test/offline entry or guarded feature layer | KEEP_ARCHIVE |
 
 Short names such as `c`, `j`, `st`, `q`, `idx`, and coordinate pairs are not automatically safe to replace: each occurrence must be reviewed in its enclosing function because several represent distinct domains (crop, task, state, quantity, or index).
 
 ## Final pre-stage-four sweep
 
-Completed 2026-09-06. Renamed the remaining unambiguous production locals in `state_parser.py` and the assignment-cache index map in `scheduler_turn.py`. No removable compatibility alias remained after source/test/tool audit. Release verification stayed green: 561 passed, boundary scan OK, SMOKE720 AGENT OK, PACKAGE OK; seed-0 reward remained 149519.0. The resulting package hash was `d75d366c05107463f43480e32ab7eda75db4fab939dbd00bbd2af6821017b962`.
+Completed 2026-09-06 on the then-production Hungarian implementation, now legacy. Renamed the remaining unambiguous locals in `state_parser.py` and the assignment-cache index map in `scheduler_turn.py`. No removable compatibility alias remained after source/test/tool audit. Historical release verification stayed green: 561 passed, boundary scan OK, SMOKE720 AGENT OK, PACKAGE OK; seed-0 reward remained 149519.0. The resulting package hash was `d75d366c05107463f43480e32ab7eda75db4fab939dbd00bbd2af6821017b962`. These results do not describe or verify the current root production package.
 
 ## Stage-three deletion record
 

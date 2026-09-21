@@ -1,0 +1,185 @@
+"""Rebuild the open-source code lineage DAG from recorded static captures."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import tarfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DAG_PATH = ROOT / "replay_catalog" / "references" / "oss-lineage-dag.json"
+INSIGHT = ROOT / "replay_catalog" / "references" / "insight-oss-2026-09-21.json"
+UPLOADS = {
+    "56401279": "dist/oss-v53-opening-signature-20260921.tar.gz",
+    "56383801": "dist/oss-v50-early-yarn-20260920.tar.gz",
+}
+UPLOAD_SOURCE = {
+    "56401279": "ahmedberatozer/kaggriculture-v53-opening-signature",
+    "56383801": "ahmedberatozer/kaggriculture-v50-early-yarn-commit",
+}
+RELATION_EDGE = {
+    "IDENTICAL_DECODED_MAIN": "behaviorally_same_as",
+    "AUTHOR_DECLARED_DERIVED_FROM": "derived_from",
+}
+PAYLOAD_CLAIM = [
+    "shared action payload is not shared complete behavior",
+    "static capture only: notebook cells and agent code were never executed",
+    "no closed-loop win rate, promotion or upload authorization",
+]
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def upload_node(submission_id: str, archive: Path) -> dict:
+    members = tarfile.open(archive, "r:gz").getnames()
+    handle = tarfile.open(archive, "r:gz").extractfile(members[0]).read()
+    return {
+        "id": f"upload:{submission_id}",
+        "kind": "kaggle_upload_package",
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+        "submission_id": submission_id,
+        "declared_source": UPLOAD_SOURCE[submission_id],
+        "archive_path": archive.relative_to(ROOT).as_posix(),
+        "archive_sha256": sha256_file(archive),
+        "members": members,
+        "main_sha256": hashlib.sha256(handle).hexdigest(),
+        "main_bytes": len(handle),
+        "not": ["a git-clone rebuild of this package", "a self-developed artifact"],
+    }
+
+
+def kernel_nodes(insight: dict) -> tuple[list, list]:
+    nodes, payload_holders = [], []
+    for book in insight["notebooks"]:
+        node_id = f"{book['owner']}/{book['slug']}"
+        decoded = book.get("decoded_main") or {}
+        payload = book.get("action_payload_sha256")
+        node = {
+            "id": node_id,
+            "kind": "kaggle_notebook_static_capture",
+            "captured_at": book["captured_at"],
+            "kernel_ref": book.get("kernel_ref"),
+            "kernel_id": book.get("kernel_id"),
+            "kernel_version_id": book.get("kernel_version_id"),
+            "kernel_version_id_status": book.get("version_id_status"),
+            "notebook_sha256": book.get("notebook_sha256"),
+            "source_sha256": book.get("source_sha256"),
+            "main_sha256": decoded.get("sha256"),
+            "payload_encoding": decoded.get("method"),
+            "action_payload_sha256": payload,
+            "payload_definition": "canonical decoded _R108_DATA JSON: "
+                                  "actions/routes/shops, not complete behavior",
+            "behavior_family": book.get("behavior_family"),
+            "behavior_status": book.get("behavior_status"),
+            "wrapper": book.get("wrapper"),
+            "dataset_sources_declared": book.get("dataset_sources_declared"),
+            "closed_loop_games": False,
+            "not": list(PAYLOAD_CLAIM),
+        }
+        if book.get("kernel_sources_declared"):
+            node["kernel_sources_declared"] = book["kernel_sources_declared"]
+        nodes.append(node)
+        if payload:
+            payload_holders.append(node_id)
+    return nodes, payload_holders
+
+
+def build(insight_doc: dict, existing: dict) -> dict:
+    nodes, holders = kernel_nodes(insight_doc)
+    payload_sha = insight_doc["lineage_edges"][0]["sha256"]
+    hub_id = f"payload:r108-data@{payload_sha[:16]}"
+    edges = list(existing["edges"])
+    known = {node["id"] for node in existing["nodes"]} | {node["id"] for node in nodes}
+    for edge in insight_doc["lineage_edges"]:
+        relation, edge_type = edge["relation"], RELATION_EDGE.get(edge["relation"])
+        if edge_type is None:
+            continue
+        left, right = (edge.get("left"), edge.get("right")) if "left" in edge \
+            else (edge.get("child"), edge.get("parent"))
+        if left in known and right in known and not any(
+            e["type"] == edge_type and e["from"] == left and e["to"] == right
+            for e in edges
+        ):
+            edges.append({
+                "type": edge_type, "from": left, "to": right,
+                "evidence": {
+                    "relation": relation, "sha256": edge.get("sha256"),
+                    "declared_by": edge.get("evidence", "static source comparison"),
+                    "closed_loop": False,
+                },
+            })
+    for holder in holders:
+        if not any(e["type"] == "shares_payload_with" and e["from"] == holder for e in edges):
+            edges.append({
+                "type": "shares_payload_with", "from": holder, "to": hub_id,
+                "evidence": {"relation": "SHARED_ACTION_PAYLOAD", "sha256": payload_sha,
+                             "scope": "decoded _R108_DATA actions/routes/shops",
+                             "closed_loop": False},
+            })
+    nodes.append({
+        "id": hub_id, "kind": "action_payload_group",
+        "captured_at": insight_doc["captured_at"],
+        "action_payload_sha256": payload_sha,
+        "members": sorted(holders),
+        "not": ["a family of identical complete behavior",
+                "an author, notebook title or ranking"],
+    })
+    for submission_id, archive in UPLOADS.items():
+        path = ROOT / archive
+        if path.is_file():
+            node = upload_node(submission_id, path)
+            nodes.append(node)
+            source_node = node["declared_source"]
+            if source_node in {item["id"] for item in nodes} and not any(
+                e["type"] == "behaviorally_same_as" and e["from"] == node["id"]
+                for e in edges
+            ):
+                edges.append({
+                    "type": "behaviorally_same_as", "from": node["id"], "to": source_node,
+                    "evidence": {"relation": "IDENTICAL_UPLOADED_MAIN",
+                                 "sha256": node["main_sha256"], "closed_loop": False},
+                })
+    merged = {node["id"]: node for node in existing["nodes"]}
+    merged.update({node["id"]: node for node in nodes})
+    return {
+        **existing,
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+        "nodes": [{k: v for k, v in node.items() if k != "license_status"}
+                  for node in merged.values()],
+        "edges": edges,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--insight", type=Path, default=INSIGHT)
+    parser.add_argument("--dag", type=Path, default=DAG_PATH)
+    parser.add_argument("--check", action="store_true", help="report without writing")
+    args = parser.parse_args()
+    insight_doc = json.loads(args.insight.read_text(encoding="utf-8"))
+    rebuilt = build(insight_doc, json.loads(args.dag.read_text(encoding="utf-8")))
+    rebuilt["source"] = " | ".join([
+        args.dag.name + " prior content",
+        f"python tools/build_oss_lineage_dag.py --insight {args.insight.relative_to(ROOT).as_posix()}",
+    ])
+    rebuilt["last_rebuild"] = {
+        "at": datetime.now(timezone.utc).isoformat(),
+        "from": args.insight.relative_to(ROOT).as_posix(),
+        "added": "static captures of 2026-09-21, the _R108_DATA shared-payload group "
+                 "and the in-slot upload packages",
+        "still": "a provenance graph, not a ranking or a promotion gate",
+    }
+    before = len(json.loads(args.dag.read_text(encoding="utf-8"))["nodes"])
+    print(f"nodes {before} -> {len(rebuilt['nodes'])}, edges -> {len(rebuilt['edges'])}")
+    if not args.check:
+        args.dag.write_text(
+            json.dumps(rebuilt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -64,18 +64,21 @@ the task nor collector changes Codex thinking/model settings or starts a Goal.
 `replay_catalog/`：只有原始 JSON 存在且字节哈希一致时，catalog 记录才有效。
 Hungarian 时代提交（约 `55397849`–`55931105` 以及 TOP1 误 restore `56205001`）的 raw 可由操作者从 `replay/submissions/<id>/` 删除以瘦身；对应 `replay_catalog/submissions/<id>.json` 保留。缺 raw 时 audit 对该 catalog fail-closed，这是有意的冷档，不是允许把 Hungarian 分数当成现行证据。King / 0909 / Guru / Two Coins / Herd-Safe / aurax7 / v40 的 raw 不按这条删。`replay/reference/top-live/` 不是 Hungarian-only，默认保留。
 
-## 本轮可验收目标
+## 职责与证据分流
 
-1. 对齐 `55413748` 之后的提交、代码和 Git 变更，增量同步 `55422258` 当前可见对局窗口。
-2. 区分 submission、手工高分样本和冻结压力池，形成稳定目录契约。
-3. catalog 必须记录 lineage、精确座位、回报、哈希、扩地时点和生产峰值；
-   build/audit/sync 对部分下载、重复、损坏、未编目和 drift fail-closed。
-4. 交叉验证“顶尖余额 7–9 万”和“经常买两块新地”，不得把少量 replay
-   或开放环对手当成真实胜率 oracle。
-5. 修复审查发现的代码—文档差异；用相同 seed、座位和 reactive 对手完成
-   cap1/2 A/B，只有 mean 与 min reward 均不回退才允许晋级。
-6. T0–T6、边界、720 冒烟、性能、打包和 catalog audit 全过；提交 Git，
-   工作树保持干净。
+本文件只维护 provenance、留存、同步、时效和审计合同。研究状态归
+`RESEARCH.md`，历史 campaign 归 `EXPERIMENT_HISTORY.md`，晋级合同归
+`TESTING.md` / `SUBMIT_CHECKLIST.md`；catalog audit 通过不等于策略晋级。
+
+| 证据类别 | 必须保留的身份与范围 | 不得混作 |
+|---|---|---|
+| 开源代码 | owner/slug、kernel ID、可取得的 version ID（未知则明确 null）、捕获时间/命令/kind、notebook/源码/动作载荷哈希；父节点、派生、共享载荷与行为关系分别记录 | 作者线上 submission、top-tier 强度或独立机制收益 |
+| 外部 top-tier replay | team ID/name、submission/episode ID、seat、捕获时间/命令/kind、engine/module version、双方现金、DONE/DONE、raw SHA-256、选择规则 | 同名公开源码的执行结果或无偏对手分布 |
+| 我方 submission replay | submission ID、上传时间、包哈希、带时刻的 latest-two 状态、公开完成局/胜平负/败局、validation 自博弈区分、listing 范围、观察窗口与收敛状态 | 当前分数的永久快照或生命周期完整样本 |
+
+raw 未含 team ID 等字段时，从对应 listing/selection 证据关联并记录来源，不从
+display name 推断。三类证据可以通过已证实的身份关联，但不能因标题、队名、
+版本号或行为相似而合并为同一实现。每个研究用 catalog 都须先通过相关审计。
 
 ## 目录契约
 
@@ -130,14 +133,14 @@ plant/structure/animal 峰值。submission manifest 还记录动态分数快照�
 - reference replay 必须是 `DONE/DONE` 并保留原始来源与哈希。冻结池还要求
   双方终局余额至少 60,000；它只能提供开放环压力，不能充当 reactive 胜率
   oracle。
-- 当前三局手工高分对局只是证据快照，不足以估计比赛总体分布。
+- 手工高分对局是带选择偏差的证据快照，不能据少量样本估计比赛总体分布。
 
 ## 标准流程
 
 增量下载 submission 并生成 catalog：
 
 ```text
-.venv/bin/python tools/sync_submission_replays.py 55422258 \
+.venv/bin/python tools/sync_submission_replays.py <submission-id> \
   --git-commit <commit> --tag <tag> \
   --build-id <build-id> --package-sha256 <sha256>
 # --team 默认取 operator-identity.json 的全部别名（OnlyFarms + 旧名 Hoo Woo）。
@@ -161,6 +164,10 @@ plant/structure/animal 峰值。submission manifest 还记录动态分数快照�
 对手台 `replay_catalog/opponent_shelf.json` 与回放一样追加、fail-closed：旧行的
 `agent_id` / `path` / `source_sha256` 不可改写；`tests/fixtures/opponents/**/main.py`
 未编目即失败；`research_untracked` 缺 gitignored 提取物在 CI 中 skip。
+当前研究卡必需的对手若缺文件或哈希漂移则阻断运行，不能沿用 CI skip 规则缩小面板。
+新源码追加身份与家族关系，旧行保留；新卡从审计过的货架冻结机制对照、在槽晋级
+对照、多样可执行考官与旧回归考官。面板字段与更新纪律见 `TESTING.md §1.2`。
+源码/载荷哈希是身份事实，不因捕获时间变旧失效；它代表当前对手池的判断会过期。
 
 动态 Top-N 快照与分支分析：
 
@@ -200,7 +207,7 @@ liquidation(27–29) 汇总。四段只是可解释的报告窗口，不宣称�
 ## 留存与复核
 
 不建议机械地只保留最近一次 submission：Evaluation 只跟踪最近两次，保留
-`latest-2` 才能做 champion/challenger 回归和最终锁版。采用三层留存：
+`latest-2` 才能复核在槽方案并准备最终锁版；占槽本身不代表已命名 incumbent。采用三层留存：
 
 - **Hot**：最近两次 submission 保留当前 API 窗口 raw、catalog、lineage 和事故局；
 - **Warm**：退出 latest-2 的版本保留 catalog、代表性/失败归因 episode 与 logs；
@@ -241,25 +248,18 @@ episode 时，为解锁 cold 压缩而去下载它们往往得不偿失（实测
 逻辑标签 `self_top`；不得复制成 external reference，也不得把它用于自己的
 holdout。外部 top 样本继续独立保留，避免把自有策略的成功局当作泛化证据。
 
-## 证据新鲜度与时效标签（takeover 新增：2026-09-02）
+## 证据新鲜度与时效标签
 
-**为什么需要这一节**：2026-09-02 实测，`2026-08-13` 采集的 `top-live.json` 榜首
-（カワシギ 3244.4）在 20 天后只剩 1669.2、rank 1132；**旧 top10 全部跌出新 top10，
-换血 100%**，旧 top10 平均 **−1,293 分**。任何以"榜首水平"为对照的结论，
-只要用了超过两周的快照，对照对象已经不是同一批选手。冲刺期默认窗口现为 **2 天**
-（截止前 14 天再缩到 1 天），见下表。证据固化于
-`replay_catalog/references/leaderboard-2026-09-02.json`。
-
-**机制未验证（不得断言单一原因）**：旧 top 队伍的分数下滑可能来自全局
-Bradley-Terry 重估、这些队伍自身持续提交产生新对局、或对手池整体变强，
-三者都会产生同样的观测。**未做机制验证前，只陈述观测事实，不解释成因。**
+榜单与对手池会变化，旧实现仍能复现不代表它仍能代表当前竞争水平。历史换血
+观测与日期型统计由 `RESEARCH.md` / `EXPERIMENT_HISTORY.md` 维护；本节只定义
+复用条件。分数变化不能单独识别评级重估、继续产生对局或对手池变强等原因。
 
 ### 强制字段
 
 任何进入 `replay_catalog/references/` 的**外部**证据必须带：
 
 - `captured_at`：ISO 8601 带时区（Kaggle CLI 返回 UTC，见 `SUBMISSIONS.md` 时区约定）
-- `source`：产生它的确切命令或下载路径
+- `source`：产生它的确切命令；下载路径另存，不以路径代替命令
 - `kind`：例如 `public_leaderboard_snapshot` / `top_tier_replay` / `derived_diagnostic` / `oss_family_fingerprint` / `public_tape_census`
 
 缺任一字段的证据**不得被引用**，且 `catalog audit` 应 fail-closed。
@@ -268,13 +268,13 @@ Bradley-Terry 重估、这些队伍自身持续提交产生新对局、或对手
 
 | 证据类型 | 有效窗口 | 过期后 |
 |---|---:|---|
-| 公开榜单快照、top-tier 对手池、`public_tape_census` | **2 天**（冲刺默认；原 7 天过宽） | 必须重采样才能用于"与榜首差距 / 现榜谁在播带子"类论断 |
-| 单个 submission 的公开分 | 见 `RESEARCH.md §1` 冻结/漂移铁律 | 冻结值不可与活跃值比较 |
+| 公开榜单快照、top-tier 对手池、`public_tape_census` | **2 天；最终提交截止前 14 天内缩为 1 天** | 必须重采样才能用于"与榜首差距 / 现榜谁在播带子"类论断 |
+| 单个 submission 的公开分与 latest-two 状态 | 仅代表记录的观测时刻；在线动作前重新查询 | 冻结值不可与活跃值比较，旧占槽记录不可当操作依据 |
 | 我方 submission replay manifest | 与该 submission 生命周期绑定 | 退出 latest-2 后仍可用于机制研究，不可用于当前分推断 |
 | `oss_family_fingerprint`（开源核磁带哈希与切点） | **随 pin 版本，不随时间过期** | 引擎 pin 变更时重新验证；新 notebook 哈希变化则追加成员，不覆盖旧行 |
 | 引擎行为、定价公式、常量 | **随 pin 版本，不随时间过期** | 引擎 pin 变更时重新验证（见 `caps.json`） |
 
-`public_tape_census` 的当前行按 **`submission_id` + `captured_at`** 引用，不按队名。同一队伍换了提交 ID，旧行立即作废，即使仍在 2 天窗口内。名次和 publicScore 只是量级，不是机制证明，也不是配对门。`leaderboard-2026-09-02.json` 与 `top-tape-census-2026-09-08.json` 的名次在冲刺 2 天窗下均已过期；普查文件内的 `structure_valid_until` 是当时按 7 天写的，现已被本节覆盖，引用结构标签时仍须标 `STALE`。
+`public_tape_census` 的当前行按 **`submission_id` + `captured_at`** 引用，不按队名。同一队伍换了提交 ID，旧行立即失去代表该队当前实现的资格，即使仍在有效窗口内；其历史记录仍保留。名次和 publicScore 只是量级，不是机制证明，也不是配对门。旧文件若写有更宽的 `structure_valid_until`，当前引用采用本节较短窗口，过期标 `STALE:<n>d`。
 
 引擎机制类结论**不受时间影响**：定价公式、商店抽取节奏、土地价格这类由
 `kaggle_environments` pin 决定的事实，只要 pin 未变就长期有效，
@@ -282,15 +282,14 @@ Bradley-Terry 重估、这些队伍自身持续提交产生新对局、或对手
 
 ### 引用纪律
 
-1. 引用外部证据时必须同时给出**采集时间与年龄**（例："榜首 tetsuya 2891.5，
-   2026-09-02 采样"），不得只给数字不给时间。
-2. 用超过有效窗口的快照做对照时，必须显式标注 `STALE:<n>天`，
+1. 引用外部证据时必须同时给出**带时区的采集时间与年龄**，不得只给数字不给时间。
+2. 用超过有效窗口的快照做对照时，必须显式标注 `STALE:<n>d`，
    并说明结论中哪些部分**不依赖**该快照（否则结论整体待重估）。
 3. 结论的**核心部分应尽可能只依赖自身分布**（我方公开局的 win rate / CV /
    尾部比例），把外部对照降级为量级参考而非判据。这样对照过期时，
    核心结论仍然成立。
-4. 重采样后**必须更新本文件与 `RESEARCH.md §1` 的状态表**，并把旧快照保留为
-   带日期的文件（不覆盖），以便计算换血率。
+4. 重采样后更新 `RESEARCH.md` 的当前状态与证据引用，并把旧快照保留为
+   带日期的文件（不覆盖），以便计算换血率。本文件不维护动态状态表。
 
 ### 冻结规则（易踩坑）
 
@@ -298,25 +297,27 @@ Bradley-Terry 重估、这些队伍自身持续提交产生新对局、或对手
 凡是已经写进结论的对照，必须先把 `top-live.json` 另存为
 `top-live-<captured_at 日期>.json`，并把文档中的引用改指冻结副本。
 
-- **可被引用**：`top-live-<YYYY-MM-DD>.json`、`leaderboard-<YYYY-MM-DD>.json`、`oss-families.json`、`top-tape-census-<YYYY-MM-DD>.json`、`operator-identity.json`（普查与榜单仍须带 `captured_at`；普查/榜单/top-tier 现受 **2 天**窗约束。身份 JSON 的 username/team_id 不随展示名过期）
+- **可被引用**：`top-live-<YYYY-MM-DD>.json`、`leaderboard-<YYYY-MM-DD>.json`、`oss-families.json`、`top-tape-census-<YYYY-MM-DD>.json`、`operator-identity.json`（均须满足字段和审计要求；普查/榜单/top-tier 的当前比较受上表窗口约束。身份 JSON 的 username/team_id 不随展示名过期）
 - **不可被引用**：`top-live.json`（"当前"语义，随时会被下一次重采样改写）
 - 冻结时以文件内的 `captured_at` 命名，**不要用文件 mtime**（两者可能相差数日）。
 
 ### 重采样触发条件（满足任一即执行）
 
-- 距上次榜单快照 > 2 天
+- 用于当前比较的榜单/对手池快照超过上表适用窗口
 - 准备写任何"与榜首 / 与 top-tier 的差距"类论断
 - 距离最终提交截止 < 14 天（对手池加速变化，缩短到 **1 天**）
 
 ### 远程实验机权限
 
-Windows/Cursor campaign 可以直接通过 Kaggle CLI 同步自有 submission replay、公开榜首
+远程实验机可以通过 `tools/kaggle_cli.py` 封装和仓库同步工具采集自有 submission replay、公开榜首
 replay、submission 状态和 leaderboard 快照，以便让实现者同时接触原始局面与派生证据。
 同步前后仍执行 Hot/Warm/Cold 容量治理与 catalog audit。`replay/` 原始 JSON、Kaggle
 凭据、`.venv/` 和上传包不得 push；远端分支只回传 `replay_catalog/` manifest、派生统计、
 实验 JSON 和可复现代码。下载 replay 是只读研究动作，不需要等待代码晋级。
 
-Cursor 仅在 `RESEARCH.md` 定义的预注册质量门全部通过后获得一次 challenger 上传权限。
+读取证据不授予上传权限。只有 `RESEARCH.md` 当前 `PRODUCTION_CANDIDATE` 卡可以在
+已有操作授权、预注册质量门和完整发布合同均满足后进入 challenger 上传流程；
+FOUNDATION/DIAGNOSTIC 卡在决策后停止。
 上传后至少等待 2 小时（CLI `date` 为 UTC，换算北京时间须 +8）并积累足够真实对局，
 再同步 replay 和判断。单场公开败局不锁定 publicScore：后续胜局仍可把 BT 拉回
 （操作者观察，2026-09-10：`56114304` 早期输给 Kobe BRYANT 后回升）。不得根据 PENDING

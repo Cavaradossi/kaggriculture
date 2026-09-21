@@ -13,6 +13,8 @@ offline infrastructure checks, not EVAL-01 and not evidence of strategy strength
 旧机制测试显式导入 `src.agent.policy`，旧包装由 `tools/package.py --legacy` 生成。
 旧调参 JSON 仅由离线 `tools/legacy_config.py` 翻译；新旧键同时出现必须报错。
 `tests/fixtures/submissions/` 保留原提交字节，任何改动均由哈希检查拒绝。
+下文账本、调度和降级测试若显式导入 `src.agent.*`，其通过只证明 legacy 路径；
+不得将它们列作 root production 或隔离 OSS 包已验证相同能力的证据。
 
 King 整理回归固定 seeds 0–7，双座位，PASS/冻结 King/冻结 Tschinkel 三类对手；
 比较完整动作、每步游戏状态、奖励和 DONE。仅排除不可复现的墙钟字段
@@ -26,7 +28,7 @@ King 整理回归固定 seeds 0–7，双座位，PASS/冻结 King/冻结 Tschin
 > 当前基线：`kaggle-environments==1.32.7`；`kaggriculture.py` SHA-256 `bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e`。1.32.6 / `fb9215c5...2bcf` 只在显式历史环境中复现旧证据；当前测试 fail-closed 拒绝错版本。
 > 职责：本文是详细测试目录；`BLUEPRINT.md` T0–T6 定义验收层级，`COMPETITION_OVERVIEW.md` 定义机制事实，`MODELING.md` 定义模型不变量。
 >
-> 证据标注约定（遵循 §1.2 三种证据分离）：
+> 证据标注约定（遵循 §1 第 2 条三种证据分离）：
 > - `【证据: source:kaggriculture.py:LINE】`：直接由官方 environment（kaggriculture.py）源码结论证实。
 > - `【证据: microtest:…】`：由官方 environment 微测探针实证（见 BLUEPRINT §15 验收清单与 `tests/` 对应用例）。
 > - `【证据: design（待 agent 测试）】`：agent 侧不变量 / 安全层 / 调度 / 账本 / 打包，由本项目 agent 测试覆盖，非官方 environment事实。
@@ -71,9 +73,26 @@ paired winrate、scripted opponent matrix 和 replay diagnostic 的
 的阻塞门，但在对应发布或晋级清单中仍必须显式运行。分层是隔离成本，不是删除安全断言；
 T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速覆盖。
 
-后续 `PRODUCTION_CANDIDATE` 从 `replay_catalog/opponent_shelf.json` 扫描对手，而不是硬编码路径。本机存在 gitignored 提取物时扫描包含 `research_untracked`；CI 缺这些路径不得红灯。两文件互打两侧都是 `tools/isolated_file_agent.py` 的 IsolatedFileAgent。`tools/winrate_gate.py --mode file` 不再 import 根 King；builtin/pool/matrix 才懒加载。公开 replay / 开局买麦分组只是诊断标签。身份指纹是 seed 0 vs PASS 的 `g0_pass_digest`，默认 pytest 不跑 720 步开源指纹。
+后续 `PRODUCTION_CANDIDATE` 从 `replay_catalog/opponent_shelf.json` 扫描对手，而不是硬编码路径。本机存在 gitignored 提取物时扫描包含 `research_untracked`；CI 缺这些路径可以跳过，但正式实验不能静默跳过预注册必需对手。两文件互打两侧都是 `tools/isolated_file_agent.py` 的 IsolatedFileAgent。`tools/winrate_gate.py --mode file` 不导入根 production；builtin/pool/matrix 才懒加载。公开 replay / 开局买麦分组只是诊断标签。`g0_pass_digest` 是 seed 0 vs PASS 的身份探针，默认 pytest 不跑该 720 步探针；同探针不能证明全局行为等价，不同试题的指纹也不能直接比较。
 
-配对门禁（2026-09-10 起）：`seed_cluster_summary` 对每一局先比现金，同一 seed 取逐局 1/0.5/0 的均值；Wilson n = seed 数。`margin_sum` 不决定 `paired_score`。历史 `STRICTLY_BETTER` JSON 仍按当时口径阅读，本修复不授权否定旧实验。**晋级对照必须是「在槽最强包」**：机制归因可以用旧控制（如某候选的机制接在 V44 上），但**决定是否挤掉在槽包的比较必须对「在槽最强」**——h5 的实测差别是对 V44 为 `13W/10D/1L`（Wilson 下界 0.551）、对在槽 V45 为 `0W/0D/16L`（Wilson 上界 0.324）。King 家族变体的上传前门是 `tools/out_of_family_panel.py`：候选与生产对照各打同一套族外货架行，再按 seed 比较配对得分。该工具的配对平局表示「候选与对照在该 seed 上对对手的得分相同」，不是两局现金打平。无 margin 阈值。生产 King 对货架摸底用 `tools/king_shelf_arena.py`：绝对 W/D/L，不跟另一份 King 配对，不授权上传。隔离采用 0909 用 `tools/oss_0909_isolated_adopt.py`：直接 H2H 加 Tschinkel 非 WORSE 与 aurax7 STRICTLY_BETTER；train/validation/holdout 均已过门后，默认 package 为根 `main.py` + `actions.json` + `LICENSE.txt`。
+配对门禁：`seed_cluster_summary` 对每一局先比现金，同一 seed 取逐局 1/0.5/0 的均值；Wilson n = seed 数。`margin_sum` 不决定 `paired_score`。族外配对先比较候选与对照在同一 seed 上对同一考官的得分；配对平局不表示两局现金相同。现金差、生产量、任务完成率可以是局部研究门，但不能替代 W/D/L 晋级门，也不能直接换算成 publicScore 或最终名次。历史 `STRICTLY_BETTER` JSON 只证明其注明的对照、面板与统计口径。
+
+### 1.2 对照角色与面板冻结
+
+| 角色 | 用途 | 不能替代的证据 |
+|---|---|---|
+| `mechanism_control` | 冻结的父包或消融对照，回答某项改动的作用 | 当前上传晋级比较 |
+| `promotion_control` | 从现查 latest-two 中选择并核验的可恢复包，回答是否值得替换在槽方案 | 多样对手上的稳健性 |
+| 多样可执行考官 | 不同载荷、行为和市场交互的完整 reactive agent | 在槽包的直接配对比较 |
+| 旧回归考官 | PASS、King、Tschinkel 等冻结探针，检查入口、行为等价与历史回归 | 当前竞争强度或泛化胜率 |
+
+新卡必须说明 promotion control 的选择证据。版本号、作者标题、一次动态分数或 registry 的 `current_local_strongest` 标签均不能证明“在槽最强”；无法分辨 latest-two 时，将两包都冻结为必需晋级对照，不任意认定其中一个较弱。根 production 与 latest-two 可以不同，不能互换名称。
+
+面板在 outcome-bearing 运行前冻结：候选和对手的源码/包/动作载荷哈希、source lineage、payload family、behavior family、固定行为探针定义、引擎版本及源码哈希、seed 与双座位安排、数据分割、角色、指标、阈值和停止条件。外部来源附 `captured_at`、确切 `source` 命令、`kind` 与可用路径；未知家族明确标为未知，不按作者人数假装独立性。固定 seed 还需记录进程 hashseed、加载/重置方式和配置；不能只凭 seed 相同声称反事实配对确定性。
+
+考官在新卡选择时复核：当前池变化、源码更新、近亲重复或旧面板饱和都是刷新理由。刷新生成新面板版本，保留旧面板与结果；不得在同一卡中途替换考官、改门槛或回写历史结论。保留有诊断价值的旧回归考官，不把它们继续充当唯一晋级门。具体选择与时间范围只登记在 `RESEARCH.md` 的当前卡及预注册中。
+
+King 家族历史族外门由 `tools/out_of_family_panel.py` 实现；`tools/king_shelf_arena.py` 是绝对 W/D/L 摸底，不授权上传。0909 历史采用工具 `tools/oss_0909_isolated_adopt.py` 的 Tschinkel/aurax7 面板只对应当时卡片，不是后来所有候选的固定考官。
 
 公开候选筛查另有分辨力门：若一个候选对面板中的每个考官均**无败局**（该对手逐局的
 `game_wdl.L == 0`），该候选标为 `SATURATED_NO_RESOLUTION`（`schema` v2 起）。
@@ -87,8 +106,23 @@ T0 schema、解析、账本纯函数和 OFF 路径 no-op 仍属于默认快速�
 `seed_outcome_better/same/worse`），格级视图另存为 `cell_sign_test_two_sided_p`；
 **效应量一律按"每局"报**——`margin_delta_per_seed` / `mean_margin_delta_per_seed` 是**在同一 seed 的
 cells 上取的均值**（该 seed 两个座位的和另存为 `margin_delta_sum_by_seed`，两倍的数不得当效应量）；
-"自身现金 Δ"（`own_reward_delta_per_seed`）会高估位移，同样不得当效应量。契约测试见
+"自身现金 Δ"（`own_reward_delta_per_seed`）不等于对手调整后的 margin 效应或 W/D/L 改善，不得替代二者。契约测试见
 `tests/t0_contract/test_public_candidate_screen.py`。
+
+### 1.3 训练采样的实际执行
+
+BC/RL/self-play 的采样器须记录实际 opponent/checkpoint、逐步 status、异常/超时日志、
+调用次数和 fallback；外层函数没有抛异常不等于双方策略正常完成。
+pin 环境的 `core.py:175` 会跳过非 ACTIVE 席位，`core.py:282–284` 将异常标为 ERROR；
+`kaggriculture.py:914` 将非 dict action 视为空动作，终局 `:960–963` 又可能覆盖为 DONE。
+因此只看最终 DONE/DONE、现金 reward 或外层 crash note 会漏掉中途失败。
+训练对手混合须按实际执行轨迹验收；声明的镜像策略失效时，不得假定自动退回完整基带。
+固定验证对手的权重、全局 mode flag、随机状态与 collector 生命周期须与训练隔离；
+在同一 runner 下对照其独立执行轨迹、有效劳动和产出，防止 self-play 晋级实际来自对手被削弱。
+该检查是冻结策略的执行一致性，不要求任意镜像双方现金必然相等。
+任务级策略另记录当前意图、首个失败前提、实际交付和重连结果；逐动作 accuracy、合法 mask 或队列耗尽不代表经济任务完成。
+这些是新增验收要求，不表示本仓所有历史训练器已实现或通过。
+源码行号绑定本文 pin，版本变化时重新核对；相关负例定位见 [学习路线](EXPERIMENT_HISTORY.md#route-learning)。
 
 ## 2. 记录格式与状态
 

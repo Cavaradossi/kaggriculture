@@ -44,7 +44,7 @@ REQUIRED_MODULE_FIELDS = (
     "present_in_parent",
     "compatibility",
 )
-TERMINAL_STATUSES = {"REGRESSED", "BLOCKED_LICENSE", "BLOCKED_INTERFACE", "PRESENT_IN_PARENT"}
+TERMINAL_STATUSES = {"REGRESSED", "BLOCKED_INTERFACE", "PRESENT_IN_PARENT"}
 COMPOSE_QUEUE_STATUSES = {"STATIC_COMPATIBLE", "RUNTIME_SAFE", "NONREGRESSION", "INCONCLUSIVE_LOW_POWER", "NOT_TESTED"}
 COMBO_POOL_STATUSES = {"RUNTIME_SAFE", "NONREGRESSION"}
 MODULE_PRIORITY = {
@@ -222,7 +222,7 @@ def queue_for_parent(document: dict[str, Any], parent_id: str) -> list[dict[str,
         reason = "candidate_for_single_module_screen"
         if status == "PRESENT_IN_PARENT":
             reason = "already_present_in_parent"
-        elif status in {"BLOCKED_LICENSE", "BLOCKED_INTERFACE", "REGRESSED"}:
+        elif status in {"BLOCKED_INTERFACE", "REGRESSED"}:
             reason = "blocked_or_regressed"
         rows.append(
             {

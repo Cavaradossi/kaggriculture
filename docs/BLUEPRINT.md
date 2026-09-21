@@ -70,7 +70,7 @@ those older records, not a replacement schema.
 
 Registry statuses are intentionally extensible.  `NOT_TESTED`,
 `STATIC_COMPATIBLE`, `RUNTIME_SAFE`, `NONREGRESSION`, `REGRESSED`,
-`INCONCLUSIVE_LOW_POWER`, `BLOCKED_LICENSE`, `BLOCKED_INTERFACE`, and
+`INCONCLUSIVE_LOW_POWER`, `BLOCKED_INTERFACE`, and
 `PRESENT_IN_PARENT` are the initial vocabulary.  Small-n screens may reject
 obvious regressions, but an `INCONCLUSIVE_LOW_POWER` row must not be rewritten as
 `REGRESSED` or `NONREGRESSION` without the matching evidence.  A module already
@@ -116,7 +116,7 @@ Other behavioral changes still require a separate gate.
 > 适用：单人 + AI coding agent；仅保留技术依赖与门禁，不含开发排期
 > 当前机制基线：PyPI `kaggle-environments==1.32.7`，wheel/source SHA-256 `2a1bb862...c4c8f` / `bc8a5487...e653e`；线上 replay 已观察相同 module version。1.32.6 环境只用于历史复现。当前 `.venv` 必须由 `tools/bootstrap_env.py` 创建并由 `tools/verify_engine.py` fail-closed 验证。
 
-## 0. 文档治理 v2（2026-08-14）
+## 0. 文档治理与阅读入口
 
 - 根目录 `AGENTS.md` 是不含日期、排名、提交 ID、动态分数和当前策略判断的稳定 bootstrap / 接管契约；coding agent 必须先读它。动态接管状态只写 `RESEARCH.md`，因此不再建立 `TAKEOVER*.md` 或复制型 master prompt。
 - `COMPETITION_OVERVIEW.md`：稳定赛事事实；`MODELING.md`：机制模型、证据边界与长期结论；本文件：当前实施契约、依赖、门禁和迁移说明。
@@ -131,6 +131,24 @@ Other behavioral changes still require a separate gate.
 - **漏预注册处置**：不得在看到结果后补写伪 preregistration。此类实验标为 `UNREGISTERED_POSTHOC`，保留原始产物并另写结构化 decision；只能否定已测试的具体实现，不能授权晋级、读取 holdout 或关闭整个架构族。
 - **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的 `exp/win/<topic>` 实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动 `main` 的生产默认参数。过夜作业必须可断点续跑（JSONL 按局追加）、写心跳文件（进程、当前局、开始时刻），并把墙钟写成「局数 × 已测秒/局 × 分割数」，再按约两倍留量。只写 train 局数不算墙钟：`CARD-OSS-0909-ISOLATED-ADOPT` 预注册只报 train 640 局，三门合计约 1920 局，实测约 3 小时。单卡因前提不成立而停止时，机器应接下一条已预注册作业，而不是空转。没有可执行生成器或未读 seed 矩阵时，禁止用旋钮笛卡尔积填满夜间。
 - **环境命名与重建**：`.venv` 永远表示当前 main 的默认引擎；`python tools/bootstrap_env.py` 从 `requirements-dev.txt` + `requirements-engine.txt` 重建它。历史复现使用 `.venv-kaggriculture-<version>`，例如 `--historical` 创建 1.32.6。禁止通过移动/重命名 venv 目录升级；venv 内脚本和 `.pth` 可能含绝对路径。所有 `.venv*` 均不进入 Git 或 package。
+
+### 0.1 当前索引与路线档案
+
+`RESEARCH.md` 的 §1/§2 必须直接给出当前状态和组合判断，不能在它们前面堆叠已完成卡。
+已决定卡保留结论摘要、证据路径和适用范围后移入档案；当前页只保留活动卡、阻塞项和必要的最新交接。
+动态分数只在需要比较时记录带来源、时间的观察，不为每次轮询追加正文。
+
+| 载体 | Owner / 单一职责 | 更新触发与生命周期 | 与现有来源的关系 / 退役条件 |
+|---|---|---|---|
+| `EXPERIMENT_HISTORY.md` | 研究记录维护者；路线、时间与旧章节号的检索入口 | 卡片决定或原记录迁移时更新索引；记录追加，解释可纠正 | 不维护当前状态；指向下面的完整原文；停止支持历史复现后才可整体冻结 |
+| `docs/history/{planning,selector,learning,market,oss,foundation}.md` | 同一维护者；按方法路线保存完整历史记录 | 决定后追加，不覆盖旧决定；每条保留来源、稳定锚点和证据路径 | 是 `EXPERIMENT_HISTORY.md` 的分卷，不是新的研究授权源；旧文中的“当前”、排名、`PLAN_READY` 和指令只适用于原记录时点；不再保留对应证据时先登记退役原因 |
+| `docs/history/migration-manifest.json` | 文档维护者；证明本次原文迁移无损 | 仅记录迁移时两份源文档及逐段的内容哈希、顺序、目标锚点；该批次封存 | 内部文档完整性清单，不是外部观察或实验结果；未来迁移使用新批次，不重写此批次 |
+| `replay_catalog/references/insight-*.json` 与 `v53-weedlag-replay-diagnostic-20260921.json` | 证据维护者；保存本轮方法采集与描述性回放诊断的来源、哈希、适用域和反证 | 每批观察单独冻结；更正标明原因，不把登记时间当原始捕获时间 | 分开保存 OSS、论坛、top-tier、自身提交证据；当前判断仅在 `RESEARCH.md`。不是预注册实验、发布 catalog 或新研究授权；原始证据失效时停止引用，后续正式研究引用合格的冻结数据集 |
+
+路线分卷允许一条记录横跨多个问题：原文只存一次，索引交叉引用；不要为每次实验另开一份日期文件。
+本次迁移保留旧 `RESEARCH.md` 的未提交 V53 备注；移位不表示原历史结论获得重新验证。
+维护检查包括：源文逐段哈希可重建、链接/锚点存在、当前页活动卡状态唯一、时间性观察与稳定合同分离。
+旧 §15/§16 等引用从历史索引的“旧章节定位”跳转，禁止把档案中的待办当成当前命令。
 
 `PROBLEM_MAP.md` 只有在子问题边界、接口、oracle、指标族、预算等级或依赖关系发生持久变化时更新。它与 `MODELING.md` 不重复推导公式，也不得追加提交分数、实验日志、当前参数或阶段施工记录；当前实例统一由 `RESEARCH.md` 的研究卡片引用。比赛结束或问题合同迁入通用基准库后，该文件可退休。
 
@@ -171,8 +189,8 @@ Git ref 只使用以下命名：
 1. **单一账本生成源**：所有数值由 `ledger/core.py` 纯函数生成，禁止手算静态表当新真源（MODELING §3.6）。
 2. **消费门禁先行**：未 verified 机制不得折成无条件单点 ROI；CAP 翻转为 verified 后必须**重建账本行**才可消费（§6）。
 3. **Pin 纪律**：`kaggle-environments` 版本 + `kaggriculture.py` 哈希在 E0 冻结；capability 结果绑定 `(env 版本, 源码哈希)`。
-4. **离线构造、线上查表**：archetype 离线生成并序列化；线上只启发式 DP / 滚动缓存 / 局部修复。
-5. **真源链（冲突时调查而非盲信）**：当前正式环境的可执行行为为最高证据；pin 后源码与针对性微测应相互验证；其次 README / AGENTS；再次 OVERVIEW 转述；最后 Staff / 社区。源码与微测冲突时，先查测试前提与版本，不无条件采信任一方。
+4. **离线构造、受限线上执行**：查表、规则、固定参数小模型和混合策略均可作为候选；用实际包测延迟、整局预算与 fallback。当前查表入口不限定未来算法族，线上禁止训练与搜索。
+5. **真源链（冲突时调查而非盲信）**：遵循 `AGENTS.md`：pin 环境行为与确定性测试、源码与配置、带来源的已审计回放、官方规则与 staff 声明、叙事文档。先查版本与测试前提，不把模型文档放在引擎或审计证据之前。
 6. **显式"不做"清单**（§12）。
 7. **Corner-case 目录**：详细用例、属性测试和 fuzz 域以 `TESTING.md` 为唯一目录；本文 T0–T6 只定义验收层级和提交门槛。
 
@@ -215,11 +233,13 @@ observation
 | 对手区间追踪 | ✅ 生成更新规则/残差阈值/状态机参数 | ⚠ 每回合常数级增量更新（依赖本局实时公开状态与市场变化） |
 | 粒子 belief / 在线 MPC / MCTS / 重新拟合 / 全历史回放 | ❌ | ❌ 整删 |
 
-- **交互层战略层（L2/L3/L4）的晋级纪律（对齐 MODELING §6.4）**：三个可选战略层默认 `false`。E6 曾以统计不显著的 8/8/8 结果临时上线，但线上 score 713.3 低于当时 incumbent 780.3，现已回退为 challenger/off。任何层从 `false` 翻成 `true`，必须在代表性对手库达到 `STRICTLY_BETTER`，不能再以 `INCONCLUSIVE` 晋级。
+- **交互层战略层（L2/L3/L4）的晋级纪律（对齐 MODELING §6.4）**：legacy 可选战略层默认关闭；旧 E6 消费者未获得可靠晋级证据。任何层从 OFF 转为 ON，必须通过当前卡的 `EVAL-01` 与发布门，不能以 `INCONCLUSIVE` 晋级。历史上线观察见研究档案，不在实施合同重复动态分数。
 
 ## 4. 目录结构
 
-本节是**磁盘实况的镜像**，不是愿景稿。新增/删除模块必须同步改这里、`tools/boundary_scan.py` 的 `LAYER` 表和下方层级表，三者任一不同步都算漂移。
+本节列出 production 边界、legacy 主要模块与关键离线入口，不是全部工具/实验资产的逐文件清单。
+新增或删除线上边界模块时同步本文与 `tools/boundary_scan.py` 的层级登记；离线工具不因此进入线上层级。
+具体文件是否存在、是否实际被入口消费，以当前代码为准。
 
 ```text
 main.py                      # production shop-router-0909；最后可调用对象必须是 agent()
@@ -296,7 +316,7 @@ replay_catalog/
   opponent_shelf.json        # IsolatedFileAgent 对手台；追加不改写 identity 字段
 ```
 
-`CARD-OFFLINE-TAPE-FACTORY` Stage 0 入口是 `tools/tape_factory.py`。只许离线运行，经 `IsolatedFileAgent` 加载生产 0909，禁止被根 `main.py` import。Stage 0 录回放已过门；本分支禁止执行 Stage 1 beam。
+磁带工厂入口是 `tools/tape_factory.py`，只在线下经 `IsolatedFileAgent` 加载冻结源，禁止被根 `main.py` import。已有录回放恒等证据不自动授权搜索；任何新搜索须由独立研究卡选择。
 
 **登记与磁盘的一致性**（避免"文档写了=已存在"的误读）：
 
@@ -437,7 +457,8 @@ King 保持原提交打印行为，不增加在线编号计算。
 
 ## 10. 依赖阶梯 E0–E7（历史 L1–L3 实施依赖）
 
-阈值一律取自**预注册**（`experiments/prereg/`）或 profiling 冻结的 `budget.json`，本表只定义**产物**与**判据形式**，不预设具体数字。
+下表是 legacy L1–L3 实施依赖，不是所有新候选必须遍历的算法阶梯。阈值取自对应预注册
+或 profiling 预算；局部能力、现金与非劣门不替代当前 `EVAL-01` 的在槽 W/D/L 晋级门。
 
 | 阶段 | 入口条件 | 内容 | 产物 | 退出判据 |
 |---|---|---|---|---|
@@ -446,11 +467,11 @@ King 保持原提交打印行为，不增加在线编号计算。
 | **E2** | E1 | 实现并冻结 L0/L1：跑满 720、0 Error、闭环、终局清算 | 可提交 `tar.gz` + 冻结基线 tag（**E3 起所有竞争回归的对照基线**） | T0/T2/T3/T4 全绿（不卡胜率） |
 | **E3** | 动物三项 + `CAP_ONGOING_FERT_CAP` 已验证，且动物账本行已按固定 `base=1/CARE+1/HARVEST全收` 语义重建为 `ledger-derived` | 最小动物 L2a 闭环 | ≥1 个可跑动物 archetype + 预注册记录 | T5 全绿（无结构性自毁）；相对 E2 冻结基线的竞争回归**不劣化**（预注册边界判定）；未达成则按 §14 回退深品 ± 限量 melon |
 | **E4** | `CAP_TOWN_BOUNDARY` verified 且吸收行已重建为 `ledger-derived` | 整数排程—价格—逐日吸收—动作联立账本；L2b 搜动物/wheat/hand/fertilizer | L2b `param_grid` + 候选账本打分表（含 `binding_constraint` 与共享采购成本路径） | T2 全绿；**每个入网格候选均通过 `can_enter_param_grid`**；胜出候选相对 E2 基线的终局可清算价值提升越过预注册边界 |
-| **E5** | E4 | 在胜出核心上搜 `BUY_LAND`/通路/shed/weed | 扩地/通路候选集 + reactive champion 配对记录 | 账本只作筛选；生产 land cap 必须在相同 seed/座位/对手 A/B 中同时不回退 mean/min reward，且 T4/T6 全绿。2026-08-11 修复 seed-priority 和分回合买地后，cap1/2 × 5 seeds × 双座位 × reactive champion：mean 53,970.4/42,896.0、min 34,049/22,163，cap2 不晋级。顶尖 replay 常见 day6/day10 双扩地，故 E5 的“第二块新地”保持 reopened，下一次实验需捆绑路线/销售策略而非只抬 cap。 |
-| **E6** | `CAP_OPP_FLOW_IDENTIFIABILITY` 实验已执行并登记 | 建带来源/许可/版本/哈希的对手区间库，校准追踪器并对消费者做开关消融 | `opponent_intervals` 更新规则 + 标定报告 + threshold/shift 配对结果 | tracker 覆盖率/宽度/p99 通过；消费者只有在每类对手均有 reward 增益、无 margin 回退且无负配对时才上线，否则保留观测并默认关闭 |
+| **E5** | E4 | 在胜出核心上搜 `BUY_LAND`/通路/shed/weed | 扩地/通路候选集 + 冻结 reactive control 配对记录 | 账本只作筛选；局部现金/尾部指标须预注册，T4/T6 通过后仍需 EVAL-01。旧 mean/min 现金门及扩地结论只适用于历史卡，不授权新候选晋级或自动重开。 |
+| **E6** | `CAP_OPP_FLOW_IDENTIFIABILITY` 实验已执行并登记 | 建带来源/版本/哈希的对手区间库，校准追踪器并对消费者做开关消融 | `opponent_intervals` 更新规则 + 标定报告 + threshold/shift 配对结果 | tracker 覆盖率/宽度/p99 通过；消费者只有在每类对手均有 reward 增益、无 margin 回退且无负配对时才上线，否则保留观测并默认关闭 |
 | **E7** | E5 且 E6 | 接 L3 市场否定/共享份额/滴卖/清算倒推 | L3 分支开关 + 预注册对照 | 四条红线全过；T6 三类全绿；相对 E5 冻结基线竞争回归不劣化；未达成则冻结简化 L3（§14） |
 
-每层同时做广度搜索；无人过上一层先 widen 不 deepen。任一层退出判据未达成时，回退动作由 §14 指定，**不得**降低判据。
+历史层级失败时保留对应证据，不降低原判据。是否扩大候选、改换表示或停止由新的组合评审决定；不自动按旧阶梯继续搜索。
 
 ## 11. 运维最小集
 
@@ -462,23 +483,25 @@ King 保持原提交打印行为，不增加在线编号计算。
 
 ### 11.1 离线机器学习资产契约
 
-机器学习是离线研究能力，不是新的在线框架。首批允许的任务为 terminal/option value、
-option ranking、对手供给区间和潜在 archetype/phase；直接从 replay 模仿原始动作不得宣称获得
-反事实价值。数据、训练器和模型导出均位于 `tools/` 或 `src/agent/experiments/`，只有通过独立
-闭环门禁的最小 consumer 才能进入 `src/agent/`。
+机器学习可承担 value/ranking、对手估计、动作策略、宏动作选择和混合执行器；研究卡按问题选择
+BC、离线学习或在线采样的 RL，不要求先按算法复杂度逐级耗尽。训练与搜索只在线下运行，
+提交只消费冻结策略。直接从 replay 模仿原始动作不得宣称获得反事实价值。
+数据、训练器和模型导出位于 `tools/` 或 `src/agent/experiments/`；通过闭环和发布门后，
+才按候选包的实际入口集成 consumer，不能假定 legacy `src/agent/` 配置控制根生产。
 
 每个数据集 manifest 必须记录：engine 版本与哈希、状态生成器、对手、seed/episode/day/seat、
 特征 schema、`ONLINE_OBSERVABLE`/`PRIVILEGED_TEACHER_ONLY` 标记、label provenance、split group、
 生成代码 commit 与内容哈希。相同 episode 的相邻状态必须位于同一 split；replay 按采集时间做
 walk-forward，engine rollout 按 seed、生成器和对手分组，禁止逐行随机切分造成泄漏。
 
-训练基线顺序为多数表/常量预测器 -> CART/规则树 -> GBDT -> 小型 MLP；EM/HMM 仅用于潜变量
-估计。晋级比较使用独立 split 的 rank correlation、option regret、校准、OOD fallback 和闭环
-paired improvement，不能只看 accuracy、fidelity 或 loss。模型选择完成前 holdout 保持封印；
+基线应与任务匹配：常量/多数预测、现有 router、冻结父策略、同预算简单模型。树、GBDT、MLP、
+时序策略之间没有强制先后；训练算法、观测历史、动作表示、reward、对手混合及预算必须注册。
+任务验证使用独立 split 的 ranking/regret、校准、OOD 和闭环结果；动作策略还必须验证学生状态
+分布、长程任务完成与合法动作掩码。不能只看 accuracy、fidelity 或 loss。模型选择完成前 holdout 保持封印；
 超参数、early stop、树深和 cluster 数属于训练选择，必须只消费 train/validation。
 
-提交内模型必须导出为有 schema 版本和内容哈希的纯 Python 小树、查表或固定参数，不依赖
-sklearn/LightGBM/PyTorch，不在线训练、不访问网络/磁盘。consumer 默认 OFF，遇到缺失特征、
+提交内模型必须导出为有 schema 版本和内容哈希的纯 Python 小树、查表或固定参数小网络，不依赖
+sklearn/LightGBM/PyTorch，不在线训练、不访问网络或写盘；只允许读取已审计且随包冻结的资产。consumer 默认 OFF，遇到缺失特征、
 未知 category、低置信度、schema/hash 不匹配或预算不足时回退 production。BUILD_ID 必须覆盖模型
 artifact；`package.py` 必须校验大小、导入边界和无 dev-only 依赖。
 
@@ -498,7 +521,7 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 8. 不引入 Docker / 容器化（提交即 tar.gz）。
 9. 不实现在线搜索框架 / 在线笛卡尔积（archetypes 固定流程）。
 10. 不手写毫秒常数（预算来自 budget.json profiling）。
-11. v1 不引入完整 POSG MCTS / 端到端深度 RL（仅离线研究，附录 D）。
+11. 不把完整 POSG 求解、MCTS 或在线训练带入提交；离线 RL/规划候选按 MODELING 的策略学习合同评估，不能用旧 v1 的技术选择永久关闭方法族。
 12. 不为线上热路径预计算全库存域价格前缀和（改用解析式/分段积分，§3）。
 
 ## 13. 四条红线（任何提交前必查）
@@ -508,13 +531,16 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 3. **无单一"季度收入天花板"替代多约束联立** —— 必须走 §3.6 情景可清算前沿。
 4. **submission 内零 assert / 零网络 / 零写盘** —— 违反即 Error 或违规。
 
-## 14. 范围回退序（时间不足时按依赖削减，非日历）
+## 14. Legacy 范围回退序（非当前研究路线优先级）
+
+下列 L1–L3 依赖仅用于重建 legacy Hungarian，不规定新的规划、策略学习或开源候选先后。
+当前研究按 `RESEARCH.md` 组合判断与实际预算选择，不以某个固定日期或这张旧表自动停研。
 
 1. L3 市场 deny（E7）→ 整章可删。
 2. 对手区间细化（E6）→ 简化为常量情景。
 3. 动物 L2a/L2b（E3–E4）→ 退回纯深品作物 ± 限量 melon。
 4. 扩地 L2c（E5）→ 退回只种 NW。
-5. 附录 D RL/PSRO/MPEC → 整章可删。
+5. 当时未实现的 RL/PSRO/MPEC 模块不属于 legacy 重建范围；新学习候选按自身合同定预算。
 6. P1 线上告警系统 → 可删（本地 profiling 指标保留）。
 
 ## 15. 当前 Readiness
@@ -530,8 +556,8 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 | E3–E5 旧实现 | legacy-only | 三象限 mixed-herd + Hungarian 保留用于显式比较，不是默认生产或研究对照 |
 | E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |
 | E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |
-| 离线 ML | contract-only | 已定义数据、训练、导出与晋级契约；尚无模型因该契约自动获得 production 授权 |
-| 对手台 | ready | `replay_catalog/opponent_shelf.json` v1；git 四条 G0 互异；canonical OSS 本机 `research_untracked`；不授权 consumer 或上传 |
+| 离线 ML | research-only | main 已有选择器与吞吐审计资产；后续 BC/PPO 分支集成状态查 RESEARCH；尚无已晋级模型 |
+| 对手台 | infrastructure-ready / panel-refresh-required | `replay_catalog/opponent_shelf.json` 提供加载身份；G0 互异不证明现时强度或完整行为异构。新卡须冻结当前 promotion control 与新鲜异构考官，合同见 TESTING / EVAL-01 |
 | 磁带工厂 | Stage 0 ready | `tools/tape_factory.py` 录回放 16/16 过门；证据 `src/agent/experiments/results/offline_tape_factory/`；不授权搜盘、改根包或上传 |
 | 0909 败局机制 | diagnostic-ready | `tools/loss_mechanisms.py`；`CARD-0909-LOSS-MECHANISMS` 已 `DECIDED_ACCEPT_DIAGNOSTIC`；option 草稿不是搜盘授权；不改根包 |
 | 研究治理 | ready | 当前问题、假设、实验协议见 `RESEARCH.md`；历史明细见 `EXPERIMENT_HISTORY.md` |
@@ -548,9 +574,9 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 
 机器可读家族指纹在 `replay_catalog/references/oss-families.json`（`kind=oss_family_fingerprint`）。`family_id` 只来自可执行键（磁带规范化哈希、切点、第一笔 `BUY_LAND`、开局雇工/牲口/种子）；同一磁带加后处理只加 `overlay` 标签，不另开家族。`overlay` 可以是 `repair` / `economic` / `terminal_search` / `livestock` / `packaging` / `clone`，同磁带不是同策略。作者名和 notebook 标题不是键。13 盘、前两家商店@144 / 终局 plan 2@648 的 `tape-shoprouter-first2shops144-plan648-13` 与 4 盘 `tape-shopforge-yarn144-egg648` 分开：开局和买地可以相同，甚至共享一条磁带哈希，只要盘数或切点特征不同就不得并家。追加成员不得改已有 `family_id` 或已钉死的 `tape_sha256`。原始 notebook 字节若存在则留在 gitignored `.research/open_source/`，由 `tools/audit_open_source.py` 登记。本 checkout 可以没有该目录。
 
-线上走路/买地推测只写入带日期的 `replay_catalog/references/top-tape-census-<UTC-date>.json`（`kind=public_tape_census`），按 `submission_id` + `captured_at` 钉死，不写入 `RESEARCH.md` 现榜表，也不另建开源档案文档。匹配某 `family_id` 不等于打赢该族线上策略，不授权拼接或上传。时效窗口见 `docs/REPLAY_GOVERNANCE.md`（冲刺期榜单/top-tier/普查 **2 天**）。操作者身份见 `replay_catalog/references/operator-identity.json`。
+线上走路/买地推测只写入带日期的 `replay_catalog/references/top-tape-census-<UTC-date>.json`（`kind=public_tape_census`），按 `submission_id` + `captured_at` 钉死，不写入 `RESEARCH.md` 现榜表，也不另建开源档案文档。匹配某 `family_id` 不等于打赢该族线上策略，不授权拼接或上传。时效窗口只在 `docs/REPLAY_GOVERNANCE.md` 维护，不在本文件复制天数。操作者身份见 `replay_catalog/references/operator-identity.json`。
 
-可执行对照走 `replay_catalog/opponent_shelf.json`：git 跟踪的 `kind=file` 行必须 fail-closed；`kind=research_untracked` 指向 gitignored `.research/open_source/extracted_agents/<id>/main.py`，CI 缺文件 skip。同一 `source_sha256` 只保留 canonical `agent_id`，马甲进 `aliases`。UNVERIFIED 源码不得复制进 `src/agent`、根 `main.py` 或 `tests/fixtures/opponents/`，除非该 notebook 已按与公开 King / Tschinkel 相同流程完成许可证审查且审查记录可复核。通过后只允许拷进夹具；根入口仍须闭环门才替换。两文件互打用 `tools/isolated_file_agent.py`。`tools/winrate_gate.py --mode file` 不再 import 根 King。
+可执行对照走 `replay_catalog/opponent_shelf.json`：git 跟踪的 `kind=file` 行必须 fail-closed；`kind=research_untracked` 指向 gitignored `.research/open_source/extracted_agents/<id>/main.py`，CI 缺文件 skip。同一 `source_sha256` 只保留 canonical `agent_id`，马甲进 `aliases`。只允许拷进夹具；根入口仍须闭环门才替换。两文件互打用 `tools/isolated_file_agent.py`。`tools/winrate_gate.py --mode file` 不再 import 根 King。
 
 ## 18. 双线夺冠战略（`docs/STRATEGY.md`）
 
@@ -562,30 +588,25 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 - **更新触发**：出现改变通道判断的新证据（导入天花板被实测、自研 Stage 通过或失败、
   社区情报改变前提假设）。
 - **退役条件**：本届竞赛终评结束，或操作者明确废弃双线框架。
-- **边界**：正文保留 Codex GPT-6 初版全文；后续增补必须以显式标记（如 `【09-16 增补】`）标注，
-  便于追溯与回退。不得把动态状态（分支 / 分数 / 提交 ID / 当前卡）写进该文件——
-  那些一律查 `docs/RESEARCH.md`、`docs/SUBMISSIONS.md` 与 CLI 实查。
+- **边界**：维护稳定决策原则，修订时直接消除过时条款；历史版本由 Git 留存，不再在正文叠加相互冲突的增补。动态状态（分支 / 分数 / 提交 ID / 当前卡）查 `docs/RESEARCH.md`、`docs/SUBMISSIONS.md` 与 CLI 实查。
 
 **两条硬约束（任何研究卡都必须服从）**：
-1. **上传槽是稀缺资源**：最后一笔"来得及读分"的上传约在 09-25；研究可延续到截止，
-   但发布窗口在 09-25 前后关闭。
-2. **自研采用"先复现，再超越"**：Stage P（能力复现 / POC）判据是**非劣**，
-   Stage S（增量超越）才要求更优。两级判据不得混用。
+1. **上传槽是稀缺资源**：按官方截止、验证耗时、至少两小时观察和可恢复性倒排具体候选；没有统一的 09-25 发布关闭规则。
+2. **能力与收益分开验证**：Stage P 可按预注册的等价或非劣边界验证执行能力；“差异不显著”不能当非劣。Stage S 与 EVAL-01 才判断新增竞争收益，现金资助门不能替代 W/D/L 晋级门。
 
 ## 19. 多 agent 共享工作区的分支与提交约定（实施契约）
 
 多个 coding agent（Codex / Cursor / WorkBuddy）共用 `D:/project/kaggriculture` 同一工作区。
 本约定为**实施契约**，违反会直接造成工作丢失或提交分叉。
 
-1. **`main` 是共享工作区的默认停靠态。** 任何 agent 结束自己那张卡的工作后，
-   必须把共享目录切回 `main` 再结束回合；不得停在自己的 `exp/*` 上。
+1. **`main` 是共享工作区的默认停靠态。** 实验优先在独立 worktree 中执行；不得在交接时擅自切换其他任务正在使用的 checkout。确实独占共享目录且由自己切入实验分支时，确认无并行修改后恢复 `main`。
 2. **谁建的 `exp/*` 分支，谁负责它的 checkout。** 其他人只读，不代为切换。
    需要长期并行时优先 `git worktree add` 另开目录，而不是抢共享目录。
 3. **提交前必查远端。** `git commit` 之前先 `git fetch`，并用 `git ls-remote origin main`
    核对真实远端 SHA。**本地 `origin/main` 跟踪 ref 会陈旧**（已据此误报过"远端落后 92 提交"）。
-   远端若已前移，先 rebase；**禁止对 `main` 使用 `--force` 推送**。
+   远端若已前移，先调查分歧及未提交改动，使用保留双方提交的合并或安全变基；不重写已推送历史，**禁止对 `main` 使用 `--force` 推送**。
 4. **切换前声明。** 确需占用共享目录切到某 `exp/*` 时，应在当天
-   `.workbuddy/memory/YYYY-MM-DD.md` 留一句占用者与分支名。
+   `D:/project/Kaggriculture.workbuddy/memory/YYYY-MM-DD.md` 留一句占用者与分支名。记忆是辅助交接，不覆盖代码、证据或 `RESEARCH.md`。
 
 依据：09-15 与 09-16 各发生一次实测碰撞（共享目录被切到 `exp/win/v44-reproduction`；
-本地提交期间远端 main 被他人推进）。全文背景见 `docs/STRATEGY.md §5.1`。
+本地提交期间远端 main 被他人推进）。交接原则见 `docs/STRATEGY.md §6`；当前操作以本节为准。

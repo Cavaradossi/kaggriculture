@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "kind": "static_route_feasibility_synthesis",
+  "captured_at": "2026-09-21T03:06:57.587661+00:00",
+  "source": ".\\.venv\\Scripts\\python.exe -B -X utf8 .research/build_route_feasibility.py",
+  "source_scope": "Timestamp of this local synthesis, not recapture time for external inputs. Exact capture commands and timestamps are retained separately in referenced evidence and the embedded static audit.",
+  "scope": "No training, strategy execution, new matches, sealed holdout access, branches, commits or uploads. Recommendations are unregistered hypotheses, not measured improvement.",
+  "operator_constraints": {
+    "solo_only": true,
+    "compute_scenarios": [
+      "existing_local",
+      "additional_gpu_server"
+    ],
+    "oss_and_original_allowed_with_attribution": true
+  },
+  "external_evidence_by_category": {
+    "open_source": {
+      "path": "replay_catalog/references/insight-oss-2026-09-21.json",
+      "sha256": "e1242d3c20224d39db12b280da46fa596f4d285b3948ec445a73e99549ae3c2d",
+      "captured_at": "2026-09-21T02:01:13.801504+00:00",
+      "source": "python .research/insight-oss-20260921/build_evidence.py",
+      "kind": "oss_static_method_harvest"
+    },
+    "forum": {
+      "path": "replay_catalog/references/insight-forum-2026-09-21.json",
+      "sha256": "c56f01aba844bd68117c87f4d726147b418c3ab48cb9e96c06d9f36292d72d91",
+      "captured_at": "2026-09-21T01:45:17.612952+00:00",
+      "source": ".\\.venv\\Scripts\\python.exe -B -X utf8 .research/insight-forum-20260921/build_reference.py",
+      "kind": "forum_insight_synthesis"
+    },
+    "own_submission_replays": {
+      "path": "replay_catalog/references/insight-own-replays-2026-09-21.json",
+      "sha256": "4c607f891180a00f06a5a5a58f9b1454bab1f52aa72702dbf53ca33d6ab1ef06",
+      "captured_at": "2026-09-21T02:00:23.740835+00:00",
+      "source": ".\\.venv\\Scripts\\python.exe -B -X utf8 .research\\insight_own_replays_20260921.py",
+      "kind": "own_replay_insight_observation"
+    },
+    "top_tier_replays": {
+      "path": "replay_catalog/references/insight-top-replays-2026-09-21.json",
+      "sha256": "28b60cde65612ff506286e7b13c7d0e48541a97fe24e3113b718b730f10ee073",
+      "captured_at": "2026-09-21T01:51:55.453948+00:00",
+      "source": ".\\.venv\\Scripts\\python.exe -B -X utf8 .research/insight-top-replays-20260921/finalize_top.py",
+      "kind": "audited_top_replay_comparison"
+    }
+  },
+  "program_search_audit_record": {
+    "path": ".research/path-reset-oss/audit.json",
+    "sha256": "e5f4a0361a8dc6b57aa6340573b27aaf5a9c81842e078eb15a1e9042dd45a14a"
+  },
+  "program_search_static_audit": {
+    "kind": "read_only_program_search_feasibility_audit",
+    "captured_at": "2026-09-21T03:04:01.613525+00:00",
+    "source": "python .research/path-reset-oss/write_audit.py",
+    "scope": "Static source and already saved result inspection only. No external code/agent execution, new match, experiment, branch, commit, upload or shared-document edit.",
+    "external_evidence": [
+      {
+        "kind": "oss_notebook_static_method_evidence",
+        "captured_at": "2026-09-21T01:42:37.086781+00:00",
+        "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull leoprovorov/a-song-of-ice-and-fire-fixed-vs-flexible -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible -m",
+        "wrapper": "tools.kaggle_cli.run_kaggle",
+        "owner": "leoprovorov",
+        "slug": "a-song-of-ice-and-fire-fixed-vs-flexible",
+        "kernel_ref": "leoprovorov/a-song-of-ice-and-fire-fixed-vs-flexible",
+        "kernel_id": 133893082,
+        "kernel_version_id": null,
+        "version_id_status": "CLI metadata does not expose the captured version ID",
+        "title": "❄️🔥 A Song of Ice and Fire | Fixed vs Flexible",
+        "kernel_sources_declared": [],
+        "dataset_sources_declared": [
+          "leoprovorov/a-song-of-ice-and-fire-interactive-dashboards"
+        ],
+        "notebook_path": ".research/insight-oss-20260921/pulls/leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible/a-song-of-ice-and-fire-fixed-vs-flexible.ipynb",
+        "notebook_sha256": "46fb880f815739073f4986a4263f1c184db3f8a01cb5994edf131722d5b2de64",
+        "source_path": ".research/insight-oss-20260921/pulls/leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible/notebook-source.txt",
+        "source_sha256": "84d10b1922ae94c80fceead7b5a4daae7d19f1f67cd6e184db7dd744486a74f5",
+        "decoded_main": {
+          "ref": "leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible",
+          "status": "STATIC_ONLY",
+          "method": "AST literal PAYLOAD_B85 + b85decode + lzma.decompress + length-prefixed named member parse",
+          "path": "pulls\\leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible\\decoded-main.txt",
+          "sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc",
+          "bytes": 1083,
+          "declared_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc",
+          "declared_match": true
+        },
+        "action_payload": {
+          "sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+          "definition": "raw decoded actions.json bytes",
+          "method": "AST literal packed archive named member read"
+        },
+        "action_payload_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+        "action_payload_status": "HASHED_SCOPED_COMPONENT",
+        "executed": false,
+        "behavior_family": null,
+        "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+      },
+      {
+        "kind": "oss_notebook_static_method_evidence",
+        "captured_at": "2026-09-21T01:42:47.870371+00:00",
+        "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull nathanjacob/kaggriculture-pipe16-idle-workers -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\nathanjacob__kaggriculture-pipe16-idle-workers -m",
+        "wrapper": "tools.kaggle_cli.run_kaggle",
+        "owner": "nathanjacob",
+        "slug": "kaggriculture-pipe16-idle-workers",
+        "kernel_ref": "nathanjacob/kaggriculture-pipe16-idle-workers",
+        "kernel_id": 135092850,
+        "kernel_version_id": null,
+        "version_id_status": "CLI metadata does not expose the captured version ID",
+        "title": "Kaggriculture Pipe16 Idle Workers",
+        "kernel_sources_declared": [],
+        "dataset_sources_declared": [],
+        "notebook_path": ".research/insight-oss-20260921/pulls/nathanjacob__kaggriculture-pipe16-idle-workers/kaggriculture-pipe16-idle-workers.ipynb",
+        "notebook_sha256": "18102241049255721d5a063ea02f9c620b256b0d3835eac3b3aeeeeb64afb498",
+        "source_path": ".research/insight-oss-20260921/pulls/nathanjacob__kaggriculture-pipe16-idle-workers/notebook-source.txt",
+        "source_sha256": "b254afc3015304bf31e453fbcc9d52c88a38212b5f1f5ad6072bb2ac6269eab6",
+        "decoded_main": {
+          "ref": "nathanjacob__kaggriculture-pipe16-idle-workers",
+          "status": "STATIC_ONLY",
+          "method": "AST literal AGENT_B64 + b64decode + gzip.decompress",
+          "path": "pulls\\nathanjacob__kaggriculture-pipe16-idle-workers\\decoded-main.txt",
+          "sha256": "827ddf2997fa442e80baadebc4cc91ffaeedec1ff333c1fa7d872b0f1d448181",
+          "bytes": 1010931,
+          "declared_sha256": "827ddf2997fa442e80baadebc4cc91ffaeedec1ff333c1fa7d872b0f1d448181",
+          "declared_match": true
+        },
+        "action_payload": {
+          "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+          "definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+          "method": "AST literals and allowlisted base64/zlib/json decoding only"
+        },
+        "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "action_payload_status": "HASHED_SCOPED_COMPONENT",
+        "executed": false,
+        "behavior_family": null,
+        "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+      },
+      {
+        "kind": "oss_notebook_static_method_evidence",
+        "captured_at": "2026-09-21T01:42:55.899718+00:00",
+        "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull haideptry/demystifying-2900-meta-reflex-engine-and-bot -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\haideptry__demystifying-2900-meta-reflex-engine-and-bot -m",
+        "wrapper": "tools.kaggle_cli.run_kaggle",
+        "owner": "haideptry",
+        "slug": "demystifying-2900-meta-reflex-engine-and-bot",
+        "kernel_ref": "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+        "kernel_id": 135008179,
+        "kernel_version_id": null,
+        "version_id_status": "CLI metadata does not expose the captured version ID",
+        "title": "Demystifying 2900 Meta Reflex Engine and Bot",
+        "kernel_sources_declared": [],
+        "dataset_sources_declared": [],
+        "notebook_path": ".research/insight-oss-20260921/pulls/haideptry__demystifying-2900-meta-reflex-engine-and-bot/demystifying-2900-meta-reflex-engine-and-bot.ipynb",
+        "notebook_sha256": "4b6f7155cf4f5209c7f5748d60a2a8a3134e1d907ffba109c8f48bf4adb75ce8",
+        "source_path": ".research/insight-oss-20260921/pulls/haideptry__demystifying-2900-meta-reflex-engine-and-bot/notebook-source.txt",
+        "source_sha256": "733511ec755f3d464039ef96196f83be33353b0a3e5a359b25bae2f8ee5bd8f1",
+        "decoded_main": {
+          "ref": "haideptry__demystifying-2900-meta-reflex-engine-and-bot",
+          "status": "STATIC_ONLY",
+          "method": "literal writefile cell 3",
+          "path": "pulls\\haideptry__demystifying-2900-meta-reflex-engine-and-bot\\decoded-main.txt",
+          "sha256": "4f3ca95dd12d9a94b03339999d8803c155f450a8d3956636f050643301fcc5dd",
+          "bytes": 856427,
+          "declared_sha256": null,
+          "declared_match": null
+        },
+        "action_payload": {
+          "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+          "definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+          "method": "AST literals and allowlisted base64/zlib/json decoding only"
+        },
+        "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "action_payload_status": "HASHED_SCOPED_COMPONENT",
+        "executed": false,
+        "behavior_family": null,
+        "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+      },
+      {
+        "kind": "oss_notebook_static_method_evidence",
+        "captured_at": "2026-09-21T01:43:04.133779+00:00",
+        "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull yeshawang/kaggriculture-agent-evolution-public-notebook -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\yeshawang__kaggriculture-agent-evolution-public-notebook -m",
+        "wrapper": "tools.kaggle_cli.run_kaggle",
+        "owner": "yeshawang",
+        "slug": "kaggriculture-agent-evolution-public-notebook",
+        "kernel_ref": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+        "kernel_id": 134793907,
+        "kernel_version_id": null,
+        "version_id_status": "CLI metadata does not expose the captured version ID",
+        "title": "Kaggriculture Agent Evolution — Public Notebook",
+        "kernel_sources_declared": [],
+        "dataset_sources_declared": [],
+        "notebook_path": ".research/insight-oss-20260921/pulls/yeshawang__kaggriculture-agent-evolution-public-notebook/kaggriculture-agent-evolution-public-notebook.ipynb",
+        "notebook_sha256": "c55c89721dbbaf34eed968f4bee76372dd9507e1b6010babf63661296742b006",
+        "source_path": ".research/insight-oss-20260921/pulls/yeshawang__kaggriculture-agent-evolution-public-notebook/notebook-source.txt",
+        "source_sha256": "90b8458f6ec5143e7f49bf7ec29e4da99e0d82b46e0a362b80efbd78eba96217",
+        "decoded_main": {
+          "ref": "yeshawang__kaggriculture-agent-evolution-public-notebook",
+          "status": "STATIC_ONLY",
+          "method": "literal writefile cell 2",
+          "path": "pulls\\yeshawang__kaggriculture-agent-evolution-public-notebook\\decoded-main.txt",
+          "sha256": "f4ecd4876fde93a14e3381993283f3b6a1afa023b48dd57217f4d90794d39842",
+          "bytes": 354288,
+          "declared_sha256": null,
+          "declared_match": null
+        },
+        "action_payload": {
+          "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+          "definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+          "method": "AST literals and allowlisted base64/zlib/json decoding only"
+        },
+        "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "action_payload_status": "HASHED_SCOPED_COMPONENT",
+        "executed": false,
+        "behavior_family": null,
+        "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+      },
+      {
+        "kind": "oss_notebook_static_method_evidence",
+        "captured_at": "2026-09-21T01:59:56.428593+00:00",
+        "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull ahmedberatozer/kaggriculture-v53-opening-signature -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\ahmedberatozer__kaggriculture-v53-opening-signature -m",
+        "wrapper": "tools.kaggle_cli.run_kaggle",
+        "owner": "ahmedberatozer",
+        "slug": "kaggriculture-v53-opening-signature",
+        "kernel_ref": "ahmedberatozer/kaggriculture-v53-opening-signature",
+        "kernel_id": 135112273,
+        "kernel_version_id": null,
+        "version_id_status": "CLI metadata does not expose the captured version ID",
+        "title": "Kaggriculture V53 — Opening Signature ",
+        "kernel_sources_declared": [],
+        "dataset_sources_declared": [],
+        "notebook_path": ".research/insight-oss-20260921/pulls/ahmedberatozer__kaggriculture-v53-opening-signature/kaggriculture-v53-opening-signature.ipynb",
+        "notebook_sha256": "b04378c74655b334f65873d584aceab3de52e29895643315d1b3cd4251718640",
+        "source_path": ".research/insight-oss-20260921/pulls/ahmedberatozer__kaggriculture-v53-opening-signature/notebook-source.txt",
+        "source_sha256": "a180270450ccd4fbd7abc06d7d7367c24414cbc2767b8254e69d46d470b4888a",
+        "decoded_main": {
+          "ref": "ahmedberatozer__kaggriculture-v53-opening-signature",
+          "status": "STATIC_ONLY",
+          "method": "AST literal string join SOURCE_BLOB + b85decode + zlib.decompress",
+          "path": "pulls\\ahmedberatozer__kaggriculture-v53-opening-signature\\decoded-main.txt",
+          "sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+          "bytes": 1036778,
+          "declared_sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+          "declared_match": true
+        },
+        "action_payload": {
+          "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+          "definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+          "method": "AST literals and allowlisted base64/zlib/json decoding only"
+        },
+        "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "action_payload_status": "HASHED_SCOPED_COMPONENT",
+        "executed": false,
+        "behavior_family": null,
+        "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+      }
+    ],
+    "files": [
+      {
+        "path": ".research/insight-oss-20260921/pulls/yeshawang__kaggriculture-agent-evolution-public-notebook/notebook-source.txt",
+        "sha256": "90b8458f6ec5143e7f49bf7ec29e4da99e0d82b46e0a362b80efbd78eba96217",
+        "lines": [
+          11,
+          14,
+          90
+        ],
+        "finding": "Author explicitly labels V18 V39 copy and V19 V45 copy. No generic evolutionary optimizer appears in the visible notebook."
+      },
+      {
+        "path": ".research/insight-oss-20260921/pulls/yeshawang__kaggriculture-agent-evolution-public-notebook/decoded-main.txt",
+        "sha256": "f4ecd4876fde93a14e3381993283f3b6a1afa023b48dd57217f4d90794d39842",
+        "lines": [
+          1
+        ],
+        "finding": "Frozen policy, not an evolutionary training program."
+      },
+      {
+        "path": ".research/insight-oss-20260921/pulls/leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible/notebook-source.txt",
+        "sha256": "84d10b1922ae94c80fceead7b5a4daae7d19f1f67cd6e184db7dd744486a74f5",
+        "lines": [
+          150,
+          158,
+          184,
+          191,
+          373,
+          391
+        ],
+        "finding": "Descriptive winning-only action agreement and grouping; future action-conditioned fork tree cannot be treated as an executable observation policy. Attached bundle uses old router/terminal lineage."
+      },
+      {
+        "path": ".research/insight-oss-20260921/pulls/haideptry__demystifying-2900-meta-reflex-engine-and-bot/notebook-source.txt",
+        "sha256": "733511ec755f3d464039ef96196f83be33353b0a3e5a359b25bae2f8ee5bd8f1",
+        "lines": [
+          5859,
+          5868,
+          5897,
+          5900
+        ],
+        "finding": "Existing reflex agent plus packaging and a self-play example, no full-strategy training/search loop. Claimed commodity PnL chart is hardcoded shares, not calculated telemetry."
+      },
+      {
+        "path": ".research/insight-oss-20260921/pulls/haideptry__demystifying-2900-meta-reflex-engine-and-bot/decoded-main.txt",
+        "sha256": "4f3ca95dd12d9a94b03339999d8803c155f450a8d3956636f050643301fcc5dd",
+        "lines": [
+          1002,
+          1004
+        ],
+        "finding": "Inherited route/reflex program includes bounded terminal and local route searches; headline does not supply a reusable global evolution algorithm."
+      },
+      {
+        "path": ".research/insight-oss-20260921/pulls/ahmedberatozer__kaggriculture-v53-opening-signature/decoded-main.txt",
+        "sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+        "lines": [
+          1002,
+          1004,
+          4534,
+          4571,
+          6371,
+          6391,
+          6473
+        ],
+        "finding": "Current frozen V53 executable source is a route library plus many chained stateful overlays. A search chromosome must preserve parent bindings, physical schedules, and final-action bookkeeping. Contains local beam/permutation searches and visit-based crop substitution."
+      },
+      {
+        "path": ".research/insight-oss-20260921/pulls/nathanjacob__kaggriculture-pipe16-idle-workers/decoded-main.txt",
+        "sha256": "827ddf2997fa442e80baadebc4cc91ffaeedec1ff333c1fa7d872b0f1d448181",
+        "lines": [
+          6480,
+          6495,
+          6555
+        ],
+        "finding": "Concrete example of a complete schedule rewrite: a temporary wheat cycle uses idle workers and restores the pasture before downstream obligations. Source mechanism only, no uplift inferred."
+      },
+      {
+        "path": "tools/pop_search.py",
+        "sha256": "2a71a6c1597a0528b82602f0c1770c88f6120bf32fdc0506ff69037b0c488dd7",
+        "lines": [
+          1,
+          43,
+          189
+        ],
+        "finding": "Only fixed first-generation hire/land macro variants; no population reproduction, learned mutation distribution or cumulative generations are implemented."
+      },
+      {
+        "path": "tools/method_suite_arms.py",
+        "sha256": "80c2329ff21eb71b9b0fb00ea1e31af30a24368ba8498967f8a6996e123e10e5",
+        "lines": [
+          1,
+          313,
+          402,
+          434,
+          446
+        ],
+        "finding": "23 fixed arms including control, six joint edits and constrained seed swaps. Edits restricted to tape0 days6-9 plus PLACE follow-through; does not jointly regenerate future worker routes or reaction programs."
+      },
+      {
+        "path": "tools/method_suite_run.py",
+        "sha256": "98fdc1781f3cad89f52159f7496527c4d8cf25e2c0f81048ab095a455151efca",
+        "lines": [
+          104,
+          222
+        ],
+        "finding": "Full official-engine closed-loop evaluation with isolated agents, per-game fresh state and paired comparisons. It enumerates the fixed arm table, not an iterative beam over new policy programs."
+      },
+      {
+        "path": "tools/tape_variant_rollout.py",
+        "sha256": "5976c5f226839e31012a0b265537c8672f51051770cd0d6fc494056ec5892b7d",
+        "lines": [
+          97,
+          129,
+          155
+        ],
+        "finding": "Reusable deterministic process-pool evaluator and control pairing; current in-process Policy path is production0909-specific and cannot directly load V53's module state."
+      },
+      {
+        "path": "tools/v46_module_attribution.py",
+        "sha256": "0cdabdd8b93893243e66cde44bc2ba6c5fe06fe55b713229abd5b00d20fb39ba",
+        "lines": [
+          43,
+          50,
+          59
+        ],
+        "finding": "Source-locked replace-once parent-binding ablations demonstrate limited safe static transformations, but are explicitly V46-specific and not a general module parser."
+      },
+      {
+        "path": ".research/path-reset-oss/unit_model.txt",
+        "sha256": "9fd624d6843dd172e3800bf83b6117bb0dcba0d7c5902b6e9f727ca77fee3f09",
+        "lines": [
+          1,
+          98,
+          318
+        ],
+        "finding": "Static AST-extracted V53 unit/decay component, not a full simulator; external code never imported or executed."
+      },
+      {
+        "path": ".research/path-reset-oss/terminal_planner.txt",
+        "sha256": "67d0bc4660b99fb8c546d24bd4b79700632cb0705a7c029fa9d74a98940fd89b",
+        "lines": [
+          60,
+          108,
+          195,
+          313
+        ],
+        "finding": "Physical suffix simulator rejects outside712..718, day boundaries and non-SELL markets; no shared price model. Per-actor coordinate search capped64 evaluations by default."
+      },
+      {
+        "path": ".venv/Lib/site-packages/kaggle_environments/envs/kaggriculture/kaggriculture.py",
+        "sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+        "lines": [
+          836,
+          860,
+          869,
+          891,
+          894
+        ],
+        "finding": "Pinned official simulator; weed draws occur only on empty tiles and shop draw follows the same per-day RNG. Mutating board occupancy can alter future shop draws even on the same seed."
+      },
+      {
+        "path": ".venv/Lib/site-packages/kaggle_environments/core.py",
+        "sha256": "0922c4599a1b6e0d8c3dadf06ae5297f98138d859d686f00daee6f36e6d45d0e",
+        "lines": [
+          184,
+          214,
+          546
+        ],
+        "finding": "Environment.clone() does not forward info, although constructor initializes info to empty when omitted. Kaggriculture uses info.seed; any snapshot acceleration needs explicit parity verification, complete engine info and both stateful policy states."
+      },
+      {
+        "path": "src/agent/experiments/results/tape_variant_rollout_search_20260919/stage0_determinism_and_power.json",
+        "sha256": "f32d0736c35eb001e7339f0d3ea0c44773039840229d454f2023e3b0c03956e3",
+        "lines": [
+          1
+        ],
+        "finding": "Saved measured throughput and identity probes for a specific0909-vs-examiner workload, dated2026-09-19; cannot assume same V53 speed."
+      },
+      {
+        "path": "src/agent/experiments/results/method_suite_20260919/decision.json",
+        "sha256": "9d29cca44f8f32dc134cc2b4f241d804220466219e6ed800503f938f8cba2d3d",
+        "lines": [
+          1
+        ],
+        "finding": "Saved broad fixed-arm experiment used2872 games in reported1.6 compute hours; no variant won. Scope is fixed window edits, not a global program-search impossibility result."
+      },
+      {
+        "path": "src/agent/experiments/results/season_plan_generation_20260920/decision.json",
+        "sha256": "2f05e5904ebb3a556ed3fe42370ccbf1e633418cea4e1deba1c98b855e65ec36",
+        "lines": [
+          1
+        ],
+        "finding": "Whole-season plans used a new deadline-priority executor and collapsed work volume. This differs from mutations retaining executable V53 choreography."
+      }
+    ],
+    "conclusion": "One grounded candidate, not two artificial alternatives. Whole-strategy source-seeded program evolution is computationally plausible at thousands of games, but no public generic optimizer was found and coherent mutation generation is the principal missing capability. A long simulator rewrite is not justified by the current evidence.",
+    "candidates": [
+      {
+        "name": "Source-seeded evolutionary search over complete executable strategy programs",
+        "status": "STRONGEST_FEASIBILITY_CANDIDATE; uplift and championship potential unproven",
+        "baseline": "Frozen full V53 (or a stronger source-locked policy selected by current evidence), never just root0909's action tape",
+        "search_representation": "A candidate remains the complete executable policy. A typed edit genome bundles every affected seed purchase, worker assignment, spatial path, upkeep, harvest, sale, budget reserve, and relevant reflex gate; dependency-closed blocks may span the season. Population carries actual surviving programs forward, with diverse specialist elites and independently validated global winners.",
+        "potential_mutation_dimensions": [
+          "Crop/animal cohort substitution with all future water/feed/care/harvest/pickup/delivery commands changed coherently",
+          "Whole service routes and worker-role swaps, rather than buying an extra idle worker",
+          "Finite inserted projects including funding, land/resource claims and checked downstream obligations",
+          "Reactive guard or priority programs conditioned only on observable state, with their bookkeeping and funding consumers updated together",
+          "Context-specific program branches for different observed shop/opponent patterns rather than one globally fixed count"
+        ],
+        "grounded_reason_to_consider": "Strong public programs already implement coherent source transformations of these kinds while retaining a successful parent. Existing official-engine evaluators can rank complete descendants without learning execution from scratch. Actual generic evolution code is absent, so the search driver and dependency-aware mutation representation must still be built.",
+        "what_is_not_new_and_should_not_be_repeated": "Single hire/land changes, fixed day6-9 crop/name substitutions, six simple joint arms, reselecting the same finite arm table, and replacing skilled choreography with a new weak executor.",
+        "difference_from_negative_cards": [
+          "pop_search implements one fixed generation of hire/land edits, not cumulative structural search.",
+          "method_suite's beam label covers22 fixed non-control arms and constrained seed relabeling in one window; it cannot vary whole-season service chains or reactive code. Some joint edits WERE tested, so simply saying joint search is new would be false.",
+          "season-plan generation started from small declarative plans and a different dispatcher; a source-seeded population starts at the full parent's known executable behavior and preserves execution until an explicit coherent rewrite replaces it.",
+          "No surviving result has established that this larger space contains an improved policy; local failures remain real and must inform the mutation grammar."
+        ],
+        "first_falsifiable_gate": {
+          "instrument": "Zero-gene regeneration must reproduce the full parent's submitted actions, intermediate states and terminal cash under isolated, reset, hash-pinned runs; otherwise no search scores are usable.",
+          "search_space": "Before a long campaign, a preregistered small generation must demonstrate distinct, actually executed, complete chain changes without systematic downstream production collapse. If mutations are all dark, are only purchases/costs, or break execution, stop this representation and do not escalate population size.",
+          "value": "If feasible candidates exist, a separately fixed small discovery budget must yield at least one positive paired challenger that reproduces on disjoint validation against the same current full control and non-saturated diverse rivals. If none does, stop the concrete campaign; do not infer the entire architecture family is impossible.",
+          "thresholds": "No acceptance thresholds or seed bands are preregistered by this audit. They must be selected before implementation or outcome-bearing runs."
+        },
+        "compute": {
+          "observed_reference_1": {
+            "date": "2026-09-19",
+            "games": 400,
+            "wall_seconds_approx": 570,
+            "throughput_aggregate_games_per_second": 0.7017543859649122,
+            "source": "src/agent/experiments/results/tape_variant_rollout_search_20260919/stage0_determinism_and_power.json",
+            "scope": "0909 tape evaluator, four workers; reported wall measurement"
+          },
+          "observed_reference_2": {
+            "captured_at": "2026-09-19T16:58:19.746041+00:00",
+            "games": 2872,
+            "wall_hours_approx": 1.6,
+            "throughput_aggregate_games_per_second": 0.4986111111111111,
+            "source": "src/agent/experiments/results/method_suite_20260919/decision.json",
+            "scope": "fixed tape arms with isolated opponent evaluation; approximate recorded compute wall"
+          },
+          "illustrative_not_budget_authorization": "64 candidates x16 seeds x3 rivals x2 seats =6144 games per generation; at the two old aggregate rates that is about2.4-3.4 hours before generation/validation overhead. Three generations about7.3-10.3 hours. This is feasibility arithmetic, not a V53 benchmark or promised delivery budget.",
+          "gaps": [
+            "No measured current full-V53 throughput versus selected rivals on16C/32T host",
+            "No reliable number of feasible novel mutations per hour",
+            "No measured genotype-to-policy compilation and reset cost",
+            "No verified accelerated full-season substitute simulator or GPU engine found in the inspected assets",
+            "Deadline remains parent-owned external verification"
+          ],
+          "gpu": "Not required for discrete source-program search with current Python engine. RTX4060 does not automatically accelerate these games."
+        }
+      }
+    ],
+    "evidence_boundary": [
+      "No quoted public-score or author-win-rate claim is used as current rank or causal proof.",
+      "Saved throughput.json lacks captured_at/source/kind and concerns legacy-vs-pass; excluded as a citeable compute benchmark.",
+      "The old negative-card summaries are interpreted through actual code scope, not treated as architecture-wide bans.",
+      "Replay-derived future opponent actions are not closed-loop opponents; candidate evaluation must run the opponent policy.",
+      "Same seed is a paired intervention, but board-changing mutations can change shop RNG through weed draws. Do not silently fix future shops or call changed trajectories identical worlds.",
+      "Snapshot acceleration must include private state, market, town, engine info.seed, and both agents' mutable state; Environment.clone alone is not sufficient by static source inspection."
+    ]
+  },
+  "local_source_and_decision_records": [
+    {
+      "path": "tools/pop_search.py",
+      "sha256": "2a71a6c1597a0528b82602f0c1770c88f6120bf32fdc0506ff69037b0c488dd7"
+    },
+    {
+      "path": "tools/method_suite_arms.py",
+      "sha256": "80c2329ff21eb71b9b0fb00ea1e31af30a24368ba8498967f8a6996e123e10e5"
+    },
+    {
+      "path": "tools/tape_variant_rollout.py",
+      "sha256": "5976c5f226839e31012a0b265537c8672f51051770cd0d6fc494056ec5892b7d"
+    },
+    {
+      "path": "tools/isolated_file_agent.py",
+      "sha256": "43d834336729f676735db37d89732975d79663b861e87707ff407b2e7a43c9ca"
+    },
+    {
+      "path": ".venv/Lib/site-packages/kaggle_environments/core.py",
+      "sha256": "0922c4599a1b6e0d8c3dadf06ae5297f98138d859d686f00daee6f36e6d45d0e"
+    },
+    {
+      "path": ".venv/Lib/site-packages/kaggle_environments/envs/kaggriculture/kaggriculture.py",
+      "sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"
+    },
+    {
+      "path": "src/agent/experiments/results/method_suite_20260919/decision.json",
+      "sha256": "9d29cca44f8f32dc134cc2b4f241d804220466219e6ed800503f938f8cba2d3d"
+    },
+    {
+      "path": "src/agent/experiments/results/fixed_panel_calibration_20260919/decision.json",
+      "sha256": "921b01ac3e04a2dcb7bd77ac898c4c288c0ec777b8a8f32026a30939e136c959"
+    },
+    {
+      "path": "src/agent/experiments/results/tape_variant_rollout_search_20260919/stage0_determinism_and_power.json",
+      "sha256": "f32d0736c35eb001e7339f0d3ea0c44773039840229d454f2023e3b0c03956e3"
+    },
+    {
+      "path": "src/agent/experiments/results/oss_20260920_v49_screen/decision.json",
+      "sha256": "04aa403fab13243f013af59d2d4cd01058a2ca16767593c6e1531cb04a199e12"
+    },
+    {
+      "path": ".research/insight-oss-20260921/pulls/ahmedberatozer__kaggriculture-v53-opening-signature/decoded-main.txt",
+      "sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e"
+    }
+  ],
+  "hardware": [
+    {
+      "captured_at": "2026-09-21T03:06:57.590264+00:00",
+      "kind": "local_hardware_inventory",
+      "source_argv": [
+        "pwsh",
+        "-NoProfile",
+        "-Command",
+        "Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors | ConvertTo-Json -Compress"
+      ],
+      "source": "pwsh -NoProfile -Command \"Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors | ConvertTo-Json -Compress\"",
+      "stdout": "{\"Name\":\"AMD Ryzen 9 7945HX with Radeon Graphics        \",\"NumberOfCores\":16,\"NumberOfLogicalProcessors\":32}"
+    },
+    {
+      "captured_at": "2026-09-21T03:06:59.423991+00:00",
+      "kind": "local_hardware_inventory",
+      "source_argv": [
+        "pwsh",
+        "-NoProfile",
+        "-Command",
+        "Get-CimInstance Win32_ComputerSystem | Select-Object TotalPhysicalMemory | ConvertTo-Json -Compress"
+      ],
+      "source": "pwsh -NoProfile -Command \"Get-CimInstance Win32_ComputerSystem | Select-Object TotalPhysicalMemory | ConvertTo-Json -Compress\"",
+      "stdout": "{\"TotalPhysicalMemory\":16844877824}"
+    },
+    {
+      "captured_at": "2026-09-21T03:07:00.188150+00:00",
+      "kind": "local_hardware_inventory",
+      "source_argv": [
+        "nvidia-smi",
+        "--query-gpu=name,memory.total",
+        "--format=csv,noheader"
+      ],
+      "source": "nvidia-smi --query-gpu=name,memory.total --format=csv,noheader",
+      "stdout": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB"
+    }
+  ],
+  "installed_package_metadata": {
+    "kaggle-environments": "1.32.7",
+    "torch": "NOT_INSTALLED_IN_PROJECT_VENV",
+    "numpy": "2.5.1"
+  },
+  "hardware_limitations": "Inventory only. GPU training functionality, free RAM/VRAM, safe worker concurrency and current V53 throughput were not benchmarked. No dependency installed.",
+  "market_static_findings": [
+    {
+      "source": "pinned kaggriculture.py",
+      "lines": [
+        544,
+        686
+      ],
+      "fact": "At most ten market orders; common quotes per unit and slot; cash and total shed capacity constrain buys; failed current order does not prevent later orders."
+    },
+    {
+      "source": "captured V53 decoded-main.txt",
+      "lines": [
+        3690,
+        3804
+      ],
+      "fact": "Existing relative-revenue reorder uses symmetric counterpart assumptions and a money-unbounded local market model; considering opponent revenue is not new."
+    },
+    {
+      "source": "captured V53 decoded-main.txt",
+      "lines": [
+        4819,
+        4990
+      ],
+      "fact": "A later inventory-exposure reorder can change the earlier sequence. This is an override interface, not evidence of a harmful override."
+    },
+    {
+      "source": "captured V53 decoded-main.txt",
+      "lines": [
+        5324,
+        5395
+      ],
+      "fact": "Animal-supply evaluation already considers supply effects on both players; adding a generic price-depression term would duplicate existing capability."
+    }
+  ],
+  "route_hypotheses": [
+    {
+      "id": "PROGRAM_EVOLUTION",
+      "attribution": "OSS parent; original dependency-closed mutations, search and any validated delta",
+      "deliverable": "Frozen full-season policy with new executable chain content and original reactive layers preserved where compatible",
+      "difference_from_old": "Not merely fixed first-generation knobs or 22 predeclared window edits (which already included six joint edits); successful children can accumulate mutations across full dependency chains.",
+      "first_falsifier": "Zero mutation must preserve every action/state; nonzero mutations must complete altered production chains. If not, reject the representation before scaling.",
+      "status": "HYPOTHESIS_NO_GAIN_MEASURED"
+    },
+    {
+      "id": "POPULATION_BEST_RESPONSE",
+      "attribution": "OSS policy families; original cross-play protocol, best-response policy and observable selection",
+      "deliverable": "New specialist policy against a declared diverse pool; a conditional selector only if identifiable specialization is demonstrated",
+      "first_falsifier": "If one pure policy dominates or observable early history cannot distinguish useful specialization, stop the selector/mixing branch.",
+      "boundary": "No observed nontransitive cycle is established. Unconditional mixtures against fixed q are convex combinations, so cannot exceed the best member in expected WDL.",
+      "status": "HYPOTHESIS_NO_CURRENT_MATRIX"
+    },
+    {
+      "id": "RECURRENT_DIRECT_POLICY",
+      "attribution": "Attributed public behavior/data for initialization; original representation, learner, opponent protocol and validated improvement",
+      "deliverable": "Small spatial/unit shared encoder plus recurrent state and sequential resource-aware action heads, warmed with behavior and improved by closed-loop RL",
+      "first_falsifier": "If BC does not execute a competent chain, diagnose memory/masks/coverage before spending RL budget; if self-play gain fails frozen external opponents, reject the checkpoint.",
+      "boundary": "Forum PPO reports establish method claims only. No claim that most top teams use RL, that 300k games is sufficient, or that a fast full-game simulator is audited.",
+      "status": "HIGH_ENGINEERING_RISK_NO_GAIN_MEASURED"
+    },
+    {
+      "id": "FINAL_MARKET_RESIDUAL",
+      "attribution": "OSS farm policy; original final-order optimizer and any validated delta",
+      "deliverable": "One final market consumer with asymmetric opponent scenarios, cash prefixes, purchase barriers and capacity constraints; initially preserve quantities and field actions",
+      "first_falsifier": "Compute optimistic one-turn improvement with opponent orders fixed; abandon if even this limited diagnostic ceiling is too small. Repeated-turn ceilings cannot be summed as attainable full-game profit.",
+      "boundary": "Not yet measured; not an explanation of the four observed V53 losses; likely a bounded improvement route rather than demonstrated first-place strategy.",
+      "status": "CHEAP_DISCRIMINATOR_ONLY"
+    }
+  ],
+  "budget_model": {
+    "formula": "N_full_games * measured_seconds_per_worker_game / effective_workers + training_updates + independent_evaluation + export",
+    "historical_evidence": "2026-09-19 saved measurements: approximately 5 seconds/game in tape-variant stage0; 7.78 seconds/game/worker in fixed-panel calibration. Agent audit also records whole-batch wall times. Neither measures current V53.",
+    "illustration_not_preregistration": "6000 games at 5-8 seconds/game = 8.33-13.33 worker-hours. At four effective workers this is ideally 2.08-3.33 wall hours, excluding all other costs. 100000 games = 138.89-222.22 worker-hours before parallelism and other costs.",
+    "bottleneck": "Local RAM and worker RSS bound concurrency; GPU does not automatically speed Python engine sampling. Do not treat historical throughput or forum game counts as guarantees."
+  },
+  "open_questions": [
+    "Recoverable licensed current control artifacts",
+    "Current cross-play matrix and observable specialization",
+    "Executable mutation yield",
+    "Full-stack sampler speed and memory",
+    "Frozen splits, effect thresholds and stop budgets"
+  ],
+  "claim_not_made": [
+    "any new winning strategy",
+    "top-tier algorithm prevalence",
+    "current leaderboard gap",
+    "current whole-submission win rate",
+    "PLAN_READY"
+  ]
+}

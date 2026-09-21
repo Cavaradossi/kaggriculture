@@ -150,7 +150,6 @@ def ingest_source(source: str, pull_root: Path, extract_root: Path, probe: bool)
         "extracted_files": extracted_files,
         "identity_probe": probe_result,
         "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
-        "license_status": "UNVERIFIED",
     }
 
 

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "kind": "oss_lineage_dag",
-  "captured_at": "2026-09-11T14:16:36.021081+00:00",
-  "source": "python -m kaggle kernels pull yhay81/shop-router-0911-simple -p .research/open_source/pulls_20260911T141257Z/yhay81__shop-router-0911-simple -m; IsolatedFileAgent fingerprint_vs_pass seed 0 vs PASS; oss-families.json tape-shoprouter-first2shops144-plan648-13",
+  "captured_at": "2026-09-21T05:53:04.502226+00:00",
+  "source": "oss-lineage-dag.json prior content | python tools/build_oss_lineage_dag.py --insight replay_catalog/references/insight-oss-2026-09-21.json",
   "engine_pin": "kaggle-environments==1.32.7",
   "note": "Provenance graph, not a ranking and not a promotion gate. Does not replace oss-families.json (tape-family fingerprints) or opponent_shelf.json (executable rows). shares_payload_with requires canonical tape sha256 overlap. behaviorally_same_as requires a named probe and engine pin; one matching output is not enough. This first revision only registers 0911 Simple against 0909. It does not ingest Guru, Seven-Turn, Market-Smart, or a kernel scanner.",
   "edge_types": [
@@ -42,15 +42,22 @@
       "named_shop_pairs": 64,
       "unique_route_targets": 12,
       "switches": [
-        {"step": 144, "feature": "first_two_shops"},
-        {"step": 648, "feature": "terminal_plan_2"}
+        {
+          "step": 144,
+          "feature": "first_two_shops"
+        },
+        {
+          "step": 648,
+          "feature": "terminal_plan_2"
+        }
       ],
-      "entry_files": ["main.py"],
+      "entry_files": [
+        "main.py"
+      ],
       "sidecar_files": [],
       "payload_encoding": "inline_b85_zlib_in_main_py",
       "extract_path": ".research/open_source/extracted_agents/oss-shop-router-0911-simple/main.py",
       "kernel_last_run_at": "2026-09-11T08:38:45.527000Z",
-      "license_status": "UNVERIFIED",
       "independently_loadable": true,
       "smoke720_vs_pass": {
         "status": "DONE",
@@ -80,12 +87,17 @@
       "named_shop_pairs": 15,
       "unnamed_pairs_share_plan": 0,
       "switches": [
-        {"step": 144, "feature": "first_two_shops"},
-        {"step": 648, "feature": "terminal_plan_2"}
+        {
+          "step": 144,
+          "feature": "first_two_shops"
+        },
+        {
+          "step": 648,
+          "feature": "terminal_plan_2"
+        }
       ],
       "overlay": "repair",
       "kernel_last_run_at": "2026-09-09T04:35:30.277000Z",
-      "license_status": "apache-2.0 PASS_FOR_ISOLATED_COPY LICENSE-OSS-SHOP-ROUTER-0909-001",
       "independently_loadable": true,
       "closed_loop_games": true,
       "family_id": "tape-shoprouter-first2shops144-plan648-13"
@@ -96,9 +108,11 @@
       "role": "incumbent_chassis",
       "path": "main.py",
       "main_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
-      "sidecar_files": ["actions.json", "LICENSE.txt"],
+      "sidecar_files": [
+        "actions.json",
+        "LICENSE.txt"
+      ],
       "actions_file_sha256": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
-      "license_status": "apache-2.0 PASS_FOR_ISOLATED_COPY LICENSE-OSS-SHOP-ROUTER-0909-001",
       "independently_loadable": true,
       "smoke720_vs_pass": {
         "status": "DONE",
@@ -120,6 +134,399 @@
       "catalog": "replay_catalog/references/oss-families.json",
       "independently_loadable": false,
       "closed_loop_games": false
+    },
+    {
+      "id": "leoprovorov/a-song-of-ice-and-fire-fixed-vs-flexible",
+      "kind": "kaggle_notebook_static_capture",
+      "captured_at": "2026-09-21T01:42:37.086781+00:00",
+      "kernel_ref": "leoprovorov/a-song-of-ice-and-fire-fixed-vs-flexible",
+      "kernel_id": 133893082,
+      "kernel_version_id": null,
+      "kernel_version_id_status": "CLI metadata does not expose the captured version ID",
+      "notebook_sha256": "46fb880f815739073f4986a4263f1c184db3f8a01cb5994edf131722d5b2de64",
+      "source_sha256": "84d10b1922ae94c80fceead7b5a4daae7d19f1f67cd6e184db7dd744486a74f5",
+      "main_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc",
+      "payload_encoding": "AST literal PAYLOAD_B85 + b85decode + lzma.decompress + length-prefixed named member parse",
+      "action_payload_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+      "payload_definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "dataset_sources_declared": [
+        "leoprovorov/a-song-of-ice-and-fire-interactive-dashboards"
+      ],
+      "closed_loop_games": false,
+      "not": [
+        "shared action payload is not shared complete behavior",
+        "static capture only: notebook cells and agent code were never executed",
+        "no closed-loop win rate, promotion or upload authorization"
+      ]
+    },
+    {
+      "id": "thomastschinkel/the-metav4-farm-submission-v13",
+      "kind": "kaggle_notebook_static_capture",
+      "captured_at": "2026-09-21T01:42:42.399708+00:00",
+      "kernel_ref": "thomastschinkel/the-metav4-farm-submission-v13",
+      "kernel_id": 135070592,
+      "kernel_version_id": null,
+      "kernel_version_id_status": "CLI metadata does not expose the captured version ID",
+      "notebook_sha256": "715269c7a7bf738c010d9320552a01d9e8a5696a3e8691b65094ee39f52bdee1",
+      "source_sha256": "9d2de5325f983696876a57ecec345fb5afa340e118f179e926ca625449ec4a65",
+      "main_sha256": "9d63494603f88219857a3101d7dc19cc750ded04e5886732ee428580326967d9",
+      "payload_encoding": "AST literal _PAYLOAD + b64decode + zlib.decompress",
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "payload_definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "dataset_sources_declared": [],
+      "closed_loop_games": false,
+      "not": [
+        "shared action payload is not shared complete behavior",
+        "static capture only: notebook cells and agent code were never executed",
+        "no closed-loop win rate, promotion or upload authorization"
+      ],
+      "kernel_sources_declared": [
+        "tetsutani/demand-preserving-turn-sale-timing"
+      ]
+    },
+    {
+      "id": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "kind": "kaggle_notebook_static_capture",
+      "captured_at": "2026-09-21T01:42:47.870371+00:00",
+      "kernel_ref": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "kernel_id": 135092850,
+      "kernel_version_id": null,
+      "kernel_version_id_status": "CLI metadata does not expose the captured version ID",
+      "notebook_sha256": "18102241049255721d5a063ea02f9c620b256b0d3835eac3b3aeeeeb64afb498",
+      "source_sha256": "b254afc3015304bf31e453fbcc9d52c88a38212b5f1f5ad6072bb2ac6269eab6",
+      "main_sha256": "827ddf2997fa442e80baadebc4cc91ffaeedec1ff333c1fa7d872b0f1d448181",
+      "payload_encoding": "AST literal AGENT_B64 + b64decode + gzip.decompress",
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "payload_definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "dataset_sources_declared": [],
+      "closed_loop_games": false,
+      "not": [
+        "shared action payload is not shared complete behavior",
+        "static capture only: notebook cells and agent code were never executed",
+        "no closed-loop win rate, promotion or upload authorization"
+      ]
+    },
+    {
+      "id": "takamichitoda/flyfarmer-connectome-plays-kaggriculture",
+      "kind": "kaggle_notebook_static_capture",
+      "captured_at": "2026-09-21T01:42:52.082337+00:00",
+      "kernel_ref": "takamichitoda/flyfarmer-connectome-plays-kaggriculture",
+      "kernel_id": 134991235,
+      "kernel_version_id": null,
+      "kernel_version_id_status": "CLI metadata does not expose the captured version ID",
+      "notebook_sha256": "952c4ecbcf3f2ed41ae908a4c08136aec1edd1076bf2834a9e548a90de233192",
+      "source_sha256": "b2d4ec8cf15710569a80f274a144088f6f4b8dd9ff051d690783a442f073e205",
+      "main_sha256": null,
+      "payload_encoding": null,
+      "action_payload_sha256": null,
+      "payload_definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "dataset_sources_declared": [
+        ""
+      ],
+      "closed_loop_games": false,
+      "not": [
+        "shared action payload is not shared complete behavior",
+        "static capture only: notebook cells and agent code were never executed",
+        "no closed-loop win rate, promotion or upload authorization"
+      ]
+    },
+    {
+      "id": "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+      "kind": "kaggle_notebook_static_capture",
+      "captured_at": "2026-09-21T01:42:55.899718+00:00",
+      "kernel_ref": "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+      "kernel_id": 135008179,
+      "kernel_version_id": null,
+      "kernel_version_id_status": "CLI metadata does not expose the captured version ID",
+      "notebook_sha256": "4b6f7155cf4f5209c7f5748d60a2a8a3134e1d907ffba109c8f48bf4adb75ce8",
+      "source_sha256": "733511ec755f3d464039ef96196f83be33353b0a3e5a359b25bae2f8ee5bd8f1",
+      "main_sha256": "4f3ca95dd12d9a94b03339999d8803c155f450a8d3956636f050643301fcc5dd",
+      "payload_encoding": "literal writefile cell 3",
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "payload_definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "dataset_sources_declared": [],
+      "closed_loop_games": false,
+      "not": [
+        "shared action payload is not shared complete behavior",
+        "static capture only: notebook cells and agent code were never executed",
+        "no closed-loop win rate, promotion or upload authorization"
+      ]
+    },
+    {
+      "id": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "kind": "kaggle_notebook_static_capture",
+      "captured_at": "2026-09-21T01:43:04.133779+00:00",
+      "kernel_ref": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "kernel_id": 134793907,
+      "kernel_version_id": null,
+      "kernel_version_id_status": "CLI metadata does not expose the captured version ID",
+      "notebook_sha256": "c55c89721dbbaf34eed968f4bee76372dd9507e1b6010babf63661296742b006",
+      "source_sha256": "90b8458f6ec5143e7f49bf7ec29e4da99e0d82b46e0a362b80efbd78eba96217",
+      "main_sha256": "f4ecd4876fde93a14e3381993283f3b6a1afa023b48dd57217f4d90794d39842",
+      "payload_encoding": "literal writefile cell 2",
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "payload_definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "dataset_sources_declared": [],
+      "closed_loop_games": false,
+      "not": [
+        "shared action payload is not shared complete behavior",
+        "static capture only: notebook cells and agent code were never executed",
+        "no closed-loop win rate, promotion or upload authorization"
+      ]
+    },
+    {
+      "id": "tetsutani/demand-preserving-turn-sale-timing",
+      "kind": "kaggle_notebook_static_capture",
+      "captured_at": "2026-09-21T01:43:10.474770+00:00",
+      "kernel_ref": "tetsutani/demand-preserving-turn-sale-timing",
+      "kernel_id": 134878109,
+      "kernel_version_id": null,
+      "kernel_version_id_status": "CLI metadata does not expose the captured version ID",
+      "notebook_sha256": "219c47affbf71d50904cf9d8d42344897595bc915c61c746f99ca664b25a16eb",
+      "source_sha256": "c18516cc771bdab47e1c10a681cfcb30c0f539c35360be0d11d1a733760bbef8",
+      "main_sha256": "827ddf2997fa442e80baadebc4cc91ffaeedec1ff333c1fa7d872b0f1d448181",
+      "payload_encoding": "AST literal ARCHIVE_B64 + b64decode + tarfile read named main.py only",
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "payload_definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "dataset_sources_declared": [],
+      "closed_loop_games": false,
+      "not": [
+        "shared action payload is not shared complete behavior",
+        "static capture only: notebook cells and agent code were never executed",
+        "no closed-loop win rate, promotion or upload authorization"
+      ]
+    },
+    {
+      "id": "djamilabenchikh/graph-reinforcement-learning",
+      "kind": "kaggle_notebook_static_capture",
+      "captured_at": "2026-09-21T01:46:33.099099+00:00",
+      "kernel_ref": "djamilabenchikh/graph-reinforcement-learning",
+      "kernel_id": 132146755,
+      "kernel_version_id": null,
+      "kernel_version_id_status": "CLI metadata does not expose the captured version ID",
+      "notebook_sha256": "ffe34a76bb6c5e5821ddf58ab4a0310f779c2ad0dc9fcf8cb9ce7cfb47d86959",
+      "source_sha256": "f85dba46ca5fe382a3c4e733a6d6ba3f28a3116460f890fdebb341ee2351501f",
+      "main_sha256": null,
+      "payload_encoding": null,
+      "action_payload_sha256": null,
+      "payload_definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "dataset_sources_declared": [
+        ""
+      ],
+      "closed_loop_games": false,
+      "not": [
+        "shared action payload is not shared complete behavior",
+        "static capture only: notebook cells and agent code were never executed",
+        "no closed-loop win rate, promotion or upload authorization"
+      ]
+    },
+    {
+      "id": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "kind": "kaggle_notebook_static_capture",
+      "captured_at": "2026-09-21T01:46:36.833981+00:00",
+      "kernel_ref": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "kernel_id": 134775301,
+      "kernel_version_id": null,
+      "kernel_version_id_status": "CLI metadata does not expose the captured version ID",
+      "notebook_sha256": "4e504cf3b080313abf3924eaf9ec79501bafef333d4cc7290d0fde30851a6e3e",
+      "source_sha256": "624c9c68e16d6d13ba12fd19d7efbdf142b1c7416803c859979bb42edf3b4820",
+      "main_sha256": "9d63494603f88219857a3101d7dc19cc750ded04e5886732ee428580326967d9",
+      "payload_encoding": "AST literal _PAYLOAD + b64decode + zlib.decompress",
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "payload_definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "dataset_sources_declared": [],
+      "closed_loop_games": false,
+      "not": [
+        "shared action payload is not shared complete behavior",
+        "static capture only: notebook cells and agent code were never executed",
+        "no closed-loop win rate, promotion or upload authorization"
+      ]
+    },
+    {
+      "id": "haodou092/notebookdb6965aa8e",
+      "kind": "kaggle_notebook_static_capture",
+      "captured_at": "2026-09-21T01:46:40.630391+00:00",
+      "kernel_ref": "haodou092/notebookdb6965aa8e",
+      "kernel_id": 131331249,
+      "kernel_version_id": null,
+      "kernel_version_id_status": "CLI metadata does not expose the captured version ID",
+      "notebook_sha256": "d1629fb6dc2fddcfe9279180d43c82e6d554d8aee60f420f5b1cdd846b5b1066",
+      "source_sha256": "46052b4e8c158a8a3c502dfb671e297ff0333110c790f9bd51965b253bd55a8d",
+      "main_sha256": "fd39dffa68e2171fe6fc016b79804b52b862dc5c2af3427e9ca4c54e9fb410d8",
+      "payload_encoding": "AST literal FILES + b85decode + zlib.decompress",
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "payload_definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "dataset_sources_declared": [],
+      "closed_loop_games": false,
+      "not": [
+        "shared action payload is not shared complete behavior",
+        "static capture only: notebook cells and agent code were never executed",
+        "no closed-loop win rate, promotion or upload authorization"
+      ]
+    },
+    {
+      "id": "rafifariqrabbani/kaggriculture-greedy-optimizer-staged-frozen-rl",
+      "kind": "kaggle_notebook_static_capture",
+      "captured_at": "2026-09-21T01:46:58.453447+00:00",
+      "kernel_ref": "rafifariqrabbani/kaggriculture-greedy-optimizer-staged-frozen-rl",
+      "kernel_id": 132495041,
+      "kernel_version_id": null,
+      "kernel_version_id_status": "CLI metadata does not expose the captured version ID",
+      "notebook_sha256": "5cae4232960d54da6f6c035ea80fecee5b1e50e656ea7e17ea0f614f1cd5d8e5",
+      "source_sha256": "2853703194a073310e41d130cfee9cae50118121eee48ab25e5f7accb6367470",
+      "main_sha256": null,
+      "payload_encoding": null,
+      "action_payload_sha256": null,
+      "payload_definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "dataset_sources_declared": [],
+      "closed_loop_games": false,
+      "not": [
+        "shared action payload is not shared complete behavior",
+        "static capture only: notebook cells and agent code were never executed",
+        "no closed-loop win rate, promotion or upload authorization"
+      ]
+    },
+    {
+      "id": "premaananda108/rule-agent-ecobot-v7-arena-analytics",
+      "kind": "kaggle_notebook_static_capture",
+      "captured_at": "2026-09-21T01:47:01.491428+00:00",
+      "kernel_ref": "premaananda108/rule-agent-ecobot-v7-arena-analytics",
+      "kernel_id": 131369359,
+      "kernel_version_id": null,
+      "kernel_version_id_status": "CLI metadata does not expose the captured version ID",
+      "notebook_sha256": "aac68c4f44e6615f9bf0543c06787da544fa659f258f6b5bdf232c521fa76d25",
+      "source_sha256": "fd6ddaf6e2b707276bf0b5b61bb56242355a89c4b8c25f07bcf5d33056ada48d",
+      "main_sha256": null,
+      "payload_encoding": null,
+      "action_payload_sha256": null,
+      "payload_definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "dataset_sources_declared": [
+        "premaananda108/kaggricult-eco7lite"
+      ],
+      "closed_loop_games": false,
+      "not": [
+        "shared action payload is not shared complete behavior",
+        "static capture only: notebook cells and agent code were never executed",
+        "no closed-loop win rate, promotion or upload authorization"
+      ]
+    },
+    {
+      "id": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "kind": "kaggle_notebook_static_capture",
+      "captured_at": "2026-09-21T01:59:56.428593+00:00",
+      "kernel_ref": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "kernel_id": 135112273,
+      "kernel_version_id": null,
+      "kernel_version_id_status": "CLI metadata does not expose the captured version ID",
+      "notebook_sha256": "b04378c74655b334f65873d584aceab3de52e29895643315d1b3cd4251718640",
+      "source_sha256": "a180270450ccd4fbd7abc06d7d7367c24414cbc2767b8254e69d46d470b4888a",
+      "main_sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+      "payload_encoding": "AST literal string join SOURCE_BLOB + b85decode + zlib.decompress",
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "payload_definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "dataset_sources_declared": [],
+      "closed_loop_games": false,
+      "not": [
+        "shared action payload is not shared complete behavior",
+        "static capture only: notebook cells and agent code were never executed",
+        "no closed-loop win rate, promotion or upload authorization"
+      ]
+    },
+    {
+      "id": "payload:r108-data@4f14e67e729651a4",
+      "kind": "action_payload_group",
+      "captured_at": "2026-09-21T02:01:13.801504+00:00",
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "members": [
+        "ahmedberatozer/kaggriculture-v53-opening-signature",
+        "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+        "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+        "haodou092/notebookdb6965aa8e",
+        "leoprovorov/a-song-of-ice-and-fire-fixed-vs-flexible",
+        "nathanjacob/kaggriculture-pipe16-idle-workers",
+        "tetsutani/demand-preserving-turn-sale-timing",
+        "thomastschinkel/the-metav4-farm-submission-v13",
+        "yeshawang/kaggriculture-agent-evolution-public-notebook"
+      ],
+      "not": [
+        "a family of identical complete behavior",
+        "an author, notebook title or ranking"
+      ]
+    },
+    {
+      "id": "upload:56401279",
+      "kind": "kaggle_upload_package",
+      "captured_at": "2026-09-21T05:53:04.495821+00:00",
+      "submission_id": "56401279",
+      "declared_source": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "archive_path": "dist/oss-v53-opening-signature-20260921.tar.gz",
+      "archive_sha256": "a4ccafb698b3ce5dff747881d0b54b0cb9b13fd519d2825f53ff1bd8c473c399",
+      "members": [
+        "main.py"
+      ],
+      "main_sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+      "main_bytes": 1036778,
+      "not": [
+        "a git-clone rebuild of this package",
+        "a self-developed artifact"
+      ]
+    },
+    {
+      "id": "upload:56383801",
+      "kind": "kaggle_upload_package",
+      "captured_at": "2026-09-21T05:53:04.501685+00:00",
+      "submission_id": "56383801",
+      "declared_source": "ahmedberatozer/kaggriculture-v50-early-yarn-commit",
+      "archive_path": "dist/oss-v50-early-yarn-20260920.tar.gz",
+      "archive_sha256": "af7492a2c502e2df787fb483381379f5eaaa94ef203f3db6ff04acdf402a08e0",
+      "members": [
+        "main.py"
+      ],
+      "main_sha256": "044a26601be23816d397c51c22c4d86b938f8bac4b914f9bea1fbe38bac1e8a5",
+      "main_bytes": 453739,
+      "not": [
+        "a git-clone rebuild of this package",
+        "a self-developed artifact"
+      ]
     }
   ],
   "edges": [
@@ -165,6 +572,154 @@
       "from": "yhay81/shop-router-0909",
       "to": "family:tape-shoprouter-first2shops144-plan648-13",
       "evidence": "Member of tape-shoprouter-first2shops144-plan648-13 in oss-families.json."
+    },
+    {
+      "type": "behaviorally_same_as",
+      "from": "thomastschinkel/the-metav4-farm-submission-v13",
+      "to": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "evidence": {
+        "relation": "IDENTICAL_DECODED_MAIN",
+        "sha256": "9d63494603f88219857a3101d7dc19cc750ded04e5886732ee428580326967d9",
+        "declared_by": "static source comparison",
+        "closed_loop": false
+      }
+    },
+    {
+      "type": "behaviorally_same_as",
+      "from": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "to": "tetsutani/demand-preserving-turn-sale-timing",
+      "evidence": {
+        "relation": "IDENTICAL_DECODED_MAIN",
+        "sha256": "827ddf2997fa442e80baadebc4cc91ffaeedec1ff333c1fa7d872b0f1d448181",
+        "declared_by": "static source comparison",
+        "closed_loop": false
+      }
+    },
+    {
+      "type": "derived_from",
+      "from": "haodou092/notebookdb6965aa8e",
+      "to": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "evidence": {
+        "relation": "AUTHOR_DECLARED_DERIVED_FROM",
+        "sha256": null,
+        "declared_by": "notebook-source.txt lines 4-8; child additionally disables optional external library loading",
+        "closed_loop": false
+      }
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "leoprovorov/a-song-of-ice-and-fire-fixed-vs-flexible",
+      "to": "payload:r108-data@4f14e67e729651a4",
+      "evidence": {
+        "relation": "SHARED_ACTION_PAYLOAD",
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "scope": "decoded _R108_DATA actions/routes/shops",
+        "closed_loop": false
+      }
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "thomastschinkel/the-metav4-farm-submission-v13",
+      "to": "payload:r108-data@4f14e67e729651a4",
+      "evidence": {
+        "relation": "SHARED_ACTION_PAYLOAD",
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "scope": "decoded _R108_DATA actions/routes/shops",
+        "closed_loop": false
+      }
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "to": "payload:r108-data@4f14e67e729651a4",
+      "evidence": {
+        "relation": "SHARED_ACTION_PAYLOAD",
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "scope": "decoded _R108_DATA actions/routes/shops",
+        "closed_loop": false
+      }
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+      "to": "payload:r108-data@4f14e67e729651a4",
+      "evidence": {
+        "relation": "SHARED_ACTION_PAYLOAD",
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "scope": "decoded _R108_DATA actions/routes/shops",
+        "closed_loop": false
+      }
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "to": "payload:r108-data@4f14e67e729651a4",
+      "evidence": {
+        "relation": "SHARED_ACTION_PAYLOAD",
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "scope": "decoded _R108_DATA actions/routes/shops",
+        "closed_loop": false
+      }
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "tetsutani/demand-preserving-turn-sale-timing",
+      "to": "payload:r108-data@4f14e67e729651a4",
+      "evidence": {
+        "relation": "SHARED_ACTION_PAYLOAD",
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "scope": "decoded _R108_DATA actions/routes/shops",
+        "closed_loop": false
+      }
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "to": "payload:r108-data@4f14e67e729651a4",
+      "evidence": {
+        "relation": "SHARED_ACTION_PAYLOAD",
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "scope": "decoded _R108_DATA actions/routes/shops",
+        "closed_loop": false
+      }
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "haodou092/notebookdb6965aa8e",
+      "to": "payload:r108-data@4f14e67e729651a4",
+      "evidence": {
+        "relation": "SHARED_ACTION_PAYLOAD",
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "scope": "decoded _R108_DATA actions/routes/shops",
+        "closed_loop": false
+      }
+    },
+    {
+      "type": "shares_payload_with",
+      "from": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "to": "payload:r108-data@4f14e67e729651a4",
+      "evidence": {
+        "relation": "SHARED_ACTION_PAYLOAD",
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "scope": "decoded _R108_DATA actions/routes/shops",
+        "closed_loop": false
+      }
+    },
+    {
+      "type": "behaviorally_same_as",
+      "from": "upload:56401279",
+      "to": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "evidence": {
+        "relation": "IDENTICAL_UPLOADED_MAIN",
+        "sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+        "closed_loop": false
+      }
     }
-  ]
+  ],
+  "last_rebuild": {
+    "at": "2026-09-21T05:53:04.502324+00:00",
+    "from": "replay_catalog/references/insight-oss-2026-09-21.json",
+    "added": "static captures of 2026-09-21, the _R108_DATA shared-payload group and the in-slot upload packages",
+    "still": "a provenance graph, not a ranking or a promotion gate"
+  }
 }

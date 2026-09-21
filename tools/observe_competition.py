@@ -164,7 +164,6 @@ class Observer:
                           "sha256": file_hash, "bytes": target.stat().st_size})
         item = {"kind": kind, "captured_at": utc_now(), "downloaded_at_epoch": time.time(),
                 "source": self.commands[-1]["source"], "files": files,
-                "license_status": "UNVERIFIED" if kind == "kernel" else None,
                 "summary": summary, **metadata}
         self.state["items"][key] = item
         self.downloaded[kind] += 1

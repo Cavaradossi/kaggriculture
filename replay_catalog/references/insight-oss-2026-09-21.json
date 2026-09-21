@@ -1,0 +1,1708 @@
+{
+  "schema_version": 1,
+  "kind": "oss_static_method_harvest",
+  "captured_at": "2026-09-21T02:01:13.801504+00:00",
+  "source": "python .research/insight-oss-20260921/build_evidence.py",
+  "scope": "Read-only external-code method inspection. No agents, training, notebooks, replay runs, holdout, or submissions executed; no claim of competitive improvement.",
+  "capture_window": {
+    "start": "2026-09-21T01:41:37.394706+00:00",
+    "end": "2026-09-21T02:00:00.846223+00:00"
+  },
+  "directory_coverage": {
+    "pages": [
+      1,
+      2,
+      3
+    ],
+    "requested_page_size": 200,
+    "actual_counts": [
+      100,
+      100,
+      100
+    ],
+    "rows_seen": 300,
+    "sort": "dateRun",
+    "search_filter": null,
+    "complete_inventory": false,
+    "limitation": "Stopped after three full pages; no terminal page reached. Selection was method-oriented and not a full-catalog discovery claim."
+  },
+  "capture_index": {
+    "path": ".research/insight-oss-20260921/capture-index.json",
+    "sha256": "3d5d1582d5d28a951c9cff4d805c6345e01b826516bc4f1ecd0ea7bd4aa4f6ce"
+  },
+  "captures": [
+    {
+      "captured_at": "2026-09-21T01:41:37.394706+00:00",
+      "completed_at": "2026-09-21T01:41:41.165231+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels list --competition kaggriculture --sort-by dateRun --page-size 200 --page 1 --csv",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "list",
+        "--competition",
+        "kaggriculture",
+        "--sort-by",
+        "dateRun",
+        "--page-size",
+        "200",
+        "--page",
+        "1",
+        "--csv"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\page-1\\stdout.txt",
+      "stdout_sha256": "a9de78c051ef65c40e38121926920d6014aeaa29df888ade97e5a8b64061a319",
+      "stderr": "",
+      "kind": "kaggle_code_directory_page",
+      "page": 1,
+      "requested_page_size": 200,
+      "search_filter": null,
+      "returned_count": 100
+    },
+    {
+      "captured_at": "2026-09-21T01:41:41.172157+00:00",
+      "completed_at": "2026-09-21T01:41:49.836270+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels list --competition kaggriculture --sort-by dateRun --page-size 200 --page 2 --csv",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "list",
+        "--competition",
+        "kaggriculture",
+        "--sort-by",
+        "dateRun",
+        "--page-size",
+        "200",
+        "--page",
+        "2",
+        "--csv"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\page-2\\stdout.txt",
+      "stdout_sha256": "879f6f068cbcac577f4aece6f494da3c22a62d85ae069f89232b37e13c01496c",
+      "stderr": "",
+      "kind": "kaggle_code_directory_page",
+      "page": 2,
+      "requested_page_size": 200,
+      "search_filter": null,
+      "returned_count": 100
+    },
+    {
+      "captured_at": "2026-09-21T01:41:49.843151+00:00",
+      "completed_at": "2026-09-21T01:41:52.835609+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels list --competition kaggriculture --sort-by dateRun --page-size 200 --page 3 --csv",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "list",
+        "--competition",
+        "kaggriculture",
+        "--sort-by",
+        "dateRun",
+        "--page-size",
+        "200",
+        "--page",
+        "3",
+        "--csv"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\page-3\\stdout.txt",
+      "stdout_sha256": "3ccd06579dcb8f36f605ebed3f246d990b3617ad3a5233993560bd9d9d4e5997",
+      "stderr": "",
+      "kind": "kaggle_code_directory_page",
+      "page": 3,
+      "requested_page_size": 200,
+      "search_filter": null,
+      "returned_count": 100
+    },
+    {
+      "captured_at": "2026-09-21T01:42:37.086781+00:00",
+      "completed_at": "2026-09-21T01:42:42.381062+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull leoprovorov/a-song-of-ice-and-fire-fixed-vs-flexible -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "pull",
+        "leoprovorov/a-song-of-ice-and-fire-fixed-vs-flexible",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\pulls\\leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible\\stdout.txt",
+      "stdout_sha256": "52962e93c1e66d5d4b607ea8cd72c2f0b775d659fe515754567586be0360a164",
+      "stderr": "",
+      "kind": "kaggle_notebook_static_capture",
+      "kernel_ref": "leoprovorov/a-song-of-ice-and-fire-fixed-vs-flexible",
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible\\a-song-of-ice-and-fire-fixed-vs-flexible.ipynb",
+          "sha256": "46fb880f815739073f4986a4263f1c184db3f8a01cb5994edf131722d5b2de64",
+          "bytes": 137630
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible\\kernel-metadata.json",
+          "sha256": "900c04becfc9241ad4b1d24a380c6915fa29b80a59d2e50866d6ad4a174852e7",
+          "bytes": 764
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible\\stdout.txt",
+          "sha256": "52962e93c1e66d5d4b607ea8cd72c2f0b775d659fe515754567586be0360a164",
+          "bytes": 156
+        }
+      ],
+      "executed": false
+    },
+    {
+      "captured_at": "2026-09-21T01:42:42.399708+00:00",
+      "completed_at": "2026-09-21T01:42:47.854726+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull thomastschinkel/the-metav4-farm-submission-v13 -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\thomastschinkel__the-metav4-farm-submission-v13 -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "pull",
+        "thomastschinkel/the-metav4-farm-submission-v13",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\thomastschinkel__the-metav4-farm-submission-v13",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\pulls\\thomastschinkel__the-metav4-farm-submission-v13\\stdout.txt",
+      "stdout_sha256": "dc3eab6773b221db6815dc4aee963cf8ffe810f0f979bd850e3732999ffb4a78",
+      "stderr": "",
+      "kind": "kaggle_notebook_static_capture",
+      "kernel_ref": "thomastschinkel/the-metav4-farm-submission-v13",
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\thomastschinkel__the-metav4-farm-submission-v13\\kernel-metadata.json",
+          "sha256": "08f3f6205745e4aa2e266dd11745d007bb4f3a66ef6c28e5ac44b4d194cc5ef9",
+          "bytes": 699
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\thomastschinkel__the-metav4-farm-submission-v13\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\thomastschinkel__the-metav4-farm-submission-v13\\stdout.txt",
+          "sha256": "dc3eab6773b221db6815dc4aee963cf8ffe810f0f979bd850e3732999ffb4a78",
+          "bytes": 150
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\thomastschinkel__the-metav4-farm-submission-v13\\the-metav4-farm-submission-v13.ipynb",
+          "sha256": "715269c7a7bf738c010d9320552a01d9e8a5696a3e8691b65094ee39f52bdee1",
+          "bytes": 874849
+        }
+      ],
+      "executed": false
+    },
+    {
+      "captured_at": "2026-09-21T01:42:47.870371+00:00",
+      "completed_at": "2026-09-21T01:42:52.067884+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull nathanjacob/kaggriculture-pipe16-idle-workers -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\nathanjacob__kaggriculture-pipe16-idle-workers -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "pull",
+        "nathanjacob/kaggriculture-pipe16-idle-workers",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\nathanjacob__kaggriculture-pipe16-idle-workers",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\pulls\\nathanjacob__kaggriculture-pipe16-idle-workers\\stdout.txt",
+      "stdout_sha256": "d81abe2b5c231933436512eba0771c0e4617008fdc410680cdcbdab1f09f00f3",
+      "stderr": "",
+      "kind": "kaggle_notebook_static_capture",
+      "kernel_ref": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\nathanjacob__kaggriculture-pipe16-idle-workers\\kaggriculture-pipe16-idle-workers.ipynb",
+          "sha256": "18102241049255721d5a063ea02f9c620b256b0d3835eac3b3aeeeeb64afb498",
+          "bytes": 922194
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\nathanjacob__kaggriculture-pipe16-idle-workers\\kernel-metadata.json",
+          "sha256": "8bc8a36e5523269179fc824d72ae89892a42a01d9fd5d93ca8e5c6af625a6b24",
+          "bytes": 647
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\nathanjacob__kaggriculture-pipe16-idle-workers\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\nathanjacob__kaggriculture-pipe16-idle-workers\\stdout.txt",
+          "sha256": "d81abe2b5c231933436512eba0771c0e4617008fdc410680cdcbdab1f09f00f3",
+          "bytes": 149
+        }
+      ],
+      "executed": false
+    },
+    {
+      "captured_at": "2026-09-21T01:42:52.082337+00:00",
+      "completed_at": "2026-09-21T01:42:55.878942+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull takamichitoda/flyfarmer-connectome-plays-kaggriculture -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\takamichitoda__flyfarmer-connectome-plays-kaggriculture -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "pull",
+        "takamichitoda/flyfarmer-connectome-plays-kaggriculture",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\takamichitoda__flyfarmer-connectome-plays-kaggriculture",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\pulls\\takamichitoda__flyfarmer-connectome-plays-kaggriculture\\stdout.txt",
+      "stdout_sha256": "668afea0fbeb1f4c61ee7546cbbc90dc4ee21a15187239798b329fe3eca1502a",
+      "stderr": "",
+      "kind": "kaggle_notebook_static_capture",
+      "kernel_ref": "takamichitoda/flyfarmer-connectome-plays-kaggriculture",
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\takamichitoda__flyfarmer-connectome-plays-kaggriculture\\flyfarmer-connectome-plays-kaggriculture.ipynb",
+          "sha256": "952c4ecbcf3f2ed41ae908a4c08136aec1edd1076bf2834a9e548a90de233192",
+          "bytes": 14329
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\takamichitoda__flyfarmer-connectome-plays-kaggriculture\\kernel-metadata.json",
+          "sha256": "36f4278af972a6ddd07293d5963a2e929791ff8aad4936155d48cc48ae862cca",
+          "bytes": 693
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\takamichitoda__flyfarmer-connectome-plays-kaggriculture\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\takamichitoda__flyfarmer-connectome-plays-kaggriculture\\stdout.txt",
+          "sha256": "668afea0fbeb1f4c61ee7546cbbc90dc4ee21a15187239798b329fe3eca1502a",
+          "bytes": 158
+        }
+      ],
+      "executed": false
+    },
+    {
+      "captured_at": "2026-09-21T01:42:55.899718+00:00",
+      "completed_at": "2026-09-21T01:43:04.021820+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull haideptry/demystifying-2900-meta-reflex-engine-and-bot -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\haideptry__demystifying-2900-meta-reflex-engine-and-bot -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "pull",
+        "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\haideptry__demystifying-2900-meta-reflex-engine-and-bot",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\pulls\\haideptry__demystifying-2900-meta-reflex-engine-and-bot\\stdout.txt",
+      "stdout_sha256": "b9d1eaeb2bf37261d3e0ef55a3140e1332432697555aff251e6101a173c8be94",
+      "stderr": "",
+      "kind": "kaggle_notebook_static_capture",
+      "kernel_ref": "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\haideptry__demystifying-2900-meta-reflex-engine-and-bot\\demystifying-2900-meta-reflex-engine-and-bot.ipynb",
+          "sha256": "4b6f7155cf4f5209c7f5748d60a2a8a3134e1d907ffba109c8f48bf4adb75ce8",
+          "bytes": 880770
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\haideptry__demystifying-2900-meta-reflex-engine-and-bot\\kernel-metadata.json",
+          "sha256": "2b76bc9117cdbe4c1de3516b0d5723de39a7548671e855fb2f9905a9649f12bf",
+          "bytes": 677
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\haideptry__demystifying-2900-meta-reflex-engine-and-bot\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\haideptry__demystifying-2900-meta-reflex-engine-and-bot\\stdout.txt",
+          "sha256": "b9d1eaeb2bf37261d3e0ef55a3140e1332432697555aff251e6101a173c8be94",
+          "bytes": 158
+        }
+      ],
+      "executed": false
+    },
+    {
+      "captured_at": "2026-09-21T01:43:04.133779+00:00",
+      "completed_at": "2026-09-21T01:43:10.455427+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull yeshawang/kaggriculture-agent-evolution-public-notebook -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\yeshawang__kaggriculture-agent-evolution-public-notebook -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "pull",
+        "yeshawang/kaggriculture-agent-evolution-public-notebook",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\yeshawang__kaggriculture-agent-evolution-public-notebook",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\pulls\\yeshawang__kaggriculture-agent-evolution-public-notebook\\stdout.txt",
+      "stdout_sha256": "db9849d240824bbb545e6cfc57df647f0268d8f6bb2e84851fb810b22af77e89",
+      "stderr": "",
+      "kind": "kaggle_notebook_static_capture",
+      "kernel_ref": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\yeshawang__kaggriculture-agent-evolution-public-notebook\\kaggriculture-agent-evolution-public-notebook.ipynb",
+          "sha256": "c55c89721dbbaf34eed968f4bee76372dd9507e1b6010babf63661296742b006",
+          "bytes": 374550
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\yeshawang__kaggriculture-agent-evolution-public-notebook\\kernel-metadata.json",
+          "sha256": "f76b34c1743cb941aa5756084f50f74d29df7b769c202f0eaef5c780a4de1116",
+          "bytes": 687
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\yeshawang__kaggriculture-agent-evolution-public-notebook\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\yeshawang__kaggriculture-agent-evolution-public-notebook\\stdout.txt",
+          "sha256": "db9849d240824bbb545e6cfc57df647f0268d8f6bb2e84851fb810b22af77e89",
+          "bytes": 159
+        }
+      ],
+      "executed": false
+    },
+    {
+      "captured_at": "2026-09-21T01:43:10.474770+00:00",
+      "completed_at": "2026-09-21T01:43:18.199127+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull tetsutani/demand-preserving-turn-sale-timing -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\tetsutani__demand-preserving-turn-sale-timing -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "pull",
+        "tetsutani/demand-preserving-turn-sale-timing",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\tetsutani__demand-preserving-turn-sale-timing",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\pulls\\tetsutani__demand-preserving-turn-sale-timing\\stdout.txt",
+      "stdout_sha256": "ba360c6e56d0d72fbf5d7e38f72ee772b2373b4cb2711a961b47b2b9fb96fc8e",
+      "stderr": "",
+      "kind": "kaggle_notebook_static_capture",
+      "kernel_ref": "tetsutani/demand-preserving-turn-sale-timing",
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\tetsutani__demand-preserving-turn-sale-timing\\demand-preserving-turn-sale-timing.ipynb",
+          "sha256": "219c47affbf71d50904cf9d8d42344897595bc915c61c746f99ca664b25a16eb",
+          "bytes": 885335
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\tetsutani__demand-preserving-turn-sale-timing\\kernel-metadata.json",
+          "sha256": "5373b7df981cd0febbd034623d532708dfaa1cfcd8f6fb443e7ba35c73f7c698",
+          "bytes": 661
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\tetsutani__demand-preserving-turn-sale-timing\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\tetsutani__demand-preserving-turn-sale-timing\\stdout.txt",
+          "sha256": "ba360c6e56d0d72fbf5d7e38f72ee772b2373b4cb2711a961b47b2b9fb96fc8e",
+          "bytes": 148
+        }
+      ],
+      "executed": false
+    },
+    {
+      "captured_at": "2026-09-21T01:46:33.099099+00:00",
+      "completed_at": "2026-09-21T01:46:36.815455+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull djamilabenchikh/graph-reinforcement-learning -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\djamilabenchikh__graph-reinforcement-learning -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "pull",
+        "djamilabenchikh/graph-reinforcement-learning",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\djamilabenchikh__graph-reinforcement-learning",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\pulls\\djamilabenchikh__graph-reinforcement-learning\\stdout.txt",
+      "stdout_sha256": "6b440a5987378db2703ca806136847b98e80ef740bf276229bafc76edf79cc84",
+      "stderr": "",
+      "kind": "kaggle_notebook_static_capture",
+      "kernel_ref": "djamilabenchikh/graph-reinforcement-learning",
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\djamilabenchikh__graph-reinforcement-learning\\graph-reinforcement-learning.ipynb",
+          "sha256": "ffe34a76bb6c5e5821ddf58ab4a0310f779c2ad0dc9fcf8cb9ce7cfb47d86959",
+          "bytes": 100565
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\djamilabenchikh__graph-reinforcement-learning\\kernel-metadata.json",
+          "sha256": "1624659d313820f6fcede27c48dbddd80f88f958d85744828c7c80a683265d6b",
+          "bytes": 663
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\djamilabenchikh__graph-reinforcement-learning\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\djamilabenchikh__graph-reinforcement-learning\\stdout.txt",
+          "sha256": "6b440a5987378db2703ca806136847b98e80ef740bf276229bafc76edf79cc84",
+          "bytes": 148
+        }
+      ],
+      "executed": false
+    },
+    {
+      "captured_at": "2026-09-21T01:46:36.833981+00:00",
+      "completed_at": "2026-09-21T01:46:40.612529+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull anhadmahajan06/kaggriculture-autonomous-ai-farming-agent -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\anhadmahajan06__kaggriculture-autonomous-ai-farming-agent -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "pull",
+        "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\anhadmahajan06__kaggriculture-autonomous-ai-farming-agent",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\pulls\\anhadmahajan06__kaggriculture-autonomous-ai-farming-agent\\stdout.txt",
+      "stdout_sha256": "5539e93022359907cf81b9ee64e72701f81961739b0362e45f7e50aa5fbaee00",
+      "stderr": "",
+      "kind": "kaggle_notebook_static_capture",
+      "kernel_ref": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\anhadmahajan06__kaggriculture-autonomous-ai-farming-agent\\kaggriculture-autonomous-ai-farming-agent.ipynb",
+          "sha256": "4e504cf3b080313abf3924eaf9ec79501bafef333d4cc7290d0fde30851a6e3e",
+          "bytes": 836182
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\anhadmahajan06__kaggriculture-autonomous-ai-farming-agent\\kernel-metadata.json",
+          "sha256": "a40c308deb293a882b150bfb44d6db2bf7deb360c5dc633c41a32e0d33495266",
+          "bytes": 674
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\anhadmahajan06__kaggriculture-autonomous-ai-farming-agent\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\anhadmahajan06__kaggriculture-autonomous-ai-farming-agent\\stdout.txt",
+          "sha256": "5539e93022359907cf81b9ee64e72701f81961739b0362e45f7e50aa5fbaee00",
+          "bytes": 160
+        }
+      ],
+      "executed": false
+    },
+    {
+      "captured_at": "2026-09-21T01:46:40.630391+00:00",
+      "completed_at": "2026-09-21T01:46:46.993853+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull haodou092/notebookdb6965aa8e -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\haodou092__notebookdb6965aa8e -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "pull",
+        "haodou092/notebookdb6965aa8e",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\haodou092__notebookdb6965aa8e",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\pulls\\haodou092__notebookdb6965aa8e\\stdout.txt",
+      "stdout_sha256": "2276e3d351667b1e2f8c140285963b7070ca2d29bd0996243bb63539c3eefb30",
+      "stderr": "",
+      "kind": "kaggle_notebook_static_capture",
+      "kernel_ref": "haodou092/notebookdb6965aa8e",
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\haodou092__notebookdb6965aa8e\\kernel-metadata.json",
+          "sha256": "b8b655781ed5620c3b8a3cb3ffee6d9e5f77284ed9dd4c982c7301ff7ce26c63",
+          "bytes": 599
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\haodou092__notebookdb6965aa8e\\notebookdb6965aa8e.ipynb",
+          "sha256": "d1629fb6dc2fddcfe9279180d43c82e6d554d8aee60f420f5b1cdd846b5b1066",
+          "bytes": 788704
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\haodou092__notebookdb6965aa8e\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\haodou092__notebookdb6965aa8e\\stdout.txt",
+          "sha256": "2276e3d351667b1e2f8c140285963b7070ca2d29bd0996243bb63539c3eefb30",
+          "bytes": 132
+        }
+      ],
+      "executed": false
+    },
+    {
+      "captured_at": "2026-09-21T01:46:58.453447+00:00",
+      "completed_at": "2026-09-21T01:47:01.471220+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull rafifariqrabbani/kaggriculture-greedy-optimizer-staged-frozen-rl -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\rafifariqrabbani__kaggriculture-greedy-optimizer-staged-frozen-rl -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "pull",
+        "rafifariqrabbani/kaggriculture-greedy-optimizer-staged-frozen-rl",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\rafifariqrabbani__kaggriculture-greedy-optimizer-staged-frozen-rl",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\pulls\\rafifariqrabbani__kaggriculture-greedy-optimizer-staged-frozen-rl\\stdout.txt",
+      "stdout_sha256": "b5f67a4c1689e380623a6ebfade6fc89e8da11db4154b804ec0976b55a88ed17",
+      "stderr": "",
+      "kind": "kaggle_notebook_static_capture",
+      "kernel_ref": "rafifariqrabbani/kaggriculture-greedy-optimizer-staged-frozen-rl",
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\rafifariqrabbani__kaggriculture-greedy-optimizer-staged-frozen-rl\\kaggriculture-greedy-optimizer-staged-frozen-rl.ipynb",
+          "sha256": "5cae4232960d54da6f6c035ea80fecee5b1e50e656ea7e17ea0f614f1cd5d8e5",
+          "bytes": 491967
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\rafifariqrabbani__kaggriculture-greedy-optimizer-staged-frozen-rl\\kernel-metadata.json",
+          "sha256": "13e508c14c00e2130dfa583d271a31b272632c43522c65a5caba0e1d24c9e330",
+          "bytes": 696
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\rafifariqrabbani__kaggriculture-greedy-optimizer-staged-frozen-rl\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\rafifariqrabbani__kaggriculture-greedy-optimizer-staged-frozen-rl\\stdout.txt",
+          "sha256": "b5f67a4c1689e380623a6ebfade6fc89e8da11db4154b804ec0976b55a88ed17",
+          "bytes": 168
+        }
+      ],
+      "executed": false
+    },
+    {
+      "captured_at": "2026-09-21T01:47:01.491428+00:00",
+      "completed_at": "2026-09-21T01:47:05.503442+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull premaananda108/rule-agent-ecobot-v7-arena-analytics -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\premaananda108__rule-agent-ecobot-v7-arena-analytics -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "pull",
+        "premaananda108/rule-agent-ecobot-v7-arena-analytics",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\premaananda108__rule-agent-ecobot-v7-arena-analytics",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\pulls\\premaananda108__rule-agent-ecobot-v7-arena-analytics\\stdout.txt",
+      "stdout_sha256": "3aa91c579c6327b564b81f68cd4832789afe49361c803c9e14b9ef27e4f5503d",
+      "stderr": "",
+      "kind": "kaggle_notebook_static_capture",
+      "kernel_ref": "premaananda108/rule-agent-ecobot-v7-arena-analytics",
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\premaananda108__rule-agent-ecobot-v7-arena-analytics\\kernel-metadata.json",
+          "sha256": "9b952c5aae36fb68c5e9bdd83f380b92a807b857742a47580f841db9980f9a3c",
+          "bytes": 748
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\premaananda108__rule-agent-ecobot-v7-arena-analytics\\rule-agent-ecobot-v7-arena-analytics.ipynb",
+          "sha256": "aac68c4f44e6615f9bf0543c06787da544fa659f258f6b5bdf232c521fa76d25",
+          "bytes": 10525
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\premaananda108__rule-agent-ecobot-v7-arena-analytics\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\premaananda108__rule-agent-ecobot-v7-arena-analytics\\stdout.txt",
+          "sha256": "3aa91c579c6327b564b81f68cd4832789afe49361c803c9e14b9ef27e4f5503d",
+          "bytes": 155
+        }
+      ],
+      "executed": false
+    },
+    {
+      "captured_at": "2026-09-21T01:49:16.416799+00:00",
+      "completed_at": "2026-09-21T01:49:19.182532+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe datasets files premaananda108/kaggricult-eco7lite --page-size 200 --csv",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "datasets",
+        "files",
+        "premaananda108/kaggricult-eco7lite",
+        "--page-size",
+        "200",
+        "--csv"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\files\\stdout.txt",
+      "stdout_sha256": "fff0da6c6232f9623853ed0fdf0e4912ddce6096f74eb32f8c859373fa3653f4",
+      "stderr": "",
+      "kind": "kaggle_dataset_file_listing",
+      "dataset_ref": "premaananda108/kaggricult-eco7lite",
+      "executed": false,
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\files\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\files\\stdout.txt",
+          "sha256": "fff0da6c6232f9623853ed0fdf0e4912ddce6096f74eb32f8c859373fa3653f4",
+          "bytes": 762
+        }
+      ]
+    },
+    {
+      "captured_at": "2026-09-21T01:52:27.951561+00:00",
+      "completed_at": "2026-09-21T01:52:32.971251+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe datasets download premaananda108/kaggricult-eco7lite -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "datasets",
+        "download",
+        "premaananda108/kaggricult-eco7lite",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\stdout.txt",
+      "stdout_sha256": "095388d48f2d9208de75ebd2d5a50d5e32d45f605fbd621d1dbcd536065cfdc0",
+      "stderr": "\n  0%|          | 0.00/51.4k [00:00<?, ?B/s]\n100%|██████████| 51.4k/51.4k [00:00<00:00, 542kB/s]\n",
+      "kind": "kaggle_dataset_static_download",
+      "dataset_ref": "premaananda108/kaggricult-eco7lite",
+      "executed": false,
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\kaggricult-eco7lite.zip",
+          "sha256": "56c04f597f92e1e2961e53372df8e973b7816d856683fbd1a55730159997cc99",
+          "bytes": 52677
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\stderr.txt",
+          "sha256": "f9a02891ddebbc625a8358c3a76198372e02c300838d4fa56548811e22e85759",
+          "bytes": 120
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\stdout.txt",
+          "sha256": "095388d48f2d9208de75ebd2d5a50d5e32d45f605fbd621d1dbcd536065cfdc0",
+          "bytes": 256
+        }
+      ]
+    },
+    {
+      "captured_at": "2026-09-21T01:56:20.122219+00:00",
+      "completed_at": "2026-09-21T01:56:22.140708+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull ahmedberatozer/kaggriculture-v53-manual -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\ahmedberatozer__kaggriculture-v53-manual -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "pull",
+        "ahmedberatozer/kaggriculture-v53-manual",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\ahmedberatozer__kaggriculture-v53-manual",
+        "-m"
+      ],
+      "returncode": 1,
+      "stdout_path": ".research\\insight-oss-20260921\\pulls\\ahmedberatozer__kaggriculture-v53-manual\\stdout.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "403 Client Error: Forbidden for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernel\n",
+      "kind": "kaggle_notebook_static_capture",
+      "kernel_ref": "ahmedberatozer/kaggriculture-v53-manual",
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\ahmedberatozer__kaggriculture-v53-manual\\stderr.txt",
+          "sha256": "cd4fd06a87c654935bf148a56d3090276b5211714ba559fffadf21ed2279fede",
+          "bytes": 100
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\ahmedberatozer__kaggriculture-v53-manual\\stdout.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      ],
+      "executed": false
+    },
+    {
+      "captured_at": "2026-09-21T01:59:56.428593+00:00",
+      "completed_at": "2026-09-21T02:00:00.846223+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull ahmedberatozer/kaggriculture-v53-opening-signature -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\ahmedberatozer__kaggriculture-v53-opening-signature -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "arguments": [
+        "kernels",
+        "pull",
+        "ahmedberatozer/kaggriculture-v53-opening-signature",
+        "-p",
+        "D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\ahmedberatozer__kaggriculture-v53-opening-signature",
+        "-m"
+      ],
+      "returncode": 0,
+      "stdout_path": ".research\\insight-oss-20260921\\pulls\\ahmedberatozer__kaggriculture-v53-opening-signature\\stdout.txt",
+      "stdout_sha256": "4cdddbc6f6acc1014ea01fdb8004d9e834a484a041529315bcc1aa9196718af2",
+      "stderr": "",
+      "kind": "kaggle_notebook_static_capture",
+      "kernel_ref": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "files": [
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\ahmedberatozer__kaggriculture-v53-opening-signature\\kaggriculture-v53-opening-signature.ipynb",
+          "sha256": "b04378c74655b334f65873d584aceab3de52e29895643315d1b3cd4251718640",
+          "bytes": 797641
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\ahmedberatozer__kaggriculture-v53-opening-signature\\kernel-metadata.json",
+          "sha256": "3bbc17b4dfd4c0d64387fcb32e49d7dacfda700e8e8b1026fea6ac80e8514cd4",
+          "bytes": 663
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\ahmedberatozer__kaggriculture-v53-opening-signature\\stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".research\\insight-oss-20260921\\pulls\\ahmedberatozer__kaggriculture-v53-opening-signature\\stdout.txt",
+          "sha256": "4cdddbc6f6acc1014ea01fdb8004d9e834a484a041529315bcc1aa9196718af2",
+          "bytes": 154
+        }
+      ],
+      "executed": false
+    }
+  ],
+  "notebooks": [
+    {
+      "kind": "oss_notebook_static_method_evidence",
+      "captured_at": "2026-09-21T01:42:37.086781+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull leoprovorov/a-song-of-ice-and-fire-fixed-vs-flexible -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "owner": "leoprovorov",
+      "slug": "a-song-of-ice-and-fire-fixed-vs-flexible",
+      "kernel_ref": "leoprovorov/a-song-of-ice-and-fire-fixed-vs-flexible",
+      "kernel_id": 133893082,
+      "kernel_version_id": null,
+      "version_id_status": "CLI metadata does not expose the captured version ID",
+      "title": "❄️🔥 A Song of Ice and Fire | Fixed vs Flexible",
+      "kernel_sources_declared": [],
+      "dataset_sources_declared": [
+        "leoprovorov/a-song-of-ice-and-fire-interactive-dashboards"
+      ],
+      "notebook_path": ".research/insight-oss-20260921/pulls/leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible/a-song-of-ice-and-fire-fixed-vs-flexible.ipynb",
+      "notebook_sha256": "46fb880f815739073f4986a4263f1c184db3f8a01cb5994edf131722d5b2de64",
+      "source_path": ".research/insight-oss-20260921/pulls/leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible/notebook-source.txt",
+      "source_sha256": "84d10b1922ae94c80fceead7b5a4daae7d19f1f67cd6e184db7dd744486a74f5",
+      "decoded_main": {
+        "ref": "leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible",
+        "status": "STATIC_ONLY",
+        "method": "AST literal PAYLOAD_B85 + b85decode + lzma.decompress + length-prefixed named member parse",
+        "path": "pulls\\leoprovorov__a-song-of-ice-and-fire-fixed-vs-flexible\\decoded-main.txt",
+        "sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc",
+        "bytes": 1083,
+        "declared_sha256": "495bfa4825c9e58638e804aeeb62a9537826f6d4d869222815e1bbeefd84d3dc",
+        "declared_match": true
+      },
+      "action_payload": {
+        "sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+        "definition": "raw decoded actions.json bytes",
+        "method": "AST literal packed archive named member read"
+      },
+      "action_payload_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+      "action_payload_status": "HASHED_SCOPED_COMPONENT",
+      "executed": false,
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+    },
+    {
+      "kind": "oss_notebook_static_method_evidence",
+      "captured_at": "2026-09-21T01:42:42.399708+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull thomastschinkel/the-metav4-farm-submission-v13 -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\thomastschinkel__the-metav4-farm-submission-v13 -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "owner": "thomastschinkel",
+      "slug": "the-metav4-farm-submission-v13",
+      "kernel_ref": "thomastschinkel/the-metav4-farm-submission-v13",
+      "kernel_id": 135070592,
+      "kernel_version_id": null,
+      "version_id_status": "CLI metadata does not expose the captured version ID",
+      "title": "The Metav4 Farm: Submission v13",
+      "kernel_sources_declared": [
+        "tetsutani/demand-preserving-turn-sale-timing"
+      ],
+      "dataset_sources_declared": [],
+      "notebook_path": ".research/insight-oss-20260921/pulls/thomastschinkel__the-metav4-farm-submission-v13/the-metav4-farm-submission-v13.ipynb",
+      "notebook_sha256": "715269c7a7bf738c010d9320552a01d9e8a5696a3e8691b65094ee39f52bdee1",
+      "source_path": ".research/insight-oss-20260921/pulls/thomastschinkel__the-metav4-farm-submission-v13/notebook-source.txt",
+      "source_sha256": "9d2de5325f983696876a57ecec345fb5afa340e118f179e926ca625449ec4a65",
+      "decoded_main": {
+        "ref": "thomastschinkel__the-metav4-farm-submission-v13",
+        "status": "STATIC_ONLY",
+        "method": "AST literal _PAYLOAD + b64decode + zlib.decompress",
+        "path": "pulls\\thomastschinkel__the-metav4-farm-submission-v13\\decoded-main.txt",
+        "sha256": "9d63494603f88219857a3101d7dc19cc750ded04e5886732ee428580326967d9",
+        "bytes": 1004288,
+        "declared_sha256": "9d63494603f88219857a3101d7dc19cc750ded04e5886732ee428580326967d9",
+        "declared_match": true
+      },
+      "action_payload": {
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+        "method": "AST literals and allowlisted base64/zlib/json decoding only"
+      },
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "action_payload_status": "HASHED_SCOPED_COMPONENT",
+      "executed": false,
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+    },
+    {
+      "kind": "oss_notebook_static_method_evidence",
+      "captured_at": "2026-09-21T01:42:47.870371+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull nathanjacob/kaggriculture-pipe16-idle-workers -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\nathanjacob__kaggriculture-pipe16-idle-workers -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "owner": "nathanjacob",
+      "slug": "kaggriculture-pipe16-idle-workers",
+      "kernel_ref": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "kernel_id": 135092850,
+      "kernel_version_id": null,
+      "version_id_status": "CLI metadata does not expose the captured version ID",
+      "title": "Kaggriculture Pipe16 Idle Workers",
+      "kernel_sources_declared": [],
+      "dataset_sources_declared": [],
+      "notebook_path": ".research/insight-oss-20260921/pulls/nathanjacob__kaggriculture-pipe16-idle-workers/kaggriculture-pipe16-idle-workers.ipynb",
+      "notebook_sha256": "18102241049255721d5a063ea02f9c620b256b0d3835eac3b3aeeeeb64afb498",
+      "source_path": ".research/insight-oss-20260921/pulls/nathanjacob__kaggriculture-pipe16-idle-workers/notebook-source.txt",
+      "source_sha256": "b254afc3015304bf31e453fbcc9d52c88a38212b5f1f5ad6072bb2ac6269eab6",
+      "decoded_main": {
+        "ref": "nathanjacob__kaggriculture-pipe16-idle-workers",
+        "status": "STATIC_ONLY",
+        "method": "AST literal AGENT_B64 + b64decode + gzip.decompress",
+        "path": "pulls\\nathanjacob__kaggriculture-pipe16-idle-workers\\decoded-main.txt",
+        "sha256": "827ddf2997fa442e80baadebc4cc91ffaeedec1ff333c1fa7d872b0f1d448181",
+        "bytes": 1010931,
+        "declared_sha256": "827ddf2997fa442e80baadebc4cc91ffaeedec1ff333c1fa7d872b0f1d448181",
+        "declared_match": true
+      },
+      "action_payload": {
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+        "method": "AST literals and allowlisted base64/zlib/json decoding only"
+      },
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "action_payload_status": "HASHED_SCOPED_COMPONENT",
+      "executed": false,
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+    },
+    {
+      "kind": "oss_notebook_static_method_evidence",
+      "captured_at": "2026-09-21T01:42:52.082337+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull takamichitoda/flyfarmer-connectome-plays-kaggriculture -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\takamichitoda__flyfarmer-connectome-plays-kaggriculture -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "owner": "takamichitoda",
+      "slug": "flyfarmer-connectome-plays-kaggriculture",
+      "kernel_ref": "takamichitoda/flyfarmer-connectome-plays-kaggriculture",
+      "kernel_id": 134991235,
+      "kernel_version_id": null,
+      "version_id_status": "CLI metadata does not expose the captured version ID",
+      "title": "🪰FlyFarmer connectome plays Kaggriculture",
+      "kernel_sources_declared": [],
+      "dataset_sources_declared": [
+        ""
+      ],
+      "notebook_path": ".research/insight-oss-20260921/pulls/takamichitoda__flyfarmer-connectome-plays-kaggriculture/flyfarmer-connectome-plays-kaggriculture.ipynb",
+      "notebook_sha256": "952c4ecbcf3f2ed41ae908a4c08136aec1edd1076bf2834a9e548a90de233192",
+      "source_path": ".research/insight-oss-20260921/pulls/takamichitoda__flyfarmer-connectome-plays-kaggriculture/notebook-source.txt",
+      "source_sha256": "b2d4ec8cf15710569a80f274a144088f6f4b8dd9ff051d690783a442f073e205",
+      "decoded_main": null,
+      "action_payload": null,
+      "action_payload_sha256": null,
+      "action_payload_status": "NOT_ESTABLISHED; no separately decoded complete action payload",
+      "executed": false,
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+    },
+    {
+      "kind": "oss_notebook_static_method_evidence",
+      "captured_at": "2026-09-21T01:42:55.899718+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull haideptry/demystifying-2900-meta-reflex-engine-and-bot -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\haideptry__demystifying-2900-meta-reflex-engine-and-bot -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "owner": "haideptry",
+      "slug": "demystifying-2900-meta-reflex-engine-and-bot",
+      "kernel_ref": "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+      "kernel_id": 135008179,
+      "kernel_version_id": null,
+      "version_id_status": "CLI metadata does not expose the captured version ID",
+      "title": "Demystifying 2900 Meta Reflex Engine and Bot",
+      "kernel_sources_declared": [],
+      "dataset_sources_declared": [],
+      "notebook_path": ".research/insight-oss-20260921/pulls/haideptry__demystifying-2900-meta-reflex-engine-and-bot/demystifying-2900-meta-reflex-engine-and-bot.ipynb",
+      "notebook_sha256": "4b6f7155cf4f5209c7f5748d60a2a8a3134e1d907ffba109c8f48bf4adb75ce8",
+      "source_path": ".research/insight-oss-20260921/pulls/haideptry__demystifying-2900-meta-reflex-engine-and-bot/notebook-source.txt",
+      "source_sha256": "733511ec755f3d464039ef96196f83be33353b0a3e5a359b25bae2f8ee5bd8f1",
+      "decoded_main": {
+        "ref": "haideptry__demystifying-2900-meta-reflex-engine-and-bot",
+        "status": "STATIC_ONLY",
+        "method": "literal writefile cell 3",
+        "path": "pulls\\haideptry__demystifying-2900-meta-reflex-engine-and-bot\\decoded-main.txt",
+        "sha256": "4f3ca95dd12d9a94b03339999d8803c155f450a8d3956636f050643301fcc5dd",
+        "bytes": 856427,
+        "declared_sha256": null,
+        "declared_match": null
+      },
+      "action_payload": {
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+        "method": "AST literals and allowlisted base64/zlib/json decoding only"
+      },
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "action_payload_status": "HASHED_SCOPED_COMPONENT",
+      "executed": false,
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+    },
+    {
+      "kind": "oss_notebook_static_method_evidence",
+      "captured_at": "2026-09-21T01:43:04.133779+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull yeshawang/kaggriculture-agent-evolution-public-notebook -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\yeshawang__kaggriculture-agent-evolution-public-notebook -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "owner": "yeshawang",
+      "slug": "kaggriculture-agent-evolution-public-notebook",
+      "kernel_ref": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "kernel_id": 134793907,
+      "kernel_version_id": null,
+      "version_id_status": "CLI metadata does not expose the captured version ID",
+      "title": "Kaggriculture Agent Evolution — Public Notebook",
+      "kernel_sources_declared": [],
+      "dataset_sources_declared": [],
+      "notebook_path": ".research/insight-oss-20260921/pulls/yeshawang__kaggriculture-agent-evolution-public-notebook/kaggriculture-agent-evolution-public-notebook.ipynb",
+      "notebook_sha256": "c55c89721dbbaf34eed968f4bee76372dd9507e1b6010babf63661296742b006",
+      "source_path": ".research/insight-oss-20260921/pulls/yeshawang__kaggriculture-agent-evolution-public-notebook/notebook-source.txt",
+      "source_sha256": "90b8458f6ec5143e7f49bf7ec29e4da99e0d82b46e0a362b80efbd78eba96217",
+      "decoded_main": {
+        "ref": "yeshawang__kaggriculture-agent-evolution-public-notebook",
+        "status": "STATIC_ONLY",
+        "method": "literal writefile cell 2",
+        "path": "pulls\\yeshawang__kaggriculture-agent-evolution-public-notebook\\decoded-main.txt",
+        "sha256": "f4ecd4876fde93a14e3381993283f3b6a1afa023b48dd57217f4d90794d39842",
+        "bytes": 354288,
+        "declared_sha256": null,
+        "declared_match": null
+      },
+      "action_payload": {
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+        "method": "AST literals and allowlisted base64/zlib/json decoding only"
+      },
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "action_payload_status": "HASHED_SCOPED_COMPONENT",
+      "executed": false,
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+    },
+    {
+      "kind": "oss_notebook_static_method_evidence",
+      "captured_at": "2026-09-21T01:43:10.474770+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull tetsutani/demand-preserving-turn-sale-timing -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\tetsutani__demand-preserving-turn-sale-timing -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "owner": "tetsutani",
+      "slug": "demand-preserving-turn-sale-timing",
+      "kernel_ref": "tetsutani/demand-preserving-turn-sale-timing",
+      "kernel_id": 134878109,
+      "kernel_version_id": null,
+      "version_id_status": "CLI metadata does not expose the captured version ID",
+      "title": "🌾 Demand-Preserving Turn Sale Timing",
+      "kernel_sources_declared": [],
+      "dataset_sources_declared": [],
+      "notebook_path": ".research/insight-oss-20260921/pulls/tetsutani__demand-preserving-turn-sale-timing/demand-preserving-turn-sale-timing.ipynb",
+      "notebook_sha256": "219c47affbf71d50904cf9d8d42344897595bc915c61c746f99ca664b25a16eb",
+      "source_path": ".research/insight-oss-20260921/pulls/tetsutani__demand-preserving-turn-sale-timing/notebook-source.txt",
+      "source_sha256": "c18516cc771bdab47e1c10a681cfcb30c0f539c35360be0d11d1a733760bbef8",
+      "decoded_main": {
+        "ref": "tetsutani__demand-preserving-turn-sale-timing",
+        "status": "STATIC_ONLY",
+        "method": "AST literal ARCHIVE_B64 + b64decode + tarfile read named main.py only",
+        "path": "pulls\\tetsutani__demand-preserving-turn-sale-timing\\decoded-main.txt",
+        "sha256": "827ddf2997fa442e80baadebc4cc91ffaeedec1ff333c1fa7d872b0f1d448181",
+        "bytes": 1010931,
+        "declared_sha256": "827ddf2997fa442e80baadebc4cc91ffaeedec1ff333c1fa7d872b0f1d448181",
+        "declared_match": true
+      },
+      "action_payload": {
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+        "method": "AST literals and allowlisted base64/zlib/json decoding only"
+      },
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "action_payload_status": "HASHED_SCOPED_COMPONENT",
+      "executed": false,
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+    },
+    {
+      "kind": "oss_notebook_static_method_evidence",
+      "captured_at": "2026-09-21T01:46:33.099099+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull djamilabenchikh/graph-reinforcement-learning -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\djamilabenchikh__graph-reinforcement-learning -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "owner": "djamilabenchikh",
+      "slug": "graph-reinforcement-learning",
+      "kernel_ref": "djamilabenchikh/graph-reinforcement-learning",
+      "kernel_id": 132146755,
+      "kernel_version_id": null,
+      "version_id_status": "CLI metadata does not expose the captured version ID",
+      "title": "Graph + Reinforcement Learning",
+      "kernel_sources_declared": [],
+      "dataset_sources_declared": [
+        ""
+      ],
+      "notebook_path": ".research/insight-oss-20260921/pulls/djamilabenchikh__graph-reinforcement-learning/graph-reinforcement-learning.ipynb",
+      "notebook_sha256": "ffe34a76bb6c5e5821ddf58ab4a0310f779c2ad0dc9fcf8cb9ce7cfb47d86959",
+      "source_path": ".research/insight-oss-20260921/pulls/djamilabenchikh__graph-reinforcement-learning/notebook-source.txt",
+      "source_sha256": "f85dba46ca5fe382a3c4e733a6d6ba3f28a3116460f890fdebb341ee2351501f",
+      "decoded_main": null,
+      "action_payload": null,
+      "action_payload_sha256": null,
+      "action_payload_status": "NOT_ESTABLISHED; no separately decoded complete action payload",
+      "executed": false,
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+    },
+    {
+      "kind": "oss_notebook_static_method_evidence",
+      "captured_at": "2026-09-21T01:46:36.833981+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull anhadmahajan06/kaggriculture-autonomous-ai-farming-agent -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\anhadmahajan06__kaggriculture-autonomous-ai-farming-agent -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "owner": "anhadmahajan06",
+      "slug": "kaggriculture-autonomous-ai-farming-agent",
+      "kernel_ref": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "kernel_id": 134775301,
+      "kernel_version_id": null,
+      "version_id_status": "CLI metadata does not expose the captured version ID",
+      "title": "Kaggriculture: Autonomous AI Farming Agent",
+      "kernel_sources_declared": [],
+      "dataset_sources_declared": [],
+      "notebook_path": ".research/insight-oss-20260921/pulls/anhadmahajan06__kaggriculture-autonomous-ai-farming-agent/kaggriculture-autonomous-ai-farming-agent.ipynb",
+      "notebook_sha256": "4e504cf3b080313abf3924eaf9ec79501bafef333d4cc7290d0fde30851a6e3e",
+      "source_path": ".research/insight-oss-20260921/pulls/anhadmahajan06__kaggriculture-autonomous-ai-farming-agent/notebook-source.txt",
+      "source_sha256": "624c9c68e16d6d13ba12fd19d7efbdf142b1c7416803c859979bb42edf3b4820",
+      "decoded_main": {
+        "ref": "anhadmahajan06__kaggriculture-autonomous-ai-farming-agent",
+        "status": "STATIC_ONLY",
+        "method": "AST literal _PAYLOAD + b64decode + zlib.decompress",
+        "path": "pulls\\anhadmahajan06__kaggriculture-autonomous-ai-farming-agent\\decoded-main.txt",
+        "sha256": "9d63494603f88219857a3101d7dc19cc750ded04e5886732ee428580326967d9",
+        "bytes": 1004288,
+        "declared_sha256": "9d63494603f88219857a3101d7dc19cc750ded04e5886732ee428580326967d9",
+        "declared_match": true
+      },
+      "action_payload": {
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+        "method": "AST literals and allowlisted base64/zlib/json decoding only"
+      },
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "action_payload_status": "HASHED_SCOPED_COMPONENT",
+      "executed": false,
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+    },
+    {
+      "kind": "oss_notebook_static_method_evidence",
+      "captured_at": "2026-09-21T01:46:40.630391+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull haodou092/notebookdb6965aa8e -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\haodou092__notebookdb6965aa8e -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "owner": "haodou092",
+      "slug": "notebookdb6965aa8e",
+      "kernel_ref": "haodou092/notebookdb6965aa8e",
+      "kernel_id": 131331249,
+      "kernel_version_id": null,
+      "version_id_status": "CLI metadata does not expose the captured version ID",
+      "title": "notebookdb6965aa8e",
+      "kernel_sources_declared": [],
+      "dataset_sources_declared": [],
+      "notebook_path": ".research/insight-oss-20260921/pulls/haodou092__notebookdb6965aa8e/notebookdb6965aa8e.ipynb",
+      "notebook_sha256": "d1629fb6dc2fddcfe9279180d43c82e6d554d8aee60f420f5b1cdd846b5b1066",
+      "source_path": ".research/insight-oss-20260921/pulls/haodou092__notebookdb6965aa8e/notebook-source.txt",
+      "source_sha256": "46052b4e8c158a8a3c502dfb671e297ff0333110c790f9bd51965b253bd55a8d",
+      "decoded_main": {
+        "ref": "haodou092__notebookdb6965aa8e",
+        "status": "STATIC_ONLY",
+        "method": "AST literal FILES + b85decode + zlib.decompress",
+        "path": "pulls\\haodou092__notebookdb6965aa8e\\decoded-main.txt",
+        "sha256": "fd39dffa68e2171fe6fc016b79804b52b862dc5c2af3427e9ca4c54e9fb410d8",
+        "bytes": 1018142,
+        "declared_sha256": "fd39dffa68e2171fe6fc016b79804b52b862dc5c2af3427e9ca4c54e9fb410d8",
+        "declared_match": true
+      },
+      "action_payload": {
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+        "method": "AST literals and allowlisted base64/zlib/json decoding only"
+      },
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "action_payload_status": "HASHED_SCOPED_COMPONENT",
+      "executed": false,
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+    },
+    {
+      "kind": "oss_notebook_static_method_evidence",
+      "captured_at": "2026-09-21T01:46:58.453447+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull rafifariqrabbani/kaggriculture-greedy-optimizer-staged-frozen-rl -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\rafifariqrabbani__kaggriculture-greedy-optimizer-staged-frozen-rl -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "owner": "rafifariqrabbani",
+      "slug": "kaggriculture-greedy-optimizer-staged-frozen-rl",
+      "kernel_ref": "rafifariqrabbani/kaggriculture-greedy-optimizer-staged-frozen-rl",
+      "kernel_id": 132495041,
+      "kernel_version_id": null,
+      "version_id_status": "CLI metadata does not expose the captured version ID",
+      "title": "Kaggriculture: Greedy Optimizer + Staged Frozen RL",
+      "kernel_sources_declared": [],
+      "dataset_sources_declared": [],
+      "notebook_path": ".research/insight-oss-20260921/pulls/rafifariqrabbani__kaggriculture-greedy-optimizer-staged-frozen-rl/kaggriculture-greedy-optimizer-staged-frozen-rl.ipynb",
+      "notebook_sha256": "5cae4232960d54da6f6c035ea80fecee5b1e50e656ea7e17ea0f614f1cd5d8e5",
+      "source_path": ".research/insight-oss-20260921/pulls/rafifariqrabbani__kaggriculture-greedy-optimizer-staged-frozen-rl/notebook-source.txt",
+      "source_sha256": "2853703194a073310e41d130cfee9cae50118121eee48ab25e5f7accb6367470",
+      "decoded_main": null,
+      "action_payload": null,
+      "action_payload_sha256": null,
+      "action_payload_status": "NOT_ESTABLISHED; no separately decoded complete action payload",
+      "executed": false,
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+    },
+    {
+      "kind": "oss_notebook_static_method_evidence",
+      "captured_at": "2026-09-21T01:47:01.491428+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull premaananda108/rule-agent-ecobot-v7-arena-analytics -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\premaananda108__rule-agent-ecobot-v7-arena-analytics -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "owner": "premaananda108",
+      "slug": "rule-agent-ecobot-v7-arena-analytics",
+      "kernel_ref": "premaananda108/rule-agent-ecobot-v7-arena-analytics",
+      "kernel_id": 131369359,
+      "kernel_version_id": null,
+      "version_id_status": "CLI metadata does not expose the captured version ID",
+      "title": "Rule Agent (EcoBot v7) + Arena + Analytics",
+      "kernel_sources_declared": [],
+      "dataset_sources_declared": [
+        "premaananda108/kaggricult-eco7lite"
+      ],
+      "notebook_path": ".research/insight-oss-20260921/pulls/premaananda108__rule-agent-ecobot-v7-arena-analytics/rule-agent-ecobot-v7-arena-analytics.ipynb",
+      "notebook_sha256": "aac68c4f44e6615f9bf0543c06787da544fa659f258f6b5bdf232c521fa76d25",
+      "source_path": ".research/insight-oss-20260921/pulls/premaananda108__rule-agent-ecobot-v7-arena-analytics/notebook-source.txt",
+      "source_sha256": "fd6ddaf6e2b707276bf0b5b61bb56242355a89c4b8c25f07bcf5d33056ada48d",
+      "decoded_main": null,
+      "action_payload": null,
+      "action_payload_sha256": null,
+      "action_payload_status": "NOT_ESTABLISHED; no separately decoded complete action payload",
+      "executed": false,
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+    },
+    {
+      "kind": "oss_notebook_static_method_evidence",
+      "captured_at": "2026-09-21T01:59:56.428593+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull ahmedberatozer/kaggriculture-v53-opening-signature -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\pulls\\ahmedberatozer__kaggriculture-v53-opening-signature -m",
+      "wrapper": "tools.kaggle_cli.run_kaggle",
+      "owner": "ahmedberatozer",
+      "slug": "kaggriculture-v53-opening-signature",
+      "kernel_ref": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "kernel_id": 135112273,
+      "kernel_version_id": null,
+      "version_id_status": "CLI metadata does not expose the captured version ID",
+      "title": "Kaggriculture V53 — Opening Signature ",
+      "kernel_sources_declared": [],
+      "dataset_sources_declared": [],
+      "notebook_path": ".research/insight-oss-20260921/pulls/ahmedberatozer__kaggriculture-v53-opening-signature/kaggriculture-v53-opening-signature.ipynb",
+      "notebook_sha256": "b04378c74655b334f65873d584aceab3de52e29895643315d1b3cd4251718640",
+      "source_path": ".research/insight-oss-20260921/pulls/ahmedberatozer__kaggriculture-v53-opening-signature/notebook-source.txt",
+      "source_sha256": "a180270450ccd4fbd7abc06d7d7367c24414cbc2767b8254e69d46d470b4888a",
+      "decoded_main": {
+        "ref": "ahmedberatozer__kaggriculture-v53-opening-signature",
+        "status": "STATIC_ONLY",
+        "method": "AST literal string join SOURCE_BLOB + b85decode + zlib.decompress",
+        "path": "pulls\\ahmedberatozer__kaggriculture-v53-opening-signature\\decoded-main.txt",
+        "sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+        "bytes": 1036778,
+        "declared_sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+        "declared_match": true
+      },
+      "action_payload": {
+        "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+        "definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+        "method": "AST literals and allowlisted base64/zlib/json decoding only"
+      },
+      "action_payload_sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "action_payload_status": "HASHED_SCOPED_COMPONENT",
+      "executed": false,
+      "behavior_family": null,
+      "behavior_status": "NO_BEHAVIOR_PROBES; source identity and shared payload do not establish full behavior equivalence"
+    }
+  ],
+  "dataset": {
+    "kind": "oss_dataset_static_method_evidence",
+    "captured_at": "2026-09-21T01:52:27.951561+00:00",
+    "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe datasets download premaananda108/kaggricult-eco7lite -p D:\\project\\kaggriculture\\.research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset",
+    "wrapper": "tools.kaggle_cli.run_kaggle",
+    "dataset_ref": "premaananda108/kaggricult-eco7lite",
+    "version_id": null,
+    "files": [
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\kaggricult-eco7lite.zip",
+        "sha256": "56c04f597f92e1e2961e53372df8e973b7816d856683fbd1a55730159997cc99",
+        "bytes": 52677
+      },
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\stderr.txt",
+        "sha256": "f9a02891ddebbc625a8358c3a76198372e02c300838d4fa56548811e22e85759",
+        "bytes": 120
+      },
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\stdout.txt",
+        "sha256": "095388d48f2d9208de75ebd2d5a50d5e32d45f605fbd621d1dbcd536065cfdc0",
+        "bytes": 256
+      }
+    ],
+    "extracted_files": [
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\static-text\\README.md",
+        "sha256": "5250cd25a3028e975eb90899dc44847d3ffbf595aec797a00dcda3e48723d7cb",
+        "bytes": 6486
+      },
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\static-text\\arena.py",
+        "sha256": "065f13b933cc61edcd7c39f40ad65dbcef77f94866a95ba96dfc18b735535457",
+        "bytes": 11073
+      },
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\static-text\\bot_pnl.py",
+        "sha256": "1d582161024264afa29bb11781e0f5873f9cf12c9d10e731773d453a8cfd5fc0",
+        "bytes": 16442
+      },
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\static-text\\bots\\eco7Lite\\README.md",
+        "sha256": "34c454df0a00da7fe7ed8405fcf5d2006755edb39ae0f9e607f3d1049ad8eb6f",
+        "bytes": 11314
+      },
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\static-text\\bots\\eco7Lite\\bundle.py",
+        "sha256": "21cdf36dbd76566cd57e644fa09cee5e844169ae17252e2cb7b0e41d6534abc0",
+        "bytes": 3607
+      },
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\static-text\\bots\\eco7Lite\\constants.py",
+        "sha256": "4a46579cbd2487a9ef301ccbdd7c5679a6c9a621147c97a469e14f0bf51a09d2",
+        "bytes": 8337
+      },
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\static-text\\bots\\eco7Lite\\dispatch.py",
+        "sha256": "c7256c37e01bbff2187239bf6cd2d460765fa4f86168ee06e68fcf85ac3396ec",
+        "bytes": 39025
+      },
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\static-text\\bots\\eco7Lite\\evaluator.py",
+        "sha256": "c1706f9b7286752cbeff293d68c9bdd428bb7cc8a6217232dff2a391baa235f2",
+        "bytes": 10625
+      },
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\static-text\\bots\\eco7Lite\\farm.py",
+        "sha256": "eaca293c81080ffc9bbee6b639ad42a2c7dacc4d929708fbd67b2582449370a2",
+        "bytes": 11162
+      },
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\static-text\\bots\\eco7Lite\\land.py",
+        "sha256": "7ace674e43b6fab2648f14be494fc436fb111914ca9bbec98687ed6138605d61",
+        "bytes": 15025
+      },
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\static-text\\bots\\eco7Lite\\main.py",
+        "sha256": "8e62d33be737ea4a5e4427988accc9308d7ef2d48b03fa3844409aa4ce444a43",
+        "bytes": 10511
+      },
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\static-text\\bots\\eco7Lite\\market.py",
+        "sha256": "d91ff66ed7d57a2f9100a35e52a37565020249abd9f158738f61cd2e0dade651",
+        "bytes": 3350
+      },
+      {
+        "path": ".research\\insight-oss-20260921\\datasets\\premaananda108__kaggricult-eco7lite\\dataset\\static-text\\bots\\eco7Lite\\orders.py",
+        "sha256": "133a1aa1fe9616b6b8c264a1db614d014276df93806d75b193c9d81d393069dc",
+        "bytes": 20521
+      }
+    ],
+    "extraction_method": "zipfile named text member read; no imports or execution",
+    "executed": false,
+    "action_payload_sha256": null,
+    "action_payload_status": "Algorithmic policy; no frozen action tape extracted"
+  },
+  "lineage_edges": [
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "thomastschinkel/the-metav4-farm-submission-v13",
+      "right": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "thomastschinkel/the-metav4-farm-submission-v13",
+      "right": "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "thomastschinkel/the-metav4-farm-submission-v13",
+      "right": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "thomastschinkel/the-metav4-farm-submission-v13",
+      "right": "tetsutani/demand-preserving-turn-sale-timing",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "IDENTICAL_DECODED_MAIN",
+      "left": "thomastschinkel/the-metav4-farm-submission-v13",
+      "right": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "sha256": "9d63494603f88219857a3101d7dc19cc750ded04e5886732ee428580326967d9",
+      "does_not_imply": "parent direction or independently verified behavioral equivalence of notebook executions"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "thomastschinkel/the-metav4-farm-submission-v13",
+      "right": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "thomastschinkel/the-metav4-farm-submission-v13",
+      "right": "haodou092/notebookdb6965aa8e",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "thomastschinkel/the-metav4-farm-submission-v13",
+      "right": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "right": "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "right": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "IDENTICAL_DECODED_MAIN",
+      "left": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "right": "tetsutani/demand-preserving-turn-sale-timing",
+      "sha256": "827ddf2997fa442e80baadebc4cc91ffaeedec1ff333c1fa7d872b0f1d448181",
+      "does_not_imply": "parent direction or independently verified behavioral equivalence of notebook executions"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "right": "tetsutani/demand-preserving-turn-sale-timing",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "right": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "right": "haodou092/notebookdb6965aa8e",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "right": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+      "right": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+      "right": "tetsutani/demand-preserving-turn-sale-timing",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+      "right": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+      "right": "haodou092/notebookdb6965aa8e",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+      "right": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "right": "tetsutani/demand-preserving-turn-sale-timing",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "right": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "right": "haodou092/notebookdb6965aa8e",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "right": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "tetsutani/demand-preserving-turn-sale-timing",
+      "right": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "tetsutani/demand-preserving-turn-sale-timing",
+      "right": "haodou092/notebookdb6965aa8e",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "tetsutani/demand-preserving-turn-sale-timing",
+      "right": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "right": "haodou092/notebookdb6965aa8e",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "right": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "SHARED_ACTION_PAYLOAD",
+      "left": "haodou092/notebookdb6965aa8e",
+      "right": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "scope": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior"
+    },
+    {
+      "relation": "AUTHOR_DECLARED_DERIVED_FROM",
+      "child": "haodou092/notebookdb6965aa8e",
+      "parent": "nathanjacob/kaggriculture-pipe16-idle-workers",
+      "evidence": "notebook-source.txt lines 4-8; child additionally disables optional external library loading"
+    },
+    {
+      "relation": "DATASET_DEPENDENCY",
+      "child": "premaananda108/rule-agent-ecobot-v7-arena-analytics",
+      "parent": "premaananda108/kaggricult-eco7lite",
+      "evidence": "kernel-metadata.json dataset_sources"
+    }
+  ],
+  "local_comparison": {
+    "kind": "local_static_source_comparison",
+    "captured_at": "2026-09-21T02:01:13.801504+00:00",
+    "source": "python .research/insight-oss-20260921/build_evidence.py",
+    "path": ".research/open_source/extracted_agents_live/ahmedberatozer__kaggriculture-v53-manual/capture-static/main.py",
+    "sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+    "scope": "The manual name is a local restoration directory, not a kernel slug. Correct source is ahmedberatozer/kaggriculture-v53-opening-signature; a fresh static capture is included. The failed manual-alias lookup has no implication for source availability.",
+    "external_kernel_ref": "ahmedberatozer/kaggriculture-v53-opening-signature",
+    "verified_symbols": [
+      "_v219_request",
+      "_v233_request",
+      "_ca_visits",
+      "_ca_yield_path",
+      "V13V_SKIP_DAYS",
+      "_V92_P_BLOB"
+    ],
+    "action_payload": {
+      "sha256": "4f14e67e729651a46e73eacb9ec45ee559cdc0326815c59c31cd28b1e2e1a680",
+      "definition": "canonical decoded _R108_DATA JSON: actions/routes/shops, not complete behavior",
+      "method": "AST literals and allowlisted base64/zlib/json decoding only"
+    },
+    "symbol_presence": {
+      "_v219_request": true,
+      "_v233_request": true,
+      "_ca_visits": true,
+      "_ca_yield_path": true,
+      "V13V_SKIP_DAYS": true,
+      "_V92_P_BLOB": true
+    },
+    "external_captured_at": "2026-09-21T01:59:56.428593+00:00",
+    "decoded_source_identical": true
+  },
+  "insights": [
+    {
+      "id": "BOUNDED_PRODUCTION_CHAIN_REWRITE",
+      "status": "HYPOTHESIS_ONLY",
+      "idea": "Search complete, finite production-chain replacements inside identified resource/time slack, requiring a checked return state for the parent plan.",
+      "source_refs": [
+        "nathanjacob/kaggriculture-pipe16-idle-workers",
+        "thomastschinkel/the-metav4-farm-submission-v13"
+      ],
+      "code_locations": [
+        "Pipe16 decoded-main.txt:6480-6594",
+        "Metav4 decoded-main.txt:1259-1468",
+        "Metav4 decoded-main.txt:4505-4580"
+      ],
+      "static_mechanism": "Pipe16 buys one wheat seed, temporarily uses the future pasture with otherwise idle workers, waters/harvests, restores pasture, and sells only observed delivered wheat. Metav4 finite crop project confirms hired worker IDs; CARROT2 evaluates crop yield against a fixed future visit schedule.",
+      "author_claims": "Productive idle workers improve the opening; no independent outcome validation performed here.",
+      "relation_to_own_work": "Candidate unit differs from whole-season generated plans or atomic action imitation: a complete local chain with explicit resource and downstream-state contracts.",
+      "limits": [
+        "One temporary wheat crop is not evidence of a championship-scale gain.",
+        "The frozen local V53 source already contains major Metav4 crop/sheep and visit-evaluation modules; copying them is not a new capability.",
+        "Pipe16 uses runtime assertions; public source cannot be copied unchanged under repository online rules.",
+        "No execution, paired result, holdout, or observed causal uplift in this audit."
+      ],
+      "minimal_verification_question": "Can a generated finite chain complete with actual cash/labor accounting, restore every downstream resource obligation, and improve paired terminal cash without new failure modes?"
+    },
+    {
+      "id": "RESOURCE_FEASIBLE_TASK_BUNDLE_COMPILER",
+      "status": "HYPOTHESIS_ONLY",
+      "idea": "Use task bundles with prerequisites and inventory claims as the policy-to-executor interface; compile whole pickup/service/delivery routes before selecting crew size.",
+      "source_refs": [
+        "premaananda108/rule-agent-ecobot-v7-arena-analytics",
+        "premaananda108/kaggricult-eco7lite"
+      ],
+      "code_locations": [
+        "bots/eco7Lite/dispatch.py:79-120",
+        "bots/eco7Lite/dispatch.py:537-751",
+        "bots/eco7Lite/dispatch.py:801-852",
+        "bots/eco7Lite/main.py:226-249"
+      ],
+      "static_mechanism": "PLANT+WATER and BUILD+PLACE are atomic task bundles; each insertion recompiles pickup and delivery costs, shares shed stock reservations across workers, and budgets the full route. A binary search chooses crew size reaching maximal greedy coverage.",
+      "author_claims": "Daily parallel cheapest insertion reduces the dispatch overhead and estimates workforce requirements; runtime and outcome claims not independently tested here.",
+      "relation_to_own_work": "Provides a concrete richer executor interface for production chains, addressing why isolated verb quotas or per-worker greedy actions can never complete an intended investment.",
+      "limits": [
+        "Daily queue execution does not confirm each actual state transition before advancing.",
+        "AssertionError is reachable in online dispatch; unsuitable for direct production adoption.",
+        "Binary search assumes greedy coverage is monotone in worker count, which static inspection does not prove.",
+        "Greedy task count is not economic marginal value; resource and crop constants still need pinned-engine checks.",
+        "No public or local competitive value established."
+      ],
+      "minimal_verification_question": "Does a receipt-confirmed bundle executor finish pasture-to-product and crop-to-cash chains from disjoint reachable states with bounded turn cost, and can a failed action recover without invalidating other routes?"
+    },
+    {
+      "id": "PERSISTENT_ECONOMIC_OPTION_LEARNING",
+      "status": "HYPOTHESIS_ONLY_DEPENDS_ON_EXECUTOR",
+      "idea": "Learn bounded economic/project decisions held over their production horizon on top of a frozen, reliable executor, then evaluate actual terminal cash and wins.",
+      "source_refs": [
+        "rafifariqrabbani/kaggriculture-greedy-optimizer-staged-frozen-rl"
+      ],
+      "code_locations": [
+        "notebook-source.txt:271-395",
+        "notebook-source.txt:688-755",
+        "notebook-source.txt:7171-7289",
+        "notebook-source.txt:7385-7409",
+        "notebook-source.txt:8272-8507",
+        "notebook-source.txt:8603-8631"
+      ],
+      "static_mechanism": "Visible REINFORCE/PPO trainers hold macro controls for one day, credit a local economic horizon, and freeze earlier stages while training the next controller.",
+      "author_claims": "Staged economic controls and production-horizon credit improve learning over per-turn noisy feedback; no trusted paired uplift established here.",
+      "relation_to_own_work": "Changes the learned action space and credit horizon relative to atomic BC/PPO; preserving execution competence is a prerequisite, not something RL is assumed to discover.",
+      "limits": [
+        "The notebook's win bonus compares estimated net worth instead of official terminal cash and treats ties as losses.",
+        "Training uses the immediate preceding stage rather than a preregistered diverse opponent distribution.",
+        "Environment dependency is a version range, not the repository's exact engine pin.",
+        "Visible project declarations include questionable fixed build costs and infer completion from global counts; not a verified project executor.",
+        "No new learned policy or training experiment was executed."
+      ],
+      "minimal_verification_question": "With execution held reliable, does a small policy selecting admissible production options over an appropriate horizon beat that same executor's fixed option policy under disjoint paired validation and actual cash/win objectives?"
+    }
+  ],
+  "exclusions": [
+    {
+      "kernel_ref": "djamilabenchikh/graph-reinforcement-learning",
+      "reason": "Visible graph/DDQN residual permits only KEEP or delaying 25 percent sales for four commodities; tiny training/evaluation and no independent gain evidence. No reason to rank it above production-interface work."
+    },
+    {
+      "kernel_ref": "takamichitoda/flyfarmer-connectome-plays-kaggriculture",
+      "reason": "Author labels it a joke with no learning; not evidence for a trained farming policy."
+    },
+    {
+      "kernel_ref": "leoprovorov/a-song-of-ice-and-fire-fixed-vs-flexible",
+      "reason": "Winning-only action divergence is descriptive selection-biased evidence. It does not establish that low-variance actions can safely be hardcoded."
+    },
+    {
+      "kernel_ref": "yeshawang/kaggriculture-agent-evolution-public-notebook",
+      "reason": "Copied V45 source; no visible new training or route-generation process."
+    }
+  ],
+  "decision": "No validated new breakthrough found. Three bounded method hypotheses are available for future portfolio selection; none authorizes implementation, promotion or upload.",
+  "audit": {
+    "kind": "static_provenance_hash_audit",
+    "captured_at": "2026-09-21T02:01:13.801504+00:00",
+    "source": "python .research/insight-oss-20260921/build_evidence.py",
+    "status": "PASS",
+    "errors": [],
+    "notebooks": 13,
+    "dataset_files": 13,
+    "explicit_limits": "Not a replay-catalog audit, engine conformance test or behavior-equivalence audit."
+  }
+}

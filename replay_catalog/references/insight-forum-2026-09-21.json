@@ -1,0 +1,758 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-09-21T01:45:17.612952+00:00",
+  "generated_at": "2026-09-21T01:48:36.888429+00:00",
+  "source": ".\\.venv\\Scripts\\python.exe -B -X utf8 .research/insight-forum-20260921/build_reference.py",
+  "source_scope": "Local synthesis command; exact external read commands and their timestamps/hashes are retained in captures[].source and selected messages[].source.",
+  "kind": "forum_insight_synthesis",
+  "status": "HYPOTHESIS_SOURCE_ONLY",
+  "requested_url": "https://www.kaggle.com/competitions/kaggriculture/discussion?sort=recent-comments",
+  "capture_window": {
+    "start": "2026-09-21T01:41:40.655276+00:00",
+    "end": "2026-09-21T01:45:17.612952+00:00"
+  },
+  "coverage": {
+    "recent_pages": [
+      1,
+      2
+    ],
+    "active_pages": [
+      1
+    ],
+    "topic_bodies_read": [
+      742246,
+      741743,
+      741730,
+      738619,
+      741722,
+      742005,
+      741797,
+      741003,
+      742063
+    ],
+    "is_forum_census": false,
+    "notes": [
+      "topics list ignores page-size and appends Next Page Token after its JSON; JSONDecoder.raw_decode preserves and records this trailer.",
+      "topic-messages JSON returned blank authorName; topics show supplied display names for the selected evidence. Display names and mentioned handles are not team identities.",
+      "The first page-size=200 attempt is retained locally as topics-recent.json and metadata but excluded from cited captures because stdout contains a warning prefix.",
+      "CLI topic timestamps have no timezone suffix; raw strings are retained without inventing a timezone.",
+      "No images, linked notebooks, training assets or reported leaderboard places were independently validated in this forum task."
+    ]
+  },
+  "evidence_policy": [
+    "Verifies what the captured authors wrote, not that their methods, numeric outcomes or claimed ranks are true.",
+    "Does not establish that most top-tier teams use reinforcement learning.",
+    "Local experiment references must be verified at their pinned commits; no local training or evaluation was run here.",
+    "No implementation, upload, holdout access or promotion is authorized by this synthesis."
+  ],
+  "captures": [
+    {
+      "captured_at": "2026-09-21T01:44:40.374347+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topics', 'show', 'kaggriculture', '738619', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "3eef6cdaf3b80917419484e5991d6abd9bf38954fde9df8a5856847bf467c1c1",
+      "raw_path": ".research/insight-forum-20260921/topic-738619-show.json",
+      "stderr": "",
+      "cli_trailer": ""
+    },
+    {
+      "captured_at": "2026-09-21T01:42:51.872094+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '738619', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "25afc5a89f727ff7c22984e44ce5948378bec4f5049380905ee61367c0d8ddd0",
+      "raw_path": ".research/insight-forum-20260921/topic-738619.json",
+      "stderr": "",
+      "cli_trailer": ""
+    },
+    {
+      "captured_at": "2026-09-21T01:44:40.850880+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741003', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "5aa695a2f2622863d209e5336960adcf7d4e1e037dc9b38756e0897cfea48667",
+      "raw_path": ".research/insight-forum-20260921/topic-741003.json",
+      "stderr": "",
+      "cli_trailer": ""
+    },
+    {
+      "captured_at": "2026-09-21T01:43:19.777256+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741722', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "18f104599afde676f69f5db10d6d4584fa090e4ba696da6ae47c9174cebdcdf0",
+      "raw_path": ".research/insight-forum-20260921/topic-741722.json",
+      "stderr": "",
+      "cli_trailer": ""
+    },
+    {
+      "captured_at": "2026-09-21T01:45:17.157350+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topics', 'show', 'kaggriculture', '741730', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "af50cb97e5563c06a7b178fda63921fd61334abd353fc8028eacff242bd9adba",
+      "raw_path": ".research/insight-forum-20260921/topic-741730-show.json",
+      "stderr": "",
+      "cli_trailer": ""
+    },
+    {
+      "captured_at": "2026-09-21T01:42:51.627089+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741730', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "b7a3ccd1c0b897d9b5db633822b7b9d62544c1a163d0579d24a0a7890c0fa3c7",
+      "raw_path": ".research/insight-forum-20260921/topic-741730.json",
+      "stderr": "",
+      "cli_trailer": ""
+    },
+    {
+      "captured_at": "2026-09-21T01:44:40.166355+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topics', 'show', 'kaggriculture', '741743', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "309ddb3ceeaa57c88ca984230df4c8e2e50b05e2423f67becc44431be005c9ba",
+      "raw_path": ".research/insight-forum-20260921/topic-741743-show.json",
+      "stderr": "",
+      "cli_trailer": ""
+    },
+    {
+      "captured_at": "2026-09-21T01:42:51.390999+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+      "raw_path": ".research/insight-forum-20260921/topic-741743.json",
+      "stderr": "",
+      "cli_trailer": ""
+    },
+    {
+      "captured_at": "2026-09-21T01:45:17.386223+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topics', 'show', 'kaggriculture', '741797', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "3c564a38f251079f64fb5bc6318bddfb71cf6de899475556159cf76ff0b2df95",
+      "raw_path": ".research/insight-forum-20260921/topic-741797-show.json",
+      "stderr": "",
+      "cli_trailer": ""
+    },
+    {
+      "captured_at": "2026-09-21T01:44:40.613624+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741797', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "dbedfb2a0b50bbceb753043fe4185761662e77d2237e0d5ccb348ab43ef30f58",
+      "raw_path": ".research/insight-forum-20260921/topic-741797.json",
+      "stderr": "",
+      "cli_trailer": ""
+    },
+    {
+      "captured_at": "2026-09-21T01:43:19.995159+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '742005', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "7f2131be2d5c0046373b38557bcfddb1e7044b20e695c1760b2e8b5e27d8b3c9",
+      "raw_path": ".research/insight-forum-20260921/topic-742005.json",
+      "stderr": "",
+      "cli_trailer": ""
+    },
+    {
+      "captured_at": "2026-09-21T01:45:17.612952+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '742063', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "6b344cbce0cb09aa182d745539db5ed7d0ded0da194de84168ed2fd0cb477623",
+      "raw_path": ".research/insight-forum-20260921/topic-742063.json",
+      "stderr": "",
+      "cli_trailer": ""
+    },
+    {
+      "captured_at": "2026-09-21T01:44:39.934937+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topics', 'show', 'kaggriculture', '742246', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "bda0f271067678be32e631379b61ef78731d94ba609538d5840c7f68d111a006",
+      "raw_path": ".research/insight-forum-20260921/topic-742246-show.json",
+      "stderr": "",
+      "cli_trailer": ""
+    },
+    {
+      "captured_at": "2026-09-21T01:42:51.165435+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '742246', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "f82c9ab2b11093b27d35982174b00f1cfb712579bc1e2d67684f040a487f78c3",
+      "raw_path": ".research/insight-forum-20260921/topic-742246.json",
+      "stderr": "",
+      "cli_trailer": ""
+    },
+    {
+      "captured_at": "2026-09-21T01:41:40.870587+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topics', 'list', 'kaggriculture', '--sort-by', 'active', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "ecebfa86101576e37c73c86407a8ddf31fca896b57d9cf37c1fbb85c13807f0d",
+      "raw_path": ".research/insight-forum-20260921/topics-active-default-page.json",
+      "stderr": "",
+      "cli_trailer": "Next Page Token = 2"
+    },
+    {
+      "captured_at": "2026-09-21T01:41:40.655276+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topics', 'list', 'kaggriculture', '--sort-by', 'recent', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "b32b47bd4e73b36f31caf9f994d6b81edfae1b10dfe9dcd73fde8bcd27859615",
+      "raw_path": ".research/insight-forum-20260921/topics-recent-default-page.json",
+      "stderr": "",
+      "cli_trailer": "Next Page Token = 2"
+    },
+    {
+      "captured_at": "2026-09-21T01:43:20.207552+00:00",
+      "source": "tools.kaggle_cli.run_kaggle('competitions', 'topics', 'list', 'kaggriculture', '--sort-by', 'recent', '--page', '2', '--format', 'json')",
+      "kind": "kaggle_forum_cli_capture",
+      "returncode": 0,
+      "raw_sha256": "7a5f108c00264b9e9f4a1538d5054961622fc7f036cfab0e0bab5ac0bb123849",
+      "raw_path": ".research/insight-forum-20260921/topics-recent-page-2.json",
+      "stderr": "",
+      "cli_trailer": "Next Page Token = 3"
+    }
+  ],
+  "evidence_groups": [
+    {
+      "topic_id": 741743,
+      "title": "Finally reached the silver medal zone with Reinforcement Learning",
+      "author_display_name": "Snorlax",
+      "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743",
+      "messages": [
+        {
+          "message_id": 3525188,
+          "author_display_name": "Snorlax",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-17T04:44:42.100000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743#3525188",
+          "captured_at": "2026-09-21T01:42:51.390999+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741743-show.json",
+          "excerpts": [
+            "After a lot of experiments, failed runs, weird policies, and watching my agent make decisions that no human would ever make\u2026 It finally reached the silver medal zone \ud83c\udf89 Built mainly with reinforcement learning, which made the whole journey much more painful \u2014 and much more fun. Still plenty of room to improve. Let\u2019s see if the agent can climb a little higher before the end. Back to training. :)"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3525222,
+          "author_display_name": "Snorlax",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-17T07:22:13.883000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743#3525222",
+          "captured_at": "2026-09-21T01:42:51.390999+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741743-show.json",
+          "excerpts": [
+            "I used behavior cloning for warm-up, then switched to RL training."
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3525256,
+          "author_display_name": "Ankith Savio",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-17T09:05:41.420000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743#3525256",
+          "captured_at": "2026-09-21T01:42:51.390999+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741743-show.json",
+          "excerpts": [
+            "How many steps did it take to achieve this?"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3525291,
+          "author_display_name": "Snorlax",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-17T12:19:16.073000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743#3525291",
+          "captured_at": "2026-09-21T01:42:51.390999+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741743-show.json",
+          "excerpts": [
+            "Roughly 300k games in total. I\u2019ll keep the exact step count private for now :)"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3525290,
+          "author_display_name": "Vishal Kishore",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-17T12:00:12.113000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743#3525290",
+          "captured_at": "2026-09-21T01:42:51.390999+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741743-show.json",
+          "excerpts": [
+            "I have a doubt are you using RL for macro (policies) or micro (turn based) level decisions ?"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3525293,
+          "author_display_name": "Snorlax",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-17T12:19:44.633000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743#3525293",
+          "captured_at": "2026-09-21T01:42:51.390999+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741743-show.json",
+          "excerpts": [
+            "Macro level"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3525572,
+          "author_display_name": "Syed Asad Ali",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-18T07:57:45.927000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743#3525572",
+          "captured_at": "2026-09-21T01:42:51.390999+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741743-show.json",
+          "excerpts": [
+            "@pku1400010735 Congratulations on reaching Silver via the RL route. This is no small feat! Could you please clarify a few details regarding your approach? What are the macro actions, how frequently are they chosen, and what supplied the BC demonstrations?"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3525833,
+          "author_display_name": "Snorlax",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-19T05:49:48.610000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743#3525833",
+          "captured_at": "2026-09-21T01:42:51.390999+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741743-show.json",
+          "excerpts": [
+            "Thanks! For the BC data, you can use the official collection of top-match replays, or build a local pipeline to collect replays from top teams yourself."
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3525780,
+          "author_display_name": "OmerZalman",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-18T23:10:11.813000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743#3525780",
+          "captured_at": "2026-09-21T01:42:51.390999+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741743-show.json",
+          "excerpts": [
+            "did you use native RL or a more specific version?"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3525832,
+          "author_display_name": "Snorlax",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-19T05:48:35.523000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743#3525832",
+          "captured_at": "2026-09-21T01:42:51.390999+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741743-show.json",
+          "excerpts": [
+            "I used PPO"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3526017,
+          "author_display_name": "Alex Paul",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-19T22:13:35.863000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743#3526017",
+          "captured_at": "2026-09-21T01:42:51.390999+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741743-show.json",
+          "excerpts": [
+            "congrats on the silver btw. trying the BC warmup then PPO route myself at the macro level. curious about the data side since you mentioned the official top match replays: did you clone only the winner seat actions or both seats? and did you filter games by bank or opponent rating at all? also how did you decide a checkpoint was good enough to submit, replaying against recorded games or just live ladder reads?"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3526105,
+          "author_display_name": "Snorlax",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-20T10:48:28.523000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743#3526105",
+          "captured_at": "2026-09-21T01:42:51.390999+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741743-show.json",
+          "excerpts": [
+            "Thanks! I don\u2019t think the exact BC warm-up setup is the key part \u2014 roughly speaking, higher-scoring players are more valuable demonstrations. For checkpoint selection, I built a small local leaderboard for evaluation and occasionally submit checkpoints to the real Kaggle ladder to validate it. The hard part is that Kaggle feedback is quite slow, so deciding which agent to trust for the final submission still takes some careful judgment."
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3526101,
+          "author_display_name": "9Hash",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-20T10:43:41.690000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743#3526101",
+          "captured_at": "2026-09-21T01:42:51.390999+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741743-show.json",
+          "excerpts": [
+            "I did improved with rl, but eventually down the line, some aspects are collapsing completely. Are you training on bank improvement objective or solely improving the win ratio?"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3526108,
+          "author_display_name": "Snorlax",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-20T10:52:22.300000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741743#3526108",
+          "captured_at": "2026-09-21T01:42:51.390999+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741743', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "64c88de0b7b80a99f986d7ed8bae31b98eab58c1f8650ca5ce7d0dfbc58c06b1",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741743-show.json",
+          "excerpts": [
+            "I found the bank difference to be a informative reward early in training, then later added the final win/loss outcome as well. I also use a few auxiliary rewards to make learning and convergence more stable."
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        }
+      ]
+    },
+    {
+      "topic_id": 738619,
+      "title": "Learnings from PPO to 80k terminal cash",
+      "author_display_name": "Mark Schatza",
+      "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/738619",
+      "messages": [
+        {
+          "message_id": 3519079,
+          "author_display_name": "Mark Schatza",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-01T02:53:34.657000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/738619#3519079",
+          "captured_at": "2026-09-21T01:42:51.872094+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '738619', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "25afc5a89f727ff7c22984e44ce5948378bec4f5049380905ee61367c0d8ddd0",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-738619-show.json",
+          "excerpts": [
+            "I enabled the full action space to the policy. Only masking illegal moves and limiting to 16 hands hired at a time.",
+            "Classic PPO. Nothing too crazy here.",
+            "50% self play/25% active opponent/ 25% bank opponents.",
+            "Finally last piece was to add a absolute scaling from 50k up to 120k final cash reward because it got stuck trying to game the market against itself rather than improve."
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3526020,
+          "author_display_name": "Alex Paul",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-19T22:18:00.570000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/738619#3526020",
+          "captured_at": "2026-09-21T01:42:51.872094+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '738619', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "25afc5a89f727ff7c22984e44ce5948378bec4f5049380905ee61367c0d8ddd0",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-738619-show.json",
+          "excerpts": [
+            "about the hybrid idea you ended on: if the executor handles the micro perfectly, what does the RL part actually output in your picture? choosing between whole plans, or more like setting parameters and targets the executor reads each turn? feels like the action space design is the make or break there and I am stuck on it too."
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3526157,
+          "author_display_name": "Mark Schatza",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-20T14:38:50.133000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/738619#3526157",
+          "captured_at": "2026-09-21T01:42:51.872094+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '738619', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "25afc5a89f727ff7c22984e44ce5948378bec4f5049380905ee61367c0d8ddd0",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-738619-show.json",
+          "excerpts": [
+            "I had decent luck with a 5 turn look ahead where the policy chose the \u201cintent\u201d for each plot of land. Eg, wheat and then a Boolean for boost and harvest. The 5 turns game my executor time to figure out how to do it with all the other needs of the farm. Then from there the policy also handled all purchases and sales (but executor would buy things if needed such as wheat and fertilizer or seeds). That was promising and then plateaued at 80k again\u2026 Then I tried a market and high level policy. Essentially borrowing the different rollouts of shop router and market smart public code. So at each decision point the policy would choose which high level plan to do and then once again controlled the buying and selling for the market. Looked very promising but once again plateaued at exactly 80k terminal cash\u2026 I\u2019m not sure if I\u2019m have one fundamental bug orneed to do some hyper parameter tuning to break this ceiling!!"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        }
+      ]
+    },
+    {
+      "topic_id": 741797,
+      "title": "Has anyone tried shared action heads or autoregressive decoding for BC to RL?",
+      "author_display_name": "Young Uk Song",
+      "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741797",
+      "messages": [
+        {
+          "message_id": 3525327,
+          "author_display_name": "Young Uk Song",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-17T14:21:40.953000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741797#3525327",
+          "captured_at": "2026-09-21T01:44:40.613624+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741797', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "dbedfb2a0b50bbceb753043fe4185761662e77d2237e0d5ccb348ab43ef30f58",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741797-show.json",
+          "excerpts": [
+            "Hi all, Thanks to everyone sharing their RL experiments here, the discussions have been useful to follow. We're experimenting with a neural policy for the full game, starting from behavior cloning and then potentially fine-tuning with RL. The action space is fairly large and factorized into multiple categorical decisions. Offline imitation metrics can look quite good, while closed-loop performance is still much less stable than the demonstrations, so I'm curious whether anyone has experimented with: shared weights across similar unit/action heads, or per-unit heads on top of a spatial/unit encoder, instead of fully independent heads autoregressive decoding for sequential market actions, where later decisions condition on actions already selected that turn stabilizing the BC to PPO transition, for example KL to the cloned policy, critic pretraining/warm-up, lower policy learning rates, or other approaches I'd be especially interested in negative results too, things that sounded promising but did not improve closed-loop play. Happy to compare more detailed notes after the competition. Good luck in the final stretch!"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        }
+      ]
+    },
+    {
+      "topic_id": 742246,
+      "title": "Neurosymbolic RL for Kaggriculture: what actually moved the needle",
+      "author_display_name": "xaxipiruli",
+      "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/742246",
+      "messages": [
+        {
+          "message_id": 3526307,
+          "author_display_name": "xaxipiruli",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-20T23:51:43.317000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/742246#3526307",
+          "captured_at": "2026-09-21T01:42:51.165435+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '742246', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "f82c9ab2b11093b27d35982174b00f1cfb712579bc1e2d67684f040a487f78c3",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-742246-show.json",
+          "excerpts": [
+            "The network decides strategy; exact arithmetic handles mechanics.",
+            "Neural: a daily macro vector (how much of each thing), and a per-tile head emitting a value plus one logit per legal verb.",
+            "Agreement-with-expert measures the wrong thing",
+            "Dimensions that cannot change the action must contribute exactly zero",
+            "The frozen opponent was making $2,588",
+            "Keep a fixed external opponent entirely out of the training loop",
+            "my \"validated\" league opponent was silently crippled by a global mode flag that the training loop had set",
+            "Log the thing that would explain a failure, not just the thing that is the failure."
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        }
+      ]
+    },
+    {
+      "topic_id": 741730,
+      "title": "RL Progress update : self play",
+      "author_display_name": "KKY",
+      "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741730",
+      "messages": [
+        {
+          "message_id": 3525156,
+          "author_display_name": "KKY",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-17T01:44:18.377000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741730#3525156",
+          "captured_at": "2026-09-21T01:42:51.627089+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741730', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "b7a3ccd1c0b897d9b5db633822b7b9d62544c1a163d0579d24a0a7890c0fa3c7",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741730-show.json",
+          "excerpts": [
+            "I resume thed ckpt from previous experiments (a stastic week opponent) and started training it with self-play. exp4 => SGD optimizer => crashed exp2 => exp3 => Adam optimizer (resume the optimizer state) works exp5 (plan) : dynamic opponents pool but exp3 isn't able to beat strong opensource oppenents."
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3525157,
+          "author_display_name": "Mahog",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-17T01:51:43.040000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741730#3525157",
+          "captured_at": "2026-09-21T01:42:51.627089+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741730', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "b7a3ccd1c0b897d9b5db633822b7b9d62544c1a163d0579d24a0a7890c0fa3c7",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741730-show.json",
+          "excerpts": [
+            "Nice work! The most I can achieve with self-play is around 35k money before it plateaus, but that is by training from scratch. I'm testing training with a static opponent but it keeps regressing to 3k money/0 produced sales :V"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3526032,
+          "author_display_name": "Mahog",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-20T01:39:14.037000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741730#3526032",
+          "captured_at": "2026-09-21T01:42:51.627089+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741730', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "b7a3ccd1c0b897d9b5db633822b7b9d62544c1a163d0579d24a0a7890c0fa3c7",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741730-show.json",
+          "excerpts": [
+            "My model has finally learned to use animals, but it doesn't seem to like crops anymore :V"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        },
+        {
+          "message_id": 3526045,
+          "author_display_name": "Gerardo Del Toro",
+          "author_username": null,
+          "author_username_status": "NOT_EXPOSED_BY_CAPTURE",
+          "posted_at_raw": "2026-09-20T03:24:07.993000",
+          "posted_at_timezone_status": "NO_TIMEZONE_SUFFIX_IN_CLI_RESPONSE",
+          "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/741730#3526045",
+          "captured_at": "2026-09-21T01:42:51.627089+00:00",
+          "source": "tools.kaggle_cli.run_kaggle('competitions', 'topic-messages', 'kaggriculture', '741730', '--sort-by', 'old', '--page-size', '-1', '--format', 'json')",
+          "kind": "forum_author_claim_unverified",
+          "raw_sha256": "b7a3ccd1c0b897d9b5db633822b7b9d62544c1a163d0579d24a0a7890c0fa3c7",
+          "identity_capture_ref": ".research/insight-forum-20260921/topic-741730-show.json",
+          "excerpts": [
+            "HAHA, Had the same issue. My model gets to learn first crops, then crops + fertilizers, then first melon with fertilizers, end of game strawberries. And some other param config gets it to learn only cows with buying wheat!"
+          ],
+          "excerpt_scope": "Whitespace-normalized plain text; full HTML response retained only at the raw capture path."
+        }
+      ]
+    }
+  ],
+  "insights": [
+    {
+      "id": "FORUM-01-MACRO-BC-PPO",
+      "claim_status": "AUTHOR_REPORT_NOT_REPRODUCED",
+      "topic_ids": [
+        741743,
+        738619
+      ],
+      "message_ids": [
+        3525222,
+        3525291,
+        3525293,
+        3525832,
+        3525833,
+        3526105,
+        3526108,
+        3526157
+      ],
+      "new_information": "The silver-zone thread now specifies BC warm-up, macro-level PPO, roughly 300k games, local leaderboard checkpoint selection, and bank-difference reward early with final win/loss and auxiliary rewards later. This replaces the earlier second-hand account with directly captured author statements.",
+      "hypothesis": "A policy that learns economically meaningful macro commitments over a reliable executor may be a more suitable unit than the repository's tested atomic worker heads or a three-option final tail selector.",
+      "counterevidence": "Mark Schatza reports that both five-turn tile-intent control and choosing public high-level plans plus market control still plateaued around 80k terminal cash. Macro representation is not sufficient by itself. None of the reported medal positions were checked against an exact submission at capture time.",
+      "missing": [
+        "Exact macro actions and decision cadence",
+        "Executor source and training dataset",
+        "Hardware and measured training throughput",
+        "Reward weights and schedule",
+        "Frozen checkpoints, opponent pool and independent paired results"
+      ],
+      "relation_to_our_failures": "Cards 24-26 tested BC/PPO with a particular atomic executor; card 28 tested a small final-tail library. Neither reproduces the unspecified macro policy described by Snorlax. Their failures cannot close this distinct interface.",
+      "minimum_discriminator_not_executed": "Before training, show that a frozen macro menu and executor can reproduce a competent full-season economic chain on unseen worlds, identify decisions with nonzero feasible advantage, and freeze current V50/V53 controls. Do not launch a 300k-game run from a forum claim."
+    },
+    {
+      "id": "FORUM-02-SEMANTIC-ACTION-CHAINS",
+      "claim_status": "HYPOTHESIS_WITH_MULTIPLE_UNVERIFIED_REPORTS",
+      "topic_ids": [
+        742246,
+        741797,
+        738619
+      ],
+      "message_ids": [
+        3526307,
+        3525327,
+        3526157
+      ],
+      "new_information": "The latest neurosymbolic write-up reports near-perfect BC/DAgger label agreement but nearly zero useful economic play, including PLACE selected without an animal in hand. A separate action-head discussion specifically asks about shared unit heads and autoregressive market decoding because factorized imitation is unstable closed-loop.",
+      "hypothesis": "The missing target may be a feasible multi-step commitment with shared cash/inventory and worker-state dependencies, not a higher marginal action accuracy. Legal action masks alone need not preserve a purchase-carry-place-feed-produce-sell chain.",
+      "counterevidence": "The neurosymbolic author has not supplied the training assets here; the reported DAgger agreement is not independently checked and does not show DAgger generally fails. The action-head thread is an unanswered design question, not an improvement result. Five-turn intents also plateaued in another author's setup.",
+      "relation_to_our_failures": "Card 24's high work agreement with very low terminal cash and card 27's poor teacher labelability on student-induced states are consistent with a semantic or distribution mismatch. The reports do not identify which defect caused our losses.",
+      "minimum_discriminator_not_executed": "Inspect the earliest divergence that prevents a complete economic chain, including actual execution, resource prerequisites, task identity and continuation. Compare semantic state/chain completion against aggregate label accuracy before choosing a larger learner."
+    },
+    {
+      "id": "FORUM-03-TRAINING-PROTOCOL-AND-EXTERNAL-ANCHOR",
+      "claim_status": "AUTHOR_REPORT_WITH_LOCAL_PROTOCOL_RELEVANCE",
+      "topic_ids": [
+        742246,
+        741730,
+        738619
+      ],
+      "message_ids": [
+        3526307,
+        3525157,
+        3526032,
+        3526045,
+        3519079
+      ],
+      "new_information": "The latest author reports self-play promotion near 100% win rate while both opponents became weaker than preserving initial cash; an independent strong public opponent exposed collapse. The same write-up reports a global mode flag silently crippling its league opponent and irrelevant Gaussian dimensions saturating PPO importance ratios. Other threads describe regression to initial cash or mutually exclusive crop/animal economies.",
+      "hypothesis": "A failed training run must first be classified by actual opponent execution and policy-gradient semantics; league-relative reward alone can hide an inert policy or protocol corruption.",
+      "counterevidence": "The forum's Gaussian-ratio bug does not automatically apply to our categorical policy. Its statement that identical policies must tie exactly is not a universal engine invariant because seats and ordering can differ. Reported throughput units and exact-clone claims need independent parity tests.",
+      "relation_to_our_failures": "The repository has already disclosed a missing WorkerState import in the bc_mirror training path for cards 25/26. Independent candidate evaluation remains negative, but this makes training-opponent execution an unresolved causal confound, not evidence that PPO was fully tested under the registered mixture.",
+      "minimum_discriminator_not_executed": "Verify selected and actual opponent identities, per-step status/exception counts, meaningful actions and end-of-game production; retain a frozen strong external control excluded from training. For any rerun, validate masks/log-prob accounting and return scaling on the actual implemented policy, not borrowed forum architecture."
+    }
+  ]
+}

@@ -2,13 +2,56 @@
 
 本文记录公开实现的结构级审计和本地代码卫生边界。公开分数只作为带时间的外部观察，不作为机制证明或生产授权。
 
+> **Owner**：开源证据维护者。本文维护来源比较、方法证据边界和历史审计导航；当前候选、优先级、线上槽位与缺口由 [RESEARCH.md](RESEARCH.md) 唯一维护。新来源/版本进入时更新结构化账本；只有新增稳定区别或更正误判才扩充正文。完成实验进入 [开源路线历史](EXPERIMENT_HISTORY.md#route-oss)，不在本文再追加第二套实验流水账。终评后冻结。
+
+## 阅读导航与证据层级
+
+| 要回答的问题 | 入口 |
+|---|---|
+| 来源、代码 DAG、动作载荷与行为家族 | 下方留存规则；`oss-mechanism-inventory.json`、`oss-families.json` 和各次 capture 清单 |
+| 学习/RL 方法究竟被证明到哪一步 | 下方方法证据表；[MODELING.md](MODELING.md) |
+| 旧公开实现的结构差异 | [历史源码审计](#historical-source-audits)，按捕获日期与 owner/slug 检索 |
+| 当前强包、考官与后续研究卡 | [RESEARCH.md](RESEARCH.md)、[STRATEGY.md](STRATEGY.md)；不得直接沿用历史候选顺序 |
+| 已做对打与研究决定 | [EXPERIMENT_HISTORY.md](EXPERIMENT_HISTORY.md#route-oss)，由对应结果 JSON 核验 |
+
+| 证据 | 可以证明 | 不能单独证明 |
+|---|---|---|
+| 标题、讨论或作者自述 RL/BC/PPO | 存在一种方法主张 | 实际训练流程、训练收益、榜单上该方法的占比 |
+| 提交代码含权重、forward、mask、树或路由表 | 固定部署表示和可见动作逻辑 | 权重/磁带由何种算法生成、隐藏训练数据与对手池 |
+| 可核验训练源码、配置、数据和产物 | 可重建的训练机制和产物关系 | 泛化收益或相对当前在槽包的胜率 |
+| 独立闭环与消融 | 冻结实现、样本与对手上的包级/干预效果 | 所有 TOP 选手的方法或整个算法家族上限 |
+
+已有资料足以将策略学习列为正式研究路线，尚不足以统计断言“TOP 选手大多使用 RL”。
+未公开生成流程的磁带记为 `GENERATION_METHOD_UNKNOWN`；不能由运行时无 RL 关键词推断训练时未用 RL。
+BC/PPO 烧录网络、GBDT/route selector、条件磁带与局部规划应分别记录部署形态和训练来源，不能互相替代。
+
+### 可迁移方法与反例
+
+本轮来源固定在 [OSS 证据](../replay_catalog/references/insight-oss-2026-09-21.json)
+（捕获 2026-09-21 01:41–02:00 UTC）和[论坛证据](../replay_catalog/references/insight-forum-2026-09-21.json)
+（捕获 2026-09-21 01:41–01:45 UTC）。当前优先级只查 `RESEARCH.md`；以下比较接口，不声称收益。
+
+| 来源 | 静态实现 / 直接自述 | 可迁移点与不能照搬之处 |
+|---|---|---|
+| Nathan Jacob Pipe16 | 临时小麦从种植、浇水、收割到恢复牧场；只卖实际入库量 | 完整有限生产链比孤立动作旋钮更有意义；规模有限，线上 assertions 需处理 |
+| EcoBot v7 数据集 | 原子任务束、取货/回仓完整路径成本、跨工人仓库预占和用工覆盖搜索 | 可参考任务接口；队列未逐步确认成功，贪心覆盖随工人数单调也未获证明 |
+| `rafifariqrabbani/kaggriculture-greedy-optimizer-staged-frozen-rl` | 真实 REINFORCE/PPO 训练代码，持续日级经济选择及阶段冻结 | 可研究信用时域；其净资产判胜、仅对前阶段训练和非本仓精确引擎 pin 均不能照搬 |
+| 论坛 741743 / Snorlax | 本人明确 BC warm-up、Macro level、PPO 和分阶段奖励 | 方法自述已补实；宏动作、频率、执行器、代码与独立强度仍缺，不证明 TOP 多数用 RL |
+| 论坛 742246 / xaxipiruli | 高 BC/DAgger 拟合仍破坏动物任务链；全局 flag 误伤训练对手 | 提醒任务完成与独立对手验收；无复现资产，不能据此否定整个 DAgger/PPO |
+
+去重：本次 Pipe16 与 `tetsutani/demand-preserving-turn-sale-timing`、Metav4 v13 与
+`anhadmahajan06/kaggriculture-autonomous-ai-farming-agent` 分别具有相同解码主源码哈希；标题不形成独立方法证据。
+V53 新捕获与本地冻结源码相同，已包含 V219/V233、CARROT2、PREDICT；这些不是待补的新能力。
+共享 `_R108_DATA` 只证明该载荷组件关系，不证明完整策略行为等价。每个 source 的 ID、未知 version 与哈希见清单。
+
 ## 留存与更新规则
 
 应当拉取代码，但采用分层留存：
 
-1. **临时副本**：用 `kaggle kernels pull <owner>/<slug> -p .research/open_source/<slug> -m` 获取源码和元数据，只用于静态审计；目录保持 ignored，不进入 submission package。
-2. **长期证据**：提交 notebook 的 owner、slug、精确拉取命令、`captured_at`、页面更新时间、版本/commit（若有）、源码包 SHA-256 和审计结论。不把没有明确许可证的第三方代码复制进生产源码。
-3. **可移植实现**：只有经过本地重写、许可证确认、disjoint seed 验证和研究卡门禁后，才进入 `src/agent`；移植代码必须保留来源注释和与原实现的差异说明。
+1. **临时副本**：经 `tools/kaggle_cli.py` 封装调用 `kaggle kernels pull <owner>/<slug> -p .research/open_source/<slug> -m` 获取源码和元数据；目录保持 ignored，采集不等于执行或部署授权。
+2. **长期证据**：记录 owner、slug、kernel/version ID（未知则显式缺失）、`captured_at`、精确 `source`、`kind`、页面更新时间、源码 SHA-256、规范化动作载荷哈希和审计状态。缺 `captured_at/source/kind` 的外部记录不可引用；本地登记时间不得冒充原始抓取时间。
+3. **血缘**：代码父节点/派生、共享载荷、行为相似分开建边。共享 `actions.json` 不证明 wrapper 相同；单个 probe 相同不升级为 `CLONE_OF`。解析失败保留原始字节与失败状态，不补造版本。
+4. **可部署实现**：整包隔离复现、修复来源代码、本地机制移植分别登记。实际入口与依赖按候选包核验，不一概写成进入 legacy `src/agent`；生产消费仍须满足来源、研究卡和发布合同。
 
 外部页面会变化，因此每次复查都新建一条带时间的记录，不覆盖旧结论。页面分数只记录为当时快照；结构结论只有在源码再次拉取、哈希变化检查和本地复现实验后才能升级。每次新 notebook 出现、源码 hash 改变、赛事引擎 pin 改变或当前研究卡切换时更新本文；单纯分数波动不触发生产改动。
 
@@ -20,10 +63,12 @@
 
 规则：
 
-- “有没有新代码”必须先保存或引用完整目录快照。当前工具入口为
+- “有没有新代码”必须先保存或引用带覆盖范围的目录快照。当前工具入口为
   `python tools/audit_open_source.py --discover`，它用 Kaggle CLI
   `kernels list --competition kaggriculture --sort-by dateRun --page-size 1000 --csv`
   并强制 UTF-8 输出，避免 Windows 控制台编码截断。
+  单次 `page-size=1000` 不构成已遍历全库的证明；须记录返回条数、过滤条件、分页/截断状态与失败。
+  未证明分页完成时只能称“本次返回范围”，不能称全量。
 - `audit_open_source.py` 的内置 `SOURCES` 只是默认种子列表，不是 allowlist。
   显式 `--source owner/slug` 可拉取新公开 kernel；不能因为来源不在旧列表中就跳过。
 - 若只检查了前 N 行、某个排序、某个作者、或失败的编码输出，结论只能写作“局部快照未见”，
@@ -65,15 +110,19 @@ notebook 本体 `no_agent_extracted`、或缺少可上传入口，仍可能证�
 `--diff <from_node> <to_node>` 输出版本新增/删除/修改机制，
 `--stitch-queue` 只列出达到缝合最低门槛的机制。
 
-当前建议留存的首批来源是：`destbreso/97-predictable-extracting-decision-trees`、`paiky1995/inside-the-kaggriculture-market-machine`、`thomastschinkel/kaggriculture-public-state-router-74-5-win-rate`、`flexonafft/kaggriculture-adaptive-farm-intelligence` 和 `prvsiyan/where-the-wheat-remembers-tomorrow-kaggriculture`。Apex 已完成一次源码留存与结构审计；其余来源在网络可用时按同一规则拉取。
+2026-09-06 的首批候选为 `destbreso/97-predictable-extracting-decision-trees`、`paiky1995/inside-the-kaggriculture-market-machine`、`thomastschinkel/kaggriculture-public-state-router-74-5-win-rate`、`flexonafft/kaggriculture-adaptive-farm-intelligence` 和 `prvsiyan/where-the-wheat-remembers-tomorrow-kaggriculture`。下文保留当次获取与后续更正过程，不再代表待办队列。
 
 2026-09-06 批量审计结果保存在 ignored manifest `.research/open_source/manifest.json`：Adaptive Farm、Apex、800 paired 成功并记录文件 SHA-256；Decision Trees、Market Machine、Public State Router、Wheat 拉取因 Kaggle API 连接重置失败，manifest 保留了错误和时间戳，不能视为已审计源码。
 
-## 当前结论
+<a id="historical-source-audits"></a>
+
+## 历史源码审计
+
+本节及后续带日期的审计均限定于各自捕获。原文“当前”“下一步”“未上传”只描述当时状态，不继承为现行计划、考官或槽位。旧排名/对手窗口按 REPLAY_GOVERNANCE 标记过期；静态源码事实仍限定在所列哈希。缺完整 provenance 的早期文字只作检索线索，不作为可引用结论。
 
 ### 2026-09-06 手动下载补充审计
 
-本地登记时间 `2026-09-06T07:43:01Z`（不是浏览器下载时间）。用户提供此前失败的四个原始 notebook，并补充同作者的 `destbreso/x-ray-your-agent`。五份文件均可解析为 nbformat 4，原始字节保留在 ignored `.research/open_source/<owner>__<slug>/`；静态代码单元提取到其下 `extracted/<notebook-sha256>/cells.txt`。未执行第三方 notebook、安装依赖或运行其评估。以下 owner/slug 来自用户给定页面和文件名映射，页面版本、更新时间与完整许可证仍待页面核验；papermill 的运行时间不能代替页面更新时间。
+本地登记时间 `2026-09-06T07:43:01Z`（不是浏览器下载时间）。用户提供此前失败的四个原始 notebook，并补充同作者的 `destbreso/x-ray-your-agent`。五份文件均可解析为 nbformat 4，原始字节保留在 ignored `.research/open_source/<owner>__<slug>/`；静态代码单元提取到其下 `extracted/<notebook-sha256>/cells.txt`。未执行第三方 notebook、安装依赖或运行其评估。以下 owner/slug 来自用户给定页面和文件名映射，页面版本与更新时间仍待页面核验；papermill 的运行时间不能代替页面更新时间。
 
 | 来源（Kaggle owner/slug） | 原始 ipynb SHA-256 |
 |---|---|
@@ -95,8 +144,6 @@ notebook 本体 `no_agent_extracted`、或缺少可上传入口，仍可能证�
 
 同次静态复核：Adaptive Farm 也采用 C++ tape、step 360 路由和 72-turn budget guard，与 Apex 属同类结构，不能按标题算作独立自适应算法证据。800 paired 文本报告市场预测更准但替换路由后结果下降；完整 runner、市场模型和逐局结果在附属 dataset，当前 notebook 不足以复现。它支持将“价格拟合准确度”和“闭环晋级”分开验收，不能证明市场路线整体无效。
 
-许可证结论：Apex/Adaptive 的部分 C++ 单元可见 Apache-2.0 SPDX，800 paired 引用的上游 router 声称 Apache-2.0；这些都不自动覆盖整个 notebook、嵌入轨迹或附属数据。五份手动下载源完整授权未核验，当前只允许静态研究，生产移植仍须逐来源完成许可证与来源审计。
-
 本地实现的主要优势是可验证性：引擎 1.32.7 已 pin，生产是根 `main.py` 的 King 72 步块加市场近邻，`ledger` 统一经济推导仍服务 legacy Hungarian，回放 catalog 对 raw、哈希和派生指标 fail-closed。Hungarian 路由是 `legacy_main.py` 入口，不是默认提交包。本地提取物可位于 gitignored `.research/open_source/extracted_agents/`；各行是否存在及哈希是否匹配须由货架审计确认。
 
 本地实现的主要短板是 King 不是统一最优规划器；上层决策与开源 notebook 的作者胜率都不能代替 EVAL-01 闭环。大量历史实验模块是有意保留的离线证据，不应仅因文件名含 `e6`、`q56`、`v2` 等标识而删除。
@@ -112,7 +159,7 @@ seed 0 vs PASS 上 G0 与 Tschinkel 相同的货架行（`oss-farming-score` / `
 | `flexonafft/kaggriculture-farm-signal-engine` | `973fa79b75627c964ae3c70469b58218b99b977a49391eeeafecf397dce15ce2` | `none`（四文件包整步回放） |
 | `aurax7/kaggriculture-reactive-router` | `a2a329405ea8d1ae2fd0b5170adc1a6e4e175a0d587a9f9a75630fbe849747e8` | `repair`（工人对齐、除草、提前卖、步 718 清仓） |
 
-两条 notebook 的四条 719 步磁带哈希相同。切点是步 144 纱店是否解锁、步 648 鸡蛋库存是否 ≤ 9888。第一笔 `BUY_LAND` 为第 6 日 6 时、第 150 步；开局步 1 为 5 次雇工 + 牛 2 羊 2，随后买瓜种。这不是 Tschinkel（226/360/433）、不是 King 72 步块（麦 30/25、买地 151）、不是 Apex C++ `tape.inc` 第 360 步决策，也不是 SpaTaro 那种按对局从第 2–4 步就分叉的走路。许可证未核验，禁止生产复制、拼接或上传。匹配该 `family_id` 不等于打赢 Otter 或 SpaTaro。
+两条 notebook 的四条 719 步磁带哈希相同。切点是步 144 纱店是否解锁、步 648 鸡蛋库存是否 ≤ 9888。第一笔 `BUY_LAND` 为第 6 日 6 时、第 150 步；开局步 1 为 5 次雇工 + 牛 2 羊 2，随后买瓜种。这不是 Tschinkel（226/360/433）、不是 King 72 步块（麦 30/25、买地 151）、不是 Apex C++ `tape.inc` 第 360 步决策，也不是 SpaTaro 那种按对局从第 2–4 步就分叉的走路。匹配该 `family_id` 不等于打赢 Otter 或 SpaTaro。
 
 ## 已审计的公开结构
 
@@ -130,15 +177,15 @@ seed 0 vs PASS 上 G0 与 Tschinkel 相同的货架行（`oss-farming-score` / `
 
 不可直接移植部分：C++ ABI、编译期 tape 和外部 runtime 类型不适合直接进入当前 Python submission；固定 tape 也可能把隐藏 seed 和对手变化过拟合，必须先在本地 disjoint seed 上验证。
 
-## 与本地实现的差距矩阵
+## 比较时必须核对的边界
 
-| 维度 | 公开方案常见做法 | 本地现状 | 建议 |
+| 维度 | 可见公开结构 | 本地核对对象 | 证据边界 |
 |---|---|---|---|
-| 宏观决策 | 分段 tape/路线选择 | 生产 shop-router-0909：前两家商店选盘 + 719 步磁带；King 72 步块是冻结对照 | 开源磁带与 overlay 只当假设；自研盘的考官是 Tschinkel 和商店磁带，打赢 King 不够 |
-| 现金流 | segment budget guard | ledger 有推导，King 热路径不读 ledger 文件 | 复用 ledger 建立只读 feasibility guard 仍是 legacy/研究层 |
-| 销售时机 | 训练/规则预测卖出窗口 | King 市场近邻；Hungarian 市场层多为 OFF | 先做 open-loop measurement，禁止直接以 replay 相关性宣称胜率 |
-| 执行与移动 | 固定动作或 BFS/Hungarian | 生产是 shop-router-0909 磁带加修补；Hungarian + safety 是 legacy | 不得把 Hungarian 测试冒充生产 canary |
-| 评估 | 大量 paired games | 逐局 W/D/L + seed 聚类 Wilson；历史 verdict 按当时口径 | 保留 fail-closed 审计和最新两版治理 |
+| 宏观决策 | 磁带、路线选择、状态函数或固定网络 | 分别核对根 production、候选包和在槽控制 | 旧 King/Tschinkel 只是可用历史对照，当前晋级控制须重新冻结 |
+| 现金流 | segment guard、动态补给或 learned consumer | 实际热路径及 ledger/配置依赖 | 文件存在不等于被当前入口消费 |
+| 销售时机 | 规则、价值预测或有限计划 | 实际成交及双方终局结果 | 不从 replay 相关性或策略命名推断训练方法/胜率 |
+| 执行与移动 | 固定动作、修补、任务执行器 | 源码身份、状态语义及部署时延 | legacy 单测不能冒充另一份隔离包的 canary |
+| 评估 | 作者报告或本仓独立实验 | 逐局 W/D/L、seed 聚类、独立对手 | 大量局数不自动解决同族重复、饱和和选择偏差 |
 
 ## 代码卫生边界
 
@@ -148,7 +195,7 @@ seed 0 vs PASS 上 G0 与 Tschinkel 相同的货架行（`oss-farming-score` / `
 
 ## 下一步研究接口
 
-当前主方向是自研离线动作表。`CARD-OFFLINE-TAPE-FACTORY` Stage 0 已 `DECIDED_ACCEPT_FOUNDATION`（录回放管道），不是再给 Hungarian 加日级 intent。公开 notebook 共用 13 盘库，但同盘库不是同策略：有的只有查表加修补，有的在热路径上另开经济 overlay 或终局搜索。没有找到能重建整季盘库的完整搜索流程。下文热门本是假设来源，不授权拷贝或上传。Stage 0 过门不授权把公开盘当训练集，也不授权 Stage 1 beam。
+研究入口由当前 RESEARCH 卡决定，可能是整包比较、机制移植、计划生成或策略学习。历史 `CARD-OFFLINE-TAPE-FACTORY` Stage 0 只验证录回放管道，不能给后续搜索/训练自动授权。共享盘库不等于同策略；未找到完整生成流程只能记为未知。下文热门本仍是假设来源，数据能否进入训练须由来源、数据划分和当前卡分别决定。
 
 ### 2026-09-09 公开 notebook 快照指针
 
@@ -157,7 +204,7 @@ seed 0 vs PASS 上 G0 与 Tschinkel 相同的货架行（`oss-farming-score` / `
 可加载提取物进 `replay_catalog/opponent_shelf.json` 的 `research_untracked` 行，
 不把作者本地胜率写成机制证明。克隆折叠：Shop Router 0909 / 0908 / Seven-Turn /
 Farming Score `1dc166ae` / Ahmed v27 近克隆各一条 canonical。C++ tape（Apex /
-Adaptive Farm）与分析本不是 IsolatedFileAgent。许可证仍为 `UNVERIFIED`。
+Adaptive Farm）与分析本不是 IsolatedFileAgent。
 
 ### 2026-09-10 oss-families 指针
 
@@ -167,16 +214,16 @@ G0 与 Tschinkel 相同的行不得当独立族外对照。
 
 ### 2026-09-10 热门本静态审计（追加，不覆盖上文）
 
-拉取命令 `kaggle kernels pull <owner>/<slug> -p .research/open_source/pulls_20260910T153000Z/<owner>__<slug> -m`，`captured_at` **2026-09-10T15:30:00Z**。清单 `kaggle kernels list --competition kaggriculture --sort-by dateRun --page-size 50` 写入 ignored `.research/open_source/kernel_list_20260910.csv`（不是全库）。页面许可证当场核验；kernel-metadata.json 没有 `license_name` 字段。未执行第三方 notebook 单元。禁止把 notebook Best Score 写成当前线上实力。
+拉取命令 `kaggle kernels pull <owner>/<slug> -p .research/open_source/pulls_20260910T153000Z/<owner>__<slug> -m`，`captured_at` **2026-09-10T15:30:00Z**。清单 `kaggle kernels list --competition kaggriculture --sort-by dateRun --page-size 50` 写入 ignored `.research/open_source/kernel_list_20260910.csv`（不是全库）。未执行第三方 notebook 单元。禁止把 notebook Best Score 写成当前线上实力。
 
 人点名的四份：
 
-| 来源 | 页面许可证（检查时刻） | 可执行物（2026-09-11 源码核验） | 与生产 0909 |
+| 来源 | 页面分数（检查时刻） | 可执行物（2026-09-11 源码核验） | 与生产 0909 |
 |---|---|---|---|
-| `leoprovorov/kaggricult-man-reverse-engineering-top-agents` | Apache 2.0（2026-09-10T15:40Z）；Best Score **2605.5** V1 | 冻结 Seven-Turn 底盘；最终入口 `sale_mode="adaptive_lead_two"` **且** `crop_guard=True`（低价暂缓销售、有限草莓换番茄）。分析图不是提交热路径 | 同 13 盘叙事，不是 0909 逐字节。页面 Apache 仍须正式许可证审查才可隔离拷贝 |
-| `guruprasaathas111/kaggriculture-structured-economic-policy-v2` | Apache 2.0（约 15:45Z）；Public **1383.3**，Best **2712.8** V3 | **不是无损包装。** 文件头仍写 prvsiyan lossless，热路径在 0909 磁带之上启用补饲料、劳动调度、番茄投资、牛羊替换。长文公式仍不是可执行策略 | 货架仍把该 slug 标成 0909 别名，该别名过时。禁止当 0909 马甲对照 |
-| `tetsutani/market-smart-farming-kaggriculture` | Apache 2.0（约 15:38Z）；Best Score **2698.4** V6 | 同一 13 盘库 **加上在线终局搜索**：步 712 规划剩余 7 步，候选模拟上限 256；基线模拟另计。上限不是已证明的 1s 预算 | 货架 `oss-tetsutani-market-smart` 已有 2026-09-09 提取物。磁带文件哈希 `17d503f2…` 与 Reyhan 解开后的 `actions.json` 相同 |
-| `reyhanksatria/kaggriculture-dynamic-route-agent` | Apache 2.0（约 15:46Z）；Public/Best **2501.3** V2 | Base85 解开后 13×719 磁带；`json.loads` 与生产 0909 `actions.json` 相等；`main.py` 另有除草顺延、提前卖、仓容阀 | 同盘库的薄修补。这是四份里最接近「查表加胶水」的 |
+| `leoprovorov/kaggricult-man-reverse-engineering-top-agents` | 2026-09-10T15:40Z：Best Score **2605.5** V1 | 冻结 Seven-Turn 底盘；最终入口 `sale_mode="adaptive_lead_two"` **且** `crop_guard=True`（低价暂缓销售、有限草莓换番茄）。分析图不是提交热路径 | 同 13 盘叙事，不是 0909 逐字节 |
+| `guruprasaathas111/kaggriculture-structured-economic-policy-v2` | 约 15:45Z：Public **1383.3**，Best **2712.8** V3 | **不是无损包装。** 文件头仍写 prvsiyan lossless，热路径在 0909 磁带之上启用补饲料、劳动调度、番茄投资、牛羊替换。长文公式仍不是可执行策略 | 货架仍把该 slug 标成 0909 别名，该别名过时。禁止当 0909 马甲对照 |
+| `tetsutani/market-smart-farming-kaggriculture` | 约 15:38Z：Best Score **2698.4** V6 | 同一 13 盘库 **加上在线终局搜索**：步 712 规划剩余 7 步，候选模拟上限 256；基线模拟另计。上限不是已证明的 1s 预算 | 货架 `oss-tetsutani-market-smart` 已有 2026-09-09 提取物。磁带文件哈希 `17d503f2…` 与 Reyhan 解开后的 `actions.json` 相同 |
+| `reyhanksatria/kaggriculture-dynamic-route-agent` | 约 15:46Z：Public/Best **2501.3** V2 | Base85 解开后 13×719 磁带；`json.loads` 与生产 0909 `actions.json` 相等；`main.py` 另有除草顺延、提前卖、仓容阀 | 同盘库的薄修补。这是四份里最接近「查表加胶水」的 |
 
 ### 2026-09-15 Thomas Tschinkel 当前私有包回放诊断
 
@@ -257,7 +304,7 @@ raw replay 只保存在 ignored `replay/reference/tschinkel-current/episodes/`�
 | `starkhushi/kaggriculture-6-engine-traps-each-one-measured` | 引擎陷阱 | 不当成员 |
 | `az05192000gmailcom/kaggriculture-from-orders-to-actual-trades` | 订单≠成交 | 映射 ledger |
 | `adilshamim8/kaggriculture-101` | 教程 | 不当成员 |
-| `yhay81/shop-router-0909` | 生产底盘 | 本次拉取 notebook 哈希与许可证审查相同 `a36029e34448…` |
+| `yhay81/shop-router-0909` | 生产底盘 | 本次拉取 notebook 哈希相同 `a36029e34448…` |
 | `yhay81/shop-router-0908` / `navazshfathi/shop-router-0908` / `nusrati/2715-6` | 0908 马甲 | 货架 0908 行；不是 13 盘家族 |
 | `aurax7/kaggriculture-reactive-router` | 4 盘 shopforge overlay | 已在 `tape-shopforge-yarn144-egg648` |
 | `aurax7/kaggriculture-shop-router-reactive-v2` | 0909 马甲 | 货架 0909 `aliases` |
@@ -275,7 +322,7 @@ raw replay 只保存在 ignored `replay/reference/tschinkel-current/episodes/`�
 | `salemali7/kaggriculture-2900` | HarvestForge-X | 从三条公开轨迹多数表决；目标 8 牛 4 羊，与 0909 开局不同；本地自称 60/60，未当机制证明、未并进 13 盘 |
 | `muelsyse111/kaggriculture-exp20260908-01-funding-audit` | 已拒绝的资金触发实验 | 不当生产 |
 
-页面 Apache 2.0 不等于已经通过本仓库的隔离拷贝审查。0909 的 `PASS_FOR_ISOLATED_COPY` 不覆盖 seven-turn、tetsutani 终局搜索、Reyhan overlay、Two Coins、Soil 畜牧层、Economic Policy 经济 overlay。开源 `actions.json` 仍不得当训练集。
+0909 的 `PASS_FOR_ISOLATED_COPY` 不覆盖 seven-turn、tetsutani 终局搜索、Reyhan overlay、Two Coins、Soil 畜牧层、Economic Policy 经济 overlay。开源 `actions.json` 仍不得当训练集。
 
 #### 身份哈希摘要（本批）
 
@@ -321,7 +368,7 @@ Aurax v5 的独立捕获、哈希与 family 去重记录见
 | `alperen5252525/kaggriculture-metacounter-r1` | 分析 | 不当成员 |
 | `nathanjacob/no-cow-left-behind-v40-autopsy-fix` | v40 公开败局法医（日 1 死牛）；分析 | 不当成员 |
 
-本拍静态候选优先级：**Aurax v5** 是当前最值得进入下一张正式研究卡的同源后继，V41 是已有的资金化开局参考；两者的 seed-0 探针都不能替代跨考官闭环。0913 是作者换盘库，不是更强 overlay。V41 已作为隔离包上传为 `56227059`；v5 尚未上传。0909 的 `PASS_FOR_ISOLATED_COPY` 不覆盖 V41、v4、v5、0913。
+本拍曾把 **Aurax v5** 列为后续候选、V41 列为资金化开局参考；这是 2026-09-14 的历史选择，不是当前优先级。两者的 seed-0 探针都不能替代跨考官闭环。0913 是作者换盘库，不是更强 overlay。当时 V41 已作为隔离包上传为 `56227059`，v5 尚未上传。0909 的 `PASS_FOR_ISOLATED_COPY` 不覆盖 V41、v4、v5、0913。
 
 ### 计划库结构审计（2026-09-15 追加，不覆盖上文；本小节已于同日更正）
 

@@ -12,14 +12,15 @@
 
 ```text
 MECH-01 ─┬─ ROUTE-01 ─ ASSIGN-01 ─ SCHED-01 ─┐
-         ├─ ECON-01 ──────────────────────────┤
-         └─ MARKET-01 ─ OPP-01 ───────────────┤
-                                               ├─ VALUE-01 ─ DISTILL-01 ─ POLICY-01
-TAPE-01 ───────────────────────────────────────┤
-EVAL-01 ───────────────────────────────────────┘
+         ├─ LEDGER-FEAS ─ ECON-01 ────────────┼─ offline planning ─┐
+         ├─ MARKET-01 ─ OPP-01 ───────────────┤                    │
+         └─ LEARN-01 ─────────────────────────┼─ learned policy ───┤
+TAPE-01 ──────────────────────────────────────┼─ hybrid policy ────┼─ POLICY-01
+VALUE-01 / DISTILL-01 ─ optional consumers ───┘                    │
+EVAL-01 ─ task checks, closed-loop comparison, promotion ──────────┘
 ```
 
-边表示输入或验收依赖，不表示必须按一个统一运筹模型求解。一个模块 `AC` 只证明它解决了自己的合同；任何生产消费者仍须通过 `EVAL-01` 的闭环配对门禁。
+边表示输入或验收依赖，不表示必须按一个统一运筹模型求解。规划、直接学习和混合策略可以独立比较；`DISTILL-01` 是可选压缩路径，不是 `LEARN-01` 的前置条件。一个模块 `AC` 只证明它解决了自己的合同；任何生产消费者仍须通过 `EVAL-01` 的闭环配对门禁。各接口是否已实现由 `BLUEPRINT.md` 和当前分支代码核对，不从合同存在推断工具可用。
 
 ## 3. 问题合同
 
@@ -66,10 +67,10 @@ EVAL-01 ────────────────────────
 - **方法**：官方引擎回合录制；无状态回放；在命名分叉点做 `unbounded-offline` 引擎 rollout beam。禁止线上搜索、整局 MCTS、在线拟合。
 - **输入/输出**：冻结 agent 路径、seed、seat、对手、engine pin -> 719 条 **submitted** 动作 + 实际 `town.unlocked_shops` + `tape_ood` 分层 + 回放等价证明。搜索阶段另输入一个命名分叉事件与预注册离散 option 集 -> 候选磁带；**production continuation 永远是候选**。
 - **判定（录回放）**：同 seed / seat / 对手下，回放与原局逐步 submitted action JSON 相等、终局现金相等、`DONE/DONE`、0 crash。`plan 0` 不得标 unknown。seed 0 vs PASS 只做身份。
-- **判定（搜索）**：候选必须在引擎上可执行（资金、库存、单位位置、雇工、未完成任务接得上）。搜索目标是己方终局现金。是否采用仍由 `EVAL-01` 逐局现金 W/D/L 决定；本问题不发明 Wilson 阈值。
-- **预算**：教师为 `unbounded-offline`；播放器进入 `POLICY-01` 后必须满足 `online-budget`。墙钟写成「局数 × 已测秒/局 × 分割数」再按约两倍留量。
+- **判定（搜索）**：候选必须在引擎上可执行（资金、库存、单位位置、雇工、未完成任务接得上）。搜索目标由卡片声明，可用己方终局现金作诊断，也可针对冻结对手优化现金差或 W/D/L；不得把单方现金默认等同胜负价值。是否采用仍由 `EVAL-01` 决定；本问题不发明 Wilson 阈值。
+- **预算**：教师为 `unbounded-offline`，意为不受线上单步限制；仍须预注册总墙钟、CPU/GPU、内存、局数与停止条件。播放器进入 `POLICY-01` 后必须满足 `online-budget`。墙钟写成「局数 × 已测秒/局 × 分割数」并为验证和发布留量。
 - **指标**：逐步 action 等价、终局现金差 `=0`、execution no-op 计数（诊断）、`g0_pass_digest`（仅 seed 0 vs PASS）。空闲劳动、损耗、shed 峰值只诊断。不得用 vs-PASS 胜率或公开 BT 关闭本问题。
-- **边界**：开源或生产 `actions.json` 都不是训练集。不得把 64 个前两家世界补满当作目标。不得用 `first_land_day` 或 `elbow_day` 当分叉旋钮。不得把「磁带从不买第四块地」当生成前提。考官不得只用 King 族内镜像或 builtin PASS。同 seed 不保证同商店；分析必须记录实际 `unlocked_shops`。
+- **边界**：开源或生产 `actions.json` 本身不构成合格训练集；不能把磁带行号当作充分状态或反事实价值。经独立预注册、来源审计和引擎执行验证后，可由已授权 teacher 收集 `LEARN-01` 的行为标签，但行为复制仍须独立闭环验收。不得把补满商店组合当任务成功，不得将继承磁带的土地/时点选择当生成前提。考官不得只用单一载荷家族镜像或 builtin PASS。同 seed 不保证同商店；分析必须记录实际 `unlocked_shops`。
 - **接口**：分层已落地 `tools/tape_ood.py`。录回放入口已落地 `tools/tape_factory.py`（经 `IsolatedFileAgent` 加载生产 0909，禁止 import 根 `main.py`）。两文件互打用 `IsolatedFileAgent`。搜索 beam 不在本接口授权。
 - **依赖**：`MECH-01`。衔接语言借用 `SCHED-01`，不把 Hungarian 日级调度当成播放器。`VALUE-01` 的 production-continuation 规则适用于搜索阶段。采用卡才消费 `EVAL-01`。
 
@@ -86,10 +87,10 @@ EVAL-01 ────────────────────────
 ### ECON-01 资本与生产承诺
 
 - **问题**：联合选择土地、雇工、动物、作物 cohort、现金 reserve 和最晚承诺日。
-- **方法**：资源约束 DP、近似动态规划、CP-SAT/beam、情景分析。
-- **输入/输出**：日界状态、价格/吸收情景、执行容量 -> 少量可执行 macro option 或 posture。
-- **判定**：先证明 forward model 的现金、产能和执行约束与真实引擎等价，再比较反事实终局 margin。
-- **指标**：oracle gap、regret、破产/饥饿率、CVaR、闭环 paired margin。
+- **方法**：资源约束 DP、近似动态规划、CP-SAT/beam、情景分析、离线策略/价值学习；宏层 RL 可直接与 pinned engine 交互，不以另建完整运筹求解器为前置。
+- **输入/输出**：合法决策时点状态与历史、价格/吸收情景、执行容量 -> 可执行的投资/生产任务或 posture；任务包含意图、资源预留、依赖、完成谓词、截止时间和回退。
+- **判定**：先验证动作接口与真实引擎中的融资、定植、维护和兑现链。另用 forward model/加速器时核验其转移等价或显式误差；直接使用 pin 引擎不额外要求构建该模型。收益由独立闭环终局 margin/W/D/L 判断，不能由提前买地或估值增量推出。
+- **指标**：任务交付率、首产/兑现时间、机会成本、破产/饥饿率、CVaR、闭环 paired margin；有合格 oracle 时再报告 gap/regret。
 - **边界**：可形式化不等于可求解；无法证明状态转移等价的“大模型”只算 surrogate。
 
 ### MARKET-01 共享市场库存与出售
@@ -112,38 +113,53 @@ EVAL-01 ────────────────────────
 ### VALUE-01 短视野与终局价值
 
 - **问题**：估计候选 option/sequence 对终局 game margin 的排序，而非只预测己方现金。
-- **方法**：真实引擎 rollout（教师）、ranking model、GBDT/小型 MLP（仅学生）；禁止把已证伪的 heuristic terminal 当作教师打分。
+- **方法**：真实引擎 rollout、Monte Carlo/TD value learning、ranking model、GBDT/小型 MLP；声明目标是指定策略下的 outcome、候选反事实，还是 actor 的 critic，不把三者混用。已在目标域失准的 heuristic terminal 不得继续作为未经校准的价值 oracle。
 - **输入/输出**：可观测日界状态和候选 -> value、rank、regret、confidence。
-- **判定**：状态生成器必须覆盖真实生产分布；按 generator/phase 分层；production continuation 永远作为候选。
-- **预算**：教师搜索为 `unbounded-offline`；线上不得运行该教师。学生必须满足 `online-budget`。
-- **指标**：Spearman/Kendall、NDCG、top-k regret、rank calibration；教师闭环 paired margin 优先于相关。随 compute/horizon 的 scaling 只用于描述离线教师，不得用来裁剪教师。
-- **边界**：pooled 高相关若来自不改变终局的退化 macro，不算可用 teacher。打赢冻结 replay 轨迹不等于打赢该队线上策略。
+- **判定**：状态生成器必须覆盖声明的消费分布；按 generator/phase/opponent 分层；修改父包后续计划时，父包 continuation 永远作为候选。privileged critic 可用训练期全状态，但必须显式隔离，线上 actor 不得读取这些字段。
+- **预算**：离线搜索/训练按卡片冻结资源预算；线上不得运行搜索教师或更新参数。在线 value consumer 必须满足 `online-budget`。
+- **指标**：Spearman/Kendall、NDCG、top-k regret、calibration、Bellman/return error（按目标选用）；独立闭环 paired outcome 优先于 pooled correlation。
+- **边界**：行为策略下的终局回报是 observational label，不证明另一个动作的反事实价值；离线 RL 须处理行为覆盖和分布外动作估值。固定候选集的 hindsight value 只约束该集合、分叉点和状态分布，不关闭更丰富的动作或策略族。打赢冻结 replay 轨迹不等于打赢该队线上策略。
+
+### LEARN-01 部分可观测策略学习
+
+- **问题**：从合法在线 observation 与历史学习有限时域策略，可直接输出原子动作、任务/option、余程选择或相对父策略的 residual；与离线规划及混合策略比较。
+- **方法**：BC、DAgger、actor-critic/PPO、离线 RL、self-play/league 或模型辅助学习。算法名称不预先决定可行性，也不豁免任务和发布门禁。
+- **输入/输出**：来源合格且预注册分割的数据、pinned simulator、对手采样/更新协议、状态/动作 schema -> 固定参数策略、memory 协议、导出包与审计记录。观测历史可以编码为统计量、窗口或 recurrent memory；必须声明 episode reset、序列截断、burn-in 和在线状态传递方式。
+- **信息边界**：区分 `behavior_label`、`counterfactual_label`、`outcome_label`；对手私有信息、未来、隐藏 seed 和完整引擎状态只可进入声明的训练期 oracle/critic，不能泄漏到部署特征。不同来源的代码、载荷、replay 和训练数据分别追踪哈希、capture time 和 lineage。
+- **正确性**：训练环境须与 pin 引擎在 observation、动作解码、结算、终止和回报上差分一致；合法 mask 覆盖前置条件及多工人/市场资源冲突，并单独记录 schema-invalid、被引擎拒绝、静默 no-op、异常和 fallback。对手加载失败或 fallback 改变声明的混合分布时，相关结果不得按原对手协议验收。
+- **奖励**：分别记录训练奖励、己方终局现金、双方 cash margin、W/D/L。塑形奖励声明公式、缩放、折扣、截断 bootstrap、终局处理与可能改变最优策略的偏差；只有满足条件的 potential-based shaping 可声称保持原目标。reward 曲线上升不等于闭环胜率上升。
+- **数据与分布**：按 episode/seed cluster 隔离 train/validation/holdout；固定参照对手冻结版本，self-play/league 按预注册规则更新并记录 checkpoint 哈希、更新时点和实际采样权重。验证面板不随训练结果更换。报告 student-state covariate shift、教师标签合法覆盖、未见状态/商店/行为家族和时间窗口的外推边界；self-play improvement 须另经未参与训练的异构考官验收。
+- **预算**：预注册 collection steps/episodes、更新次数、CPU/GPU、RAM、总墙钟和停止条件；先测完整回合采样吞吐及实际导出策略延迟。某个网络或 Python harness 超时只否定该实现与预算组合；不能将假定的样本需求写成整个 RL 家族的资源下界。
+- **指标**：按输出选择 sequence return、task completion、legal coverage、action distribution、policy/value error、OOD/fallback、p99/overage；BC fidelity、PPO loss 和训练回报仅诊断。独立闭环 W/D/L、现金效应和尾部风险由 `EVAL-01` 判定。
+- **部署与依赖**：依赖 `MECH-01`、`EVAL-01`，可消费 `VALUE-01`、`OPP-01`、`SCHED-01`；模型需固定 hash、无在线训练，导出前后动作/logits/memory 一致，符合 `POLICY-01`。BC 可作为初始化，不要求 teacher 已有 oracle gap；独立宣称蒸馏带来价值改进时须满足 `DISTILL-01`。
 
 ### DISTILL-01 Oracle 压缩
 
 - **问题**：把已经证明具有独立 oracle gap 的慢策略压缩为线上 lookup、规则树或小模型。
 - **输入/输出**：反事实 state-option-value 数据 -> 可审计 student 与 fallback。
-- **方法**：CART/GBDT、排序蒸馏、紧凑表；数据充足后才考虑更深网络。
+- **方法**：CART/GBDT、排序蒸馏、紧凑表或神经策略；模型容量由数据、独立误差和导出预算决定。
 - **判定**：教师先于学生通过；train/validation/holdout 按 episode 隔离；工具与打包行为等价。
 - **预算**：学生必须满足 `online-budget`；不得把线上时限回加到教师搜索。
 - **指标**：ranking fidelity、value regret、OOD coverage、p99、闭环 paired margin。
-- **边界**：behavior cloning fidelity 不能代替反事实价值；学生不能粉饰无 oracle gap 的教师。教师必须强于公开高分层的可执行对照，而不能以高分层为教师。
+- **边界**：本合同针对“压缩已验证的价值改进”；teacher 应先相对卡内冻结 control 证明该 gap。BC 初始化和行为重建属于 `LEARN-01`，不必先证明 teacher 更强，但不能用 fidelity 授权晋级。公开 agent 可否提供行为标签取决于来源与该卡数据授权；公开分数或 replay 身份不能代替可执行 teacher 的价值验证。
 
 ### EVAL-01 实验与外部有效性
 
 - **问题**：判断模块或组合是否提高目标对手分布上的稳定配对胜率。
 - **方法**：预注册消融、双座位 seed cluster、Wilson/bootstrap、CVaR、对手分层。
-- **输入/输出**：冻结 candidate/control、**冻结 opponent shelf**（`replay_catalog/opponent_shelf.json` 的 IsolatedFileAgent 行）、splits -> promote/reject/continue/inconclusive。公开买麦标签与 replay 分组不是 shelf 行。
+- **输入/输出**：冻结 candidate、分角色 control、**冻结 opponent shelf**（`replay_catalog/opponent_shelf.json` 的 IsolatedFileAgent 行）、splits -> promote/reject/continue/inconclusive。公开买麦标签与 replay 分组不是 shelf 行。
+- **对照角色**：mechanism control 是被修改模块的冻结父包，用于单变量归因；promotion control 是按当前槽位与可恢复性冻结的竞争基线，用于决定是否替换；family-diverse examiner 是与候选进行真实闭环互动的异构对手；legacy regression control 只负责已知行为回归。角色可以由同一 artifact 承担，但必须分别写明，不因动态公开分数、上传先后或文件名推定谁最强。多个在槽候选强弱未分辨时同时冻结比较，不任选其一冒充已证实最优。
+- **冻结与刷新**：卡片开始前核验 artifact/package/behavior hash、引擎版本、来源、对手家族与时效；对手池可以在两卡之间更新。卡内不得根据结果换考官、阈值或 split；发现加载失败、陈旧来源或面板无分辨力时停止该验收，记录失效范围并另行预注册。
 - **判定**：唯一变化、独立 split、0 crash/illegal、风险和性能门；public score 仅是长窗口外部证据。
 - **指标**：每局现金先判 W/D/L（`>`/`=`/`<` → 1/0.5/0），再按 seed（或 cluster key）取均值；Wilson 的 n 是 seed 数，不得把双座位当两次独立 Bernoulli。`margin_sum` / mean margin / CVaR 另报，不进入 `paired_score` 与 `STRICTLY_BETTER`。历史 verdict 仍按当时口径阅读。
-- **边界**：对旧弱锚点饱和、self-play 或单一 scripted bot 的胜率不能证明 field 泛化。冻结高分层 replay-agent 是压力输入，不是该队线上策略；打赢轨迹不能单独称为击败 leaderboard leader。King 家族变体（开局买麦微调、同指纹克隆）不得用族内镜像 H2H 授权上传；上传前必须过族外 IsolatedFileAgent 面板。面板上的配对 W/D/L 是「该 seed 上候选相对对照是否更好」，不是候选对对手的逐局平局。
-- **磁带 OOD**：对手池 OOD 用本问题的考官（Tschinkel 与商店磁带），不能用 vs-PASS 或 King 族内镜像代替。
+- **边界**：对旧弱锚点饱和、self-play 或单一 scripted bot 的胜率不能证明 field 泛化。冻结高分层 replay-agent 是压力输入，不是该队线上策略；打赢轨迹不能单独称为击败 leaderboard leader。共享载荷/行为家族的变体不得只用族内镜像 H2H 授权上传；上传前必须过预注册的异构 IsolatedFileAgent 面板。公开候选筛查在每个考官均无负局时为 `SATURATED_NO_RESOLUTION`，不得据此排序或晋级。面板上的配对 W/D/L 是「该 seed 上候选相对对照是否更好」，不是候选对对手的逐局平局。
+- **磁带 OOD**：考官覆盖按真实代码/载荷/行为家族和交互定义，具体名称由当前卡冻结；历史考官不自动拥有永久晋级资格。vs-PASS 只做执行/身份诊断，族内镜像只能覆盖该家族交互。
 
 ### POLICY-01 模块组合与线上控制
 
 - **问题**：在一秒推理预算内组合生产、市场、对手、调度和 fallback。
-- **方法**：分层控制、事件触发、contextual policy selection、有限 PSRO。策略模块装配必须先经过 `strategy-module-registry`：登记模块来源、触发条件、动作表面、fallback、风险、证据等级和父包兼容状态，再由显式 compose plan 排序；不得靠复制粘贴顺序临时缝合。
-- **输入/输出**：在线 observation 和已晋级模块输出 -> schema-valid action。
+- **方法**：固定磁带、分层控制、事件触发、contextual selection、冻结 learned policy 或混合控制器；PSRO/league 只在离线训练侧。策略模块装配必须先经过 `strategy-module-registry`：登记模块来源、触发条件、动作表面、fallback、风险、证据等级和父包兼容状态，再由显式 compose plan 排序；不得靠复制粘贴顺序临时缝合。
+- **输入/输出**：在线 observation、合法历史/memory 和已晋级模块输出 -> schema-valid action 与下一 memory。memory 的跨调用保存、episode reset、丢失/版本不符回退必须与实际 runner 一致，不能假定跨进程全局变量可靠。
 - **判定**：每个 consumer 独立消融；组合必须证明非冲突；degrade 后仍合法。
 - **指标**：闭环 paired gate、风险、p99/overage、fallback rate、package equivalence。小样本安全筛选只负责淘汰 crash、illegal、非触发不等价、明显退化或运行时超限；低功效未分辨的模块标记为 `INCONCLUSIVE_LOW_POWER`，不能写成无效。
 - **装配门槛**：同一父包上先做单模块迁移测试，父包 continuation 永远作为 fallback。只有 `RUNTIME_SAFE` 或 `NONREGRESSION` 的模块进入组合池；组合完成后必须做反向消融，移除无贡献、负贡献或冲突层。已在父包中存在的模块只登记为 parent capability，不重复装配。

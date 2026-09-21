@@ -8,8 +8,8 @@ source with line citations. Gate 3 is arithmetic from the gate-1 timing against 
 2-million-episode training budget on this 32-core machine. Gate 4 inspects payload size, module
 imports and the corrupt-observation fallback of the captured template.
 
-Offline research tooling; the audited template is a method asset (license UNVERIFIED) and never an
-upload candidate; no band is consumed and no tracked submission is touched.
+Offline research tooling; the audited template is a method asset and never an upload
+candidate; no band is consumed and no tracked submission is touched.
 """
 from __future__ import annotations
 

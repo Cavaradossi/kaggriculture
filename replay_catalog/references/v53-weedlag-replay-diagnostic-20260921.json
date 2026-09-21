@@ -1,0 +1,2048 @@
+{
+  "schema_version": 1,
+  "kind": "v53_weedlag_static_replay_diagnostic",
+  "captured_at": "2026-09-21T01:54:34.923571+00:00",
+  "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe D:\\project\\kaggriculture\\.research\\insight-contract-20260921\\weedlag_replay_audit.py",
+  "registration_status": "UNREGISTERED_POSTHOC",
+  "scope": "user-requested descriptive static replay diagnosis; no candidate, counterfactual run, promotion or family-closure claim",
+  "source_analysis": {
+    "path": ".research/open_source/extracted_agents_live/ahmedberatozer__kaggriculture-v53-manual/capture-static/main.py",
+    "sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+    "method": "AST literals and compressed data decoded; no agent code executed"
+  },
+  "state_snapshot_sha256": "4862230f30aded9b5048eedd5ddaa2d088c44ba8e45ac7859cc81aed99af9efd",
+  "submission_id": 56401279,
+  "observer_run": {
+    "captured_at": "2026-09-21T01:43:00.796786+00:00",
+    "completed_at": "2026-09-21T01:51:55.473948+00:00",
+    "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe tools/observe_competition.py run --workspace D:\\project\\kaggriculture --lanes own,top --own-per-submission 16 --top 5 --top-per-team 2 --replays 42",
+    "kind": "competition_observer_run",
+    "sha256": "3ce3d81c8280383b84a1596799cbd78418057167a4e786f4a84d29736486956f"
+  },
+  "submission_membership_provenance": {
+    "captured_at": "2026-09-21T01:43:16.085629+00:00",
+    "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe -m kaggle competitions episodes 56401279 --csv",
+    "kind": "kaggle_cli_submission_episode_list",
+    "listing_count": 97,
+    "listing_complete": false
+  },
+  "submission": {
+    "uploaded_at_utc": "2026-09-20 16:33:42.113000+00:00",
+    "file_name": "oss-v53-opening-signature-20260921.tar.gz",
+    "canonical_v3_sha256": "690e61d5353bae3166c11494cbebe31d89390228fe7264d7ef49e6b21c1c3f5f",
+    "package_identity_basis": "local V53 archive inspection from current task; no public replay carries a package hash"
+  },
+  "engine_pin": {
+    "version": "1.32.7",
+    "source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"
+  },
+  "selection": {
+    "rule": "all cached losses in frozen observer state.own_results[56401279]",
+    "episode_ids": [
+      111375249,
+      111392572,
+      111417172,
+      111432530
+    ],
+    "coverage": "bounded cached sample, not submission census",
+    "limits": [
+      "absence of events in losses cannot reject rare-event mechanism globally",
+      "source trigger inferred from action and pre-state, not internal telemetry",
+      "no counterfactual value or paired winrate inference",
+      "four losses from bounded latest sample, no win/control sample for prevalence inference",
+      "replays contain no top-level logs; intermediate status audit cannot detect caught agent exceptions"
+    ]
+  },
+  "alignment": "features = steps[i-1][seat].observation; action = steps[i][seat].action; result = steps[i][seat].observation; missing shared step comes from seat 0 of the same row",
+  "episodes": [
+    {
+      "episode_id": 111375249,
+      "submission_id": 56401279,
+      "team_id": 16658365,
+      "team_name": "OnlyFarms",
+      "captured_at": "2026-09-21T01:45:57.339333+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe -m kaggle competitions replay 111375249 -p D:\\project\\kaggriculture\\.research\\competition-observer\\staging\\b891bcb472924057829f8e88ac216fda",
+      "kind": "own_submission_replay_diagnostic",
+      "raw_cache_path": "objects/c0f7b21d751c4b9d88712bac50739339/episode-111375249-replay.json",
+      "submission_membership_basis": "state.own_results cross-checked with completed observer submission-specific CLI selection",
+      "submission_listing_row": {
+        "episode_id": 111375249,
+        "seat": 1,
+        "result": "L",
+        "ended_at": "2026-09-20 21:48:59.404000",
+        "raw_available": true
+      },
+      "audit": {
+        "tool": "tools.replay_catalog.audit",
+        "raw_root": "D:\\project\\kaggriculture\\.research\\competition-observer\\objects\\c0f7b21d751c4b9d88712bac50739339",
+        "failures": []
+      },
+      "catalog": {
+        "schema_version": 1,
+        "kind": "submission",
+        "team_aliases": [
+          "OnlyFarms",
+          "Hoo Woo"
+        ],
+        "episodes": [
+          {
+            "episode_id": 111375249,
+            "seed": 875696158,
+            "teams": [
+              "feles99",
+              "OnlyFarms"
+            ],
+            "rewards": [
+              113301.0,
+              111481.0
+            ],
+            "statuses": [
+              "DONE",
+              "DONE"
+            ],
+            "module_version": "1.32.7",
+            "our_seat": 1,
+            "our_seats": [
+              1
+            ],
+            "self_play": false,
+            "raw_path": "episode-111375249-replay.json",
+            "bytes": 32579328,
+            "sha256": "bb66b525ea970647d135ce4eb0486260c009f5517347d2c9e399432b7b2885e2",
+            "seats": [
+              {
+                "seat": 0,
+                "team": "feles99",
+                "reward": 113301.0,
+                "final_money": 113301.0,
+                "max_quadrants": 3,
+                "land_unlocks": [
+                  {
+                    "step_index": 0,
+                    "day": 0,
+                    "hour": 0,
+                    "total_quadrants": 1,
+                    "extra_land_count": 0
+                  },
+                  {
+                    "step_index": 151,
+                    "day": 6,
+                    "hour": 7,
+                    "total_quadrants": 2,
+                    "extra_land_count": 1
+                  },
+                  {
+                    "step_index": 266,
+                    "day": 11,
+                    "hour": 2,
+                    "total_quadrants": 3,
+                    "extra_land_count": 2
+                  }
+                ],
+                "peak_plants": 58,
+                "peak_structures": 18,
+                "peak_animals": 17,
+                "crops": [
+                  "CARROT",
+                  "MELON",
+                  "STRAWBERRY",
+                  "WHEAT"
+                ],
+                "operation_counts": {
+                  "BUILD_COOP": 7,
+                  "BUILD_PASTURE": 12,
+                  "BUY_ANIMAL": 12,
+                  "BUY_LAND": 2,
+                  "BUY_PRODUCT": 107,
+                  "BUY_SEED": 189,
+                  "CARE": 410,
+                  "COLLECT_FERTILIZER": 366,
+                  "DIG": 36,
+                  "DROP": 49,
+                  "EAST": 577,
+                  "FEED": 312,
+                  "FERTILIZE": 110,
+                  "HARVEST": 490,
+                  "HIRE": 267,
+                  "NORTH": 923,
+                  "PASS": 473,
+                  "PICKUP": 208,
+                  "PLACE": 97,
+                  "PLANT": 238,
+                  "SELL": 550,
+                  "SOUTH": 505,
+                  "WATER": 1110,
+                  "WEST": 864
+                }
+              },
+              {
+                "seat": 1,
+                "team": "OnlyFarms",
+                "reward": 111481.0,
+                "final_money": 111481.0,
+                "max_quadrants": 3,
+                "land_unlocks": [
+                  {
+                    "step_index": 0,
+                    "day": 0,
+                    "hour": 0,
+                    "total_quadrants": 1,
+                    "extra_land_count": 0
+                  },
+                  {
+                    "step_index": 151,
+                    "day": 6,
+                    "hour": 7,
+                    "total_quadrants": 2,
+                    "extra_land_count": 1
+                  },
+                  {
+                    "step_index": 266,
+                    "day": 11,
+                    "hour": 2,
+                    "total_quadrants": 3,
+                    "extra_land_count": 2
+                  }
+                ],
+                "peak_plants": 58,
+                "peak_structures": 18,
+                "peak_animals": 17,
+                "crops": [
+                  "CARROT",
+                  "MELON",
+                  "STRAWBERRY",
+                  "WHEAT"
+                ],
+                "operation_counts": {
+                  "BUILD_COOP": 7,
+                  "BUILD_PASTURE": 12,
+                  "BUY_ANIMAL": 12,
+                  "BUY_LAND": 2,
+                  "BUY_PRODUCT": 107,
+                  "BUY_SEED": 189,
+                  "CARE": 410,
+                  "COLLECT_FERTILIZER": 370,
+                  "DIG": 37,
+                  "DROP": 53,
+                  "EAST": 580,
+                  "FEED": 312,
+                  "FERTILIZE": 119,
+                  "HARVEST": 492,
+                  "HIRE": 267,
+                  "NORTH": 924,
+                  "PASS": 456,
+                  "PICKUP": 208,
+                  "PLACE": 96,
+                  "PLANT": 238,
+                  "SELL": 372,
+                  "SOUTH": 506,
+                  "WATER": 1099,
+                  "WEST": 868
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "diagnosis": {
+        "route_at_144": 103,
+        "alignment_errors": [],
+        "per_step_status_anomalies": [],
+        "all_weed_dig_count": 20,
+        "weed_digs": [
+          {
+            "step": 547,
+            "actor": 7,
+            "position": [
+              8,
+              2
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 561,
+            "actor": 2,
+            "position": [
+              7,
+              3
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 561,
+            "actor": 6,
+            "position": [
+              5,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 563,
+            "actor": 3,
+            "position": [
+              8,
+              4
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 565,
+            "actor": 2,
+            "position": [
+              7,
+              2
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 567,
+            "actor": 3,
+            "position": [
+              8,
+              3
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 573,
+            "actor": 2,
+            "position": [
+              6,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 573,
+            "actor": 3,
+            "position": [
+              9,
+              4
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 593,
+            "actor": 6,
+            "position": [
+              9,
+              3
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 597,
+            "actor": 6,
+            "position": [
+              9,
+              2
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 597,
+            "actor": 10,
+            "position": [
+              8,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 608,
+            "actor": 5,
+            "position": [
+              5,
+              0
+            ],
+            "native_intent": [
+              "PASS"
+            ]
+          },
+          {
+            "step": 613,
+            "actor": 5,
+            "position": [
+              6,
+              0
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 616,
+            "actor": 8,
+            "position": [
+              7,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 620,
+            "actor": 8,
+            "position": [
+              7,
+              0
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 674,
+            "actor": 2,
+            "position": [
+              3,
+              5
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 674,
+            "actor": 3,
+            "position": [
+              4,
+              5
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 675,
+            "actor": 7,
+            "position": [
+              4,
+              6
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 678,
+            "actor": 6,
+            "position": [
+              2,
+              7
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 681,
+            "actor": 1,
+            "position": [
+              0,
+              3
+            ],
+            "native_intent": [
+              "WATER"
+            ]
+          }
+        ],
+        "weed_dig_native_intents": {
+          "['DIG']": 18,
+          "['PASS']": 1,
+          "['WATER']": 1
+        },
+        "native_build_plant_pretiles": [
+          {
+            "operation": "BUILD_COOP",
+            "pre_tile_kind": "None",
+            "count": 7
+          },
+          {
+            "operation": "BUILD_PASTURE",
+            "pre_tile_kind": "None",
+            "count": 12
+          },
+          {
+            "operation": "PLANT",
+            "pre_tile_kind": "None",
+            "count": 237
+          },
+          {
+            "operation": "PLANT",
+            "pre_tile_kind": "PLANT",
+            "count": 2
+          }
+        ],
+        "weedlag_source_trigger_count": 0,
+        "weedlag_events": [],
+        "failed_animal_place_count": 0,
+        "failed_animal_places": [],
+        "unplaced_animals_at_day_ends": [
+          {
+            "step": 240,
+            "assets": {
+              "GOOSE": 0,
+              "COW": 0,
+              "SHEEP": 1
+            }
+          }
+        ],
+        "terminal_unplaced_animals": {
+          "GOOSE": 0,
+          "COW": 0,
+          "SHEEP": 0
+        },
+        "replay_info": {
+          "Agents": [
+            {
+              "Name": "feles99",
+              "ThumbnailUrl": null
+            },
+            {
+              "Name": "OnlyFarms",
+              "ThumbnailUrl": null
+            }
+          ],
+          "EpisodeId": 111375249,
+          "LiveVideoPath": null,
+          "TeamNames": [
+            "feles99",
+            "OnlyFarms"
+          ],
+          "seed": 875696158
+        },
+        "top_level_log_fields": []
+      }
+    },
+    {
+      "episode_id": 111392572,
+      "submission_id": 56401279,
+      "team_id": 16658365,
+      "team_name": "OnlyFarms",
+      "captured_at": "2026-09-21T01:45:16.491454+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe -m kaggle competitions replay 111392572 -p D:\\project\\kaggriculture\\.research\\competition-observer\\staging\\edc18797a3b447a89259da8e463b2ffd",
+      "kind": "own_submission_replay_diagnostic",
+      "raw_cache_path": "objects/ca91aa14c08745e3ac320a6111ca6899/episode-111392572-replay.json",
+      "submission_membership_basis": "state.own_results cross-checked with completed observer submission-specific CLI selection",
+      "submission_listing_row": {
+        "episode_id": 111392572,
+        "seat": 0,
+        "result": "L",
+        "ended_at": "2026-09-20 22:54:46.660000",
+        "raw_available": true
+      },
+      "audit": {
+        "tool": "tools.replay_catalog.audit",
+        "raw_root": "D:\\project\\kaggriculture\\.research\\competition-observer\\objects\\ca91aa14c08745e3ac320a6111ca6899",
+        "failures": []
+      },
+      "catalog": {
+        "schema_version": 1,
+        "kind": "submission",
+        "team_aliases": [
+          "OnlyFarms",
+          "Hoo Woo"
+        ],
+        "episodes": [
+          {
+            "episode_id": 111392572,
+            "seed": 1507674325,
+            "teams": [
+              "OnlyFarms",
+              "junseok lee"
+            ],
+            "rewards": [
+              115308.0,
+              115614.0
+            ],
+            "statuses": [
+              "DONE",
+              "DONE"
+            ],
+            "module_version": "1.32.7",
+            "our_seat": 0,
+            "our_seats": [
+              0
+            ],
+            "self_play": false,
+            "raw_path": "episode-111392572-replay.json",
+            "bytes": 32601852,
+            "sha256": "1f3b500f9916404ca35683def7f42b361ae474f33b135e92663ce16bfbcf96c1",
+            "seats": [
+              {
+                "seat": 0,
+                "team": "OnlyFarms",
+                "reward": 115308.0,
+                "final_money": 115308.0,
+                "max_quadrants": 3,
+                "land_unlocks": [
+                  {
+                    "step_index": 0,
+                    "day": 0,
+                    "hour": 0,
+                    "total_quadrants": 1,
+                    "extra_land_count": 0
+                  },
+                  {
+                    "step_index": 151,
+                    "day": 6,
+                    "hour": 7,
+                    "total_quadrants": 2,
+                    "extra_land_count": 1
+                  },
+                  {
+                    "step_index": 266,
+                    "day": 11,
+                    "hour": 2,
+                    "total_quadrants": 3,
+                    "extra_land_count": 2
+                  }
+                ],
+                "peak_plants": 58,
+                "peak_structures": 18,
+                "peak_animals": 17,
+                "crops": [
+                  "CARROT",
+                  "MELON",
+                  "STRAWBERRY",
+                  "WHEAT"
+                ],
+                "operation_counts": {
+                  "BUILD_COOP": 5,
+                  "BUILD_PASTURE": 14,
+                  "BUY_ANIMAL": 12,
+                  "BUY_LAND": 2,
+                  "BUY_PRODUCT": 75,
+                  "BUY_SEED": 187,
+                  "CARE": 405,
+                  "COLLECT_FERTILIZER": 375,
+                  "DIG": 38,
+                  "DROP": 51,
+                  "EAST": 585,
+                  "FEED": 327,
+                  "FERTILIZE": 127,
+                  "HARVEST": 478,
+                  "HIRE": 268,
+                  "NORTH": 923,
+                  "PASS": 468,
+                  "PICKUP": 209,
+                  "PLACE": 99,
+                  "PLANT": 238,
+                  "SELL": 344,
+                  "SOUTH": 499,
+                  "WATER": 1094,
+                  "WEST": 874
+                }
+              },
+              {
+                "seat": 1,
+                "team": "junseok lee",
+                "reward": 115614.0,
+                "final_money": 115614.0,
+                "max_quadrants": 3,
+                "land_unlocks": [
+                  {
+                    "step_index": 0,
+                    "day": 0,
+                    "hour": 0,
+                    "total_quadrants": 1,
+                    "extra_land_count": 0
+                  },
+                  {
+                    "step_index": 151,
+                    "day": 6,
+                    "hour": 7,
+                    "total_quadrants": 2,
+                    "extra_land_count": 1
+                  },
+                  {
+                    "step_index": 266,
+                    "day": 11,
+                    "hour": 2,
+                    "total_quadrants": 3,
+                    "extra_land_count": 2
+                  }
+                ],
+                "peak_plants": 58,
+                "peak_structures": 18,
+                "peak_animals": 17,
+                "crops": [
+                  "CARROT",
+                  "MELON",
+                  "STRAWBERRY",
+                  "WHEAT"
+                ],
+                "operation_counts": {
+                  "BUILD_COOP": 5,
+                  "BUILD_PASTURE": 14,
+                  "BUY_ANIMAL": 12,
+                  "BUY_LAND": 2,
+                  "BUY_PRODUCT": 75,
+                  "BUY_SEED": 188,
+                  "CARE": 405,
+                  "COLLECT_FERTILIZER": 373,
+                  "DIG": 38,
+                  "DROP": 52,
+                  "EAST": 589,
+                  "FEED": 327,
+                  "FERTILIZE": 127,
+                  "HARVEST": 481,
+                  "HIRE": 268,
+                  "NORTH": 923,
+                  "PASS": 452,
+                  "PICKUP": 209,
+                  "PLACE": 99,
+                  "PLANT": 239,
+                  "SELL": 354,
+                  "SOUTH": 499,
+                  "WATER": 1098,
+                  "WEST": 880
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "diagnosis": {
+        "route_at_144": 105,
+        "alignment_errors": [],
+        "per_step_status_anomalies": [],
+        "all_weed_dig_count": 19,
+        "weed_digs": [
+          {
+            "step": 547,
+            "actor": 7,
+            "position": [
+              8,
+              2
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 561,
+            "actor": 2,
+            "position": [
+              7,
+              3
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 561,
+            "actor": 6,
+            "position": [
+              5,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 563,
+            "actor": 3,
+            "position": [
+              8,
+              4
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 565,
+            "actor": 2,
+            "position": [
+              7,
+              2
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 567,
+            "actor": 3,
+            "position": [
+              8,
+              3
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 573,
+            "actor": 2,
+            "position": [
+              6,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 573,
+            "actor": 3,
+            "position": [
+              9,
+              4
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 593,
+            "actor": 6,
+            "position": [
+              9,
+              3
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 597,
+            "actor": 6,
+            "position": [
+              9,
+              2
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 597,
+            "actor": 10,
+            "position": [
+              8,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 608,
+            "actor": 5,
+            "position": [
+              5,
+              0
+            ],
+            "native_intent": [
+              "PASS"
+            ]
+          },
+          {
+            "step": 613,
+            "actor": 5,
+            "position": [
+              6,
+              0
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 617,
+            "actor": 8,
+            "position": [
+              7,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 621,
+            "actor": 8,
+            "position": [
+              7,
+              0
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 674,
+            "actor": 2,
+            "position": [
+              3,
+              5
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 674,
+            "actor": 3,
+            "position": [
+              4,
+              5
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 675,
+            "actor": 7,
+            "position": [
+              4,
+              6
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 678,
+            "actor": 6,
+            "position": [
+              2,
+              7
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          }
+        ],
+        "weed_dig_native_intents": {
+          "['DIG']": 18,
+          "['PASS']": 1
+        },
+        "native_build_plant_pretiles": [
+          {
+            "operation": "BUILD_COOP",
+            "pre_tile_kind": "None",
+            "count": 5
+          },
+          {
+            "operation": "BUILD_PASTURE",
+            "pre_tile_kind": "None",
+            "count": 14
+          },
+          {
+            "operation": "PLANT",
+            "pre_tile_kind": "None",
+            "count": 237
+          },
+          {
+            "operation": "PLANT",
+            "pre_tile_kind": "PLANT",
+            "count": 2
+          }
+        ],
+        "weedlag_source_trigger_count": 0,
+        "weedlag_events": [],
+        "failed_animal_place_count": 0,
+        "failed_animal_places": [],
+        "unplaced_animals_at_day_ends": [
+          {
+            "step": 240,
+            "assets": {
+              "GOOSE": 0,
+              "COW": 0,
+              "SHEEP": 1
+            }
+          }
+        ],
+        "terminal_unplaced_animals": {
+          "GOOSE": 0,
+          "COW": 0,
+          "SHEEP": 0
+        },
+        "replay_info": {
+          "Agents": [
+            {
+              "Name": "OnlyFarms",
+              "ThumbnailUrl": null
+            },
+            {
+              "Name": "junseok lee",
+              "ThumbnailUrl": null
+            }
+          ],
+          "EpisodeId": 111392572,
+          "LiveVideoPath": null,
+          "TeamNames": [
+            "OnlyFarms",
+            "junseok lee"
+          ],
+          "seed": 1507674325
+        },
+        "top_level_log_fields": []
+      }
+    },
+    {
+      "episode_id": 111417172,
+      "submission_id": 56401279,
+      "team_id": 16658365,
+      "team_name": "OnlyFarms",
+      "captured_at": "2026-09-21T01:44:07.512183+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe -m kaggle competitions replay 111417172 -p D:\\project\\kaggriculture\\.research\\competition-observer\\staging\\419996d867754e168d4f3f4fa01743cf",
+      "kind": "own_submission_replay_diagnostic",
+      "raw_cache_path": "objects/dc84d321cfe24d8a9bb34ccb45906570/episode-111417172-replay.json",
+      "submission_membership_basis": "state.own_results cross-checked with completed observer submission-specific CLI selection",
+      "submission_listing_row": {
+        "episode_id": 111417172,
+        "seat": 1,
+        "result": "L",
+        "ended_at": "2026-09-21 00:22:59.215000",
+        "raw_available": true
+      },
+      "audit": {
+        "tool": "tools.replay_catalog.audit",
+        "raw_root": "D:\\project\\kaggriculture\\.research\\competition-observer\\objects\\dc84d321cfe24d8a9bb34ccb45906570",
+        "failures": []
+      },
+      "catalog": {
+        "schema_version": 1,
+        "kind": "submission",
+        "team_aliases": [
+          "OnlyFarms",
+          "Hoo Woo"
+        ],
+        "episodes": [
+          {
+            "episode_id": 111417172,
+            "seed": 1815666255,
+            "teams": [
+              "miya",
+              "OnlyFarms"
+            ],
+            "rewards": [
+              108039.0,
+              107084.0
+            ],
+            "statuses": [
+              "DONE",
+              "DONE"
+            ],
+            "module_version": "1.32.7",
+            "our_seat": 1,
+            "our_seats": [
+              1
+            ],
+            "self_play": false,
+            "raw_path": "episode-111417172-replay.json",
+            "bytes": 32491707,
+            "sha256": "52916876d52ca1633ce37a59ebbfda231acddf8fa5e5520639857b0f82e2303a",
+            "seats": [
+              {
+                "seat": 0,
+                "team": "miya",
+                "reward": 108039.0,
+                "final_money": 108039.0,
+                "max_quadrants": 3,
+                "land_unlocks": [
+                  {
+                    "step_index": 0,
+                    "day": 0,
+                    "hour": 0,
+                    "total_quadrants": 1,
+                    "extra_land_count": 0
+                  },
+                  {
+                    "step_index": 151,
+                    "day": 6,
+                    "hour": 7,
+                    "total_quadrants": 2,
+                    "extra_land_count": 1
+                  },
+                  {
+                    "step_index": 266,
+                    "day": 11,
+                    "hour": 2,
+                    "total_quadrants": 3,
+                    "extra_land_count": 2
+                  }
+                ],
+                "peak_plants": 58,
+                "peak_structures": 18,
+                "peak_animals": 17,
+                "crops": [
+                  "CARROT",
+                  "MELON",
+                  "STRAWBERRY",
+                  "WHEAT"
+                ],
+                "operation_counts": {
+                  "BUILD_COOP": 5,
+                  "BUILD_PASTURE": 14,
+                  "BUY_ANIMAL": 12,
+                  "BUY_LAND": 2,
+                  "BUY_PRODUCT": 74,
+                  "BUY_SEED": 179,
+                  "CARE": 404,
+                  "COLLECT_FERTILIZER": 375,
+                  "DIG": 38,
+                  "DROP": 51,
+                  "EAST": 581,
+                  "FEED": 352,
+                  "FERTILIZE": 113,
+                  "HARVEST": 481,
+                  "HIRE": 266,
+                  "NORTH": 917,
+                  "PASS": 439,
+                  "PICKUP": 207,
+                  "PLACE": 99,
+                  "PLANT": 238,
+                  "SELL": 338,
+                  "SOUTH": 495,
+                  "WATER": 1097,
+                  "WEST": 862
+                }
+              },
+              {
+                "seat": 1,
+                "team": "OnlyFarms",
+                "reward": 107084.0,
+                "final_money": 107084.0,
+                "max_quadrants": 3,
+                "land_unlocks": [
+                  {
+                    "step_index": 0,
+                    "day": 0,
+                    "hour": 0,
+                    "total_quadrants": 1,
+                    "extra_land_count": 0
+                  },
+                  {
+                    "step_index": 151,
+                    "day": 6,
+                    "hour": 7,
+                    "total_quadrants": 2,
+                    "extra_land_count": 1
+                  },
+                  {
+                    "step_index": 266,
+                    "day": 11,
+                    "hour": 2,
+                    "total_quadrants": 3,
+                    "extra_land_count": 2
+                  }
+                ],
+                "peak_plants": 58,
+                "peak_structures": 18,
+                "peak_animals": 17,
+                "crops": [
+                  "CARROT",
+                  "MELON",
+                  "STRAWBERRY",
+                  "WHEAT"
+                ],
+                "operation_counts": {
+                  "BUILD_COOP": 5,
+                  "BUILD_PASTURE": 14,
+                  "BUY_ANIMAL": 12,
+                  "BUY_LAND": 2,
+                  "BUY_PRODUCT": 75,
+                  "BUY_SEED": 180,
+                  "CARE": 403,
+                  "COLLECT_FERTILIZER": 375,
+                  "DIG": 38,
+                  "DROP": 51,
+                  "EAST": 582,
+                  "FEED": 352,
+                  "FERTILIZE": 122,
+                  "HARVEST": 482,
+                  "HIRE": 267,
+                  "NORTH": 918,
+                  "PASS": 441,
+                  "PICKUP": 208,
+                  "PLACE": 99,
+                  "PLANT": 238,
+                  "SELL": 340,
+                  "SOUTH": 498,
+                  "WATER": 1094,
+                  "WEST": 868
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "diagnosis": {
+        "route_at_144": 105,
+        "alignment_errors": [],
+        "per_step_status_anomalies": [],
+        "all_weed_dig_count": 19,
+        "weed_digs": [
+          {
+            "step": 547,
+            "actor": 7,
+            "position": [
+              8,
+              2
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 561,
+            "actor": 2,
+            "position": [
+              7,
+              3
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 561,
+            "actor": 6,
+            "position": [
+              5,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 563,
+            "actor": 3,
+            "position": [
+              8,
+              4
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 565,
+            "actor": 2,
+            "position": [
+              7,
+              2
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 567,
+            "actor": 3,
+            "position": [
+              8,
+              3
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 573,
+            "actor": 2,
+            "position": [
+              6,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 573,
+            "actor": 3,
+            "position": [
+              9,
+              4
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 593,
+            "actor": 6,
+            "position": [
+              9,
+              3
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 597,
+            "actor": 6,
+            "position": [
+              9,
+              2
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 597,
+            "actor": 10,
+            "position": [
+              8,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 608,
+            "actor": 5,
+            "position": [
+              5,
+              0
+            ],
+            "native_intent": [
+              "PASS"
+            ]
+          },
+          {
+            "step": 613,
+            "actor": 5,
+            "position": [
+              6,
+              0
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 617,
+            "actor": 8,
+            "position": [
+              7,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 621,
+            "actor": 8,
+            "position": [
+              7,
+              0
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 674,
+            "actor": 2,
+            "position": [
+              3,
+              5
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 674,
+            "actor": 3,
+            "position": [
+              4,
+              5
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 675,
+            "actor": 7,
+            "position": [
+              4,
+              6
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 678,
+            "actor": 6,
+            "position": [
+              2,
+              7
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          }
+        ],
+        "weed_dig_native_intents": {
+          "['DIG']": 18,
+          "['PASS']": 1
+        },
+        "native_build_plant_pretiles": [
+          {
+            "operation": "BUILD_COOP",
+            "pre_tile_kind": "None",
+            "count": 5
+          },
+          {
+            "operation": "BUILD_PASTURE",
+            "pre_tile_kind": "None",
+            "count": 14
+          },
+          {
+            "operation": "PLANT",
+            "pre_tile_kind": "None",
+            "count": 237
+          },
+          {
+            "operation": "PLANT",
+            "pre_tile_kind": "PLANT",
+            "count": 2
+          }
+        ],
+        "weedlag_source_trigger_count": 0,
+        "weedlag_events": [],
+        "failed_animal_place_count": 0,
+        "failed_animal_places": [],
+        "unplaced_animals_at_day_ends": [
+          {
+            "step": 240,
+            "assets": {
+              "GOOSE": 0,
+              "COW": 0,
+              "SHEEP": 1
+            }
+          }
+        ],
+        "terminal_unplaced_animals": {
+          "GOOSE": 0,
+          "COW": 0,
+          "SHEEP": 0
+        },
+        "replay_info": {
+          "Agents": [
+            {
+              "Name": "miya",
+              "ThumbnailUrl": null
+            },
+            {
+              "Name": "OnlyFarms",
+              "ThumbnailUrl": null
+            }
+          ],
+          "EpisodeId": 111417172,
+          "LiveVideoPath": null,
+          "TeamNames": [
+            "miya",
+            "OnlyFarms"
+          ],
+          "seed": 1815666255
+        },
+        "top_level_log_fields": []
+      }
+    },
+    {
+      "episode_id": 111432530,
+      "submission_id": 56401279,
+      "team_id": 16658365,
+      "team_name": "OnlyFarms",
+      "captured_at": "2026-09-21T01:43:36.065688+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe -m kaggle competitions replay 111432530 -p D:\\project\\kaggriculture\\.research\\competition-observer\\staging\\681ae84c280d4323808dcbc13ca3d373",
+      "kind": "own_submission_replay_diagnostic",
+      "raw_cache_path": "objects/9cd5c48c4c5c4cb39b5c41eabbc6b0de/episode-111432530-replay.json",
+      "submission_membership_basis": "state.own_results cross-checked with completed observer submission-specific CLI selection",
+      "submission_listing_row": {
+        "episode_id": 111432530,
+        "seat": 0,
+        "result": "L",
+        "ended_at": "2026-09-21 01:17:09.902000",
+        "raw_available": true
+      },
+      "audit": {
+        "tool": "tools.replay_catalog.audit",
+        "raw_root": "D:\\project\\kaggriculture\\.research\\competition-observer\\objects\\9cd5c48c4c5c4cb39b5c41eabbc6b0de",
+        "failures": []
+      },
+      "catalog": {
+        "schema_version": 1,
+        "kind": "submission",
+        "team_aliases": [
+          "OnlyFarms",
+          "Hoo Woo"
+        ],
+        "episodes": [
+          {
+            "episode_id": 111432530,
+            "seed": 637221232,
+            "teams": [
+              "OnlyFarms",
+              "eviltsundera"
+            ],
+            "rewards": [
+              109669.0,
+              109908.0
+            ],
+            "statuses": [
+              "DONE",
+              "DONE"
+            ],
+            "module_version": "1.32.7",
+            "our_seat": 0,
+            "our_seats": [
+              0
+            ],
+            "self_play": false,
+            "raw_path": "episode-111432530-replay.json",
+            "bytes": 32551697,
+            "sha256": "ff714807577ba8b08a74618c9e50392227274c0326ede9a9558b772f2d403bf3",
+            "seats": [
+              {
+                "seat": 0,
+                "team": "OnlyFarms",
+                "reward": 109669.0,
+                "final_money": 109669.0,
+                "max_quadrants": 3,
+                "land_unlocks": [
+                  {
+                    "step_index": 0,
+                    "day": 0,
+                    "hour": 0,
+                    "total_quadrants": 1,
+                    "extra_land_count": 0
+                  },
+                  {
+                    "step_index": 151,
+                    "day": 6,
+                    "hour": 7,
+                    "total_quadrants": 2,
+                    "extra_land_count": 1
+                  },
+                  {
+                    "step_index": 266,
+                    "day": 11,
+                    "hour": 2,
+                    "total_quadrants": 3,
+                    "extra_land_count": 2
+                  }
+                ],
+                "peak_plants": 58,
+                "peak_structures": 18,
+                "peak_animals": 17,
+                "crops": [
+                  "CARROT",
+                  "MELON",
+                  "STRAWBERRY",
+                  "WHEAT"
+                ],
+                "operation_counts": {
+                  "BUILD_COOP": 5,
+                  "BUILD_PASTURE": 14,
+                  "BUY_ANIMAL": 12,
+                  "BUY_LAND": 2,
+                  "BUY_PRODUCT": 76,
+                  "BUY_SEED": 181,
+                  "CARE": 405,
+                  "COLLECT_FERTILIZER": 374,
+                  "DIG": 38,
+                  "DROP": 51,
+                  "EAST": 586,
+                  "FEED": 351,
+                  "FERTILIZE": 133,
+                  "HARVEST": 480,
+                  "HIRE": 269,
+                  "NORTH": 923,
+                  "PASS": 447,
+                  "PICKUP": 210,
+                  "PLACE": 99,
+                  "PLANT": 238,
+                  "SELL": 367,
+                  "SOUTH": 502,
+                  "WATER": 1094,
+                  "WEST": 880
+                }
+              },
+              {
+                "seat": 1,
+                "team": "eviltsundera",
+                "reward": 109908.0,
+                "final_money": 109908.0,
+                "max_quadrants": 3,
+                "land_unlocks": [
+                  {
+                    "step_index": 0,
+                    "day": 0,
+                    "hour": 0,
+                    "total_quadrants": 1,
+                    "extra_land_count": 0
+                  },
+                  {
+                    "step_index": 151,
+                    "day": 6,
+                    "hour": 7,
+                    "total_quadrants": 2,
+                    "extra_land_count": 1
+                  },
+                  {
+                    "step_index": 266,
+                    "day": 11,
+                    "hour": 2,
+                    "total_quadrants": 3,
+                    "extra_land_count": 2
+                  }
+                ],
+                "peak_plants": 58,
+                "peak_structures": 18,
+                "peak_animals": 17,
+                "crops": [
+                  "CARROT",
+                  "MELON",
+                  "STRAWBERRY",
+                  "WHEAT"
+                ],
+                "operation_counts": {
+                  "BUILD_COOP": 7,
+                  "BUILD_PASTURE": 13,
+                  "BUY_ANIMAL": 12,
+                  "BUY_LAND": 2,
+                  "BUY_PRODUCT": 67,
+                  "BUY_SEED": 189,
+                  "CARE": 388,
+                  "COLLECT_FERTILIZER": 356,
+                  "DIG": 36,
+                  "DROP": 49,
+                  "EAST": 573,
+                  "FEED": 351,
+                  "FERTILIZE": 106,
+                  "HARVEST": 483,
+                  "HIRE": 267,
+                  "NORTH": 926,
+                  "PASS": 499,
+                  "PICKUP": 209,
+                  "PLACE": 93,
+                  "PLANT": 239,
+                  "SELL": 437,
+                  "SOUTH": 504,
+                  "WATER": 1094,
+                  "WEST": 864
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "diagnosis": {
+        "route_at_144": 105,
+        "alignment_errors": [],
+        "per_step_status_anomalies": [],
+        "all_weed_dig_count": 19,
+        "weed_digs": [
+          {
+            "step": 547,
+            "actor": 7,
+            "position": [
+              8,
+              2
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 561,
+            "actor": 2,
+            "position": [
+              7,
+              3
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 561,
+            "actor": 6,
+            "position": [
+              5,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 563,
+            "actor": 3,
+            "position": [
+              8,
+              4
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 565,
+            "actor": 2,
+            "position": [
+              7,
+              2
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 567,
+            "actor": 3,
+            "position": [
+              8,
+              3
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 573,
+            "actor": 2,
+            "position": [
+              6,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 573,
+            "actor": 3,
+            "position": [
+              9,
+              4
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 593,
+            "actor": 6,
+            "position": [
+              9,
+              3
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 597,
+            "actor": 6,
+            "position": [
+              9,
+              2
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 597,
+            "actor": 10,
+            "position": [
+              8,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 608,
+            "actor": 5,
+            "position": [
+              5,
+              0
+            ],
+            "native_intent": [
+              "PASS"
+            ]
+          },
+          {
+            "step": 613,
+            "actor": 5,
+            "position": [
+              6,
+              0
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 617,
+            "actor": 8,
+            "position": [
+              7,
+              1
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 621,
+            "actor": 8,
+            "position": [
+              7,
+              0
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 674,
+            "actor": 2,
+            "position": [
+              3,
+              5
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 674,
+            "actor": 3,
+            "position": [
+              4,
+              5
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 675,
+            "actor": 7,
+            "position": [
+              4,
+              6
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          },
+          {
+            "step": 678,
+            "actor": 6,
+            "position": [
+              2,
+              7
+            ],
+            "native_intent": [
+              "DIG"
+            ]
+          }
+        ],
+        "weed_dig_native_intents": {
+          "['DIG']": 18,
+          "['PASS']": 1
+        },
+        "native_build_plant_pretiles": [
+          {
+            "operation": "BUILD_COOP",
+            "pre_tile_kind": "None",
+            "count": 5
+          },
+          {
+            "operation": "BUILD_PASTURE",
+            "pre_tile_kind": "None",
+            "count": 14
+          },
+          {
+            "operation": "PLANT",
+            "pre_tile_kind": "None",
+            "count": 237
+          },
+          {
+            "operation": "PLANT",
+            "pre_tile_kind": "PLANT",
+            "count": 2
+          }
+        ],
+        "weedlag_source_trigger_count": 0,
+        "weedlag_events": [],
+        "failed_animal_place_count": 0,
+        "failed_animal_places": [],
+        "unplaced_animals_at_day_ends": [
+          {
+            "step": 240,
+            "assets": {
+              "GOOSE": 0,
+              "COW": 0,
+              "SHEEP": 1
+            }
+          }
+        ],
+        "terminal_unplaced_animals": {
+          "GOOSE": 0,
+          "COW": 0,
+          "SHEEP": 0
+        },
+        "replay_info": {
+          "Agents": [
+            {
+              "Name": "OnlyFarms",
+              "ThumbnailUrl": null
+            },
+            {
+              "Name": "eviltsundera",
+              "ThumbnailUrl": null
+            }
+          ],
+          "EpisodeId": 111432530,
+          "LiveVideoPath": null,
+          "TeamNames": [
+            "OnlyFarms",
+            "eviltsundera"
+          ],
+          "seed": 637221232
+        },
+        "top_level_log_fields": []
+      }
+    }
+  ],
+  "summary": {
+    "audited_loss_episodes": 4,
+    "weedlag_source_triggers": 0,
+    "weed_digs": 77,
+    "failed_animal_places": 0,
+    "position": "DEPRIORITIZE_NO_TRIGGER_IN_THIS_FRESH_LOSS_SAMPLE",
+    "interpretation": "No source trigger is observed, so fixed-window weedlag reconnection cannot explain these four losses. This sample does not close the rare-event repair family."
+  },
+  "package_source_identity": {
+    "kind": "local_submission_archive_source_identity",
+    "captured_at": "2026-09-21T02:02:01.641988+00:00",
+    "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe D:\\project\\kaggriculture\\.research\\insight-contract-20260921\\crosscheck_insight.py",
+    "archive_path": "dist/oss-v53-opening-signature-20260921.tar.gz",
+    "archive_sha256": "a4ccafb698b3ce5dff747881d0b54b0cb9b13fd519d2825f53ff1bd8c473c399",
+    "canonical_v3_sha256": "690e61d5353bae3166c11494cbebe31d89390228fe7264d7ef49e6b21c1c3f5f",
+    "members": [
+      {
+        "name": "main.py",
+        "type": "0",
+        "bytes": 1036778
+      }
+    ],
+    "main_py_sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+    "local_decoded_source_sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+    "byte_identical": true,
+    "method": "stdlib tarfile read only; no extraction and no source execution",
+    "association": "local upload archive filename and canonical hash match the V53 upload record; CLI and public replays do not expose a server-side package hash"
+  },
+  "root_diagnostic_crosscheck": {
+    "kind": "independent_static_replay_analysis_review",
+    "captured_at": "2026-09-21T02:02:01.641988+00:00",
+    "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe D:\\project\\kaggriculture\\.research\\insight-contract-20260921\\crosscheck_insight.py",
+    "result_path": "replay_catalog/references/insight-own-replays-2026-09-21.json",
+    "result_sha256": "4c607f891180a00f06a5a5a58f9b1454bab1f52aa72702dbf53ca33d6ab1ef06",
+    "analysis_source_sha256": "e4833a95b087f1dddde1907eb2283b2235c61958287ed11b8c791a1bfefe84b7",
+    "root_scope_disclosures_present": true,
+    "rows": [
+      {
+        "episode_id": 111432530,
+        "fall": 35,
+        "mirror_like": false,
+        "hindsight_rows_checked": 10,
+        "raw_sha256_verified": true,
+        "protected_by_observer_id_scan": true
+      },
+      {
+        "episode_id": 111417172,
+        "fall": 30,
+        "mirror_like": false,
+        "hindsight_rows_checked": 3,
+        "raw_sha256_verified": true,
+        "protected_by_observer_id_scan": true
+      },
+      {
+        "episode_id": 111392572,
+        "fall": 30,
+        "mirror_like": false,
+        "hindsight_rows_checked": 0,
+        "raw_sha256_verified": true,
+        "protected_by_observer_id_scan": true
+      },
+      {
+        "episode_id": 111375249,
+        "fall": 60,
+        "mirror_like": true,
+        "hindsight_rows_checked": 0,
+        "raw_sha256_verified": true,
+        "protected_by_observer_id_scan": true
+      }
+    ],
+    "conclusion": "Opening gate and the 13 reported next-step order coincidences align with raw pre-action observations. They do not establish missing profitable sales.",
+    "boundaries": [
+      "The scan covers decision steps 150 through 698 and opponent t+1 orders only; the production predictor also permits decision step 699 and t+2 predictions.",
+      "The scan uses pre-action shed, not projected stock including same-turn unit deposits; it does not check production's next-48-turn planned sale quantity or inner layer order list.",
+      "Opponent orders are issued, not necessarily executed; quoted price times stock is not recoverable counterfactual revenue.",
+      "Repeated rows may concern the same held inventory; the 13 rows are not independent samples or disjoint profit opportunities.",
+      "reference_replay_profile first_purchase_step and first_sell_step are post-action replay row/day/hour coordinates; they must not be described as decision-step coordinates.",
+      "An empty coincidence list cannot exclude every actionable event in the full production prediction window."
+    ]
+  },
+  "raw_retention": {
+    "kind": "observer_cache_retention_check",
+    "captured_at": "2026-09-21T02:02:01.641988+00:00",
+    "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe D:\\project\\kaggriculture\\.research\\insight-contract-20260921\\crosscheck_insight.py",
+    "all_selected_ids_protected": true,
+    "location": ".research/competition-observer/objects/",
+    "independent_permanent_archive": false,
+    "scope": "IDs present in repository evidence are excluded by observer pruning. This does not create an independent raw archive or a clone-recoverable package/raw lineage."
+  }
+}

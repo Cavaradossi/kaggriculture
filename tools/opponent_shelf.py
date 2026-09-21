@@ -32,8 +32,7 @@ PULLS_20260909 = Path(
 )
 MAIN_OSS = ROOT / ".research" / "open_source"
 
-REQUIRED = ("agent_id", "kind", "path", "source_sha256", "captured_at",
-            "source", "license_status")
+REQUIRED = ("agent_id", "kind", "path", "source_sha256", "captured_at", "source")
 GIT_KINDS = {"file", "scripted"}
 UNTRACKED_KIND = "research_untracked"
 
@@ -702,7 +701,6 @@ def extract_all(document=None, captured_at=None):
                 "source_sha256": sha256_file(main_path),
                 "captured_at": captured_at,
                 "source": spec["source"] + ("; file %s" % used if used else ""),
-                "license_status": "UNVERIFIED",
                 "optional_in_ci": True,
                 "aliases": spec.get("aliases") or [],
             }

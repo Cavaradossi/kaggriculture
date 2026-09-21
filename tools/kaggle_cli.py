@@ -37,6 +37,9 @@ def kaggle_env(base=None):
     env = os.environ.copy() if base is None else dict(base)
     env["NO_PROXY"] = "*"
     env["no_proxy"] = "*"
+    # 2026-09-21: kaggle.exe crashes writing emoji (e.g. a team name 🏆) to a
+    # GBK console and returns exit 1 after printing the full CSV; force UTF-8.
+    env["PYTHONIOENCODING"] = "utf-8"
     return env
 
 

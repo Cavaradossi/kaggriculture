@@ -61,6 +61,7 @@ def run_cli(*args, attempts=4, base_backoff=1.5, max_backoff=20.0):
             result = subprocess.run(
                 [kaggle_executable(), *map(str, args)], cwd=ROOT,
                 text=True, capture_output=True, check=True,
+                encoding="utf-8", errors="replace",
                 env=kaggle_env(),
             )
             return result.stdout

@@ -21,7 +21,7 @@ Kaggriculture 不是传统的表格预测赛，而是 Kaggle Featured Simulation
 - 随机性与鲁棒性：随机杂草、匹配对手、动态价格以及可能存在的实现边界；
 - 工程稳定性：线上 submission 先与自身进行验证局，超时、异常或打包错误会直接判 `Error`；默认 `actTimeout=1` 秒，整局初始 `remainingOverageTime=60` 秒。
 
-1 秒的逐回合时限会直接约束技术路线：不适合在 720 个回合中反复运行深度搜索、重型 MCTS 或大模型推理。优先采用规则策略、轻量前瞻、增量状态维护、跨回合计划缓存，并为最坏路径设置硬性时间预算。
+1 秒的逐回合时限约束部署热路径：本仓禁止在线搜索、MCTS、模型拟合或大模型推理；规则、查表、已编译条件分支或轻量学习消费者都须实测冷启动、最坏回合和整局 overage。离线训练/搜索成本与部署成本分开评估，一次特定网络或调用实现的超时不能推出整个 ML/RL 方法族不可用。
 
 参赛人数、团队数和提交数增长很快，应以比赛主页实时显示为准；历史快照只适合观察比赛热度，不应作为稳定赛事参数维护。
 
@@ -69,8 +69,10 @@ Evaluation 页面没有公开 rating 的数值初始值、内部更新系数、`
 
 官方额度应以 CLI 实时查询为准，而不是根据历史提交数推算：
 
-```bash
-.venv/bin/kaggle competitions submission-limits kaggriculture --json
+```python
+from tools.kaggle_cli import run_kaggle
+
+print(run_kaggle("competitions", "submission-limits", "kaggriculture", "--json").stdout)
 ```
 
 该命令返回 `numToday`、`numTotal` 和 `numAllowedNow` 等字段。额度是上限，且
@@ -345,14 +347,12 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 - Simulation competition 没有传统意义上的 Private Leaderboard；排名由 episode 表现按 Evaluation 页面说明聚合。
 - episode replay（包括 agent 的动作）可能公开并可下载，因此不能把策略保密建立在动作不可见之上。
 
-### 11.2 数据、外部资源与代码许可
+### 11.2 数据与外部资源
 
-- Competition Data 的许可为 Apache 2.0，可用于商业或非商业目的、参赛、Kaggle 论坛、学术研究和教育。
+- Competition Data 可用于商业或非商业目的、参赛、Kaggle 论坛、学术研究和教育。
 - 参赛者必须采取合理措施，防止未接受规则的人访问 Competition Data；不能向未参赛方传输、复制、发布、再分发或提供受规则约束的数据。
 - 允许使用外部数据、预训练模型、LLM 和工具，但必须免费公开且对所有参赛者同等可得，或满足主办方的“Reasonableness”标准：成本低、地域和获取限制合理，不能实质排除其他参赛者。
-- 允许使用 AML/AutoML 工具，但参赛者必须拥有足以遵守比赛规则和获奖许可义务的授权。
-- 在 Kaggle 竞赛论坛或 Notebook 中公开分享 Competition Code 时，该代码须按 OSI 批准且不限制商业用途的开源许可共享。
-- 使用的开源代码原则上也必须采用 OSI 批准且不限制商业用途的许可。引入依赖前应建立 license inventory。
+- 允许使用 AML/AutoML 工具，但参赛者必须拥有足以遵守比赛规则的授权。
 
 ### 11.3 线上 agent 的封闭性
 
@@ -363,20 +363,17 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 - 不应设计跨 episode 的外部记忆、遥测、回传或协作通道；
 - 外部数据/模型“可用于开发”不等于线上可以动态调用其服务。
 
-### 11.4 获奖许可与复现义务
+### 11.4 获奖复现义务
 
-- Winner License Type 为 CC-BY 4.0；获奖 submission 及其生成源码需要按规则授予 Sponsor 相应许可。
-- CC-BY 4.0 通常用于作品许可，并不是 OSI 批准的软件许可证，而 Rules 正文又包含 OSI-approved license 的模板化表述。潜在获奖者在确定代码仓库许可证和交付方式前，应向 Kaggle/主办方确认具体口径，不应自行把获奖代码简单标成某个软件许可证。
-- 商业通用软件、以及许可证不兼容的输入数据/预训练模型存在规则列明的例外，但必须如实识别并说明获取方式和复现参数。
 - 潜在获奖者需提供可复现的方法说明，可能包括架构、预处理、损失、训练细节、超参数、完整代码仓库和详细运行说明。
-- Sponsor 可要求通过录制电话或 panel 讨论结果，并要求签署资格、许可、免责声明和税务文件。
+- Sponsor 可要求通过录制电话或 panel 讨论结果，并要求签署资格、免责声明和税务文件。
 - 团队奖金默认在合格成员间平均分配，除非全队一致同意其他方案并在发奖前通知 Kaggle。
 
 ### 11.5 其他重要条款
 
 - Competition Sponsor 是 Google LLC；争议默认适用 California law，并由 Santa Clara County 的州或联邦法院管辖。
 - 外部单位的员工等可能允许参赛，但可能没有获奖资格；一般资格还受年龄、居住地、制裁和当地法律限制。
-- 潜在获奖者必须及时响应通知、完成资格与合规审查；不响应、许可冲突、作弊或破坏比赛可导致取消资格。
+- 潜在获奖者必须及时响应通知、完成资格与合规审查；不响应、作弊或破坏比赛可导致取消资格。
 - 奖金税费由获奖者承担。
 
 ## 12. 2026-08-06 机制勘误与剩余版本风险
@@ -402,26 +399,33 @@ episode 可用 `env.configuration["marketParams"]` 稀疏覆盖每个资源的 `
 
 ### 13.1 Competition Data
 
-Competition Data 提供赛事说明文件；文件集合、大小和许可应在使用时重新查询并记录哈希，不能把页面快照当作长期版本标识。当前仓库基线使用：
+Competition Data 提供赛事说明文件；文件集合与大小应在使用时重新查询并记录哈希，不能把页面快照当作长期版本标识。当前仓库基线使用：
 
 - `AGENTS.md`
 - `README.md`
 
 登录并接受规则后已读取两份正文。`README.md` 是完整游戏规则、价格函数、城镇需求和结算顺序；`AGENTS.md` 是面向 agent 作者的入门规范，明确了 observation/action 协议、本地测试、CLI、打包、回放与日志流程。本文第 4 至第 10 节已吸收其关键内容。
 
-```bash
-kaggle competitions download kaggriculture -p kaggriculture-data
+```python
+from tools.kaggle_cli import run_kaggle
+
+print(run_kaggle("competitions", "download", "kaggriculture", "-p", "kaggriculture-data").stdout)
 ```
 
 ### 13.2 官方与社区公开资源
 
-官方 Getting Started notebook 负责演示接口，不代表竞争基线。Competition Code 中存在作者公开的高分/Top-meta agent，例如 `boatlee/v16-rc5-high-score-8c-4s-premium-market-lead`、`salemali7/3094-score-kaggriculture`、`andrewsokolovsky/kaggriculture-breaking-the-tie-2883-score` 和多份 strict-future/closed-loop notebook。Discussion 中有最终评测、Daily Top Episodes Dataset、balance changes、leaderboard path dependence、agent evaluation 和 self-play RL 等主题。
+官方 Getting Started notebook 负责演示接口，不代表竞争基线。Competition Code 包含完整 agent、评测工具、方法演示和派生包装；当前清单与版本由捕获索引维护，不能把旧作者名单当作当前候选集合。Discussion 中的评测和算法说法只作为带来源的假设，除非已由官方规则或可复核测试支持。
 
-这些名称只证明资源公开存在；标题中的分数、排名和“top”均为作者声明或动态观测，不是质量认证。使用前应固定 notebook 版本、审计许可与依赖、提取可验证机制，并相对本仓 production control 做闭环复验。当前列表可用以下命令重新发现：
+标题中的分数、排名和“top”均为作者声明或动态观测，不是质量认证。使用前固定 owner/slug、可取得的 kernel/version ID、捕获时间与源码/载荷哈希。机制归因使用冻结 mechanism control；是否值得替换线上方案使用现查 latest-two 的 promotion control，并加入多样可执行考官，具体合同见 `TESTING.md §1.2`。根 production 或旧回归考官不能自动替代在槽对照。
 
-```bash
-kaggle kernels list --competition kaggriculture --sort-by scoreDescending --format json
-kaggle competitions topics list kaggriculture --format json
+所有 Kaggle CLI 调用优先通过 `tools/kaggle_cli.py` 的 `run_kaggle()`；不在 shell 手写 `NO_PROXY` 或绕过封装。封装是 Python API，不是独立命令行转发器。当前列表可用以下查询重新发现，并为输出记录准确捕获时间和命令：
+
+```python
+from tools.kaggle_cli import run_kaggle
+
+print(run_kaggle("kernels", "list", "--competition", "kaggriculture",
+                 "--search", "kaggriculture", "--sort-by", "dateRun", "--csv").stdout)
+print(run_kaggle("competitions", "topics", "list", "kaggriculture", "--format", "json").stdout)
 ```
 
 不要盲目复制公开 notebook。其 score 是动态匹配结果，且可能依赖当时对手池；应抽取机制、做消融，并在本地对多种 opponent/seed 评测。
@@ -435,7 +439,7 @@ python tools/bootstrap_env.py
 ./.venv/bin/python tools/verify_engine.py --expect current
 ```
 
-当前官方 agent 规范支持三种 Kaggle CLI 鉴权方式：将 API token 保存到 `~/.kaggle/access_token`（Unix 下可执行 `chmod 600 ~/.kaggle/access_token`）、运行 `kaggle auth login`，或设置 `KAGGLE_API_TOKEN` 环境变量。Windows 不使用 `chmod`，应采用等价的用户私有文件权限；token 不得写入日志、提交包或公开 notebook。可用 `kaggle competitions pages kaggriculture --content` 拉取竞赛页面正文，具体命令以当前 CLI 版本的 `--help` 为准。
+当前官方 agent 规范支持三种 Kaggle CLI 鉴权方式：将 API token 保存到 `~/.kaggle/access_token`（Unix 下可执行 `chmod 600 ~/.kaggle/access_token`）、运行 `kaggle auth login`，或设置 `KAGGLE_API_TOKEN` 环境变量。Windows 不使用 `chmod`，应采用等价的用户私有文件权限；token 不得写入日志、提交包或公开 notebook。已有登录会话优先复用，不读取凭据内容。竞赛页面正文可通过 `run_kaggle("competitions", "pages", "kaggriculture", "--content")` 查询，具体命令以当前 CLI 版本的 `--help` 为准。
 
 ```python
 from kaggle_environments import make
@@ -459,30 +463,34 @@ beginner.run([my_agent, "random"])
 ### 14.2 submission 契约
 
 - submission 根目录必须有 `main.py`；
-- 其中必须暴露名为 `agent` 的函数；
+- 本仓入口暴露名为 `agent` 的函数；pin 后 Kaggle loader 实际选取模块最后绑定的 callable 并按参数数截参，因此还必须通过 `TESTING.md` 的 `SUB-001` loader 检查，不能只按函数名导入验证；
 - 单文件可以直接提交 `main.py`；
 - 多文件需打成 `tar.gz`，并确保 `main.py` 位于压缩包根目录；
 - 线上文件位于 `/kaggle_simulations/agent/`，相对导入必须按此设计；
 - submission 最大 100 MiB；资源约为 8 GiB HDD、6.5 GiB RAM、1.6 vCPU。
 - 最终截止前不要用未经充分本地验证和线上回放检查的实验版本覆盖最近两个 submission 槽位；Evaluation 明确说明 latest 2 会被跟踪并用于最终评测。最后两次提交前应保留一版冻结 incumbent，避免两个槽位同时变成未经验证的 challenger。
 
-```bash
-kaggle competitions submit kaggriculture -f main.py -m "baseline v1"
-tar -czf submission.tar.gz main.py helper.py
-kaggle competitions submit kaggriculture -f submission.tar.gz -m "multi-file v1"
-# Notebook/kernel submission (when the submission is attached to a kernel)
-kaggle competitions submit kaggriculture -k YOUR_USERNAME/kaggriculture-agent -f submission.tar.gz -v 1 -m "Notebook agent v1"
+以下只展示 CLI 语法，不构成上传授权；先完成 `SUBMIT_CHECKLIST.md`，默认 production 用 `tools/package.py` 构建，隔离候选须审计其实际上传包。
+
+```python
+from tools.kaggle_cli import run_kaggle
+
+result = run_kaggle("competitions", "submit", "kaggriculture",
+                    "-f", "submission.tar.gz", "-m", "reviewed candidate")
+print(result.stdout)
 ```
 
 常用诊断命令：
 
-```bash
-kaggle competitions submissions kaggriculture
-kaggle competitions episodes <SUBMISSION_ID>
-kaggle competitions replay <EPISODE_ID> -p ./replays
-kaggle competitions logs <EPISODE_ID> 0 -p ./logs
-kaggle competitions leaderboard kaggriculture -s
+```python
+from tools.kaggle_cli import run_kaggle
+
+print(run_kaggle("competitions", "submissions", "kaggriculture", "--csv").stdout)
+print(run_kaggle("competitions", "episodes", "<SUBMISSION_ID>", "--csv").stdout)
+print(run_kaggle("competitions", "leaderboard", "kaggriculture", "-s").stdout)
 ```
+
+回放下载与日志查询优先使用 `REPLAY_GOVERNANCE.md` 的同步/审计工具，以保留目录、来源、哈希和容量护栏。
 
 提交前必须先在网页点击 `Join Competition` 接受规则；报名截止后不能再接受规则进入比赛。
 
@@ -494,7 +502,7 @@ kaggle competitions leaderboard kaggriculture -s
 
 登录授权已经确认 Rules 页和 Competition Data 正文。以下动态信息或实现行为仍未核实：
 
-- Daily Top Episodes Dataset 的字段和使用许可；
+- Daily Top Episodes Dataset 的字段；
 - Rules 中通用资格限制对当前参赛者个人情况的适用性；
 - Kaggle 线上 replay 已观察 `module_version=1.32.7`，但线上评测后端是否与本地审计的 1.32.7 源码哈希完全相同仍需通过 submission replay 与日志验证；不得从版本字符串单独推出字节级等价。
 - 页面文档、下载 kit、本地 PyPI wheel 和线上评测后端是否完全同版本。
