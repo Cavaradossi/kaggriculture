@@ -1,0 +1,315 @@
+{
+  "kind": "endgame_sell_ceiling",
+  "card_id": "CARD-ENDGAME-SELL-CEILING-20260921",
+  "captured_at": "2026-09-21T20:29:11.688810+00:00",
+  "source": "python tools/endgame_sell_ceiling.py --opponent tests\\fixtures\\opponents\\king-buy30-sell25\\main.py --seeds 6296 6297 6298 6299",
+  "note": "per-unit committed sales only; zero market impact allowed for, so this is a ceiling and not a forecast",
+  "episodes": [
+    {
+      "seed": 6296,
+      "units_sold_all_season": 1536,
+      "units_sold_late": 262,
+      "coins_from_late_sales": 15987.0,
+      "ceiling_if_late_units_had_gone_at_earlier_best": 12096.0,
+      "ceiling_only_after_the_good_existed": 11232.0,
+      "per_item": {
+        "CARROT": {
+          "late_units": 84,
+          "late_mean_price": 78.4,
+          "best_earlier_price": 0,
+          "ceiling_extra": 0.0,
+          "first_day_in_shed": 27,
+          "best_price_after_it_existed": 86,
+          "actionable_ceiling": 653.0
+        },
+        "EGG": {
+          "late_units": 18,
+          "late_mean_price": 59.0,
+          "best_earlier_price": 58.0,
+          "ceiling_extra": 0.0,
+          "first_day_in_shed": 14,
+          "best_price_after_it_existed": 59,
+          "actionable_ceiling": 0.0
+        },
+        "FERTILIZER": {
+          "late_units": 17,
+          "late_mean_price": 4.1,
+          "best_earlier_price": 100.0,
+          "ceiling_extra": 1630.0,
+          "first_day_in_shed": 1,
+          "best_price_after_it_existed": 99,
+          "actionable_ceiling": 1613.0
+        },
+        "MILK": {
+          "late_units": 32,
+          "late_mean_price": 2.9,
+          "best_earlier_price": 201.0,
+          "ceiling_extra": 6340.0,
+          "first_day_in_shed": 10,
+          "best_price_after_it_existed": 179,
+          "actionable_ceiling": 5636.0
+        },
+        "STRAWBERRY": {
+          "late_units": 20,
+          "late_mean_price": 212.1,
+          "best_earlier_price": 227.0,
+          "ceiling_extra": 298.0,
+          "first_day_in_shed": 16,
+          "best_price_after_it_existed": 218,
+          "actionable_ceiling": 118.0
+        },
+        "WHEAT": {
+          "late_units": 69,
+          "late_mean_price": 39.9,
+          "best_earlier_price": 43.0,
+          "ceiling_extra": 216.0,
+          "first_day_in_shed": 0,
+          "best_price_after_it_existed": 43,
+          "actionable_ceiling": 216.0
+        },
+        "WOOL": {
+          "late_units": 22,
+          "late_mean_price": 53.8,
+          "best_earlier_price": 218.0,
+          "ceiling_extra": 3612.0,
+          "first_day_in_shed": 6,
+          "best_price_after_it_existed": 190,
+          "actionable_ceiling": 2996.0
+        }
+      }
+    },
+    {
+      "seed": 6297,
+      "units_sold_all_season": 1536,
+      "units_sold_late": 262,
+      "coins_from_late_sales": 15428.0,
+      "ceiling_if_late_units_had_gone_at_earlier_best": 11837.0,
+      "ceiling_only_after_the_good_existed": 9674.0,
+      "per_item": {
+        "CARROT": {
+          "late_units": 84,
+          "late_mean_price": 82.2,
+          "best_earlier_price": 0,
+          "ceiling_extra": 0.0,
+          "first_day_in_shed": 27,
+          "best_price_after_it_existed": 87,
+          "actionable_ceiling": 412.0
+        },
+        "EGG": {
+          "late_units": 18,
+          "late_mean_price": 72.4,
+          "best_earlier_price": 69.0,
+          "ceiling_extra": 0.0,
+          "first_day_in_shed": 14,
+          "best_price_after_it_existed": 74,
+          "actionable_ceiling": 29.0
+        },
+        "FERTILIZER": {
+          "late_units": 17,
+          "late_mean_price": 1.9,
+          "best_earlier_price": 100.0,
+          "ceiling_extra": 1668.0,
+          "first_day_in_shed": 1,
+          "best_price_after_it_existed": 99,
+          "actionable_ceiling": 1651.0
+        },
+        "MILK": {
+          "late_units": 32,
+          "late_mean_price": 1.1,
+          "best_earlier_price": 154.0,
+          "ceiling_extra": 4892.0,
+          "first_day_in_shed": 10,
+          "best_price_after_it_existed": 101,
+          "actionable_ceiling": 3196.0
+        },
+        "STRAWBERRY": {
+          "late_units": 20,
+          "late_mean_price": 217.9,
+          "best_earlier_price": 230.0,
+          "ceiling_extra": 242.0,
+          "first_day_in_shed": 16,
+          "best_price_after_it_existed": 223,
+          "actionable_ceiling": 102.0
+        },
+        "WHEAT": {
+          "late_units": 69,
+          "late_mean_price": 40.2,
+          "best_earlier_price": 44.0,
+          "ceiling_extra": 265.0,
+          "first_day_in_shed": 0,
+          "best_price_after_it_existed": 43,
+          "actionable_ceiling": 196.0
+        },
+        "WOOL": {
+          "late_units": 22,
+          "late_mean_price": 1.2,
+          "best_earlier_price": 218.0,
+          "ceiling_extra": 4770.0,
+          "first_day_in_shed": 6,
+          "best_price_after_it_existed": 187,
+          "actionable_ceiling": 4088.0
+        }
+      }
+    },
+    {
+      "seed": 6298,
+      "units_sold_all_season": 1536,
+      "units_sold_late": 262,
+      "coins_from_late_sales": 11542.0,
+      "ceiling_if_late_units_had_gone_at_earlier_best": 13056.0,
+      "ceiling_only_after_the_good_existed": 12222.0,
+      "per_item": {
+        "CARROT": {
+          "late_units": 84,
+          "late_mean_price": 37.7,
+          "best_earlier_price": 0,
+          "ceiling_extra": 0.0,
+          "first_day_in_shed": 27,
+          "best_price_after_it_existed": 41,
+          "actionable_ceiling": 278.0
+        },
+        "EGG": {
+          "late_units": 18,
+          "late_mean_price": 70.4,
+          "best_earlier_price": 68.0,
+          "ceiling_extra": 0.0,
+          "first_day_in_shed": 14,
+          "best_price_after_it_existed": 71,
+          "actionable_ceiling": 11.0
+        },
+        "FERTILIZER": {
+          "late_units": 17,
+          "late_mean_price": 1.9,
+          "best_earlier_price": 100.0,
+          "ceiling_extra": 1668.0,
+          "first_day_in_shed": 1,
+          "best_price_after_it_existed": 99,
+          "actionable_ceiling": 1651.0
+        },
+        "MILK": {
+          "late_units": 32,
+          "late_mean_price": 40.1,
+          "best_earlier_price": 205.0,
+          "ceiling_extra": 5277.0,
+          "first_day_in_shed": 10,
+          "best_price_after_it_existed": 198,
+          "actionable_ceiling": 5053.0
+        },
+        "STRAWBERRY": {
+          "late_units": 20,
+          "late_mean_price": 166.9,
+          "best_earlier_price": 214.0,
+          "ceiling_extra": 942.0,
+          "first_day_in_shed": 16,
+          "best_price_after_it_existed": 204,
+          "actionable_ceiling": 742.0
+        },
+        "WHEAT": {
+          "late_units": 69,
+          "late_mean_price": 35.2,
+          "best_earlier_price": 41.0,
+          "ceiling_extra": 399.0,
+          "first_day_in_shed": 0,
+          "best_price_after_it_existed": 41,
+          "actionable_ceiling": 399.0
+        },
+        "WOOL": {
+          "late_units": 22,
+          "late_mean_price": 1.2,
+          "best_earlier_price": 218.0,
+          "ceiling_extra": 4770.0,
+          "first_day_in_shed": 6,
+          "best_price_after_it_existed": 187,
+          "actionable_ceiling": 4088.0
+        }
+      }
+    },
+    {
+      "seed": 6299,
+      "units_sold_all_season": 1536,
+      "units_sold_late": 262,
+      "coins_from_late_sales": 18203.0,
+      "ceiling_if_late_units_had_gone_at_earlier_best": 9293.0,
+      "ceiling_only_after_the_good_existed": 8604.0,
+      "per_item": {
+        "CARROT": {
+          "late_units": 84,
+          "late_mean_price": 54.6,
+          "best_earlier_price": 0,
+          "ceiling_extra": 0.0,
+          "first_day_in_shed": 27,
+          "best_price_after_it_existed": 56,
+          "actionable_ceiling": 119.0
+        },
+        "EGG": {
+          "late_units": 18,
+          "late_mean_price": 53.0,
+          "best_earlier_price": 53.0,
+          "ceiling_extra": 0.0,
+          "first_day_in_shed": 14,
+          "best_price_after_it_existed": 53,
+          "actionable_ceiling": 0.0
+        },
+        "FERTILIZER": {
+          "late_units": 17,
+          "late_mean_price": 1.2,
+          "best_earlier_price": 100.0,
+          "ceiling_extra": 1679.0,
+          "first_day_in_shed": 1,
+          "best_price_after_it_existed": 99,
+          "actionable_ceiling": 1662.0
+        },
+        "MILK": {
+          "late_units": 32,
+          "late_mean_price": 159.8,
+          "best_earlier_price": 240.0,
+          "ceiling_extra": 2565.0,
+          "first_day_in_shed": 10,
+          "best_price_after_it_existed": 239,
+          "actionable_ceiling": 2533.0
+        },
+        "STRAWBERRY": {
+          "late_units": 20,
+          "late_mean_price": 245.3,
+          "best_earlier_price": 251.0,
+          "ceiling_extra": 113.0,
+          "first_day_in_shed": 16,
+          "best_price_after_it_existed": 247,
+          "actionable_ceiling": 39.0
+        },
+        "WHEAT": {
+          "late_units": 69,
+          "late_mean_price": 28.4,
+          "best_earlier_price": 40.0,
+          "ceiling_extra": 803.0,
+          "first_day_in_shed": 0,
+          "best_price_after_it_existed": 39,
+          "actionable_ceiling": 734.0
+        },
+        "WOOL": {
+          "late_units": 22,
+          "late_mean_price": 30.1,
+          "best_earlier_price": 218.0,
+          "ceiling_extra": 4133.0,
+          "first_day_in_shed": 6,
+          "best_price_after_it_existed": 190,
+          "actionable_ceiling": 3517.0
+        }
+      }
+    }
+  ],
+  "ceiling_per_seed": [
+    12096.0,
+    11837.0,
+    13056.0,
+    9293.0
+  ],
+  "median_ceiling": 12096.0,
+  "actionable_per_seed": [
+    11232.0,
+    9674.0,
+    12222.0,
+    8604.0
+  ],
+  "median_actionable": 11232.0
+}

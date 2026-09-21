@@ -1,0 +1,76 @@
+{
+  "kind": "preregistration",
+  "card_id": "CARD-ENDGAME-CLIP-RELEASE-20260921",
+  "topic": "endgame-clip-release",
+  "branch": "exp/win/endgame-clip-release",
+  "lane": "market",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "nothing has been built or run beyond the ceiling census; G2 candidate, G3 paired gate, G4 runtime and G5 release all ahead, and no gate of this card authorises an upload",
+  "registered_at_utc": "2026-09-21T20:32:00Z",
+  "status": "REGISTERED_AWAITING_PORTFOLIO_SELECTION",
+  "problem_contracts": ["PROBLEM_MAP.md MARKET-01 and ECON-01", "PROBLEM_MAP.md SCHED-01 standing measuring rule for any labour or release edit", "MODELING.md 3.3 two-sided curves and absorption depth", "MODELING.md 4.3 cash as an instant constraint"],
+  "question": "The shipped tape holds milk, wool and fertilizer and sells them on the last two days at prices at or near the one-coin floor, although those goods exist from days 6 to 10 onward and the same season showed prices of 100 to 220 for them. Is releasing that clip during the season worth real paired cash, or is the arithmetic ceiling an illusion created by ignoring our own market impact?",
+  "measured_before_registering": {
+    "instrument": "tools/endgame_sell_ceiling.py counting per-unit committed sales from tools/market_cash_recorder.py, not the requested quantities written in the tape",
+    "season_units_sold": 1536,
+    "units_sold_on_days_28_and_29": 262,
+    "coins_those_brought": [15987.0, 15428.0, 11542.0, 18203.0],
+    "best_realised_price_once_the_good_existed": {"WOOL": [187, 190], "MILK": [101, 179], "FERTILIZER": [99, 99]},
+    "mean_realised_price_of_those_late_units": {"WOOL": [1.2, 53.8], "MILK": [1.1, 40.1], "FERTILIZER": [1.9, 4.1]},
+    "ceiling_only_after_the_good_existed": [11232, 9674, 12222, 8604],
+    "median_ceiling": 11232,
+    "first_day_in_shed": {"WOOL": 6, "MILK": 10, "FERTILIZER": 1, "EGG": 14, "STRAWBERRY": 16},
+    "products_with_nothing_to_gain": "EGG, STRAWBERRY, WHEAT and CARROT are already sold near their own best reachable price, so this is an animal-clip problem and not a general retiming problem",
+    "evidence": "src/agent/experiments/results/endgame_sell_ceiling_20260921/ceiling.json",
+    "seeds": "6296-6299, a band the registry already records as consumed, so the census claims no unseen data"
+  },
+  "hypothesis": "A price-conditioned release of the animal clip is worth paired cash because the goods are already produced, already in the shed, and already scheduled for sale - only the day is wrong. The deployed entry today looks one turn ahead of its own tape when it pulls a planned sale forward, which is the mechanism card 37 measured, and 500 turns of distance are outside that window: card 37's arms shifted sales by 4, 24 and 40 turns and its whole open-loop ceiling was 3,262 coins, so this shape has not been tested by it.",
+  "why_not_already_priced": "Cards 36 and 37 priced order placement within a turn and horizon up to 40 turns, the terminal-exit card priced clamping over-quantity terminal sells to visible stock, and card 18 calibrated what the engine really pays. None of them priced moving a held clip from day 28 to an earlier day on the strength of a price the engine actually showed while we were watching it.",
+  "candidate_form": {
+    "shape": "a deterministic release rule read from a table: per product, a minimum realised price and a maximum units per turn, evaluated against the public price the agent is already shown, appended into the same market list the entry builds today",
+    "products_in_scope": ["WOOL", "MILK"],
+    "products_excluded_and_why": {
+      "FERTILIZER": "it is an input we also buy; selling it earlier can cost field production, and its 1.6k is not ours to take without re-running the fertilizer ledger",
+      "EGG_STRAWBERRY_WHEAT_CARROT": "ceiling at or below a few hundred coins, below the effect-size screen this card itself applies"
+    },
+    "offline_fit": "thresholds come from recorded own-season price paths through the per-unit recorder, one fit per product, no online fitting",
+    "export": "the table is data beside the existing tape file; the entry keeps reading a table and stays a lookup plus thin repair",
+    "fallback": "if the table is absent or the price is unreadable the entry behaves exactly as it does today"
+  },
+  "representation_contract": "release is decided from the agent's own legal observation only: public market prices, own shed counts, own cash. No opponent state, no sealed data, no search, no model import in the online path.",
+  "code_scope": "one layer in the market row assembly of root main.py plus its table file; no change to the executor, the tape rows, params or any legacy module",
+  "data_splits": "stage 0 and the ceiling reuse consumed seeds 6296-6299; candidate fitting uses a named recorded band; the paired gate uses a fresh band that tools/mission_chain_seed_walk.py must first report clean, and holdout stays sealed",
+  "metrics_primary": "paired terminal cash per two-seat seed cluster against the shipped parent and against the promotion control, with the cluster standard deviation measured on this card's own stage 0",
+  "gates": {
+    "G0_instrument_identity": "the release layer switched off must reproduce the parent byte for byte on the same seed, both seats, so an OFF path is proven and not assumed",
+    "G1_impact_reality_check": "the ceiling ignores our own impact. Re-sell the same 262-unit clip earlier inside the pinned engine and read the realised prices: if the closed-loop gain is not at least the lane's +2,000 cash funding line, the card stops here at candidate cost only",
+    "G2_candidate": "two thresholds per product from the recorded price paths, at most four candidates, each run to DONE on both seats on a walked band, with a one-sided interval against zero impact",
+    "G3_paired_gain": "paired terminal cash against the shipped parent and against the promotion control, cluster sd measured in this card, and a candidate is booked as examiner-specific if it gains against one and not the other",
+    "G4_runtime": "measured with tools/decision_budget_measure.py on the deployed bytes against the allowance the runtime card established: mean at or under 20.7 ms per turn and whole-episode act under a quarter of the sixty-second reserve, fallback still returning a schema-valid action",
+    "G5_release": "the repository release set and EVAL-01, which this card may not weaken or self-authorise"
+  },
+  "budget": "stage 0 spent four episodes. G1 is a dozen recorded runs, G2 at most four candidates on a walked band, G3 the paired design sized from the sd this card measures at stage 0 - about 31 clusters at the ceiling's median effect if the spread stays at the tape-edit level. Sequential runs to keep memory flat, roughly five seconds an episode on this machine.",
+  "stop_conditions": [
+    "0: if the OFF path is not byte-identical to the parent, the layer is wrong and no number from it is kept",
+    "1: if G1 shows the mid-season market cannot absorb the clip without taking our own price down to the point where the gain falls under +2,000 coins per cluster, the card stops as impact-bound and reports how much of the 11,232 ceiling survived",
+    "2: if a candidate gains against the shipped parent but not against the promotion control, it is booked as examiner-specific and not promoted",
+    "3: if the layer exceeds its runtime allowance it stops as a runtime failure and not as a strategy result",
+    "4: any release that reduces the animals' own feed or the fertilizer actually applied is a production loss and voids the candidate",
+    "5: no gate of this card authorises an upload, a merge, a tag or a slot action"
+  ],
+  "non_goals": [
+    "no new production, no new verbs, no change to what is planted or kept; this card only moves the day a held good is offered",
+    "no online search, fitting or model import",
+    "no re-litigating sale horizon within 40 turns, order placement, feed supply, the runtime reserve, the labour and crew decisions or re-sequencing the shipped schedule, all closed elsewhere",
+    "no reading of the sealed holdout and no promotion claim from a public panel"
+  ],
+  "attribution_rule": "the release rule, its table and its verification are self-built; the parent package remains the open-source tape chassis it is fitted to, and any gain is booked as parent plus verified increment, never as an original strategy. Card 37's ceiling and card 18's calibration are cited as inputs, not as this card's result.",
+  "deliverables": [
+    "src/agent/experiments/results/endgame_sell_ceiling_20260921/ceiling.json, already produced, as the pre-registration evidence",
+    "tools/endgame_sell_ceiling.py plus its contract test",
+    "the release table and the layer, with G0 byte-identity and G4 runtime evidence",
+    "a decision line in docs/RESEARCH.md naming the fraction of the 11,232 ceiling that survived closed-loop impact"
+  ],
+  "handoff_note": "Registered as a proposal. The portfolio still needs the operator's selection before any candidate is run, and this branch deliberately stops at registration."
+}
