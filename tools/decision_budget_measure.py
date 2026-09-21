@@ -42,7 +42,17 @@ VARIANTS = ("none", "copy", "table", "edit")
 
 
 def load_entry(path):
-    """Import the submission entry the way the online runner would, in this fresh process."""
+    """Import the submission entry the way the online runner would, in this fresh process.
+
+    Refuses anything that is not the shipped package shape. The default entry is the branch's own
+    root main.py, and on some integration lines that file is the legacy policy rather than the tape
+    agent that ships, so the first reading of this card priced the wrong agent for 16 episodes
+    without anything in the report saying which file it had been.
+    """
+    package = Path(path).resolve().parent
+    if not (package / "actions.json").exists():
+        raise RuntimeError("%s has no actions.json beside it, so it is not the deployed package "
+                           "shape and its cost must not be reported as the entry's" % path)
     started = time.perf_counter()
     spec = importlib.util.spec_from_file_location("deployed_entry", path)
     module = importlib.util.module_from_spec(spec)
@@ -232,6 +242,8 @@ def run_parent(args):
         "engine_pin": {"act_timeout_seconds": ACT_TIMEOUT_SECONDS,
                        "episode_reserve_seconds": EPISODE_RESERVE_SECONDS},
         "entry_sha256": hashlib.sha256(Path(args.entry).read_bytes()).hexdigest(),
+        "tape_sha256": hashlib.sha256(
+            (Path(args.entry).resolve().parent / "actions.json").read_bytes()).hexdigest(),
         "equivalence": equivalence,
         "runs": described,
         "fallback": [child.get("fallback") for child in children if child.get("fallback")][:1],

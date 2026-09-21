@@ -70,3 +70,26 @@ def test_a_wrapper_prepares_its_layer_once_and_not_inside_the_timed_call(monkeyp
     for _ in range(200):
         assert wrapped({"day": 4}, {}) == underlying({"day": 4}, {})
     assert len(builds) == 1
+
+
+def test_the_loader_refuses_an_entry_that_is_not_the_shipped_package_shape(tmp_path):
+    """The default entry is this branch's root main.py, which is not the deployed agent on every line.
+
+    The first reading of the card timed the legacy policy standing at that path on one integration
+    line and reported it as the deployed entry's cost. The shipped package always carries
+    actions.json beside main.py, so that is the discriminator the loader can check by itself.
+    """
+    from tools.decision_budget_measure import load_entry
+
+    stub = tmp_path / "main.py"
+    stub.write_text("def agent(observation, configuration):\n    return {}\n", encoding="utf-8")
+    try:
+        load_entry(stub)
+    except RuntimeError as error:
+        assert "actions.json" in str(error)
+    else:
+        raise AssertionError("an entry with no tape beside it must not be measured")
+
+    (tmp_path / "actions.json").write_text("{}", encoding="utf-8")
+    module, cold_start_ms = load_entry(stub)
+    assert callable(module.agent) and cold_start_ms >= 0.0

@@ -49,5 +49,15 @@
     "no push, merge, tag or upload, which this round's constraint forbids"
   ],
   "decision": "DECIDED_BASELINE_MEASURED_THE_RESERVE_NOT_THE_TURN_LIMIT_BINDS",
-  "decision_ref": "src/agent/experiments/results/online_decision_budget_baseline_20260921/decision.json"
+  "decision_ref": "src/agent/experiments/results/online_decision_budget_baseline_20260921/decision.json",
+  "preregistration_amendments": [
+    {
+      "amended_at_utc": "2026-09-21T17:02:00Z",
+      "what_changed": "a validity gate was added after the runs, not before them",
+      "missing_gate": "the card asked whether the wrapper changes behaviour, and never asked whether the file it had loaded is the file that ships. The default entry argument is the branch root main.py, and on the integration line this branch was cut from that file imports src.agent.policy, the 34 layer legacy planner, rather than playing the action tape. All sixteen first-reading episodes priced the legacy planner",
+      "gate_now": "an entry is only accepted when an actions.json sits beside it, which is the package contract for the shipped agent and the discriminator between the two files. The report also records the hash of both",
+      "effect_on_registered_thresholds": "none. No gate, band, metric or stop condition in this preregistration was edited after the fact; the re-measurement used the same two timing seeds, the same opponent file and the same four shapes",
+      "original_text_preserved": true
+    }
+  ]
 }
