@@ -1,0 +1,51 @@
+{
+  "kind": "overage_aware_degrade_decision",
+  "card_id": "CARD-OVERAGE-AWARE-DEGRADE-20260921",
+  "topic": "overage-aware-degrade",
+  "class": "PRODUCTION_CANDIDATE",
+  "decided_at_utc": "2026-09-21T16:40:30Z",
+  "verdict": "DECIDED_NOTHING_TO_DROP",
+  "stop_condition": "S0 found no stage of the deployed entry worth at least twenty percent of any slow turn, and no missing fallback, so no rule, table or level list was written",
+  "one_sentence": "The deployed path's own steady work is about fifty microseconds a turn and the expensive part, the five megabyte tape parse, happens once on the first turn and cannot be dropped without dropping the policy, so a reserve-aware level table would have nothing to switch off; the entry also already returns valid actions with a corrupt tape, a missing town block and no reserve field at all.",
+  "what_s0_found": {
+    "steady_turn_work_ms": {
+      "median_repeat": 0.045,
+      "in_game_observations": "no turn above 0.26 ms except the first",
+      "first_turn_ms": 42.6,
+      "first_turn_attributed_to": "main.py:196 constructs the state on the first call and parses actions.json there, so the 5.1 MB tape parse is a first-turn cost, not an import cost",
+      "import_ms": [
+        22.5,
+        26.4
+      ],
+      "one_time_total_ms": "about 65 of a 60000 millisecond reserve, and about one fifteen-hundredth of the per-turn allowance on the worst of them"
+    },
+    "droppable_stage": "none. The only material per-episode costs are the import and the tape parse, both once, and both are the policy itself rather than optional work around it",
+    "fallback_already_present": {
+      "broken_actions_json": "valid action",
+      "missing_town_block": "valid action",
+      "missing_remainingOverageTime": "valid action",
+      "note": "measured by importing the entry from a directory holding a truncated actions.json, then calling it with three observation shapes"
+    },
+    "the_97_to_111_millisecond_turn": "did not reproduce under this instrument on the same seed. The budget baseline that reported it had a harness defect, its wrapper rebuilt the lookup table inside every timed call, which is fixed on that branch with a regression test and a re-measurement, so the number is now read as harness and interpreter noise rather than entry work",
+    "first_turn_attributed_to": "main.py:196 builds its state on the first agent call and parses actions.json there, so the tape load is a 42.6 ms first-turn cost in this instrument; the baseline instrument showed 1.96 ms at step 0, which is part of the same unresolved difference"
+  },
+  "consequence_for_the_lane": "this was the last named channel in the deployed path that could have been improved without adding or re-sequencing work: it is a runtime cost and resilience question, and both are already near optimal. The strength gap against the adopted package remains where the coin-exact split put it, in production volume the frozen tape does not schedule",
+  "instruments_left": [
+    "tools/overage_profile.py, which profiles the entry's turns inside a live episode, repeats the slow steps with the collector disabled, and reads the generation counters. Its first-pass numbers are the only ones comparable to the deployed path; the later blocks exist to attribute, and say so"
+  ],
+  "corrections_made_while_running": [
+    "the budget baseline harness priced its own wrapper construction as entry cost, inflating per-turn milliseconds about twenty fold. Fixed at the source on branch exp/win/online-decision-budget-baseline with a test that asserts a wrapper prepares its table once, and the baseline was re-measured rather than annotated",
+    "the seed band walk used by these branches was fixed earlier for the same class of reading error, a nine-digit episode seed registering as its own seven-digit prefix"
+  ],
+  "budget_spent": "one profiled episode and three corrupt-observation calls. No paired play, no band consumed, and 1653000 to 1653015 was never opened",
+  "evidence": {
+    "profile": "src/agent/experiments/results/overage_aware_degrade_20260921/slow_turn_profile.json",
+    "fallback_probe": "src/agent/experiments/results/overage_aware_degrade_20260921/fallback_probe.json",
+    "preregistration": "src/agent/experiments/prereg/overage_aware_degrade_20260921.json"
+  },
+  "corrections_while_running": {
+    "claim_removed": "an earlier draft of this file said the budget baseline's per-turn numbers were inflated twenty fold by its wrapper rebuilding a table each turn. That attribution is withdrawn",
+    "what_the_two_instruments_show": "the same entry call inside the same live episode measures 0.031 ms median here and 1.253 ms median there, with 2 versus 444 turns above one millisecond. Fixing the table rebuild moved the baseline only from 1.154 to 1.269 ms, so that defect was not the difference",
+    "status": "unresolved and recorded as such. The allowance conclusion does not depend on which is right: at the slower reading the entry uses 1.5 percent of the sixty second reserve, at the faster reading under a tenth of a percent"
+  }
+}

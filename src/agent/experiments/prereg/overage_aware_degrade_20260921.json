@@ -1,0 +1,87 @@
+{
+  "card_id": "CARD-OVERAGE-AWARE-DEGRADE-20260921",
+  "topic": "overage-aware-degrade",
+  "branch": "exp/win/overage-aware-degrade",
+  "lane": "foundation",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "DECIDED",
+  "registered_at_utc": "2026-09-21T16:35:30Z",
+  "submission_capable": true,
+  "distance_to_upload": "S0 must name a droppable stage, S1 builds the rule with injected-reserve tests, S2 proves the healthy path is byte-identical and costs under 50 microseconds. The 2026-09-21 13:5xZ constraint in docs/RESEARCH.md forbids pushing, merging, tagging and uploading this round, so the artifact is built and validated but not submitted",
+  "method_family": "deterministic runtime rule over one public observation field, with levels compiled to a table",
+  "problem_contracts": [
+    "POLICY-01",
+    "MECH-01",
+    "TESTING",
+    "EVAL-01"
+  ],
+  "question": "The shipped entry reads only copy, json, deque and pathlib and never looks at remainingOverageTime, while the reserve-aware degrade module in src/agent/degrade.py belongs to the legacy pipeline that the entry does not import. Can the deployed path be given a reserve-aware fallback that costs nothing while the reserve is healthy and, when it is not, drops named work instead of risking an unfinished turn?",
+  "why_this_is_a_gap_and_not_a_restatement": [
+    "the engine gives actTimeout one second per turn and a sixty second whole-episode reserve, and docs/COMPETITION_OVERVIEW.md says an implementation should watch that field rather than treat sixty seconds as per-turn time",
+    "the baseline card measured the entry on this chassis: p50 1.15 ms, p99 2.1 to 2.5 ms, 0.78 to 0.89 seconds of act time per episode, 22 to 26 ms cold start, and one reproducible turn at step 538 costing 97 to 111 ms. That worst turn is the reason a reserve path matters, and its cause is still unnamed",
+    "src/agent/degrade.py exists with level_for_overage and allowance helpers plus its own tests, but zero of it reaches production because the entry imports nothing from src/agent",
+    "card 22 measured a student network at 602.7 ms a turn and concluded the episode reserve, not the turn limit, is what excludes inference. The same arithmetic should protect the entry itself, not only future candidates"
+  ],
+  "hypothesis_falsifiable": "At least one named stage of the entry's per-turn work accounts for a material share of the slow turn, so a level table keyed on remainingOverageTime can drop it and keep the episode finishing with valid actions. If S0 finds no droppable stage worth at least twenty percent of the worst turn, the card closes as DECIDED_NOTHING_TO_DROP and no rule is written",
+  "information_boundary": "the rule may read only the agent's own observation, which includes remainingOverageTime and the fields the entry already uses. It may not read opponent private state, the future, the hidden seed, or any file at decision time, and it may not run search or fitting",
+  "inputs_online_legal": [
+    "observation remainingOverageTime",
+    "observation step and day",
+    "the entry's own module state reset per episode",
+    "the tape already loaded at import"
+  ],
+  "inputs_forbidden": [
+    "engine internals or any measurement taken from the offline recorder",
+    "opponent private sheds",
+    "files or network at decision time",
+    "the sealed holdout bands"
+  ],
+  "output": "a compiled level table plus the entry's decision path for each level, its measured cost, and evidence that the healthy level reproduces the shipped stream byte for byte",
+  "stages_frozen_before_measurement": {
+    "S0_locate_the_work": {
+      "design": "profile the entry's own per-turn work on the recorded slow step and on neighbouring fast steps, in a fresh process, with cProfile and a gc callback counter, comparing cumulative function time and collection counts. No candidate code is involved",
+      "pass_if": "one named stage accounts for at least twenty percent of the 97 to 111 ms slow turn and is droppable without touching money or worker positions",
+      "stop_if": "no stage meets that bar, in which case the slow turn is external to the entry and there is nothing for a level table to drop",
+      "reported_always": "the cause of the slow turn, whether or not the card continues"
+    },
+    "S1_build": {
+      "only_if": "S0 named a droppable stage",
+      "code_layer_named_now": "the entry's agent function: read the reserve once per turn, look up a level in a compiled table, and skip the named stage at the two lowest levels. Everything else, including the tape playback, the shop router and the terminal liquidation, keeps running",
+      "requirements": "levels and thresholds live in a literal table in the entry file, no file or network access, added cost at p99 under 50 microseconds measured against the baseline card's own harness, unreadable or missing reserve treated as healthy with a comment stating why this differs from the legacy module's conservative tier, and never an exception"
+    },
+    "S2_injected_behaviour": {
+      "design": "feed the 719 recorded observations of one game back through the entry with remainingOverageTime forced to 60, 30, 12, 6, 2, 0, missing, negative, a string and a NaN, and assert every returned action is schema-valid, nothing raises, and the low-reserve levels actually drop the named stage",
+      "pass_if": "all ten thousand calls return valid actions and the added p99 stays under 50 microseconds",
+      "stop_if": "any corruption raises or returns an invalid action"
+    },
+    "S3_non_regression_play": {
+      "band": "1653000 to 1653015, 16 clusters, both seats, entry against itself and against the adopted package file, walked before any game",
+      "expectation_declared_in_advance": "the margin against the unmodified parent must be exactly zero, because the local runner never reduces the reserve. A non-zero margin means the rule changed behaviour it was not allowed to change, which is a defect, not a gain",
+      "pass_if": "byte-identical submitted streams on all arms, zero crashes, and the reserve path only exercised by injection"
+    },
+    "sealed_holdout": "nothing is sealed by this card and no strength claim is made from it"
+  },
+  "what_success_means_here": "this card can deliver a deployable, exported, budget-measured fallback with an independent non-regression check. It cannot deliver a larger season margin, because a rule that never triggers on the local runner is by construction margin-neutral there. Stating that now prevents a later reading of a zero margin as a strength result",
+  "budget": "S0 is a few profiled episodes under a minute. S2 is ten injected passes over 719 observations, seconds. S3 is 32 arms against a cached control at about seven seconds an arm. No band beyond 1653015 is touched",
+  "metrics_primary": "added p99 microseconds, and equality of the submitted action stream on the healthy level",
+  "metrics_secondary": "dropped-stage counts per injected level, worst turn before and after, gc collections attributed to the entry",
+  "stop_conditions": [
+    "S0 finds no droppable stage at twenty percent of the slow turn: DECIDED_NOTHING_TO_DROP, no rule written",
+    "S2 finds any corruption that raises or emits an invalid action: fix in place, do not proceed",
+    "S3 shows any difference in the stream: stop and repair, the rule is not allowed to alter healthy play",
+    "two seconds of added mean per turn on the baseline harness, or any p99 regression above 50 microseconds"
+  ],
+  "deliverables": [
+    "tools/overage_profile.py, the S0 diagnostic with its parsing test",
+    "the entry change in main.py behind a compiled level table, with t0 and t6 tests including the injected reserve sweep",
+    "src/agent/experiments/results/overage_aware_degrade_20260921/holding the profile, the injected sweep table, the cost measurement and the decision"
+  ],
+  "non_goals": [
+    "no strength claim and no promotion reading; this card's pass criteria are risk criteria",
+    "no reinforcement learning or imitation, owned by another conversation",
+    "no port of src/agent/degrade.py wholesale; its legacy tiers assume a planner that production never runs",
+    "no push, merge, tag or upload, forbidden this round"
+  ],
+  "decision": "DECIDED_NOTHING_TO_DROP",
+  "decision_ref": "src/agent/experiments/results/overage_aware_degrade_20260921/decision.json"
+}
