@@ -43,14 +43,19 @@ LAYER = '''
 # Two numbers per product, fit offline from recorded own-season price paths: start offering above
 # this price, and never more than this many units in one turn. Legal inputs only: the public price
 # the agent is already shown, its own shed, and the day counter.
+#
+# kaggle_environments picks the agent with `[v for v in namespace.values() if callable(v)][-1]`, and
+# a dict key keeps the position of its first insertion. So the base must be captured in a
+# non-callable container and the wrapper must get a name the parent never used, or the last callable
+# inserted is the parent's own function and this layer silently never runs.
 RELEASE_OFFER_PRICE = __OFFER__
 RELEASE_UNITS_PER_TURN = __CAP__
 RELEASE_FIRST_DAY = __FIRST__
-_BASE_AGENT = agent
+RELEASE_BASE_AGENT = [agent]
 
 
-def agent(observation, configuration=None):
-    action = _BASE_AGENT(observation, configuration)
+def release_clip_agent(observation, configuration=None):
+    action = RELEASE_BASE_AGENT[0](observation, configuration)
     try:
         if not isinstance(observation, dict) or not isinstance(action, dict):
             return action
@@ -76,7 +81,25 @@ def agent(observation, configuration=None):
     except Exception:
         return action
     return action
+
+
+agent = release_clip_agent
 '''
+
+
+def scope_sells(steps, seat):
+    """How many units of the in-scope goods this seat actually put in a market row, step by step.
+
+    Counted from what the engine recorded, not from what the layer thinks it appended: a layer the
+    loader never reaches produces a row of zeroes here.
+    """
+    units = {product: 0 for product in SCOPE}
+    for step in steps[1:]:
+        orders = (step[seat].get("action") or {}).get("market") or []
+        for order in orders:
+            if isinstance(order, list) and len(order) >= 3 and order[0] == "SELL" and order[1] in units:
+                units[order[1]] += int(order[2])
+    return units
 
 
 def play(entry, opponent, seed):
@@ -88,6 +111,7 @@ def play(entry, opponent, seed):
                            % (seed, len(steps), steps[-1][0].status, steps[-1][1].status))
     return {"terminal_cash": float(steps[-1][0].reward),
             "opponent_cash": float(steps[-1][1].reward),
+            "units_offered": scope_sells(steps, 0),
             "price_path": {step: {item: int(price) for item, price in
                                   steps[step][0]["observation"]["market"]["prices"].items()
                                   if item in SCOPE}
@@ -145,19 +169,38 @@ def main():
     try:
         layer = build_layer(args.entry, table, workspace)
         for seed in args.seeds:
+            # Four cells, not three: the layer is only compared against the parent in the same seat
+            # order, so a seat effect in the world cannot be read as the rule's gain.
             parent = parents[seed]["terminal_cash"]
+            parent_mirrored_env = make("kaggriculture", configuration={"seed": seed, "episodeSteps": 720})
+            parent_mirrored_env.run([str(args.opponent), str(args.entry)])
+            if len(parent_mirrored_env.steps) < 720:
+                raise RuntimeError("the mirrored parent run stopped early")
+            parent_seat1 = float(parent_mirrored_env.steps[-1][1].reward)
             flipped = play(layer, args.opponent, seed)
+            if sum(flipped["units_offered"].values()) == 0:
+                raise RuntimeError(
+                    "seed %d: the layer offered not one unit of %s over 719 steps, so this run "
+                    "cannot say anything about the rule. Either the loader never reached the overlay "
+                    "or the rule never held; settle which before reading any cash figure."
+                    % (seed, "/".join(SCOPE)))
             ours_as_seat1 = make("kaggriculture", configuration={"seed": seed, "episodeSteps": 720})
             ours_as_seat1.run([str(args.opponent), str(layer)])
             if len(ours_as_seat1.steps) < 720:
                 raise RuntimeError("the mirrored run stopped early")
             mirrored = float(ours_as_seat1.steps[-1][1].reward)
-            rows.append({"seed": seed, "parent": parent, "layer_seat0": flipped["terminal_cash"],
+            rows.append({"seed": seed,
+                         "parent_seat0": parent, "parent_seat1": parent_seat1,
+                         "layer_seat0": flipped["terminal_cash"],
                          "layer_seat1": mirrored,
+                         "units_offered_by_the_layer": flipped["units_offered"],
+                         "units_offered_by_the_parent": parents[seed]["units_offered"],
                          "gain_seat0": round(flipped["terminal_cash"] - parent, 1),
-                         "gain_seat1": round(mirrored - parent, 1)})
-            print("seed %d: parent %.0f | layer %+.0f as seat 0, %+.0f as seat 1"
-                  % (seed, parent, rows[-1]["gain_seat0"], rows[-1]["gain_seat1"]))
+                         "gain_seat1": round(mirrored - parent_seat1, 1),
+                         "seat_effect_on_the_parent": round(parent_seat1 - parent, 1)})
+            print("seed %d: parent %.0f / %.0f as seat 0 / 1 | layer %+.0f, %+.0f | offered %s"
+                  % (seed, parent, parent_seat1, rows[-1]["gain_seat0"], rows[-1]["gain_seat1"],
+                     flipped["units_offered"]))
     finally:
         shutil.rmtree(workspace, ignore_errors=True)
 
