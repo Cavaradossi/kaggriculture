@@ -79,6 +79,8 @@ def pair_stats(rows, left, right):
     for r in rows:
         if r.get("error") or "cash" not in r:
             continue
+        if {r["left"], r["right"]} != {left, right}:
+            continue
         cash = r["cash"]
         same_side = (r["seat"] == 0) == (r["left"] == left)
         ours, theirs = (cash[0], cash[1]) if same_side else (cash[1], cash[0])
