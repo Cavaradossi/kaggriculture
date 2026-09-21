@@ -3221,3 +3221,20 @@ C2 配对改进（新带 1068080–095 对发布控制均值 >0）、P2/P3 与�
 按动词记录饥饿直方图，两种读数都有信息量）、DAgger 缓解而非消除 720 步复合漂移、
 以及十一/十二卡天花板不变——这条路线对控制的增量本该来自"当个称职的执行器"，而二十四卡
 恰好证明了 BC 不是。资产从两个未合并分支按规矩移植。
+
+## 收第二十七卡（2026-09-21 00:09Z，`CARD-ONPOLICY-DISTILLATION-20260921`，DECIDED_TEACHER_PLAN_NOT_IMITABLE_ON_STUDENT_STATES）
+
+阶段 A 普查（48 集含一次坏仪器重跑）给出这条路线史上第一个硬数字：学生在自己走过的状态上，
+教师（发布入口）动作的标签可得率 BC 分布 **0.527**、PPO-ckpt150 分布 **0.597**，双双低于 0.75 资助线；
+按注册的停止条件第 1 条收口，聚合训练、闭环地板、配对带一分未花（1068016–1068499 原样封存）。
+饥饿直方图把死因钉在最疼的地方：**CARE/FEED/COLLECT/PLACE/FERTILIZE/DROP 在学生态上 97–100% 不可标**
+（PPO 分布连 WATER 也 97% 饿死）——学生根本走不到这些动词合法的田块与畜栏，而能标注的状态恰恰是
+它已经会模仿的状态。DAgger 教不了教师在学生脚下说不出来的计划；要造"意图标签"就得生成计划，
+那是十三~十九与九/廿一卡已定价关闭的通道。优先路线 1–5 至此**全部带数字关闭**，
+"蒸馏=搁置未证伪"的处置凭这次普查正式转为"已证伪于其前置"。
+
+仪器事故如实入档：首轮普查 labelable=0/steps=0，根因是 `tape_executor_policy.choose_worker_action`
+用了没 import 的 `WorkerState`——编译包里内联器恰好掩盖、进程内被引擎静默吞掉（这同时意味着
+廿五/廿六采集里 bc_mirror **对手**一路退化成纯磁带，候选侧判决不受影响，合并时两分支同缺一行
+已在 record 提交注明）。修复后坏台账存为 `census_episodes_invalid_broken_instrument.jsonl` 重跑。
+证据：`src/agent/experiments/results/onpolicy_distillation_20260921/`（census.json、两台账、decision.json）。

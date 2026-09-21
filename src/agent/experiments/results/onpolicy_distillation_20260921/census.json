@@ -1,0 +1,196 @@
+{
+ "card": "CARD-ONPOLICY-DISTILLATION-20260921",
+ "prereg": "src/agent/experiments/prereg/onpolicy_distillation_20260921.json",
+ "at": "2026-09-21T00:07:22+00:00",
+ "episodes": 32,
+ "funding_line": 0.75,
+ "per_student": {
+  "bc": {
+   "mean_labelable_frac": 0.5268,
+   "passes_funding_line": false,
+   "mean_cash": 1428.7,
+   "crashes": [],
+   "starvation_histogram": {
+    "BUILD": {
+     "starved": 199,
+     "total": 276,
+     "starve_rate": 0.721
+    },
+    "CARE": {
+     "starved": 3951,
+     "total": 4027,
+     "starve_rate": 0.981
+    },
+    "COLLECT": {
+     "starved": 3451,
+     "total": 3472,
+     "starve_rate": 0.994
+    },
+    "DIG": {
+     "starved": 142,
+     "total": 749,
+     "starve_rate": 0.19
+    },
+    "DROP": {
+     "starved": 536,
+     "total": 550,
+     "starve_rate": 0.975
+    },
+    "EAST": {
+     "starved": 671,
+     "total": 5707,
+     "starve_rate": 0.118
+    },
+    "FEED": {
+     "starved": 3412,
+     "total": 3443,
+     "starve_rate": 0.991
+    },
+    "FERTILIZE": {
+     "starved": 484,
+     "total": 484,
+     "starve_rate": 1.0
+    },
+    "HARVEST": {
+     "starved": 2731,
+     "total": 4496,
+     "starve_rate": 0.607
+    },
+    "NORTH": {
+     "starved": 2336,
+     "total": 8952,
+     "starve_rate": 0.261
+    },
+    "PASS": {
+     "starved": 0,
+     "total": 5289,
+     "starve_rate": 0.0
+    },
+    "PICKUP": {
+     "starved": 1327,
+     "total": 1965,
+     "starve_rate": 0.675
+    },
+    "PLACE": {
+     "starved": 1095,
+     "total": 1127,
+     "starve_rate": 0.972
+    },
+    "PLANT": {
+     "starved": 2000,
+     "total": 2363,
+     "starve_rate": 0.846
+    },
+    "SOUTH": {
+     "starved": 15,
+     "total": 4991,
+     "starve_rate": 0.003
+    },
+    "WATER": {
+     "starved": 9098,
+     "total": 10806,
+     "starve_rate": 0.842
+    },
+    "WEST": {
+     "starved": 288,
+     "total": 8390,
+     "starve_rate": 0.034
+    }
+   }
+  },
+  "ppo150": {
+   "mean_labelable_frac": 0.5969,
+   "passes_funding_line": false,
+   "mean_cash": 799.8,
+   "crashes": [],
+   "starvation_histogram": {
+    "BUILD": {
+     "starved": 209,
+     "total": 267,
+     "starve_rate": 0.783
+    },
+    "CARE": {
+     "starved": 2495,
+     "total": 2495,
+     "starve_rate": 1.0
+    },
+    "COLLECT": {
+     "starved": 2134,
+     "total": 2134,
+     "starve_rate": 1.0
+    },
+    "DIG": {
+     "starved": 58,
+     "total": 203,
+     "starve_rate": 0.286
+    },
+    "DROP": {
+     "starved": 287,
+     "total": 318,
+     "starve_rate": 0.903
+    },
+    "EAST": {
+     "starved": 74,
+     "total": 4072,
+     "starve_rate": 0.018
+    },
+    "FEED": {
+     "starved": 2104,
+     "total": 2104,
+     "starve_rate": 1.0
+    },
+    "FERTILIZE": {
+     "starved": 157,
+     "total": 157,
+     "starve_rate": 1.0
+    },
+    "HARVEST": {
+     "starved": 556,
+     "total": 2643,
+     "starve_rate": 0.21
+    },
+    "NORTH": {
+     "starved": 546,
+     "total": 5742,
+     "starve_rate": 0.095
+    },
+    "PASS": {
+     "starved": 0,
+     "total": 4584,
+     "starve_rate": 0.0
+    },
+    "PICKUP": {
+     "starved": 500,
+     "total": 1202,
+     "starve_rate": 0.416
+    },
+    "PLACE": {
+     "starved": 1026,
+     "total": 1026,
+     "starve_rate": 1.0
+    },
+    "PLANT": {
+     "starved": 1491,
+     "total": 1548,
+     "starve_rate": 0.963
+    },
+    "SOUTH": {
+     "starved": 0,
+     "total": 3357,
+     "starve_rate": 0.0
+    },
+    "WATER": {
+     "starved": 5947,
+     "total": 6103,
+     "starve_rate": 0.974
+    },
+    "WEST": {
+     "starved": 0,
+     "total": 5445,
+     "starve_rate": 0.0
+    }
+   }
+  }
+ },
+ "funding_line_passed": false
+}
