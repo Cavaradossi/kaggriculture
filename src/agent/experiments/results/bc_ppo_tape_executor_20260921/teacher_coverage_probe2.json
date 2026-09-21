@@ -1,0 +1,526 @@
+{
+ "card": "CARD-BC-PPO-TAPE-EQUIVALENT-EXECUTOR-20260921",
+ "kind": "teacher_coverage_probe",
+ "run_at_utc": "2026-09-20T18:24:40+00:00",
+ "examiner_sha256": "708a5f03b54bc6ecc5414f502b2ff0b56cdc83ac3c900448a7286d82fbb47f48",
+ "episodes": [
+  {
+   "seed": 1070000,
+   "worker_steps": 6643,
+   "verb_seen": {
+    "PASS": 423,
+    "NORTH": 896,
+    "SOUTH": 490,
+    "PICKUP_COW": 9,
+    "PICKUP_SHEEP": 6,
+    "BUILD_PASTURE": 14,
+    "PICKUP_WHEAT": 165,
+    "PLACE_COW": 8,
+    "WEST": 837,
+    "CARE": 417,
+    "PLANT_MELON": 12,
+    "PLACE_SHEEP": 6,
+    "WATER": 1108,
+    "FEED": 367,
+    "PLANT_WHEAT": 163,
+    "COLLECT_FERTILIZER": 367,
+    "PLACE_FERTILIZER": 21,
+    "EAST": 559,
+    "HARVEST": 476,
+    "PLACE_WHEAT": 5,
+    "DROP": 48,
+    "PLANT_STRAWBERRY": 33,
+    "PLACE_WOOL": 9,
+    "DIG": 38,
+    "PLACE_MILK": 16,
+    "PLACE_MELON": 10,
+    "PICKUP_GOOSE": 3,
+    "BUILD_COOP": 5,
+    "PLACE_GOOSE": 3,
+    "FERTILIZE": 61,
+    "PICKUP_FERTILIZER": 18,
+    "PLACE_STRAWBERRY": 15,
+    "PLANT_CARROT": 31,
+    "PLACE_CARROT": 3,
+    "PLACE_EGG": 1
+   },
+   "misses": {
+    "CARE": 21,
+    "COLLECT_FERTILIZER": 3,
+    "WATER": 13,
+    "PICKUP_COW": 1,
+    "HARVEST": 6,
+    "PLANT_WHEAT": 2
+   },
+   "miss_examples": {
+    "CARE": {
+     "step": 91,
+     "action": [
+      "CARE"
+     ],
+     "position": [
+      4,
+      4
+     ],
+     "tile": "PASTURE",
+     "candidate_keys": [
+      "EAST",
+      "NORTH",
+      "PASS",
+      "PICKUP_COW",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "COLLECT_FERTILIZER": {
+     "step": 107,
+     "action": [
+      "COLLECT_FERTILIZER"
+     ],
+     "position": [
+      3,
+      3
+     ],
+     "tile": "PASTURE",
+     "candidate_keys": [
+      "EAST",
+      "NORTH",
+      "PASS",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "WATER": {
+     "step": 132,
+     "action": [
+      "WATER"
+     ],
+     "position": [
+      3,
+      1
+     ],
+     "tile": "PLANT",
+     "candidate_keys": [
+      "DIG",
+      "EAST",
+      "HARVEST",
+      "NORTH",
+      "PASS",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "PICKUP_COW": {
+     "step": 179,
+     "action": [
+      "PICKUP",
+      "COW"
+     ],
+     "position": [
+      5,
+      4
+     ],
+     "tile": "PASTURE",
+     "candidate_keys": [
+      "DROP",
+      "EAST",
+      "NORTH",
+      "PASS",
+      "PICKUP_WHEAT",
+      "PLACE_WHEAT",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "HARVEST": {
+     "step": 237,
+     "action": [
+      "HARVEST"
+     ],
+     "position": [
+      9,
+      0
+     ],
+     "tile": "WEED",
+     "candidate_keys": [
+      "DIG",
+      "PASS",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "PLANT_WHEAT": {
+     "step": 334,
+     "action": [
+      "PLANT",
+      "WHEAT"
+     ],
+     "position": [
+      1,
+      2
+     ],
+     "tile": "PLANT",
+     "candidate_keys": [
+      "DIG",
+      "EAST",
+      "FERTILIZE",
+      "HARVEST",
+      "NORTH",
+      "PASS",
+      "SOUTH",
+      "WEST"
+     ]
+    }
+   },
+   "miss_rate": 0.00692
+  },
+  {
+   "seed": 1070001,
+   "worker_steps": 6643,
+   "verb_seen": {
+    "PASS": 424,
+    "NORTH": 896,
+    "SOUTH": 490,
+    "PICKUP_COW": 9,
+    "PICKUP_SHEEP": 6,
+    "BUILD_PASTURE": 14,
+    "PICKUP_WHEAT": 165,
+    "PLACE_COW": 8,
+    "WEST": 837,
+    "CARE": 417,
+    "PLANT_MELON": 12,
+    "PLACE_SHEEP": 6,
+    "WATER": 1110,
+    "FEED": 367,
+    "PLANT_WHEAT": 163,
+    "COLLECT_FERTILIZER": 367,
+    "PLACE_FERTILIZER": 21,
+    "EAST": 559,
+    "HARVEST": 476,
+    "PLACE_WHEAT": 5,
+    "DROP": 48,
+    "PLANT_STRAWBERRY": 33,
+    "PLACE_WOOL": 9,
+    "PLACE_MILK": 16,
+    "PLACE_MELON": 10,
+    "PICKUP_GOOSE": 3,
+    "BUILD_COOP": 5,
+    "PLACE_GOOSE": 3,
+    "FERTILIZE": 61,
+    "PICKUP_FERTILIZER": 18,
+    "DIG": 35,
+    "PLACE_STRAWBERRY": 15,
+    "PLANT_CARROT": 31,
+    "PLACE_CARROT": 3,
+    "PLACE_EGG": 1
+   },
+   "misses": {
+    "CARE": 21,
+    "COLLECT_FERTILIZER": 3,
+    "WATER": 11,
+    "PICKUP_COW": 1,
+    "HARVEST": 4,
+    "PLANT_WHEAT": 2
+   },
+   "miss_examples": {
+    "CARE": {
+     "step": 91,
+     "action": [
+      "CARE"
+     ],
+     "position": [
+      4,
+      4
+     ],
+     "tile": "PASTURE",
+     "candidate_keys": [
+      "EAST",
+      "NORTH",
+      "PASS",
+      "PICKUP_COW",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "COLLECT_FERTILIZER": {
+     "step": 107,
+     "action": [
+      "COLLECT_FERTILIZER"
+     ],
+     "position": [
+      3,
+      3
+     ],
+     "tile": "PASTURE",
+     "candidate_keys": [
+      "EAST",
+      "NORTH",
+      "PASS",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "WATER": {
+     "step": 132,
+     "action": [
+      "WATER"
+     ],
+     "position": [
+      3,
+      1
+     ],
+     "tile": "PLANT",
+     "candidate_keys": [
+      "DIG",
+      "EAST",
+      "HARVEST",
+      "NORTH",
+      "PASS",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "PICKUP_COW": {
+     "step": 179,
+     "action": [
+      "PICKUP",
+      "COW"
+     ],
+     "position": [
+      5,
+      4
+     ],
+     "tile": "PASTURE",
+     "candidate_keys": [
+      "DROP",
+      "EAST",
+      "NORTH",
+      "PASS",
+      "PICKUP_WHEAT",
+      "PLACE_WHEAT",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "HARVEST": {
+     "step": 257,
+     "action": [
+      "HARVEST"
+     ],
+     "position": [
+      4,
+      4
+     ],
+     "tile": "PASTURE",
+     "candidate_keys": [
+      "DROP",
+      "EAST",
+      "NORTH",
+      "PASS",
+      "PICKUP_WHEAT",
+      "PLACE_MILK",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "PLANT_WHEAT": {
+     "step": 334,
+     "action": [
+      "PLANT",
+      "WHEAT"
+     ],
+     "position": [
+      1,
+      2
+     ],
+     "tile": "PLANT",
+     "candidate_keys": [
+      "DIG",
+      "EAST",
+      "FERTILIZE",
+      "HARVEST",
+      "NORTH",
+      "PASS",
+      "SOUTH",
+      "WEST"
+     ]
+    }
+   },
+   "miss_rate": 0.00632
+  },
+  {
+   "seed": 1070002,
+   "worker_steps": 6643,
+   "verb_seen": {
+    "PASS": 424,
+    "NORTH": 896,
+    "SOUTH": 490,
+    "PICKUP_COW": 9,
+    "PICKUP_SHEEP": 6,
+    "BUILD_PASTURE": 14,
+    "PICKUP_WHEAT": 165,
+    "PLACE_COW": 8,
+    "WEST": 837,
+    "CARE": 417,
+    "PLANT_MELON": 12,
+    "PLACE_SHEEP": 6,
+    "WATER": 1110,
+    "FEED": 367,
+    "PLANT_WHEAT": 163,
+    "COLLECT_FERTILIZER": 367,
+    "PLACE_FERTILIZER": 21,
+    "EAST": 559,
+    "HARVEST": 476,
+    "PLACE_WHEAT": 5,
+    "DROP": 48,
+    "PLANT_STRAWBERRY": 33,
+    "PLACE_WOOL": 9,
+    "PLACE_MILK": 16,
+    "PLACE_MELON": 10,
+    "PICKUP_GOOSE": 3,
+    "BUILD_COOP": 5,
+    "PLACE_GOOSE": 3,
+    "FERTILIZE": 61,
+    "PICKUP_FERTILIZER": 18,
+    "DIG": 35,
+    "PLACE_STRAWBERRY": 15,
+    "PLANT_CARROT": 31,
+    "PLACE_CARROT": 3,
+    "PLACE_EGG": 1
+   },
+   "misses": {
+    "CARE": 21,
+    "COLLECT_FERTILIZER": 3,
+    "WATER": 11,
+    "PICKUP_COW": 1,
+    "HARVEST": 4,
+    "PLANT_WHEAT": 2
+   },
+   "miss_examples": {
+    "CARE": {
+     "step": 91,
+     "action": [
+      "CARE"
+     ],
+     "position": [
+      4,
+      4
+     ],
+     "tile": "PASTURE",
+     "candidate_keys": [
+      "EAST",
+      "NORTH",
+      "PASS",
+      "PICKUP_COW",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "COLLECT_FERTILIZER": {
+     "step": 107,
+     "action": [
+      "COLLECT_FERTILIZER"
+     ],
+     "position": [
+      3,
+      3
+     ],
+     "tile": "PASTURE",
+     "candidate_keys": [
+      "EAST",
+      "NORTH",
+      "PASS",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "WATER": {
+     "step": 132,
+     "action": [
+      "WATER"
+     ],
+     "position": [
+      3,
+      1
+     ],
+     "tile": "PLANT",
+     "candidate_keys": [
+      "DIG",
+      "EAST",
+      "HARVEST",
+      "NORTH",
+      "PASS",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "PICKUP_COW": {
+     "step": 179,
+     "action": [
+      "PICKUP",
+      "COW"
+     ],
+     "position": [
+      5,
+      4
+     ],
+     "tile": "PASTURE",
+     "candidate_keys": [
+      "DROP",
+      "EAST",
+      "NORTH",
+      "PASS",
+      "PICKUP_WHEAT",
+      "PLACE_WHEAT",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "HARVEST": {
+     "step": 257,
+     "action": [
+      "HARVEST"
+     ],
+     "position": [
+      4,
+      4
+     ],
+     "tile": "PASTURE",
+     "candidate_keys": [
+      "DROP",
+      "EAST",
+      "NORTH",
+      "PASS",
+      "PICKUP_WHEAT",
+      "PLACE_MILK",
+      "SOUTH",
+      "WEST"
+     ]
+    },
+    "PLANT_WHEAT": {
+     "step": 334,
+     "action": [
+      "PLANT",
+      "WHEAT"
+     ],
+     "position": [
+      1,
+      2
+     ],
+     "tile": "PLANT",
+     "candidate_keys": [
+      "DIG",
+      "EAST",
+      "FERTILIZE",
+      "HARVEST",
+      "NORTH",
+      "PASS",
+      "SOUTH",
+      "WEST"
+     ]
+    }
+   },
+   "miss_rate": 0.00632
+  }
+ ]
+}

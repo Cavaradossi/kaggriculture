@@ -1,0 +1,35 @@
+{
+ "stage": "t0",
+ "card": "CARD-BC-PPO-TAPE-EQUIVALENT-EXECUTOR-20260921",
+ "prereg": "src/agent/experiments/prereg/bc_ppo_tape_executor_20260921.json",
+ "run_at_utc": "2026-09-20T18:59:07+00:00",
+ "seeds": [
+  1070032,
+  1070033,
+  1070034,
+  1070035,
+  1070036,
+  1070037,
+  1070038,
+  1070039
+ ],
+ "student_mean_cash": 669.1,
+ "teacher_reference_cash_mean_on_label_band": 81762.6,
+ "note": "T0 execution definition per the recorded first-run revision: agreement denominator is work verbs only at >= 0.90 (the original 0.95 covered all steps and is reported alongside); cash within 5 percent, zero crashes, p99 < 10 ms unchanged. Cash comparability is on label-band worlds.",
+ "cash_within_5_percent": false,
+ "verb_agreement_validation_work_only": 0.8972,
+ "verb_agreement_validation_all_steps": 0.7636,
+ "crashes": [],
+ "turn_p99_ms_max": 4.629,
+ "student_cash_by_seed": {
+  "1070032": 916.0,
+  "1070033": 1706.5,
+  "1070034": 0.0,
+  "1070035": 1362.0,
+  "1070036": 0.0,
+  "1070037": 768.0,
+  "1070038": 35.0,
+  "1070039": 565.0
+ },
+ "verdict": "T0_FAIL"
+}
