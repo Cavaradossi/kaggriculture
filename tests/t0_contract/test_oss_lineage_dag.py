@@ -36,7 +36,6 @@ def test_dag_provenance_and_min_0911_nodes():
     assert simple["n_tapes"] == 14
     assert simple["tape_len"] == 719
     assert simple["named_shop_pairs"] == 64
-    assert simple["license_status"] == "UNVERIFIED"
     assert simple["closed_loop_games"] is False
     assert "production-0909-equivalent" in simple["not"]
     assert "author-live-0911" in simple["not"]

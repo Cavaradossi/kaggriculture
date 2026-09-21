@@ -32,7 +32,6 @@ def _row(agent_id, digest, rel, kind="file"):
         "source_sha256": "0" * 64,
         "captured_at": "2026-09-10T00:00:00+08:00",
         "source": "unit",
-        "license_status": "ours",
         "g0_pass_digest": digest,
     }
 

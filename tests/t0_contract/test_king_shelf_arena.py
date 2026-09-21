@@ -14,7 +14,7 @@ ROUTER_DIGEST = "f" * 64
 SHARED_DIGEST = "a" * 64
 
 
-def _row(agent_id, digest, rel, kind="file", license_status="ours"):
+def _row(agent_id, digest, rel, kind="file"):
     return {
         "agent_id": agent_id,
         "kind": kind,
@@ -22,7 +22,6 @@ def _row(agent_id, digest, rel, kind="file", license_status="ours"):
         "source_sha256": "0" * 64,
         "captured_at": "2026-09-10T00:00:00+08:00",
         "source": "unit",
-        "license_status": license_status,
         "g0_pass_digest": digest,
     }
 
@@ -37,28 +36,28 @@ def _write_agent(root, rel, body="def agent(o, c): return {}\n"):
 def _catalog(root):
     specs = [
         ("king-buy30", KING_DIGEST, "tests/fixtures/submissions/king/main.py",
-         "file", "ours"),
+         "file"),
         ("tschinkel-router", TSCH_DIGEST,
-         "tests/fixtures/submissions/tschinkel/main.py", "file", "ours"),
+         "tests/fixtures/submissions/tschinkel/main.py", "file"),
         ("oss-farming-score", TSCH_DIGEST,
          ".research/open_source/extracted_agents/oss-farming-score/main.py",
-         "research_untracked", "UNVERIFIED"),
+         "research_untracked"),
         ("oss-shop-router-0909", ROUTER_DIGEST,
          ".research/open_source/extracted_agents/oss-shop-router-0909/main.py",
-         "research_untracked", "UNVERIFIED"),
+         "research_untracked"),
         ("oss-clone", SHARED_DIGEST,
          ".research/open_source/extracted_agents/oss-clone/main.py",
-         "research_untracked", "UNVERIFIED"),
+         "research_untracked"),
         ("oss-clone-b", SHARED_DIGEST,
          ".research/open_source/extracted_agents/oss-clone-b/main.py",
-         "research_untracked", "UNVERIFIED"),
+         "research_untracked"),
         ("missing-row", "b" * 64,
          ".research/open_source/extracted_agents/missing-row/main.py",
-         "research_untracked", "UNVERIFIED"),
+         "research_untracked"),
     ]
     agents = []
-    for agent_id, digest, rel, kind, license_status in specs:
-        row = _row(agent_id, digest, rel, kind, license_status)
+    for agent_id, digest, rel, kind in specs:
+        row = _row(agent_id, digest, rel, kind)
         if agent_id != "missing-row":
             row["source_sha256"] = _write_agent(root, rel)
         agents.append(row)
@@ -92,7 +91,6 @@ def test_fingerprint_labels_collisions(tmp_path):
 def test_absolute_score_is_not_paired_versus_another_king():
     opponent = {
         "agent_id": "oss-shop-router-0909",
-        "license_status": "UNVERIFIED",
         "fingerprint_family": "distinct",
         "fingerprint_mates": [],
         "kind": "research_untracked",
@@ -112,7 +110,7 @@ def test_absolute_score_is_not_paired_versus_another_king():
     assert report["point_estimate_opponent_ahead"] is True
 
 
-def test_license_review_skips_same_fingerprint_and_ours(tmp_path):
+def test_arena_summary_reports_only_scores_and_crashes(tmp_path):
     catalog = _catalog(tmp_path)
     playable, skipped = select_opponents(
         catalog, root=tmp_path, include_untracked=True)
@@ -130,9 +128,20 @@ def test_license_review_skips_same_fingerprint_and_ours(tmp_path):
                 "status": "DONE",
             })
     summary = summarize_arena(playable, rows, skipped)
-    review_ids = [item["opponent_id"] for item in
-                  summary["license_review_candidates"]]
-    assert "oss-shop-router-0909" in review_ids
-    assert "oss-clone" in review_ids
-    assert "oss-farming-score" not in review_ids
-    assert "tschinkel-router" not in review_ids
+    assert set(summary) == {
+        "split", "control", "opening", "seeds", "skipped", "opponents",
+        "crashes",
+    }
+    assert [item["opponent_id"] for item in summary["opponents"]] == [
+        "oss-clone", "oss-clone-b", "oss-farming-score",
+        "oss-shop-router-0909", "tschinkel-router",
+    ]
+    assert summary["crashes"] == 0
+    assert set(summary["opponents"][0]) == {
+        "opponent_id", "fingerprint_family", "fingerprint_mates", "kind", "n",
+        "wins", "draws", "losses", "king_seed_score", "ci_low", "ci_high",
+        "cluster_rule", "game_count", "exact_cash_ties", "crashes",
+        "mean_margin", "median_margin", "gap_lt_100_share", "mean_king_reward",
+        "cvar10_king_reward", "point_estimate_opponent_ahead", "note",
+    }
+    assert set(skipped[0]) == {"agent_id", "reason"}

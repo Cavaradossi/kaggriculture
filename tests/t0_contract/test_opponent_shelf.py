@@ -34,7 +34,6 @@ def test_git_rows_match_pinned_bytes():
         path = ROOT / row["path"]
         assert shelf.sha256_file(path) == row["source_sha256"]
         assert row["source_sha256"] == manifest[fixture_name]["source_sha256"]
-        assert row["license_status"] == "ours"
         assert row["kind"] == "file"
         for key in shelf.REQUIRED:
             assert row.get(key)
@@ -77,7 +76,6 @@ def test_uncataloged_opponent_main_fails(tmp_path):
             "source_sha256": digest,
             "captured_at": "2026-09-10T00:00:00+08:00",
             "source": "unit test",
-            "license_status": "ours",
         }]
     }
     failures = shelf.audit(
@@ -112,7 +110,6 @@ def test_append_rejects_existing_id_and_does_not_rewrite():
         "source_sha256": "b" * 64,
         "captured_at": "2026-09-10T00:00:00+08:00",
         "source": "unit test",
-        "license_status": "ours",
     }
     shelf.append_row(document, fresh)
     assert document["agents"][-1]["agent_id"] == "tmp-new-agent"
@@ -128,7 +125,6 @@ def test_research_untracked_missing_is_skipped_unless_flag(tmp_path):
         "source_sha256": "c" * 64,
         "captured_at": "2026-09-10T00:00:00+08:00",
         "source": "unit test placeholder",
-        "license_status": "UNVERIFIED",
         "optional_in_ci": True,
     })
     assert shelf.audit(document, include_untracked=False) == []
