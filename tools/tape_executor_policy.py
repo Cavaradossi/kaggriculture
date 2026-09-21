@@ -20,8 +20,7 @@ from __future__ import annotations
 
 import math
 
-from tools.tape_executor_actions import (MOVE_DELTAS, ANIMAL_NAMES, WorkerState,
-                                         candidate_key_for_action, worker_candidates)
+from tools.tape_executor_actions import MOVE_DELTAS, ANIMAL_NAMES, candidate_key_for_action, worker_candidates
 
 # Candidate key vocabulary: stable across trainer and deployment. Unknown future keys get
 # their own slot at first sight during BC and are recorded in the artefact.

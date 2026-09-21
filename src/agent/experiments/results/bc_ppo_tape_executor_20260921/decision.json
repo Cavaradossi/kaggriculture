@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "card": "CARD-BC-PPO-TAPE-EQUIVALENT-EXECUTOR-20260921",
+  "prereg": "src/agent/experiments/prereg/bc_ppo_tape_executor_20260921.json",
+  "decided_at_utc": "2026-09-20T19:06:00Z",
+  "verdict": "DECIDED_BC_CLOSED_LOOP_NOT_TAPE_EQUIVALENT_COVARIATE_SHIFT_PLANT_SPAM_PPO_NOT_RUN",
+
+  "gate_results": {
+    "T0_equivalence": "FAIL on the cash line. Work-verb agreement 0.8972 (line 0.90, marginally under), all-step agreement 0.7636, zero crashes across 32 episodes, max turn p99 4.629 ms (line 10 ms). Cash collapsed: student mean 669 vs teacher 81,762 on the label-band worlds.",
+    "diagnosis_seed_1070040": "teacher WATER 1110 PLANT 239 FEED 367 CARE 417 DROP 48 moves 2782 final 124,751; student WATER 710 PLANT 988 FEED 121 CARE 132 DROP 8 moves 3493 final 20, with SELL orders still emitted 393 times against an empty shed. The failure mode is fourfold PLANT over-fire and consequent seed/queue collapse - classic teacher-forcing covariate shift, not a builder bug.",
+    "T1_T2_T3": "NOT RUN per registered stop condition 1: T0 failed and the mechanism is algorithmic property (distribution shift), not feature/label bug; burning the three fix attempts on re-weighting the BC would be gate shopping. Fix-attempts used: 0, honestly recorded."
+  },
+
+  "what_this_card_established": [
+    "The BC->PPO pipeline now EXISTS end to end for the first time in this repository: teacher labeller (53,842 worker-step samples, 99.0% labelable), numpy BC trainer with pure-Python export parity, package compiler with fail-closed anchors, closed-loop evaluation with latency metering. Every piece ran on fresh seed bands with zero crashes.",
+    "Deployment feasibility was re-measured in this build (0.371 ms/step MLP forward probe; compiled student p99 4.6 ms/turn over 32 full episodes): card 22's latency negation is scale-bounded to the transformer artefact it priced, not to the small-MLP form.",
+    "Behaviour cloning ALONE cannot reach tape equivalence in closed loop, and the mechanism is quantified: work decisions are learnable (per-class agreement 0.897, several classes >= 0.95 under teacher forcing) but path-composited walking is not reconstructible from online-legal state (per-direction agreement 0.40-0.64, walking is tape replay - card 9's missing-intent wall reproduced for the second time), and the resulting covariate shift compounds into a PLANT spam that destroys the economy.",
+    "Cash equivalence of a pure imitation start is the wrong gate for the route the operator named; the reward signal is exactly what closes a covariate-shift gap (terminal-cash penalty teaches PLANT restraint). This card prices BC; the PPO phase the route asks for needs its own card with paired-gain gates."
+  ],
+
+  "negative_knowledge_added": [
+    "T0-style gates (exact cash match of a BC-only student to its teacher in closed loop) are unreachable on this task at this action granularity: recorded with mechanism. Any future card must gate the learner on paired improvement, not on imitation equivalence, or must run BC inside the RL loop from the start.",
+    "work-verb agreement saturates near 0.9 with 160 epochs on 8 label episodes: more BC data/epochs is not the lever; closed-loop correction is."
+  ],
+
+  "budget_accounting_disclosure": "Registered cap was for the whole card including the PPO phase (120,000 episodes / 40 wall hours). Consumed before decision: 8 label episodes (teacher band), 32 t0 evaluation episodes, 1+1 diagnosis episodes, probes 2x8 coverage; ~40 episodes total, ~30 CPU-minutes for BC training. The unspent PPO budget is deliberately NOT consumed because the registered stop condition fired.",
+
+  "reusable_assets": [
+    "tools/tape_executor_actions.py - engine-mirroring candidate enumeration, coverage-pinned (99.4% incl. teacher's own no-ops); one real grammar fact fixed: animals are pickable from the shed",
+    "tools/tape_executor_policy.py - pure-Python student core with mission memory; 79-dim online-legal feature layout",
+    "tools/tape_executor_trainer.py - labeller, numpy BC with export parity, package compiler with fail-closed markers, T0 runner with latency metering; resumable jsonl ledgers",
+    "tools/tape_executor_teacher.py (coverage probe) and tools/tape_executor_diagnose.py (verb/cash attribution) as standing instruments",
+    "student_parameters.json + compiled student package (sha 01ab4f61a8a3f7dc): 0.90 work-verb agreement policy at 4.6 ms p99 - a usable warm start for a PPO-first card"
+  ],
+
+  "next_question": "Card twenty-five (new branch, new prereg, portfolio-selected): PPO from this BC start, gates on paired improvement (no imitation-equivalence gate), with PLANT-spam and walking as the explicit reward-corrected path; success bar stays the card-twenty-three funding line (screen mean >= +2,000, LB > 0, >= 11/16) then confirm band."
+}
