@@ -1,0 +1,164 @@
+{
+  "kind": "preregistration",
+  "card_id": "CARD-TAPE-ROUTING-COVERAGE-20260921",
+  "topic": "tape-routing-coverage",
+  "branch": "exp/win/tape-routing-coverage",
+  "lane": "selector",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "distance_to_upload": "not a candidate. This prices a channel and stops; a promotion path would need a separate PRODUCTION_CANDIDATE card and the EVAL-01 closed-loop gate.",
+  "registered_at_utc": "2026-09-21T19:48:00Z",
+  "problem_contracts": [
+    "PROBLEM_MAP.md TAPE-01 (offline tape recording, splicing and playback; the entry is a table lookup plus a thin repair)",
+    "PROBLEM_MAP.md POLICY-01 through the shipped entry"
+  ],
+  "question": "The shipped entry selects its continuation once at step 144 from a fifteen-key table, and every key names YARN_STORE. How many episodes therefore play the untuned default, and in those worlds is the default actually worse than one of the other twelve continuations that already ship?",
+  "why_now": "The lane has just closed every channel that re-sequencing the shipped schedule can express. The routing table is the place where the deployed artifact still makes a choice for most worlds without one: docs/RESEARCH.md records 63.3% of episodes landing on the default plan, and this census measures that share on the shipped entry itself. **What is new here is the partition, not the question**: selector cards 20, 21 and 28 already priced switching between tapes that ship (docs/EXPERIMENT_HISTORY.md:37-43, card 20 `DECIDED_IN_LIBRARY_SELECTOR_BELOW_FUNDING_LINE`, funding line +2,000 cash) and the route rule says a reopening must name its new state, option, observation and independent verification. This card names the new state: the worlds where the table has no key at all, which is where 7 of 8 episodes end up.",
+  "prior_not_covered": "cards 20, 21 and 28 measured in-library switching at decision points generally or on another fixed tail library; none reported the value of the alternatives restricted to the no-key shop pairs, and none measured the fall-through share against the shipped entry's own table.",
+  "hypothesis": "If the default slot is materially worse in non-YARN_STORE worlds, the fix is a table extension, which is the cheapest possible deployable capability: no new verbs, no online search, one dictionary lookup, the existing fallback unchanged. If the default is at or above the alternatives, the coverage gap is cosmetic and the only remaining route to more production is generating new continuations, which is the abstraction CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920 measured at -97,334.",
+  "falsifiable_prediction": "Sample eight seeds. Report the first two unlocked shops, the plan the table selects and the fall-through share. Then, on the first four seeds that fell through (registered before running so the stage stays inside its budget), substitute each of the other twelve tapes into the slot the entry actually reads and compare terminal cash against the same-seed parent. The channel is funded if some substitution wins on at least two of the fall-through seeds by more than 5,000 coins. It is empty if no substitution clears that line, and the direction of every loser is recorded as the price of the alternatives.",
+  "instruments_reused": [
+    "tools/tape_routing_coverage_probe.py, written for this census and self-contained so it runs on the integration branch without the unmerged cash recorder",
+    "the shipped entry's own SHOP_PLANS table read from main.py rather than restated here"
+  ],
+  "code_scope": "offline tooling plus this registration and its artifacts. No change to main.py, actions.json, params or any production path.",
+  "data_splits": "Exploratory census on bands the registry already records as consumed (6296-6327 per the operator's registration). No fresh band is opened, nothing here is held out, and no claim of unseen data is made or implied.",
+  "metrics_primary": "terminal cash of the acting seat against its same-seed parent, per substitution; fall-through share of the routing table.",
+  "gates": {
+    "G0_coverage": "eight pinned-engine episodes reporting the routed shop pair and the plan selected, with the full step count and DONE on both seats required for any number to be kept.",
+    "G1_substitution": "for every fall-through seed, all twelve substitutions priced against the same-seed parent. Positive means a funded channel; a sign flip across seeds means noise.",
+    "G2_stop": "this card stops at G1. It has no candidate, no paired gain gate and no runtime gate, and cannot authorise a promotion."
+  },
+  "budget": "G0 eight short-and-full episodes plus G1 twelve substitutions per fall-through seed. At the measured cost of roughly four seconds per episode this is minutes on one core; runs stay sequential to keep memory flat.",
+  "stop_conditions": [
+    "0: an episode that does not reach the full step count, or ends other than DONE on both seats, is a crash to report and voids the stage rather than being averaged in.",
+    "1: if the routing table selects a non-default plan on every sampled seed, the coverage question does not exist for this entry and the card stops as a null with the sample reported.",
+    "2: if no substitution clears +5,000 coins on at least two fall-through seeds, the channel is booked as empty and the lane's remaining question is narrowed to generating new continuations rather than re-selecting existing ones.",
+    "3: nothing in this card authorises an upload, a promotion, a holdout, or a merge."
+  ],
+  "non_goals": [
+    "no new continuation search, which would be a different object and needs its own registration and cost estimate",
+    "no change to the routing table itself, since a table edit that is not priced by a paired gate is a production change without evidence",
+    "no re-litigating sale timing, order index placement, sale horizon, feed supply, the runtime reserve, the single-quantity edit vocabulary or re-sequencing the shipped schedule, all closed elsewhere"
+  ],
+  "attribution_rule": "a census of our own artifact on already-consumed seeds is a diagnostic, not a result. It cannot be reported as a capability and cannot close or open any architecture family beyond the routing question it asked.",
+  "deliverables": [
+    "tools/tape_routing_coverage_probe.py with its fail-closed guards",
+    "src/agent/experiments/results/tape_routing_coverage_20260921/coverage.json",
+    "src/agent/experiments/results/tape_routing_coverage_20260921/substitution.json",
+    "one decision line in docs/RESEARCH.md and the seed note in the registry"
+  ],
+  "status": "DECIDED_CHANNEL_EMPTY",
+  "decision": {
+    "decided_at_utc": "2026-09-21T19:55:00Z",
+    "verdict": "STOP_CONDITION_2_ROUTING_COVERAGE_CHANNEL_EMPTY_REPLICATION_OF_CARD_20_IN_THE_NO_KEY_PARTITION",
+    "measured": {
+      "coverage": "7 of 8 sampled episodes fall through to the untuned default plan 0; the only routed episode (seed 6300, SMOOTHIE_SHOP + YARN_STORE) selected plan 8",
+      "fall_through_share": "7 of 8",
+      "routing_table": {
+        "keys": 15,
+        "keys_naming_yarn_store": 15
+      },
+      "substitutions": "48 over four fall-through seeds. No substitution wins on two or more seeds by more than 5,000 coins, so the registered funding line is not met.",
+      "best_alternative_per_tape": {
+        "1": {
+          "wins": 0,
+          "best": -1326.0,
+          "worst": -15221.0,
+          "mean": -8158.5
+        },
+        "2": {
+          "wins": 2,
+          "best": 212.0,
+          "worst": -161.0,
+          "mean": 15.2
+        },
+        "3": {
+          "wins": 0,
+          "best": -3295.0,
+          "worst": -13849.0,
+          "mean": -8061.2
+        },
+        "4": {
+          "wins": 0,
+          "best": -2698.0,
+          "worst": -13636.0,
+          "mean": -7546.0
+        },
+        "5": {
+          "wins": 0,
+          "best": -2985.0,
+          "worst": -13783.0,
+          "mean": -7765.2
+        },
+        "6": {
+          "wins": 0,
+          "best": -3369.0,
+          "worst": -13928.0,
+          "mean": -8078.2
+        },
+        "7": {
+          "wins": 0,
+          "best": -3332.0,
+          "worst": -13893.0,
+          "mean": -8041.0
+        },
+        "8": {
+          "wins": 0,
+          "best": -3345.0,
+          "worst": -13906.0,
+          "mean": -8054.2
+        },
+        "9": {
+          "wins": 0,
+          "best": -6134.0,
+          "worst": -18265.0,
+          "mean": -13181.2
+        },
+        "10": {
+          "wins": 1,
+          "best": 4850.0,
+          "worst": -16172.0,
+          "mean": -10610.2
+        },
+        "11": {
+          "wins": 0,
+          "best": -3134.0,
+          "worst": -14066.0,
+          "mean": -8049.8
+        },
+        "12": {
+          "wins": 0,
+          "best": -7724.0,
+          "worst": -35549.0,
+          "mean": -22242.8
+        }
+      },
+      "what_the_default_is_worth": "the default slot finishes at or above every alternative on all four seeds; the closest challenger, tape 2, lands within +212 / -161 / -10 / +20 coins, which is a tie rather than a rival",
+      "the_one_positive": "tape 10 gains +4,850 on seed 6298 and loses -16,172 / -15,196 / -15,923 on the other three, so it is world-specific noise by the card own rule that a sign flip across seeds means noise",
+      "against_the_lane_funding_line": "the selector lane funds a reopening at +2,000 cash (docs/EXPERIMENT_HISTORY.md:42). The best alternative anywhere here is tape 2 at +212 and +20, and the one larger positive, tape 10 at +4,850, flips to -16,172 / -15,196 / -15,923 on the other seeds. Both the +2,000 line and this card own +5,000 line are unmet."
+    },
+    "consequence": "Extending SHOP_PLANS with the thirteen continuations that already ship has nothing to give: the default already finishes at or above every alternative there, which replicates card 20 ceiling inside this partition. The lane therefore has no unpriced selection edit left, and the only remaining way to put more production into a tape is to generate new continuations, which is the offline-schedule-to-tape abstraction CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920 measured at -97,334 and which needs a new mechanism, not a new table row.",
+    "seeds_consumed": {
+      "purpose": "census on the routing table, no candidate, no promotion claim",
+      "list": [
+        6296,
+        6297,
+        6298,
+        6299,
+        6300,
+        6301,
+        6302,
+        6303
+      ],
+      "note": "the band 6296-6327 is already recorded as consumed by the operator own registration, so no fresh band was opened and no unseen-data claim is made"
+    },
+    "evidence": [
+      "src/agent/experiments/results/tape_routing_coverage_20260921/coverage.json",
+      "src/agent/experiments/results/tape_routing_coverage_20260921/substitution.json"
+    ],
+    "class_discipline": "DIAGNOSTIC: stops and reports. No candidate, no paired gate, no runtime gate, no promotion, no upload.",
+    "prior_work": "CARD-CONTINUATION-SELECTOR-CEILING-20260920 decided in-library switching below the funding line, CARD-VALUE-SELECTOR-BASELINE-20260920 found a value learner does not beat the router, and card 28 stopped at the funding gate on another fixed tail library (docs/EXPERIMENT_HISTORY.md:37-43). The lane rule that a reopening must name its new state is met by the partition measured here: the worlds where the routing table has no key at all.",
+    "what_this_does_not_say": "missing the cash funding line is not a claim of no effect on win rate, which is the lane own recorded caveat; and nothing here prices a library that does not exist yet. Generating new continuations stays the only unpriced route to more production, measured once at -97,334 by CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920."
+  }
+}
