@@ -74,3 +74,8 @@ src/agent/experiments/results/pipe16_overlay_delta_20260921/ctl_*.json
 # Compiled candidate packages are regenerable scratch (each carries a 1 MB actions.json copy).
 src/agent/experiments/results/**/packages/
 # Compiled candidate packages are regenerable scratch (each carries a 1 MB actions.json copy).
+
+# Card 37 G1 census rows embed 719 price snapshots per game (1.9 MB total);
+# the derived room-and-ceiling report g1_room.json is the kept evidence and the raw
+# rows regenerate from a 32-game rerun of tools/tape_sale_horizon_screen.py g1.
+src/agent/experiments/results/tape_sale_horizon_20260921/g1/
