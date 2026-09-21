@@ -1,0 +1,31 @@
+{
+  "kind": "parent_chassis_instrument_checks",
+  "captured_at": "2026-09-21T08:26:13Z",
+  "source": "python -c 'import tools.parent_chassis_attribution as t; t.play_pair(1160000, True, Path(\"main.py\"), Path(\"main.py\"))'",
+  "checks": {
+    "identity_control_parent_against_itself": {
+      "seed": 1160000,
+      "margin_parent_first": 0.0,
+      "margin_chassis_first": 0.0,
+      "per_day_profiles_identical": true,
+      "days_profiled": 30,
+      "meaning": "the decomposition cannot be producing a difference from seat asymmetry or "
+                 "from the profile splitter itself; any non-zero day gap in the real run has to "
+                 "come from the two programs behaving differently"
+    },
+    "chassis_fixture_identity": {
+      "file": "attribution_fixtures/v53_chassis_main.py",
+      "bytes": 1036778,
+      "sha256_prefix": "20fe549dd4573b9fd1df",
+      "provenance": "extracted from the uploaded in-slot archive dist/oss-v53-opening-signature-20260921.tar.gz, the same bytes as submission 56401279",
+      "note": "not committed; a vendored one-megabyte third-party file does not belong in the repository, and its hash is recorded here so any reader can re-obtain and check it"
+    },
+    "band_walk": {
+      "candidate_band": "1160000 to 1160031",
+      "collisions_found": "none in tracked experiments or catalog for 116xxxx; one tracked file matches the digit pattern 115xxxx with episode identifiers, so the band was moved above it",
+      "walk_file": "src/agent/experiments/results/parent_chassis_day_verb_20260921/"
+    }
+  },
+  "engine_pin": "kaggle-environments 1.32.7 pinned interpreter, PYTHONHASHSEED=0 on the launch command",
+  "worker_policy": "single process and one game at a time, because the other session is running engine work on this 16 GB machine"
+}

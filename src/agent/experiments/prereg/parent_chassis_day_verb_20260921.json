@@ -1,0 +1,109 @@
+{
+  "card_id": "CARD-PARENT-CHASSIS-DAY-VERB-ATTRIBUTION-20260921",
+  "topic": "parent-chassis-day-verb-attribution",
+  "branch": "exp/win/parent-chassis-day-verb-attribution",
+  "lane": "market",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "registered_at_utc": "2026-09-21T08:23:00Z",
+  "method_family": "operations research and measurement: paired engine play with a per-day, per-verb, per-product decomposition, then a deterministic additive layer if and only if the decomposition names something reachable. No reinforcement learning, no imitation, no online search.",
+  "problem_contracts": ["MARKET-01", "MECH-01", "OPP-01", "POLICY-01", "EVAL-01"],
+  "depends_on_contracts": ["LEDGER-FEAS"],
+  "submission_capable": true,
+  "distance_to_upload": "A0 must name a reachable difference worth at least +3,000 per cluster; then a build with runtime and non-trigger equivalence; then a fresh confirmation band against heterogeneous examiners. Nothing in A0 authorizes a package.",
+  "question": "The repository entry point loses about 10,500 coins per game to the adopted public package on paired play. Which days, which verbs and which products carry that gap, and is any part of it reachable by a layer that only adds market orders and in-place verbs without moving a worker off its taped route?",
+  "hypothesis_falsifiable": "The gap is concentrated in a small number of days and products, and a displacement-free additive layer on the market channel can recover at least +3,000 coins per cluster of it. If the decomposition instead spreads the gap evenly over the season, or concentrates it in work that requires moving a worker to a different tile, then no such layer exists and the card closes with the decomposition as its deliverable.",
+  "prior_evidence": {
+    "measured_head_to_head": "the in-slot adopted package beats the repository entry by +10,533 per cluster, 16 of 16 clusters, on paired dual-seat play captured 2026-09-21T01:21Z; the pool's strongest verified artifact is about 1,600 above that package",
+    "displacement_is_not_free": "moving any worker slot off its taped route re-anchors every later tile verb for that worker and cost -11 to -13 percent on paired play, card 31 decided 2026-09-21",
+    "market_channel_has_spare_capacity": "97.5 percent of turns leave market order slots unused on the adopted package, card 33 stage-0 census decided 2026-09-21",
+    "clamping_sells_loses": "trimming terminal sell requests to the shed visible in the previous snapshot lost 8 of 8 clusters at -837 per cluster, this card's predecessor, because goods harvested in the same turn fill the request; the market phase runs after the unit-action phase inside a step",
+    "throughput_not_ordering": "three earlier cards found the parent reaches the same physical end state as teams ahead and converts slightly less; those used V46-era replays, not paired parent-versus-chassis play",
+    "not_claimed": "that any of the above predicts where the 10,500 sits; that is what A0 measures"
+  },
+  "inputs_online_legal": [
+    "own shed, seeds and per-worker inventories, money, unlocked quadrants",
+    "public market inventory and prices for every product",
+    "both farms' public tiles, positions, money and hires today",
+    "observed unlocked shop multiset, step, day, hour, remaining overage time"
+  ],
+  "inputs_forbidden_even_offline": [
+    "opponent shed, seeds and inventories",
+    "the episode seed, future shop draws and future weed draws",
+    "full engine internals as deployed features; privileged state may only enter offline decomposition tables"
+  ],
+  "output": "a decomposition table keyed by day, verb class and product with per-cluster bootstrapped intervals, plus either a named reachable difference or a closing verdict",
+  "stages_frozen_before_measurement": {
+    "A0_attribution": {
+      "design": "paired dual-seat head to head, parent entry against the adopted package file, 16 new seed clusters, one examiner role is unnecessary because the two arms play each other; every game is recorded and replayed offline into per-day money, per-day verb counts, harvest counts by crop, sell requests by product with the quote basis of the step they were decided from, shed peak and quadrants unlocked by day",
+      "band": "1160000 to 1160015",
+      "instruments": "tools/parent_chassis_attribution.py, transplanted engine-exact price table from tools/terminal_exit_solver.py",
+      "checks_before_any_claim": [
+        "first read crash count, then margins: an arm that crashes cannot contribute a day profile",
+        "identity control: the parent against itself on the same seed and seat must be exactly zero per day, otherwise the attribution split is wrong",
+        "reproducibility: two processes on the same seed produce the same per-day table"
+      ],
+      "reachability_rule": "a difference counts as reachable by this lane only if it lives in the market channel or in a verb executed on the tile a worker already stands on. Anything requiring movement to a different tile is recorded and excluded, not converted into a build.",
+      "stop_if": "the largest single reachable component is below +3,000 per cluster, or the gap is spread with no component above +1,500, in which case the card closes as DECIDED_NO_REACHABLE_COMPONENT and the table is the deliverable"
+    },
+    "A1_build": {
+      "only_if": "A0 named a reachable component at or above +3,000 per cluster",
+      "requirements": "deterministic exported rule or table; p99 added decision time at most 10 ms; turns outside the named condition byte-identical to the parent; corrupt observation returns a schema-valid parent action; no imports of this repository in the shipped file",
+      "code_layer_named_now": "a wrapper around the entry's returned action dict, editing only its market list and verbs whose target is the tile already under the worker"
+    },
+    "A2_screen": {
+      "band": "1160016 to 1160031",
+      "pass_if": "mean paired at least +3,000 against the parent with a positive one-sided 95 percent lower bound, at least 11 of 16 clusters positive, zero crashes"
+    },
+    "A3_confirm": {
+      "band": "reserved and unwalked until A2 passes; it will be a fresh dual-seat band against heterogeneous file examiners including the pool's strongest verified artifact",
+      "rule": "only confirmation counts; A2 numbers are never restated as the result"
+    },
+    "sealed_holdout": "no band is sealed by this card; if a candidate reaches A3 the confirmation band becomes the sealed boundary"
+  },
+  "budget": {
+    "A0": "32 games, measured at about 40 seconds per cluster of two seats for two arms in the predecessor probe, so roughly eleven minutes single process. Engine pool stays at one worker because the other session runs on this machine; 16 GB RAM cannot support two engine pools plus examiner subprocesses.",
+    "restart_policy": "attribution is resumable per game; a partial file is never read as a result"
+  },
+  "stop_conditions": [
+    "identity control nonzero: fix the instrument, spend no further games",
+    "A0 below its reachable line: DECIDED_NO_REACHABLE_COMPONENT, branch stops",
+    "A1 non-trigger stream not byte-identical: fix or stop, do not enter A2",
+    "A2 fails: A3 band stays untouched",
+    "this card decides and the branch stops; any successor needs a fresh portfolio selection"
+  ],
+  "deliverables": [
+    "tools/parent_chassis_attribution.py with its identity and reproducibility checks",
+    "src/agent/experiments/results/parent_chassis_day_verb_20260921/attribution.json, per-cluster games, per-day and per-verb tables, and the reachable-component verdict",
+    "a decision file naming the verdict, the largest reachable component with its interval, and what was excluded as movement-bound"
+  ],
+  "non_goals": [
+    "no reinforcement learning or imitation in this card",
+    "no tape editing and no season-plan generation, both priced closed by earlier cards",
+    "no worker displacement, which card 31 measured as catastrophic",
+    "no upload authorized by A0"
+  ],
+  "amendments": [
+    {
+      "id": "A0-instrument-correction-1",
+      "amended_at_utc": "2026-09-21T11:45:48Z",
+      "class": "instrument correction inside A0, not a new gate and not a new band",
+      "what_changed": "the per-day cash split is now taken from the engine itself through tools/market_cash_recorder.py, and the corrected run covers the full frozen band 1160000 to 1160015 instead of the 1160000 to 1160007 the first reading used",
+      "why_the_recorded_columns_cannot_answer_the_open_question": "A0 located the gap in days 26 to 29 but could not say whether the chassis earns it or the entry fails to spend it, because the request-side columns price a sell against the previous snapshot's published price and ignore both the unit-by-unit price path and every cost, so they can only bound the revenue side",
+      "why_the_obvious_offline_instrument_was_rejected": "a queue replay from the recording was written and measured before being discarded: over a full paired game it drifts on 169 of 718 steps, worst 5818 coins, because a turn's field verbs run before its market phase, so a sell can be filled by produce harvested in the same turn and the snapshot before the turn cannot see it. The instrument and its tests were removed rather than patched, since the missing quantity is not recoverable from a recording",
+      "what_makes_the_accepted_instrument_exact": "money moves in three engine functions only, _commit_unit, _do_hire and _do_buy_land, all reached only from _process_market, so watching those three attributes every coin to an order class with no arithmetic duplicated here. Its validity gate is the cash identity: the coins recorded for one farm in one day must equal that farm's observed change in cash over the same day, for both seats",
+      "instrument_reading_before_any_measurement": "one full paired game at seed 1160000 recorded 4840 coin movements and 177 refused orders and satisfied the identity on all 60 seat-days; the same game reproduces the rewards the first reading recorded, 104606 for the entry and 109221 for the package",
+      "defect_found_in_the_committed_instrument": "the tool as committed in the readings commit carried a leftover line that raised KeyError on any BUY_PRODUCT order, so that commit cannot reproduce the ledger committed beside it; the ledger came from the earlier instrument commit. The line is removed and the order branch now has a regression test",
+      "unchanged_by_this_amendment": "the reachable-component stop line of +3000 coins per cluster, the definition of reachable as the market channel or a verb on the tile a worker already stands on, the A2 band 1160016 to 1160031 which stays unopened, and the A3 reservation"
+    },
+    {
+      "id": "A0-instrument-correction-2",
+      "amended_at_utc": "2026-09-21T12:02:00Z",
+      "class": "instrument correction inside A0, same band and same seeds, not a new gate",
+      "what_changed": "each seat-day bucket now also keeps realized revenue, units sold and refused sells per product, and the band 1160000 to 1160015 was replayed with that instrument",
+      "why": "the first split reading put the terminal-window revenue gap at +7546 coins per cluster and showed it resolves into +4539 of extra goods against +3007 of better prices on the same goods, but only in aggregate. Those two components have opposite consequences for this card: extra goods is field work, which the verb balance says is mostly walking and therefore movement-bound and excluded by the reachability rule, while a same-product price difference is the market channel itself and is exactly what A1 would have to build. A single coins-per-unit figure cannot tell selling other products from selling the same products at a better moment, so the reading could not decide A1 and the per-product columns were added",
+      "what_is_reused": "the same 32 paired arms on the same 16 seeds and both seat orders; the recorded rewards, the daily cash identity and the refusal counts are checked to come out as in the first replay, so the added columns did not change what was played",
+      "unchanged_by_this_amendment": "the +3000 reachable line, the reachability definition, the A2 band 1160016 to 1160031 which stays unopened, and the A3 reservation"
+    }
+  ]
+}
