@@ -83,3 +83,12 @@ src/agent/experiments/results/pipe16_overlay_delta_20260921/var_*.json
 
 # vendored adopted-package main.py used only as a paired comparison target
 census_fixtures/
+
+# Regenerable evaluation scratch: rollout lists, per-candidate streams, compiled fastsim binaries,
+# replay dumps and compiled candidate packages. Evidence JSONs stay tracked; these are re-creatable.
+src/agent/experiments/results/**/_rollout_list*.txt
+src/agent/experiments/results/**/candidate_train_*.txt
+src/agent/experiments/results/**/*_streams*
+src/agent/experiments/results/**/*.exe
+src/agent/experiments/results/**/replays/
+src/agent/experiments/results/**/packages/
