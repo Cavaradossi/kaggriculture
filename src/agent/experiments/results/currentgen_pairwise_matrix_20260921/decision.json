@@ -1,0 +1,12 @@
+{
+  "card_id": "CARD-CURRENTGEN-PAIRWISE-MATRIX-20260921",
+  "status": "DECIDED_MATRIX_RESOLVED",
+  "decided_at": "2026-09-21T07:25:30+00:00",
+  "tooling": "first attempt voided by R3 (parents[2] path defect in tools/currentgen_matrix.py, 192 load errors, no results used); fixed same hour and reran; rerun has 0 problems on 384 games (6 pairs x 16 clusters x 2 seats)",
+  "R1_promotion_control": "RESOLVED to V53: 14/16 seed clusters over V50 (>=12 line) with mean margin +509 in V53's favour; V50 demoted to dual-freeze default only as regression anchor",
+  "R2_best_pure_strategy": "pipe16 is field-dominant on this set: 14/16 (87.5%) over V53, 14/16 (87.5%) over V50, 15/16 (93.8%) over parent, all >= 80% line; ordering pipe16 > V53 > V50 > parent",
+  "margin_structure_note": "pipe16 mean margin over V53 is only +724 while the win rate is 14/16 - consistent with the drain-competition asymmetry of cards 30/31 (small edges, high directional consistency against same-pool packs)",
+  "R3_R4": "tooling clean; no upload or slot action follows from this local matrix (R4 honesty bound)",
+  "feeds": "RESEARCH section 2.2 promotion-control freeze can name V53; direction B first-stage matrix rows for the current generation exist",
+  "evidence": "src\\agent\\experiments\\results\\currentgen_pairwise_matrix_20260921\\matrix.json"
+}

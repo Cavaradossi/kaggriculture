@@ -1,0 +1,33 @@
+{
+  "card_id": "CARD-CURRENTGEN-PAIRWISE-MATRIX-20260921",
+  "card_number": 32,
+  "class": "FOUNDATION",
+  "submission_capable": false,
+  "distance_to_upload": "evaluation only; produces no candidate",
+  "registered_at": "2026-09-21T07:14:30+00:00",
+  "branch": "exp/win/currentgen-pairwise-matrix",
+  "question": "On the current-generation pack set {V53, V50, pipe16, our-parent(0909+overlays)}, does a resolved best pure strategy exist under mirror-paired local play, and is the V50-vs-V53 promotion-control ambiguity resolvable or must both stay frozen (docs/RESEARCH.md section 2.2)?",
+  "problem_map_contracts": [
+    "EVAL-01",
+    "OPP-01"
+  ],
+  "packs": {
+    "v53": ".research/currentgen_matrix_pack/v53_main.py sha256 20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e (registry ART-OSS-V53, in-slot latest-two)",
+    "v50": ".research/currentgen_matrix_pack/v50_main.py sha256 044a26601be23816d397c51c22c4d86b938f8bac4b914f9bea1fbe38bac1e8a5 (registry ART-OSS-V50, in-slot latest-two)",
+    "pipe16": ".research/community_chassis_20260921/pipe16/main.py sha256 827ddf2997fa442e80baadebc4cc91ffaeedec1ff333c1fa7d872b0f1d448181",
+    "parent": "main.py sha256 118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5"
+  },
+  "protocol": "all 6 unordered pairs x 16 fresh seed clusters (1640100-1640115, verified unused) x both seats per seed = 192 games, local pinned kaggle_environments 1.32.7, episodeSteps 720; cluster outcome from mean margin of the seat pair; no opponent reuse filtering needed (all-vs-all)",
+  "metric": "per-pair cluster win/draw/loss and mean paired cash margin (gamma=1 terminal cash)",
+  "decision_rules_registered_before_run": [
+    "R1 promotion control: in V53 vs V50, one side >= 12/16 cluster wins with positive mean margin resolves the freeze to that pack; 10-11 records a lean but keeps the documented dual-freeze default; <= 9 is INCONCLUSIVE",
+    "R2 best pure strategy: a pack is field-dominant only if it wins >= 80% of clusters against EACH other pack (24+ of 32 across its three pairs)",
+    "R3 tooling stop: more than 2 games with non-DONE status or agent errors voids the matrix as TOOLING",
+    "R4 honesty bound: this is local open-engine play among frozen deterministic packs; it does not predict Kaggle ratings and does not authorize any upload"
+  ],
+  "budget": "192 games at ~10 s each on 6 workers, about 6 minutes wall; single dedicated pool, no nesting",
+  "deliverables": "src/agent/experiments/results/currentgen_pairwise_matrix_20260921/matrix.json with per-pair rows and the R1-R3 verdicts",
+  "status": "DECIDED",
+  "decision": "R1 promotion control resolves to V53 (14/16); R2 field-dominant pack is pipe16; ordering pipe16 > V53 > V50 > parent",
+  "decision_ref": "src\\agent\\experiments\\results\\currentgen_pairwise_matrix_20260921\\decision.json"
+}
