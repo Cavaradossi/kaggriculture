@@ -23,7 +23,7 @@
  "budget": "S0 16 games + S1 64 + S2 (2 examiners x 32 clusters x 2 seats x 2 programs) = 256; ~340 games at 10-15 s / 6 workers ~ 10-14 min across two segments",
  "deliverables": "prereg json, overlay34.py, tools/pipe16_overlay_screen.py, results s0/s1/s2 + decision.json",
  "attribution": "parent = public pipe16 chassis (third-party); delta mechanism = our sale-reservation family; any measured increment = open-source parent + self-researched delta",
- "status": "PLAN_READY",
- "decision": null,
- "decision_ref": null
+ "status": "DECIDED_PIPE16_DELTA_NO_GAIN",
+ "decision": "S2 complete 32/32 clusters both examiners, zero errors: vs V53 mean paired gain -7 (2/32 positive), vs parent -2372 (0/32 positive). Pass line not met on either examiner; sale-reservation family now measured saturated on all three parents (0909, V53, pipe16). No candidate, no upload authorization. First S2 batch voided for a harness memory defect fixed in place (see decision.json).",
+ "decision_ref": "src/agent/experiments/results/pipe16_overlay_delta_20260921/decision.json"
 }

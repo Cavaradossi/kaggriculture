@@ -7,6 +7,7 @@ S0 control = identity-wrapped pipe16 must equal bare pipe16 exactly.
 """
 import concurrent.futures as cf
 import contextlib
+import gc
 import importlib.util
 import io
 import json
@@ -32,6 +33,13 @@ def load(path, name):
     return module
 
 
+def drop(*names):
+    """Each chassis is ~1 MB of bytecode; keeping it alive across jobs exhausts memory."""
+    for name in names:
+        sys.modules.pop(name, None)
+    gc.collect()
+
+
 def one_game(ours, theirs, seed, seat):
     from kaggle_environments import make
     agents = [None, None]
@@ -50,20 +58,28 @@ def control_run(examiner_path, seed, seat):
     cache = RESULTS / f"ctl_{seed}_{seat}_{Path(examiner_path).stem}.json"
     if cache.exists():
         return json.loads(cache.read_text(encoding="utf-8"))
-    pipe = load(PIPE16, f"ctl_p_{seed}_{seat}")
-    exam = load(examiner_path, f"ctl_e_{seed}_{seat}")
-    record = one_game(pipe.agent, exam.agent, seed, seat)
+    pipe, exam = f"ctl_p_{seed}_{seat}", f"ctl_e_{seed}_{seat}"
+    try:
+        record = one_game(load(PIPE16, pipe).agent, load(examiner_path, exam).agent, seed, seat)
+    finally:
+        drop(pipe, exam)
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(record), encoding="utf-8")
     return record
 
 
 def variant_run(mutation, examiner_path, seed, seat):
-    ov = load(OVERLAY, f"ov34_{mutation}_{seed}_{seat}")
-    agent = ov.make_agent(mutation)
-    exam = load(examiner_path, f"ex34_{seed}_{seat}")
-    record = one_game(agent, exam.agent, seed, seat)
-    record["census"] = dict(agent.census)
+    cache = RESULTS / f"var_{mutation}_{seed}_{seat}_{Path(examiner_path).stem}.json"
+    if cache.exists():
+        return json.loads(cache.read_text(encoding="utf-8"))
+    ov, exam = f"ov34_{mutation}_{seed}_{seat}", f"ex34_{seed}_{seat}"
+    try:
+        agent = load(OVERLAY, ov).make_agent(mutation)
+        record = one_game(agent, load(examiner_path, exam).agent, seed, seat)
+        record["census"] = dict(agent.census)
+    finally:
+        drop(ov, exam)
+    cache.write_text(json.dumps(record), encoding="utf-8")
     return record
 
 
@@ -109,7 +125,9 @@ def main():
         (RESULTS / "s1_census.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
         print("S1", report)
     else:
-        summary = {}
+        (RESULTS / "s2_rows.json").write_text(json.dumps(rows), encoding="utf-8")
+        failed = [r["job"] for r in rows if r["errors"] or "paired_gain" not in r]
+        summary = {"errors": failed[:8], "failed": len(failed)}
         for exam in EXAMINERS:
             rows_e = [r for r in rows if r["job"][1] == exam and "paired_gain" in r]
             clusters = {}
@@ -118,10 +136,13 @@ def main():
             means = [sum(v) / len(v) for v in clusters.values()]
             summary[exam] = {"clusters": len(means), "mean_gain": round(sum(means) / max(1, len(means))),
                              "positive": sum(1 for m in means if m > 0)}
-        passed = all(v["mean_gain"] > 0 and v["positive"] >= 24 for v in summary.values()) and len(summary) == 2
+        complete = all(summary[e]["clusters"] == len(S2_SEEDS) for e in EXAMINERS) and not failed
+        passed = complete and all(summary[e]["mean_gain"] > 0 and summary[e]["positive"] >= 24
+                                  for e in EXAMINERS)
+        summary["S2_complete"] = complete
         summary["S2_pass"] = passed
         (RESULTS / "s2_gain.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
-        print("S2", summary)
+        print("S2", json.dumps(summary))
 
 
 if __name__ == "__main__":

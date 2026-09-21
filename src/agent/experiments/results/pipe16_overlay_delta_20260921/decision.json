@@ -1,0 +1,22 @@
+{
+ "card_id": "CARD-PIPE16-OVERLAY-DELTA-20260921",
+ "card_number": 34,
+ "verdict": "DECIDED_PIPE16_DELTA_NO_GAIN",
+ "decided_at": "2026-09-21T11:23:58+00:00",
+ "instrument": "S0 identity PASS (4 seeds x 2 seats, exact finals); S1 executable (32/32 clean, 28/32 live); S2 complete 32/32 clusters on both examiners, 0 errors, 0 anomalous steps",
+ "first_s2_run": "VOIDED as UNREGISTERED_PARTIAL: the 16:32-16:38 (+08:00) batch reported v53 30/32 and parent 1/32 clusters. Root cause fixed in place in tools/pipe16_overlay_screen.py: loaded chassis modules were never evicted from sys.modules, so worker memory was exhausted and 62 of 64 parent jobs errored while the summary silently dropped them. Fix: module eviction plus gc, variant results cached like controls, raw rows written to s2_rows.json, and explicit S2_complete plus error count in the summary. The rerun cost ~190 games.",
+ "result": {
+  "vs_v53": {"clusters": 32, "mean_paired_gain": -7, "positive_clusters": 2},
+  "vs_parent": {"clusters": 32, "mean_paired_gain": -2372, "positive_clusters": 0}
+ },
+ "pass_line": "mean paired gain > 0 AND >= 24/32 positive on BOTH examiners",
+ "evidence": [
+  "src/agent/experiments/results/pipe16_overlay_delta_20260921/s0.json",
+  "src/agent/experiments/results/pipe16_overlay_delta_20260921/s1_census.json",
+  "src/agent/experiments/results/pipe16_overlay_delta_20260921/s2_gain.json",
+  "src/agent/experiments/results/pipe16_overlay_delta_20260921/s2_rows.json"
+ ],
+ "conclusion": "Our sale-reservation delta adds nothing to pipe16 either. It is slightly negative on both examiners and never wins a majority of clusters, so the channel is saturated on the third and strongest parent as well: 0909 (cards 30/31, +0.08%/-0.54%), V53 (card 33, +181 with 19/32), pipe16 (this card, -7 and -2372). The community reservation probe (more-wheat-smarter-sales, pipe16 parity at +28) said the same thing from the other side. No production candidate is offered and nothing here authorizes an upload.",
+ "next_question": "The public chassis class (pipe16, ~2788 projected) is now the confirmed ceiling of every mechanism family we can mutate from outside: purchase-side triggers cannot fire on day-0 cash ~9, sell timing is saturated, and idle-hand re-anchoring is negative. The remaining known gap is the leader's ~340 points over that class, which no public payload explains; that is a plan-generation or amplitude question, not an overlay question.",
+ "branch_disposition": "card 34 decided; this branch stops per the one-card rule"
+}
