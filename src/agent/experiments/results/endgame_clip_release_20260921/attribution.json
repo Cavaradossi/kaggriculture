@@ -1,0 +1,423 @@
+{
+  "kind": "endgame_clip_release_attribution",
+  "card_id": "CARD-ENDGAME-CLIP-RELEASE-20260921",
+  "captured_at": "2026-09-21T21:01:36.677888+00:00",
+  "source": "python tools/clip_release_attribution.py --opponent tests\\fixtures\\opponents\\king-buy30-sell25\\main.py --seeds 6296 6297 6298 6299 --fraction 0.5 --cap 4",
+  "exported_table": {
+    "offer": {
+      "WOOL": 109,
+      "MILK": 120
+    },
+    "cap": {
+      "WOOL": 4,
+      "MILK": 4
+    },
+    "first": {
+      "WOOL": 6,
+      "MILK": 10
+    }
+  },
+  "best_price_while_it_existed": {
+    "WOOL": 218,
+    "MILK": 241
+  },
+  "episodes": [
+    {
+      "seed": 6296,
+      "terminal_cash_parent": 103417.0,
+      "terminal_cash_layer": 100195.0,
+      "gain": -3222.0,
+      "total_sell_revenue_parent": 128209.0,
+      "total_sell_revenue_layer": 124886.0,
+      "sell_revenue_change": -3323.0,
+      "spend_change": 101.0,
+      "revenue_rows": {
+        "CARROT": {
+          "parent_units": 84,
+          "layer_units": 84,
+          "parent_coins": 6586.0,
+          "layer_coins": 5512.0,
+          "coin_difference": -1074.0
+        },
+        "EGG": {
+          "parent_units": 78,
+          "layer_units": 78,
+          "parent_coins": 4372.0,
+          "layer_coins": 4062.0,
+          "coin_difference": -310.0
+        },
+        "FERTILIZER": {
+          "parent_units": 342,
+          "layer_units": 342,
+          "parent_coins": 17303.0,
+          "layer_coins": 16515.0,
+          "coin_difference": -788.0
+        },
+        "MELON": {
+          "parent_units": 72,
+          "layer_units": 72,
+          "parent_coins": 14855.0,
+          "layer_coins": 14389.0,
+          "coin_difference": -466.0
+        },
+        "MILK": {
+          "parent_units": 245,
+          "layer_units": 245,
+          "parent_coins": 11575.0,
+          "layer_coins": 17881.0,
+          "coin_difference": 6306.0
+        },
+        "STRAWBERRY": {
+          "parent_units": 249,
+          "layer_units": 249,
+          "parent_coins": 52999.0,
+          "layer_coins": 46709.0,
+          "coin_difference": -6290.0
+        },
+        "WHEAT": {
+          "parent_units": 305,
+          "layer_units": 305,
+          "parent_coins": 12143.0,
+          "layer_coins": 12424.0,
+          "coin_difference": 281.0
+        },
+        "WOOL": {
+          "parent_units": 161,
+          "layer_units": 161,
+          "parent_coins": 8376.0,
+          "layer_coins": 7394.0,
+          "coin_difference": -982.0
+        }
+      },
+      "wool": {
+        "parent": {
+          "units_filled": 161,
+          "coins": 8376.0,
+          "coins_per_unit": 52.02,
+          "sell_rows_refused": 13
+        },
+        "layer": {
+          "units_filled": 161,
+          "coins": 7394.0,
+          "coins_per_unit": 45.93,
+          "sell_rows_refused": 14
+        }
+      },
+      "milk": {
+        "parent": {
+          "units_filled": 245,
+          "coins": 11575.0,
+          "coins_per_unit": 47.24,
+          "sell_rows_refused": 14
+        },
+        "layer": {
+          "units_filled": 245,
+          "coins": 17881.0,
+          "coins_per_unit": 72.98,
+          "sell_rows_refused": 18
+        }
+      }
+    },
+    {
+      "seed": 6297,
+      "terminal_cash_parent": 92728.0,
+      "terminal_cash_layer": 92724.0,
+      "gain": -4.0,
+      "total_sell_revenue_parent": 117535.0,
+      "total_sell_revenue_layer": 117531.0,
+      "sell_revenue_change": -4.0,
+      "spend_change": 0.0,
+      "revenue_rows": {
+        "CARROT": {
+          "parent_units": 84,
+          "layer_units": 84,
+          "parent_coins": 6902.0,
+          "layer_coins": 6902.0,
+          "coin_difference": 0.0
+        },
+        "EGG": {
+          "parent_units": 78,
+          "layer_units": 78,
+          "parent_coins": 5085.0,
+          "layer_coins": 5085.0,
+          "coin_difference": 0.0
+        },
+        "FERTILIZER": {
+          "parent_units": 342,
+          "layer_units": 342,
+          "parent_coins": 16522.0,
+          "layer_coins": 16522.0,
+          "coin_difference": 0.0
+        },
+        "MELON": {
+          "parent_units": 72,
+          "layer_units": 72,
+          "parent_coins": 14267.0,
+          "layer_coins": 14267.0,
+          "coin_difference": 0.0
+        },
+        "MILK": {
+          "parent_units": 245,
+          "layer_units": 245,
+          "parent_coins": 4716.0,
+          "layer_coins": 4716.0,
+          "coin_difference": 0.0
+        },
+        "STRAWBERRY": {
+          "parent_units": 249,
+          "layer_units": 249,
+          "parent_coins": 53218.0,
+          "layer_coins": 53218.0,
+          "coin_difference": 0.0
+        },
+        "WHEAT": {
+          "parent_units": 305,
+          "layer_units": 305,
+          "parent_coins": 12195.0,
+          "layer_coins": 12195.0,
+          "coin_difference": 0.0
+        },
+        "WOOL": {
+          "parent_units": 161,
+          "layer_units": 161,
+          "parent_coins": 4630.0,
+          "layer_coins": 4626.0,
+          "coin_difference": -4.0
+        }
+      },
+      "wool": {
+        "parent": {
+          "units_filled": 161,
+          "coins": 4630.0,
+          "coins_per_unit": 28.76,
+          "sell_rows_refused": 13
+        },
+        "layer": {
+          "units_filled": 161,
+          "coins": 4626.0,
+          "coins_per_unit": 28.73,
+          "sell_rows_refused": 14
+        }
+      },
+      "milk": {
+        "parent": {
+          "units_filled": 245,
+          "coins": 4716.0,
+          "coins_per_unit": 19.25,
+          "sell_rows_refused": 14
+        },
+        "layer": {
+          "units_filled": 245,
+          "coins": 4716.0,
+          "coins_per_unit": 19.25,
+          "sell_rows_refused": 14
+        }
+      }
+    },
+    {
+      "seed": 6298,
+      "terminal_cash_parent": 100668.0,
+      "terminal_cash_layer": 100445.0,
+      "gain": -223.0,
+      "total_sell_revenue_parent": 125445.0,
+      "total_sell_revenue_layer": 125222.0,
+      "sell_revenue_change": -223.0,
+      "spend_change": 0.0,
+      "revenue_rows": {
+        "CARROT": {
+          "parent_units": 84,
+          "layer_units": 84,
+          "parent_coins": 3166.0,
+          "layer_coins": 3166.0,
+          "coin_difference": 0.0
+        },
+        "EGG": {
+          "parent_units": 78,
+          "layer_units": 78,
+          "parent_coins": 4983.0,
+          "layer_coins": 4983.0,
+          "coin_difference": 0.0
+        },
+        "FERTILIZER": {
+          "parent_units": 342,
+          "layer_units": 342,
+          "parent_coins": 16521.0,
+          "layer_coins": 16521.0,
+          "coin_difference": 0.0
+        },
+        "MELON": {
+          "parent_units": 72,
+          "layer_units": 72,
+          "parent_coins": 14267.0,
+          "layer_coins": 14267.0,
+          "coin_difference": 0.0
+        },
+        "MILK": {
+          "parent_units": 245,
+          "layer_units": 245,
+          "parent_coins": 26631.0,
+          "layer_coins": 26412.0,
+          "coin_difference": -219.0
+        },
+        "STRAWBERRY": {
+          "parent_units": 249,
+          "layer_units": 249,
+          "parent_coins": 43817.0,
+          "layer_coins": 43817.0,
+          "coin_difference": 0.0
+        },
+        "WHEAT": {
+          "parent_units": 305,
+          "layer_units": 305,
+          "parent_coins": 11430.0,
+          "layer_coins": 11430.0,
+          "coin_difference": 0.0
+        },
+        "WOOL": {
+          "parent_units": 161,
+          "layer_units": 161,
+          "parent_coins": 4630.0,
+          "layer_coins": 4626.0,
+          "coin_difference": -4.0
+        }
+      },
+      "wool": {
+        "parent": {
+          "units_filled": 161,
+          "coins": 4630.0,
+          "coins_per_unit": 28.76,
+          "sell_rows_refused": 13
+        },
+        "layer": {
+          "units_filled": 161,
+          "coins": 4626.0,
+          "coins_per_unit": 28.73,
+          "sell_rows_refused": 14
+        }
+      },
+      "milk": {
+        "parent": {
+          "units_filled": 245,
+          "coins": 26631.0,
+          "coins_per_unit": 108.7,
+          "sell_rows_refused": 14
+        },
+        "layer": {
+          "units_filled": 245,
+          "coins": 26412.0,
+          "coins_per_unit": 107.8,
+          "sell_rows_refused": 21
+        }
+      }
+    },
+    {
+      "seed": 6299,
+      "terminal_cash_parent": 143658.0,
+      "terminal_cash_layer": 143005.0,
+      "gain": -653.0,
+      "total_sell_revenue_parent": 168216.0,
+      "total_sell_revenue_layer": 167563.0,
+      "sell_revenue_change": -653.0,
+      "spend_change": 0.0,
+      "revenue_rows": {
+        "CARROT": {
+          "parent_units": 84,
+          "layer_units": 84,
+          "parent_coins": 4586.0,
+          "layer_coins": 4586.0,
+          "coin_difference": 0.0
+        },
+        "EGG": {
+          "parent_units": 78,
+          "layer_units": 78,
+          "parent_coins": 4062.0,
+          "layer_coins": 4062.0,
+          "coin_difference": 0.0
+        },
+        "FERTILIZER": {
+          "parent_units": 342,
+          "layer_units": 349,
+          "parent_coins": 16341.0,
+          "layer_coins": 16349.0,
+          "coin_difference": 8.0
+        },
+        "MELON": {
+          "parent_units": 72,
+          "layer_units": 72,
+          "parent_coins": 14389.0,
+          "layer_coins": 14389.0,
+          "coin_difference": 0.0
+        },
+        "MILK": {
+          "parent_units": 245,
+          "layer_units": 245,
+          "parent_coins": 51300.0,
+          "layer_coins": 50636.0,
+          "coin_difference": -664.0
+        },
+        "STRAWBERRY": {
+          "parent_units": 249,
+          "layer_units": 249,
+          "parent_coins": 60163.0,
+          "layer_coins": 60163.0,
+          "coin_difference": 0.0
+        },
+        "WHEAT": {
+          "parent_units": 305,
+          "layer_units": 305,
+          "parent_coins": 10486.0,
+          "layer_coins": 10486.0,
+          "coin_difference": 0.0
+        },
+        "WOOL": {
+          "parent_units": 161,
+          "layer_units": 161,
+          "parent_coins": 6889.0,
+          "layer_coins": 6892.0,
+          "coin_difference": 3.0
+        }
+      },
+      "wool": {
+        "parent": {
+          "units_filled": 161,
+          "coins": 6889.0,
+          "coins_per_unit": 42.79,
+          "sell_rows_refused": 13
+        },
+        "layer": {
+          "units_filled": 161,
+          "coins": 6892.0,
+          "coins_per_unit": 42.81,
+          "sell_rows_refused": 14
+        }
+      },
+      "milk": {
+        "parent": {
+          "units_filled": 245,
+          "coins": 51300.0,
+          "coins_per_unit": 209.39,
+          "sell_rows_refused": 14
+        },
+        "layer": {
+          "units_filled": 245,
+          "coins": 50636.0,
+          "coins_per_unit": 206.68,
+          "sell_rows_refused": 45
+        }
+      }
+    }
+  ],
+  "gain_per_seed": [
+    -3222.0,
+    -4.0,
+    -223.0,
+    -653.0
+  ],
+  "sell_revenue_change_per_seed": [
+    -3323.0,
+    -4.0,
+    -223.0,
+    -653.0
+  ],
+  "note": "seat 0 flows only, and the daily coin identity was asserted on every run; consumed seeds, so exploratory and not a promotion gate"
+}
