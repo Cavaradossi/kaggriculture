@@ -44,7 +44,8 @@ def decode_unit(t):
 def decode_order(t):
     op, item, cnt = t
     if op == 0:
-        return None
+        return []            # empty placeholder slot: the recorded stream carries
+                             # these and order processing is position-sensitive
     if op in (1, 2):
         return [MOPS[op]]
     if op == 6:
@@ -60,7 +61,7 @@ def stream_from_trace(trace, seat):
         units, orders = row[seat]
         action = {"farmer": decode_unit(units[0]) if units else ["PASS"],
                   "hands": [decode_unit(u) for u in units[1:]],
-                  "market": [o for o in (decode_order(t) for t in orders) if o]}
+                  "market": [decode_order(t) for t in orders]}
         out.append(action)
     return out
 
@@ -99,9 +100,13 @@ def main():
         base = fs.load_trace(os.path.join(fs.REFS, "ref_%d.txt" % seed))
         cand_path = os.path.join(fs.WORK, "g0_cand_%d.txt" % seed)
         fs.write_candidate(base, edits, cand_path)
-        done = subprocess.run([fs.ROLLOUT, cand_path], capture_output=True, text=True)
+        lst = cand_path + ".list"
+        with open(lst, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(cand_path + "\n")
+        done = subprocess.run([fs.ROLLOUT, lst], capture_output=True, text=True)
+        os.remove(lst)
         sim_line = done.stdout.strip().split()
-        assert len(sim_line) == 3, done.stdout[:200]
+        assert len(sim_line) == 3 and sim_line[0] == cand_path, done.stdout[:200]
         sim_final = (int(sim_line[1]), int(sim_line[2]))
         # rebuild both seat streams from the candidate trace (seat0 edited, seat1 recorded)
         trace = fs.load_trace(cand_path)
