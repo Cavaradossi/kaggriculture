@@ -8,7 +8,18 @@
   "submission_capable": true,
   "distance_to_upload": "one built chain, one paired gate, one runtime gate and one package audit away; nothing is built yet",
   "registered_at_utc": "2026-09-21T21:15:00Z",
-  "status": "G1B_FUNDING_GATE_PASSED_BUILD_SPECIFIED",
+  "status": "BLOCKED_AT_G1C_AWAITING_PORTFOLIO_DECISION",
+
+  "g1c_chain_attempt": {
+    "run_at_utc": "2026-09-21T21:42:00Z",
+    "file": "src/agent/experiments/results/locked_quadrant_ask_20260921/g1c_chain_attempt.json",
+    "outcome": "three spliced-chain attempts, all of which planted nothing. The gains they printed (-2,326, -544, -8,458) are void.",
+    "blocker": "a stationary hand cannot plant on occupied ground, and by the day the purchase lands the plan holds 53 crops and 18 buildings on its 75 unlocked tiles with about four empty. Reaching free tiles needs position-aware walking, which is the SCHED-01 machinery rather than a tape splice.",
+    "guard_bug_worth_keeping": "the arm's 'is anything standing in SE' test asked whether a tile held a dict and the engine writes weeds as dicts, so it passed on four weed tiles. Asked for a planting by name, the same arm raises. Three instruments in this lane have now lied by returning something plausible while doing nothing.",
+    "s0_correction": "the census sentence '25 of 25 tiles worked in each unlocked quadrant' is withdrawn - it counted any tile that ever held a dict. tools/tile_kind_census.py measures the real picture: day 12 shows 53 crops and 18 buildings with 4 empty of 75, day 20 shows 75 of 75 filled, weeds never exceed 4.",
+    "the_two_roads": "compile the chain with the scheduler lane, which is a build of real surface area; or close the land channel as unreachable by tape editing and note that the planner able to compile it is the one already measured at 2.1 times less cash than the tape."
+  },
+
 
   "g1b_funding_gate": {
     "run_at_utc": "2026-09-21T21:30:00Z",

@@ -1,0 +1,71 @@
+{
+  "kind": "locked_quadrant_tile_kinds",
+  "card_id": "CARD-LOCKED-QUADRANT-ASK-20260921",
+  "captured_at": "2026-09-21T21:41:09.390796+00:00",
+  "source": "python tools/tile_kind_census.py --opponent tests\\fixtures\\opponents\\king-buy30-sell25\\main.py --seeds 6296 6298",
+  "correction": "S0's tiles_worked_per_quadrant counted WEED tiles as worked, so its '25 of 25 worked' sentence is withdrawn; this counts kinds explicitly",
+  "episodes": {
+    "6296": {
+      "day_5": {
+        "plant:WHEAT": 7,
+        "plant:MELON": 12,
+        "locked": 75,
+        "pasture": 6
+      },
+      "day_12": {
+        "empty": 4,
+        "plant:STRAWBERRY": 33,
+        "plant:WHEAT": 20,
+        "coop": 4,
+        "pasture": 14,
+        "locked": 25
+      },
+      "day_20": {
+        "plant:WHEAT": 25,
+        "plant:STRAWBERRY": 33,
+        "coop": 3,
+        "pasture": 14,
+        "locked": 25
+      },
+      "day_29": {
+        "empty": 36,
+        "plant:CARROT": 12,
+        "coop": 4,
+        "plant:WHEAT": 9,
+        "pasture": 14,
+        "locked": 25
+      }
+    },
+    "6298": {
+      "day_5": {
+        "plant:WHEAT": 7,
+        "plant:MELON": 12,
+        "locked": 75,
+        "pasture": 6
+      },
+      "day_12": {
+        "empty": 4,
+        "plant:STRAWBERRY": 33,
+        "plant:WHEAT": 20,
+        "coop": 4,
+        "pasture": 14,
+        "locked": 25
+      },
+      "day_20": {
+        "plant:WHEAT": 25,
+        "plant:STRAWBERRY": 33,
+        "coop": 3,
+        "pasture": 14,
+        "locked": 25
+      },
+      "day_29": {
+        "empty": 36,
+        "plant:CARROT": 12,
+        "coop": 4,
+        "plant:WHEAT": 9,
+        "pasture": 14,
+        "locked": 25
+      }
+    }
+  }
+}
