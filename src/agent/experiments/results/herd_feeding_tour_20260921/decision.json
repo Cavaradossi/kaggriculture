@@ -1,0 +1,30 @@
+{
+  "kind": "precheck_closure",
+  "card_id": "CARD-HERD-FEEDING-TOUR-20260921",
+  "topic": "herd-feeding-tour",
+  "branch": "exp/win/herd-feeding-tour",
+  "decided_at_utc": "2026-09-21T22:12:00Z",
+  "registered_a_card": false,
+  "verdict": "NOT_REGISTERED_PRECHECK_KILLED_THE_PREMISE",
+
+  "what_was_hoped": "the pinned engine drops an animal that misses feeding at two consecutive day rolls, and a note carried in this workspace's memory said the livestock chain ran 97-100% hungry. If the shipped tape let animals starve, feeding them would be the rare thing this session has not yet found: a lever on how many units exist, rather than on the price they clear at.",
+
+  "what_the_shipped_plan_actually_does": {
+    "source": "tools/herd_feeding_census.py and tools/herd_care_bonus_census.py over seeds 6296-6299 against tests/fixtures/opponents/king-buy30-sell25",
+    "herd": "17 animals placed - 3 geese, 8 cows, 6 sheep - and none ever escaped on any seed",
+    "feeding_share_of_animal_days": {"COW": 0.87, "SHEEP": 0.91, "GOOSE": 0.88},
+    "care_bonus_recovered": {"COW": 0.89, "SHEEP": 0.93},
+    "reading": "the tape feeds almost every animal almost every day and recovers almost every bonus it banks, so there is no neglected-herd surplus here. The 97-100% hunger figure belongs to herds the learning route generated for itself, not to this chassis; citing it as an opening on the shipped plan would have been wrong."
+  },
+
+  "measurement_limit_stated": "units_accrued_on_the_tiles is a lower bound, not a count of accruals. The census diffs yield_units at day rolls, so an animal that accrues and is harvested inside the same day nets to zero - which is exactly the goose line (34 accrued against 78 sold, interval 1 with daily harvests). The sheep line matched the engine's sold count exactly (161 accrued, 161 sold) and the cow line came within 14 of 245, so the near-full recovery of banked bonuses is the finding, and the goose figure is not evidence of anything.",
+  "instrument_notes": [
+    "sampling once per day would have read all feeding flags as False, because the engine clears fed_today and cared_today at the roll; the census takes the flag if it is set at any point inside the day",
+    "tile objects are per-step snapshots, so animals have to be tracked by board position and never by object identity",
+    "the first version of the known-answer print looked the accrued counts up as if they were product names and reported zero sold units for every species"
+  ],
+
+  "cost": "two census tools, eight seasons read, no candidate built, no preregistration written, no production change.",
+  "what_would_reopen_this": "a herd that is not the shipped one - the lever only exists if animals are being added or moved, which is the plan-generation question the tape-splice route just closed.",
+  "handoff": "this branch carries evidence only; merge or drop at the operator's discretion, and the memory line about a starving livestock chain needs the distinction recorded here."
+}

@@ -1,0 +1,214 @@
+{
+  "kind": "herd_care_bonus_census",
+  "card_id": "CARD-HERD-FEEDING-TOUR-20260921",
+  "captured_at": "2026-09-21T22:12:10.617068+00:00",
+  "source": "python tools/herd_care_bonus_census.py --opponent tests\\fixtures\\opponents\\king-buy30-sell25\\main.py --seeds 6296 6297 6298 6299",
+  "engine_rule": "a fed and cared day banks pending_care_bonus +1; it is added to the yield only on a scheduled production day on which the animal is fed at that moment (kaggriculture.py:805-836)",
+  "episodes": [
+    {
+      "seed": 6296,
+      "by_species": {
+        "COW": {
+          "production_events": 70,
+          "events_with_bonus": 69,
+          "bonus_units_collected": 161,
+          "bonus_banked": 180,
+          "units_yielded": 231,
+          "fed_days": 182,
+          "cared_days": 199,
+          "animal_days": 209,
+          "left_on_the_tiles": 8,
+          "bonus_collected_share": 0.894
+        },
+        "SHEEP": {
+          "production_events": 38,
+          "events_with_bonus": 38,
+          "bonus_units_collected": 123,
+          "bonus_banked": 132,
+          "units_yielded": 161,
+          "fed_days": 132,
+          "cared_days": 139,
+          "animal_days": 145,
+          "left_on_the_tiles": 10,
+          "bonus_collected_share": 0.932
+        },
+        "GOOSE": {
+          "production_events": 15,
+          "events_with_bonus": 13,
+          "bonus_units_collected": 19,
+          "bonus_banked": 51,
+          "units_yielded": 34,
+          "fed_days": 52,
+          "cared_days": 53,
+          "animal_days": 59,
+          "left_on_the_tiles": 1,
+          "bonus_collected_share": 0.373
+        }
+      },
+      "units_accrued_on_the_tiles": {
+        "MILK": 231,
+        "WOOL": 161,
+        "EGG": 34
+      },
+      "units_sold_by_the_engine": {
+        "MILK": 245,
+        "WOOL": 161,
+        "EGG": 78
+      }
+    },
+    {
+      "seed": 6297,
+      "by_species": {
+        "COW": {
+          "production_events": 70,
+          "events_with_bonus": 69,
+          "bonus_units_collected": 161,
+          "bonus_banked": 180,
+          "units_yielded": 231,
+          "fed_days": 182,
+          "cared_days": 199,
+          "animal_days": 209,
+          "left_on_the_tiles": 8,
+          "bonus_collected_share": 0.894
+        },
+        "SHEEP": {
+          "production_events": 38,
+          "events_with_bonus": 38,
+          "bonus_units_collected": 123,
+          "bonus_banked": 132,
+          "units_yielded": 161,
+          "fed_days": 132,
+          "cared_days": 139,
+          "animal_days": 145,
+          "left_on_the_tiles": 10,
+          "bonus_collected_share": 0.932
+        },
+        "GOOSE": {
+          "production_events": 15,
+          "events_with_bonus": 13,
+          "bonus_units_collected": 19,
+          "bonus_banked": 51,
+          "units_yielded": 34,
+          "fed_days": 52,
+          "cared_days": 53,
+          "animal_days": 59,
+          "left_on_the_tiles": 1,
+          "bonus_collected_share": 0.373
+        }
+      },
+      "units_accrued_on_the_tiles": {
+        "MILK": 231,
+        "WOOL": 161,
+        "EGG": 34
+      },
+      "units_sold_by_the_engine": {
+        "MILK": 245,
+        "WOOL": 161,
+        "EGG": 78
+      }
+    },
+    {
+      "seed": 6298,
+      "by_species": {
+        "COW": {
+          "production_events": 70,
+          "events_with_bonus": 69,
+          "bonus_units_collected": 161,
+          "bonus_banked": 180,
+          "units_yielded": 231,
+          "fed_days": 182,
+          "cared_days": 199,
+          "animal_days": 209,
+          "left_on_the_tiles": 8,
+          "bonus_collected_share": 0.894
+        },
+        "SHEEP": {
+          "production_events": 38,
+          "events_with_bonus": 38,
+          "bonus_units_collected": 123,
+          "bonus_banked": 132,
+          "units_yielded": 161,
+          "fed_days": 132,
+          "cared_days": 139,
+          "animal_days": 145,
+          "left_on_the_tiles": 10,
+          "bonus_collected_share": 0.932
+        },
+        "GOOSE": {
+          "production_events": 15,
+          "events_with_bonus": 13,
+          "bonus_units_collected": 19,
+          "bonus_banked": 51,
+          "units_yielded": 34,
+          "fed_days": 52,
+          "cared_days": 53,
+          "animal_days": 59,
+          "left_on_the_tiles": 1,
+          "bonus_collected_share": 0.373
+        }
+      },
+      "units_accrued_on_the_tiles": {
+        "MILK": 231,
+        "WOOL": 161,
+        "EGG": 34
+      },
+      "units_sold_by_the_engine": {
+        "MILK": 245,
+        "WOOL": 161,
+        "EGG": 78
+      }
+    },
+    {
+      "seed": 6299,
+      "by_species": {
+        "COW": {
+          "production_events": 70,
+          "events_with_bonus": 69,
+          "bonus_units_collected": 161,
+          "bonus_banked": 180,
+          "units_yielded": 231,
+          "fed_days": 182,
+          "cared_days": 199,
+          "animal_days": 209,
+          "left_on_the_tiles": 8,
+          "bonus_collected_share": 0.894
+        },
+        "SHEEP": {
+          "production_events": 38,
+          "events_with_bonus": 38,
+          "bonus_units_collected": 123,
+          "bonus_banked": 132,
+          "units_yielded": 161,
+          "fed_days": 132,
+          "cared_days": 139,
+          "animal_days": 145,
+          "left_on_the_tiles": 10,
+          "bonus_collected_share": 0.932
+        },
+        "GOOSE": {
+          "production_events": 15,
+          "events_with_bonus": 13,
+          "bonus_units_collected": 19,
+          "bonus_banked": 51,
+          "units_yielded": 34,
+          "fed_days": 52,
+          "cared_days": 53,
+          "animal_days": 59,
+          "left_on_the_tiles": 1,
+          "bonus_collected_share": 0.373
+        }
+      },
+      "units_accrued_on_the_tiles": {
+        "MILK": 231,
+        "WOOL": 161,
+        "EGG": 34
+      },
+      "units_sold_by_the_engine": {
+        "MILK": 245,
+        "WOOL": 161,
+        "EGG": 78
+      }
+    }
+  ],
+  "note": "fields read straight off the tiles in the shipped plan's own recorded seasons; no candidate involved. Consumed seeds, so exploratory."
+}
