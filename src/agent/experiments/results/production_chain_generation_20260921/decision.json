@@ -1,0 +1,47 @@
+{
+  "kind": "card_decision",
+  "card_id": "CARD-PRODUCTION-CHAIN-GENERATION-20260921",
+  "class": "PRODUCTION_CANDIDATE",
+  "lane": "planning",
+  "branch": "exp/win/production-chain-generation",
+  "decided_at_utc": "2026-09-21T19:05:00Z",
+  "decision": "STOPPED_AT_G1_ROUTE_A_CLOSED_FOR_THIS_PARENT_PACKAGE",
+  "registered_rule_applied": "1: if the check rejects fewer than twelve rewrites there is nothing to audit and the card stops; if it rejects at least twelve and fewer than three of those are engine-feasible, the affordability premise is false, route A closes for this parent package, and no generator code is written",
+  "measured": {
+    "g0_instrument": "the daily cash reader agrees with the engine coin by coin on four parent episodes, about 4,700 recorded movements each, and the parent's own season never holds less than 25 coins",
+    "g1_the_check_under_audit": "the archived affordability check cannot price the shipped schedule at all: PLANT appears 239 times, BUILD_PASTURE 14 and BUILD_COOP 5, none of them in its cost list, and it charges 999,999 coins for a verb it does not know. Walked over the untouched parent it reports money negative at step 3 and a terminal -250,159,857 coins against a stream the engine finishes solvent on all 30 days at 84,958 to 113,954",
+    "g1_engine_feasibility": "of twelve drawn earlier-purchase rewrites, eleven silently lose the purchase they were drawn to make. The engine refuses at the instant, so cash never goes negative and both seats still finish DONE, which is why the gate's test was tightened",
+    "posthoc_joint_edit": "moving the plot together with the sells that fund it inside the same row buys the plot at step 150 instead of 151 on three of three seeds, at the cost of one to three of that row's other purchases, and terminal cash moves +13,454, -13,683, -36,441. Two rows earlier the clip is not in hand yet and the plot is lost on three of three at -46,681, -44,918, -69,526; rows 144 through 148 give the same three totals"
+  },
+  "why_no_further_measurement_is_asked_for": {
+    "size_of_the_prize": "the whole plot is worth 44,918 to 69,526 coins over the 567 steps it is held, so one step of earlier possession is worth on the order of 100 coins",
+    "resolution_of_the_instrument": "the same-seed paired terminal cash margin already varies by 24,980 coins standard deviation across three seeds for an edit that is worth 100, and part of that spread is displaced purchases rather than sampling noise. A one-sigma read would take tens of thousands of two-seat clusters",
+    "consequence": "the channel that shifts existing orders by a few steps is closed by its own effect size, not by an observed loss, and this card's grammar offers nothing else that a tape edit can express"
+  },
+  "what_this_does_not_say": [
+    "it does not say production volume cannot be raised. It says no re-sequencing of the shipped schedule raises it, which is where cards 35 and 38 already pointed",
+    "it does not clear the archived route A of ever working on a different parent package; the premise was tested against this one",
+    "it does not price a chain generator, which was never written and never needed under stop condition 1"
+  ],
+  "seeds_consumed": {
+    "band": [
+      1700000,
+      1700031
+    ],
+    "used": [
+      1700000,
+      1700001,
+      1700002,
+      1700003,
+      1700004
+    ]
+  },
+  "evidence": {
+    "g0": "src/agent/experiments/results/production_chain_generation_20260921/g0_parent_cash_prefix.json",
+    "g1_check_calibration": "src/agent/experiments/results/production_chain_generation_20260921/g1_checker_calibration_on_the_parent.json",
+    "g1_engine_feasibility": "src/agent/experiments/results/production_chain_generation_20260921/g1_engine_feasibility_of_earlier_purchases.json",
+    "posthoc_joint_edit": "src/agent/experiments/results/production_chain_generation_20260921/posthoc_joint_forward_edit.json"
+  },
+  "attribution": "any gain is booked as open-source parent package plus self-built chain generation and search plus a verified increment, and not as an original strategy. A transplanted recording is not a result and reproducing a public package is not self-research.",
+  "handoff": "no push, merge, tag, upload or slot action was taken or is authorised by this decision. The portfolio question the closure leaves is which parent package a production-growing strategy may be built on, and that is the operator's call."
+}
