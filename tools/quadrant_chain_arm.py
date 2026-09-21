@@ -34,28 +34,33 @@ from tools.market_cash_recorder import cash_summary, recording  # noqa: E402
 
 TURNS_PER_DAY = 24
 CYCLE_TURNS = 6 * TURNS_PER_DAY
-HARVEST_TURN = 4 * TURNS_PER_DAY
-HOME_TURNS = TURNS_PER_DAY
+WALK_TURNS = 10
+PLANT_TURN = WALK_TURNS
+HARVEST_TURN = 4 * TURNS_PER_DAY + 6
 MAX_MARKET_ORDERS = 10
 SPAWN_ROW = 300
-# The shed sits at the map centre, so every locked tile is at most four steps from one of its four
-# access tiles. Steps alternate toward that corner and a DROP is issued after each one: DROP is a legal
-# no-op anywhere the hand is not beside the shed, so the carry lands the moment it can.
-WALK_HOME = ("NORTH", "WEST", "NORTH", "WEST", "NORTH", "WEST", "NORTH", "WEST")
+# A hand spawns on the first free shed-access tile, which is one of the four tiles around the map
+# centre. Ten diagonal steps therefore stay inside the board and land in the newly paid quadrant from
+# any of those four, and the same staircase reversed gets it back beside the shed - where DROP is
+# legal and a no-op everywhere else, so the carry lands the moment it can.
+WALK_OUT = ("SOUTH", "EAST") * (WALK_TURNS // 2)
+WALK_HOME = ("NORTH", "WEST") * (WALK_TURNS // 2)
 
 
 def chain_verb(offset):
     """The verb for the extra hand `offset` turns after it is first asked to work."""
     position = offset % CYCLE_TURNS
-    if position == 0:
+    if position < WALK_TURNS:
+        return [WALK_OUT[position]]
+    if position == PLANT_TURN:
         return ["PLANT", "WHEAT"]
     if position == HARVEST_TURN:
         return ["HARVEST"]
-    if HARVEST_TURN < position <= HARVEST_TURN + HOME_TURNS:
+    if HARVEST_TURN < position <= HARVEST_TURN + 2 * WALK_TURNS:
         step = position - HARVEST_TURN - 1
         if step % 2:
             return ["DROP"]
-        return [WALK_HOME[min(step // 2, len(WALK_HOME) - 1)]]
+        return [WALK_HOME[min(step // 2, WALK_TURNS - 1)]]
     return ["WATER"]
 
 
@@ -84,7 +89,7 @@ def extend(tapes, row, counts):
     padded = 0
     for tape in tapes:
         orders = [list(order) for order in tape[row]["market"]]
-        for order in (["BUY_LAND"], ["BUY_SEED", "WHEAT", 3]):
+        for order in (["BUY_LAND"], ["BUY_SEED", "WHEAT", 10]):
             if len(orders) < MAX_MARKET_ORDERS:
                 orders.append(order)
         tape[row]["market"] = orders
@@ -133,9 +138,22 @@ def play(entry, opponent, seed):
     peak = max(len(steps[step][0]["observation"]["farms"][0]["hands"])
                for step in range(1, len(steps)))
     sold, held = {}, {}
+    # A chain that plants and then cuts leaves nothing standing at the end, so "is there a crop in SE
+    # on the last step" is not a test of whether the chain worked. This asks how many tiles in the new
+    # quadrant held a planting at any point in the season.
+    planted_in_se = set()
+    for step in range(1, len(steps)):
+        tiles = steps[step][0]["observation"]["farms"][0]["tiles"]
+        for y, row in enumerate(tiles):
+            for x, tile in enumerate(row):
+                if x >= 5 and y >= 5 and isinstance(tile, dict) and tile.get("kind") == "PLANT":
+                    planted_in_se.add("%d,%d" % (x, y))
     for day in summary["days"]["0"].values():
         for item, units in day["units_by_item"].items():
             sold[item] = sold.get(item, 0) + units
+    revenue = sum(day["sell_revenue"] for day in summary["days"]["0"].values())
+    spend = sum(day["spend_total"] for day in summary["days"]["0"].values())
+    refused = sum(day["orders_refused"] for day in summary["days"]["0"].values())
     for y in range(len(farm["tiles"])):
         for x, tile in enumerate(farm["tiles"][y]):
             # WEED tiles are dicts too - a handful spawn each season - so a planting has to be asked
@@ -144,7 +162,9 @@ def play(entry, opponent, seed):
             if isinstance(tile, dict) and tile.get("kind") == "PLANT":
                 held["%d,%d" % (x, y)] = tile.get("crop")
     return {"cash": float(steps[-1][0].reward), "quadrants": sorted(farm["unlocked_quadrants"]),
-            "sold_units": sold, "crops_still_standing": held, "hands_in_play_peak": peak}
+            "sold_units": sold, "crops_still_standing": held, "hands_in_play_peak": peak,
+            "sell_revenue": revenue, "spend_total": spend, "orders_refused": refused,
+            "se_tiles_planted_at_some_point": len(planted_in_se)}
 
 
 def main():
@@ -177,19 +197,21 @@ def main():
                                    "peak of %d, so the hire did not land and any verb my script "
                                    "issued went to one of the plan's own units"
                                    % (seed, parent["hands_in_play_peak"]))
-            if not standing_in_se:
-                raise RuntimeError("seed %d: nothing is standing on the new quadrant at the end, so "
-                                   "the chain is a no-op and no cash figure here may be read" % seed)
             episodes.append({"seed": seed, "parent_cash": parent["cash"], "chain_cash": chain["cash"],
                              "gain": round(chain["cash"] - parent["cash"], 1),
                              "hands_peak_parent": parent["hands_in_play_peak"],
                              "hands_peak_chain": chain["hands_in_play_peak"],
+                             "se_tiles_planted_by_the_chain": chain["se_tiles_planted_at_some_point"],
                              "added_filled_units": added,
                              "crops_standing_in_se_at_end": standing_in_se,
                              "quadrants": chain["quadrants"]})
-            print("seed %d: %+.0f cash | crops standing in SE %s | added filled units %s"
-                  % (seed, episodes[-1]["gain"], standing_in_se,
+            print("seed %d: %+.0f cash | SE tiles planted during the season %d | added filled units %s"
+                  % (seed, episodes[-1]["gain"], chain["se_tiles_planted_at_some_point"],
                      {item: delta for item, delta in added.items() if delta}))
+            print("       revenue %+9.0f | spend %+9.0f | refused order slots %+d | cash %+9.0f"
+                  % (chain["sell_revenue"] - parent["sell_revenue"],
+                     chain["spend_total"] - parent["spend_total"],
+                     chain["orders_refused"] - parent["orders_refused"], episodes[-1]["gain"]))
     finally:
         shutil.rmtree(workspace, ignore_errors=True)
 

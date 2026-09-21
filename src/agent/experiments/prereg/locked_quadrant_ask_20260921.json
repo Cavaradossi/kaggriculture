@@ -8,8 +8,7 @@
   "submission_capable": true,
   "distance_to_upload": "one built chain, one paired gate, one runtime gate and one package audit away; nothing is built yet",
   "registered_at_utc": "2026-09-21T21:15:00Z",
-  "status": "BLOCKED_AT_G1C_AWAITING_PORTFOLIO_DECISION",
-
+  "status": "CLOSED_FOR_THE_TAPE_EDITING_ROUTE",
   "g1c_chain_attempt": {
     "run_at_utc": "2026-09-21T21:42:00Z",
     "file": "src/agent/experiments/results/locked_quadrant_ask_20260921/g1c_chain_attempt.json",
@@ -19,14 +18,22 @@
     "s0_correction": "the census sentence '25 of 25 tiles worked in each unlocked quadrant' is withdrawn - it counted any tile that ever held a dict. tools/tile_kind_census.py measures the real picture: day 12 shows 53 crops and 18 buildings with 4 empty of 75, day 20 shows 75 of 75 filled, weeds never exceed 4.",
     "the_two_roads": "compile the chain with the scheduler lane, which is a build of real surface area; or close the land channel as unreachable by tape editing and note that the planner able to compile it is the one already measured at 2.1 times less cash than the tape."
   },
-
-
   "g1b_funding_gate": {
     "run_at_utc": "2026-09-21T21:30:00Z",
     "file": "src/agent/experiments/results/locked_quadrant_ask_20260921/g1b_yield_ceiling.json",
     "method": "one unit on one tile through the rest of the season, driven by the engine's own PLANT, WATER, DECAY, DAILY REFRESH, HARVEST and DROP calls on a synthetic farm, priced at the per-unit coins the shipped parent itself realised on seed 6296. Yields are therefore the engine's, not arithmetic; the first two versions of the cut rule were wrong in opposite directions (cutting every day, then waiting for a cap a one-time crop never reaches before it is uprooted) and are recorded as amendments.",
-    "per_tile_over_18_days": {"MELON": 1158, "CARROT": 842, "STRAWBERRY": 752, "WHEAT": 468},
-    "quadrant_ceiling_before_labour": {"MELON": 28950, "CARROT": 21050, "STRAWBERRY": 18800, "WHEAT": 11700},
+    "per_tile_over_18_days": {
+      "MELON": 1158,
+      "CARROT": 842,
+      "STRAWBERRY": 752,
+      "WHEAT": 468
+    },
+    "quadrant_ceiling_before_labour": {
+      "MELON": 28950,
+      "CARROT": 21050,
+      "STRAWBERRY": 18800,
+      "WHEAT": 11700
+    },
     "verdict": "the channel clears the G1a collateral by 1.5 to 3.6 times even before choosing a crop, so building is authorised by the numbers rather than by taste.",
     "corrections_that_will_eat_into_it": [
       "price: the ceiling prices roughly twice the melon the parent sold through a fixed-rate town drain, and the card before this one measured exactly how much extra supply costs the rest of the season, so the net must be re-priced with the extra units in the pool before it is claimed;",
@@ -35,19 +42,21 @@
     ],
     "what_g1c_must_build": "a compiled back-half chain over the new tiles: the purchase, daily hires, then per hand a walk-on, plant, water-each-day, cut-when-due, carry-to-shed and drop loop, spliced per tape at indices that follow the parent's own hand count for that day. The arm must refuse to report cash unless the season ends with crops actually standing in SE and with more filled units of some product than the parent, because both of those are the failure modes already recorded in this lane."
   },
-
-
   "g1a_purchase_control": {
     "run_at_utc": "2026-09-21T21:24:00Z",
     "file": "src/agent/experiments/results/locked_quadrant_ask_20260921/g1a_purchase_control.json",
     "handle_proved_first": "tests/t1_capability/test_locked_quadrant_handle.py, four cases against the pinned engine, all passing: a locked tile refuses PLANT and still consumes no seed while movement over it is allowed; the three purchases cost exactly 1000, 2000 and 4000; a fourth is a silent no-op at any cash; and on ground only the third purchase unlocks, a unit plants, waters inside the yield window and harvests wheat into its own knapsack.",
     "plumbing": "one BUY_LAND spliced into row 300 of all 13 tapes (that row holds a single order on every tape, so nothing was crowded and the 10-order clip never bit). All four seeds ended with SE unlocked, which is the observable the guard checks before any cash figure is printed.",
-    "cash_deltas": [-4147, -4216, -16014, -7590],
+    "cash_deltas": [
+      -4147,
+      -4216,
+      -16014,
+      -7590
+    ],
     "collateral": "the purchase price is 4,000 and the measured cost of buying the ground and doing nothing on it is 150 to 12,000 beyond that, mean -7,992. The shipped plan is not sitting on 100,000 of free budget: it spends to the edge, so a discretionary 4,000 at day 12 silently refuses some of its own later commitments.",
     "revised_bar_for_g2": "the work chain on the new quadrant must beat the collateral, not the price. On this band it has to add more than roughly 8,000 of terminal cash on average, and more than 16,000 on a seed like 6298, before it is a candidate at all.",
     "what_still_has_to_be_built": "hands, seeds and a compiled mission chain over the 25 new tiles, inside the 3% idle share of back-half unit-turns or against the displacement of work the plan already does. That is the expensive part and it is not yet attempted."
   },
-
   "s0_result": {
     "run_at_utc": "2026-09-21T21:17:00Z",
     "file": "src/agent/experiments/results/locked_quadrant_ask_20260921/s0_census.json",
@@ -57,30 +66,34 @@
     "labour_is_the_binding_part": "only 3.04% of unit-turns in the back half of the season submit nothing, so the chain cannot be worked with the hands the plan already has. Hands cost Fibonacci 1,1,2,3,5,8 and no upkeep, so this is a build the plan must grow, not one it can reshuffle.",
     "consequence_for_the_card": "S0 does not close the card. G1 must add hands and work alongside the purchase, and the arithmetic that decides the card is whether the extra work on 25 tiles pays for the 4,000 plus the hiring and the seeds it takes to do it."
   },
-
-  "problem_contracts": ["MECH-01", "SCHED-01", "TAPE-01", "ASSIGN-01", "ECON-01", "EVAL-01"],
+  "problem_contracts": [
+    "MECH-01",
+    "SCHED-01",
+    "TAPE-01",
+    "ASSIGN-01",
+    "ECON-01",
+    "EVAL-01"
+  ],
   "prior_not_covered": "grep over docs/EXPERIMENT_HISTORY.md and docs/*.md for BUY_LAND, land purchase and quadrant verdicts found no card that priced the third paid quadrant on the shipped tape. docs/MODELING.md:125 states the opposite warning - an early BUY_LAND with no planting, upkeep, storage and sale behind it is not the same economic intervention - and this card adopts that framing as its stop condition rather than contradicting it. docs/RESEARCH.md:102 is about V53's cash at its own reference purchase time, not about this entry.",
-
   "measured_before_registering": {
     "source": "tools/land_channel_precheck.py over seeds 6296-6299 against tests/fixtures/opponents/king-buy30-sell25, engine pinned at kaggle_environments 1.32.7",
     "land_rows_in_the_shipped_tape": "every one of the 13 tapes asks for land at row 150 and row 265 only, twice per season",
     "refusals": "0 of 8 land calls across four seeds. Every ask moved money, so this is not the silent per-instant refusal the earlier cash work found - the tape never asks a third time",
     "quadrants_at_season_end": "NE, NW, SW on all four seeds. SE is never unlocked, so 25 of the 100 board tiles stay LOCKED for the whole season",
     "price_of_what_is_left": "LAND_ORDER = [NE, SW, SE] with LAND_PRICES = [1000, 2000, 4000] (kaggriculture.py:96-97), so the missing quadrant costs 4,000",
-    "cash_sitting_idle_that_season": [103417, 92728, 100668, 143658],
+    "cash_sitting_idle_that_season": [
+      103417,
+      92728,
+      100668,
+      143658
+    ],
     "reading": "the deployed entry holds 23 to 36 times the price of the last quadrant and never asks for it. That is a fact about the recorded plan, not about affordability"
   },
-
   "question": "Is there a planting, upkeep and sale chain that fits the remaining season on the last quadrant, pays for its own 4,000 and adds work the recorded plan cannot already do - and if so, does it raise terminal cash enough to read?",
-
   "hypothesis": "The shipped tape stops at two paid quadrants because the teacher plan that produced it did, not because a third is unreachable. If hands exist in the second half of the season and a crop can still mature inside it, then buying SE at a funded step and running a compiled chain on those tiles adds production rather than moving it, and production volume is where this session's evidence says the gap actually is.",
-
   "why_this_is_not_the_closed_channels": "The clip-release card closed a price substitution: the same units sold at a different moment, which the shared pool re-prices. This candidate is not that: a working quadrant produces units that never exist otherwise, so its ceiling is volume, not price. The tape-resequencing card closed moving existing orders around a fixed plan; this grows the plan. The labour census closed 'there is idle work nowhere'; the second half of the season is exactly where this card must show available hands, and S0 measures it instead of assuming it.",
-
   "candidate_form": "A tape extension, not an online rule. Offline: pick a funded step, append a BUY_LAND order there, then splice compiled mission rows (walk to the new tiles, PLANT, WATER, HARVEST, PICKUP, DROP) into the affected tapes. The deployed entry keeps reading actions.json and keeps its own budget, fallback and the 10-order clip; nothing is searched online.",
-
   "representation_contract": "The online path is unchanged in kind: a byte table indexed by step, read through the shipped entry. The candidate must stay inside 10 market orders a turn, must not add a second plan for one step, and must remain replayable without state.",
-
   "gates": {
     "S0_reachability_census": "Before any candidate is built, measure on the parent's own recorded seasons: tiles still LOCKED at the end and which quadrant; the closest any unit ever comes to them; the number of unit-steps in the back half of the season that are idle while a recorded job exists to do; and which crops can still mature if the quadrant opened at the first funded step. If no crop can mature, or no hands are free, the card closes at zero candidate cost and reports.",
     "G1_executable_chain": "Build the smallest chain that opens the quadrant and plants one crop on it. Run it on the pinned engine: the BUY_LAND must commit (money must move and SE must appear in unlocked_quadrants), every mission row must be legal at the step it fires, and the harvest must reach the shed and be sold.",
@@ -89,7 +102,6 @@
     "G4_runtime_and_replay": "Per-turn budget on the extended table, plus byte-identical replay of the extension through the shipped entry.",
     "G5_release": "Package audit and the repository release set. Only a PRODUCTION_CANDIDATE reaches this gate, and it still needs the operator's decision."
   },
-
   "budget": "Offline only. S0 reads existing recorded seasons plus up to four fresh episodes; G1 up to a dozen; G3 sized from the sd this card measures, with the fastsim screen allowed for candidate pruning and never for promotion.",
   "data_splits": "Seeds 6296-6299 are already consumed and stay exploratory. A paired gate needs a walked band registered before it runs.",
   "metrics_primary": "Filled units per product added over the parent (G2), then paired terminal cash per cluster (G3). Idle unit-steps and locked tiles are diagnostics only.",
@@ -117,7 +129,23 @@
       "second_attempt": "harvest only at the cap, which reported wheat and carrot at zero because a one-time crop is uprooted before it ever reaches the cap",
       "third": "cut when the accrual window closes for one-time crops and at the cap for regrowing ones, then replant, which is the rule the recorded numbers come from",
       "why_this_matters": "all three versions printed plausible JSON. Only the known-answer check against the engine's own maturity warning and against the cap-vs-window arithmetic caught them, which is the same lesson this lane recorded twice already"
+    },
+    {
+      "at_utc": "2026-09-21T21:57:00Z",
+      "what_changed": "the chain's success test, twice",
+      "first": "'is anything standing in SE at the end' - which counted WEED dicts, and in any case is the wrong question for a chain that harvests",
+      "second": "count tiles that held a PLANT at any point in the season, and report the revenue and spend split from the coin recorder instead of raising",
+      "why": "with the first test the arm reported a chain that planted nothing; with the second it reported one that planted one tile and gained nothing, which is the result actually worth having"
     }
   ],
-  "handoff_note": "The instrument lesson from the branch before this one applies directly: an overlay spliced into a copied entry must prove the loader reaches it, and a reading where the edit changed nothing is an instrument result, not a null. Both guards are already in tests/t0_contract on that branch and must be transplanted here before G1."
+  "handoff_note": "The instrument lesson from the branch before this one applies directly: an overlay spliced into a copied entry must prove the loader reaches it, and a reading where the edit changed nothing is an instrument result, not a null. Both guards are already in tests/t0_contract on that branch and must be transplanted here before G1.",
+  "g1c_walking_chain_result": {
+    "run_at_utc": "2026-09-21T21:57:00Z",
+    "files": [
+      "src/agent/experiments/results/locked_quadrant_ask_20260921/g1c_walking_chain.json",
+      "src/agent/experiments/results/locked_quadrant_ask_20260921/decision.json"
+    ],
+    "outcome": "the chain planted the new quadrant on every seed and added no sold units of any product; revenue moved +6,497 to -19,675 while spend rose by exactly 5,930, and cash closed on those two terms to the coin.",
+    "verdict": "closed for this route: growing a fixed tape by editing rows cannot be evaluated locally, because the second-order effect on the shared price path is an order of magnitude larger than the local gain."
+  }
 }

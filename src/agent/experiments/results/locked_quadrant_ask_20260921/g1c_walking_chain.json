@@ -1,0 +1,114 @@
+{
+  "kind": "locked_quadrant_chain_arm",
+  "card_id": "CARD-LOCKED-QUADRANT-ASK-20260921",
+  "captured_at": "2026-09-21T21:53:39.918601+00:00",
+  "source": "python tools/quadrant_chain_arm.py --opponent tests\\fixtures\\opponents\\king-buy30-sell25\\main.py --row 300 --seeds 6296 6297 6298 6299",
+  "hires_dropped_for_want_of_a_slot": 0,
+  "episodes": [
+    {
+      "seed": 6296,
+      "parent_cash": 103417.0,
+      "chain_cash": 103984.0,
+      "gain": 567.0,
+      "hands_peak_parent": 11,
+      "hands_peak_chain": 12,
+      "se_tiles_planted_by_the_chain": 1,
+      "added_filled_units": {
+        "WOOL": 0,
+        "MILK": 0,
+        "CARROT": 0,
+        "FERTILIZER": 0,
+        "STRAWBERRY": 0,
+        "WHEAT": 0,
+        "EGG": 0,
+        "MELON": 0
+      },
+      "crops_standing_in_se_at_end": {},
+      "quadrants": [
+        "NE",
+        "NW",
+        "SE",
+        "SW"
+      ]
+    },
+    {
+      "seed": 6297,
+      "parent_cash": 92728.0,
+      "chain_cash": 84842.0,
+      "gain": -7886.0,
+      "hands_peak_parent": 11,
+      "hands_peak_chain": 12,
+      "se_tiles_planted_by_the_chain": 1,
+      "added_filled_units": {
+        "WOOL": 0,
+        "MILK": 0,
+        "CARROT": 0,
+        "FERTILIZER": 0,
+        "STRAWBERRY": 0,
+        "WHEAT": 0,
+        "EGG": 0,
+        "MELON": 0
+      },
+      "crops_standing_in_se_at_end": {},
+      "quadrants": [
+        "NE",
+        "NW",
+        "SE",
+        "SW"
+      ]
+    },
+    {
+      "seed": 6298,
+      "parent_cash": 100668.0,
+      "chain_cash": 75063.0,
+      "gain": -25605.0,
+      "hands_peak_parent": 11,
+      "hands_peak_chain": 12,
+      "se_tiles_planted_by_the_chain": 1,
+      "added_filled_units": {
+        "WOOL": 0,
+        "MILK": 0,
+        "CARROT": 0,
+        "FERTILIZER": 0,
+        "STRAWBERRY": 0,
+        "WHEAT": 0,
+        "EGG": 0,
+        "MELON": 0
+      },
+      "crops_standing_in_se_at_end": {},
+      "quadrants": [
+        "NE",
+        "NW",
+        "SE",
+        "SW"
+      ]
+    },
+    {
+      "seed": 6299,
+      "parent_cash": 143658.0,
+      "chain_cash": 133267.0,
+      "gain": -10391.0,
+      "hands_peak_parent": 11,
+      "hands_peak_chain": 12,
+      "se_tiles_planted_by_the_chain": 1,
+      "added_filled_units": {
+        "WOOL": 0,
+        "MILK": 0,
+        "CARROT": 0,
+        "FERTILIZER": 0,
+        "STRAWBERRY": 0,
+        "WHEAT": 0,
+        "EGG": 0,
+        "MELON": 0
+      },
+      "crops_standing_in_se_at_end": {},
+      "quadrants": [
+        "NE",
+        "NW",
+        "SE",
+        "SW"
+      ]
+    }
+  ],
+  "note": "one extra hand on one tile of the last quadrant, wheat, planted day 12; this is the legality and added-volume gate G1c, not the scaled chain and not a promotion gate; consumed seeds so exploratory"
+}
