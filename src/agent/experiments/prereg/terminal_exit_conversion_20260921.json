@@ -1,0 +1,130 @@
+{
+  "card_id": "CARD-TERMINAL-EXIT-CONVERSION-20260921",
+  "topic": "terminal-exit-conversion",
+  "branch": "exp/win/terminal-exit-conversion",
+  "lane": "market",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "registered_at_utc": "2026-09-21T06:41:41Z",
+  "method_family": "operations research: exact finite-horizon dynamic program over the pinned per-unit market price path, exported as a lookup table. No reinforcement learning, no behavioural cloning, no online search.",
+  "problem_contracts": ["MARKET-01", "LEDGER-FEAS", "OPP-01", "POLICY-01", "EVAL-01"],
+  "depends_on_contracts": ["MECH-01"],
+  "submission_capable": true,
+  "distance_to_upload": "S1 build safety plus S2 screen plus S3 confirm against heterogeneous examiners, then package audit and submission guard. None of those are authorized by this registration alone.",
+  "question": "Inside the terminal window (day 27 to 29, step 624 to 718), does solving the exit jointly over own shed capacity, cash prefix, order-slot ceiling, both sides' current inventory and orders, and remaining town appetite produce more final cash than the shipped greedy liquidate plus the tape's tail sell orders?",
+  "hypothesis_falsifiable": "Mean paired per-cluster final-cash gain of the joint exit plan over the frozen parent is at least +1,000 coins with a positive one-sided 95 percent lower bound on fresh clusters. The optimistic own-side bound on recorded terminal states is at least +300 coins per state. If either fails at its own gate, the lane is priced closed and no candidate is built.",
+  "prior_evidence": {
+    "close_game_margin_structure": {
+      "source": "src/agent/experiments/results/close_game_decider_20260919/decision.json",
+      "decided_at_utc": "2026-09-19T05:47:00+00:00",
+      "usable": "median close-game margin share of winner cash is 0.0032 at day 25, 0.0131 at day 29 and 0.01628 at the final step, so about two thirds of a close game's margin is still unearned when the last day starts and the loser does not speed up",
+      "not_usable": "its lever_gate was not met, so no quantity is established as causal; every episode in that corpus is now seen and may not be reused as validation"
+    },
+    "own_loss_margins": {
+      "source": "replay_catalog/references/insight-own-replays-2026-09-21.json",
+      "captured_at_utc": "2026-09-21T02:00:23+00:00",
+      "evidence_state": "UNREGISTERED_POSTHOC_DESCRIPTIVE_ONLY",
+      "usable": "the four audited V53 losses were short by 239, 955, 306 and 1820 coins, i.e. all four sit inside the size of the window this card is about",
+      "not_usable": "descriptive only; not a paired comparison and not a win-rate claim"
+    },
+    "income_line_calibration": {
+      "source": "docs/EXPERIMENT_HISTORY.md card 18 sell-price calibration, decided 2026-09-20",
+      "usable": "income equals min(sell-step confirmed inventory, remaining town appetite) times the block-volume curve price, and the engine aborts the rest of a player's turn orders when a sell finds the shed short"
+    },
+    "emission_grammar_already_priced": {
+      "source": "src/agent/experiments/results/market_order_policy_layer_20260921/decision.json",
+      "decided_at_utc": "2026-09-20T18:07Z",
+      "usable": "quantity and ordering arms over the tape's existing sell orders were measured at mean +21.2 with lower bound +5.0 against a +2,000 line, so this card must not re-search that grammar",
+      "difference_declared": "this card changes the problem class, not the knob: a joint plan over the final window that also chooses BUY_PRODUCT restock and order-slot allocation against both-sided state, which the emission arms never represented"
+    },
+    "counter_evidence_carried_forward": {
+      "source": ".research/community_chassis_20260921/probe_pool_gap_pipe16_vs_v53.json",
+      "captured_at_utc": "2026-09-21T03:24Z",
+      "claim": "the pool premium between two public chassis lives in which plot and which hour inside a day, and pure one-verb timing shifts on the same totals were measured economically inert",
+      "why_this_card_still_stands": "those measurements were on the field-verb channel; the market order channel is a separate engine channel and this card prices it directly at S0 instead of assuming it"
+    }
+  },
+  "inputs_online_legal": [
+    "own private shed, seeds and per-worker inventories",
+    "own money and unlocked quadrants",
+    "public market inventory and prices for every product",
+    "both farms' public tiles, positions, money and hires_today",
+    "town unlocked_shops as observed so far",
+    "step, day, hour and remainingOverageTime"
+  ],
+  "inputs_forbidden_even_offline": [
+    "opponent shed, seeds and inventories",
+    "the episode seed and any future shop or weed draw",
+    "full engine internals in a deployed feature; privileged state may only enter the offline solver's scenario construction, never the exported table keys"
+  ],
+  "output": "per-turn market order list for step 624 to 718, capped at 10 orders, plus the deterministic table that produced it",
+  "offline_method": {
+    "solver": "exact backward induction over a finite horizon on the pinned 1.32.7 per-unit lockstep price path; state is own shed vector, cash, remaining order slots, market inventory vector and turns left; own orders move the shared price inside the solve",
+    "opponent_supply": "frozen recorded scenario set from fresh episodes plus two robust variants, one holding the opponent's last observed daily sell rate and one withholding it; the solver never reads opponent private state",
+    "equivalence_requirement": "the solver's price and abort semantics are differentially tested against the installed engine's own market_price and commit path on micro scenes before any state is scored; a mismatch invalidates S0 rather than being patched by loosening the scene set",
+    "export": "the solver's optimal first order list is quantized onto observable cells actually visited, written as a lookup table with the parent action as the explicit default cell"
+  },
+  "gates_frozen_before_measurement": {
+    "S0_channel_price_no_engine": {
+      "data": "at least 120 terminal states from a fresh episode capture window that excludes every episode used by card 17",
+      "measures": ["own-side optimistic bound with opponent orders fixed at recorded values", "bound recomputed with opponent supply co-simulated at recorded rate", "decomposition of the bound into price realization versus inventory conversion, which is the attribution card 17 could not resolve"],
+      "fund_construction_if": "mean own-side optimistic bound at least +300 coins per state AND at least 25 percent of states showing +150 or more",
+      "stop_if": "mean bound below +100 coins per state gives DECIDED_TERMINAL_EXIT_BOUND_BELOW_FLOOR with no candidate and no engine band consumed",
+      "power_output": "report the measured standard deviation of per-state bound and the cluster count needed to resolve +1,000 paired at one-sided 95 percent; thresholds are not raised or lowered afterwards"
+    },
+    "S1_build_safety": {
+      "table_size": "at most 64 KiB in the shipped package",
+      "latency": "p99 added per-turn decision time at most 10 ms measured in the pinned venv, with the raw distribution recorded",
+      "non_trigger_equivalence": "turns outside the window and unpopulated cells must emit a byte-identical parent action stream",
+      "fallback": "corrupt or missing observation returns a schema-valid parent action; online code contains no assertion as control flow"
+    },
+    "S2_screen": {
+      "band": "1140000 to 1140015, 16 clusters, both seats, examiner thomastschinkel/the-metav4-farm-submission-v13 shelf row",
+      "pass_if": "mean paired at least +1,000 AND one-sided 95 percent lower bound above 0 AND at least 11 of 16 clusters positive AND zero crash and zero illegal"
+    },
+    "S3_confirm": {
+      "band": "1140016 to 1140047, 32 fresh clusters",
+      "examiners": "heterogeneous, must include nathanjacob/kaggriculture-pipe16 idle workers artifact as the pool-strength reference and the in-slot V53 artifact as promotion control; a single-family mirror panel is not accepted",
+      "rule": "only confirmation on this band counts; S2 numbers may not be restated as the result"
+    },
+    "sealed_holdout": {
+      "band": "1140048 to 1140063",
+      "rule": "unread until S3 passes; may not be inspected to choose a threshold"
+    }
+  },
+  "budget": {
+    "stage_S0": "single process, analytic only, no engine episodes while another session holds the machine; cap four wall-clock hours",
+    "engine_panels": "at most 4 workers, sized against the measured roughly 15.4 seconds per game per worker and the machine's 16 GB limit; the collection pool and the examiner-subprocess pool may not share one process pool",
+    "first_read": "crash count before any margin is read on a two-agent panel"
+  },
+  "stop_conditions": [
+    "S0 bound below its floor: lane priced closed, report, stop",
+    "solver differential mismatch that cannot be fixed without changing the engine pin: card becomes BLOCKED, no threshold change",
+    "S1 non-trigger stream not byte-identical: fix the instrument, do not proceed to S2",
+    "S2 fails: DECIDED at screen, S3 band stays sealed and untouched",
+    "this card decides and the branch stops; a further card needs a fresh portfolio selection"
+  ],
+  "deliverables": [
+    "tools/terminal_exit_solver.py: engine-free DP plus differential test against the pinned engine price path",
+    "tools/terminal_exit_table_export.py: exported table plus the parent-fallback wiring contract",
+    "src/agent/experiments/results/terminal_exit_conversion_20260921/: seed walk, S0 state set with capture provenance, S0 bound and decomposition, S1 latency and equivalence records, S2 and S3 panels if reached",
+    "a decision file naming the verdict, the measured sd and the cluster count that S0 reported for power"
+  ],
+  "non_goals": [
+    "no reinforcement learning or imitation of any kind in this card",
+    "no re-search of tape sell-order emission arms, priced closed by card 23",
+    "no field-verb action-chain mutation, which is the other session's card 31 grammar",
+    "no upload authorized by S0 or S1"
+  ],
+  "identity_of_controls": {
+    "mechanism_control": "frozen root main.py plus actions.json parent, sha256 main.py 118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5 and actions.json working-tree 978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+    "promotion_control": "in-slot V53 submission 56401279, uploaded main.py sha256 20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e, observed publicScore 2235.9 at 2026-09-21T04:35Z",
+    "pool_strength_reference": "nathanjacob/kaggriculture-pipe16 idle workers decoded main.py sha256 827ddf2997fa44..., measured earlier at about +1.6k per cluster over the in-slot V53",
+    "stale_reference_warning": "public scores are dynamic observations, frozen here only to name the artifact, not to rank it"
+  },
+  "known_evidence_hazards_for_this_card": [
+    "opponent order timing cannot be aligned step-exactly from replays, so scenarios are built from per-day totals and the two robust variants rather than from a claimed exact order stream",
+    "an identity-to-zero instrument is not a gate: S0's own-side bound must be reported with the fixed-opponent variant and the co-simulated variant side by side",
+    "the raw replay source for own episodes is an observer cache that is not an independent permanent archive, so the S0 state set is written into the tracked results directory with its episode ids and hashes"
+  ]
+}
