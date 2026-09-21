@@ -1,0 +1,53 @@
+{
+  "kind": "decision",
+  "card_id": "CARD-ENDGAME-CLIP-RELEASE-20260921",
+  "topic": "endgame-clip-release",
+  "decided_at_utc": "2026-09-21T21:03:00Z",
+  "verdict": "CLOSED_NEGATIVE_FOR_THE_REGISTERED_SHAPE",
+  "decision": "stop. No G0 OFF-path byte identity, no runtime gate, no release, no upload. The production entry is unchanged and this card contributes no candidate.",
+
+  "instrument_defect_found_first": {
+    "symptom": "the arm returned exactly +0 on six of six paired readings, with no crash and no early stop",
+    "cause": "kaggle_environments/agent.py hands back `[v for v in namespace.values() if callable(v)][-1]`, and a dict key keeps the position of its first insertion. The layer captured the parent as `_BASE_AGENT = agent`, a new callable-valued key, then rebound the name `agent`, which does not move. So the last callable inserted was the parent's own function, and every arm played the unmodified parent.",
+    "why_it_was_invisible": "the failure mode is silent by construction: the file compiles, the wrapper is simply never called, and cash is therefore bit-identical to the parent rather than noisy.",
+    "fix": "capture the base in a non-callable box and give the wrapper a name the parent never used, then alias `agent` to it. The loader then hands back the wrapper and the module still exposes the name `agent` for the isolated per-process loader.",
+    "pinned_by_test": "tests/t0_contract/test_agent_loader_picks_last_callable.py",
+    "blast_radius": "none found. Fifteen offline tools in this checkout append a second `def agent(observation...)` to a copied entry, and every one of them runs the copy through tools/isolated_file_agent.py, which resolves the name `agent` in the module namespace and therefore reaches the overlay. This card's arm was the first tool here to hand a copied path to `env.run`, where kaggle_environments picks the last callable inserted instead. The scan is a grep over the `env.run([` call sites, so it is evidence, not proof, for tools added later.",
+    "second_in_the_same_family": "the same `get_last_callable` rule reaches the shipped package: if root main.py ever defined a callable after `agent`, the online runner would play that instead. Checked on the current entry - the last callable in its namespace is `agent` - and pinned as tests/t0_contract/test_production_entry_callable_identity.py."
+  },
+
+  "seat_corrected_paired_read": {
+    "file": "arm_seat_corrected.json",
+    "exported_table": {"offer": {"WOOL": 109, "MILK": 120}, "cap": {"WOOL": 4, "MILK": 4}, "first_day": {"WOOL": 6, "MILK": 10}},
+    "offer_price_rule": "half the best price the engine itself showed while the good existed (WOOL 218, MILK 241)",
+    "seeds": [6296, 6297, 6298, 6299],
+    "observations": 8,
+    "gain_per_observation": [-3222.0, -3222.0, -4.0, -4.0, -223.0, -223.0, -653.0, -653.0],
+    "mean_gain": -1025.5,
+    "positive_observations": "0 of 8",
+    "seat_effect_on_the_parent": "exactly 0.0 on all four seeds, measured rather than assumed, which is why each seed's two seats give the same gain",
+    "instrument_guard": "the arm now refuses any run where the layer offered no unit of the in-scope goods; that guard is what turned this reading from +0 into a number"
+  },
+
+  "attribution": {
+    "file": "attribution.json",
+    "method": "both entries run under tools/market_cash_recorder.py, whose daily coin identity against observed cash was asserted on every one of the eight runs",
+    "finding_units_do_not_change": "on all four seeds the engine filled the same number of units of every product for the layer as for the parent - WOOL 161, MILK 245, and the crops unchanged. The release moved no extra good out of the shed; the clip the tape already sells is the same clip.",
+    "finding_prices_are_what_moved": "seed 6296 coin differences, in coins: STRAWBERRY -6290, MILK +6306, CARROT -1074, FERTILIZER -788, WOOL -982, MELON -466, EGG -310, WHEAT +281. Seeds 6297 to 6299 moved only the two in-scope rows (-4, -223, -653).",
+    "mechanism": "the market pool is one shared inventory per product, priced per unit and refreshed after every order index, and the town takes a fixed one unit per shop every four steps regardless of price. So supplying the clip early does not create a sale, it re-prices sales that were going to happen anyway - including the products the rule never touches.",
+    "why_the_earlier_gates_pointed_the_other_way": "the zero-impact ceiling and the G1 impact check both looked at one product's own price path. Neither carried the repricing of the other products through the shared pool, so their +84%-of-ceiling figure was a bound on a bulk move of the same units, not an estimate of what a per-turn rule can keep."
+  },
+
+  "what_this_closes": "On a fixed tape whose SELL rows are quantity requests capped by what the shed holds, releasing a held good early is a price-for-price substitution. There is no idle inventory to capture: the units leave either way, and only the clearing price is at stake, and that price is shared with everything else the season sells.",
+
+  "what_this_does_not_say": [
+    "It is not a claim that no release rule can pay. Two shapes were never tested: one that releases only what the tape provably leaves in the shed at the end, and one whose offer level is fit against the pool's reaction rather than against a single product's own curve.",
+    "It is not a measurement of the shipped package's quality. The parent lost 1,026 coins on average to this edit; that says the edit is bad, not that the parent is good.",
+    "It says nothing about deployment. G0 was never reached, so no OFF-path byte identity, no runtime figure and no release artifact exists for this card.",
+    "The four seeds are an already-consumed exploratory band, so this is a reading, not a promotion gate."
+  ],
+
+  "cost_so_far": "one preregistration, one ceiling artifact, one impact artifact, one arm, one attribution tool, one contract test file, and no production change.",
+
+  "next_card_funding_line": "the market lane pays a card at +2,000 cash per cluster. This mechanism's best observation is a price substitution whose sign changed with the season, so a retry must be a different mechanism, not a re-tuned table on these seeds."
+}

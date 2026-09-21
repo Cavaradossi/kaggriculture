@@ -1,0 +1,111 @@
+{
+  "kind": "endgame_clip_release_arm",
+  "card_id": "CARD-ENDGAME-CLIP-RELEASE-20260921",
+  "captured_at": "2026-09-21T20:56:12.442191+00:00",
+  "source": "python tools/endgame_clip_release_arm.py --opponent tests\\fixtures\\opponents\\king-buy30-sell25\\main.py --seeds 6296 6297 6298 6299 --fraction 0.5 --cap 4",
+  "exported_table": {
+    "offer": {
+      "WOOL": 109,
+      "MILK": 120
+    },
+    "cap": {
+      "WOOL": 4,
+      "MILK": 4
+    },
+    "first": {
+      "WOOL": 6,
+      "MILK": 10
+    }
+  },
+  "best_price_while_it_existed": {
+    "WOOL": 218,
+    "MILK": 241
+  },
+  "episodes": [
+    {
+      "seed": 6296,
+      "parent_seat0": 103417.0,
+      "parent_seat1": 103417.0,
+      "layer_seat0": 100195.0,
+      "layer_seat1": 100195.0,
+      "units_offered_by_the_layer": {
+        "WOOL": 6190,
+        "MILK": 8273
+      },
+      "units_offered_by_the_parent": {
+        "WOOL": 6188,
+        "MILK": 8257
+      },
+      "gain_seat0": -3222.0,
+      "gain_seat1": -3222.0,
+      "seat_effect_on_the_parent": 0.0
+    },
+    {
+      "seed": 6297,
+      "parent_seat0": 92728.0,
+      "parent_seat1": 92728.0,
+      "layer_seat0": 92724.0,
+      "layer_seat1": 92724.0,
+      "units_offered_by_the_layer": {
+        "WOOL": 6190,
+        "MILK": 8257
+      },
+      "units_offered_by_the_parent": {
+        "WOOL": 6188,
+        "MILK": 8257
+      },
+      "gain_seat0": -4.0,
+      "gain_seat1": -4.0,
+      "seat_effect_on_the_parent": 0.0
+    },
+    {
+      "seed": 6298,
+      "parent_seat0": 100668.0,
+      "parent_seat1": 100668.0,
+      "layer_seat0": 100445.0,
+      "layer_seat1": 100445.0,
+      "units_offered_by_the_layer": {
+        "WOOL": 6190,
+        "MILK": 8286
+      },
+      "units_offered_by_the_parent": {
+        "WOOL": 6188,
+        "MILK": 8257
+      },
+      "gain_seat0": -223.0,
+      "gain_seat1": -223.0,
+      "seat_effect_on_the_parent": 0.0
+    },
+    {
+      "seed": 6299,
+      "parent_seat0": 143658.0,
+      "parent_seat1": 143658.0,
+      "layer_seat0": 143005.0,
+      "layer_seat1": 143005.0,
+      "units_offered_by_the_layer": {
+        "WOOL": 6190,
+        "MILK": 8390
+      },
+      "units_offered_by_the_parent": {
+        "WOOL": 6188,
+        "MILK": 8257
+      },
+      "gain_seat0": -653.0,
+      "gain_seat1": -653.0,
+      "seat_effect_on_the_parent": 0.0
+    }
+  ],
+  "paired_gain_per_observation": [
+    -3222.0,
+    -3222.0,
+    -4.0,
+    -4.0,
+    -223.0,
+    -223.0,
+    -653.0,
+    -653.0
+  ],
+  "mean_gain": -1025.5,
+  "positive_observations": "0 of 8",
+  "note": "consumed seeds, exploratory; a closed-loop arm priced against the same-seed parent, not a promotion gate"
+}

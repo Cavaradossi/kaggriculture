@@ -1,0 +1,42 @@
+{
+  "kind": "endgame_clip_release_arm",
+  "card_id": "CARD-ENDGAME-CLIP-RELEASE-20260921",
+  "captured_at_utc": "2026-09-21T20:44:00Z",
+  "status": "PAIRED_READINGS_VOID_INSTRUMENT_BUG_NOT_A_VERDICT",
+  "what_was_measured_first": {
+    "paired_gain": "0.0 coins on six of six observations across three seeds and both seat orders",
+    "why_that_cannot_be_true": "evaluating the same decision on the engine's own recorded observations says the rule would fire 44 steps in a season and offer 38 WOOL and 84 MILK units at prices of 169 to 190, which cannot leave terminal cash bit-identical"
+  },
+  "diagnosis": {
+    "test": "one layer copy called directly on the real observation at step 301, and the same package run through the engine",
+    "direct_call": "action market became [['SELL','MILK',4]] where the parent submitted nothing",
+    "in_engine": "the recorded action carries none of the keys the layer always sets, so the appended wrapper never executed at all",
+    "root_cause": "the copied entry is still named main.py, and the harness reused an already imported module, so every arm in this run played the unmodified parent",
+    "fix_to_use": "IsolatedFileAgent, the spawn-a-process-per-entry loader already used by tools/crop_mix_search.py and tools/conditional_winrate_search.py"
+  },
+  "verified_so_far": {
+    "wrapper_is_neutral": "a copy of the shipped package with no rule at all finishes at 103,417 coins, identical to the shipped entry on the same seed and examiner",
+    "rule_predicate_is_not_empty": {
+      "WOOL": {
+        "steps_where_it_held": 19,
+        "blocked_by_a_full_row": 0,
+        "units_it_would_offer": 38,
+        "example": "day 6, 2 units in the shed, price 190, the row already held 2 orders"
+      },
+      "MILK": {
+        "steps_where_it_held": 25,
+        "blocked_by_a_full_row": 1,
+        "units_it_would_offer": 84,
+        "example": "day 12, 6 units in the shed, price 172, the row was empty"
+      }
+    },
+    "consequence": "the shipped tape leaves held animal output unsold during the windows where the engine itself was paying 169 to 190 for it, which is the mechanism the card is about, and it is not blocked by the ten-order budget"
+  },
+  "next_step": "re-run the arm through IsolatedFileAgent with a byte-identity assertion on the loaded module, then read paired cash; until that passes, no claim is made about whether the candidate gains or loses",
+  "seeds": [
+    6296,
+    6297,
+    6298
+  ],
+  "note": "consumed seeds, exploratory; the void readings are kept rather than deleted so the failure mode is auditable"
+}
