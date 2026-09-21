@@ -61,4 +61,25 @@
   ],
   "dedup_decision": "Farmer John and Yummers are behavior-family relatives, not behavior-equivalent: their 11-hour public scores differed by 66.7 and the local paired screen was 2W/6D/0L for Farmer John over Yummers. Related-family status does not suppress either upload.",
   "upload_policy": "Both were uploaded as observation challengers under explicit operator request; this is not a strict self-research promotion claim."
+  ,
+  "follow_up_observation": {
+    "captured_at": "2026-09-21T23:02:53.7802360Z",
+    "source": "kaggle competitions submissions -c kaggriculture --csv; kaggle competitions episodes 56445003 --format json; kaggle competitions episodes 56445007 --format json",
+    "kind": "submission_public_observation",
+    "farmer_wheat_56445003": {
+      "status": "COMPLETE",
+      "public_score": 600.0,
+      "public_episodes": 1,
+      "validation_episodes": 1,
+      "episode_ids": [111791877, 111790641]
+    },
+    "pipe18_56445007": {
+      "status": "COMPLETE",
+      "public_score": 687.1,
+      "public_episodes": 1,
+      "validation_episodes": 1,
+      "episode_ids": [111791879, 111790643]
+    },
+    "interpretation": "One public episode per upload is insufficient for convergence or latest-two ranking."
+  }
 }

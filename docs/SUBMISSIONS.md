@@ -40,6 +40,11 @@
 - Both packages are single-file captures and have no captured license sidecar.
   The upload preserves that caveat. The exact evidence and semantic-dedup
   decision are in `replay_catalog/references/oss-refresh-2026-09-22.json`.
+- A follow-up CLI/episode observation at `2026-09-21T23:02:53.7802360Z` found
+  one completed public episode plus one validation episode for each upload:
+  Farmer Wheat `56445003` was `600.0`, Pipe18 `56445007` was `687.1`. These
+  scores are one-public-game observations, not convergence evidence and do not
+  rank either candidate against the older latest-two.
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
