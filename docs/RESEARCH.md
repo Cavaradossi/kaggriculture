@@ -3340,7 +3340,6 @@ RL 线无可再注册的深网卡。**
 main 推送与三笔 09-20 上传补 `sub/` tag；Apache 归属欠账。线资产已入库：96 簇×13 臂×2 座反事实标签带
 960000–960047（标签已消费声明在册）、三件量尺工具、四问审计仪器与其冻结门线。
 
-<<<<<<< HEAD
 ## RL 线复开与登记第二十三卡（2026-09-21 00:55 +08，操作员翻案，`PLAN_READY → RUNNING`）
 
 操作者驳回上面的 `STOP_AND_REPORT`："我不相信RL不能做，文档里还有众多建模过程，自行寻找可能的RL方法。" 并更正了
@@ -3556,7 +3555,6 @@ RL 专项线七卡（廿~廿六）全部收口，无可再注册的深网卡，�
 就地完成；无 PLAN_READY，组合级动作（合并四分支、09-25 前槽位决断）归操作者。
 证据：`src/agent/experiments/results/shaped_horizon_ppo_20260921/`（s0_bc_baseline、
 update_curve 150 行、checkpoint_evals、gate_p1、decision）。
-=======
 ## 登记第二十八卡（RL 线第九卡，2026-09-21 00:30Z，`CARD-FINAL-ROUTE-SELECTOR-648-20260921`，PLAN_READY→预注册即刻落盘）
 
 廿七卡收口后按操作员指令"文档里还有众多建模过程，自行寻找可能的 RL 方法"做全库未消费接口审计
@@ -3597,4 +3595,3 @@ P0 训练带 32 簇×256 局：tail1（第 1 盘尾）**−1,525（LB −1,648�
 
 **第二十八卡收口状态**：分支 `exp/win/final-route-selector` 停在 P0 决定，按合同不再在此分支上执行任何新卡；
 归档 tag `archive/win/final-route-selector` 由操作者在 ff 合并时补打（合并队列现为六分支）。
->>>>>>> exp/win/final-route-selector
