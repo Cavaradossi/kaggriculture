@@ -1,0 +1,59 @@
+{
+ "kind": "decision",
+ "card": "CARD-FINAL-ROUTE-SELECTOR-648-20260921",
+ "prereg": "src/agent/experiments/prereg/final_route_selector_648_20260921.json",
+ "decided_at_utc": "2026-09-21T00:40:59+00:00",
+ "verdict": "DECIDED_TAIL_SURFACE_NO_HINDSIGHT_VALUE",
+ "stop_condition_invoked": "2 (P0 oracle one-sided LB <= +2,000 funding line; literal text: funding line is mean >= +2,000 AND LB > 0)",
+ "p0_numbers": {
+  "arm_dedup_census": "plans 2..12 share one byte-identical tail over steps 648..718; only plan0 and plan1 differ (sha256 census, zero engine cost, registered as prereg amendment before first outcome run)",
+  "tail0_vs_control": {
+   "clusters": 32,
+   "mean": 43.3,
+   "cluster_sd": 44.8,
+   "standard_error": 7.9,
+   "one_sided_95_lower": 30.3
+  },
+  "tail1_vs_control": {
+   "clusters": 32,
+   "mean": -1525.3,
+   "cluster_sd": 423.1,
+   "standard_error": 74.8,
+   "one_sided_95_lower": -1648.3
+  },
+  "oracle_over_distinct_arms": {
+   "clusters": 32,
+   "mean": 44.1,
+   "cluster_sd": 43.8,
+   "standard_error": 7.8,
+   "one_sided_95_lower": 31.4,
+   "oracle_winner_per_cluster": {
+    "tail0": 28,
+    "control": 4
+   },
+   "clusters_where_oracle_left_control": 28
+  },
+  "oracle_mean": 44.1,
+  "oracle_one_sided_95_lower": 31.4,
+  "funding_line": 2000.0
+ },
+ "reading": "The step-648 tail choice is a 3-way decision in practice and its hindsight ceiling is ~44 cash (0.05% of the ~90k base), consistent in sign (28/32 clusters favor plan0 tail) but two orders of magnitude under the line - the same shape as the card 23 emission-layer +21. The shipped constant is the same byte-identical tail as plans 3..12, so within this library there is nothing to select: the last unconsumed decision point inside the entry tape-selection grammar is priced closed.",
+ "byproduct_reported_not_promoted": "switching the constant 2 -> 0 is real (+30 LB) but ~43 cash per cluster; immaterial at leaderboard scale; per byproduct rules it is report-only.",
+ "instrument_health": {
+  "identity_exact_zero": true,
+  "crashes": 0,
+  "feature_arm_disagreements": 0,
+  "episodes": 256,
+  "s0_two_process_identical": true,
+  "episodes_used_of_cap": 320
+ },
+ "bands_state": {
+  "train_1080000_1080031": "consumed (P0 labels)",
+  "validation_1080032_1080047": "sealed unopened",
+  "screen_1080048_1080063": "sealed unopened",
+  "confirm_1080064_1080095": "sealed unopened",
+  "holdout_1080096_1080127": "sealed unopened"
+ },
+ "learner_status": "never trained (stop condition 2 reached before validation band opened)",
+ "upload_status": "no candidate, no packaging, no slot action, no Kaggle write"
+}

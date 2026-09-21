@@ -23,6 +23,16 @@
     "hyperparameters": "ridge lambda grid {0.1, 1, 10, 100} chosen ONLY on the validation band (1080032-1080047) by mean terminal cash of the implied policy; feature standardization stats frozen from the training band; no other tunables.",
     "evaluation_constraints": "Selector computes once per game, budget p99 < 10 ms; deployment package must pass the same no-training/no-network/no-file rules (D.3 student form)."
   },
+  "amendments": [
+    {
+      "id": "arm-dedup-census-before-first-outcome-run",
+      "registered_at_utc": "2026-09-21T00:36Z",
+      "original_text_preserved": true,
+      "what": "Structural census before any outcome-bearing run (zero degrees of freedom, pure sha256 over actions.json slices 648..718): plans 2..12 share ONE byte-identical tail; only plan 0 and plan 1 differ from it and from each other. The registered 13-arm action set therefore collapses to 3 distinct arms {tail0, tail1, tail2(=control group containing the shipped constant 2)}. The evaluation driver dedups arms by tail hash per this repo's standing rule (card 13 lesson: identical arms otherwise waste cluster quota and inflate candidate counts); the dedup relation is written into every result payload as tail_arm_groups.",
+      "why_not_weakening": "Gates, funding lines, bands, and the oracle definition are unchanged; the oracle now maximizes over 3 distinct arms instead of 13 labels of 3 values - identical decision content, strictly fewer wasted episodes. The collapse itself is a durable finding: the entry's 648 override makes 11/13 library choices indistinguishable, so the tail question is 'shared liquidation tail vs plan-0 tail vs plan-1 tail'.",
+      "consequence_for_scope": "The byproduct 'best fixed arm' and any learned selector operate on the 3 distinct tails; a selector outputting any of plans 2..12 is behaviorally the control."
+    }
+  ],
   "splits": {
     "train_labels": "1080000-1080031 (32 clusters x 13 arms x 2 seats = 832 episodes)",
     "validation_model_selection": "1080032-1080047 (16 clusters x 13 arms x 2 seats = 416 episodes)",
