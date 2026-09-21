@@ -36,7 +36,7 @@
  "budget": "G0 16 games, G2 16, G3 3 arms x 16 clusters x 2 seats x 2 examiners minus cached controls ~= 192, G4 32 x 2 x 2 = 128: about 350 games, cap 500, run in chunks under ten minutes with per-game caching",
  "deliverables": "this prereg, tools/market_order_index_overlay.py, tools/market_order_index_screen.py, tests/t0_contract/test_order_index_placement.py, src/agent/experiments/results/market_order_index_compaction_20260921/ with g0/g2/g3/g4 and decision.json",
  "attribution": "parent and tape are third-party public chassis where pipe16 is used as examiner; the placement rule and the bookkeeping fix are self-research; any measured increment is parent plus self-researched delta, never an OSS repackage",
- "status": "PLAN_READY",
- "decision": null,
- "decision_ref": null
+ "status": "DECIDED_ORDER_INDEX_PLACEMENT_BELOW_FUNDING_LINE",
+ "decision": "G0 byte-identity PASS (16/16 stream matches, 0 errors). G2 room PASS (97.9 multi-order turns/game, 112 cap-limited turns/16 games). G3: advance_sell_1 +82 (sd 97, one-sided 95% LB +54, 26/32 positive, 13/16 on each examiner) - real but 24x under the +2,000 line; delay_sell_1 -2,546 and delay_sell_2 -3,174 at 0/32 both examiners. Stop condition 2 fires on magnitude; G4 band 1650524-1650551 untouched. Two prereg premises were corrected before any screen game: own-list permutation is neutral by engine design (BUY quoted at inventory-1), and the debt bookkeeping already matches by item, so the prerequisite fix was not made and production behaviour is unchanged.",
+ "decision_ref": "src/agent/experiments/results/market_order_index_compaction_20260921/decision.json"
 }

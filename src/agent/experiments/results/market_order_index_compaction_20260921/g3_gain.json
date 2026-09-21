@@ -1,0 +1,59 @@
+{
+ "captured_at": "2026-09-21T14:28:46.330299+00:00",
+ "stage": "g3",
+ "source": "tools/market_order_index_screen.py g3 --arm advance_sell_1,delay_sell_1,delay_sell_2 --workers 5",
+ "kind": "paired placement screen",
+ "results": {
+  "advance_sell_1": {
+   "clusters": 32,
+   "mean_paired_gain": 82,
+   "positive": 26,
+   "by_examiner": {
+    "pipe16": {
+     "clusters": 16,
+     "mean_paired_gain": 92,
+     "positive": 13
+    },
+    "v53": {
+     "clusters": 16,
+     "mean_paired_gain": 73,
+     "positive": 13
+    }
+   }
+  },
+  "delay_sell_1": {
+   "clusters": 32,
+   "mean_paired_gain": -2546,
+   "positive": 0,
+   "by_examiner": {
+    "pipe16": {
+     "clusters": 16,
+     "mean_paired_gain": -2565,
+     "positive": 0
+    },
+    "v53": {
+     "clusters": 16,
+     "mean_paired_gain": -2526,
+     "positive": 0
+    }
+   }
+  },
+  "delay_sell_2": {
+   "clusters": 32,
+   "mean_paired_gain": -3174,
+   "positive": 0,
+   "by_examiner": {
+    "pipe16": {
+     "clusters": 16,
+     "mean_paired_gain": -3138,
+     "positive": 0
+    },
+    "v53": {
+     "clusters": 16,
+     "mean_paired_gain": -3211,
+     "positive": 0
+    }
+   }
+  }
+ }
+}
