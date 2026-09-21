@@ -13,6 +13,7 @@ from kaggle_environments import make
 pytestmark = pytest.mark.release
 
 PRODUCTION_SEED0_REWARD_1_32_7 = 195736.0
+PRODUCTION_SEED1_REWARD_1_32_7 = 149098.0
 
 
 def test_current_production_seed0_fingerprint():
@@ -21,7 +22,7 @@ def test_current_production_seed0_fingerprint():
     assert env.state[0].reward == PRODUCTION_SEED0_REWARD_1_32_7
 
 
-def test_current_production_seed0_fingerprint():
-    env = make("kaggriculture", configuration={"seed": 0})
+def test_current_production_seed1_fingerprint():
+    env = make("kaggriculture", configuration={"seed": 1})
     env.run([production_main.agent, "pass"])
-    assert env.state[0].reward == PRODUCTION_SEED0_REWARD_1_32_7
+    assert env.state[0].reward == PRODUCTION_SEED1_REWARD_1_32_7
