@@ -1,0 +1,52 @@
+"""Check the budget harness before it claims a measurement.
+
+The harness is only useful if the wrapper it times cannot change behaviour, so every case here is
+about that: the same underlying action must come back out of each shape, the digest must move when
+the stream moves, and the quantile must be a real order statistic.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.decision_budget_measure import (build_table, corrupt_observations, digest, quantile,
+                                           wrap)  # noqa: E402
+
+
+def base_action(observation):
+    return {"farmer": ["PASS"], "hands": [], "market": [["SELL", "WHEAT", 3]]}
+
+
+def test_every_measured_shape_returns_the_underlying_action_unchanged():
+    for variant in ("none", "copy", "table", "edit"):
+        assert wrap(base_action, variant)({"day": 3}) == base_action(None)
+
+
+def test_the_digest_follows_the_stream_and_not_the_object_identity():
+    first = digest([[{"farmer": ["PASS"]}]] * 3)
+    assert first == digest([[{"farmer": ["PASS"]}]] * 3)
+    assert first != digest([[{"farmer": ["PASS"]}]] * 2 + [[{"farmer": ["WATER"]}]])
+
+
+def test_the_quantile_is_an_order_statistic_and_survives_empty_input():
+    values = [float(value) for value in range(101)]
+    assert quantile(values, 0.50) == 50.0
+    assert quantile(values, 0.99) == 99.0
+    assert quantile([], 0.95) == 0.0
+
+
+def test_the_lookup_shape_is_keyed_by_product_and_day_as_a_compiled_rule_would_be():
+    table = build_table(days=30)
+    assert len(table) == 9 * 30
+    assert ("WHEAT", 0) in table and ("WOOL", 29) in table
+
+
+def test_the_fallback_cases_are_the_shapes_the_online_runner_could_hand_us():
+    cases = corrupt_observations()
+    assert len(cases) == 4
+    assert all(isinstance(case, dict) for case in cases)
+    assert any("market" not in case for case in cases)

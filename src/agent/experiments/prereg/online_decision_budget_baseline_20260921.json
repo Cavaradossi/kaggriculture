@@ -1,0 +1,53 @@
+{
+  "card_id": "CARD-ONLINE-DECISION-BUDGET-BASELINE-20260921",
+  "topic": "online-decision-budget-baseline",
+  "branch": "exp/win/online-decision-budget-baseline",
+  "lane": "foundation",
+  "class": "FOUNDATION",
+  "status": "DECIDED",
+  "registered_at_utc": "2026-09-21T16:17:30Z",
+  "submission_capable": false,
+  "distance_to_upload": "none. This card builds no candidate and authorizes nothing; it produces the measured online budget that every later candidate's runtime gate is checked against",
+  "method_family": "direct measurement of the deployed path against the engine's own timeouts, with a validity check that the timed replay issues the same actions the live game did",
+  "problem_contracts": [
+    "POLICY-01",
+    "EVAL-01",
+    "MECH-01"
+  ],
+  "question": "The official allowance is actTimeout one second per turn with a 60 second whole-episode overage reserve, and this repository requires any deployed layer to be measured for cold start, worst turn and whole-episode overage. What does the shipped entry actually cost on those three axes, and how much of the allowance is left for an additive layer of each shape we would plausibly ship?",
+  "why_not_already_priced": "the numbers on file are per-candidate fragments measured for other questions: card 22 measured a transformer student at 602.7 ms mean and p95 741 ms, card 29 measured its own overlay at p99 0.027 ms, and card 30 measured a C++ simulator's throughput. No card has measured the entry's own per-turn distribution, its cold start in a fresh process, or its whole-episode consumption of the reserve, so no candidate has had a denominator to be checked against",
+  "measures": {
+    "M1_cold_start": "in a fresh interpreter process per episode: seconds to import the entry module, which is where the 5.1 MB action tape is loaded, then the wall time of the first action",
+    "M2_per_turn_distribution": "all 719 turns of each collected episode, in step order, timed in the child process: p50, p95, p99, maximum, and the count of turns above one second",
+    "M3_episode_total": "sum of the 719 turn times plus cold start, expressed as a fraction of the 60 second overage reserve",
+    "M4_headroom_by_overlay_shape": "the same replay with three additive wrappers, each the shape of a layer this lane would actually ship: a full action dict copy with a linear scan of the market list, a lookup table of a few hundred rows keyed by product and day, and an edit of up to ten market orders. Reported as added milliseconds per turn, not as a candidate",
+    "M5_fallback_path": "a corrupted observation, a missing market block and an unknown shop pair, timed as the worst case of the safe path"
+  },
+  "validity_gates_before_any_number_is_kept": [
+    "the timed replay must issue byte-identical submitted actions to the live game it collected, for both seats, otherwise the harness is not measuring the deployed path and the reading is discarded",
+    "cold start must come from a process that has never imported the entry, which means one child process per episode rather than a loop in the parent",
+    "each timing figure must be reproducible across two independent runs of the same collected episode to within 10 percent, because a noisy machine is not a budget",
+    "the child must report the interpreter and the engine pin it used, so the table cannot be read against the wrong environment"
+  ],
+  "seeds": "1652000 and 1652001 collect the observations, entry against the adopted package file so the opponent behaves like the current in-slot field. Timing consumes no further games. Correction at registration time: this branch does not carry a seed walk tool at all (it is not on origin/main), so the walk was run with the fixed walker from the idle-feed branch against this worktree; it reported only this card's own prereg as usage. Two coverage limits are stated rather than hidden: that scan saw 360 tracked json files in this worktree, and untracked .research panels are never visible to it",
+  "budget": "two collected episodes at about 7 seconds each, four child replays per shape across five shapes, roughly 20 child processes and under two minutes single process. No paired play, no promotion reading, no sealed band touched",
+  "metrics_primary": "milliseconds per turn at p50, p95 and p99; seconds of cold start; fraction of the 60 second reserve consumed per episode",
+  "outputs": "a budget table plus the rule of thumb it supports: the maximum added p99 an overlay may claim while keeping worst-case episode consumption under a stated fraction of the reserve, and a reusable measuring tool that a later candidate card calls with its own wrapper",
+  "stop_conditions": [
+    "the replay equivalence fails: fix the harness or record the card as blocked, do not publish timings that were not measured on the deployed path",
+    "reproducibility across two runs is worse than 10 percent on this machine: report the spread instead of a point estimate, and do not convert it into a machine-independent allowance",
+    "this card decides and stops; it proposes no candidate and opens no screen band"
+  ],
+  "deliverables": [
+    "tools/decision_budget_measure.py with its equivalence and parsing tests",
+    "src/agent/experiments/results/online_decision_budget_baseline_20260921/budget.json",
+    "a note in docs/BLUEPRINT.md only if the operator merges this branch, stating the allowance later runtime gates must fit"
+  ],
+  "non_goals": [
+    "no candidate policy, no promotion control comparison and no win-rate claim",
+    "no measurement of a network, which card 22 already priced",
+    "no push, merge, tag or upload, which this round's constraint forbids"
+  ],
+  "decision": "DECIDED_BASELINE_MEASURED_THE_RESERVE_NOT_THE_TURN_LIMIT_BINDS",
+  "decision_ref": "src/agent/experiments/results/online_decision_budget_baseline_20260921/decision.json"
+}

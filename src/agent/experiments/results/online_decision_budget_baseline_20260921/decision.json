@@ -1,0 +1,43 @@
+{
+  "kind": "online_decision_budget_baseline_decision",
+  "card_id": "CARD-ONLINE-DECISION-BUDGET-BASELINE-20260921",
+  "topic": "online-decision-budget-baseline",
+  "class": "FOUNDATION",
+  "decided_at_utc": "2026-09-21T16:28:00Z",
+  "verdict": "DECIDED_BASELINE_MEASURED_THE_RESERVE_NOT_THE_TURN_LIMIT_BINDS",
+  "one_sentence": "The deployed entry spends 1.15 ms at the median and 0.9 seconds over a whole episode, so the thing an additive layer has to respect is the sixty second episode reserve, not the one second turn limit, and the allowance that reserve leaves is about twenty milliseconds of mean work per turn.",
+  "measured": {
+    "cold_start_ms": {"range_over_sixteen_episodes": [22.5, 26.4],
+                      "meaning": "importing the entry, which loads the 5.1 megabyte action tape, in a process that has never seen it"},
+    "per_turn_ms": {"p50": 1.15, "p95_range": [1.85, 2.00], "p99_range": [2.14, 2.49],
+                    "typical_max": 3.3,
+                    "turns_over_one_second": 0},
+    "worst_single_turn": {"step": 538, "ms": [97.3, 111.4],
+                          "reproduces": "the same step in both attempts on seed 1652000 and in all four wrapper shapes; seed 1652001 shows no turn above 3.3 ms",
+                          "cause_not_established": "the entry contains no lazy load, no cache build and no gc call, so the likeliest explanation is a collector or OS pause under accumulated copies rather than planned work. This card records the size of it and not a reason"},
+    "episode_act_seconds": {"range": [0.78, 0.89], "fraction_of_reserve": [0.0133, 0.0153]},
+    "fallback_path": {"calls": 800, "all_returned_schema_valid_actions": true,
+                      "worst_ms": 0.065, "p99_ms": 0.018}
+  },
+  "validity": {
+    "wrapper_changes_nothing": "all four shapes produced the identical submitted-action digest and the identical terminal cash on both seeds (88,278 and 38,198), so the added milliseconds are the only difference",
+    "repeatability": "two independent child runs per seed and shape; p50 spread 0.03 ms, cold start spread 2.0 ms, so the figures are stable enough to be used as a denominator on this machine",
+    "fail_closed_guard_added": "the child now refuses to report if it saw fewer turns than the episode had, because the engine swallows an agent exception and the harness would otherwise publish a budget measured on an empty list; this caught a real broken variant during the build",
+    "caveats": ["single machine, Windows 11, CPython 3.13.15; treat the numbers as this chassis' budget, not a Kaggle-confirmed one",
+                 "the opponent seat ran from a file while the entry ran in-process, which is the deployed shape for the entry but means no cross-process overhead is included in the entry's own timings"]
+  },
+  "allowance_this_establishes": {
+    "arithmetic": "the reserve is 60 seconds; the entry consumes 0.9 of it. A layer that runs on all 719 turns may therefore average (0.25 x 60 - 0.9) / 719 = 19.6 ms and still keep total episode use under a quarter of the reserve; the one second turn limit only binds at 890 ms above the observed worst turn",
+    "consequence_for_gates": "a p99 gate of 10 ms per turn, which recent candidate cards registered, is comfortably satisfiable for rule, table and market-edit shapes and is not what protects the episode; the mean is. Runtime gates should state a mean budget and a whole-episode fraction, and keep p99 as the shape check",
+    "consequence_for_models": "card 22 measured a student network at 602.7 ms mean per turn. Against this baseline that is 433 seconds of a 60 second reserve, seven times over, so the reason model inference is excluded on this path is the episode reserve and the mean, not the per-turn timeout"
+  },
+  "consumed_budget": "16 child episodes at about five seconds each, plus the 800-call fallback sweep; two timing seeds consumed, 1652000 and 1652001, walk recorded beside this file",
+  "consequences_for_this_branch": "no candidate, no screen band, no promotion control, and nothing that authorizes an upload or a slot change",
+  "what_a_later_builder_should_still_measure": "the 538th step's ~100 ms turn is the only structure in this data that a new layer could collide with, and no explanation for it exists yet. A gc callback probe or a run with the collector disabled would settle it in minutes",
+  "evidence": {
+    "budget": "src/agent/experiments/results/online_decision_budget_baseline_20260921/budget.json",
+    "walk": "src/agent/experiments/results/online_decision_budget_baseline_20260921/seed_band_walk.json",
+    "instrument": "tools/decision_budget_measure.py with five contract tests",
+    "preregistration": "src/agent/experiments/prereg/online_decision_budget_baseline_20260921.json"
+  }
+}
