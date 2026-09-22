@@ -554,6 +554,41 @@
     "status": "PENDING",
     "latest_two": false
    }
+  },
+  {
+   "artifact_id": "ART-V7-M1-ONTO-PIPE18-20260923",
+   "submission_ids": [
+    "56470272"
+   ],
+   "canonical_sha256": "2c84e108beb2901fb51b28ffa0be80f490a79a856171063622252de2d3f60935",
+   "canonical_sha256_v1": "d353edc0a1e0f7db95a83128a3e72ed911db617648d67536ebadee5a29eeff6a",
+   "canonical_sha256_v2": "071dff1c7f00287e6d2aa64e4a74b33c78668eb0f60913651104afa40abdb55c",
+   "canonical_sha256_v3": "2c84e108beb2901fb51b28ffa0be80f490a79a856171063622252de2d3f60935",
+   "package_sha256": "2491348465b26d978f946accb0f3e8c35fe6913bc516dfcdfcafab90d6bae4fb",
+   "source_sha256": "60b1a32efd706084e902a39f2c1d3d1cd81c08068264f454d2e3db50330e3114",
+   "source": "dist/sub-v7m1-onto-pipe18-isolated.tar.gz",
+   "behavior_fingerprint": "probe_seed0:2a9f8dba06a47adb0dc353da511dd07e5cc755e4dcb867efba2b6826ae4d87a4",
+   "source_tag": "sub/2026-09-22-v7m1-onto-pipe18-56470272",
+   "status": "COMPLETE_OBSERVED_NOT_PROMOTED",
+   "restore_eligible": false,
+   "evidence": "src/agent/experiments/results/v7_m1_onto_pipe18/decision.json",
+   "note": "Ported aurax7 reactive-v7 market microstructure onto Pipe18. Local Wilson screen passed but magnitude floor failed and the candidate underperformed its V50 control panel. Online observation was COMPLETE at 600.0 on 2026-09-22T17:20:24.7720555Z; not an incumbent replacement.",
+   "lineage": {
+    "primary_parent": "ART-OSS-PIPE18-20260922",
+    "ported_source": "aurax7/kaggriculture-shop-router-reactive-v7",
+    "behavior_family": "pipe18-plus-reactive-v7-market-layer",
+    "license_status": "OPERATOR_WAIVED_AS_WORKFLOW_GATE",
+    "dedup_status": "new canonical package; semantic family remains derivative of Pipe18 and reactive-v7"
+   },
+   "latest_public_observation": {
+    "captured_at": "2026-09-22T17:20:24.7720555Z",
+    "source": "kaggle competitions submissions -c kaggriculture --csv",
+    "kind": "submission_status_observation",
+    "submission_id": "56470272",
+    "status": "COMPLETE",
+    "public_score": 600.0,
+    "latest_two": false
+   }
   }
  ],
  "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
