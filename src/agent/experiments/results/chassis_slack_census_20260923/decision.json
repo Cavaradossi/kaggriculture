@@ -1,0 +1,99 @@
+{
+ "kind": "card_decision",
+ "card_id": "CARD-CHASSIS-SLACK-CENSUS-20260923",
+ "decided_at_utc": "2026-09-22T22:02:00Z",
+ "verdict": "DECIDED_SLACK_EXISTS_ON_THE_STRONG_PARENT_AND_IS_WORTH_35_COINS_A_CLUSTER",
+ "unit_convention": "one cluster is one seed played from both seats, so every counter below that is summed over a cluster's two records is a two-game quantity. Per-game values are named as such.",
+ "registered_rule_that_fired": "pass_rule_registered: SLACK_FOUND needs at least two of eight clusters where the chassis has a qualifying idle-cash day and a non-zero blocked purchasable pickup or blocked feed in the same season. Seven of eight qualified, so the mechanism is found and named. Funding is a separate question and the numbers answer it below.",
+ "question_answered": "Is the absence of an idle-capital-to-production channel a property of our tape, or of this engine's economics? On this measurement: of the economics. The strongest package we could place in a slot sits on idle cash from about day 12 and converts it into the same order of magnitude of extra inputs - one and three-quarter purchasable units a cluster.",
+ "measurements": {
+  "control_reproduction_against_card_38": {
+   "band": "1651000-1651007, shipped entry against the V53 fixture, 16 records",
+   "identical_counters": {
+    "wheat_pickup_attempt_units": 787.25,
+    "wheat_pickup_short_units": 0.75,
+    "wheat_pickup_short_units_purchasable": 0.75,
+    "fert_pickup_attempt_units": 100.75,
+    "fert_pickup_short_units_purchasable": 0.0,
+    "feed_ok": 733.25,
+    "feed_blocked_no_carried_wheat": 0.75
+   },
+   "idle_cash_days_parent_list_identical": true,
+   "reading": "every published parent counter reproduced to the coin and the whole idle-day list matched, so the instrument and the two fields added on this branch did not perturb what card 38 measured"
+  },
+  "census": {
+   "band": "2100000-2100007 fresh, shipped entry as parent against the pipe18 fixture as chassis",
+   "records": 16,
+   "clusters": 8,
+   "cash_identity_arms_ok": 16,
+   "statuses": "all seats DONE, zero crashes",
+   "mean_margin_parent_minus_chassis_coins_per_game": -10912.4,
+   "margin_range_coins_per_game": [-26211.0, -5050.0],
+   "chassis": {
+    "idle_cash_days_distinct": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 26, 27, 28, 29],
+    "clusters_with_an_idle_day": 7,
+    "wheat_pickup_short_units_purchasable_per_cluster": 0.0,
+    "fert_pickup_short_units_purchasable_per_cluster": 1.75,
+    "fert_pickup_short_units_purchasable_per_game": 0.875,
+    "feed_blocked_no_carried_wheat_per_cluster": 0.25,
+    "animals_lost_total_16_games": 2,
+    "fert_value_bound_coins_per_cluster": 35.0
+   },
+   "parent_on_the_same_band": {
+    "idle_cash_days_distinct": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+    "wheat_pickup_short_units_purchasable_per_cluster": 0.0,
+    "fert_pickup_short_units_purchasable_per_cluster": 0.0,
+    "feed_blocked_no_carried_wheat_per_cluster": 0.0,
+    "animals_lost_total_16_games": 0
+   },
+   "per_cluster": {
+    "2100000": "12 idle days, 2 purchasable fertilizer units short",
+    "2100001": "2 blocked feeds and both of the chassis's animal losses, but no qualifying idle day, so excluded by the registered rule",
+    "2100002_to_2100007": "7 to 13 idle days each, 2 purchasable fertilizer units short in every one"
+   }
+  }
+ },
+ "magnitude_against_the_lines_it_has_to_clear": {
+  "found_slack_value_coins_per_cluster": 35.0,
+  "selector_funding_line_coins_per_cluster": 2000.0,
+  "card_38_wheat_funding_line_coins_per_game": 3000.0,
+  "measured_deficit_against_this_chassis_coins_per_cluster": 21824.8,
+  "ratios": "the whole channel is 57 times below the acceptance line on the same per-cluster basis, and 624 times below the gap it would have to close",
+  "reading": "finding a mechanism and funding it are different questions. The registered rule found it; the value bound says it cannot carry a candidate."
+ },
+ "mechanism_conclusion": "Idle capital does not buy production on either parent. On our entry the purchasable shortfall is zero units; on the strongest package we could slot it is 1.75 fertilizer units a cluster worth 35 coins a cluster. Animal losses are near nil on both sides - two in 32 games, both by the chassis, and both in the single cluster where it had no qualifying idle cash that season. What separates that package from us by about 10,900 coins a game is therefore not money it could not spend, and a build has to be about production content.",
+ "corrections_to_my_own_earlier_draft_of_this_file": [
+  "I first wrote animals_lost as zero. The named counter is animals_lost, and the chassis total is 2 in 16 games. Writing 'nothing is lost to hunger' would have been a false claim about the strongest package we could slot, and it is retracted here.",
+  "I first labelled the shortfall and value-bound numbers per game. They are per-cluster sums over two seats, so the honest per-game figures are half the size: 0.875 units and 17.5 coins.",
+  "the first per-cluster pass read a counter named animal_escape_count, which does not exist, and produced a silent zero. The census key is animals_lost. A counter that is not named in the code is invisible to whoever checks it."
+ ],
+ "defects_found_in_my_own_work": [
+  "the preregistration named king-buy30-sell25 as the control opponent and band 2100000-2100007 for the control. A reproduction needs the original inputs, so the control ran on card 38's own band 1651000-1651007 against the V53 fixture and the census moved to 2100000-2100007. Recorded as amendment A1 rather than back-filled.",
+  "the wrapper around the two runs reported exit 1 while both runs wrote 16 of 16 records, produced their summaries and exited 0. The failure was my own trailing tail invocation. No data was lost."
+ ],
+ "not_refuted": [
+  "that pipe18 is a better parent than our entry: the paired margin is a diagnostic reading, not a promotion claim, and the ranking panel lives elsewhere",
+  "that a plan which adds production volume could not use that idle cash. This card closes the cheapest shape, 'buy the missing input', not the expensive one",
+  "anything about seeds outside 2100000-2100007, and anything about the 0909 family's behaviour against opponents other than these two fixtures"
+ ],
+ "budget": {
+  "games_ceiling": 48,
+  "games_played": 32,
+  "control": 16,
+  "census": 16,
+  "seeds_consumed": "1651000-1651007 reused for a reproduction, which is its registered purpose; 2100000-2100007 consumed as the census; 2100008-2100099 untouched"
+ },
+ "class_and_limits": {
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "what_this_may_not_be_used_for": "no candidate, no promotion, no upload, no slot action, and no closure of any other channel. It prices one shape of mechanism on one parent."
+ },
+ "portfolio_consequence": "Part of the case for funding the multi-day executor and content build was that idle capital exists and nobody converts it. That premise is now measured on the strong parent at about 35 coins a cluster, so a build justified by that argument should not be funded. A build still needs a different named mechanism, and none is currently priced open in this repository.",
+ "evidence": [
+  "src/agent/experiments/results/chassis_slack_census_20260923/control.json",
+  "src/agent/experiments/results/chassis_slack_census_20260923/control_ledger.jsonl",
+  "src/agent/experiments/results/chassis_slack_census_20260923/census.json",
+  "src/agent/experiments/results/chassis_slack_census_20260923/census_ledger.jsonl",
+  "tests/t0_contract/test_idle_feed_census_chassis_idle.py"
+ ]
+}

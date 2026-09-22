@@ -179,7 +179,8 @@ def play_arm(seed, first_is_parent, parent_path, chassis_path):
               "cash_checks": split["checks"],
               "parent_census": dict(census_arm(steps, parent_seat, env.configuration)),
               "chassis_census": dict(census_arm(steps, 1 - parent_seat, env.configuration)),
-              "idle_cash_days": idle_cash_days(steps, parent_seat, split)}
+              "idle_cash_days": idle_cash_days(steps, parent_seat, split),
+              "chassis_idle_cash_days": idle_cash_days(steps, 1 - parent_seat, split)}
     return record
 
 
@@ -229,6 +230,11 @@ def summarise(records):
         "per_cluster": per_cluster,
         "idle_cash_days_parent": sorted({day for record in records
                                          for day in record["idle_cash_days"]["days"]}),
+        "idle_cash_days_chassis": sorted({day for record in records
+                                          for day in record["chassis_idle_cash_days"]["days"]}),
+        "clusters_with_chassis_idle_day": sorted(
+            seed for seed, group in clusters.items()
+            if any(record["chassis_idle_cash_days"]["days"] for record in group)),
         "idle_cash_definition_parent": records[0]["idle_cash_days"]["definition"] if records else None,
         "wheat_funding_line_units_per_game": WHEAT_FUNDING_LINE_UNITS,
         "fert_report_line_units_per_game": FERTILIZER_REPORT_LINE_UNITS,

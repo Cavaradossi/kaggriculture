@@ -1,0 +1,105 @@
+{
+ "card_id": "CARD-CHASSIS-SLACK-CENSUS-20260923",
+ "classification_version": 1,
+ "status": "DECIDED_SLACK_FOUND_BELOW_FUNDING_LINE",
+ "registered_at_utc": "2026-09-22T21:52:00Z",
+ "lane_anchor": "planning",
+ "branch": "exp/win/chassis-slack-census",
+ "worktree": "D:/project/Kaggriculture.chassis-slack-census",
+ "class": "DIAGNOSTIC",
+ "submission_capable": false,
+ "distance_to_upload": "two cards away and not ordered by this one: this card only measures whether a mechanism exists on a strong parent, and a pass would still need a separate PRODUCTION_CANDIDATE build card plus the EVAL-01 closed-loop gate before any upload question arises",
+ "classification_applies_to": "The six assembly fields below describe the candidate this card exists to price, not an artifact this card delivers. This card delivers a measurement report and changes no online code.",
+ "method_family": "HEURISTIC",
+ "decision_scope": "MACRO_ACTION",
+ "deployment_form": "COMPILED_RULES",
+ "base_policy": "no change to the shipped entry; the shipped entry is the production control and the registered pipe18 bytes are the object of study",
+ "unique_change": "none. This card adds no behavior to any package; it adds one census reading of an existing package",
+ "fallback": "online code untouched, so no online fallback is involved. If the identity gates fail the card stops as TOOLING and is not allowed to make any mechanism claim, positive or negative",
+ "question": "Does the strongest package we could actually place in a slot leave purchasable inputs short while cash sits idle, the way our own shipped entry does - or is the absence of an idle-capital-to-production channel a property of this engine's economics rather than of our tape?",
+ "why_this_is_the_next_question": "Every closed channel in the portfolio (cards 20 to 43, and the joint-posture build) was priced on our own 0909-lineage tape. Card CARD-IDLE-FEED-CAPACITY-CENSUS-20260921 measured that our entry has no scarce input to buy and sits on idle cash from day 12, and read that as a property of our schedule. That reading cannot distinguish 'our tape is starved' from 'nobody in this engine converts idle cash into production', and the distinction decides whether the remaining operator option - fund a multi-day executor and content build on the strong parent - has any named mechanism behind it or none.",
+ "problem_map_contracts": [
+  "ECON-01 资本与生产承诺: whether committed capital can be converted into production at all",
+  "MARKET-01 共享市场库存与出售: the pickup-short counters are shared-market supply observations",
+  "MECH-01 引擎语义与状态转移: FEED consumes one carried wheat per animal per day, unfed two day refreshes escapes",
+  "EVAL-01 实验与外部有效性: this is an observation over recorded games, not a paired counterfactual, and may not be read as value"
+ ],
+ "frozen_inputs": {
+  "production_control": {
+   "path": "main.py",
+   "sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+   "identity_check": "the shipped package sidecar actions.json must be beside it; an entry without that sidecar is the legacy planner and is refused by tools/tools/idle_feed_census consumers"
+  },
+  "object_of_study": {
+   "path": "tests/fixtures/opponents/oss-pipe18/main.py",
+   "sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+   "provenance": "transplanted from commit a5b65d0 on exp/win/tile-dispatch-value, where it was added with a double-hash shelf row. It equals the main.py member of dist/oss-refresh-20260922/pipe18.tar.gz, whose package and canonical hashes are recorded in replay_catalog/submission_artifacts.json as ART-OSS-PIPE18-20260922, the submission currently holding one of the two scored slots. NOTICE.md is transplanted with it.",
+   "license_caveat": "captured open-source bytes with an upstream notice, used only as a measurement object. It is not a self-developed artifact and nothing here proposes it as an upload candidate."
+  },
+  "known_answer_control_opponent": {
+   "path": "tests/fixtures/opponents/king-buy30-sell25",
+   "purpose": "reproduce the published reading of card 38 before trusting any new number"
+  },
+  "engine": "kaggle_environments 1.32.7, pin source sha256 bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"
+ },
+ "instrument": {
+  "tool": "tools/idle_feed_census.py",
+  "why_no_new_instrument": "card 38 shipped this census with twelve contract tests that pin each counter's classification, and play_arm records both seats, so the strong chassis is already measured in a run whose subject is our entry. Writing a second instrument would risk two answers to one question.",
+  "reuse_caveat": "the idle-cash day counter is recorded for the parent seat only, so any idle-capital claim about the chassis must be re-derived from the recorded per-day cash of the chassis seat, and the tool needs that one addition before the claim is allowed. That addition is the only code this card may write, and it lands before any seed is spent."
+ },
+ "candidate_generation": "the episodes themselves: every recorded day of both seats, split into the agent's own market pickup attempts and its FEED attempts, because only a purchase that was attempted and found short can be an order that a rule could have placed earlier",
+ "scoring_or_priority": "slack exists on a day only if three counters agree: that day's minimum cash is above 5,000, that day's market spend is below 500, and either a WHEAT or FERTILIZER pickup attempt found the shed short or a FEED landed on a unit carrying no wheat",
+ "trigger_condition": "the follow-up build card is fundable only if the strong chassis shows at least one qualifying cluster-day with a non-zero blocked unit count, since a blocked unit is the one quantity that converts directly into a purchasable input",
+ "applicability_domain": "the registered pipe18 main.py bytes on pinned kaggle_environments 1.32.7 against the shipped entry, and the shipped entry against king-buy30-sell25 as the known-answer control",
+ "safety_condition": "fixture bytes must equal the hash the artifact registry records for the package that holds a scored slot; both seats must reach DONE; the recorded-coin identity must close to zero for both seats; the control must reproduce the reading card CARD-IDLE-FEED-CAPACITY-CENSUS-20260921 published",
+ "fallback_rule": "any safety condition failing stops the card as TOOLING with no mechanism reading in either direction",
+ "data_splits": {
+  "seed_band": "2100000-2100099",
+  "band_walk": "tools/mission_chain_seed_walk.py 2100000 2100099 reports band_clean true over 1874 files, captured 2026-09-22T21:51Z",
+  "used": "2100000-2100007 for the control and the census; 2100008 onward stay untouched",
+  "holdout": "not opened, not read, not registered here",
+  "cluster_definition": "one seed is one cluster; both seats of that seed are one observation and never two"
+ },
+ "metrics": [
+  "blocked pickup units per season (wheat, fertilizer) that were affordable at the market price on that step",
+  "FEED attempts landing on a unit with no carried wheat",
+  "animals lost to two missed day refreshes",
+  "qualifying idle-cash days as defined above",
+  "terminal cash of both seats, reported as a diagnostic margin only"
+ ],
+ "gates": {
+  "G0_identity_and_control": "both entry hashes match; a card-38 control run (shipped entry vs king-buy30-sell25, 4 clusters both seats) reproduces its published counter signs; every seat reaches DONE; the recorded-coin identity closes to zero on every seat. Zero of this is allowed to be inferred: a failure here ends the card as TOOLING.",
+  "G1_census": "8 fresh clusters, both seats, shipped entry versus the pipe18 bytes: report the chassis-side counters with the per-season values, not just means, because a mechanism that exists in one world out of eight is a different finding from one that exists in none"
+ },
+ "pass_rule_registered": "SLACK_FOUND requires at least two of eight clusters where the chassis has a qualifying idle-cash day and a non-zero blocked pickup or blocked feed count in the same season. Anything weaker is reported as SLACK_NOT_FOUND_ON_THIS_SAMPLE, which closes the mechanism only for this parent and this band and says so.",
+ "budget": {
+  "games_ceiling": 48,
+  "planned": "8 control games + 16 census games = 24, plus 4 games of headroom for a re-run after any tool fix",
+  "measured_cost": "pinned engine 4.7 s a game, so the whole card is under two core-minutes"
+ },
+ "stop_conditions": [
+  "0. any G0 identity or control failure: stop as TOOLING, no mechanism reading either way",
+  "1. a crash or illegal step in any census game: stop, fix in place, re-run that arm, record the fix",
+  "2. ceiling reached before G1 completes: report the partial census with the number of clusters read and do not apply the pass rule to a partial sample"
+ ],
+ "deliverables": [
+  "src/agent/experiments/results/chassis_slack_census_20260923/census.json with per-season counters",
+  "src/agent/experiments/results/chassis_slack_census_20260923/control.json with the reproduced card-38 reading",
+  "src/agent/experiments/results/chassis_slack_census_20260923/decision.json naming which gate decided and what it does and does not close",
+  "a RESEARCH.md entry for this card and, only if a mechanism is found, one sentence in MODELING.md about the engine-economics reading"
+ ],
+ "not_authorized_by_this_card": [
+  "no candidate package, no online code change, no upload, no slot action, no promotion claim",
+  "no closure of any other method family, and no claim that pipe18 is or is not a better parent than our entry: this card measures purchasable-input slack, nothing else"
+ ],
+ "amendments": [
+  {
+   "id": "A1",
+   "recorded_at_utc": "2026-09-22T22:03:00Z",
+   "what_changed": "the control ran on card 38's own band 1651000-1651007 against the tracked V53 fixture rather than on 2100000-2100007 against king-buy30-sell25, and the census band moved to 2100000-2100007",
+   "why": "a known-answer control is only a control on the inputs that produced the answer. The registered thresholds, gates, pass rule and cluster counts were not touched, and the census band is still fresh and walked",
+   "effect_on_readings": "none on the decision: the control reproduced every published parent counter to the coin, which is what the gate asked for"
+  }
+ ],
+ "seed_registry_note": "band 2100000-2100007 is consumed by this card; 2100008-2100099 remains untouched and the 1651000 band is reused only for the reproduction"
+}
