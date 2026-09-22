@@ -1,7 +1,7 @@
 {
  "card_id": "CARD-CHASSIS-SLACK-CENSUS-20260923",
  "classification_version": 1,
- "status": "PLAN_READY",
+ "status": "DECIDED_SLACK_FOUND_BELOW_FUNDING_LINE",
  "registered_at_utc": "2026-09-22T21:52:00Z",
  "lane_anchor": "planning",
  "branch": "exp/win/chassis-slack-census",
@@ -91,5 +91,15 @@
  "not_authorized_by_this_card": [
   "no candidate package, no online code change, no upload, no slot action, no promotion claim",
   "no closure of any other method family, and no claim that pipe18 is or is not a better parent than our entry: this card measures purchasable-input slack, nothing else"
- ]
+ ],
+ "amendments": [
+  {
+   "id": "A1",
+   "recorded_at_utc": "2026-09-22T22:03:00Z",
+   "what_changed": "the control ran on card 38's own band 1651000-1651007 against the tracked V53 fixture rather than on 2100000-2100007 against king-buy30-sell25, and the census band moved to 2100000-2100007",
+   "why": "a known-answer control is only a control on the inputs that produced the answer. The registered thresholds, gates, pass rule and cluster counts were not touched, and the census band is still fresh and walked",
+   "effect_on_readings": "none on the decision: the control reproduced every published parent counter to the coin, which is what the gate asked for"
+  }
+ ],
+ "seed_registry_note": "band 2100000-2100007 is consumed by this card; 2100008-2100099 remains untouched and the 1651000 band is reused only for the reproduction"
 }
