@@ -1,0 +1,705 @@
+{
+ "schema_version": 1,
+ "owner": "the research-state maintainer; same carrier as replay_catalog/references/",
+ "responsibility": "declares which tracked reference files are external evidence and whether each may be cited",
+ "update_trigger": "every commit that adds, replaces or repairs a file under replay_catalog/references/",
+ "retire_when": "every row is citable and the external classifier covers the whole directory, or the catalog moves to per-file provenance headers",
+ "rule": "citable=true requires captured_at + source + kind in the file itself; the gate re-reads the bytes rather than trusting this row",
+ "evidence": [
+  {
+   "path": "replay_catalog/references/frozen-pool.json",
+   "citable": false,
+   "missing_fields": [
+    "captured_at",
+    "source"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/insight-forum-2026-09-21.json",
+   "citable": true,
+   "captured_at": "2026-09-21T01:45:17.612952+00:00",
+   "kind": "forum_insight_synthesis"
+  },
+  {
+   "path": "replay_catalog/references/insight-oss-2026-09-21.json",
+   "citable": true,
+   "captured_at": "2026-09-21T02:01:13.801504+00:00",
+   "kind": "oss_static_method_harvest"
+  },
+  {
+   "path": "replay_catalog/references/insight-own-replays-2026-09-21.json",
+   "citable": true,
+   "captured_at": "2026-09-21T02:00:23.740835+00:00",
+   "kind": "own_replay_insight_observation"
+  },
+  {
+   "path": "replay_catalog/references/insight-route-feasibility-2026-09-21.json",
+   "citable": true,
+   "captured_at": "2026-09-21T03:06:57.587661+00:00",
+   "kind": "static_route_feasibility_synthesis"
+  },
+  {
+   "path": "replay_catalog/references/insight-top-replays-2026-09-21.json",
+   "citable": true,
+   "captured_at": "2026-09-21T01:51:55.453948+00:00",
+   "kind": "audited_top_replay_comparison"
+  },
+  {
+   "path": "replay_catalog/references/leaderboard-2026-09-02.json",
+   "citable": true,
+   "captured_at": "2026-09-02T02:59:00+00:00",
+   "kind": "public_leaderboard_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/leaderboard-2026-09-12.json",
+   "citable": true,
+   "captured_at": "2026-09-12T13:57:40.464056+00:00",
+   "kind": "public_leaderboard_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/leaderboard-2026-09-15-current-page.json",
+   "citable": true,
+   "captured_at": "2026-09-15T08:00:33.745356+00:00",
+   "kind": "leaderboard_page_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/leaderboard-2026-09-17.json",
+   "citable": true,
+   "captured_at": "2026-09-17T05:16:44.236388+00:00",
+   "kind": "public_leaderboard_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/leaderboard-2026-09-19.json",
+   "citable": true,
+   "captured_at": "2026-09-19T04:03:09.745393+00:00",
+   "kind": "public_leaderboard_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/leaderboard-2026-09-21T0437Z.json",
+   "citable": true,
+   "captured_at": "2026-09-21T04:37:12+00:00",
+   "kind": "public_leaderboard_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/leaderboard-view-2026-09-19T0557Z-ours-and-top.json",
+   "citable": true,
+   "captured_at": "2026-09-19T05:57:26.827059+00:00",
+   "kind": "derived_diagnostic"
+  },
+  {
+   "path": "replay_catalog/references/leaders-20260921-sync.json",
+   "citable": false,
+   "missing_fields": [
+    "source"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/onlyfarms-56176853-bounded-2026-09-13.json",
+   "citable": true,
+   "captured_at": "2026-09-13T04:57:24.719863+00:00",
+   "kind": "own_submission_bounded_sample"
+  },
+  {
+   "path": "replay_catalog/references/onlyfarms-56176853-historical-hoowoo-2026-09-12.json",
+   "citable": true,
+   "captured_at": "2026-09-12T13:03:33.625737+00:00",
+   "kind": "own_submission_historical_window"
+  },
+  {
+   "path": "replay_catalog/references/onlyfarms-56176853-historical-hoowoo-selfplay-2026-09-12.json",
+   "citable": true,
+   "captured_at": "2026-09-12T13:03:33.625737+00:00",
+   "kind": "own_submission_historical_window"
+  },
+  {
+   "path": "replay_catalog/references/onlyfarms-56176853-historical-onlyfarms-2026-09-12.json",
+   "citable": true,
+   "captured_at": "2026-09-12T13:03:33.625737+00:00",
+   "kind": "own_submission_historical_window"
+  },
+  {
+   "path": "replay_catalog/references/onlyfarms-56178485-bounded-2026-09-13.json",
+   "citable": true,
+   "captured_at": "2026-09-13T04:56:21.908976+00:00",
+   "kind": "own_submission_bounded_sample"
+  },
+  {
+   "path": "replay_catalog/references/onlyfarms-56178485-historical-hoowoo-selfplay-2026-09-12.json",
+   "citable": true,
+   "captured_at": "2026-09-12T13:03:33.625737+00:00",
+   "kind": "own_submission_historical_window"
+  },
+  {
+   "path": "replay_catalog/references/onlyfarms-56178485-historical-onlyfarms-2026-09-12.json",
+   "citable": true,
+   "captured_at": "2026-09-12T13:03:33.625737+00:00",
+   "kind": "own_submission_historical_window"
+  },
+  {
+   "path": "replay_catalog/references/onlyfarms-submission-closeout-2026-09-14.json",
+   "citable": true,
+   "captured_at": "2026-09-14T11:08:53.897647+00:00",
+   "kind": "own_submission_closeout_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/onlyfarms-submission-episodes-2026-09-15-public-refresh.json",
+   "citable": true,
+   "captured_at": "2026-09-15T07:11:20.766972+00:00",
+   "kind": "submission_episode_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/onlyfarms-submission-episodes-2026-09-15-v43-followup.json",
+   "citable": true,
+   "captured_at": "2026-09-15T07:28:25.659098+00:00",
+   "kind": "submission_episode_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/onlyfarms-submission-episodes-2026-09-15-v44.json",
+   "citable": true,
+   "captured_at": "2026-09-15T16:16:03.528861+00:00",
+   "kind": "submission_episode_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/oss-behaviour-dedupe-2026-09-21.json",
+   "citable": true,
+   "captured_at": "2026-09-21T16:18:58.640271+00:00",
+   "kind": "behavioural de-duplication of reproduced open-source agents"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-13.json",
+   "citable": true,
+   "captured_at": "2026-09-13T04:59:19.799515+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-14-late.json",
+   "citable": true,
+   "captured_at": "2026-09-14T09:00:41.034614+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-14-v5.json",
+   "citable": true,
+   "captured_at": "2026-09-14T11:42:56.822083+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-14.json",
+   "citable": true,
+   "captured_at": "2026-09-14T03:20:47.902772+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-15-late.json",
+   "citable": true,
+   "captured_at": "2026-09-15T14:17:15.309147+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-15-latest.json",
+   "citable": true,
+   "captured_at": "2026-09-15T15:38:24.714683+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-15-public-refresh-victory.json",
+   "citable": true,
+   "captured_at": "2026-09-15T07:15:59.369750+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-15-search.json",
+   "citable": true,
+   "captured_at": "2026-09-15T03:38:24.185067+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-15-v43.json",
+   "citable": true,
+   "captured_at": "2026-09-15T04:59:07.436068+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-15-v44.json",
+   "citable": true,
+   "captured_at": "2026-09-15T15:42:20.185405+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-16-late.json",
+   "citable": true,
+   "captured_at": "2026-09-16T14:12:37.8106750Z",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-16-v45.json",
+   "citable": true,
+   "captured_at": "2026-09-16T01:12:01.625395+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-17.json",
+   "citable": true,
+   "captured_at": "2026-09-17T00:07:38.266669+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-18-latest.json",
+   "citable": true,
+   "captured_at": "2026-09-18T00:00:00+08:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-18-method-rescan.json",
+   "citable": true,
+   "captured_at": "2026-09-18T17:45:00+08:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-18.json",
+   "citable": true,
+   "captured_at": "2026-09-18T00:00:00+08:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-captures-2026-09-20-latest.json",
+   "citable": true,
+   "captured_at": "2026-09-20T03:37:48.659768+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/oss-families.json",
+   "citable": true,
+   "captured_at": "2026-09-14T09:00:41.034614+00:00",
+   "kind": "oss_family_fingerprint"
+  },
+  {
+   "path": "replay_catalog/references/oss-ingest-probe-2026-09-14.json",
+   "citable": true,
+   "captured_at": "2026-09-14T03:27:07.558000+00:00",
+   "kind": "oss_ingest_identity_probe"
+  },
+  {
+   "path": "replay_catalog/references/oss-kernel-list-2026-09-15-search.json",
+   "citable": true,
+   "captured_at": "2026-09-15T03:37:03.623175+00:00",
+   "kind": "oss_kernel_list"
+  },
+  {
+   "path": "replay_catalog/references/oss-ladder-2026-09-21.json",
+   "citable": true,
+   "captured_at": "2026-09-21T16:30:11.831888+00:00",
+   "kind": "pairwise strength ladder over reproduced agents"
+  },
+  {
+   "path": "replay_catalog/references/oss-lineage-dag.json",
+   "citable": true,
+   "captured_at": "2026-09-22T13:53:02.029203+00:00",
+   "kind": "oss_lineage_dag"
+  },
+  {
+   "path": "replay_catalog/references/oss-mechanism-inventory.json",
+   "citable": true,
+   "captured_at": "2026-09-19T01:07:14.877000+00:00",
+   "kind": "oss_mechanism_inventory"
+  },
+  {
+   "path": "replay_catalog/references/oss-refresh-2026-09-22.json",
+   "citable": true,
+   "captured_at": "2026-09-21T22:56:17.8077747Z",
+   "kind": "oss_refresh_and_upload_observation"
+  },
+  {
+   "path": "replay_catalog/references/oss-reproduction-2026-09-21.json",
+   "citable": true,
+   "captured_at": "2026-09-21T12:22:44.456856+00:00",
+   "kind": "offline open-source reproduction ledger"
+  },
+  {
+   "path": "replay_catalog/references/own-submission-state-2026-09-16T1400Z.json",
+   "citable": true,
+   "captured_at": "2026-09-16T14:00:05.5535671+00:00",
+   "kind": "own_submission_state_observation"
+  },
+  {
+   "path": "replay_catalog/references/stable-top50-hq-2026-09-18.json",
+   "citable": false,
+   "missing_fields": [
+    "captured_at",
+    "source"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/stable-top50-hq-analysis-input-2026-09-18.json",
+   "citable": true,
+   "captured_at": "2026-09-18T19:09:33.846221+08:00",
+   "kind": "stable_top50_hq_selected_analysis_input"
+  },
+  {
+   "path": "replay_catalog/references/stable-top50-hq-branch-profile-2026-09-18.json",
+   "citable": false,
+   "missing_fields": [
+    "source",
+    "kind"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/stable-top50-hq-cohort-2026-09-18.json",
+   "citable": false,
+   "missing_fields": [
+    "captured_at",
+    "source"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/stable-top50-hq-phase-profile-2026-09-18.json",
+   "citable": false,
+   "missing_fields": [
+    "source",
+    "kind"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/stable-top50-hq-selection-2026-09-18.json",
+   "citable": true,
+   "captured_at": "2026-09-18T11:09:33.846221+00:00",
+   "kind": "top_tier_loss_sample"
+  },
+  {
+   "path": "replay_catalog/references/submission-56277621-episode-snapshot-2026-09-16T1145Z.json",
+   "citable": true,
+   "captured_at": "2026-09-16T11:46:09.299720+00:00",
+   "kind": "submission_episode_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0112Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T01:12:16.1088270Z",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0229Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T02:29:45.328586+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0252Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T02:52:49.399308+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0256Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T02:56:48.248086+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0314Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T03:14:23.873477+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0319Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T03:19:28.835508+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0323Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T03:23:54.313732+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0328Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T03:28:32.872150+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0332Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T03:32:54.908119+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0338Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T03:38:19.511806+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0343Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T03:43:56.141415+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0349Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T03:49:24.942936+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0355Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T03:55:07.777362+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0401Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T04:01:31.047551+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0407Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T04:07:11.497690+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0413Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T04:13:05.129745+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0419Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T04:19:49.232369+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/submissions-2026-09-17T0503Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T05:03:18.897539+00:00",
+   "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/top-live-2026-08-13.json",
+   "citable": false,
+   "missing_fields": [
+    "source"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top-live-2026-09-02.json",
+   "citable": false,
+   "missing_fields": [
+    "source"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top-live-2026-09-12.json",
+   "citable": true,
+   "captured_at": "2026-09-12T13:57:40.464056+00:00",
+   "kind": "dynamic_top_reference"
+  },
+  {
+   "path": "replay_catalog/references/top-live-2026-09-17.json",
+   "citable": false,
+   "missing_fields": [
+    "source"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top-live-branches.json",
+   "citable": false,
+   "missing_fields": [
+    "source",
+    "kind"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top-live-losses-2026-09-12.json",
+   "citable": true,
+   "captured_at": "2026-09-12T14:08:35.055607+00:00",
+   "kind": "top_tier_loss_sample"
+  },
+  {
+   "path": "replay_catalog/references/top-live-losses.json",
+   "citable": true,
+   "captured_at": "2026-09-12T14:08:35.055607+00:00",
+   "kind": "top_tier_loss_sample"
+  },
+  {
+   "path": "replay_catalog/references/top-live-phase-profile-2026-09-17.json",
+   "citable": false,
+   "missing_fields": [
+    "source",
+    "kind"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top-live-phase-profile-2026-09-17T0600Z.json",
+   "citable": false,
+   "missing_fields": [
+    "source",
+    "kind"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top-live-phase-profile.json",
+   "citable": false,
+   "missing_fields": [
+    "source",
+    "kind"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top-live-refresh-2026-09-17T0600Z.json",
+   "citable": false,
+   "missing_fields": [
+    "source"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top-live.json",
+   "citable": false,
+   "missing_fields": [
+    "source"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top-loss-sample-2026-09-16.json",
+   "citable": true,
+   "captured_at": "2026-09-16T01:53:38.341465+00:00",
+   "kind": "top_tier_loss_sample"
+  },
+  {
+   "path": "replay_catalog/references/top-manual.json",
+   "citable": false,
+   "missing_fields": [
+    "captured_at",
+    "source"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top-submission-ledger-2026-09-19.json",
+   "citable": true,
+   "captured_at": "2026-09-19T11:23:00.039314+00:00",
+   "kind": "top_submission_ledger"
+  },
+  {
+   "path": "replay_catalog/references/top-tape-census-2026-09-08.json",
+   "citable": true,
+   "captured_at": "2026-09-08T23:14:26.088199+00:00",
+   "kind": "public_tape_census"
+  },
+  {
+   "path": "replay_catalog/references/top-tier-diagnostics-001.json",
+   "citable": false,
+   "missing_fields": [
+    "source",
+    "kind"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top-tier-pressure-coverage-001.json",
+   "citable": false,
+   "missing_fields": [
+    "captured_at",
+    "source",
+    "kind"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top1-cap2-vs-55471421-seedcluster.json",
+   "citable": false,
+   "missing_fields": [
+    "captured_at",
+    "source",
+    "kind"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top1-joint-vs-55471421-seedcluster.json",
+   "citable": false,
+   "missing_fields": [
+    "captured_at",
+    "source",
+    "kind"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top1-live-phase-profile.json",
+   "citable": false,
+   "missing_fields": [
+    "source",
+    "kind"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/top1-live.json",
+   "citable": false,
+   "missing_fields": [
+    "source"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/v46-pipe7-episode-snapshot-2026-09-17T0503Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T05:03:43.236316+00:00",
+   "kind": "submission_episode_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/v46-pipe7-episode-snapshot-2026-09-17T0535Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T05:35:17.513231+00:00",
+   "kind": "submission_episode_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/v46-pipe7-episode-snapshot-2026-09-17T0556Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T05:56:29.667035+00:00",
+   "kind": "submission_episode_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/v46-recent5-phase-profile-2026-09-17T0608Z.json",
+   "citable": false,
+   "missing_fields": [
+    "source",
+    "kind"
+   ],
+   "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/v46-recent5-phase-selection-2026-09-17T0608Z.json",
+   "citable": true,
+   "captured_at": "2026-09-17T06:08:00+00:00",
+   "kind": "derived_phase_profile_selection"
+  },
+  {
+   "path": "replay_catalog/references/v53-weedlag-replay-diagnostic-20260921.json",
+   "citable": true,
+   "captured_at": "2026-09-21T01:54:34.923571+00:00",
+   "kind": "v53_weedlag_static_replay_diagnostic"
+  }
+ ]
+}
