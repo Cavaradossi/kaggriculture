@@ -51,9 +51,6 @@ from tools import atomic_policy, atomic_policy_trainer as trainer  # noqa: E402
 
 CARD = "CARD-CLONE-PLAN-IDENTITY-20260922"
 LAST_STEP = atomic_policy.LAST_STEP
-ARM_NAMES = ("positive_control_slot_label", "positive_control_mixing", "memorise_subset",
-             "longer_and_hotter", "wider_with_mixing", "step_one_hot", "step_one_hot_trunk64",
-             "addressable_mixing_trunk64")
 SUBSET_ROWS = 512
 PROBE_EPOCHS = 600
 PROBE_LEARNING_RATE = 1e-3
@@ -64,8 +61,11 @@ REGISTERED = {"epochs": trainer.EPOCHS, "batch": trainer.BATCH,
               "scoring_band_unit_action": 0.3054, "table_ceiling_scoring_band": 0.9997}
 
 
-def batch_of(rows, device, step_one_hot):
+def batch_of(rows, device, step_bins):
     """The trainer's own tensors, optionally with a one-hot step address appended.
+
+    `step_bins` is the number of steps sharing one cell: 1 is the step itself, 86 gives a
+    roughly eight-step address inside the shipped parameter cap.
 
     Reusing trainer.tensors is deliberate: it is the path that masks a worker slot the shipped
     decoder would never read, and my first version of this probe rebuilt the labels by hand,
@@ -75,10 +75,11 @@ def batch_of(rows, device, step_one_hot):
     import torch
 
     batch = trainer.tensors(rows, device)
-    if step_one_hot:
-        address = torch.zeros(len(rows), LAST_STEP, dtype=torch.float32, device=device)
+    if step_bins:
+        cells = -(-LAST_STEP // step_bins)
+        address = torch.zeros(len(rows), cells, dtype=torch.float32, device=device)
         for position, row in enumerate(rows):
-            address[position, min(LAST_STEP - 1, int(row["step"]))] = 1.0
+            address[position, min(cells - 1, int(row["step"]) // step_bins)] = 1.0
         batch["features"] = torch.cat([batch["features"], address], dim=1)
     return batch
 
@@ -141,33 +142,51 @@ def relabel_slot_index(rows):
     return copied
 
 
-# One row per arm: (use the step one-hot, mix the slot features non-linearly, trunk width,
-# use the synthetic slot-index label, keep only the first SUBSET_ROWS rows).
+# One dict per arm. `step_bins` adds a one-hot of the step divided by that many steps, which is the
+# cheap way to give a small network an integer address: 8 bins costs trunk*8 parameters.
 ARM_SETTINGS = {
-    "positive_control_slot_label": (False, False, atomic_policy.TRUNK, True, True),
-    "positive_control_mixing": (False, True, 32, True, True),
-    "memorise_subset": (False, False, atomic_policy.TRUNK, False, True),
-    "longer_and_hotter": (False, False, atomic_policy.TRUNK, False, False),
-    "wider_with_mixing": (False, True, 32, False, False),
-    "step_one_hot": (True, False, atomic_policy.TRUNK, False, False),
-    "step_one_hot_trunk64": (True, False, 64, False, False),
-    "addressable_mixing_trunk64": (True, True, 64, False, False),
+    "positive_control_slot_label": {"synthetic_label": True, "subset": True},
+    "positive_control_mixing": {"synthetic_label": True, "subset": True, "mix_slots": True,
+                                "trunk": 32},
+    "positive_control_budget": {"synthetic_label": True, "subset": True, "mix_slots": True,
+                                "trunk": 8, "step_bins": 86},
+    "memorise_subset": {"subset": True},
+    "longer_and_hotter": {},
+    "wider_with_mixing": {"mix_slots": True, "trunk": 32},
+    "step_one_hot": {"step_bins": 1},
+    "step_one_hot_trunk64": {"step_bins": 1, "trunk": 64},
+    "addressable_mixing_trunk64": {"step_bins": 1, "mix_slots": True, "trunk": 64},
+    "budget_mixing_bins": {"mix_slots": True, "trunk": 8, "step_bins": 86},
+    "budget_mixing_nobins": {"mix_slots": True, "trunk": 8},
+    "budget_nobinning_bins": {"trunk": 8, "step_bins": 86},
+    "budget_nobinning_nobins": {"trunk": 8},
 }
+# Arms whose parameter count must stay inside the shipped cap; the run refuses if it does not.
+CAPPED_ARMS = tuple(name for name in ARM_SETTINGS if name.startswith("budget_"))
+
+ARM_NAMES = tuple(ARM_SETTINGS)
 
 
 def run_arm(arm, train_rows, scoring_rows, device):
     import torch
 
-    step_one_hot, mix_slots, trunk, control, subset = ARM_SETTINGS[arm]
-    global_width = atomic_policy.GLOBAL_WIDTH + (LAST_STEP if step_one_hot else 0)
-    rows = train_rows[:SUBSET_ROWS] if subset else train_rows
-    if control:
+    settings = {"mix_slots": False, "trunk": atomic_policy.TRUNK, "step_bins": None,
+                "synthetic_label": False, "subset": False}
+    settings.update(ARM_SETTINGS[arm])
+    step_bins = settings["step_bins"]
+    global_width = atomic_policy.GLOBAL_WIDTH + (
+        (-(-LAST_STEP // step_bins)) if step_bins else 0)
+    rows = train_rows[:SUBSET_ROWS] if settings["subset"] else train_rows
+    if settings["synthetic_label"]:
         rows = relabel_slot_index(rows)
         scoring_rows = relabel_slot_index(scoring_rows)
-    train = batch_of(rows, device, step_one_hot)
-    validation = batch_of(scoring_rows, device, step_one_hot)
-    model = build_probe(global_width, trunk, mix_slots).to(device)
+    train = batch_of(rows, device, step_bins)
+    validation = batch_of(scoring_rows, device, step_bins)
+    model = build_probe(global_width, settings["trunk"], settings["mix_slots"]).to(device)
     parameters = sum(p.numel() for p in model.parameters())
+    if arm in CAPPED_ARMS and parameters > atomic_policy.PARAMETER_CAP:
+        raise SystemExit("arm %s is a budget test but costs %d parameters over a cap of %d" % (
+            arm, parameters, atomic_policy.PARAMETER_CAP))
     optimizer = torch.optim.AdamW(model.parameters(), lr=PROBE_LEARNING_RATE,
                                   weight_decay=trainer.WEIGHT_DECAY)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=PROBE_EPOCHS)
@@ -187,11 +206,13 @@ def run_arm(arm, train_rows, scoring_rows, device):
     with torch.no_grad():
         fitted = trainer.agreement(model, train)
         scored = trainer.agreement(model, validation)
-    return {"arm": arm, "settings": {"step_one_hot": step_one_hot, "mix_slots": mix_slots,
-                                     "trunk": trunk, "synthetic_label": control,
-                                     "subset_rows": SUBSET_ROWS if subset else len(train_rows)},
+    return {"arm": arm, "settings": dict(settings, step_bins=step_bins,
+                                         global_width=global_width,
+                                         subset_rows=SUBSET_ROWS if settings["subset"] else
+                                         len(train_rows)),
             "parameters": parameters,
             "over_registered_parameter_cap": parameters > atomic_policy.PARAMETER_CAP,
+            "in_shipped_parameter_cap": parameters <= atomic_policy.PARAMETER_CAP,
             "rows_trained_on": len(rows), "epochs": PROBE_EPOCHS,
             "learning_rate": PROBE_LEARNING_RATE, "seconds": round(time.time() - started, 1),
             "fitting_band_unit_action": round(fitted["heads"]["unit_verb"]["correct"]
@@ -207,7 +228,7 @@ def verdict_of(arms):
     read = {item["arm"]: item for item in arms}
     memorised = read.get("positive_control_slot_label", {}).get("fitting_band_unit_action")
     longer = read.get("longer_and_hotter", {}).get("fitting_band_unit_action")
-    addressed = read.get("step_one_hot", {})
+    addressed = read.get("addressable_mixing_trunk64", {})
     if memorised is None:
         return "INCOMPLETE_positive_control_not_run"
     if memorised < 0.95:

@@ -1,0 +1,72 @@
+{
+ "schema_version": 1,
+ "kind": "atomic_clone_craft_probe",
+ "card": "CARD-CLONE-PLAN-IDENTITY-20260922",
+ "class": "UNREGISTERED_PROBE_opens_closes_and_moves_no_gate",
+ "captured_at": "2026-09-22T06:04:45Z",
+ "source": "python tools/atomic_clone_craft_probe.py --device cuda",
+ "registered_reference": {
+  "epochs": 120,
+  "batch": 1024,
+  "learning_rate": 0.0003,
+  "trunk": 10,
+  "parameters": 4094,
+  "fitting_band_unit_action": 0.306,
+  "scoring_band_unit_action": 0.3054,
+  "table_ceiling_scoring_band": 0.9997
+ },
+ "rules": {
+  "R1": "positive_control_slot_label below 0.95 voids the expression claim (first draft said memorise_subset, which conflates addressing with plumbing)",
+  "R2": "longer_and_hotter at or below 0.40 with R1 clear means craft is not the binding constraint at the registered architecture",
+  "R3": "step_one_hot at or above 0.90 on both bands means addressing was the missing ingredient",
+  "R4": "step_one_hot low while the table nails the same key means a label or feature defect comes first"
+ },
+ "torch": "2.14.0+cu126",
+ "arms": [
+  {
+   "arm": "budget_mixing_nobins",
+   "settings": {
+    "mix_slots": true,
+    "trunk": 8,
+    "step_bins": null,
+    "synthetic_label": false,
+    "subset": false,
+    "global_width": 79,
+    "subset_rows": 68928
+   },
+   "parameters": 3404,
+   "over_registered_parameter_cap": false,
+   "in_shipped_parameter_cap": true,
+   "rows_trained_on": 68928,
+   "epochs": 600,
+   "learning_rate": 0.001,
+   "seconds": 167.8,
+   "fitting_band_unit_action": 0.3155,
+   "scoring_band_unit_action": 0.3162,
+   "scoring_band_order_action": 0.905
+  },
+  {
+   "arm": "budget_nobinning_nobins",
+   "settings": {
+    "mix_slots": false,
+    "trunk": 8,
+    "step_bins": null,
+    "synthetic_label": false,
+    "subset": false,
+    "global_width": 79,
+    "subset_rows": 68928
+   },
+   "parameters": 3332,
+   "over_registered_parameter_cap": false,
+   "in_shipped_parameter_cap": true,
+   "rows_trained_on": 68928,
+   "epochs": 600,
+   "learning_rate": 0.001,
+   "seconds": 168.6,
+   "fitting_band_unit_action": 0.3267,
+   "scoring_band_unit_action": 0.3262,
+   "scoring_band_order_action": 0.9056
+  }
+ ],
+ "verdict": "INCOMPLETE_positive_control_not_run"
+}
