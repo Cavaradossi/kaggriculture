@@ -4,7 +4,8 @@
  "status": "G1_DONE_G2_AWAITING_SURVIVOR_SCREEN",
  "submission_capable": true,
  "distance_to_upload": "one_instrument_gate_plus_one_existence_census_then_paired_screen_if_survivors",
- "registered_at": "2026-09-23T03:10Z",
+ "registered_at": "2026-09-22T19:10Z",
+ "registered_at_local_wall_clock": "2026-09-23T03:10+08:00",
  "branch": "exp/win/sold-unit-dominance-census",
  "lane": "planning",
  "problem_ids": [
@@ -128,7 +129,8 @@
  },
  "progress": {
   "g0": {
-   "recorded_at": "2026-09-23T03:21Z",
+   "recorded_at": "2026-09-22T19:21Z",
+   "recorded_at_as_first_written": "2026-09-23T03:21Z",
    "evidence": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g0_identity.json",
    "cross_process_copy": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g0_identity_process2.json",
    "games": 12,
@@ -156,7 +158,8 @@
    "g1_open": false
   },
   "g1": {
-   "recorded_at": "2026-09-23T03:45Z",
+   "recorded_at": "2026-09-22T19:45Z",
+   "recorded_at_as_first_written": "2026-09-23T03:45Z",
    "evidence_first_cluster": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g1_census_seed2000064.json",
    "arms_registered": 10,
    "seeds_run": [
@@ -185,11 +188,29 @@
  "preregistration_amendments": [
   {
    "id": "A1",
-   "recorded_at": "2026-09-23T03:30Z",
+   "recorded_at": "2026-09-22T19:30Z",
+   "recorded_at_as_first_written": "2026-09-23T03:30Z",
    "before_any_further_outcome_was_read": true,
    "what": "G1 enumerates ten seed clusters of the registered band (2000064-2000073), not all 192 seeds the band could hold.",
    "why": "The registered G1 ceiling is 200 engine games and each arm is played as a paired episode, so 10 arms x 10 seeds x 2 games is exactly the budget. Stating the cluster count now keeps the population from being chosen after the numbers are seen.",
    "scope_effect": "Any decision naming an empty survivor set is bounded by these ten clusters and this ten-arm vocabulary; it is not a claim about the whole band or about other vocabularies."
+  },
+  {
+   "id": "A2",
+   "recorded_at": "2026-09-22T19:55Z",
+   "before_any_further_outcome_was_read": true,
+   "what": "The two registered in-slot examiner paths do not exist, so G2 runs against the examiner set below instead: king-buy30-sell25 (committed blob sha256 708a5f03b54bc6ecc5414f502b2ff0b56cdc83ac3c900448a7286d82fbb47f48) and oss-v53-opening-signature (committed blob sha256 20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e).",
+   "defect_found": "frozen_examiners named tests/fixtures/opponents/oss-pipe18 and tests/fixtures/opponents/oss-farmer-wheat. Neither directory exists in any branch of this repository. The bytes for those two packages live only in the gitignored .research/ extraction and dist/*.tar.gz of one machine, and replay_catalog/submission_artifacts.json records both as status UPLOADED_WAITING_PUBLIC with license UNVERIFIED_NO_LICENSE_CAPTURED, so no clone of this repository could have replayed G2 as registered.",
+   "second_defect": "G1 as run used tests/fixtures/opponents/king-buy30-sell25, which was not in the registered examiner set. That deviation is ratified here rather than hidden: the survivor certificate is a certificate against the king examiner, and G2 re-runs the pairing against a second, third-party examiner so the cash question is not asked of one world generator only.",
+   "why": "Chosen by two rules stated before any G2 number was read: the examiner must be tracked in Git so the gate is reproducible from a clone, and it must be byte-verifiable against a catalog row. The king is in-repo authored and is the examiner G1 already saw; oss-v53-opening-signature is the fixture whose bytes the catalog row ART-OSS-V53-OPENING-SIGNATURE-20260921 already pins as source_sha256, so the second examiner is an unrelated third-party strategy at a measured strength. Neither was selected by its effect on this candidate.",
+   "scope_effect": "G2 answers the paired-cash question against these two examiners and the parent control. It is not a measurement against the current live latest-two pair, whose bytes are not in the repository; a decision of DECIDED_DOMINANT_UNITS_NO_CASH or a positive reading must say so."
+  },
+  {
+   "id": "A3",
+   "recorded_at": "2026-09-22T19:55Z",
+   "what": "Every hand-written timestamp in this file before A2 was the machine's Beijing wall clock wearing a Z suffix. The four affected fields now carry the true UTC value plus recorded_at_as_first_written, so the ordering of events is unchanged and the mistake is visible.",
+   "why": "The card id dates from the local calendar (20260923) while the machine's UTC was still 2026-09-22, and the tools write captured_at from gmtime. The result was preregistration stamps eight hours ahead of the evidence they describe, which would read as a pre-registration written after the run. Repo rule: convert +8 for Beijing, never treat a bare clock as UTC.",
+   "scope_effect": "No measurement changes. Any later reader comparing this file with the results directory should use the captured_at fields in the JSON evidence as the clock of record."
   }
  ]
 }
