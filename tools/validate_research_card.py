@@ -118,6 +118,8 @@ def classify(path: Path, card: dict[str, Any], ready_ids: frozenset[str] = froze
     for field in CLASSIFICATION_FIELDS:
         if not present(card.get(field)):
             missing.append(field)
+    if missing and not legacy:
+        errors.append("strict card lacks classification fields: " + ", ".join(missing))
 
     families = card.get("method_family")
     if isinstance(families, str):

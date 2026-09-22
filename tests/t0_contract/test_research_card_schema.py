@@ -98,6 +98,23 @@ def test_only_the_card_the_index_names_is_gated_as_current():
                for field in ("method_family", "decision_scope"))
 
 
+def test_a_strict_card_with_no_classification_fields_is_not_valid():
+    """A certified-new card that declares none of the six fields used to print VALID.
+
+    Only `errors` decide the status, and the classification fields were collected into a separate
+    `missing` list - so a card could claim `classification_version: 1` and be named `PLAN_READY` in
+    docs/RESEARCH.md while supplying no method family, decision scope, deployment form, base policy,
+    unique change or fallback at all. That is the exact hole the classification regime exists to
+    close, and a green line from the validator would have hidden it.
+    """
+    result = classify(Path("src/agent/experiments/prereg/bare.json"),
+                      {"card": "CARD-BARE", "classification_version": 1,
+                       "decision_scope": "FULL_POLICY"})
+    assert result["status"] == "INVALID"
+    assert any("strict card lacks classification fields" in error for error in result["errors"])
+    assert "method_family" in result["missing_classification"]
+
+
 def test_ready_card_ids_pairs_readiness_with_a_card_id(tmp_path):
     doc = tmp_path / "RESEARCH.md"
     doc.write_text("# index\n\n| CARD-CURRENT-20260923 | PLAN_READY |\n\n"
