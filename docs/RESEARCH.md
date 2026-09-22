@@ -26,7 +26,7 @@
 | Git production | 根 `main.py` 仍是 shop-router-0909；默认包依赖 `actions.json`、Apache `LICENSE.txt` | `src/agent/params/strategy.json` 只控制 legacy；线上 V53 不等于根入口已更新 |
 | latest-two | pipe18 `56445007` 读 2647.4、farmer-wheat `56445003` 读 2390.7，均 COMPLETE；捕获 `2026-09-22T15:13:51Z` | 在槽分仍在漂（同一天的 12:40Z 读作 2662.0 / 2409.6），所以这是瞬时观测不是收敛值；已出槽的 V53 2306.6、V50 2292.2 不再变动 |
 | incumbent | registry `current_incumbent_artifact_id` 仍为 `null`；`anchor_submission_ids` 本轮已改指当前在槽两包 | 政策未变：没有命名 incumbent ⇒ `submission_guard` 拒绝一切 restore；anchor 是观测，不是上传指令。56426854/56426863 两包无处登记已记在 `unregistered_uploads` |
-| 冻结件可恢复性（2026-09-23 现查） | 27 行 artifact 里 23 行 `source` 指向 `dist/`，其中 **21 行既不在工作树也未提交**；版本库里只有 `dist/oss-refresh-20260922/{farmer-wheat,pipe18}.tar.gz`；没有任何行标 `restore_eligible` | `tests/t0_contract/test_artifact_recoverability.py` 逐行重算哈希并核对 `git ls-files`；本机 `dist/` 在 `.gitignore` 内，所以"文件在我盘上"不等于"新克隆能恢复"。挑哪个包当可恢复 incumbent、以及是否把它的归档提交进库，归操作者决定；在此之前任何新上传都缺少 AGENTS.md 要求的 frozen recoverable incumbent |
+| 冻结件可恢复性（2026-09-23 现查） | 27 行 artifact 里 23 行 `source` 指向 `dist/`，其中 **21 行既不在工作树也未提交**；版本库里的两件正是**当前在槽那一对**，且字节与 `package_sha256`、canonical v3 逐位相符；没有任何行标 `restore_eligible` | `tests/t0_contract/test_artifact_recoverability.py` 逐行重算哈希并核对 `git ls-files`，再用已知答案测跑 guard 判决：现在拦 restore 的只有 `artifact is not restore-eligible` 一条。⇒ 缺的是治理动作（命名 + 翻旗），不是重建；"更早的 V53/V50 也可恢复"不得再引用。由谁当 incumbent 归操作者 |
 | V53 恢复与登记 | 本机 `dist/oss-v53-opening-signature-20260921.tar.gz` 实存；canonical v3 `690e61d5...c3f5f`；registry 行与 `sub/2026-09-20-oss-v53-opening-signature-56401279` 现在都在 | 只缺"能从 fresh clone 独立重建"的冻结源码。本节此前写"尚缺 registry 行、submission tag"，`git tag -l` 与 registry 现查（2026-09-22）都推翻它 |
 | 代码/载荷血缘 | V53 正确来源 `ahmedberatozer/kaggriculture-v53-opening-signature`，kernel `135112273`；新抓取解码源码与本地及上传包内 `main.py` 相同 | 捕获 `2026-09-21T09:59:56+08:00`，SHA `20fe549d...e0a9d0e`；详见 §2.3 OSS 清单。旧索引的 `no_agent_extracted` 已过时 |
 | main 与分支 | 第23–28、32、36–38卡的证据都已在 `origin/main`；只有第39卡（`8a3b544`）和第40卡（`a6989f5`→`f9c1f76` 及其两条更正提交）未合 | 逐支 `git merge-base --is-ancestor <sha> origin/main` 核过（2026-09-22）；本节此前写"main 已有至第22卡、第23–28卡在独立分支"不成立。下表仍只索引分支证据，不把未合入工具写成 main 能力 |
@@ -274,18 +274,36 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 **这张卡没有说的**：没到现金资助线**不等于**对胜率无影响（这条正是选择器自己留下的告诫）；也没有给"不存在的库"定过价——要更多产量只剩"生成新延续"，而那条路 CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920 量到 −97,334，需要的是新机制，不是新的一行表。产物：`src/agent/experiments/results/tape_routing_coverage_20260921/coverage.json`、`substitution.json`；仪器 `tools/tape_routing_coverage_probe.py`（4 条契约测试，含"表若不再有盲点就要求重述问题"的守卫）；种子用已登记的 6296-6303，**不开新带、不作未见数据声称**。
 
 
-**没有创建研究卡。** 本次维护文档并进行静态证据综合，未运行新策略实验、读取封存 holdout、切换分支或上传。
-没有 `PLAN_READY` 的原因：待完成组合选择、当前考官冻结、最新包可恢复性与证据登记，
-以及未合入训练资产的协议复核；已有失败不自动授权下一张相邻试验。
+**没有创建研究卡。** 2026-09-23 02:5xZ 的组合复评是静态证据综合：未运行新策略实验、未读封存 holdout、未切分支、未上传。
+`STOP_AND_REPORT` 仍然成立，没有 `PLAN_READY` 的原因写在下面三条的结算里。
 
-后续可据以下问题选择一张卡，但尚未形成完整假设、划分、预算和验收合同：
+**待决问题 1（恢复链）已用现查结掉，并且推翻了我自己 02:49Z 的说法的一半**。
+`tests/t0_contract/test_artifact_recoverability.py` 逐行重算：当前在槽两件
+（`ART-OSS-PIPE18-20260922` / `ART-OSS-FARMER-WHEAT-20260922`）的归档**已在版本库里**，
+且 `package_sha256` 与磁盘字节**逐位相同**、canonical v3 也重算相符 ⇒ 它们是**新克隆可逐字节重建的**。
+另有一条已知答案测把 guard 的判决函数跑在真实行上：现在拒绝 restore 的唯一理由是
+`artifact is not restore-eligible`，把那一行的 `restore_eligible` 在内存里翻成 true 就放行。
+⇒ 缺的是一次治理动作（命名 incumbent + 翻那一面旗），不是一次重建。
+其余 21 行指向 `dist/` 的历史归档既不在树也未提交 ⇒ 只有**在槽这一对**具备可恢复性，
+"更早的 V53/V50 可恢复"这类旧说法不得再引用。命名与旗标归操作者。
 
-1. 当前上传包的源码、哈希、registry、tag 和 replay provenance 能否形成一致恢复链。
-2. §2.4 的 A/B/C 哪条在当前可执行资产和完整成本下最值得一张卡；D 是否连低成本收益上界都不足。
-3. 候选与旧负例在程序空间、观测/记忆、对手或目标上具体改变了什么；首个可交付策略与最早否定门是什么。
+**待决问题 2 的一条真实更新：附录 D.4「支配证书」的账要重记一半。**
+D.4 并非从未消费：`CARD-PIPE7-CRITICAL-BUNDLE-SWAP`（2026-09-16）注册并跑了它，
+有界生成 114 条日程、全部在 80 ms 帽内完成精确模拟，**零条通过整父已售件数支配证书**，
+判 `DECIDED_REJECT_INSTRUMENTATION_NO_DOMINANCE`。但那次的父包是历史设计参考 **Pipe7**，
+而且在 fastsim（对编辑流与生成流都逐步位精确、约 1,600 局/秒/核）与逐件收入仪器出现之前。
+⇒ 仍然没答的问题精确成一句：**在我们自己的出货入口上，以"逐产品已售件数 ≥ 父包且至少一项 >"
+为目标做有界枚举，是否存在这样的日程**；现有第30卡的 fastsim 产物只存了现金、没存逐件数
+（本目录 `fastsim_rollout_search_20260921/*.json` 里 `sold/items/delivered` 键为零），
+所以这一问要重跑一遍筛选并带上逐件记账，其工具在**未合并的**
+`exp/win/fastsim-item-revenue-instrument` 上且 `stats.cpp` 至今是未提交改动。
+我不把它登记成卡：第一道门需要先把那条工具支落地，那是建造而非本会话可承诺的预算。
 
-新卡须引用 `PROBLEM_MAP.md`，声明 `class`、`submission_capable`、`distance_to_upload`、输入/输出、
-代码范围、机制/晋级控制、划分、指标、预算、停止条件和产物。已消费数据不重新包装成未见验证。
+**待决问题 2 的其余部分与 3 未变**：§2.4 的 A/B/C 已被第30/31/42/43卡与生成线（十四~十九）
+分别定价，候选与旧负例的差异见 `docs/EXPERIMENT_HISTORY.md` 各条决定；
+已有失败不自动授权下一张相邻试验。新卡须引用 `PROBLEM_MAP.md`，声明 `class`、`submission_capable`、
+`distance_to_upload`、输入/输出、代码范围、机制/晋级控制、划分、指标、预算、停止条件和产物；
+已消费数据不重新包装成未见验证。
 
 ### 4.1 已判定收口的卡（过程细节留在预注册与产物里）
 
