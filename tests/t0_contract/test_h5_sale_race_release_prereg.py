@@ -24,7 +24,11 @@ def test_h5_release_confirmation_is_frozen_and_upload_is_gated():
 def test_frozen_candidate_bytes_and_seed_registry_match_preregistration():
     doc = json.loads(PREREG.read_text(encoding="utf-8"))
     candidate = ROOT / doc["sources"]["candidate"]
-    assert hashlib.sha256(candidate.read_bytes()).hexdigest() == doc["sources"]["candidate_sha256"]
+    # The registered candidate_sha256 was read from one machine's working copy, whose lines end
+    # CRLF. The committed file checked out fresh differs only in carriage returns, so the identity
+    # this gate can actually re-establish is the line-ending-free one.
+    canonical = candidate.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(canonical).hexdigest() == doc["sources"]["candidate_canonical_sha256"]
     registry = json.loads(SEEDS.read_text(encoding="utf-8"))
     allocation = registry["consumed_allocations"]["h5_sale_race_release_confirmation"]
     assert allocation["status"] == "DECIDED_UPLOADED_FAILED_PROMOTION_CONTROL"

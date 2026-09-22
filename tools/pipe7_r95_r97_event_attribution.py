@@ -32,21 +32,26 @@ def _source_identity(path: Path) -> dict:
     }
 
 
+def _require_frozen(registered: dict, actual: dict, label: str) -> None:
+    """Gate on the committed identity, and report the working-copy identity beside it.
+
+    The registered raw hash was recorded from one machine's working copy. Two worktrees of this
+    repository hold the same committed evidence file with different bytes - one carries carriage
+    returns, the freshly checked-out one does not - so raw bytes cannot say whether the frozen
+    lineage is present. The canonical hash is the line-ending-free form and equals the blob a fresh
+    clone produces, so it is the checked claim; raw stays in the report as an observation.
+    """
+    if actual["canonical_sha256"] != registered["canonical_sha256"]:
+        raise ValueError(f"{label} canonical identity mismatch: {actual}")
+
+
 def build_sources(prereg: dict, parent_output: Path, ablation_output: Path) -> dict:
     parent = ROOT / prereg["controls"]["pipe7_parent"]["source"]
     ablation = ROOT / prereg["controls"]["r95_ablation"]["source"]
     parent_identity = _source_identity(parent)
     ablation_identity = _source_identity(ablation)
-    if parent_identity != {
-        "raw_sha256": prereg["controls"]["pipe7_parent"]["raw_sha256"],
-        "canonical_sha256": prereg["controls"]["pipe7_parent"]["canonical_sha256"],
-    }:
-        raise ValueError(f"parent identity mismatch: {parent_identity}")
-    if ablation_identity != {
-        "raw_sha256": prereg["controls"]["r95_ablation"]["raw_sha256"],
-        "canonical_sha256": prereg["controls"]["r95_ablation"]["canonical_sha256"],
-    }:
-        raise ValueError(f"ablation identity mismatch: {ablation_identity}")
+    _require_frozen(prereg["controls"]["pipe7_parent"], parent_identity, "parent")
+    _require_frozen(prereg["controls"]["r95_ablation"], ablation_identity, "ablation")
 
     parent_bytes = common.canonical_bytes(parent)
     parent_source = parent_bytes.decode("utf-8")

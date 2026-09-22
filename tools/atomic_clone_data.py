@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from tools import atomic_policy  # noqa: E402
+from tools import atomic_policy, atomic_random_weights  # noqa: E402
 from tools.tape_identity import TapeIdentity  # noqa: E402
 
 CARD = "CARD-CLONE-PLAN-IDENTITY-20260922"
@@ -187,7 +187,7 @@ def main():
     print("repository root:", ROOT)
     if not os.path.isfile(EXAMINER):
         raise SystemExit("examiner fixture missing: %s" % EXAMINER)
-    weights = atomic_policy.random_weights(20260922)
+    weights = atomic_random_weights.random_weights(20260922)
     identity = TapeIdentity()
     shapes = atomic_policy.shape_report()
     band = list(range(args.band[0], args.band[1] + 1))

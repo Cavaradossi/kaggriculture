@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from tools import atomic_policy  # noqa: E402
+from tools import atomic_policy, atomic_random_weights  # noqa: E402
 
 
 def required_weight_keys():
@@ -50,12 +50,12 @@ def observation_fixture():
 
 
 def test_the_forward_and_the_initialiser_agree_on_every_weight_name():
-    weights = atomic_policy.random_weights(7)
+    weights = atomic_random_weights.random_weights(7)
     assert sorted(required_weight_keys()) == sorted(weights)
 
 
 def test_weight_matrices_have_the_rows_and_columns_the_forward_reads():
-    weights = atomic_policy.random_weights(7)
+    weights = atomic_random_weights.random_weights(7)
     width = atomic_policy.GLOBAL_WIDTH
     assert len(weights["trunk_w"]) == len(weights["trunk_b"]) * width
     assert len(weights["slot_w"]) == atomic_policy.TRUNK * atomic_policy.SLOT_WIDTH
@@ -69,7 +69,7 @@ def test_weight_matrices_have_the_rows_and_columns_the_forward_reads():
 
 
 def test_the_declared_parameter_count_is_the_one_initialisation_builds():
-    weights = atomic_policy.random_weights(7)
+    weights = atomic_random_weights.random_weights(7)
     laid_out = sum(len(values) for values in weights.values())
     assert laid_out == atomic_policy.PARAMETERS
     report = atomic_policy.shape_report()
@@ -78,8 +78,8 @@ def test_the_declared_parameter_count_is_the_one_initialisation_builds():
 
 
 def test_initialisation_is_deterministic_in_the_seed():
-    assert atomic_policy.random_weights(11) == atomic_policy.random_weights(11)
-    assert atomic_policy.random_weights(11) != atomic_policy.random_weights(12)
+    assert atomic_random_weights.random_weights(11) == atomic_random_weights.random_weights(11)
+    assert atomic_random_weights.random_weights(11) != atomic_random_weights.random_weights(12)
 
 
 def test_the_state_builder_covers_a_bare_observation_without_raising():
@@ -92,7 +92,7 @@ def test_the_state_builder_covers_a_bare_observation_without_raising():
 
 def test_the_forward_produces_one_score_block_per_worker_slot():
     unit_scores, order_scores = atomic_policy.forward_turn(
-        observation_fixture(), atomic_policy.random_weights(3))
+        observation_fixture(), atomic_random_weights.random_weights(3))
     assert len(unit_scores) == 3
     for scores in unit_scores:
         assert set(scores) == set(atomic_policy.UNIT_HEADS)
@@ -105,7 +105,7 @@ def test_the_forward_produces_one_score_block_per_worker_slot():
 def test_the_gated_decoder_and_the_full_decoder_emit_the_same_action():
     """Skipping heads the chosen verbs do not read must not change a single emitted decision."""
     for seed in (1, 2, 3, 4, 5):
-        weights = atomic_policy.random_weights(seed)
+        weights = atomic_random_weights.random_weights(seed)
         gated, gated_orders = atomic_policy.forward_turn(observation_fixture(), weights, gate=True)
         full, full_orders = atomic_policy.forward_turn(observation_fixture(), weights, gate=False)
         assert [atomic_policy.decode_unit(scores) for scores in gated] == \
@@ -114,7 +114,7 @@ def test_the_gated_decoder_and_the_full_decoder_emit_the_same_action():
 
 
 def test_the_emitted_action_uses_only_vocabulary_the_engine_accepts():
-    action = atomic_policy.act(observation_fixture(), atomic_policy.random_weights(5))
+    action = atomic_policy.act(observation_fixture(), atomic_random_weights.random_weights(5))
     assert set(action) == {"farmer", "hands", "market"}
     units = [action["farmer"]] + list(action["hands"])
     assert 1 <= len(units) <= atomic_policy.MAX_WORKERS
@@ -169,7 +169,7 @@ def test_the_deployable_module_never_imports_a_training_framework():
 
 def test_forward_features_matches_the_observation_path():
     """The seam the trained weights are checked against must be the shipped forward, not a twin."""
-    weights = atomic_policy.random_weights(9)
+    weights = atomic_random_weights.random_weights(9)
     observation = observation_fixture()
     mine, _, base = atomic_policy.turn_state(observation)
     slots = max(1, min(mine["worker_count"], atomic_policy.MAX_WORKERS))
@@ -181,7 +181,7 @@ def test_forward_features_matches_the_observation_path():
 
 
 def test_the_same_weights_and_observation_always_emit_the_same_action():
-    weights = atomic_policy.random_weights(4)
+    weights = atomic_random_weights.random_weights(4)
     observation = observation_fixture()
     first = atomic_policy.act(observation, weights)
     for _ in range(3):
@@ -192,7 +192,7 @@ def test_the_generated_candidate_falls_back_and_the_forward_stays_torch_free(tmp
     """A broken observation must still buy a schema-valid action, and the counter must see it."""
     from tools import atomic_policy_export
 
-    weights = atomic_policy.random_weights(6)
+    weights = atomic_random_weights.random_weights(6)
     path = atomic_policy_export.write_candidate(weights, "test-digest",
                                                 str(tmp_path / "candidate_under_test.py"))
     candidate = atomic_policy_export.load_candidate(path)
