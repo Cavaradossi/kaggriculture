@@ -100,10 +100,15 @@ King/Tschinkel/0909 可作旧机制回归，单独打赢它们不足以支持当
 
 | 证据类别 | 捕获时间 / 范围 | 可保留结论与限制 |
 |---|---|---|
-| [开源方法](../replay_catalog/references/insight-oss-2026-09-21.json) | 09-21 01:41–02:00 UTC；dateRun 前 3 页 300 行，静态读取 13 本及 EcoBot 数据集 | 有真实任务束执行器及分阶段 RL 训练源码；不是全目录普查，未执行外部代码，也没有其独立强度证明 |
-| [论坛](../replay_catalog/references/insight-forum-2026-09-21.json) | 09-21 01:41–01:45 UTC；recent 前 2 页、active 第 1 页，深入 9 主题 | Snorlax 明确自述 BC warm-up、宏层 PPO、后加终局胜负奖励；新负例披露任务链和训练对手污染问题。作者自述不是复现或 TOP 方法占比 |
-| [top-tier 回放](../replay_catalog/references/insight-top-replays-2026-09-21.json) | 09-21 01:49–01:51 UTC；当时前 5 队各 2 个 seat 样本，9 个唯一 episode | 10 个 seat 均在结果行 198–222 达到第三块地；day10 午间有 24–37 格草莓。动态身份、submission、模块、原始哈希与审计分别留存；不是配对因果比较 |
-| [自身回放](../replay_catalog/references/insight-own-replays-2026-09-21.json) | 09-21 01:43–01:45 UTC；V53 最近 16 局，结束时间 09-20 21:48 至 09-21 01:32 UTC | 审计 PASS，12W/4L；4 次败差 239/955/306/1820。覆盖 15 种有序前两商店，但不是独立随机抽样；所有第三块地均结果行 266，day10 午间草莓均 20 格 |
+| [开源方法](../replay_catalog/references/insight-oss-2026-09-21.json) | STALE:1d；09-21 01:41–02:00 UTC；dateRun 前 3 页 300 行，静态读取 13 本及 EcoBot 数据集 | 有真实任务束执行器及分阶段 RL 训练源码；不是全目录普查，未执行外部代码，也没有其独立强度证明 |
+| [论坛](../replay_catalog/references/insight-forum-2026-09-21.json) | STALE:1d；09-21 01:41–01:45 UTC；recent 前 2 页、active 第 1 页，深入 9 主题 | Snorlax 明确自述 BC warm-up、宏层 PPO、后加终局胜负奖励；新负例披露任务链和训练对手污染问题。作者自述不是复现或 TOP 方法占比 |
+| [top-tier 回放](../replay_catalog/references/insight-top-replays-2026-09-21.json) | STALE:1d；09-21 01:49–01:51 UTC；当时前 5 队各 2 个 seat 样本，9 个唯一 episode | 10 个 seat 均在结果行 198–222 达到第三块地；day10 午间有 24–37 格草莓。动态身份、submission、模块、原始哈希与审计分别留存；不是配对因果比较 |
+| [自身回放](../replay_catalog/references/insight-own-replays-2026-09-21.json) | STALE:1d；09-21 01:43–01:45 UTC；V53 最近 16 局，结束时间 09-20 21:48 至 09-21 01:32 UTC | 审计 PASS，12W/4L；4 次败差 239/955/306/1820。覆盖 15 种有序前两商店，但不是独立随机抽样；所有第三块地均结果行 266，day10 午间草莓均 20 格 |
+
+上表的 `STALE:<n>d` 是 AGENTS.md 要求的过期标注：`n` 为"距 `captured_at` 的整天数"（向下取整），
+有效窗口由 `REPLAY_GOVERNANCE.md` 决定——距最终截止不足 14 天时收敛到 **1 天**（本轮现查为 09-22，截止 09-30）。
+标注只是声明"这份比较集已过期"，不取消其中已记录的事实；每行结论里凡依赖该快照的部分，都已在同一格写明其不依赖
+快照也成立到什么程度。引擎与代码事实不受窗口影响，不按这里标注。
 
 上述回放均 `module_version=1.32.7`、DONE/DONE；V53 样本另核逐步未见 ERROR/INVALID/TIMEOUT，不能排除内部捕获的异常。
 raw 留在 ignored observer 缓存，引用 episode ID 已受保护，但尚非独立永久档案；正式研究须冻结数据与恢复链。
@@ -131,8 +136,8 @@ Staged Frozen RL 的估计净资产胜负奖不可照搬；EcoBot 的不确认�
 
 ### 2.4 跳出旧路线的候选比较
 
-本节依据 [静态可行性证据](../replay_catalog/references/insight-route-feasibility-2026-09-21.json)：
-保存代码/旧 decision 的哈希、原 OSS/论坛/回放捕获时间和独立来源、硬件清单及限制。
+**2.4 一节所依据的 [静态可行性证据](../replay_catalog/references/insight-route-feasibility-2026-09-21.json)
+现标 `STALE:1d`**（标注含义与窗口见 §2.3 表前说明）。该文件保存代码/旧 decision 的哈希、原 OSS/论坛/回放捕获时间和独立来源、硬件清单及限制。
 以下均为 **DRAFT 方向，没有收益证明、预注册阈值或执行授权**；不是把旧失败改名，也不声称找到必胜方法。
 本轮组合变更：将 §2.3 的早扩地从优先假说降为 A 的一个提案族，原因是其证据仅为有限回放相关性，
 且本轮源码复核发现了其他尚未被旧实验覆盖的程序/表示空间。原捕获文件和旧实验决定保持不变；
