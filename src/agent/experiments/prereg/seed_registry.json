@@ -1457,7 +1457,9 @@
    "sold_unit_dominance_census_20260923": {
     "card": "CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923",
     "branch": "exp/win/sold-unit-dominance-census",
-    "g0_instrument": {"lo": 2000000, "hi": 2000063, "consumed": false, "identity_only": true},
+    "g0_instrument": {"lo": 2000000, "hi": 2000063, "consumed": true, "identity_only": true,
+     "consumed_seeds": {"lo": 2000000, "hi": 2000002}, "games": 12,
+     "note": "Instrument acceptance only, not a scientific band: repeats and a second process are identical, every coin-reconciliation gap is zero."},
     "g1_census": {"lo": 2000064, "hi": 2000255, "consumed": false},
     "g2_screen": {"lo": 2000256, "hi": 2000511, "unread_until_g1_survivors": true},
     "sealed": {"lo": 2000512, "hi": 2000767, "sealed_unread": true},

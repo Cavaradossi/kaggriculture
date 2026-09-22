@@ -1,13 +1,19 @@
 {
  "card_id": "CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923",
  "class": "PRODUCTION_CANDIDATE",
- "status": "PLAN_READY",
+ "status": "G0_DONE_G1_NOT_STARTED",
  "submission_capable": true,
  "distance_to_upload": "one_instrument_gate_plus_one_existence_census_then_paired_screen_if_survivors",
  "registered_at": "2026-09-23T03:10Z",
  "branch": "exp/win/sold-unit-dominance-census",
  "lane": "planning",
- "problem_ids": ["TAPE-01", "ECON-01", "MARKET-01", "EVAL-01", "POLICY-01"],
+ "problem_ids": [
+  "TAPE-01",
+  "ECON-01",
+  "MARKET-01",
+  "EVAL-01",
+  "POLICY-01"
+ ],
  "hypothesis": {
   "observation": "Every channel that reorders, re-times or re-prices the shipped tape has been priced negative (cards 23/28/29/35/36/37/42/43), and card 42's joint screen rejected its own cash winner precisely because per-product delivered counts were unchanged digit for digit. Card 42's recorded layer probe (16 seeds, exact identity control) shows 15 of 16 input-side arms lowering delivered units, and the one arm with positive units (buy_fertilizer_x2_days1-10, +3.1/seed) has d_produced exactly 0: it grew nothing and paid 459 to earn 323. The entry's own gap to the public chassis is in delivered volume, not order placement.",
   "assumption": "Cash is the wrong search objective for volume: a schedule that is componentwise not-worse in delivered units and strictly better in at least one is a distinct, price-independent object, and no prior card in this repository has enumerated for it. Realized per-product unit counts can be read from the pinned engine's own commit events rather than from a port.",
@@ -38,19 +44,47 @@
  },
  "data": {
   "bands": {
-   "g0_instrument": {"lo": 2000000, "hi": 2000063, "use": "identity and reconciliation only, not a scientific band"},
-   "g1_census": {"lo": 2000064, "hi": 2000255, "use": "existence enumeration for delivered-unit dominance"},
-   "g2_screen": {"lo": 2000256, "hi": 2000511, "use": "paired cash screen for survivors only"},
-   "sealed": {"lo": 2000512, "hi": 2000767, "use": "unread holdout, opened only by a later card"}
+   "g0_instrument": {
+    "lo": 2000000,
+    "hi": 2000063,
+    "use": "identity and reconciliation only, not a scientific band"
+   },
+   "g1_census": {
+    "lo": 2000064,
+    "hi": 2000255,
+    "use": "existence enumeration for delivered-unit dominance"
+   },
+   "g2_screen": {
+    "lo": 2000256,
+    "hi": 2000511,
+    "use": "paired cash screen for survivors only"
+   },
+   "sealed": {
+    "lo": 2000512,
+    "hi": 2000767,
+    "use": "unread holdout, opened only by a later card"
+   }
   },
   "band_walk": "python tools/mission_chain_seed_walk.py 2000000 2000767 reported band_clean true over 1874 scanned files before registration",
   "seats": "both; a seed with two seats is one cluster, not two observations",
   "splits_are_disjoint": true
  },
  "frozen_examiners": [
-  {"role": "in_slot_reference", "artifact": "tests/fixtures/opponents/oss-pipe18", "why": "current latest-two member and the strongest verified public lineage"},
-  {"role": "in_slot_reference", "artifact": "tests/fixtures/opponents/oss-farmer-wheat", "why": "the other current latest-two member"},
-  {"role": "parent_control", "artifact": "root main.py", "why": "the frozen parent itself, used for the paired delta and the identity control"}
+  {
+   "role": "in_slot_reference",
+   "artifact": "tests/fixtures/opponents/oss-pipe18",
+   "why": "current latest-two member and the strongest verified public lineage"
+  },
+  {
+   "role": "in_slot_reference",
+   "artifact": "tests/fixtures/opponents/oss-farmer-wheat",
+   "why": "the other current latest-two member"
+  },
+  {
+   "role": "parent_control",
+   "artifact": "root main.py",
+   "why": "the frozen parent itself, used for the paired delta and the identity control"
+  }
  ],
  "metrics": [
   "per-product delivered units and produced units, candidate minus parent, same seed and seat",
@@ -80,9 +114,46 @@
   "docs/RESEARCH.md updated with the decision and the stable conclusion routed to docs/MODELING.md"
  ],
  "assembly_pipeline": {
-  "already_in_parent": ["tape playback", "shop route at step 144", "final plan switch at step 648", "terminal liquidation at step 718", "weed and shed repairs", "market order truncation to ten"],
+  "already_in_parent": [
+   "tape playback",
+   "shop route at step 144",
+   "final plan switch at step 648",
+   "terminal liquidation at step 718",
+   "weed and shed repairs",
+   "market order truncation to ten"
+  ],
   "single_module_transfer": "one replacement tape row set, applied to the parent unchanged",
   "combination_ablation": "not applicable unless two survivors are combined, which would be a separate card",
   "reverse_ablation": "a survivor must lose its dominance when its own edited rows are removed"
+ },
+ "progress": {
+  "g0": {
+   "recorded_at": "2026-09-23T03:21Z",
+   "evidence": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g0_identity.json",
+   "cross_process_copy": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g0_identity_process2.json",
+   "games": 12,
+   "engine": "pinned kaggle_environments 1.32.7",
+   "entry_sha256_verified": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+   "repeats_identical": true,
+   "second_process_identical": true,
+   "all_coin_gaps_zero": true,
+   "statuses": "all runs DONE/DONE",
+   "committed_sell_rows_per_seed": {
+    "2000000": 3001,
+    "2000001": 2903,
+    "2000002": 2901
+   },
+   "delivered_unit_examples_seed_2000000_seat_0": {
+    "WOOL": 271,
+    "FERTILIZER": 343,
+    "STRAWBERRY": 249,
+    "WHEAT": 297,
+    "MILK": 191,
+    "MELON": 72,
+    "CARROT": 84
+   },
+   "not_instrumented": "produced units; see tools/delivered_units_recorder.py docstring for why a shed-derived count would double-count same-turn harvests",
+   "g1_open": false
+  }
  }
 }
