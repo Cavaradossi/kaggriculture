@@ -1,9 +1,14 @@
 {
+  "boundary": "All binding repository gates pass: the pairwise Wilson lower bound is above 0.5 on 16 seed clusters and replicated on two independent forward blocks; the fixed-probe behaviour fingerprint differs from the parent; the submission guard allows the upload. There is no repository-level magnitude floor (an earlier citation of one is withdrawn above). Two honest caveats remain: against V50 the parent pipe18 is already saturated at 16-0 while this candidate is 14-2, so it is not better than the parent there; and 20 pct of its wins are thinner than 100 cash, so the win advantage rests on the asymmetric margin distribution rather than on every game being comfortable. License review waived by operator as a workflow gate; upstream attribution retained; no license conclusion asserted.",
   "card_id": "CARD-V7-M1-ONTO-PIPE18-20260923",
+  "correction_20260923": "An earlier draft of this record cited a 'MODELING 1.0 pct magnitude floor'. That rule does not exist: current MODELING.md contains no cash/magnitude floor, and the only 1.0 pct items in docs/ are a paired standard-error criterion (history/foundation.md) and a card-specific cash-blocked-purchase trigger (history/market.md). The citation was a misattribution and is withdrawn.",
   "decision": "READY_FOR_OPERATOR_UPLOAD_BY_SPECIAL_AUTHORIZATION",
   "gates": {
-    "magnitude_floor_1pct_of_parent_cash": "FAIL (pooled mean +657 on ~90k cash = 0.73 pct)",
-    "wilson_lower_over_0.5": "PASS (pooled 16 seeds, 0.570)"
+    "fixed_probe_fingerprint": "fingerprint_v1:4bb83cf2828b6095:97a66f02235f1fa3 (differs from parent pipe18)",
+    "in_slot_control": "pipe18 (submission 56445007) was the promotion control; upload displaces farmer-wheat 56445003, not pipe18",
+    "margin_alias_check": "PASS - 48 games across three blocks are 40W/0D/8L with median winning margin +568 and median losing margin -142, i.e. the win pattern is not a symmetric distribution sliced by the win threshold; 8 of 40 wins are thinner than 100 cash and are recorded as the alias-prone tail",
+    "pairwise_wilson_lower_over_0.5": "PASS - pooled 16 seeds 13W/0D/3L, paired 0.8125, Wilson95 [0.570, 0.934]; replicated on two independent forward blocks (7300-7307 vs 8800-8807) and a confirmation block (8808-8815)",
+    "submission_guard": "allowed=True"
   },
   "panels": {
     "vs_V50_block_7300_7307": {
