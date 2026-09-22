@@ -1,0 +1,18 @@
+rows fit 68928 score 11488 torch 2.14.0+cu126 device cuda
+{"arm": "budget_mixing_nobins", "settings": {"mix_slots": true, "trunk": 8, "step_bins": null, "synthetic_label": false, "subset": false, "global_width": 79, "subset_rows": 68928}, "parameters": 3404, "over_registered_parameter_cap": false, "in_shipped_parameter_cap": true, "rows_trained_on": 68928, "epochs": 600, "learning_rate": 0.001, "seconds": 167.8, "fitting_band_unit_action": 0.3155, "scoring_band_unit_action": 0.3162, "scoring_band_order_action": 0.905}
+{"arm": "budget_nobinning_nobins", "settings": {"mix_slots": false, "trunk": 8, "step_bins": null, "synthetic_label": false, "subset": false, "global_width": 79, "subset_rows": 68928}, "parameters": 3332, "over_registered_parameter_cap": false, "in_shipped_parameter_cap": true, "rows_trained_on": 68928, "epochs": 600, "learning_rate": 0.001, "seconds": 168.6, "fitting_band_unit_action": 0.3267, "scoring_band_unit_action": 0.3262, "scoring_band_order_action": 0.9056}
+{
+ "verdict": "INCOMPLETE_positive_control_not_run",
+ "fitting_and_scoring_by_arm": {
+  "budget_mixing_nobins": [
+   0.3155,
+   0.3162,
+   3404
+  ],
+  "budget_nobinning_nobins": [
+   0.3267,
+   0.3262,
+   3332
+  ]
+ }
+}

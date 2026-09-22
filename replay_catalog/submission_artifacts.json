@@ -558,8 +558,31 @@
  ],
  "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
  "anchor_submission_ids": [
-  "56383801",
-  "56380573"
+  "56445007",
+  "56445003"
  ],
- "anchor_captured_at": "2026-09-20T06:46:54.087000+00:00"
+ "anchor_captured_at": "2026-09-22T15:13:51.355257+00:00",
+ "anchor_source": "kaggle competitions submissions kaggriculture --csv via tools/kaggle_cli.run_kaggle; both rows observed COMPLETE",
+ "unregistered_uploads": [
+  {
+   "submission_id": "56426854",
+   "artifact_review": "docs/SUBMISSIONS.md",
+   "source": "lynnsakurai/farmer-john-and-the-idle-seller",
+   "package_sha256_recorded": "a89970bfcc5ddacd2ee1ce88209b3a9450418cd4e858b6b2c7ef88f7281cf4ae",
+   "main_sha256_recorded": "2e614aa25ce95a8c854bc99e9081c24d0d1328ae59be2467bbee347ad6072f69",
+   "uploaded_at": "2026-09-21T11:06:56.610000+00:00",
+   "displaced_from_latest_two_at": "2026-09-21T22:54:28.387000+00:00",
+   "why_not_a_row": "no uploaded archive survives in dist/, so no canonical_sha256 can be re-derived; tests/t0_contract/test_evaluation_tools.py requires a 64-hex canonical hash per artifact row"
+  },
+  {
+   "submission_id": "56426863",
+   "artifact_review": "docs/SUBMISSIONS.md",
+   "source": "romantamrazov/kaggriculture-yummers",
+   "package_sha256_recorded": "6f5dc6868618e39a9529e5a186b6d6352308020a4c23c4ce40fe46aef9eea962",
+   "main_sha256_recorded": "254eba4713f092e7bbdd6efe8b2b31ee8cf2873fcfbdf16ca7c530628a0f51ef",
+   "uploaded_at": "2026-09-21T11:07:13.233000+00:00",
+   "displaced_from_latest_two_at": "2026-09-21T22:54:28.387000+00:00",
+   "why_not_a_row": "same: the captured package (with LICENSE.txt and NOTICE.txt) was not retained"
+  }
+ ]
 }

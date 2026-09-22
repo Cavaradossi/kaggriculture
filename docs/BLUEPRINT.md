@@ -180,7 +180,7 @@ Other behavioral changes still require a separate gate.
 | 载体 | Owner / 单一职责 | 更新触发与生命周期 | 与现有来源的关系 / 退役条件 |
 |---|---|---|---|
 | `EXPERIMENT_HISTORY.md` | 研究记录维护者；路线、时间与旧章节号的检索入口 | 卡片决定或原记录迁移时更新索引；记录追加，解释可纠正 | 不维护当前状态；指向下面的完整原文；停止支持历史复现后才可整体冻结 |
-| `docs/history/{planning,selector,learning,market,oss,foundation}.md` | 同一维护者；按方法路线保存完整历史记录 | 决定后追加，不覆盖旧决定；每条保留来源、稳定锚点和证据路径 | 是 `EXPERIMENT_HISTORY.md` 的分卷，不是新的研究授权源；旧文中的“当前”、排名、`PLAN_READY` 和指令只适用于原记录时点；不再保留对应证据时先登记退役原因 |
+| `docs/history/{planning,selector,learning,market,oss,foundation}.md`（只有这六卷；`submissions` 与 `tools` 两个 lane 有意不设卷，它们的真源分别是 `SUBMISSIONS.md` 每上传一行与本页 §4 的工具合同，见 `EXPERIMENT_HISTORY.md` 路线索引里的理由） | 同一维护者；按方法路线保存完整历史记录 | 决定后追加，不覆盖旧决定；每条保留来源、稳定锚点和证据路径 | 是 `EXPERIMENT_HISTORY.md` 的分卷，不是新的研究授权源；旧文中的“当前”、排名、`PLAN_READY` 和指令只适用于原记录时点；不再保留对应证据时先登记退役原因 |
 | `docs/history/migration-manifest.json` | 文档维护者；证明本次原文迁移无损 | 仅记录迁移时两份源文档及逐段的内容哈希、顺序、目标锚点；该批次封存 | 内部文档完整性清单，不是外部观察或实验结果；未来迁移使用新批次，不重写此批次 |
 | `replay_catalog/references/insight-*.json` 与 `v53-weedlag-replay-diagnostic-20260921.json` | 证据维护者；保存本轮方法采集与描述性回放诊断的来源、哈希、适用域和反证 | 每批观察单独冻结；更正标明原因，不把登记时间当原始捕获时间 | 分开保存 OSS、论坛、top-tier、自身提交证据；当前判断仅在 `RESEARCH.md`。不是预注册实验、发布 catalog 或新研究授权；原始证据失效时停止引用，后续正式研究引用合格的冻结数据集 |
 
