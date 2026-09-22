@@ -1453,6 +1453,16 @@
    },
    "status": "PLAN_READY",
    "note": "Fresh disjoint blocks reserved before implementation. No seed has been read."
+   },
+   "sold_unit_dominance_census_20260923": {
+    "card": "CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923",
+    "branch": "exp/win/sold-unit-dominance-census",
+    "g0_instrument": {"lo": 2000000, "hi": 2000063, "consumed": false, "identity_only": true},
+    "g1_census": {"lo": 2000064, "hi": 2000255, "consumed": false},
+    "g2_screen": {"lo": 2000256, "hi": 2000511, "unread_until_g1_survivors": true},
+    "sealed": {"lo": 2000512, "hi": 2000767, "sealed_unread": true},
+    "status": "PLAN_READY",
+    "note": "Registered before any implementation or outcome-bearing run. The seed walk over 2000000-2000767 reported band_clean true across 1874 scanned files before these values were written."
   }
  },
  "e0_calibrate": [

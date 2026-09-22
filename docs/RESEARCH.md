@@ -5,7 +5,32 @@
 
 ## 1. 当前状态
 
-**组合状态**：`STOP_AND_REPORT`。2026-09-21 操作者批准的四批计划已结题：其中最后一条待执行项"订单索引落位"
+**组合状态（2026-09-23 03:1xZ 更新）**：唯一 `PLAN_READY` 卡是 **`CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923`**（见 §1.1）。
+它登记的是组合复评之后**唯一还没被定价的一格**，不是第四十次相邻重排。判定它的读数全部来自钉死引擎自己
+提交的事件，不来自任何移植件；预算 532 局（约 22 单核分钟），空集即收卡。上一条线位仍按它原话保留在下面。
+
+### CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923
+
+**class**：`PRODUCTION_CANDIDATE`　**submission_capable**：`true`
+**distance_to_upload**：一道仪器门 + 一次存在性普查；若有幸存者再加一道配对现金屏，然后才谈发布集与操作者槽位决断。
+
+问一句：**在出货磁带的有界多因子邻域里，是否存在一条日程，其"逐产品已交付件数"每一项都不低于父包、
+且至少一项严格更多？** 现金、价格、胜率在这个判据里**按构造不参与**。
+为什么这一格还空着：既往筛（第13/30/42卡）都以现金为目标排序，第42卡正是用"逐件数逐位不变"否掉自己的现金赢家；
+第43卡收口时写明"要重开必须换一种不把世界撞歪的编辑类"，而"件数不退化"就是那一类判据。
+第42卡留下的 `layer_capacity_probe.json` 还给出先验：16 条单因子臂里 15 条件数净减少，唯一为正的
+`buy_fertilizer_x2_days1-10` 的 `d_produced` 恰为 0（多买化肥一都没多长，+323 收入 对 +459 支出）。
+
+合同（全文在 `src/agent/experiments/prereg/sold_unit_dominance_census_20260923.json`）：
+方法族 `SEARCH`／决策面 `FULL_POLICY`／部署形态 `FIXED_TAPE`；父包冻结 `main.py 118f1ca6…` 与
+磁带**提交内 blob** `17d503f2…`、引擎 1.32.7 `bc8a5487…`；考官冻结为在槽 pipe18 与 farmer-wheat 加父包对照；
+唯一变化=目标与判据（移动词汇、带次布局、考官集全部沿用已判负卡的原样）；带次 2000000-2000063 仪器、
+2000064-2000255 普查、2000256-2000511 配对屏（仅幸存者）、2000512-2000767 封存未读；
+登记前 seed walk 报 `band_clean true`（1874 文件），登记后复查已转 `false`（保护生效）。
+**G0 不过就不读任何普查数**；空集判 `DECIDED_NO_DOMINANT_SCHEDULE_IN_ENUMERATED_NEIGHBOURHOOD`，
+且结论范围明写只覆盖被枚举的词汇与规模。预注册先于实现：本卡至今**零引擎局**。
+
+**（历史线位，仍适用于其原时点）** **组合状态**：`STOP_AND_REPORT`。2026-09-21 操作者批准的四批计划已结题：其中最后一条待执行项"订单索引落位"
 就是第36卡，`2026-09-21T14:38Z` 判 `DECIDED_ORDER_INDEX_PLACEMENT_BELOW_FUNDING_LINE`，证据与决定已随
 `ea43db9` 合入 main（`src/agent/experiments/results/market_order_index_compaction_20260921/decision.json`）。
 本节此前把它写成"下一张可执行卡"，等于把一张已判负的卡留在当前态索引里；这里只更正索引，不改该卡结论。
