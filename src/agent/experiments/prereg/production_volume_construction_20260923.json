@@ -107,8 +107,8 @@
 
  "gates": {
   "G0_instrument_bootstrap": "fastsim binaries built, traces recorded for the screening band and each trace's sha256 checked against tools/fastsim/refs/refs_manifest.json where a row exists; band_clean reported for all three bands; any mismatch stops the card as a tooling failure",
-  "G1_ceiling_before_building": "in fastsim, the constructed-layout family must show a realised-cash advantage over the parent of at least +2000 per game on the screening band with at least 11 of 16 clusters positive. If it does not, the card closes as DECIDED_CONSTRUCTION_NO_HEADROOM with zero engine spend. This gate exists because the whole premise is an unmeasured ceiling.",
-  "G2_builder_equivalence": "the builder run with a zero-difference layout must emit a stream that reproduces the parent's terminal cash and action stream exactly on every recorded screening seed; a non-zero difference proves the builder is not a faithful representation",
+  "G1_builder_zero_difference": "before any number from the builder is trusted: run it with a layout fixed to the parent's own placements and require it to emit a stream whose 719 rows and terminal cash reproduce the parent exactly on every recorded screening seed, and require the fastsim-to-engine gate to agree step for step on that identity stream. A non-zero difference means the representation is not faithful, and the card stops as a tooling failure rather than reporting a ceiling.",
+  "G2_ceiling_before_engine": "only after G1: in fastsim, the constructed-layout family must show a realised-cash advantage over the parent of at least +2000 per game on the screening band with at least 11 of 16 clusters positive. If it does not, the card closes as DECIDED_CONSTRUCTION_NO_HEADROOM with zero engine spend. This gate exists because the whole premise is an unmeasured ceiling.",
   "G3_paired_promotion_gate": "frozen pinned engine, 16 fresh confirmation clusters, mirrored seats, both examiners, the registered +2000 and 11-of-16 rule, zero crashes and zero illegal actions, plus a measured worst-turn cost inside the online budget",
   "G4_release_verification": "docs/SUBMIT_CHECKLIST.md set, tools/submission_guard.py with the canonical package hash and a fixed-probe behaviour fingerprint, confirmation that the candidate is neither an exact artifact nor behaviour-equivalent to any ledger row, package audit, and a recorded statement of which latest-two slot would be displaced and how it stays recoverable"
  },
@@ -140,5 +140,13 @@
 
  "decision": null,
  "decision_ref": null,
- "preregistration_amendments": []
+ "preregistration_amendments": [
+  {
+   "id": "A1",
+   "at_utc": "2026-09-22T16:11:08Z",
+   "change": "the two fastsim gates swapped order and were renamed: builder zero-difference faithfulness (now G1) must be proven before any ceiling number (now G2) is believed",
+   "reason": "as first registered, the ceiling ran before the builder was proved, so a builder that mis-emits rows could have manufactured headroom and spent engine budget chasing it; the repository rule is to prove the handle is reachable before measuring the effect",
+   "consumed_results": "none - no candidate had been built and no engine or fastsim game had been run at the time of this amendment, so this corrects a contract rather than backfilling a preregistration"
+  }
+ ]
 }
