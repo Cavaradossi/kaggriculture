@@ -1,0 +1,965 @@
+"""Production-volume constructor for CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923, gate G1.
+
+What is verified by this module today
+------------------------------------
+``copy`` mode. For every step it emits the production parent's row with the parent's three
+observation-driven repairs applied: the weed ``DIG`` with the same-day per-worker queue
+(``main.repair_weeds``), the one-turn brought-forward sale and its matching subtraction
+(``main.advance_sales`` / ``main.subtract_advanced_sales``), the market truncation to
+``main.MAX_ORDERS``, and the wholesale step-718 replacement (``main.liquidate``). Those
+functions are imported from ``main.py`` and called in ``main.Policy.act``'s order, so the
+repair layer is the parent's own code rather than a paraphrase of it. The parent's routing
+(``main.SHOP_PLANS`` at step 144, forced plan 2 at step 648) is reproduced the same way.
+``--identity-check`` proves the whole 719-row stream on one seed against the frozen
+reference recorded in this card's results directory.
+
+What is deliberately not here
+-----------------------------
+``plan`` mode raises ``PlanModeNotImplemented`` instead of imitating the tape, and
+``plan_row`` is the stub G2 fills in. The search, the ceiling and any paired or fastsim
+measurement are G2 work on another branch; nothing in this file measures a hypothesis.
+``LayoutPlan`` is a *description* that can be validated; the emitter that turns a layout into
+a walk order does not exist yet, so a constructed layout cannot be executed and no claim about
+its value is made here.
+
+Representation note
+-------------------
+In the pinned engine a verb acts on the tile its unit is standing on and ``PLANT`` carries only
+a crop, so a layout difference is a difference in walk order and verb timing, never a
+coordinate in an action. ``Placement.at`` therefore exists only for constructor-time
+reachability reasoning; the parent's own placements carry ``at=None`` because its tape
+records no coordinates, and no coordinate ever leaves this module into an emitted row.
+
+Offline tool: standard library and root ``main.py`` only. No numpy/torch, no network, no print
+per step, and nothing is written except by ``--out``.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from copy import deepcopy
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import main as parent  # noqa: E402  (production parent; stdlib-only, importable at module scope)
+
+# --------------------------------------------------------------------------- modes
+
+MODE_COPY = "copy"
+MODE_PLAN = "plan"
+MODE_KEY = "production_volume_mode"
+DEFAULT_MODE = MODE_COPY
+
+TURNS_PER_DAY = parent.TURNS_PER_DAY
+LAST_STEP = parent.LAST_STEP
+N_ACTIONS = parent.LAST_STEP + 1
+
+TAPE_FOLDER = ROOT
+RESULTS = ROOT / "src" / "agent" / "experiments" / "results" / "production_volume_construction_20260923"
+REFERENCE_FILE = RESULTS / "parent_identity_today.json"
+
+# Frozen reference for gate G1: tools/tape_factory.py identity, seed 0, seat 0, opponent pass,
+# captured 2026-09-22T16:33:58Z under PYTHONHASHSEED=0. ``load_reference`` prefers the values in
+# REFERENCE_FILE and falls back to these literals, naming which it used; that file currently
+# carries two lines of stderr ahead of its JSON, so today the fallback is what runs.
+EXPECTED_DIGEST = "f86af8b59b64e1a3d70b6e4d5f0ab1967eafaed4fdff027ecbc06d283c4da6d9"
+EXPECTED_REWARD = 195736.0
+
+# ---------------------------------------------------------------------- plan verbs
+
+PLACEMENT_VERBS = ("PLANT", "BUILD_COOP", "BUILD_PASTURE")
+BUILD_VERBS = ("BUILD_COOP", "BUILD_PASTURE")
+MOVE_VERBS = ("NORTH", "SOUTH", "EAST", "WEST")
+SPEND_ORDERS = ("BUY_SEED", "BUY_ANIMAL", "BUY_PRODUCT", "HIRE", "BUY_LAND")
+
+# Engine facts pinned by kaggle_environments 1.32.7
+# (kaggle_environments/envs/kaggriculture/kaggriculture.py: CROPS, ANIMALS, LAND_ORDER,
+# LAND_PRICES, FARM_HAND_COST_MULT, startingMoney, boardSize). ``engine_costs()`` reads them
+# from the installed module when it imports; these literals are the fallback it reports as.
+PINNED_SEED_COSTS = {"WHEAT": 10, "CARROT": 20, "TOMATO": 50, "STRAWBERRY": 100, "MELON": 80}
+PINNED_ANIMAL_COSTS = {"GOOSE": 300, "COW": 400, "SHEEP": 500}
+PINNED_LAND_ORDER = ("NE", "SW", "SE")
+PINNED_LAND_PRICES = (1000, 2000, 4000)
+PINNED_HIRE_MULT = 1
+OPENING_MONEY = 3000
+BOARD_SIZE = 10
+
+# -------------------------------------------------------------------------- errors
+
+
+class PlanModeNotImplemented(NotImplementedError):
+    """``plan`` mode has no emitter yet; G2 writes it. Never falls back to the tape."""
+
+
+class PlanRejected(RuntimeError):
+    """A layout failed constructor-time validation. ``reasons`` names every failure."""
+
+    def __init__(self, result):
+        self.result = result
+        self.reasons = tuple(result.reasons)
+        codes = sorted({reason.split(":", 1)[0] for reason in self.reasons})
+        detail = "; ".join("%s = %s" % (code, REASON_HELP.get(code, "unnamed")) for code in codes)
+        super().__init__("layout plan rejected: %s | %s" % ("; ".join(self.reasons), detail))
+
+
+REASON_HELP = {
+    "placement_step_out_of_range": "step outside the 0..718 season",
+    "placement_unknown_verb": "verb is not PLANT / BUILD_COOP / BUILD_PASTURE",
+    "placement_crop_unknown": "PLANT names a crop the pinned engine has no seed price for",
+    "placement_crop_on_build": "a BUILD_* verb carries no crop",
+    "placement_off_board": "coordinate outside boardSize",
+    "placement_never_unlocked": "quadrant is not one the engine can buy",
+    "placement_locked_quadrant": "quadrant still locked at that step (no BUY_LAND before it)",
+    "placement_tile_occupied": "tile already holds something at the adoption step",
+    "placement_unit_busy": "two placements on one unit at one step: a unit fires one verb",
+    "placement_collision": "two placements on one tile",
+    "placement_unit_unbound": "unit slot not hired yet at that step",
+    "unfunded_order": "new spend exceeds cash in hand plus declared receipts at that step",
+    "unpriced_order": "new spend has a dynamic price this check cannot bound",
+    "seed_shortfall": "the plants this plan adds need seeds its own orders do not leave on hand",
+    "duty_unit_unbound": "a duty names a unit slot the plan never hires",
+}
+
+# --------------------------------------------------------------------------- costs
+
+
+@dataclass(frozen=True)
+class Costs:
+    """Static purchase prices. ``BUY_PRODUCT`` is dynamic and therefore unbounded here."""
+
+    seed: dict = field(default_factory=lambda: dict(PINNED_SEED_COSTS))
+    animal: dict = field(default_factory=lambda: dict(PINNED_ANIMAL_COSTS))
+    land_order: tuple = PINNED_LAND_ORDER
+    land_prices: tuple = PINNED_LAND_PRICES
+    hire_mult: int = PINNED_HIRE_MULT
+    source: str = "pinned literals for kaggle_environments 1.32.7"
+
+    def hire_cost(self, already_hired_today):
+        return self.hire_mult * _fib(already_hired_today)
+
+    def order_cost(self, order, land_buys_done=0, hires_today=0):
+        """Total coins for one market order, or ``None`` when it cannot be bounded."""
+        if not order:
+            return None
+        op = order[0]
+        qty = max(0, int(order[2])) if len(order) > 2 else 1
+        if op == "BUY_SEED":
+            unit = self.seed.get(order[1] if len(order) > 1 else None)
+            return None if unit is None else unit * qty
+        if op == "BUY_ANIMAL":
+            unit = self.animal.get(order[1] if len(order) > 1 else None)
+            return None if unit is None else unit * qty
+        if op == "HIRE":
+            return self.hire_cost(hires_today)
+        if op == "BUY_LAND":
+            if land_buys_done >= len(self.land_prices):
+                return 0
+            return self.land_prices[land_buys_done]
+        return None
+
+
+def _fib(n):
+    """Same indexing as the pinned engine: _fib(0)=1, _fib(1)=1, _fib(2)=2, _fib(3)=3."""
+    a, b = 1, 1
+    for _ in range(max(0, int(n))):
+        a, b = b, a + b
+    return a
+
+
+_COSTS_CACHE = None
+
+
+def engine_costs():
+    """Costs read from the installed engine, or the pinned literals when it will not import.
+
+    The returned object always says which of the two it is, so no downstream claim can quote a
+    price without its source.
+    """
+    global _COSTS_CACHE
+    if _COSTS_CACHE is not None:
+        return _COSTS_CACHE
+    try:
+        from kaggle_environments.envs.kaggriculture import kaggriculture as module
+
+        costs = Costs(
+            seed={crop: int(spec["seed"]) for crop, spec in module.CROPS.items()},
+            animal={name: int(spec["cost"]) for name, spec in module.ANIMALS.items()},
+            land_order=tuple(module.LAND_ORDER),
+            land_prices=tuple(int(price) for price in module.LAND_PRICES),
+            hire_mult=int(module.FARM_HAND_COST_MULT),
+            source="installed engine module %s" % module.__name__,
+        )
+    except Exception as exc:  # engine absent or reshaped: say so instead of hiding it
+        costs = Costs(source="pinned literals for kaggle_environments 1.32.7 (%s)" % type(exc).__name__)
+    _COSTS_CACHE = costs
+    return costs
+
+
+def quadrant_of(x, y, board_size=BOARD_SIZE):
+    """The pinned engine's quadrant naming: y grows downward, NW is unlocked at the start."""
+    half = board_size // 2
+    return ("N" if y < half else "S") + ("W" if x < half else "E")
+
+
+# ---------------------------------------------------------------------------- plan
+
+
+@dataclass(frozen=True)
+class Funding:
+    """Cash the plan may spend: the money in hand plus receipts it declares for itself.
+
+    Receipts are the plan's own promise, so the check is incremental: it asks whether the spend
+    this plan *adds* fits the cash and declared receipts at the moment each order is submitted.
+    It does not re-derive the parent's cash curve, which is why parent-backed rows are excluded
+    (see ``LayoutPlan.validate``).
+    """
+
+    opening_money: int = OPENING_MONEY
+    receipts: tuple = ()  # ((step, coins), ...) credited only at strictly later steps
+
+
+@dataclass(frozen=True)
+class Placement:
+    """One establish-act of a season: which unit puts a crop or a structure on a tile.
+
+    ``at`` is a plan-frame coordinate used only for reachability reasoning. ``None`` means "the
+    tile the unit stands on when the verb fires", which is all a tape can say.
+    """
+
+    step: int
+    worker: int
+    verb: str
+    crop: str | None = None
+    at: tuple | None = None
+    parent_backed: bool = False
+
+
+@dataclass(frozen=True)
+class Purchase:
+    """One spend order. ``parent_backed`` rows come from the parent's own tape ledger."""
+
+    step: int
+    order: tuple
+    parent_backed: bool = False
+
+
+@dataclass(frozen=True)
+class Duty:
+    """Which unit does what: the verb mix and the walking a slot is assigned."""
+
+    worker: int
+    work: tuple
+    jobs: int
+    walking: int
+
+
+@dataclass(frozen=True)
+class ValidationResult:
+    ok: bool
+    reasons: tuple
+    checked: dict
+
+    def as_dict(self):
+        return {"ok": self.ok, "reasons": list(self.reasons), "checked": self.checked}
+
+
+@dataclass(frozen=True)
+class LayoutPlan:
+    """A season described as placements, the spend that funds them, and the unit binding."""
+
+    placements: tuple = ()
+    purchases: tuple = ()
+    duties: tuple = ()
+    funding: Funding = field(default_factory=Funding)
+    tape_index: int | None = None
+    origin: str = "constructed layout"
+
+    # -- derivation from the plan's own orders (no separate ledger to keep in sync)
+
+    @property
+    def land_buy_steps(self):
+        return tuple(p.step for p in self.purchases if p.order and p.order[0] == "BUY_LAND")
+
+    @property
+    def hire_steps(self):
+        return tuple(p.step for p in self.purchases if p.order and p.order[0] == "HIRE")
+
+    def has_parent_content(self):
+        return any(item.parent_backed for item in self.purchases) or any(
+            placement.parent_backed for placement in self.placements
+        )
+
+    def with_placement(self, placement):
+        return self._rebuild(placements=self.placements + (placement,))
+
+    def with_purchase(self, purchase):
+        return self._rebuild(purchases=self.purchases + (purchase,))
+
+    def with_funding(self, funding):
+        return self._rebuild(funding=funding)
+
+    def _rebuild(self, **overrides):
+        """One place that knows a plan's fields, so a new field cannot be dropped silently."""
+        fields = {
+            "placements": self.placements,
+            "purchases": self.purchases,
+            "duties": self.duties,
+            "funding": self.funding,
+            "tape_index": self.tape_index,
+            "origin": self.origin,
+        }
+        fields.update(overrides)
+        return LayoutPlan(**fields)
+
+    # -- validation
+
+    def validate(self, facts=None, costs=None):
+        """Return a ``ValidationResult``; never repairs a plan, only names what fails.
+
+        Structural checks run on every placement. Reachability through *time* (locked quadrant,
+        unbound unit slot) and the funding and seed checks run on placements and orders this plan
+        adds, because a parent-backed row's executability and affordability are evidenced by the
+        recorded reference episode and are not re-derived here.
+        """
+        facts = facts or PlanFacts.opening()
+        costs = costs or engine_costs()
+        reasons = []
+        seen_steps = set()
+        seen_tiles = set()
+        new_placements = [p for p in self.placements if not p.parent_backed]
+        timed_checks_apply = bool(new_placements)
+
+        for placement in sorted(self.placements, key=lambda p: (p.step, p.worker)):
+            label = "step=%s unit=%s %s" % (placement.step, placement.worker, placement.verb)
+            if placement.step < 0 or placement.step > LAST_STEP:
+                reasons.append("placement_step_out_of_range:%s" % label)
+            if placement.verb not in PLACEMENT_VERBS:
+                reasons.append("placement_unknown_verb:%s" % label)
+            if placement.verb == "PLANT":
+                if placement.crop not in costs.seed:
+                    reasons.append("placement_crop_unknown:%s" % label)
+            elif placement.verb in BUILD_VERBS and placement.crop is not None:
+                reasons.append("placement_crop_on_build:%s" % label)
+            key = (placement.step, placement.worker)
+            if key in seen_steps:
+                reasons.append("placement_unit_busy:%s" % label)
+            seen_steps.add(key)
+
+            if placement.at is not None:
+                x, y = placement.at
+                if not (0 <= x < facts.board_size and 0 <= y < facts.board_size):
+                    reasons.append("placement_off_board:%s at=(%s,%s)" % (label, x, y))
+                else:
+                    if placement.at in seen_tiles:
+                        reasons.append(
+                            "placement_collision:%s at=(%s,%s)" % (label, x, y)
+                        )
+                    seen_tiles.add(placement.at)
+                    quadrant = quadrant_of(x, y, facts.board_size)
+                    if quadrant != "NW":
+                        if quadrant not in costs.land_order:
+                            reasons.append(
+                                "placement_never_unlocked:%s quadrant=%s" % (label, quadrant)
+                            )
+                        elif timed_checks_apply and not placement.parent_backed:
+                            buys_before = sum(1 for step in self.land_buy_steps
+                                              if step < placement.step)
+                            already_open = quadrant in facts.unlocked_quadrants
+                            if not already_open and costs.land_order.index(quadrant) >= buys_before:
+                                reasons.append(
+                                    "placement_locked_quadrant:%s quadrant=%s buys_before=%s"
+                                    % (label, quadrant, buys_before)
+                                )
+                    if placement.step >= facts.step:
+                        tile = facts.tile_at(placement.at)
+                        if tile is not None:
+                            reasons.append(
+                                "placement_tile_occupied:%s at=(%s,%s) tile=%s"
+                                % (label, x, y, _tile_label(tile))
+                            )
+            if timed_checks_apply and not placement.parent_backed:
+                if placement.worker > len([s for s in self.hire_steps if s <= placement.step]):
+                    reasons.append("placement_unit_unbound:%s" % label)
+
+        for duty in self.duties:
+            if duty.worker > len(self.hire_steps):
+                reasons.append("duty_unit_unbound:unit=%s jobs=%s" % (duty.worker, duty.jobs))
+
+        spend = [p for p in self.purchases if not p.parent_backed]
+        reasons.extend(self._validate_spend(facts, costs))
+        reasons.extend(self._seed_ledger(costs))
+
+        checked = {
+            "n_placements": len(self.placements),
+            "n_new_placements": len(new_placements),
+            "n_purchases": len(self.purchases),
+            "n_new_orders": len(spend),
+            "n_duties": len(self.duties),
+            "land_buy_steps": list(self.land_buy_steps),
+            "board_size": facts.board_size,
+            "unlocked_quadrants": list(facts.unlocked_quadrants),
+            "money_at_adoption": facts.money,
+            "cost_source": costs.source,
+            "timed_checks_apply": timed_checks_apply,
+            "plan_quotes_parent_rows": self.has_parent_content(),
+        }
+        return ValidationResult(ok=not reasons, reasons=tuple(reasons), checked=checked)
+
+    def _validate_spend(self, facts, costs):
+        """Price the orders this plan adds against cash in hand plus declared receipts.
+
+        One pass in submission order, so the fibonacci hire price, the frozen land order and the
+        rule that two orders cannot spend one coin all hold. Parent-backed orders are on neither
+        side of the arithmetic: the parent's own cash curve is evidenced by the reference episode
+        and is not re-derived here.
+        """
+        reasons = []
+        held = facts.money if facts.money is not None else self.funding.opening_money
+        credited_through = -1
+        day = None
+        hires_today = 0
+        land_done = 0
+        for _, purchase in sorted(enumerate(self.purchases), key=lambda kv: (kv[1].step, kv[0])):
+            step = purchase.step
+            if day is not None and step // TURNS_PER_DAY != day:
+                hires_today = 0          # the engine resets hires_today at dawn
+            day = step // TURNS_PER_DAY
+            held += sum(
+                int(coins)
+                for (at, coins) in self.funding.receipts
+                if credited_through < at < step
+            )
+            credited_through = step
+            order = purchase.order
+            cost = costs.order_cost(order, land_buys_done=land_done, hires_today=hires_today)
+            if order and order[0] == "HIRE":
+                hires_today += 1
+            elif order and order[0] == "BUY_LAND":
+                land_done += 1
+            if purchase.parent_backed:
+                continue
+            if cost is None:
+                reasons.append("unpriced_order:step=%s %s" % (step, list(order)))
+                continue
+            if cost > held:
+                reasons.append(
+                    "unfunded_order:step=%s %s needs=%s have=%s"
+                    % (step, list(order), cost, int(held))
+                )
+            held -= cost
+        return reasons
+
+    def _seed_ledger(self, costs):
+        """The engine drops every same-crop PLANT of a turn when demand passes seeds on hand.
+
+        Applies once the plan adds a placement. Seeds are the plan's own BUY_SEED rows; the
+        parent's plants are served first and are never charged a deficit of their own, because
+        their executability is evidenced by the reference episode. Without that clamp one extra
+        plant would push every later parent plant into a reported shortfall, and the named reason
+        would describe the parent rather than the plan being refused.
+
+        The ledger credits a seed bought at step s to the plants at step s. That is optimistic:
+        the pinned engine runs the unit phase before the market phase, so a plant cannot use a seed
+        bought in the same turn. The strict rule is not used here because it reports shortfalls
+        inside the parent's own tape, and gate G1 has to be able to validate the parent plan. A
+        G2 candidate must therefore not depend on a same-step seed credit to be legal.
+        """
+        planted = [p for p in self.placements if p.verb == "PLANT" and p.crop]
+        new_crops = sorted({p.crop for p in planted if not p.parent_backed})
+        if not new_crops:
+            return []
+        reasons = []
+        for crop in new_crops:
+            bought = {}
+            for purchase in self.purchases:
+                order = purchase.order
+                if order and order[0] == "BUY_SEED" and len(order) > 2 and order[1] == crop:
+                    bought[purchase.step] = bought.get(purchase.step, 0) + int(order[2])
+            inherited, added = {}, {}
+            for placement in planted:
+                if placement.crop != crop:
+                    continue
+                bucket = inherited if placement.parent_backed else added
+                bucket[placement.step] = bucket.get(placement.step, 0) + 1
+            held = 0
+            for step in sorted(set(list(bought) + list(inherited) + list(added))):
+                held += bought.get(step, 0)
+                served = min(held, inherited.get(step, 0))
+                held -= served
+                wanted = added.get(step, 0)
+                if wanted > held:
+                    reasons.append(
+                        "seed_shortfall:%s step=%s new_plants=%s seeds=%s"
+                        % (crop, step, wanted, held)
+                    )
+                held -= min(held, wanted)
+        return reasons
+
+    def require_valid(self, facts=None, costs=None):
+        result = self.validate(facts, costs)
+        if not result.ok:
+            raise PlanRejected(result)
+        return result
+
+    def summary(self):
+        crops = {}
+        for placement in self.placements:
+            if placement.verb == "PLANT":
+                crops[placement.crop] = crops.get(placement.crop, 0) + 1
+        return {
+            "origin": self.origin,
+            "tape_index": self.tape_index,
+            "n_placements": len(self.placements),
+            "n_plant": sum(1 for p in self.placements if p.verb == "PLANT"),
+            "n_build_coop": sum(1 for p in self.placements if p.verb == "BUILD_COOP"),
+            "n_build_pasture": sum(1 for p in self.placements if p.verb == "BUILD_PASTURE"),
+            "crops": crops,
+            "n_orders": len(self.purchases),
+            "n_parent_backed_orders": sum(1 for p in self.purchases if p.parent_backed),
+            "n_duties": len(self.duties),
+            "land_buy_steps": list(self.land_buy_steps),
+            "n_hires": len(self.hire_steps),
+            "n_parent_backed_placements": sum(1 for p in self.placements if p.parent_backed),
+        }
+
+
+def _tile_label(tile):
+    if isinstance(tile, dict):
+        return str(tile.get("kind", "TILE"))
+    return str(tile)
+
+
+def load_tapes(folder=TAPE_FOLDER):
+    """The 13 parent tapes, under the same contract ``main.Policy`` enforces."""
+    tapes = json.loads((Path(folder) / "actions.json").read_text(encoding="utf-8"))
+    if len(tapes) != 13 or any(len(tape) != N_ACTIONS for tape in tapes):
+        raise ValueError("Expected 13 complete, 719-turn action tapes")
+    return tapes
+
+
+def parent_plan(tape_index=0, tapes=None, origin="parent tape row ledger"):
+    """``LayoutPlan`` pinned to one parent tape: its placements, its spend, its unit binding.
+
+    Coordinates are ``None`` throughout, because the parent's tape never names a tile: a verb's
+    tile is wherever its unit stands. So this plan is a faithful *description* of the parent
+    season that validation can reason about, and the reason gate G1 can say "the constructor was
+    run pinned to the parent's own placements" without this module inventing a layout.
+    """
+    tapes = tapes if tapes is not None else load_tapes()
+    rows = tapes[int(tape_index)]
+    placements = []
+    purchases = []
+    jobs = {}
+    walking = {}
+    work = {}
+    for step, row in enumerate(rows):
+        units = [row.get("farmer") or ["PASS"], *(row.get("hands") or [])]
+        for worker, op in enumerate(units):
+            if not op:
+                continue
+            verb = op[0]
+            if verb in MOVE_VERBS:
+                walking[worker] = walking.get(worker, 0) + 1
+                continue
+            if verb == "PASS":
+                continue
+            jobs[worker] = jobs.get(worker, 0) + 1
+            work.setdefault(worker, set()).add(verb)
+            if verb in PLACEMENT_VERBS:
+                placements.append(
+                    Placement(
+                        step=step,
+                        worker=worker,
+                        verb=verb,
+                        crop=op[1] if verb == "PLANT" and len(op) > 1 else None,
+                        at=None,
+                        parent_backed=True,
+                    )
+                )
+        for order in row.get("market") or []:
+            if order and order[0] in SPEND_ORDERS:
+                purchases.append(Purchase(step=step, order=tuple(order), parent_backed=True))
+    duties = tuple(
+        Duty(worker=worker, work=tuple(sorted(work.get(worker, ()))), jobs=jobs.get(worker, 0),
+             walking=walking.get(worker, 0))
+        for worker in sorted(set(list(work) + list(walking)))
+    )
+    return LayoutPlan(
+        placements=tuple(placements),
+        purchases=tuple(purchases),
+        duties=duties,
+        funding=Funding(),
+        tape_index=int(tape_index),
+        origin=origin,
+    )
+
+
+# ------------------------------------------------------------------- repair layer
+
+
+def parent_repair_layer(action, view, state, rows, step):
+    """Apply the parent's repairs to ``action`` and return the row to submit.
+
+    Call order is ``main.Policy.act``'s, unchanged: ``repair_weeds``,
+    ``subtract_advanced_sales``, ``advance_sales``, truncation to ``main.MAX_ORDERS``, then
+    ``liquidate`` at ``main.LAST_STEP`` (which replaces the row wholesale). Every function is the
+    parent's own object, reached through the ``main`` module, so this is a factoring and not a
+    re-implementation.
+
+    ``rows`` is the sequence ``advance_sales`` reads one turn ahead of ``step``: the routed tape in
+    copy mode, and the plan's own stream once G2 has one. ``view`` and ``state`` are
+    ``main.FarmView`` and ``main.DayState``, so the queue and debt ledgers are shared.
+    """
+    parent.repair_weeds(action, view, state, step)
+    parent.subtract_advanced_sales(action, state, step)
+    parent.advance_sales(action, view, state, rows, step)
+    action["market"] = action["market"][:parent.MAX_ORDERS]
+    if step == parent.LAST_STEP:
+        return parent.liquidate(view)
+    return action
+
+
+# --------------------------------------------------------------------- constructor
+
+
+class ProductionVolumeConstructor:
+    """Emits one complete 719-row season stream. Only ``copy`` mode works today."""
+
+    def __init__(self, folder=TAPE_FOLDER, mode=DEFAULT_MODE, plan=None, tapes=None,
+                 facts=None, costs=None):
+        if mode not in (MODE_COPY, MODE_PLAN):
+            raise ValueError("unknown mode %r, expected %r or %r" % (mode, MODE_COPY, MODE_PLAN))
+        if mode == MODE_PLAN:
+            raise PlanModeNotImplemented(
+                "plan mode has no layout-to-walk emitter; gate G2 writes plan_row(). "
+                "It raises rather than falling back to the tape, because a tape in plan clothing "
+                "would let G1 measure the parent and call it a construction."
+            )
+        self.mode = mode
+        self.tapes = tapes if tapes is not None else load_tapes(folder)
+        self.states = {}
+        self.plan = plan
+        self.validation = None
+        if plan is not None:
+            self.validation = plan.require_valid(
+                facts if facts is not None else PlanFacts.opening(), costs=costs
+            )
+
+    def __call__(self, observation, configuration=None):
+        return self.act(observation)
+
+    def reset(self):
+        self.states.clear()
+
+    def route_plan(self, observation, state, step):
+        """The parent's routing, so a copy-mode stream can be compared against the parent."""
+        if step == parent.ROUTE_STEP:
+            shops = observation["town"]["unlocked_shops"]
+            state.plan = parent.SHOP_PLANS.get(tuple(shops[:2]), 0)
+        if step == parent.FINAL_PLAN_STEP:
+            state.plan = 2
+        return state.plan
+
+    def parent_row(self, plan_index, step):
+        return deepcopy(self.tapes[int(plan_index)][step])
+
+    def plan_row(self, observation, state, step):
+        raise PlanModeNotImplemented(
+            "plan_row() is G2's deliverable: a walk order and verb timing derived from "
+            "LayoutPlan placements. Nothing here pretends it exists."
+        )
+
+    def act(self, observation):
+        step = int(observation["step"])
+        player = int(observation["player"])
+        state = self.states.get(player)
+        if state is None or step <= state.last_step:
+            state = self.states[player] = parent.DayState()
+        state.last_step = step
+
+        plan_index = self.route_plan(observation, state, step)
+        view = parent.FarmView(observation)
+        rows = self.tapes[plan_index]
+        if self.mode == MODE_PLAN:
+            raise PlanModeNotImplemented("act() in plan mode: see plan_row()")
+        action = self.parent_row(plan_index, step)
+        return parent_repair_layer(action, view, state, rows, step)
+
+
+_CONSTRUCTOR = None
+
+
+def resolve_mode(configuration=None):
+    if isinstance(configuration, dict):
+        mode = configuration.get(MODE_KEY)
+        if mode in (MODE_COPY, MODE_PLAN):
+            return str(mode)
+    return DEFAULT_MODE
+
+
+def agent(observation, configuration=None):
+    """The callable ``tape_factory.RecordingAgent`` drives: two positional arguments, always.
+
+    Unlike ``main.agent`` this does not swallow exceptions. A constructor that quietly returned
+    PASS on a bug would turn gate G1 into a false pass, so failures propagate to the recorder,
+    which reports them as a crash.
+    """
+    global _CONSTRUCTOR
+    mode = resolve_mode(configuration)
+    if _CONSTRUCTOR is None or _CONSTRUCTOR.mode != mode:
+        _CONSTRUCTOR = ProductionVolumeConstructor(mode=mode)
+    return _CONSTRUCTOR.act(observation)
+
+
+def reset_sessions():
+    """Drop the module singleton; the hook ``IsolatedFileAgent`` looks for on reset."""
+    global _CONSTRUCTOR
+    _CONSTRUCTOR = None
+
+
+# ------------------------------------------------------------------- identity check
+
+
+@dataclass(frozen=True)
+class PlanFacts:
+    """What validation may see at adoption: decision-time state, nothing later and no secrets."""
+
+    step: int = 0
+    money: int | None = OPENING_MONEY
+    board_size: int = BOARD_SIZE
+    tiles: object = None
+    unlocked_quadrants: tuple = ("NW",)
+
+    @classmethod
+    def opening(cls):
+        return cls()
+
+    @classmethod
+    def from_observation(cls, observation):
+        player = int(observation["player"])
+        farm = observation["farms"][player]
+        return cls(
+            step=int(observation["step"]),
+            money=int(farm["money"]),
+            board_size=len(farm["tiles"]),
+            tiles=farm["tiles"],
+            unlocked_quadrants=tuple(farm["unlocked_quadrants"]),
+        )
+
+    def tile_at(self, at):
+        if self.tiles is None:
+            return None
+        x, y = at
+        try:
+            return self.tiles[y][x]
+        except (IndexError, TypeError, KeyError):
+            return None
+
+
+def load_reference(path=None):
+    """The frozen parent reference, from this card's evidence file when it parses.
+
+    The recorded file currently carries two ``Loading environment open_spiel_env failed`` lines
+    of stderr ahead of its JSON, so it does not parse; the fallback therefore has to name which
+    reference it used rather than pretend the file was read. A reference with no stated source is
+    not usable as evidence.
+    """
+    path = Path(path or REFERENCE_FILE)
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return {
+            "digest": EXPECTED_DIGEST,
+            "reward": EXPECTED_REWARD,
+            "n_actions": N_ACTIONS,
+            "source": "module constant, because evidence %s is not parseable JSON (%s)"
+            % (path.name, type(exc).__name__),
+        }
+    try:
+        shown = str(path.relative_to(ROOT)).replace("\\", "/")
+    except ValueError:
+        shown = str(path)
+    return {
+        "digest": str(payload.get("digest") or EXPECTED_DIGEST),
+        "reward": float(payload.get("reward") if payload.get("reward") is not None
+                        else EXPECTED_REWARD),
+        "n_actions": int(payload.get("n_actions") or N_ACTIONS),
+        "source": "evidence file %s" % shown,
+    }
+
+
+def identity_check(seed=0, mode=DEFAULT_MODE, reference=None, tape_index=0):
+    """Run one episode through the recorder and compare against the frozen parent reference.
+
+    ``plan=parent_plan(tape_index)`` is what "pinned to the parent's own placements" means for
+    gate G1: the layout is the parent's, so a non-zero difference can only be the tool. The plan
+    is a description and an input to validation only: copy mode emits the rows of whichever tape
+    the parent's router selects, so ``tape_index`` changes which tape the quoted description
+    covers (tape 8 is the one this seed-0 reference routes to), never the emitted stream.
+
+    Only seed 0 has a frozen digest and terminal cash, so only seed 0 can return ``ok``. Any other
+    seed records one episode and reports its digest without a verdict; it is a diagnostic, not the
+    gate.
+    """
+    from tools import tape_factory
+
+    reference = reference or load_reference()
+    plan = parent_plan(tape_index=tape_index)
+    reset_sessions()
+    global _CONSTRUCTOR
+    _CONSTRUCTOR = ProductionVolumeConstructor(mode=mode, plan=plan)
+    if int(seed) == 0:
+        report, recorded = tape_factory.identity_vs_pass(
+            agent, float(reference["reward"]), str(reference["digest"])
+        )
+        verdict = "compared against the frozen seed 0 reference"
+    else:
+        recorded = tape_factory.record_episode(agent, int(seed), 0, opponent=tape_factory.PASS)
+        report = {
+            "digest": recorded.get("action_sha256"),
+            "reward": recorded.get("our_reward"),
+            "status": recorded.get("status"),
+            "crash": recorded.get("crash"),
+            "route": recorded.get("route"),
+        }
+        verdict = "no frozen reference at this seed, so no verdict is claimed"
+    ok = bool(report.get("ok", False)) and int(recorded.get("n_actions") or 0) == int(
+        reference["n_actions"]
+    )
+    return {
+        "ok": ok,
+        "digest": report.get("digest"),
+        "expected_digest": reference["digest"] if int(seed) == 0 else None,
+        "reward": report.get("reward"),
+        "n_actions": recorded.get("n_actions"),
+    }, {
+        "status": report.get("status"),
+        "crash": report.get("crash"),
+        "route": report.get("route"),
+        "expected_reward": reference["reward"],
+        "expected_n_actions": reference["n_actions"],
+        "reference_source": reference["source"],
+        "verdict": verdict,
+        "seed": int(seed),
+        "mode": mode,
+        "plan": plan.summary(),
+        "validation": _CONSTRUCTOR.validation.as_dict(),
+        "illegal": recorded.get("illegal"),
+    }
+
+
+def _first_mismatch(reference_rows, candidate_rows):
+    for step, (one, two) in enumerate(zip(reference_rows, candidate_rows)):
+        if one != two:
+            return step, one, two
+    if len(reference_rows) != len(candidate_rows):
+        return min(len(reference_rows), len(candidate_rows)), None, None
+    return None, None, None
+
+
+def run_parent_reference(seed=0):
+    """Record the parent's own stream through the same recorder, for mismatch diagnosis."""
+    from tools import tape_factory
+    from tools.isolated_file_agent import IsolatedFileAgent
+
+    with IsolatedFileAgent(str(ROOT / "main.py")) as parent_agent:
+        return tape_factory.record_episode(parent_agent, seed, 0, opponent=tape_factory.PASS)
+
+
+def record_copy_stream(seed=0, tape_index=0):
+    """Record the constructor's own pinned-to-parent stream at ``seed`` for row comparison."""
+    from tools import tape_factory
+
+    global _CONSTRUCTOR
+    reset_sessions()
+    _CONSTRUCTOR = ProductionVolumeConstructor(mode=MODE_COPY, plan=parent_plan(tape_index))
+    return tape_factory.record_episode(agent, seed, 0, opponent=tape_factory.PASS)
+
+
+def diagnose(seed=0, tape_index=0):
+    """Name the first step where copy mode and the parent differ. Two episodes; a diagnostic.
+
+    Gate G1 is a digest comparison, which is enough to pass or fail but tells you nothing about
+    where a failure starts. This plays the parent and the constructor on the same seed through the
+    same recorder so the first differing row is visible. It costs two games, so it is opt-in.
+    """
+    parent_tape = run_parent_reference(seed)
+    candidate = record_copy_stream(seed, tape_index)
+    step, one, two = _first_mismatch(
+        parent_tape["submitted_actions"], candidate["submitted_actions"]
+    )
+    return {
+        "seed": int(seed),
+        "parent_digest": parent_tape.get("action_sha256"),
+        "candidate_digest": candidate.get("action_sha256"),
+        "parent_reward": parent_tape.get("our_reward"),
+        "candidate_reward": candidate.get("our_reward"),
+        "parent_crash": parent_tape.get("crash"),
+        "candidate_crash": candidate.get("crash"),
+        "n_parent_actions": parent_tape.get("n_actions"),
+        "n_candidate_actions": candidate.get("n_actions"),
+        "first_mismatch_step": step,
+        "parent_row": one,
+        "candidate_row": two,
+    }
+
+
+def _build_parser():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--identity-check", action="store_true",
+                        help="run copy mode vs the frozen parent reference on one seed")
+    parser.add_argument("--diagnose", action="store_true",
+                        help="record parent and constructor on one seed and name the first "
+                             "differing step (two episodes)")
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--mode", choices=(MODE_COPY, MODE_PLAN), default=MODE_COPY)
+    parser.add_argument("--tape-index", type=int, default=0,
+                        help="which parent tape the pinned plan describes")
+    parser.add_argument("--reference", type=Path, default=None,
+                        help="evidence JSON holding digest/reward/n_actions")
+    parser.add_argument("--verbose", action="store_true",
+                        help="add status, crash, route, plan and validation to the printed object")
+    parser.add_argument("--out", type=Path, default=None,
+                        help="write the report here instead of only printing it")
+    return parser
+
+
+def main(argv=None):
+    args = _build_parser().parse_args(argv)
+    if not (args.identity_check or args.diagnose):
+        raise SystemExit("nothing to do: pass --identity-check, or --diagnose for the first step")
+    from tools.engine_contract import verify_installed_engine
+
+    verify_installed_engine()
+    if args.diagnose:
+        payload = diagnose(seed=args.seed, tape_index=args.tape_index)
+        text = json.dumps(payload, indent=2, allow_nan=False)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(text + "\n", encoding="utf-8")
+        print(text)
+        return 0 if payload["first_mismatch_step"] is None else 1
+    reference = load_reference(args.reference)
+    report, detail = identity_check(
+        seed=args.seed, mode=args.mode, reference=reference, tape_index=args.tape_index
+    )
+    if args.verbose:
+        payload = dict(report)
+        payload.update(detail)
+    else:
+        payload = report
+    text = json.dumps(payload, indent=2, allow_nan=False)
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 0 if report["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
