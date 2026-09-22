@@ -1,7 +1,7 @@
 {
  "card_id": "CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923",
  "class": "PRODUCTION_CANDIDATE",
- "status": "G0_DONE_G1_NOT_STARTED",
+ "status": "G1_IN_PROGRESS",
  "submission_capable": true,
  "distance_to_upload": "one_instrument_gate_plus_one_existence_census_then_paired_screen_if_survivors",
  "registered_at": "2026-09-23T03:10Z",
@@ -154,6 +154,19 @@
    },
    "not_instrumented": "produced units; see tools/delivered_units_recorder.py docstring for why a shed-derived count would double-count same-turn harvests",
    "g1_open": false
+  },
+  "g1": {
+   "recorded_at": "2026-09-23T03:27Z",
+   "evidence_first_cluster": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g1_census_seed2000064.json",
+   "arms_registered": 10,
+   "seeds_run": [
+    2000064
+   ],
+   "games": 20,
+   "distinct_candidate_streams": 10,
+   "survivors": [],
+   "reading": "Every arm trades delivered units between products rather than adding any: each one that raises WHEAT or EGG lowers at least one of FERTILIZER, MILK, STRAWBERRY, WOOL, so none is componentwise not-worse. The filter is doing its job, and the census continues over the rest of the band.",
+   "defect_fixed_before_any_run": "market slots are padded with empty lists, so the verb test ran before the length test and raised IndexError; caught with zero games played and fixed in place"
   }
  }
 }
