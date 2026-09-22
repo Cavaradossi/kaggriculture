@@ -84,6 +84,34 @@
 
 线上遵守 AGENTS.md：离线训练后只部署验证过的固定消费者，不引入在线搜索、拟合或网络依赖。具体发布检查由 [TESTING.md](TESTING.md) 和 [SUBMIT_CHECKLIST.md](SUBMIT_CHECKLIST.md) 维护。
 
+### 4.1 方法分类制度
+
+研究路线不再用互斥的“RL / 非 RL”二分法。每张新研究卡必须同时登记三层正交分类：
+
+| 字段 | 允许值 | 含义 |
+|---|---|---|
+| `method_family` | `RL`、`DP`、`SUPERVISED_ML`、`OR`、`HEURISTIC`、`SEARCH`、`GAME_THEORY`、`HYBRID` | 产生决策或候选的主要方法；混合路线还必须列出 `method_components` |
+| `decision_scope` | `FULL_POLICY`、`CRITICAL_NODE`、`MACRO_ACTION`、`ORDER_SELECTOR`、`PARAMETER_SELECTOR`、`RESIDUAL_PATCH` | 方法实际改变哪一层决策，不从算法名称推断 |
+| `deployment_form` | `ONLINE_MODEL`、`LOOKUP_TABLE`、`COMPILED_RULES`、`FIXED_TAPE`、`HYBRID_FALLBACK` | 线上真正执行的形态；离线训练后烧录权重仍是固定模型推理，不是线上训练 |
+
+同时必须填写 `base_policy`、`unique_change` 和 `fallback`。局部 RL 不能登记为整局 RL；“PPO 训练网络、线上执行导出权重”应登记为 `RL` + 对应决策范围 + `ONLINE_MODEL`。一个方法可以有多个组件，但必须标明主组件和辅助组件。
+
+旧卡不补造历史信息。能从预注册、实现或结果确认的字段才回填，并注明 `classification_status=RETROFIT_CONFIRMED`、依据和置信度；否则使用 `UNKNOWN` 或 `NOT_RECORDED`。旧结论保持不变。方法分类是索引，不是晋级证据，也不授权上传。
+
+### 4.2 路线要素检查
+
+方法名不能替代问题形式化。研究卡按主方法补齐对应的第一性要素：
+
+- `RL`：agent、environment、observation/state、action、reward、return、discount factor、policy、value function 或 `not_used`、transition、exploration、learning algorithm、hyperparameters、termination、evaluation、deployment constraint。
+- `DP`：状态充分性、状态转移方程、最优子结构、边界条件、递推顺序、复杂度和 oracle/gap。
+- `SUPERVISED_ML`：标签来源及信息边界、特征、目标/loss、训练验证留出划分、校准、OOD 与部署消费者。
+- `OR`：决策变量、目标函数、硬约束、可行性判定、求解器/启发式、optimality gap、预算和 fallback。
+- `HEURISTIC`：候选生成、评分或优先级、触发条件、适用域、证书/安全条件和 fallback。
+- `SEARCH`：搜索空间、变异算子、评估器、预算、接受准则、去重和最终编译输出。
+- `GAME_THEORY`：玩家、信息结构、行动顺序、收益、对手假设、解概念和部署化结果。
+
+这些是研究卡的可执行字段，不是要求每张卡实现一套算法百科。缺字段的旧卡只进入历史索引；新卡或 `PLAN_READY` 卡不得绕过校验。
+
 ## 5. 开源采集与考官刷新
 
 开源 intake 同时记录两类结果：

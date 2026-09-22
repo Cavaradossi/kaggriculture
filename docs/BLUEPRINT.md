@@ -77,6 +77,24 @@ obvious regressions, but an `INCONCLUSIVE_LOW_POWER` row must not be rewritten a
 present in the selected parent is a parent capability and must not be re-applied
 by the composer.
 
+### Research method classification index
+
+`replay_catalog/references/research-method-classification.json` owns the
+retrofit classification of completed research cards. It is an index, not a
+second research-state source and not promotion evidence. Each row points to
+the preregistration and, when present, result evidence; it records the three
+orthogonal method fields, the frozen base policy, the unique change, fallback,
+classification basis and confidence. Historical verdicts are immutable.
+
+`tools/validate_research_card.py` owns schema validation for new cards. It
+accepts legacy cards without the new fields and reports them as
+`LEGACY_UNCLASSIFIED`; it fails a new or `PLAN_READY` card that lacks required
+classification or method-family elements. The tool must remain backward
+compatible with existing preregistration JSON and must not rewrite cards.
+The index is updated when a completed card is archived or its implementation
+classification is corrected. It may be retired only when its owner is moved
+to a successor index with an explicit migration note.
+
 The pipeline updates when a new OSS method is harvested, a self-developed
 module reaches a stable interface, a compatibility/safety screen changes a
 status, or the current productization parent changes.  It retires only if module
