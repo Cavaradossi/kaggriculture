@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DAG_PATH = ROOT / "replay_catalog" / "references" / "oss-lineage-dag.json"
 INSIGHT = ROOT / "replay_catalog" / "references" / "insight-oss-2026-09-21.json"
+REFRESH = ROOT / "replay_catalog" / "references" / "oss-refresh-2026-09-22.json"
 UPLOADS = {
     "56401279": "dist/oss-v53-opening-signature-20260921.tar.gz",
     "56383801": "dist/oss-v50-early-yarn-20260920.tar.gz",
@@ -154,29 +155,122 @@ def build(insight_doc: dict, existing: dict) -> dict:
     }
 
 
+def refresh_nodes(refresh_doc: dict) -> tuple[list[dict], list[dict]]:
+    """Materialize source/upload lineage recorded by an OSS refresh manifest."""
+    nodes: list[dict] = []
+    edges: list[dict] = []
+    captured_at = refresh_doc["captured_at"]
+    for candidate in refresh_doc.get("candidates", []):
+        source = candidate["source"]
+        source_id = f"source:{source}"
+        nodes.append({
+            "id": source_id,
+            "kind": "oss_refresh_source",
+            "captured_at": captured_at,
+            "source": source,
+            "main_sha256": candidate.get("main_sha256"),
+            "behavior_family": candidate.get("behavior_family"),
+            "closed_loop_games": True,
+            "license_status": candidate.get("license_status"),
+            "refresh_manifest": "replay_catalog/references/oss-refresh-2026-09-22.json",
+            "not": [
+                "not a self-developed artifact",
+                "refresh evidence is time-scoped",
+            ],
+        })
+        upload = candidate.get("upload") or {}
+        submission_id = upload.get("submission_id")
+        if not submission_id:
+            continue
+        upload_id = f"upload:{submission_id}"
+        nodes.append({
+            "id": upload_id,
+            "kind": "kaggle_upload_package",
+            "captured_at": captured_at,
+            "submission_id": str(submission_id),
+            "artifact_id": upload.get("artifact_id"),
+            "declared_source": source,
+            "tag": upload.get("tag"),
+            "refresh_manifest": "replay_catalog/references/oss-refresh-2026-09-22.json",
+            "closed_loop_games": False,
+            "not": [
+                "not a self-developed artifact",
+                "public convergence is not established by this manifest",
+            ],
+        })
+        edges.append({
+            "type": "derived_from",
+            "from": upload_id,
+            "to": source_id,
+            "evidence": {
+                "relation": "OSS_REFRESH_UPLOAD",
+                "manifest": "replay_catalog/references/oss-refresh-2026-09-22.json",
+                "closed_loop": False,
+            },
+        })
+    return nodes, edges
+
+
+def merge_refresh(existing: dict, refresh_doc: dict) -> dict:
+    nodes, edges = refresh_nodes(refresh_doc)
+    merged = {node["id"]: node for node in existing["nodes"]}
+    merged.update({node["id"]: node for node in nodes})
+    edge_rows = list(existing["edges"])
+    for edge in edges:
+        if not any(
+            row["type"] == edge["type"]
+            and row["from"] == edge["from"]
+            and row["to"] == edge["to"]
+            for row in edge_rows
+        ):
+            edge_rows.append(edge)
+    out = {
+        **existing,
+        "nodes": [{k: v for k, v in node.items() if k != "license_status"}
+                  for node in merged.values()],
+        "edges": edge_rows,
+        "refresh_manifests": sorted(set(
+            existing.get("refresh_manifests", [])
+            + ["replay_catalog/references/oss-refresh-2026-09-22.json"]
+        )),
+    }
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--insight", type=Path, default=INSIGHT)
+    parser.add_argument("--refresh", type=Path, default=REFRESH)
     parser.add_argument("--dag", type=Path, default=DAG_PATH)
     parser.add_argument("--check", action="store_true", help="report without writing")
     args = parser.parse_args()
-    insight_doc = json.loads(args.insight.read_text(encoding="utf-8"))
-    rebuilt = build(insight_doc, json.loads(args.dag.read_text(encoding="utf-8")))
+    insight_path = args.insight if args.insight.is_absolute() else ROOT / args.insight
+    dag_path = args.dag if args.dag.is_absolute() else ROOT / args.dag
+    refresh_path = args.refresh if args.refresh.is_absolute() else ROOT / args.refresh
+    insight_doc = json.loads(insight_path.read_text(encoding="utf-8"))
+    rebuilt = build(insight_doc, json.loads(dag_path.read_text(encoding="utf-8")))
+    if refresh_path.is_file():
+        rebuilt = merge_refresh(
+            rebuilt,
+            json.loads(refresh_path.read_text(encoding="utf-8")),
+        )
     rebuilt["source"] = " | ".join([
-        args.dag.name + " prior content",
-        f"python tools/build_oss_lineage_dag.py --insight {args.insight.relative_to(ROOT).as_posix()}",
+        dag_path.name + " prior content",
+        f"python tools/build_oss_lineage_dag.py --insight {insight_path.relative_to(ROOT).as_posix()}",
     ])
     rebuilt["last_rebuild"] = {
         "at": datetime.now(timezone.utc).isoformat(),
-        "from": args.insight.relative_to(ROOT).as_posix(),
-        "added": "static captures of 2026-09-21, the _R108_DATA shared-payload group "
-                 "and the in-slot upload packages",
+        "from": insight_path.relative_to(ROOT).as_posix(),
+        "refresh": refresh_path.relative_to(ROOT).as_posix()
+        if refresh_path.is_file() else None,
+        "added": "static captures of 2026-09-21, refresh-manifest source/upload nodes, "
+                 "the _R108_DATA shared-payload group and the in-slot upload packages",
         "still": "a provenance graph, not a ranking or a promotion gate",
     }
-    before = len(json.loads(args.dag.read_text(encoding="utf-8"))["nodes"])
+    before = len(json.loads(dag_path.read_text(encoding="utf-8"))["nodes"])
     print(f"nodes {before} -> {len(rebuilt['nodes'])}, edges -> {len(rebuilt['edges'])}")
     if not args.check:
-        args.dag.write_text(
+        dag_path.write_text(
             json.dumps(rebuilt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0
 

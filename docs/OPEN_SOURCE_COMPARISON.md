@@ -75,6 +75,9 @@ V53 新捕获与本地冻结源码相同，已包含 V219/V233、CARROT2、PREDI
   不能写作“没有新代码”。
 - 补抓后仍须分开记录 promotion screen 和 method harvest：整包弱、重复、分析本或暂时不可提取，
   都不能自动关闭方法价值。
+- 每次 refresh manifest 完成后，必须运行 `tools/build_oss_lineage_dag.py` 并在 manifest
+  的 `lineage_tracking.status` 记录 `RECORDED_IN_DAG`；来源节点、上传节点和
+  `derived_from` 边缺一不可。没有这一步，refresh 只能算临时结果，不能算完成入库。
 
 ### 机制账本（2026-09-15）
 
@@ -457,4 +460,3 @@ Solution -> controlled result -> Conclusion`：静态结构只生成待测候选
 天梯、不做机制拼接。机器可读机制行、血缘节点和证据路径见
 `replay_catalog/references/oss-mechanism-inventory.json`；人类可读的
 解释不替代该账本的 provenance 字段。
-
