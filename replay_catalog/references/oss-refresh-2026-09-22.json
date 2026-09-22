@@ -62,6 +62,20 @@
   "dedup_decision": "Farmer John and Yummers are behavior-family relatives, not behavior-equivalent: their 11-hour public scores differed by 66.7 and the local paired screen was 2W/6D/0L for Farmer John over Yummers. Related-family status does not suppress either upload.",
   "upload_policy": "Both were uploaded as observation challengers under explicit operator request; this is not a strict self-research promotion claim."
   ,
+  "lineage_tracking": {
+    "dag_path": "replay_catalog/references/oss-lineage-dag.json",
+    "dag_builder": "python tools/build_oss_lineage_dag.py --refresh replay_catalog/references/oss-refresh-2026-09-22.json",
+    "source_nodes": [
+      "source:lynnsakurai/farmer-john-and-the-wheat-seller",
+      "source:nathanjacob/kaggriculture-pipe-18-six-layers"
+    ],
+    "upload_nodes": [
+      "upload:56445003",
+      "upload:56445007"
+    ],
+    "status": "RECORDED_IN_DAG",
+    "updated_at": "2026-09-22T00:00:00+00:00"
+  },
   "follow_up_observation": {
     "captured_at": "2026-09-21T23:02:53.7802360Z",
     "source": "kaggle competitions submissions -c kaggriculture --csv; kaggle competitions episodes 56445003 --format json; kaggle competitions episodes 56445007 --format json",

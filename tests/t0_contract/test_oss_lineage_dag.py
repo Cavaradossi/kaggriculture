@@ -7,6 +7,7 @@ from tools.opponent_shelf import sha256_file
 
 ROOT = Path(__file__).resolve().parents[2]
 DAG = ROOT / "replay_catalog" / "references" / "oss-lineage-dag.json"
+REFRESH = ROOT / "replay_catalog" / "references" / "oss-refresh-2026-09-22.json"
 EXTRACT = (
     ROOT / ".research" / "open_source" / "extracted_agents"
     / "oss-shop-router-0911-simple" / "main.py"
@@ -31,6 +32,29 @@ ALLOWED_EDGES = {
 
 def _load():
     return assert_external_evidence(json.loads(DAG.read_text(encoding="utf-8")), DAG)
+
+
+def _load_refresh():
+    return json.loads(REFRESH.read_text(encoding="utf-8"))
+
+
+def test_latest_oss_refresh_is_materialized_in_dag():
+    refresh = _load_refresh()
+    dag = _load()
+    nodes = {node["id"]: node for node in dag["nodes"]}
+    tracking = refresh["lineage_tracking"]
+    assert tracking["status"] == "RECORDED_IN_DAG"
+    for node_id in tracking["source_nodes"] + tracking["upload_nodes"]:
+        assert node_id in nodes
+    for upload_id, source_id in zip(
+        tracking["upload_nodes"], tracking["source_nodes"]
+    ):
+        assert any(
+            edge["type"] == "derived_from"
+            and edge["from"] == upload_id
+            and edge["to"] == source_id
+            for edge in dag["edges"]
+        )
 
 
 def test_dag_provenance_and_min_0911_nodes():
