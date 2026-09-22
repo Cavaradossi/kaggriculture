@@ -1,0 +1,77 @@
+{
+ "schema_version": 1,
+ "kind": "sold_unit_dominance_census_complete",
+ "card": "CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923",
+ "captured_at": "2026-09-22T19:44:29Z",
+ "sources": [
+  "src/agent/experiments/results/sold_unit_dominance_census_20260923\\g1_census_seed2000064.json",
+  "src/agent/experiments/results/sold_unit_dominance_census_20260923\\g1_census_seeds2000065-69.json",
+  "src/agent/experiments/results/sold_unit_dominance_census_20260923\\g1_census_seeds2000070-73.json"
+ ],
+ "clusters": [
+  2000064,
+  2000065,
+  2000066,
+  2000067,
+  2000068,
+  2000069,
+  2000070,
+  2000071,
+  2000072,
+  2000073
+ ],
+ "arms": [
+  "joint_single_days_13_30_x05__single_days_13_30_x20",
+  "joint_single_days_13_30_x20__single_days_6_12_x05",
+  "joint_single_days_6_12_x05__single_days_6_12_x20",
+  "joint_single_days_6_12_x20__single_days_1_5_x05",
+  "single_days_13_30_x05",
+  "single_days_13_30_x20",
+  "single_days_1_5_x05",
+  "single_days_1_5_x20",
+  "single_days_6_12_x05",
+  "single_days_6_12_x20"
+ ],
+ "games": 200,
+ "engine_budget_g1": 200,
+ "budget_spent_exactly": true,
+ "max_abs_coin_gap": 0.0,
+ "survivor_rows": [
+  {
+   "seed": 2000065,
+   "arm": "single_days_1_5_x20",
+   "products_higher": [
+    "WHEAT"
+   ],
+   "wheat_units_added": 7
+  },
+  {
+   "seed": 2000069,
+   "arm": "single_days_1_5_x20",
+   "products_higher": [
+    "WHEAT"
+   ],
+   "wheat_units_added": 6
+  },
+  {
+   "seed": 2000072,
+   "arm": "single_days_1_5_x20",
+   "products_higher": [
+    "WHEAT"
+   ],
+   "wheat_units_added": 5
+  },
+  {
+   "seed": 2000073,
+   "arm": "single_days_1_5_x20",
+   "products_higher": [
+    "WHEAT"
+   ],
+   "wheat_units_added": 7
+  }
+ ],
+ "survivor_arms": [
+  "single_days_1_5_x20"
+ ],
+ "reading": "One arm of ten dominates, and only on four of ten clusters: doubling the parent's quantity-bearing orders in days 1-5 delivers five to seven more WHEAT units and no fewer of anything else. The other six clusters lose a product to the same arm, so the certificate is per world. Whether six wheat units are worth their shared-market price impact is G2's question, not this one."
+}

@@ -1,0 +1,4229 @@
+{
+ "schema_version": 1,
+ "kind": "sold_unit_dominance_census",
+ "card": "CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923",
+ "captured_at": "2026-09-22T19:43:40Z",
+ "source": "python tools/dominance_arm_enumerator.py --opponent tests\\fixtures\\opponents\\king-buy30-sell25\\main.py --seeds 2000070 2000071 2000072 2000073",
+ "entry": "D:\\project\\Kaggriculture.sold-unit-dominance-census\\main.py",
+ "opponent": "tests\\fixtures\\opponents\\king-buy30-sell25\\main.py",
+ "arms_registered": 10,
+ "seeds": [
+  2000070,
+  2000071,
+  2000072,
+  2000073
+ ],
+ "games": 80,
+ "seconds": 343.1,
+ "objective_contains_no_cash_term": true,
+ "arms_that_left_the_stream_untouched": [],
+ "worst_coin_reconciliation_gap": 0.0,
+ "survivor_arms": [
+  "single_days_1_5_x20"
+ ],
+ "distinct_candidate_streams": 37,
+ "rows": [
+  {
+   "arm": "joint_single_days_13_30_x05__single_days_13_30_x20",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 0.5
+    },
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 10522,
+   "seed": 2000070,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "965a4f22f6da62cad63fc6f5e6c5a74665bb91647faf4c720bed63a22b4c4674",
+   "parent_stream_sha256": "2d39eae2d0e5796b541d9a3ac8a99c2fb46080c94788729f690c78f953b07fe0",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 33,
+     "revenue": 1517.0
+    },
+    "FERTILIZER": {
+     "units": 287,
+     "revenue": 14011.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 138,
+     "revenue": 22732.0
+    },
+    "STRAWBERRY": {
+     "units": 244,
+     "revenue": 17135.0
+    },
+    "WHEAT": {
+     "units": 162,
+     "revenue": 5322.0
+    },
+    "WOOL": {
+     "units": 201,
+     "revenue": 48477.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 2583.0
+    },
+    "FERTILIZER": {
+     "units": 336,
+     "revenue": 14351.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 190,
+     "revenue": 40065.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 26128.0
+    },
+    "WHEAT": {
+     "units": 280,
+     "revenue": 8214.0
+    },
+    "WOOL": {
+     "units": 272,
+     "revenue": 65063.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WHEAT",
+     "WOOL"
+    ],
+    "products_higher": []
+   }
+  },
+  {
+   "arm": "joint_single_days_13_30_x20__single_days_6_12_x05",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 2.0
+    },
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 7840,
+   "seed": 2000070,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "9c012d6cbcfdfaf6543e578cc038c915394727f69b072e0abddc418bde7b9d14",
+   "parent_stream_sha256": "2d39eae2d0e5796b541d9a3ac8a99c2fb46080c94788729f690c78f953b07fe0",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4920.0
+    },
+    "FERTILIZER": {
+     "units": 217,
+     "revenue": 11917.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 12973.0
+    },
+    "MILK": {
+     "units": 131,
+     "revenue": 26440.0
+    },
+    "STRAWBERRY": {
+     "units": 87,
+     "revenue": 13592.0
+    },
+    "WHEAT": {
+     "units": 357,
+     "revenue": 10529.0
+    },
+    "WOOL": {
+     "units": 69,
+     "revenue": 16110.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 2583.0
+    },
+    "FERTILIZER": {
+     "units": 336,
+     "revenue": 14351.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 190,
+     "revenue": 40065.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 26128.0
+    },
+    "WHEAT": {
+     "units": 280,
+     "revenue": 8214.0
+    },
+    "WOOL": {
+     "units": 272,
+     "revenue": 65063.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "joint_single_days_6_12_x05__single_days_6_12_x20",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 0.5
+    },
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 2696,
+   "seed": 2000070,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "bc0bc86650853d8ac8280baa15dd0af30319e4ad3f2f4cd56e633629fc4a8985",
+   "parent_stream_sha256": "2d39eae2d0e5796b541d9a3ac8a99c2fb46080c94788729f690c78f953b07fe0",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4156.0
+    },
+    "FERTILIZER": {
+     "units": 234,
+     "revenue": 12181.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 177,
+     "revenue": 19776.0
+    },
+    "STRAWBERRY": {
+     "units": 152,
+     "revenue": 22226.0
+    },
+    "WHEAT": {
+     "units": 321,
+     "revenue": 11852.0
+    },
+    "WOOL": {
+     "units": 118,
+     "revenue": 25084.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 2583.0
+    },
+    "FERTILIZER": {
+     "units": 336,
+     "revenue": 14351.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 190,
+     "revenue": 40065.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 26128.0
+    },
+    "WHEAT": {
+     "units": 280,
+     "revenue": 8214.0
+    },
+    "WOOL": {
+     "units": 272,
+     "revenue": 65063.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "joint_single_days_6_12_x20__single_days_1_5_x05",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 2.0
+    },
+    {
+     "name": "days_1_5",
+     "days": [
+      1,
+      6
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 2356,
+   "seed": 2000070,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "b38b13997902c996695da3804f985b4d9460864093cdd5075edfa4a6a7c04e52",
+   "parent_stream_sha256": "2d39eae2d0e5796b541d9a3ac8a99c2fb46080c94788729f690c78f953b07fe0",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 79,
+     "revenue": 4942.0
+    },
+    "EGG": {
+     "units": 18,
+     "revenue": 1207.0
+    },
+    "FERTILIZER": {
+     "units": 125,
+     "revenue": 8974.0
+    },
+    "MELON": {
+     "units": 64,
+     "revenue": 13177.0
+    },
+    "MILK": {
+     "units": 44,
+     "revenue": 1259.0
+    },
+    "STRAWBERRY": {
+     "units": 100,
+     "revenue": 16822.0
+    },
+    "WHEAT": {
+     "units": 378,
+     "revenue": 14737.0
+    },
+    "WOOL": {
+     "units": 52,
+     "revenue": 10446.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 2583.0
+    },
+    "FERTILIZER": {
+     "units": 336,
+     "revenue": 14351.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 190,
+     "revenue": 40065.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 26128.0
+    },
+    "WHEAT": {
+     "units": 280,
+     "revenue": 8214.0
+    },
+    "WOOL": {
+     "units": 272,
+     "revenue": 65063.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "FERTILIZER",
+     "MELON",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "EGG",
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_13_30_x05",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 6068,
+   "seed": 2000070,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "4ad02c35352c983389562273a9e6d30cb06dcf67ff2aaf9ea205d4d937e70f46",
+   "parent_stream_sha256": "2d39eae2d0e5796b541d9a3ac8a99c2fb46080c94788729f690c78f953b07fe0",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 17,
+     "revenue": 677.0
+    },
+    "FERTILIZER": {
+     "units": 225,
+     "revenue": 12918.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 112,
+     "revenue": 21520.0
+    },
+    "STRAWBERRY": {
+     "units": 225,
+     "revenue": 18092.0
+    },
+    "WHEAT": {
+     "units": 130,
+     "revenue": 4484.0
+    },
+    "WOOL": {
+     "units": 150,
+     "revenue": 36090.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 2583.0
+    },
+    "FERTILIZER": {
+     "units": 336,
+     "revenue": 14351.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 190,
+     "revenue": 40065.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 26128.0
+    },
+    "WHEAT": {
+     "units": 280,
+     "revenue": 8214.0
+    },
+    "WOOL": {
+     "units": 272,
+     "revenue": 65063.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WHEAT",
+     "WOOL"
+    ],
+    "products_higher": []
+   }
+  },
+  {
+   "arm": "single_days_13_30_x20",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 6068,
+   "seed": 2000070,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "7232451d3274afb68558724d1ad49a2114881784aee7aa93e27b1915a46d6fc3",
+   "parent_stream_sha256": "2d39eae2d0e5796b541d9a3ac8a99c2fb46080c94788729f690c78f953b07fe0",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 2585.0
+    },
+    "FERTILIZER": {
+     "units": 380,
+     "revenue": 15242.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 190,
+     "revenue": 39634.0
+    },
+    "STRAWBERRY": {
+     "units": 236,
+     "revenue": 25767.0
+    },
+    "WHEAT": {
+     "units": 283,
+     "revenue": 8307.0
+    },
+    "WOOL": {
+     "units": 269,
+     "revenue": 64348.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 2583.0
+    },
+    "FERTILIZER": {
+     "units": 336,
+     "revenue": 14351.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 190,
+     "revenue": 40065.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 26128.0
+    },
+    "WHEAT": {
+     "units": 280,
+     "revenue": 8214.0
+    },
+    "WOOL": {
+     "units": 272,
+     "revenue": 65063.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "FERTILIZER",
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_1_5_x05",
+   "moves": [
+    {
+     "name": "days_1_5",
+     "days": [
+      1,
+      6
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 584,
+   "seed": 2000070,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "62aa3beb825943fd30dd672289977a3a969f33c8e9d88150f6fc7df47a536712",
+   "parent_stream_sha256": "2d39eae2d0e5796b541d9a3ac8a99c2fb46080c94788729f690c78f953b07fe0",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4325.0
+    },
+    "EGG": {
+     "units": 18,
+     "revenue": 1189.0
+    },
+    "FERTILIZER": {
+     "units": 158,
+     "revenue": 10585.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 69,
+     "revenue": 2132.0
+    },
+    "STRAWBERRY": {
+     "units": 131,
+     "revenue": 28612.0
+    },
+    "WHEAT": {
+     "units": 340,
+     "revenue": 13723.0
+    },
+    "WOOL": {
+     "units": 65,
+     "revenue": 10329.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 2583.0
+    },
+    "FERTILIZER": {
+     "units": 336,
+     "revenue": 14351.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 190,
+     "revenue": 40065.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 26128.0
+    },
+    "WHEAT": {
+     "units": 280,
+     "revenue": 8214.0
+    },
+    "WOOL": {
+     "units": 272,
+     "revenue": 65063.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "EGG",
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_1_5_x20",
+   "moves": [
+    {
+     "name": "days_1_5",
+     "days": [
+      1,
+      6
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 584,
+   "seed": 2000070,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "90cff9dc18579205defe20f756ba77e86f91cbb18f6f96e4dc900b0190f2f817",
+   "parent_stream_sha256": "2d39eae2d0e5796b541d9a3ac8a99c2fb46080c94788729f690c78f953b07fe0",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 3568.0
+    },
+    "FERTILIZER": {
+     "units": 335,
+     "revenue": 14132.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 190,
+     "revenue": 44724.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 25882.0
+    },
+    "WHEAT": {
+     "units": 288,
+     "revenue": 10401.0
+    },
+    "WOOL": {
+     "units": 273,
+     "revenue": 31861.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 2583.0
+    },
+    "FERTILIZER": {
+     "units": 336,
+     "revenue": 14351.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 190,
+     "revenue": 40065.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 26128.0
+    },
+    "WHEAT": {
+     "units": 280,
+     "revenue": 8214.0
+    },
+    "WOOL": {
+     "units": 272,
+     "revenue": 65063.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "FERTILIZER"
+    ],
+    "products_higher": [
+     "WHEAT",
+     "WOOL"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_6_12_x05",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 1772,
+   "seed": 2000070,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "e3fe680a0f35c728a47032bbb0b3d51046528d64e5ee682fce88932a596fbb6a",
+   "parent_stream_sha256": "2d39eae2d0e5796b541d9a3ac8a99c2fb46080c94788729f690c78f953b07fe0",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4923.0
+    },
+    "FERTILIZER": {
+     "units": 182,
+     "revenue": 10496.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 12973.0
+    },
+    "MILK": {
+     "units": 119,
+     "revenue": 24267.0
+    },
+    "STRAWBERRY": {
+     "units": 83,
+     "revenue": 13136.0
+    },
+    "WHEAT": {
+     "units": 290,
+     "revenue": 9161.0
+    },
+    "WOOL": {
+     "units": 69,
+     "revenue": 16112.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 2583.0
+    },
+    "FERTILIZER": {
+     "units": 336,
+     "revenue": 14351.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 190,
+     "revenue": 40065.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 26128.0
+    },
+    "WHEAT": {
+     "units": 280,
+     "revenue": 8214.0
+    },
+    "WOOL": {
+     "units": 272,
+     "revenue": 65063.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_6_12_x20",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 1772,
+   "seed": 2000070,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "fa255b6236ce2adc1e93ecd10fed02266b173b2408a7207f8388653fb0c4a8cf",
+   "parent_stream_sha256": "2d39eae2d0e5796b541d9a3ac8a99c2fb46080c94788729f690c78f953b07fe0",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 2583.0
+    },
+    "FERTILIZER": {
+     "units": 239,
+     "revenue": 12611.0
+    },
+    "MELON": {
+     "units": 69,
+     "revenue": 13875.0
+    },
+    "MILK": {
+     "units": 160,
+     "revenue": 35015.0
+    },
+    "STRAWBERRY": {
+     "units": 212,
+     "revenue": 27455.0
+    },
+    "WHEAT": {
+     "units": 375,
+     "revenue": 11032.0
+    },
+    "WOOL": {
+     "units": 169,
+     "revenue": 40950.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 2583.0
+    },
+    "FERTILIZER": {
+     "units": 336,
+     "revenue": 14351.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14278.0
+    },
+    "MILK": {
+     "units": 190,
+     "revenue": 40065.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 26128.0
+    },
+    "WHEAT": {
+     "units": 280,
+     "revenue": 8214.0
+    },
+    "WOOL": {
+     "units": 272,
+     "revenue": 65063.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "FERTILIZER",
+     "MELON",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "joint_single_days_13_30_x05__single_days_13_30_x20",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 0.5
+    },
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 10522,
+   "seed": 2000071,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "c17eae2429bf21535b9ccf224e13d853c05468b6235519fa1d4ef9849ff8a81a",
+   "parent_stream_sha256": "73c1ac87b586239d17c77df21b3fc4b645418e34193e7b742a99bb69575cf4ca",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 34,
+     "revenue": 1812.0
+    },
+    "EGG": {
+     "units": 39,
+     "revenue": 2418.0
+    },
+    "FERTILIZER": {
+     "units": 284,
+     "revenue": 15778.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 185,
+     "revenue": 12771.0
+    },
+    "STRAWBERRY": {
+     "units": 236,
+     "revenue": 22563.0
+    },
+    "WHEAT": {
+     "units": 195,
+     "revenue": 8137.0
+    },
+    "WOOL": {
+     "units": 103,
+     "revenue": 4564.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4064.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4797.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16522.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 19166.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 40833.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12702.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 4630.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WHEAT",
+     "WOOL"
+    ],
+    "products_higher": []
+   }
+  },
+  {
+   "arm": "joint_single_days_13_30_x20__single_days_6_12_x05",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 2.0
+    },
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 7840,
+   "seed": 2000071,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "73e4c07315243f809fc7ccefc0cec021624b254b4e28b3609a326d998d01b4bd",
+   "parent_stream_sha256": "73c1ac87b586239d17c77df21b3fc4b645418e34193e7b742a99bb69575cf4ca",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 79,
+     "revenue": 4694.0
+    },
+    "EGG": {
+     "units": 27,
+     "revenue": 1567.0
+    },
+    "FERTILIZER": {
+     "units": 212,
+     "revenue": 13096.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 13887.0
+    },
+    "MILK": {
+     "units": 92,
+     "revenue": 17422.0
+    },
+    "STRAWBERRY": {
+     "units": 66,
+     "revenue": 13083.0
+    },
+    "WHEAT": {
+     "units": 339,
+     "revenue": 10954.0
+    },
+    "WOOL": {
+     "units": 69,
+     "revenue": 9591.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4064.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4797.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16522.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 19166.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 40833.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12702.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 4630.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "joint_single_days_6_12_x05__single_days_6_12_x20",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 0.5
+    },
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 2696,
+   "seed": 2000071,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "b4728de86a4e0f6fb410a6408f4e52ef16fd8b70e5bde6408e2f1c81f0465b29",
+   "parent_stream_sha256": "73c1ac87b586239d17c77df21b3fc4b645418e34193e7b742a99bb69575cf4ca",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 3619.0
+    },
+    "EGG": {
+     "units": 54,
+     "revenue": 3481.0
+    },
+    "FERTILIZER": {
+     "units": 278,
+     "revenue": 14925.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 185,
+     "revenue": 18412.0
+    },
+    "STRAWBERRY": {
+     "units": 126,
+     "revenue": 17185.0
+    },
+    "WHEAT": {
+     "units": 329,
+     "revenue": 13712.0
+    },
+    "WOOL": {
+     "units": 107,
+     "revenue": 9958.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4064.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4797.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16522.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 19166.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 40833.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12702.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 4630.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "joint_single_days_6_12_x20__single_days_1_5_x05",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 2.0
+    },
+    {
+     "name": "days_1_5",
+     "days": [
+      1,
+      6
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 2356,
+   "seed": 2000071,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "b38b13997902c996695da3804f985b4d9460864093cdd5075edfa4a6a7c04e52",
+   "parent_stream_sha256": "73c1ac87b586239d17c77df21b3fc4b645418e34193e7b742a99bb69575cf4ca",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 79,
+     "revenue": 5110.0
+    },
+    "EGG": {
+     "units": 18,
+     "revenue": 1008.0
+    },
+    "FERTILIZER": {
+     "units": 126,
+     "revenue": 8984.0
+    },
+    "MELON": {
+     "units": 64,
+     "revenue": 13265.0
+    },
+    "MILK": {
+     "units": 44,
+     "revenue": 9729.0
+    },
+    "STRAWBERRY": {
+     "units": 100,
+     "revenue": 22456.0
+    },
+    "WHEAT": {
+     "units": 378,
+     "revenue": 16355.0
+    },
+    "WOOL": {
+     "units": 52,
+     "revenue": 3995.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4064.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4797.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16522.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 19166.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 40833.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12702.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 4630.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MELON",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_13_30_x05",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 6068,
+   "seed": 2000071,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "aeb3ee55378d897530c79418afc22e8faa12b2d94d6591045d221208f5c6b942",
+   "parent_stream_sha256": "73c1ac87b586239d17c77df21b3fc4b645418e34193e7b742a99bb69575cf4ca",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 18,
+     "revenue": 875.0
+    },
+    "EGG": {
+     "units": 16,
+     "revenue": 955.0
+    },
+    "FERTILIZER": {
+     "units": 176,
+     "revenue": 12396.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 112,
+     "revenue": 13914.0
+    },
+    "STRAWBERRY": {
+     "units": 204,
+     "revenue": 32371.0
+    },
+    "WHEAT": {
+     "units": 132,
+     "revenue": 5363.0
+    },
+    "WOOL": {
+     "units": 66,
+     "revenue": 4515.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4064.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4797.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16522.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 19166.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 40833.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12702.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 4630.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WHEAT",
+     "WOOL"
+    ],
+    "products_higher": []
+   }
+  },
+  {
+   "arm": "single_days_13_30_x20",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 6068,
+   "seed": 2000071,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "f1a063d09f8099e7194874bd6434dcc53f85b73fea5f658fc0d57ba3bf37f6c9",
+   "parent_stream_sha256": "73c1ac87b586239d17c77df21b3fc4b645418e34193e7b742a99bb69575cf4ca",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4059.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4790.0
+    },
+    "FERTILIZER": {
+     "units": 386,
+     "revenue": 17580.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 239,
+     "revenue": 18938.0
+    },
+    "STRAWBERRY": {
+     "units": 238,
+     "revenue": 40248.0
+    },
+    "WHEAT": {
+     "units": 311,
+     "revenue": 12921.0
+    },
+    "WOOL": {
+     "units": 157,
+     "revenue": 4626.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4064.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4797.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16522.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 19166.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 40833.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12702.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 4630.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "FERTILIZER",
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_1_5_x05",
+   "moves": [
+    {
+     "name": "days_1_5",
+     "days": [
+      1,
+      6
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 584,
+   "seed": 2000071,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "dfef72e8d34967b53675334cf23c1cac70b80cbc7a83f70848fe8e87999df646",
+   "parent_stream_sha256": "73c1ac87b586239d17c77df21b3fc4b645418e34193e7b742a99bb69575cf4ca",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4292.0
+    },
+    "EGG": {
+     "units": 18,
+     "revenue": 946.0
+    },
+    "FERTILIZER": {
+     "units": 158,
+     "revenue": 10522.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14389.0
+    },
+    "MILK": {
+     "units": 69,
+     "revenue": 18005.0
+    },
+    "STRAWBERRY": {
+     "units": 131,
+     "revenue": 34563.0
+    },
+    "WHEAT": {
+     "units": 340,
+     "revenue": 14011.0
+    },
+    "WOOL": {
+     "units": 65,
+     "revenue": 4008.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4064.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4797.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16522.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 19166.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 40833.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12702.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 4630.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_1_5_x20",
+   "moves": [
+    {
+     "name": "days_1_5",
+     "days": [
+      1,
+      6
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 584,
+   "seed": 2000071,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "276c8599208ef73425cf3837a901eb7e8f61ca16e366507953eef1e113e3c1a0",
+   "parent_stream_sha256": "73c1ac87b586239d17c77df21b3fc4b645418e34193e7b742a99bb69575cf4ca",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 3900.0
+    },
+    "EGG": {
+     "units": 77,
+     "revenue": 4161.0
+    },
+    "FERTILIZER": {
+     "units": 341,
+     "revenue": 15435.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 38938.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 51967.0
+    },
+    "WHEAT": {
+     "units": 314,
+     "revenue": 13820.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 5708.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4064.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4797.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16522.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 19166.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 40833.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12702.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 4630.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "EGG",
+     "FERTILIZER"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_6_12_x05",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 1772,
+   "seed": 2000071,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "8cdc31d750bfd5c66a160056dbe578cd5cb362c02221783d142e3bc8fb73441d",
+   "parent_stream_sha256": "73c1ac87b586239d17c77df21b3fc4b645418e34193e7b742a99bb69575cf4ca",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 76,
+     "revenue": 4530.0
+    },
+    "EGG": {
+     "units": 22,
+     "revenue": 1273.0
+    },
+    "FERTILIZER": {
+     "units": 172,
+     "revenue": 11241.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 13887.0
+    },
+    "MILK": {
+     "units": 83,
+     "revenue": 15848.0
+    },
+    "STRAWBERRY": {
+     "units": 60,
+     "revenue": 11979.0
+    },
+    "WHEAT": {
+     "units": 256,
+     "revenue": 8625.0
+    },
+    "WOOL": {
+     "units": 69,
+     "revenue": 9078.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4064.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4797.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16522.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 19166.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 40833.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12702.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 4630.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WHEAT",
+     "WOOL"
+    ],
+    "products_higher": []
+   }
+  },
+  {
+   "arm": "single_days_6_12_x20",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 1772,
+   "seed": 2000071,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "438331b5c782bd10c25547b1268ef874d9d38dbb44763d9940515878b2994bc0",
+   "parent_stream_sha256": "73c1ac87b586239d17c77df21b3fc4b645418e34193e7b742a99bb69575cf4ca",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4064.0
+    },
+    "EGG": {
+     "units": 19,
+     "revenue": 1184.0
+    },
+    "FERTILIZER": {
+     "units": 244,
+     "revenue": 14310.0
+    },
+    "MELON": {
+     "units": 54,
+     "revenue": 11934.0
+    },
+    "MILK": {
+     "units": 188,
+     "revenue": 26777.0
+    },
+    "STRAWBERRY": {
+     "units": 171,
+     "revenue": 33465.0
+    },
+    "WHEAT": {
+     "units": 366,
+     "revenue": 15206.0
+    },
+    "WOOL": {
+     "units": 86,
+     "revenue": 4081.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4064.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4797.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16522.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 19166.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 40833.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12702.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 4630.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "EGG",
+     "FERTILIZER",
+     "MELON",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "joint_single_days_13_30_x05__single_days_13_30_x20",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 0.5
+    },
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 10522,
+   "seed": 2000072,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "81fd6328d7cbafd73debb7cabe1982aa4372db6515abad5ccbc7b5d387388388",
+   "parent_stream_sha256": "640696464b0e05e6cbc2de3ee522e266896bc43c8a7c4358eca30b09ba5ab857",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 34,
+     "revenue": 2667.0
+    },
+    "EGG": {
+     "units": 39,
+     "revenue": 2358.0
+    },
+    "FERTILIZER": {
+     "units": 284,
+     "revenue": 15778.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 185,
+     "revenue": 4656.0
+    },
+    "STRAWBERRY": {
+     "units": 236,
+     "revenue": 22563.0
+    },
+    "WHEAT": {
+     "units": 195,
+     "revenue": 7940.0
+    },
+    "WOOL": {
+     "units": 103,
+     "revenue": 4564.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 6135.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4540.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16487.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5171.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 29746.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12215.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 6852.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WHEAT",
+     "WOOL"
+    ],
+    "products_higher": []
+   }
+  },
+  {
+   "arm": "joint_single_days_13_30_x20__single_days_6_12_x05",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 2.0
+    },
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 7840,
+   "seed": 2000072,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "73e4c07315243f809fc7ccefc0cec021624b254b4e28b3609a326d998d01b4bd",
+   "parent_stream_sha256": "640696464b0e05e6cbc2de3ee522e266896bc43c8a7c4358eca30b09ba5ab857",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 79,
+     "revenue": 3858.0
+    },
+    "EGG": {
+     "units": 27,
+     "revenue": 1665.0
+    },
+    "FERTILIZER": {
+     "units": 212,
+     "revenue": 13099.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 13887.0
+    },
+    "MILK": {
+     "units": 92,
+     "revenue": 5895.0
+    },
+    "STRAWBERRY": {
+     "units": 66,
+     "revenue": 13373.0
+    },
+    "WHEAT": {
+     "units": 339,
+     "revenue": 13315.0
+    },
+    "WOOL": {
+     "units": 69,
+     "revenue": 9591.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 6135.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4540.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16487.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5171.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 29746.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12215.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 6852.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "joint_single_days_6_12_x05__single_days_6_12_x20",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 0.5
+    },
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 2696,
+   "seed": 2000072,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "4d8480f91792d682d653778bda18d8a938b6abe01bac057c46d76af335c93b7e",
+   "parent_stream_sha256": "640696464b0e05e6cbc2de3ee522e266896bc43c8a7c4358eca30b09ba5ab857",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 3972.0
+    },
+    "EGG": {
+     "units": 54,
+     "revenue": 3335.0
+    },
+    "FERTILIZER": {
+     "units": 278,
+     "revenue": 14926.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 185,
+     "revenue": 6285.0
+    },
+    "STRAWBERRY": {
+     "units": 126,
+     "revenue": 23932.0
+    },
+    "WHEAT": {
+     "units": 329,
+     "revenue": 12989.0
+    },
+    "WOOL": {
+     "units": 107,
+     "revenue": 10529.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 6135.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4540.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16487.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5171.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 29746.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12215.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 6852.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "joint_single_days_6_12_x20__single_days_1_5_x05",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 2.0
+    },
+    {
+     "name": "days_1_5",
+     "days": [
+      1,
+      6
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 2356,
+   "seed": 2000072,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "2956d98662acf254f64a07fa367e2193862b15b9521702131f6683a92becb394",
+   "parent_stream_sha256": "640696464b0e05e6cbc2de3ee522e266896bc43c8a7c4358eca30b09ba5ab857",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 82,
+     "revenue": 4921.0
+    },
+    "EGG": {
+     "units": 18,
+     "revenue": 1180.0
+    },
+    "FERTILIZER": {
+     "units": 141,
+     "revenue": 9293.0
+    },
+    "MELON": {
+     "units": 64,
+     "revenue": 13177.0
+    },
+    "MILK": {
+     "units": 45,
+     "revenue": 4470.0
+    },
+    "STRAWBERRY": {
+     "units": 103,
+     "revenue": 2805.0
+    },
+    "WHEAT": {
+     "units": 375,
+     "revenue": 15241.0
+    },
+    "WOOL": {
+     "units": 65,
+     "revenue": 13736.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 6135.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4540.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16487.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5171.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 29746.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12215.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 6852.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MELON",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_13_30_x05",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 6068,
+   "seed": 2000072,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "0d78c4d2e1e8d50e0be43b646a9f2a06c4a17693b6ed2f6d0714cf2aaf333def",
+   "parent_stream_sha256": "640696464b0e05e6cbc2de3ee522e266896bc43c8a7c4358eca30b09ba5ab857",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 18,
+     "revenue": 1865.0
+    },
+    "EGG": {
+     "units": 6,
+     "revenue": 327.0
+    },
+    "FERTILIZER": {
+     "units": 185,
+     "revenue": 12712.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 121,
+     "revenue": 5072.0
+    },
+    "STRAWBERRY": {
+     "units": 207,
+     "revenue": 40079.0
+    },
+    "WHEAT": {
+     "units": 121,
+     "revenue": 4622.0
+    },
+    "WOOL": {
+     "units": 66,
+     "revenue": 4515.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 6135.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4540.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16487.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5171.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 29746.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12215.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 6852.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WHEAT",
+     "WOOL"
+    ],
+    "products_higher": []
+   }
+  },
+  {
+   "arm": "single_days_13_30_x20",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 6068,
+   "seed": 2000072,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "898c2e4bcacbf229a74e1bf63932c3fe85d4bd4c40cfda278f36d534ddeffafb",
+   "parent_stream_sha256": "640696464b0e05e6cbc2de3ee522e266896bc43c8a7c4358eca30b09ba5ab857",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 6128.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4531.0
+    },
+    "FERTILIZER": {
+     "units": 386,
+     "revenue": 17539.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 239,
+     "revenue": 5184.0
+    },
+    "STRAWBERRY": {
+     "units": 238,
+     "revenue": 29304.0
+    },
+    "WHEAT": {
+     "units": 311,
+     "revenue": 12419.0
+    },
+    "WOOL": {
+     "units": 157,
+     "revenue": 6627.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 6135.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4540.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16487.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5171.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 29746.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12215.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 6852.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "FERTILIZER",
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_1_5_x05",
+   "moves": [
+    {
+     "name": "days_1_5",
+     "days": [
+      1,
+      6
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 584,
+   "seed": 2000072,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "591df63adc2657b8f26826e6729910bd1540b66b8c8854f35ad462b7f4ea8591",
+   "parent_stream_sha256": "640696464b0e05e6cbc2de3ee522e266896bc43c8a7c4358eca30b09ba5ab857",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 3854.0
+    },
+    "EGG": {
+     "units": 18,
+     "revenue": 1384.0
+    },
+    "FERTILIZER": {
+     "units": 158,
+     "revenue": 10585.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 69,
+     "revenue": 2609.0
+    },
+    "STRAWBERRY": {
+     "units": 131,
+     "revenue": 7731.0
+    },
+    "WHEAT": {
+     "units": 340,
+     "revenue": 14308.0
+    },
+    "WOOL": {
+     "units": 65,
+     "revenue": 6432.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 6135.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4540.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16487.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5171.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 29746.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12215.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 6852.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_1_5_x20",
+   "moves": [
+    {
+     "name": "days_1_5",
+     "days": [
+      1,
+      6
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 584,
+   "seed": 2000072,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "fe36569e0e3199ab0ccaf580707a13940457705835843ae4ddecd7d92c82e20d",
+   "parent_stream_sha256": "640696464b0e05e6cbc2de3ee522e266896bc43c8a7c4358eca30b09ba5ab857",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 4465.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4760.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 15440.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5712.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 28761.0
+    },
+    "WHEAT": {
+     "units": 310,
+     "revenue": 13285.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 8775.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 6135.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4540.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16487.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5171.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 29746.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12215.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 6852.0
+    }
+   },
+   "verdict": {
+    "survives": true,
+    "products_lower": [],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_6_12_x05",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 1772,
+   "seed": 2000072,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "8cdc31d750bfd5c66a160056dbe578cd5cb362c02221783d142e3bc8fb73441d",
+   "parent_stream_sha256": "640696464b0e05e6cbc2de3ee522e266896bc43c8a7c4358eca30b09ba5ab857",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 76,
+     "revenue": 3726.0
+    },
+    "EGG": {
+     "units": 22,
+     "revenue": 1350.0
+    },
+    "FERTILIZER": {
+     "units": 172,
+     "revenue": 11244.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 13887.0
+    },
+    "MILK": {
+     "units": 83,
+     "revenue": 5897.0
+    },
+    "STRAWBERRY": {
+     "units": 60,
+     "revenue": 12220.0
+    },
+    "WHEAT": {
+     "units": 256,
+     "revenue": 10267.0
+    },
+    "WOOL": {
+     "units": 69,
+     "revenue": 9078.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 6135.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4540.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16487.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5171.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 29746.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12215.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 6852.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WHEAT",
+     "WOOL"
+    ],
+    "products_higher": []
+   }
+  },
+  {
+   "arm": "single_days_6_12_x20",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 1772,
+   "seed": 2000072,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "a74c53e8498182e752f6e36403116083fa9c1a2f08688e92cc9034921ecc9419",
+   "parent_stream_sha256": "640696464b0e05e6cbc2de3ee522e266896bc43c8a7c4358eca30b09ba5ab857",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 6135.0
+    },
+    "EGG": {
+     "units": 19,
+     "revenue": 1120.0
+    },
+    "FERTILIZER": {
+     "units": 242,
+     "revenue": 14109.0
+    },
+    "MELON": {
+     "units": 54,
+     "revenue": 11934.0
+    },
+    "MILK": {
+     "units": 192,
+     "revenue": 4720.0
+    },
+    "STRAWBERRY": {
+     "units": 171,
+     "revenue": 29729.0
+    },
+    "WHEAT": {
+     "units": 366,
+     "revenue": 14692.0
+    },
+    "WOOL": {
+     "units": 86,
+     "revenue": 7289.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 6135.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 4540.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 16487.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5171.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 29746.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 12215.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 6852.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "EGG",
+     "FERTILIZER",
+     "MELON",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "joint_single_days_13_30_x05__single_days_13_30_x20",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 0.5
+    },
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 10522,
+   "seed": 2000073,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "8ceaac662c02a9abd67bbbda672d8c485aaea28a061f9940f29723d4e6397a32",
+   "parent_stream_sha256": "efbb93402f59872f9212e91851a4b9987b50d53fdee45d5a8f1ef588f3319474",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 34,
+     "revenue": 30241.0
+    },
+    "EGG": {
+     "units": 39,
+     "revenue": 1915.0
+    },
+    "FERTILIZER": {
+     "units": 284,
+     "revenue": 16365.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14855.0
+    },
+    "MILK": {
+     "units": 185,
+     "revenue": 5196.0
+    },
+    "STRAWBERRY": {
+     "units": 236,
+     "revenue": 14388.0
+    },
+    "WHEAT": {
+     "units": 195,
+     "revenue": 6769.0
+    },
+    "WOOL": {
+     "units": 103,
+     "revenue": 8883.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 35523.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 3877.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 17303.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14855.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5863.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 23582.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 10560.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 5768.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WHEAT",
+     "WOOL"
+    ],
+    "products_higher": []
+   }
+  },
+  {
+   "arm": "joint_single_days_13_30_x20__single_days_6_12_x05",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 2.0
+    },
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 7840,
+   "seed": 2000073,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "28dc0e4ac811ba4294289e89b2df291b7a3e5f01287364b5bc9eed132dad9a17",
+   "parent_stream_sha256": "efbb93402f59872f9212e91851a4b9987b50d53fdee45d5a8f1ef588f3319474",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 79,
+     "revenue": 21219.0
+    },
+    "EGG": {
+     "units": 27,
+     "revenue": 1496.0
+    },
+    "FERTILIZER": {
+     "units": 212,
+     "revenue": 13023.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14169.0
+    },
+    "MILK": {
+     "units": 92,
+     "revenue": 4146.0
+    },
+    "STRAWBERRY": {
+     "units": 66,
+     "revenue": 7279.0
+    },
+    "WHEAT": {
+     "units": 339,
+     "revenue": 12015.0
+    },
+    "WOOL": {
+     "units": 69,
+     "revenue": 14165.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 35523.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 3877.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 17303.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14855.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5863.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 23582.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 10560.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 5768.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "joint_single_days_6_12_x05__single_days_6_12_x20",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 0.5
+    },
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 2696,
+   "seed": 2000073,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "4f1cd4f975225a27f4d9fa2e4706bea92461d8ec2e2914210f22adae44eefb89",
+   "parent_stream_sha256": "efbb93402f59872f9212e91851a4b9987b50d53fdee45d5a8f1ef588f3319474",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 11171.0
+    },
+    "EGG": {
+     "units": 54,
+     "revenue": 3159.0
+    },
+    "FERTILIZER": {
+     "units": 278,
+     "revenue": 15575.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14855.0
+    },
+    "MILK": {
+     "units": 185,
+     "revenue": 5406.0
+    },
+    "STRAWBERRY": {
+     "units": 126,
+     "revenue": 28601.0
+    },
+    "WHEAT": {
+     "units": 329,
+     "revenue": 13551.0
+    },
+    "WOOL": {
+     "units": 107,
+     "revenue": 5706.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 35523.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 3877.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 17303.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14855.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5863.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 23582.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 10560.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 5768.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "joint_single_days_6_12_x20__single_days_1_5_x05",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 2.0
+    },
+    {
+     "name": "days_1_5",
+     "days": [
+      1,
+      6
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 2356,
+   "seed": 2000073,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "d1259d712593572e264515e6e07125d5130efc93a889d695d0b3b5f964febc4f",
+   "parent_stream_sha256": "efbb93402f59872f9212e91851a4b9987b50d53fdee45d5a8f1ef588f3319474",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 80,
+     "revenue": 2821.0
+    },
+    "EGG": {
+     "units": 18,
+     "revenue": 1108.0
+    },
+    "FERTILIZER": {
+     "units": 112,
+     "revenue": 8181.0
+    },
+    "MELON": {
+     "units": 63,
+     "revenue": 13161.0
+    },
+    "MILK": {
+     "units": 21,
+     "revenue": 5870.0
+    },
+    "STRAWBERRY": {
+     "units": 86,
+     "revenue": 23162.0
+    },
+    "WHEAT": {
+     "units": 381,
+     "revenue": 14106.0
+    },
+    "WOOL": {
+     "units": 52,
+     "revenue": 3995.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 35523.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 3877.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 17303.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14855.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5863.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 23582.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 10560.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 5768.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MELON",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_13_30_x05",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 6068,
+   "seed": 2000073,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "aa91fd6f27b3a000029960e1c3eb521a551592f28536aa26740751f20148ac5c",
+   "parent_stream_sha256": "efbb93402f59872f9212e91851a4b9987b50d53fdee45d5a8f1ef588f3319474",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 18,
+     "revenue": 10188.0
+    },
+    "EGG": {
+     "units": 10,
+     "revenue": 510.0
+    },
+    "FERTILIZER": {
+     "units": 189,
+     "revenue": 13117.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14855.0
+    },
+    "MILK": {
+     "units": 121,
+     "revenue": 4861.0
+    },
+    "STRAWBERRY": {
+     "units": 205,
+     "revenue": 26771.0
+    },
+    "WHEAT": {
+     "units": 118,
+     "revenue": 4325.0
+    },
+    "WOOL": {
+     "units": 76,
+     "revenue": 5551.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 35523.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 3877.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 17303.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14855.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5863.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 23582.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 10560.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 5768.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WHEAT",
+     "WOOL"
+    ],
+    "products_higher": []
+   }
+  },
+  {
+   "arm": "single_days_13_30_x20",
+   "moves": [
+    {
+     "name": "days_13_30",
+     "days": [
+      13,
+      30
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 6068,
+   "seed": 2000073,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "7fe593072ea245ce2846fe7b026f56d4f51edb424e86bf9926a2355b3ec73016",
+   "parent_stream_sha256": "efbb93402f59872f9212e91851a4b9987b50d53fdee45d5a8f1ef588f3319474",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 35408.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 3865.0
+    },
+    "FERTILIZER": {
+     "units": 386,
+     "revenue": 18478.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14855.0
+    },
+    "MILK": {
+     "units": 239,
+     "revenue": 5841.0
+    },
+    "STRAWBERRY": {
+     "units": 238,
+     "revenue": 23277.0
+    },
+    "WHEAT": {
+     "units": 311,
+     "revenue": 10712.0
+    },
+    "WOOL": {
+     "units": 157,
+     "revenue": 5764.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 35523.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 3877.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 17303.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14855.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5863.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 23582.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 10560.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 5768.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "FERTILIZER",
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_1_5_x05",
+   "moves": [
+    {
+     "name": "days_1_5",
+     "days": [
+      1,
+      6
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 584,
+   "seed": 2000073,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "056a76e750602260cf5ad62fa2c2f6a86dc6685f25ac3b14b457ba3ff97fe463",
+   "parent_stream_sha256": "efbb93402f59872f9212e91851a4b9987b50d53fdee45d5a8f1ef588f3319474",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 2601.0
+    },
+    "EGG": {
+     "units": 18,
+     "revenue": 1028.0
+    },
+    "FERTILIZER": {
+     "units": 157,
+     "revenue": 10505.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14389.0
+    },
+    "MILK": {
+     "units": 69,
+     "revenue": 19535.0
+    },
+    "STRAWBERRY": {
+     "units": 129,
+     "revenue": 30022.0
+    },
+    "WHEAT": {
+     "units": 340,
+     "revenue": 11571.0
+    },
+    "WOOL": {
+     "units": 65,
+     "revenue": 5252.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 35523.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 3877.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 17303.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14855.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5863.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 23582.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 10560.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 5768.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_1_5_x20",
+   "moves": [
+    {
+     "name": "days_1_5",
+     "days": [
+      1,
+      6
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 584,
+   "seed": 2000073,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "3efecbaca83fe44078ddc630b9aa62c6b8497048897194d8963cb165c36cf33c",
+   "parent_stream_sha256": "efbb93402f59872f9212e91851a4b9987b50d53fdee45d5a8f1ef588f3319474",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 8018.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 3936.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 15440.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14267.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 8990.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 24636.0
+    },
+    "WHEAT": {
+     "units": 312,
+     "revenue": 12545.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 8775.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 35523.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 3877.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 17303.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14855.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5863.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 23582.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 10560.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 5768.0
+    }
+   },
+   "verdict": {
+    "survives": true,
+    "products_lower": [],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  },
+  {
+   "arm": "single_days_6_12_x05",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 0.5
+    }
+   ],
+   "touched_orders_built": 1772,
+   "seed": 2000073,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "7e0c023f38632ec236cacaaaeec82e56922e51de307d1540be2801b97721eeed",
+   "parent_stream_sha256": "efbb93402f59872f9212e91851a4b9987b50d53fdee45d5a8f1ef588f3319474",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 76,
+     "revenue": 20631.0
+    },
+    "EGG": {
+     "units": 22,
+     "revenue": 1215.0
+    },
+    "FERTILIZER": {
+     "units": 172,
+     "revenue": 11198.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14169.0
+    },
+    "MILK": {
+     "units": 83,
+     "revenue": 3838.0
+    },
+    "STRAWBERRY": {
+     "units": 60,
+     "revenue": 7077.0
+    },
+    "WHEAT": {
+     "units": 256,
+     "revenue": 9506.0
+    },
+    "WOOL": {
+     "units": 69,
+     "revenue": 14288.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 35523.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 3877.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 17303.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14855.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5863.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 23582.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 10560.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 5768.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "CARROT",
+     "EGG",
+     "FERTILIZER",
+     "MILK",
+     "STRAWBERRY",
+     "WHEAT",
+     "WOOL"
+    ],
+    "products_higher": []
+   }
+  },
+  {
+   "arm": "single_days_6_12_x20",
+   "moves": [
+    {
+     "name": "days_6_12",
+     "days": [
+      6,
+      13
+     ],
+     "factor": 2.0
+    }
+   ],
+   "touched_orders_built": 1772,
+   "seed": 2000073,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "stream_differs_from_parent": true,
+   "candidate_stream_sha256": "25fe42f8cc2a13611b3bd5a2cbc45172f317fbdbbe7c5f7299dc4d4532c0b1d2",
+   "parent_stream_sha256": "efbb93402f59872f9212e91851a4b9987b50d53fdee45d5a8f1ef588f3319474",
+   "candidate_coin_gap": 0.0,
+   "candidate_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 7683.0
+    },
+    "EGG": {
+     "units": 19,
+     "revenue": 1035.0
+    },
+    "FERTILIZER": {
+     "units": 237,
+     "revenue": 13852.0
+    },
+    "MELON": {
+     "units": 51,
+     "revenue": 11476.0
+    },
+    "MILK": {
+     "units": 174,
+     "revenue": 7836.0
+    },
+    "STRAWBERRY": {
+     "units": 127,
+     "revenue": 19510.0
+    },
+    "WHEAT": {
+     "units": 369,
+     "revenue": 15005.0
+    },
+    "WOOL": {
+     "units": 91,
+     "revenue": 7820.0
+    }
+   },
+   "parent_delivered": {
+    "CARROT": {
+     "units": 84,
+     "revenue": 35523.0
+    },
+    "EGG": {
+     "units": 78,
+     "revenue": 3877.0
+    },
+    "FERTILIZER": {
+     "units": 342,
+     "revenue": 17303.0
+    },
+    "MELON": {
+     "units": 72,
+     "revenue": 14855.0
+    },
+    "MILK": {
+     "units": 245,
+     "revenue": 5863.0
+    },
+    "STRAWBERRY": {
+     "units": 249,
+     "revenue": 23582.0
+    },
+    "WHEAT": {
+     "units": 305,
+     "revenue": 10560.0
+    },
+    "WOOL": {
+     "units": 161,
+     "revenue": 5768.0
+    }
+   },
+   "verdict": {
+    "survives": false,
+    "products_lower": [
+     "EGG",
+     "FERTILIZER",
+     "MELON",
+     "MILK",
+     "STRAWBERRY",
+     "WOOL"
+    ],
+    "products_higher": [
+     "WHEAT"
+    ]
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "card_id": "CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923",
  "class": "PRODUCTION_CANDIDATE",
- "status": "G1_IN_PROGRESS",
+ "status": "G1_DONE_G2_AWAITING_SURVIVOR_SCREEN",
  "submission_capable": true,
  "distance_to_upload": "one_instrument_gate_plus_one_existence_census_then_paired_screen_if_survivors",
  "registered_at": "2026-09-23T03:10Z",
@@ -156,17 +156,30 @@
    "g1_open": false
   },
   "g1": {
-   "recorded_at": "2026-09-23T03:27Z",
+   "recorded_at": "2026-09-23T03:45Z",
    "evidence_first_cluster": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g1_census_seed2000064.json",
    "arms_registered": 10,
    "seeds_run": [
-    2000064
+    2000064,
+    2000065,
+    2000066,
+    2000067,
+    2000068,
+    2000069,
+    2000070,
+    2000071,
+    2000072,
+    2000073
    ],
-   "games": 20,
+   "games": 200,
    "distinct_candidate_streams": 10,
-   "survivors": [],
-   "reading": "Every arm trades delivered units between products rather than adding any: each one that raises WHEAT or EGG lowers at least one of FERTILIZER, MILK, STRAWBERRY, WOOL, so none is componentwise not-worse. The filter is doing its job, and the census continues over the rest of the band.",
-   "defect_fixed_before_any_run": "market slots are padded with empty lists, so the verb test ran before the length test and raised IndexError; caught with zero games played and fixed in place"
+   "survivors": [
+    "single_days_1_5_x20"
+   ],
+   "reading": "One arm of ten dominates, and only on four of ten clusters: doubling the parent's quantity-bearing orders in days 1-5 delivers five to seven more WHEAT units and no fewer of anything else. The other six clusters lose a product to the same arm, so the certificate is per world. Whether six wheat units are worth their shared-market price impact is G2's question, not this one.",
+   "defect_fixed_before_any_run": "market slots are padded with empty lists, so the verb test ran before the length test and raised IndexError; caught with zero games played and fixed in place",
+   "summary": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g1_census_summary.json",
+   "survivor_rows": 4
   }
  },
  "preregistration_amendments": [
