@@ -168,5 +168,15 @@
    "reading": "Every arm trades delivered units between products rather than adding any: each one that raises WHEAT or EGG lowers at least one of FERTILIZER, MILK, STRAWBERRY, WOOL, so none is componentwise not-worse. The filter is doing its job, and the census continues over the rest of the band.",
    "defect_fixed_before_any_run": "market slots are padded with empty lists, so the verb test ran before the length test and raised IndexError; caught with zero games played and fixed in place"
   }
- }
+ },
+ "preregistration_amendments": [
+  {
+   "id": "A1",
+   "recorded_at": "2026-09-23T03:30Z",
+   "before_any_further_outcome_was_read": true,
+   "what": "G1 enumerates ten seed clusters of the registered band (2000064-2000073), not all 192 seeds the band could hold.",
+   "why": "The registered G1 ceiling is 200 engine games and each arm is played as a paired episode, so 10 arms x 10 seeds x 2 games is exactly the budget. Stating the cluster count now keeps the population from being chosen after the numbers are seen.",
+   "scope_effect": "Any decision naming an empty survivor set is bounded by these ten clusters and this ten-arm vocabulary; it is not a claim about the whole band or about other vocabularies."
+  }
+ ]
 }
