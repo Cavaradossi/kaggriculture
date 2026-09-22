@@ -87,3 +87,34 @@ def test_the_widened_encoder_still_fits_the_registered_parameter_cap():
     assert atomic_policy.PARAMETERS <= atomic_policy.PARAMETER_CAP
     assert atomic_policy.GLOBAL_WIDTH == 79
     assert atomic_policy.SLOT_WIDTH == 17
+
+
+def table_row(plan_slot, step, verb_index, tape_verb="PASS"):
+    """A corpus row with one live worker slot, shaped the way the recorder writes it."""
+    return {"plan_slot": plan_slot, "step": step,
+            "slot_vectors": [[0.0] * atomic_policy.SLOT_WIDTH],
+            "unit_targets": [[verb_index, 0, 0]], "tape_verbs": [tape_verb]}
+
+
+def test_a_table_asks_the_step_it_never_saw_of_the_same_tape_and_slot():
+    from tools.tape_identity_ceiling import TableOne
+
+    fitting = [table_row(5, 200, atomic_policy.UNIT_VERBS.index("WATER")),
+               table_row(5, 201, atomic_policy.UNIT_VERBS.index("WATER"))]
+    table = TableOne.fit(fitting, lambda row, slot: (
+        row["plan_slot"], row["step"], slot))
+    unseen_step = table_row(5, 480, atomic_policy.UNIT_VERBS.index("WATER"))
+    assert table.predict(unseen_step, 0) == atomic_policy.UNIT_VERBS.index("WATER")
+
+
+def test_the_slot_majority_fallback_counts_the_band_and_not_only_the_last_row():
+    from tools.tape_identity_ceiling import TableOne
+
+    plant, water = (atomic_policy.UNIT_VERBS.index(name) for name in ("PLANT", "WATER"))
+    fitting = [table_row(5, 200, plant)] * 7 + [table_row(5, 201, water)]
+    table = TableOne.fit(fitting, lambda row, slot: (
+        row["plan_slot"], row["step"], slot))
+    # A tape never fitted at all: neither the fine key nor the tape-and-slot key exists,
+    # so only the band-wide majority for that worker slot can answer, and it must say PLANT.
+    unseeable_tape = table_row(8, 300, plant)
+    assert table.predict(unseeable_tape, 0) == plant

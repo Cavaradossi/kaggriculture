@@ -205,7 +205,7 @@ def main():
             break
         try:
             rows, episode_shipped, episode_full, problems, final_cash = record_episode(
-                seed, weights)
+                seed, weights, identity)
         except Exception as error:
             failures.append({"seed": seed, "error": "%s: %s" % (type(error).__name__, error)})
             print("FAILED", seed, failures[-1]["error"], flush=True)
@@ -228,12 +228,15 @@ def main():
             print("  first problem:", problems[0], flush=True)
 
     p99 = quantile(shipped, 0.99)
+    ungated_p99 = quantile(full, 0.99)
     episode_estimate = sum(shipped) / max(1, len(cashes))
     s0 = {
         "schema_version": 1, "kind": "atomic_clone_corpus_and_stage_s0", "card": CARD,
         "captured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "source": "python tools/atomic_clone_data.py --band %d %d --max-episodes %d" % (
-            args.band[0], args.band[1], args.max_episodes),
+        "source": "python tools/atomic_clone_data.py --band %d %d --max-episodes %d "
+                  "--offset %d --max-seconds %.0f --label %s" % (
+                      args.band[0], args.band[1], args.max_episodes, args.offset,
+                      args.max_seconds, args.label),
         "seeds": seeds, "shapes": shapes,
         "coverage": {"decision_rows": len(all_rows), "rows_with_problems": len(failures),
                      "episodes_recorded": len(cashes),
@@ -274,7 +277,8 @@ def main():
         json.dump(s0, handle, indent=1, ensure_ascii=False)
     print(json.dumps({"verdict": s0["verdict"], "rows": len(all_rows),
                       "p99_ms": None if p99 is None else round(1000.0 * p99, 4),
-                      "ungated_p99_ms": round(1000.0 * quantile(full, 0.99), 4),
+                      "ungated_p99_ms": None if ungated_p99 is None else round(
+                          1000.0 * ungated_p99, 4),
                       "episode_seconds": round(episode_estimate, 3),
                       "parameters": shapes["parameters"], "problems": len(failures),
                       "order_overflow_rows": s0["coverage"]["order_overflow_rows"],

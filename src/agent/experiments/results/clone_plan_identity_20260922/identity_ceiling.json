@@ -1,0 +1,315 @@
+{
+ "schema_version": 1,
+ "kind": "tape_identity_ceiling",
+ "card": "CARD-CLONE-PLAN-IDENTITY-20260922",
+ "captured_at": "2026-09-22T03:01:13Z",
+ "source": "python tools/tape_identity_ceiling.py",
+ "seconds": 2.1,
+ "bands": {
+  "fitting": [
+   1760000,
+   1760001,
+   1760002,
+   1760003,
+   1760004,
+   1760005,
+   1760006,
+   1760007,
+   1760008,
+   1760009,
+   1760010,
+   1760011,
+   1760012,
+   1760013,
+   1760014,
+   1760015,
+   1760016,
+   1760017,
+   1760018,
+   1760019,
+   1760020,
+   1760021,
+   1760022,
+   1760023,
+   1760024,
+   1760025,
+   1760026,
+   1760027,
+   1760028,
+   1760029,
+   1760030,
+   1760031,
+   1760032,
+   1760033,
+   1760034,
+   1760035,
+   1760036,
+   1760037,
+   1760038,
+   1760039,
+   1760040,
+   1760041,
+   1760042,
+   1760043,
+   1760044,
+   1760045,
+   1760046,
+   1760047,
+   1760048,
+   1760049,
+   1760050,
+   1760051,
+   1760052,
+   1760053,
+   1760054,
+   1760055,
+   1760056,
+   1760057,
+   1760058,
+   1760059,
+   1760060,
+   1760061,
+   1760062,
+   1760063,
+   1760064,
+   1760065,
+   1760066,
+   1760067,
+   1760068,
+   1760069,
+   1760070,
+   1760071,
+   1760072,
+   1760073,
+   1760074,
+   1760075,
+   1760076,
+   1760077,
+   1760078,
+   1760079,
+   1760080,
+   1760081,
+   1760082,
+   1760083,
+   1760084,
+   1760085,
+   1760086,
+   1760087,
+   1760088,
+   1760089,
+   1760090,
+   1760091,
+   1760092,
+   1760093,
+   1760094,
+   1760095
+  ],
+  "scoring": [
+   1760096,
+   1760097,
+   1760098,
+   1760099,
+   1760100,
+   1760101,
+   1760102,
+   1760103,
+   1760104,
+   1760105,
+   1760106,
+   1760107,
+   1760108,
+   1760109,
+   1760110,
+   1760111
+  ]
+ },
+ "rows": {
+  "fit": 68928,
+  "score": 11488
+ },
+ "majority_floor": {
+  "positions": 107318,
+  "agreement": 0.1653,
+  "verb": "WATER"
+ },
+ "reading_one_tape_and_step": {
+  "positions": 107318,
+  "correct": 107291,
+  "agreement": 0.9997,
+  "by_slot": {
+   "0": {
+    "positions": 11488,
+    "agreement": 1.0
+   },
+   "1": {
+    "positions": 11008,
+    "agreement": 1.0
+   },
+   "2": {
+    "positions": 11008,
+    "agreement": 1.0
+   },
+   "3": {
+    "positions": 11008,
+    "agreement": 0.9984
+   },
+   "4": {
+    "positions": 10624,
+    "agreement": 1.0
+   },
+   "5": {
+    "positions": 9536,
+    "agreement": 1.0
+   },
+   "6": {
+    "positions": 8798,
+    "agreement": 0.999
+   },
+   "7": {
+    "positions": 8767,
+    "agreement": 1.0
+   },
+   "8": {
+    "positions": 8103,
+    "agreement": 1.0
+   },
+   "9": {
+    "positions": 7357,
+    "agreement": 1.0
+   },
+   "10": {
+    "positions": 6117,
+    "agreement": 1.0
+   },
+   "11": {
+    "positions": 3328,
+    "agreement": 1.0
+   },
+   "12": {
+    "positions": 176,
+    "agreement": 1.0
+   }
+  }
+ },
+ "reading_two_plus_local_tile": {
+  "positions": 107318,
+  "correct": 107295,
+  "agreement": 0.9998,
+  "by_slot": {
+   "0": {
+    "positions": 11488,
+    "agreement": 1.0
+   },
+   "1": {
+    "positions": 11008,
+    "agreement": 1.0
+   },
+   "2": {
+    "positions": 11008,
+    "agreement": 1.0
+   },
+   "3": {
+    "positions": 11008,
+    "agreement": 0.9985
+   },
+   "4": {
+    "positions": 10624,
+    "agreement": 1.0
+   },
+   "5": {
+    "positions": 9536,
+    "agreement": 1.0
+   },
+   "6": {
+    "positions": 8798,
+    "agreement": 0.9993
+   },
+   "7": {
+    "positions": 8767,
+    "agreement": 1.0
+   },
+   "8": {
+    "positions": 8103,
+    "agreement": 1.0
+   },
+   "9": {
+    "positions": 7357,
+    "agreement": 1.0
+   },
+   "10": {
+    "positions": 6117,
+    "agreement": 1.0
+   },
+   "11": {
+    "positions": 3328,
+    "agreement": 1.0
+   },
+   "12": {
+    "positions": 176,
+    "agreement": 1.0
+   }
+  }
+ },
+ "reading_three_trained_student": {
+  "status": "recorded",
+  "unit_verb": 0.30541008964013494,
+  "weighted": 0.6290080122090805,
+  "majority_floor": 0.1653,
+  "parameters": 4094
+ },
+ "student_scored_by_the_python_forward": {
+  "status": "scored",
+  "sha256_of_file_bytes": "25baa648b09dda9a34fc52e204311b986dac97e749734537aea3b8a52454b2e9",
+  "fitting_band": {
+   "positions": 646721,
+   "correct": 197894,
+   "agreement": 0.306
+  },
+  "scoring_band": {
+   "positions": 107318,
+   "correct": 32776,
+   "agreement": 0.3054
+  }
+ },
+ "tape_versus_emitted": {
+  "slot_positions": 107318,
+  "matches_tape": 107259,
+  "agreement": 0.9995,
+  "by_plan": {
+   "0": {
+    "positions": 78186,
+    "agreement": 0.9997
+   },
+   "2": {
+    "positions": 12672,
+    "agreement": 0.9975
+   },
+   "5": {
+    "positions": 5487,
+    "agreement": 1.0
+   },
+   "6": {
+    "positions": 5487,
+    "agreement": 1.0
+   },
+   "9": {
+    "positions": 5486,
+    "agreement": 1.0
+   }
+  }
+ },
+ "step_addressing_diagnostic": {
+  "exact step": 0.9997,
+  "step in blocks of 8": 0.1886,
+  "step in blocks of 24": 0.1901,
+  "step in blocks of 72": 0.1906,
+  "no step": 0.1906
+ },
+ "gates": {
+  "P1_admissibility_line": 0.35,
+  "P2_sufficiency_line": 0.7
+ },
+ "P1": "PASS",
+ "P2": "PASS",
+ "P2_student": "FAIL"
+}

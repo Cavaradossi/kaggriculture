@@ -201,7 +201,8 @@ def agreement(model, batch):
     """Top-1 per head over the positions the shipped decoder would actually read, plus the base rate.
 
     The class shares matter because agreement alone cannot tell a clone from a constant predictor:
-    the majority verb already scores 0.29 on this corpus.
+    the floor to beat is the majority verb's own share, which is measured per corpus and recorded
+    alongside these numbers rather than quoted from an earlier band.
     """
     import torch
 

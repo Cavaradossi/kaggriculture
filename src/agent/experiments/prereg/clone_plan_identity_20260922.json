@@ -41,7 +41,11 @@
   "P2_sufficiency_for_a_clone_initialisation": "Reported for three readings, and the third one is the gate. Reading one is the table over tape identity plus step plus slot. Reading two adds the tile under the worker, its water and growth state, and what the worker carries. Reading three is not a table but the trained student over the widened encoder, because that is the object the route would actually ship: identity one-hot, positional phase, the same slot fields, and the rest of the published global block. Reading three must reach at least 0.70 on the per-worker verb against the registered 0.85 clone line, since a number below it means the widened state still cannot reach the gate the refinement route needs. Below 0.70 the card decides DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE.",
   "P3_reported_not_gating": "The agreement of the teacher's emitted verb against the raw tape row it was playing, per plan and per day: the direct read of how much the local repairs overwrite the script. It explains a P1 or P2 number and is reported whatever they say."
  },
- "decision_labels": ["DECIDED_TAPE_IDENTITY_AND_POSITION_RECOVER_CHASSIS", "DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE", "DECIDED_ENCODER_CANNOT_SEE_THE_TAPE_CHOICE"],
+ "decision_labels": [
+  "DECIDED_TAPE_IDENTITY_AND_POSITION_RECOVER_CHASSIS",
+  "DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE",
+  "DECIDED_ENCODER_CANNOT_SEE_THE_TAPE_CHOICE"
+ ],
  "note_on_the_order_of_these_numbers": "P1 is low on purpose. The route is killed only by evidence that the script cannot be read at all, not by evidence that more than the script is needed; that asymmetry is the point of measuring before training. Both lines were set before any episode was recorded on these bands.",
  "compute_budget": "112 engine episodes of recording at about 6 s each, chunked with the registered resume flags; the table fit and scoring are arithmetic over the recorded corpus and take seconds. No training run, no simulator, no paired engine gate.",
  "stop_conditions": "P0 is a correctness gate and a shape gate, not a performance gate; P1 is the whole result of the card. No threshold is lowered after seeing a number. A pass does not authorise a refinement card by itself: the portfolio decision to spend a clone run and a simulator budget on it belongs to the operator, and this card is a FOUNDATION and must stop and report either way.",
@@ -53,7 +57,16 @@
   "src/agent/experiments/results/clone_plan_identity_20260922/: coverage, agreement by scope and by slot, decision.json",
   "tests/t0_contract/test_tape_identity.py: that the derived plan index equals the plan main.py would pick for the same ordered shop pair"
  ],
- "status": "PREREGISTERED",
- "decision": null,
- "decision_ref": null
+ "status": "DECIDED",
+ "decision": "DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE, which is the registered label for reading three below 0.70; this card's own P1 shows the label's wording is wrong, because the tape is representable from the published state at 0.9997 and what fails is compressing it into the registered encoder",
+ "decision_ref": "src/agent/experiments/results/clone_plan_identity_20260922/identity_ceiling.json",
+ "amendments": [
+  {
+   "id": "A1",
+   "captured_at": "2026-09-22T03:02:47Z",
+   "defect_in_this_registration": "compute_budget stated 'No training run, no simulator, no paired engine gate' while gate P2's reading three is by definition a trained student. Both sentences were written in one commit and cannot both be honoured.",
+   "resolution": "The more specific clause won: P2 names reading three and fixes its 0.70 line before any number existed, so running the student cannot fit a threshold to a result. The cost was measured and not assumed: torch 2.14.0+cu126 on cuda, 120 epochs at batch 1024 over 68,928 fitting rows, 27 s wall clock, recorded in s1_clone.json and log_s1_clone.txt. No simulator and no paired engine gate was run, so the rest of the budget line stands.",
+   "diagnostics_added_after_the_gates_were_decided": "Two reported readings were added once P1 and P2 had their verdicts, and neither opens, closes or moves a gate: agreement as the step integer is quantised, and the exported weights re-scored row by row through the shipped pure-Python forward. Both are labelled in identity_ceiling.json."
+  }
+ ]
 }

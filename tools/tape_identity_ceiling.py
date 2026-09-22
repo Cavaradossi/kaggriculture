@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import os
 import sys
@@ -108,16 +109,14 @@ class Table:
     def fit(cls, rows, keying):
         fine, coarse, majority = {}, {}, {}
         for row in rows:
-            per_slot = {}
             for slot, verb in decisions(row):
                 key = keying(row, slot)
                 bump(fine, key, verb)
                 bump(coarse, cls.coarse_key(key), verb)
-                counts = per_slot.setdefault(slot, {})
-                counts[verb] = counts.get(verb, 0) + 1
-            for slot, counts in per_slot.items():
-                majority[slot] = max(counts, key=lambda verb: (counts[verb], -verb))
-        return cls(fine, coarse, majority)
+                bump(majority, slot, verb)
+        return cls(fine, coarse,
+                   {slot: max(counts, key=lambda verb: (counts[verb], -verb))
+                    for slot, counts in majority.items()})
 
     @staticmethod
     def coarse_key(key):
@@ -216,6 +215,62 @@ def student_agreement():
             "parameters": clone["shapes"]["parameters"]}
 
 
+def step_addressing_diagnostic(fit_rows, score_rows):
+    """How much of reading one is carried by the exact step integer.
+
+    Added after both gates were decided, so it changes nothing: it is the mechanism read that P3
+    exists to carry. The student is handed four smooth numbers about the step, so if agreement
+    collapses once the step is quantised, the tape is an addressable table rather than a shape the
+    registered encoder can draw.
+    """
+    readings = {}
+    for label, divide in (("exact step", 1), ("step in blocks of 8", 8),
+                          ("step in blocks of 24", 24), ("step in blocks of 72", 72),
+                          ("no step", None)):
+        def keying(row, slot, divisor=divide):
+            # Keep the key three-wide so the coarse fallback stays the tape-and-slot key: a step
+            # granularity of None means every step shares one cell, not that the cell is missing.
+            step = 0 if divisor is None else row["step"] // divisor
+            return (row["plan_slot"], step, slot)
+        table = TableOne.fit(fit_rows, keying)
+        readings[label] = score(table, score_rows)["agreement"]
+    return readings
+
+
+def student_rows_agreement(weights, rows):
+    """Score the exported weights row by row through the pure-Python forward.
+
+    This is the trained student replayed by the other implementation of itself, so a disagreement
+    with the training run's torch number would be a parity defect rather than a result. It also
+    answers the question a validation number cannot: whether the encoder fails to fit the fitting
+    band, or fits it and does not carry over.
+    """
+    positions = matched = 0
+    for row in rows:
+        unit_scores, _ = atomic_policy.forward_features(row["features"], row["slot_vectors"],
+                                                        weights, gate=False)
+        for slot, verb in decisions(row):
+            if slot >= len(unit_scores):
+                continue
+            positions += 1
+            matched += int(atomic_policy.argmax(unit_scores[slot]["unit_verb"]) == verb)
+    return {"positions": positions, "correct": matched,
+            "agreement": round(matched / positions, 4) if positions else None}
+
+
+def student_bands_agreement(fit_rows, score_rows):
+    path = os.path.join(RESULTS, "clone_weights.json")
+    if not os.path.isfile(path):
+        return {"status": "no exported weights"}
+    with open(path, "rb") as handle:
+        written = handle.read()
+    with open(path, encoding="utf-8") as handle:
+        payload = json.loads(written.decode("utf-8"))
+    return {"status": "scored", "sha256_of_file_bytes": hashlib.sha256(written).hexdigest(),
+            "fitting_band": student_rows_agreement(payload["weights"], fit_rows),
+            "scoring_band": student_rows_agreement(payload["weights"], score_rows)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default=os.path.join(RESULTS, "identity_ceiling.json"))
@@ -247,7 +302,9 @@ def main():
         "reading_one_tape_and_step": reading_one,
         "reading_two_plus_local_tile": reading_two,
         "reading_three_trained_student": student_agreement(),
+        "student_scored_by_the_python_forward": student_bands_agreement(fit_rows, score_rows),
         "tape_versus_emitted": repair,
+        "step_addressing_diagnostic": step_addressing_diagnostic(fit_rows, score_rows),
         "gates": {"P1_admissibility_line": 0.35, "P2_sufficiency_line": 0.70},
     }
     report["P1"] = "PASS" if (reading_one["agreement"] or 0) >= 0.35 else "FAIL"
@@ -258,10 +315,16 @@ def main():
     with open(args.out, "w", encoding="utf-8") as handle:
         json.dump(report, handle, indent=1, ensure_ascii=False)
         handle.write("\n")
+    python_scored = report["student_scored_by_the_python_forward"]
     print(json.dumps({"floor": floor["agreement"],
                       "one": reading_one["agreement"], "two": reading_two["agreement"],
+                      "three": (student or {}).get("unit_verb"),
+                      "three_python_fit": python_scored.get("fitting_band"),
+                      "three_python_score": python_scored.get("scoring_band"),
                       "tape_matches_emitted": repair["agreement"],
-                      "P1": report["P1"], "P2": report["P2"]}, indent=1))
+                      "agreement_by_step_granularity": report["step_addressing_diagnostic"],
+                      "P1": report["P1"], "P2": report["P2"],
+                      "P2_student": report.get("P2_student", "not run")}, indent=1))
     return 0
 
 
