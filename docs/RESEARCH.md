@@ -5,7 +5,7 @@
 
 ## 1. 当前状态
 
-**唯一在跑的卡**（状态 `RUNNING`）：`CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923`（lane `planning`，class
+**上一张卡已收口**（状态 `DECIDED_CONSTRUCTION_NO_HEADROOM`，当前无 `PLAN_READY`）：`CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923`（lane `planning`，class
 `PRODUCTION_CANDIDATE`，分支 `exp/win/production-volume-construction`，预注册
 `src/agent/experiments/prereg/production_volume_construction_20260923.json`，2026-09-22T16:07Z 过
 `tools/validate_research_card.py` = VALID）。它回答一个问题：**改变田块布局与建造次序（而不是只改既有磁带
@@ -241,7 +241,7 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 
 **class** `PRODUCTION_CANDIDATE` · **submission_capable** `true` · **distance_to_upload** 一张卡内两门：
 G3 配对晋级门 + G4 发布验证；通过后交操作者上传，本卡不自行上传、不打 tag、不动槽位。
-状态 `RUNNING`（唯一一张；`PLAN_READY` 于 2026-09-22T16:07Z 登记、16:21Z 过 `G0` 后转运行）。分支 `exp/win/production-volume-construction`（从 `main` = `d866488` 开）。
+状态 `DECIDED_CONSTRUCTION_NO_HEADROOM`（18:15Z 在 `G2` 判负收口，**引擎局数 0**；`PLAN_READY` 于 2026-09-22T16:07Z 登记、16:21Z 过 `G0` 后转运行）。分支 `exp/win/production-volume-construction`（从 `main` = `d866488` 开）。
 预注册 `src/agent/experiments/prereg/production_volume_construction_20260923.json`（含方法族 SEARCH、
 部署形态 FIXED_TAPE、`tape_or_action_artifact` 与 `replay_equivalence`、六个 Problem Map 合同、
 三段互斥 seed 带 1900000-1900767、引擎与局数上限、五条停止条件、产物清单）。
