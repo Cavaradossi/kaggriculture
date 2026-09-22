@@ -5,7 +5,13 @@
 
 ## 1. 当前状态
 
-**组合状态**：下一张可执行卡是**订单索引干扰通道**（`market`，PRODUCTION_CANDIDATE），前置是一次函数级微测——微测不过即零局关闭并上报，不开卡。此前状态为 `STOP_AND_REPORT`，由 2026-09-21 操作者批准的四批计划接替（天梯收尾、订单索引干扰、长视界卖单前拉、逐回合时限实测与离线 torch 能力），分析件洞见与城镇抽取速率普查随后。
+**组合状态**：`STOP_AND_REPORT`。2026-09-21 操作者批准的四批计划已结题：其中最后一条待执行项"订单索引落位"
+就是第36卡，`2026-09-21T14:38Z` 判 `DECIDED_ORDER_INDEX_PLACEMENT_BELOW_FUNDING_LINE`，证据与决定已随
+`ea43db9` 合入 main（`src/agent/experiments/results/market_order_index_compaction_20260921/decision.json`）。
+本节此前把它写成"下一张可执行卡"，等于把一张已判负的卡留在当前态索引里；这里只更正索引，不改该卡结论。
+四批计划里唯一没有下落的是"城镇抽取速率普查"：`git grep` 在 docs、预注册和结果台账里都找不到它的卡或决定，
+只有本机一个未被任何提交引用的 `src/agent/experiments/results/town_drain_price_path_20260921/`。
+下一张卡要由操作者从 §2 的路线结论里重新选；连续否定之后不自动登记第三张非生产卡。
 目标仍是最终官方第一名；现有证据没有证明近期自研候选取得可稳定晋级的收益。
 近期线上主力来自开源整包复现，但“历史所有提交都是开源”不准确：自研 h5 `56277621` 曾实际上传，
 见 [上传台账](SUBMISSIONS.md)。上传、局部现金增益和最终竞争优势是不同事实。
@@ -18,17 +24,20 @@
 | 对象 | 已核实状态 | 真源 / 限制 |
 |---|---|---|
 | Git production | 根 `main.py` 仍是 shop-router-0909；默认包依赖 `actions.json`、Apache `LICENSE.txt` | `src/agent/params/strategy.json` 只控制 legacy；线上 V53 不等于根入口已更新 |
-| latest-two | V53 `56401279` 与 V50 `56383801`，均 COMPLETE | 下述 CLI 观察；不能从历史 publicScore 推断当前值或最强包 |
-| incumbent | registry 的 `current_incumbent_artifact_id` 为 `null` | `replay_catalog/submission_artifacts.json` 的 anchor 仍是 V50/Countering 旧观察，不能当当前槽位或 restore 指令 |
-| V53 恢复与登记 | 本机 `dist/oss-v53-opening-signature-20260921.tar.gz` 实存；canonical v3 `690e61d5...c3f5f` | 尚缺 registry 行、submission tag、可由 fresh clone 独立重建的冻结源码 |
+| latest-two | pipe18 `56445007` 读 2647.4、farmer-wheat `56445003` 读 2390.7，均 COMPLETE；捕获 `2026-09-22T15:13:51Z` | 在槽分仍在漂（同一天的 12:40Z 读作 2662.0 / 2409.6），所以这是瞬时观测不是收敛值；已出槽的 V53 2306.6、V50 2292.2 不再变动 |
+| incumbent | registry `current_incumbent_artifact_id` 仍为 `null`；`anchor_submission_ids` 本轮已改指当前在槽两包 | 政策未变：没有命名 incumbent ⇒ `submission_guard` 拒绝一切 restore；anchor 是观测，不是上传指令。56426854/56426863 两包无处登记已记在 `unregistered_uploads` |
+| V53 恢复与登记 | 本机 `dist/oss-v53-opening-signature-20260921.tar.gz` 实存；canonical v3 `690e61d5...c3f5f`；registry 行与 `sub/2026-09-20-oss-v53-opening-signature-56401279` 现在都在 | 只缺"能从 fresh clone 独立重建"的冻结源码。本节此前写"尚缺 registry 行、submission tag"，`git tag -l` 与 registry 现查（2026-09-22）都推翻它 |
 | 代码/载荷血缘 | V53 正确来源 `ahmedberatozer/kaggriculture-v53-opening-signature`，kernel `135112273`；新抓取解码源码与本地及上传包内 `main.py` 相同 | 捕获 `2026-09-21T09:59:56+08:00`，SHA `20fe549d...e0a9d0e`；详见 §2.3 OSS 清单。旧索引的 `no_agent_extracted` 已过时 |
-| main 与分支 | main 已有至第22卡的证据；第23–28卡在已决定的独立分支 | 下表只索引分支证据，不把未合入工具写成 main 能力 |
+| main 与分支 | 第23–28、32、36–38卡的证据都已在 `origin/main`；只有第39卡（`8a3b544`）和第40卡（`a6989f5`→`f9c1f76` 及其两条更正提交）未合 | 逐支 `git merge-base --is-ancestor <sha> origin/main` 核过（2026-09-22）；本节此前写"main 已有至第22卡、第23–28卡在独立分支"不成立。下表仍只索引分支证据，不把未合入工具写成 main 能力 |
 
-**线上观察**：`captured_at=2026-09-21T09:43:10.084693+08:00`，`kind=kaggle_cli_submission_list`；
+**线上观察**：`captured_at=2026-09-22T15:13:51.355257+00:00`，`kind=kaggle_cli_submission_list`；
 调用 `tools.kaggle_cli.run_kaggle("competitions", "submissions", "kaggriculture", "--csv")`，
-底层命令 `kaggle competitions submissions kaggriculture --csv`。V53 上传时间为
-`2026-09-20T16:33:42.113000+00:00`，V50 为 `2026-09-20T06:46:54.087000+00:00`。
-此处只记录身份和状态，不据列表推导 W/D/L 或收敛。下一次在线动作前必须重新查询。
+底层命令 `kaggle competitions submissions kaggriculture --csv`。当前在槽两包分别上传于
+`2026-09-21T22:54:56.927000+00:00`（pipe18 `56445007`）与 `2026-09-21T22:54:28.387000+00:00`
+（farmer-wheat `56445003`）；额度同一分钟现查为 `numTotal=64`、`numAllowedNow=5`
+（`competitions submission-limits kaggriculture --json`）。
+此处只记录身份和状态，不据列表推导 W/D/L 或收敛。下一次在线动作前必须重新查询——距截止不足 14 天，
+有效窗口已是 1 天（`REPLAY_GOVERNANCE.md`）。
 本轮仅审计 V53 的近期有限样本（§2.3），没有发布 V50/V53 的全量公开胜率或收敛结论。
 最新 CLI 行与时间来源保存在 [自身证据](../replay_catalog/references/insight-own-replays-2026-09-21.json)；observer 累计缓存计数不是完整 submission 统计。
 
@@ -36,11 +45,13 @@
 原 V53 未提交备注已[逐字保留](history/oss.md#rs-074)，包括上传瞬间的 PENDING 状态和包来源；
 上传台账原记录也保留。瞬时状态不覆盖本节的较新观察。
 
-本轮 Git 交接核查：已 fetch，`main` 为 `39e6268`，相对 `origin/main` 超前 13、落后 0；
-没有替操作者同步这些既有提交。当前主目录改动为文档维护与引用证据。
-共 45 个 worktree，其中另有 9 个包含未提交/未跟踪项；存在 worktree 不等于任务仍在运行。
-尤其 `onpolicy-distillation/ppo-executor/shaped-ppo` 有已跟踪修改，`v46-mix-diff` 为无提交 HEAD 且大量 staged 新增；
-本轮均未触碰，不自动清理、切换或把它们作为 main 已合入能力。历史迁移清单保留原文哈希，不重写旧决定。
+本轮 Git 交接核查（`2026-09-22T15:13Z` 之后，已 `git fetch origin`）：`main` 与 `origin/main` 同为 `fa19efc`，
+不超前也不落后；仓库修复走独立支（P0 为 `chore/win/repo-hygiene-p0`，本支 `docs/win/current-state-backfill`），
+不占研究线分支。共 65 个 worktree。主检出停在 `exp/win/clone-plan-identity`，有 1 个跟踪改动
+（`replay_catalog/references/oss-ladder-2026-09-21.json`，是操作者在飞的刷新，按"别人在飞的未提交项不删不代提交"处理）
+与 214 个未跟踪项（含 160 MB 决策语料；对应的 `.gitignore` 规则已在 P0 支上，等合并才生效）。
+`v46-mix-diff` 仍是无提交 HEAD 且大量暂存新增。以上均未触碰，不自动清理、不切换，也不当作 main 已合入能力。
+历史迁移清单保留原文哈希，不重写旧决定。
 
 ## 2. 当前组合判断
 
@@ -72,7 +83,10 @@
 
 后续新卡采用 [PROBLEM_MAP 的 EVAL-01](PROBLEM_MAP.md) 与 [TESTING](TESTING.md) 的四类对照：
 冻结父包用于机制归因，当前在槽包用于晋级，异构可执行家族用于保护，旧包用于回归。
-V50/V53 都列为 promotion control 待冻结对象；没有证据选出唯一最强时，两包都要覆盖。
+promotion control 已由第32卡定为 V53（`src/agent/experiments/results/currentgen_pairwise_matrix_20260921/decision.json`，
+`2026-09-21T07:25Z`）：对 V50 在 16 个 seed 簇中 14 簇占优（注册线 ≥12）、平均边距 +509。本节此前仍写"两包都要覆盖"，
+是那条决定没有回填到这里。两条边界要一起记：该读数是本地配对矩阵，不能当作"当前在槽最强"的证明；而且 latest-two 现在
+已是 pipe18 与 farmer-wheat，V50/V53 都已出槽，所以任何新的晋级门必须先现查 latest-two 再选控制包。
 Peak Farm 等来源只能作异构考官待核候选，先核来源、载荷/行为家族、环境与可运行性。
 King/Tschinkel/0909 可作旧机制回归，单独打赢它们不足以支持当前上传。
 
@@ -237,7 +251,8 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 - **同一考官、同 seed 各自独立跑**（king-buy30-sell25 坐 1 号位，读 `farms[0]` 逐日现金）：符号**翻转**——seed 6296 我方 **多** 10,018（103,417 对 93,399）、6297 少 19,573、6298 少 4,726。
 - **两把尺子合起来读**：把每日差额排出来，seed 6296 全天最大差额只有 **−532 金币**（第 6 天），第 0–7 天差额都在几百以内；而 6297/6298 的差额**只在第 25–29 天打开**（−16k 至 −23k）。⇒ 两支部队在前 25 天几乎做同一件事（这与其源码自述同源谱系一致），差值不是产能差，**而是收尾几天在同一市场里的互相挤压**：同局对打时我方被 V53 的收尾出货打到价格上，独立跑时方向随世界而变。
 - **因此不能把这条差额当成"V53 有我们没有的机制"**：verb 逐日计数没有给出稳定指纹（6297 第 26 天他们多买 3 件产品、多卖 10 单；第 28 天我方 37 单他们 24 单；第 29 天我方 78 单他们 30 单——同一天里双方谁卖得多并不固定）。而"收尾少卖一点"这个方向已被两条旧测量压住：**终局出口卡**把超量卖单钳到可见库存 ⇒ 8 簇 0/8 为正、均值 −837/簇（丢预订权），**第37卡**长视界卖单前拉 ⇒ 为负。
-- **留下的可查问题**（不自动开工）：如果还要在收尾上找收益，未测过的**只剩"把最后一天的量往前挪到第 25–28 天的低谷时段"**这一个形状。**它的首次零局上界作废并记因**：按提交动作里 `market` 的 SELL 报价量累加，得到"最后两天 78,189 件、值 412 万–538 万金币"，而同一局终局现金只有 10.0–10.6 万 ⇒ 磁带里的卖出数量是**请求**、绝大多数没成交（仓里没有、市场吸收不动），三 seed 数字完全相同正是因为入口播同一条带、请求量本就与 seed 无关（**跨 seed 一模一样的读数是仪器在读磁带回声**）。要做这个上界必须逐件数成交，也就是 `exp/win/production-chain-generation` 上那台尚未合线的 `tools/market_cash_recorder.py`；顺序因此明确：**先由操作者定合线，再算这个反事实门**，达不到千金币级就不开卡。
+- **留下的可查问题**（不自动开工）：如果还要在收尾上找收益，未测过的**只剩"把最后一天的量往前挪到第 25–28 天的低谷时段"**这一个形状。**它的首次零局上界作废并记因**：按提交动作里 `market` 的 SELL 报价量累加，得到"最后两天 78,189 件、值 412 万–538 万金币"，而同一局终局现金只有 10.0–10.6 万 ⇒ 磁带里的卖出数量是**请求**、绝大多数没成交（仓里没有、市场吸收不动），三 seed 数字完全相同正是因为入口播同一条带、请求量本就与 seed 无关（**跨 seed 一模一样的读数是仪器在读磁带回声**）。要做这个上界必须逐件数成交，工具是 `tools/market_cash_recorder.py`——它已合入 main（本节此前写"尚未合线"不成立）。
+合线这一步因此不再挡路，次序判断本身不变：**先算这个反事实门，达不到千金币级就不开卡**。
 
 
 **2026-09-21 20:10Z 两条"也许还能自研"的入口也被量掉了（诊断，非卡，无仪器留存，命令可复现）**：
