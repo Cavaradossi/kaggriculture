@@ -5,7 +5,9 @@ instead of being discovered in a finished run: the screen must fail closed when 
 not the bytes the preregistration pinned, must reject an arm that was never registered, and must report
 a known answer for the one statistic a decision is made on.
 """
+import json
 import os
+import pathlib
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -107,6 +109,31 @@ def test_the_seat_swap_is_reported_as_fact_rather_than_assumption():
     assert screen.seat_symmetry([cluster(3, [cell(1000.0, 900.0)])])["seat_pairs"] == 0
 
 
+def test_per_examiner_resolution_is_reported_separately_from_the_pooled_bound():
+    """The two examiners disagreed in sign, so the report has to say what each one on its own shows."""
+    def order_cell(difference):
+        return {"examiner": "other", "seat": 0, "candidate_cash": 1000.0 + difference,
+                "parent_cash": 1000.0, "paired_cash_difference": difference,
+                "delivered_revenue_difference": difference, "implied_spend_difference": 0.0,
+                "wheat_units_delivered_candidate": 0, "wheat_units_delivered_parent": 0}
+
+    def world(difference):
+        buyer = cell(1000.0, 1000.0 - difference)
+        return cluster(1, [dict(buyer, seat=0), dict(buyer, seat=1),
+                           order_cell(0.0), dict(order_cell(0.0), seat=1)])
+
+    losing = [world(-100.0 * attempt) for attempt in range(1, 6)]
+    summary = screen.per_cell_statistics(losing)
+    buyer = summary["examiners"]["a"]
+    assert buyer["clusters"] == 5
+    assert buyer["mean_paired_cash_difference"] == -300.0
+    assert buyer["resolves_negative"] is True
+    assert buyer["resolves_positive"] is False
+    assert summary["examiners"]["other"]["mean_paired_cash_difference"] == 0.0
+    assert summary["examiners"]["other"]["resolves_negative"] is False
+    assert summary["seating_used"] == "seat 0 only, because the seatings proved identical"
+
+
 def test_the_seed_span_is_inclusive_at_both_ends():
     assert screen.parse_seed_span("7-9") == [7, 8, 9]
     assert screen.parse_seed_span("7") == [7]
@@ -131,7 +158,28 @@ def test_the_revenue_split_adds_back_up_to_the_coin_it_explains():
 def test_the_planned_cluster_count_fits_the_registered_game_ceiling():
     """G2's budget is spent in clusters of eight games, so the plan has to be checked before playing."""
     planned_clusters = len(screen.parse_seed_span(screen.DEFAULT_SEED_SPAN))
-    spent_before_playing = (planned_clusters * screen.GAMES_PER_CLUSTER + 4
-                            + screen.WIRING_GAMES_SPENT_BEFORE_THE_RUN)
-    assert spent_before_playing <= screen.GAME_CEILING, spent_before_playing
+    spent = (planned_clusters * screen.GAMES_PER_CLUSTER + 4
+             + screen.WIRING_GAMES_SPENT_BEFORE_THE_RUN + screen.DECOMPOSITION_GAMES
+             + screen.SEGMENTATION_DEFECT_GAMES_UPPER_BOUND)
+    assert spent <= screen.GAME_CEILING, spent
     assert screen.GAMES_PER_CLUSTER == 2 * screen.CELLS_PER_CLUSTER
+
+
+def test_a_seed_recorded_twice_with_different_numbers_stops_the_report():
+    """Two workers that both played one seed would double a cluster; that is a bug, not more data."""
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as scratch:
+        directory = pathlib.Path(scratch)
+        first = cluster(1, seated_pair(cell(1000.0, 900.0), cell(1000.0, 900.0)))
+        (directory / "g2_clusters.jsonl").write_text(json.dumps(first) + "\n", encoding="utf-8")
+        assert len(screen.read_clusters(directory)) == 1
+        disagreeing = cluster(1, seated_pair(cell(1000.0, 800.0), cell(1000.0, 800.0)))
+        (directory / "g2_clusters_part_b.jsonl").write_text(json.dumps(disagreeing) + "\n",
+                                                             encoding="utf-8")
+        refused = False
+        try:
+            screen.read_clusters(directory)
+        except SystemExit as stop:
+            refused = "recorded twice" in str(stop)
+        assert refused, "a duplicated seed must be refused, not averaged"

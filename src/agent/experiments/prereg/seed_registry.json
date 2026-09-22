@@ -1460,10 +1460,15 @@
     "g0_instrument": {"lo": 2000000, "hi": 2000063, "consumed": true, "identity_only": true,
      "consumed_seeds": {"lo": 2000000, "hi": 2000002}, "games": 12,
      "note": "Instrument acceptance only, not a scientific band: repeats and a second process are identical, every coin-reconciliation gap is zero."},
-    "g1_census": {"lo": 2000064, "hi": 2000255, "consumed": false},
-    "g2_screen": {"lo": 2000256, "hi": 2000511, "unread_until_g1_survivors": true},
+    "g1_census": {"lo": 2000064, "hi": 2000255, "consumed": false,
+     "consumed_seeds": {"lo": 2000064, "hi": 2000073}, "games": 200,
+     "note": "Ten seed clusters of the 192 this band could hold, exactly as amendment A1 registered before the run; the other 182 stay unread."},
+    "g2_screen": {"lo": 2000256, "hi": 2000511, "unread_until_g1_survivors": false,
+     "consumed_seeds": {"lo": 2000256, "hi": 2000270}, "games_upper_bound": 277,
+     "unread_seeds": {"lo": 2000271, "hi": 2000511},
+     "note": "Fifteen clusters closed the gate under registered stop condition 4, the game budget spent. Amendment A4 records the tool defect that discarded games and why the bound is 277 rather than a count. 236 seeds of this band were never read."},
     "sealed": {"lo": 2000512, "hi": 2000767, "sealed_unread": true},
-    "status": "PLAN_READY",
+    "status": "G2_DECIDED_BY_BUDGET",
     "note": "Registered before any implementation or outcome-bearing run. The seed walk over 2000000-2000767 reported band_clean true across 1874 scanned files before these values were written."
   }
  },

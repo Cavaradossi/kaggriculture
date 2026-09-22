@@ -1,0 +1,76 @@
+{
+ "schema_version": 1,
+ "kind": "research_decision",
+ "card": "CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923",
+ "class": "PRODUCTION_CANDIDATE",
+ "decided_at": "2026-09-22T20:33Z",
+ "branch": "exp/win/sold-unit-dominance-census",
+ "decision": "DECIDED_DOMINANT_UNITS_NO_CASH",
+ "registered_rule_that_fired": "stop condition 3: survivors exist but none pairs positive in G2. The pooled one-sided 95 percent lower bound of the cluster differences is -4,059.7 coins, below the zero the gate asks for, so the survivor is reported and not promoted.",
+ "question_asked": "Is there a schedule in the shipped tape's bounded multi-factor neighbourhood that delivers at least as many units of every product and strictly more of some, and does that extra delivery then pay for itself in cash?",
+ "answer": "Existence: yes, one arm of ten, on four of ten census clusters. Value: no. The arm that delivers more wheat in every cell of the cash screen - between 1 and 28 extra units, mean 13.4, never fewer - returns a paired cash difference of +350.1 coins per season-cluster with a spread wide enough that the gate cannot read it as positive, and the reading that does resolve is the mechanism, not the sign.",
+ "measurements": {
+  "gate_g0_instrument": "12 games on the instrument band. Repeats and a second process byte-identical, every coin-reconciliation gap zero. Recorded in g0_identity.json.",
+  "gate_g1_existence": "200 games, 10 arms x 10 seed clusters, one examiner. One survivor: single_days_1_5_x20, doubling the quantity-bearing orders of days 1-5, delivering +5 to +7 WHEAT and no product lower on 4 of 10 clusters. Recorded in g1_census_summary.json.",
+  "gate_g2_paired_cash": {
+   "clusters": 15,
+   "seeds": "2000256-2000270 of the registered band 2000256-2000511; 241 band seeds stay unread",
+   "games": "120 cluster games, both examiners and both seats, candidate and parent in each cell",
+   "pooled_mean_paired_cash_difference": 350.1,
+   "pooled_cluster_standard_deviation": 10383.0,
+   "pooled_one_sided_95_lower_bound": -4059.7,
+   "clusters_positive": 8,
+   "clusters_negative": 7,
+   "per_examiner": {
+    "king-buy30-sell25": {"mean": 2352.6, "cluster_sd": 20094.8, "lower": -6181.9, "upper": 10887.0, "positive_clusters": 9, "resolves": "neither sign"},
+    "oss-v53-opening-signature": {"mean": -776.1, "cluster_sd": 2155.2, "lower": -1691.5, "upper": 139.3, "positive_clusters": 6, "resolves": "neither sign, mean negative"}
+   },
+   "worst_coin_reconciliation_gap_over_120_games": 0.0,
+   "cells_where_the_candidate_was_not_playing_the_parent": "30 of 30 seat-0 cells differ from the parent's action stream; no cell returned an exactly zero paired difference",
+   "recorded_in": "g2_screen.json"
+  },
+  "reverse_ablation": "Taking the edit away returns the parent exactly: the reverted build's tape serializes back to the parent's, its action stream equals the parent's, and its paired cash difference is 0.0 to the coin. This is the registered requirement that a survivor must lose its dominance when its own edited rows are removed.",
+  "resume_proof": "A fresh process re-played one recorded cell and reproduced it digit for digit, so the segmented run and the single-process run see the same world.",
+  "revenue_attribution": {
+   "why": "The screen's cash swings are two orders of magnitude larger than the units it delivered, which means the gate was measuring something other than what the card hypothesised.",
+   "method": "tools/sold_unit_revenue_decomposition.py splits each product's revenue change into extra units at the parent's realized price, the parent's volume at the new price, and the cross term.",
+   "worlds": "the two extremes of the screen, chosen after the fact to illustrate both signs, so this is a mechanism reading and not an unbiased sample",
+   "seed_2000256_vs_king": {"cash": 25122.0, "by_units": 276.1, "by_price_path": 25557.9, "interaction": 6.0},
+   "seed_2000256_vs_v53": {"cash": -449.0, "by_units": 276.5, "by_price_path": -49.4, "interaction": -1.1},
+   "seed_2000259_vs_king": {"cash": -39753.0, "by_units": 246.2, "by_price_path": -39639.9, "interaction": 14.7},
+   "seed_2000259_vs_v53": {"cash": 325.0, "by_units": -2264.8, "by_price_path": 3098.1, "interaction": -185.4},
+   "screen_means_over_60_cells": {"mean_wheat_unit_difference": 13.4, "wheat_unit_difference_range": "1 to 28, never negative in any of the 60 cells", "mean_delivered_revenue_difference": 776.0, "mean_implied_spend_difference": 425.9},
+   "recorded_in": "g2_revenue_decomposition.json"
+  }
+ },
+ "mechanism_conclusion": "On this parent, in this neighbourhood of the shipped tape, money is a price-path quantity and not a delivered quantity. The extra units the dominance certificate certifies are worth a few hundred coins a season; the same edit moves the realized price of everything the farm sells by tens of thousands, and the sign of that movement depends on the world and on who is holding the other side of the book. This is the same finding card 42 reached from the other direction - its cash winner gained 1,135 a season while every per-item count stayed bit-identical - and it was reached here with a different instrument, a different objective and a different arm.",
+ "not_refuted": [
+  "That a dominant schedule exists is now established for one arm, so the empty-set conclusion this card was willing to reach is off the table for this vocabulary.",
+  "Land value and the third-quadrant question are untouched; this card never priced them.",
+  "That the arm loses cash is NOT established. Neither examiner resolves in either direction at 15 clusters, and an unstatistical result is not a demonstration of harm.",
+  "The sealed holdout band 2000512-2000767 was never opened.",
+  "Whether the price-path effect can be aimed deliberately, rather than fallen into by doubling purchase quantities, is a different question with a different lever and is not answered here."
+ ],
+ "defects_found_while_running_this_gate": [
+  "Both examiners this card registered do not exist in the repository; see amendment A2, which names the two tracked fixtures actually used and pins their committed bytes.",
+  "G1 ran against an examiner outside the registered set; A2 ratifies that rather than hiding it, so the certificate is bound to the king examiner.",
+  "Four hand-written timestamps in the preregistration were the machine's Beijing wall clock wearing a Z suffix; A3 corrects them and keeps the originals.",
+  "The first version of the screen segmented by wall clock while queueing every remaining cluster, so a drained pool played episodes whose results were discarded; at most 133 games, counted against the ceiling rather than ignored. Fixed by segmenting on cluster count and refusing a seed recorded twice.",
+  "The per-cell action-stream equality check is only meaningful for the seat that the policy under test occupies, because the recorder hashes seat 0's actions. All 30 seat-0 cells differ; the two cells flagged in seat 1 are the examiner's own stream and say nothing about the candidate.",
+  "The dry run on the instrument seed suggested the two seatings are a relabeling. The screen measured 4 of 30 seat pairs differing to the coin, so that reading was wrong and both seatings were in fact carrying information."
+ ],
+ "portfolio_state_after_this_card": "No PLAN_READY card. This was a PRODUCTION_CANDIDATE and it closed without a promotable candidate, so the upload line stays at STOP_AND_REPORT for the reason the earlier cards gave and not for lack of trying: no candidate has cleared a bar, and the operator has reserved merges, tags and slot actions in this session.",
+ "what_would_change_the_reading": [
+  "The two packages actually occupying latest-two cannot be used as examiners from a clone, so a cash screen here cannot speak about the live opponent mix. Putting their bytes into tracked fixtures with their license question settled is the precondition for asking the question that matters, and it is an operator action.",
+  "Resolving +/- 350 coins against a cluster spread of 10,383 would need about 12,800 clusters pooled, or a design whose variance is not dominated by the opponent's side of the book. The cheaper route is the one the decomposition points at: price the price-path term directly instead of hoping volume carries it.",
+  "Aim at the mechanism the numbers name: 15 clusters x 8 games bought a mean of 350 coins, while the same worlds swing 25,000 coins on price alone. Any next candidate in this neighbourhood should be about the shared price path as an object of choice."
+ ],
+ "evidence_paths": [
+  "src/agent/experiments/results/sold_unit_dominance_census_20260923/g0_identity.json",
+  "src/agent/experiments/results/sold_unit_dominance_census_20260923/g1_census_summary.json",
+  "src/agent/experiments/results/sold_unit_dominance_census_20260923/g2_screen.json",
+  "src/agent/experiments/results/sold_unit_dominance_census_20260923/g2_revenue_decomposition.json",
+  "src/agent/experiments/results/sold_unit_dominance_census_20260923/g2_wiring_dryrun_seed2000000.jsonl",
+  "src/agent/experiments/prereg/sold_unit_dominance_census_20260923.json"
+ ]
+}

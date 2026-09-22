@@ -27,7 +27,6 @@ Offline evaluation only; nothing in this file ships.
 from __future__ import annotations
 
 import argparse
-import concurrent.futures
 import hashlib
 import json
 import pathlib
@@ -52,11 +51,20 @@ ONE_SIDED_Z = 1.6449  # 95 percent one-sided normal quantile, stated rather than
 CELLS_PER_CLUSTER = 4  # two examiners x two seats; each cell is two games
 GAMES_PER_CLUSTER = CELLS_PER_CLUSTER * 2
 GAME_CEILING = 320
-DEFAULT_SEED_SPAN = "2000256-2000292"  # 37 clusters: 296 games plus 4 probes plus the wiring below
+DEFAULT_SEED_SPAN = "2000256-2000270"  # 15 clusters: what the ceiling affords once the defects below pay
 # One cluster played end to end on the instrument seed while the cells were being wired (8 games), plus
 # a four-game probe that asked whether the two seatings are really two observations (4 games). Both
 # happened before any registered G2 seed was read, and both are counted against the card's ceiling.
 WIRING_GAMES_SPENT_BEFORE_THE_RUN = 12
+# The revenue-attribution probe reads two already-recorded worlds at four games a seed, so its games are
+# counted here rather than left out of the ceiling.
+DECOMPOSITION_GAMES = 8
+# A first version of --run queued every remaining cluster into one pool and, when its time budget fired,
+# left that pool draining: the episodes ran and their results were thrown away. Fixed by submitting a
+# bounded number of clusters per call. The waste is counted against the ceiling rather than ignored; it is
+# bounded from the recorded clock stamps (about 520 s of drain plus about 120 s of the next segment) at the
+# fastest game rate this engine has shown in this repository, 4.8 seconds a game.
+SEGMENTATION_DEFECT_GAMES_UPPER_BOUND = (520 + 120) * 10 // 48
 PIN_PATTERN = re.compile(r"([a-z0-9][a-z0-9-]*) \(committed blob sha256 ([0-9a-f]{64})\)")
 
 
@@ -264,16 +272,27 @@ def paired_statistics(differences: list[float]) -> dict:
 
 
 def per_cell_statistics(clusters: list[dict]) -> dict:
-    """Where the difference lives: which examiner, and which seat the candidate took."""
-    summary = {}
-    for key in ("examiner", "seat"):
-        buckets = {}
-        for cluster in clusters:
-            for cell in cluster["cells"]:
-                buckets.setdefault(str(cell[key]), []).append(cell["paired_cash_difference"])
-        summary[key] = {bucket: {"cells": len(values),
-                                 "mean_paired_cash_difference": round(statistics.fmean(values), 1)}
-                        for bucket, values in sorted(buckets.items())}
+    """Where the difference lives, examiner by examiner, with each examiner's own resolution.
+
+    The two examiners turned out to disagree in sign, so a single pooled bound is not the reading. Only
+    one seating enters each examiner's statistic: the seat symmetry block shows the two seatings give the
+    same pair of farms, and counting both would halve the spread without adding one world.
+    """
+    by_examiner = {}
+    for cluster in clusters:
+        for cell in cluster["cells"]:
+            if cell["seat"] == 0:
+                by_examiner.setdefault(cell["examiner"], []).append(cell["paired_cash_difference"])
+    summary = {"seating_used": "seat 0 only, because the seatings proved identical",
+               "examiners": {}}
+    for examiner, values in sorted(by_examiner.items()):
+        stats = paired_statistics(values)
+        mean = stats["mean_paired_cash_difference"]
+        standard_error = stats["standard_error"]
+        stats["one_sided_95_upper_bound"] = round(mean + ONE_SIDED_Z * standard_error, 1)
+        stats["resolves_negative"] = stats["one_sided_95_upper_bound"] < 0
+        stats["resolves_positive"] = stats["one_sided_95_lower_bound"] > 0
+        summary["examiners"][examiner] = stats
     return summary
 
 
@@ -281,6 +300,24 @@ def read_partial(path: pathlib.Path) -> list[dict]:
     if not path.exists():
         return []
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def read_clusters(directory: pathlib.Path) -> list[dict]:
+    """Every cluster recorded so far, including the part-files written by a parallel resume.
+
+    A seed may appear once. Two processes that both played one seed would quietly double a cluster, so
+    this refuses instead of averaging it away.
+    """
+    clusters = []
+    for path in sorted(directory.glob("g2_clusters*.jsonl")):
+        clusters.extend(read_partial(path))
+    by_seed = {}
+    for cluster in clusters:
+        if cluster["seed"] in by_seed and by_seed[cluster["seed"]] != cluster:
+            raise SystemExit("seed %d was recorded twice with different numbers; the segmentation is "
+                             "wrong, fix it before reading another cluster" % cluster["seed"])
+        by_seed[cluster["seed"]] = cluster
+    return [by_seed[seed] for seed in sorted(by_seed)]
 
 
 def parse_seed_span(text: str) -> list[int]:
@@ -322,12 +359,10 @@ def main():
                         help="play the reverse ablation and, with --proof-seed, the checkpoint proof")
     parser.add_argument("--proof-seed", type=int,
                         help="cluster already in the partial file to re-play one cell of")
-    parser.add_argument("--max-seconds", type=int, default=300,
-                        help="stop cleanly after this long so the next call resumes; a cluster is "
-                             "independent of every other cluster")
-    parser.add_argument("--workers", type=int, default=1,
-                        help="keep at 1 unless the engine has been proven isolated; each episode loads "
-                             "a shipped tape into process state")
+    parser.add_argument("--max-clusters", type=int, default=0,
+                        help="play at most this many of the still-missing clusters and return; 0 plays "
+                             "them all. Segmentation is by count, never by clock, because a cluster is "
+                             "the unit of both the design and the budget")
     args = parser.parse_args()
 
     entry = pathlib.Path(args.entry)
@@ -337,34 +372,25 @@ def main():
     workdir.mkdir(parents=True, exist_ok=True)
 
     if args.run:
-        recorded = read_partial(args.partial)
-        done = {cluster["seed"] for cluster in recorded}
-        started = time.time()
-        stopped_early = False
-        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-            futures = [pool.submit(run_cluster, entry, arm, examiners, seed, workdir)
-                       for seed in parse_seed_span(args.seeds) if seed not in done]
-            for future in concurrent.futures.as_completed(futures):
-                cluster = future.result()
-                with args.partial.open("a", encoding="utf-8") as handle:
-                    handle.write(json.dumps(cluster, ensure_ascii=False) + "\n")
-                print(json.dumps({"seed": cluster["seed"],
-                                  "mean_paired_cash":
-                                      cluster["cluster_mean_paired_cash_difference"],
-                                  "worst_gap": cluster["worst_coin_reconciliation_gap"]}), flush=True)
-                if time.time() - started > args.max_seconds:
-                    stopped_early = True
-                    break
-        if stopped_early:
-            print(json.dumps({"stopped_for_time_budget": True,
-                              "clusters_recorded": len(read_partial(args.partial))}), flush=True)
-        print(json.dumps({"clusters_recorded": len(read_partial(args.partial)),
+        done = {cluster["seed"] for cluster in read_clusters(args.partial.parent)}
+        pending = [seed for seed in parse_seed_span(args.seeds) if seed not in done]
+        if args.max_clusters:
+            pending = pending[:args.max_clusters]
+        for seed in pending:
+            cluster = run_cluster(entry, arm, examiners, seed, workdir)
+            with args.partial.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(cluster, ensure_ascii=False) + "\n")
+            print(json.dumps({"seed": cluster["seed"],
+                              "mean_paired_cash": cluster["cluster_mean_paired_cash_difference"],
+                              "worst_gap": cluster["worst_coin_reconciliation_gap"]}), flush=True)
+        print(json.dumps({"clusters_recorded": len(read_clusters(args.partial.parent)),
+                          "played_this_call": len(pending),
                           "next": "run --probe, then re-run with no flag to write the report"}),
               flush=True)
         return 0
 
     if args.probe:
-        clusters = read_partial(args.partial)
+        clusters = read_clusters(args.partial.parent)
         probe = {"captured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                  "reverse_ablation": reverse_ablation(entry, arm, examiners,
                                                       clusters[0]["seed"], workdir)}
@@ -384,7 +410,7 @@ def main():
                               probe.get("checkpoint_proof", {}).get("identical")}), flush=True)
         return 0
 
-    clusters = sorted(read_partial(args.partial), key=lambda cluster: cluster["seed"])
+    clusters = read_clusters(args.partial.parent)
     probe = (json.loads(args.probe_out.read_text(encoding="utf-8"))
              if args.probe_out.exists() else {"reverse_ablation": None, "checkpoint_proof": None})
     statistics_block = paired_statistics(cluster_differences(clusters))
@@ -423,9 +449,19 @@ def main():
                    "games_in_probes": games - GAMES_PER_CLUSTER * len(clusters),
                    "games_spent_wiring_the_cells": WIRING_GAMES_SPENT_BEFORE_THE_RUN,
                    "wiring_evidence": "g2_wiring_dryrun_seed2000000.jsonl and the seat_symmetry block",
-                   "games_total": games + WIRING_GAMES_SPENT_BEFORE_THE_RUN,
+                   "games_spent_by_the_revenue_probe": DECOMPOSITION_GAMES,
+                   "games_lost_to_the_first_segmentation_defect":
+                       SEGMENTATION_DEFECT_GAMES_UPPER_BOUND,
+                   "defect_note": "the first --run queued every remaining cluster and left the pool "
+                                  "draining after its clock budget fired, so episodes ran whose results "
+                                  "were discarded. Fixed by segmenting on cluster count. The number above "
+                                  "is an upper bound from the recorded clock stamps at this engine's "
+                                  "fastest game rate, not a measured count.",
+                   "games_total": games + WIRING_GAMES_SPENT_BEFORE_THE_RUN + DECOMPOSITION_GAMES
+                   + SEGMENTATION_DEFECT_GAMES_UPPER_BOUND,
                    "registered_ceiling": GAME_CEILING,
-                   "within_ceiling": games + WIRING_GAMES_SPENT_BEFORE_THE_RUN <= GAME_CEILING,
+                   "within_ceiling": games + WIRING_GAMES_SPENT_BEFORE_THE_RUN + DECOMPOSITION_GAMES
+                   + SEGMENTATION_DEFECT_GAMES_UPPER_BOUND <= GAME_CEILING,
                    "unread_g2_seeds_left": len(
                        [seed for seed in parse_seed_span("2000256-2000511")
                         if seed not in {cluster["seed"] for cluster in clusters}])},

@@ -1,7 +1,7 @@
 {
  "card_id": "CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923",
  "class": "PRODUCTION_CANDIDATE",
- "status": "G1_DONE_G2_AWAITING_SURVIVOR_SCREEN",
+ "status": "DECIDED_DOMINANT_UNITS_NO_CASH",
  "submission_capable": true,
  "distance_to_upload": "one_instrument_gate_plus_one_existence_census_then_paired_screen_if_survivors",
  "registered_at": "2026-09-22T19:10Z",
@@ -183,6 +183,24 @@
    "defect_fixed_before_any_run": "market slots are padded with empty lists, so the verb test ran before the length test and raised IndexError; caught with zero games played and fixed in place",
    "summary": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g1_census_summary.json",
    "survivor_rows": 4
+  },
+  "g2": {
+   "recorded_at": "2026-09-22T20:33Z",
+   "decision": "DECIDED_DOMINANT_UNITS_NO_CASH",
+   "evidence": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g2_screen.json",
+   "decision_evidence": "src/agent/experiments/results/sold_unit_dominance_census_20260923/decision.json",
+   "mechanism_evidence": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g2_revenue_decomposition.json",
+   "clusters": 15,
+   "seeds": "2000256-2000270, read; 2000271-2000511 unread; the sealed band untouched",
+   "games": "120 cluster games, 12 wiring, 4 reverse ablation and resume proof, 8 revenue attribution, at most 133 discarded by the segmentation defect named in A4: at most 277 of the registered 320",
+   "pooled_mean": 350.1,
+   "pooled_one_sided_95_lower_bound": -4059.7,
+   "positive_clusters_of_15": 8,
+   "per_examiner_means": {"king-buy30-sell25": 2352.6, "oss-v53-opening-signature": -776.1},
+   "neither_examiner_resolves": true,
+   "reverse_ablation_exact": true,
+   "resume_proof_identical": true,
+   "reading": "The survivor's extra wheat is real and never costs another product - 1 to 28 more units across all 60 cells of the screen - and it is worth about 276 coins a season. The same edit moves realized prices by 25,000 to 40,000 coins, with the sign set by the world and by who holds the other side of the book, so the gate's registered cash bar cannot be cleared by delivering volume. That the arm loses money is not established either: no examiner resolves in either direction at 15 clusters."
   }
  },
  "preregistration_amendments": [
@@ -211,6 +229,15 @@
    "what": "Every hand-written timestamp in this file before A2 was the machine's Beijing wall clock wearing a Z suffix. The four affected fields now carry the true UTC value plus recorded_at_as_first_written, so the ordering of events is unchanged and the mistake is visible.",
    "why": "The card id dates from the local calendar (20260923) while the machine's UTC was still 2026-09-22, and the tools write captured_at from gmtime. The result was preregistration stamps eight hours ahead of the evidence they describe, which would read as a pre-registration written after the run. Repo rule: convert +8 for Beijing, never treat a bare clock as UTC.",
    "scope_effect": "No measurement changes. Any later reader comparing this file with the results directory should use the captured_at fields in the JSON evidence as the clock of record."
+  },
+  {
+   "id": "A4",
+   "recorded_at": "2026-09-22T20:26Z",
+   "before_any_further_outcome_was_read": true,
+   "what": "G2 reads 15 seed clusters (2000256-2000270) and then closes, not the 37 first planned, under registered stop condition 4: the game budget is spent.",
+   "why": "The first version of tools/sold_unit_cash_screen.py segmented its run by wall clock but queued every remaining cluster into one worker pool, so when the clock fired the pool kept draining and played episodes whose results were thrown away. The evidence file's own stamps bound the waste: recording stopped at 2026-09-22T20:11:23Z with seven clusters while the process ran on until 20:20:03Z, about 640 seconds of engine time, which at this engine's fastest observed rate of 4.8 seconds a game is at most 133 discarded games. The tool now segments by cluster count, refuses to read a directory where one seed was recorded twice, and counts the discarded games against the ceiling instead of ignoring them.",
+   "accounted_games": "15 clusters x 8 = 120, plus 12 spent wiring the cells, plus 4 for the reverse ablation and the resume proof, plus 8 for the revenue attribution on two already-recorded worlds, plus at most 133 discarded: at most 277 of the registered 320.",
+   "scope_effect": "The screen's population is these 15 clusters against the two examiners named in A2. The remaining 236 seeds of the G2 band stay unread and are recorded as unread in the seed registry; the sealed band was never opened."
   }
  ]
 }
