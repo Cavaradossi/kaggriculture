@@ -1,8 +1,8 @@
-"""Production-volume constructor for CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923, gate G1.
+"""Production-volume constructor for CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923.
 
-What is verified by this module today
-------------------------------------
-``copy`` mode. For every step it emits the production parent's row with the parent's three
+What is verified by this module
+-----------------------------
+``copy`` mode, gate G1. For every step it emits the production parent's row with the parent's three
 observation-driven repairs applied: the weed ``DIG`` with the same-day per-worker queue
 (``main.repair_weeds``), the one-turn brought-forward sale and its matching subtraction
 (``main.advance_sales`` / ``main.subtract_advanced_sales``), the market truncation to
@@ -13,22 +13,27 @@ repair layer is the parent's own code rather than a paraphrase of it. The parent
 ``--identity-check`` proves the whole 719-row stream on one seed against the frozen
 reference recorded in this card's results directory.
 
+``plan`` mode, gate G2. ``plan_row`` turns a ``LayoutPlan`` into one legal row per step from
+decision-time observation only: it walks a unit on duty toward the tile its plan owns, fires
+``PLANT`` / ``BUILD_*`` only where the observed tile is actually empty and unlocked, waters and
+harvests the plots that plan established, and appends the purchases that fund them. Because a verb
+carries no coordinates, the layout is expressed as a walk order and verb timing, never as a tile
+index in an emitted row.
+
 What is deliberately not here
 -----------------------------
-``plan`` mode raises ``PlanModeNotImplemented`` instead of imitating the tape, and
-``plan_row`` is the stub G2 fills in. The search, the ceiling and any paired or fastsim
-measurement are G2 work on another branch; nothing in this file measures a hypothesis.
-``LayoutPlan`` is a *description* that can be validated; the emitter that turns a layout into
-a walk order does not exist yet, so a constructed layout cannot be executed and no claim about
-its value is made here.
+No measurement. The ceiling, the arm family's paired numbers and every fastsim call live in
+``tools/production_volume_ceiling.py``; this module only represents and emits. ``plan`` mode never
+falls back to the tape: a plan that cannot fill a step says so by returning the base verb it was
+given, and a *missing* plan raises ``PlanModeNotImplemented`` rather than imitating the parent.
 
 Representation note
 -------------------
 In the pinned engine a verb acts on the tile its unit is standing on and ``PLANT`` carries only
 a crop, so a layout difference is a difference in walk order and verb timing, never a
 coordinate in an action. ``Placement.at`` therefore exists only for constructor-time
-reachability reasoning; the parent's own placements carry ``at=None`` because its tape
-records no coordinates, and no coordinate ever leaves this module into an emitted row.
+reachability reasoning and for the emitter's own routing target; no coordinate ever leaves this
+module into an emitted row.
 
 Offline tool: standard library and root ``main.py`` only. No numpy/torch, no network, no print
 per step, and nothing is written except by ``--out``.
@@ -89,11 +94,40 @@ PINNED_HIRE_MULT = 1
 OPENING_MONEY = 3000
 BOARD_SIZE = 10
 
+# Growth timing, copied from the same pinned source (CROPS at line 11, ANIMALS at line 21). The
+# emitter needs ``first_yield_day`` to know when a plant it established may be harvested and
+# ``ongoing`` to know whether the tile survives a harvest, so these are representation facts, not
+# measurement constants. A contract test refuses to let them drift from the engine's own tables.
+PINNED_CROPS = {
+    "WHEAT": {"seed": 10, "first_yield_day": 2, "max_yield_day": 4, "interval": 0,
+              "max_yield": 6, "ongoing": False},
+    "CARROT": {"seed": 20, "first_yield_day": 2, "max_yield_day": 3, "interval": 0,
+               "max_yield": 4, "ongoing": False},
+    "TOMATO": {"seed": 50, "first_yield_day": 8, "max_yield_day": 8, "interval": 1,
+               "max_yield": 4, "ongoing": True},
+    "STRAWBERRY": {"seed": 100, "first_yield_day": 10, "max_yield_day": 10, "interval": 2,
+                   "max_yield": 4, "ongoing": True},
+    "MELON": {"seed": 80, "first_yield_day": 10, "max_yield_day": 12, "interval": 0,
+              "max_yield": 6, "ongoing": False},
+}
+PINNED_ANIMALS = {
+    "GOOSE": {"cost": 300, "structure": "COOP", "first_yield_day": 4, "interval": 1,
+              "max_held": 4, "product": "EGG"},
+    "COW": {"cost": 400, "structure": "PASTURE", "first_yield_day": 8, "interval": 2,
+            "max_held": 6, "product": "MILK"},
+    "SHEEP": {"cost": 500, "structure": "PASTURE", "first_yield_day": 6, "interval": 3,
+              "max_held": 6, "product": "WOOL"},
+}
+
 # -------------------------------------------------------------------------- errors
 
 
 class PlanModeNotImplemented(NotImplementedError):
-    """``plan`` mode has no emitter yet; G2 writes it. Never falls back to the tape."""
+    """Raised when ``plan`` mode is asked to emit without a layout to emit.
+
+    It never fires because a step is hard: an emitter that fell back to the tape on a step it could
+    not fill would let gate G1 measure the parent and call it a construction.
+    """
 
 
 class PlanRejected(RuntimeError):
@@ -119,6 +153,10 @@ REASON_HELP = {
     "placement_unit_busy": "two placements on one unit at one step: a unit fires one verb",
     "placement_collision": "two placements on one tile",
     "placement_unit_unbound": "unit slot not hired yet at that step",
+    "placement_outside_shift": "no duty shift owns that unit at that step",
+    "shift_out_of_range": "shift window is empty or outside the season",
+    "shift_unit_unbound": "a shift names a unit slot the plan never hires",
+    "shift_collision": "two shifts put a different unit on duty at the same step",
     "unfunded_order": "new spend exceeds cash in hand plus declared receipts at that step",
     "unpriced_order": "new spend has a dynamic price this check cannot bound",
     "seed_shortfall": "the plants this plan adds need seeds its own orders do not leave on hand",
@@ -259,6 +297,28 @@ class Duty:
 
 
 @dataclass(frozen=True)
+class Shift:
+    """The unit-binding half of a layout: this slot is posted to this plan for this window.
+
+    ``mode="idle"`` diverts only the turns the base row leaves as ``PASS``, so the plan cannot
+    displace a single unit of the parent's work and any gain is purely new. ``mode="all"`` posts
+    the unit to the plan whenever the plan has work for it and lets it keep its base verb otherwise.
+    """
+
+    worker: int
+    from_step: int
+    to_step: int
+    mode: str = "all"
+
+    def covers(self, step):
+        return self.from_step <= step <= self.to_step
+
+    def as_dict(self):
+        return {"worker": self.worker, "from_step": self.from_step, "to_step": self.to_step,
+                "mode": self.mode}
+
+
+@dataclass(frozen=True)
 class ValidationResult:
     ok: bool
     reasons: tuple
@@ -275,6 +335,7 @@ class LayoutPlan:
     placements: tuple = ()
     purchases: tuple = ()
     duties: tuple = ()
+    shifts: tuple = ()
     funding: Funding = field(default_factory=Funding)
     tape_index: int | None = None
     origin: str = "constructed layout"
@@ -303,18 +364,48 @@ class LayoutPlan:
     def with_funding(self, funding):
         return self._rebuild(funding=funding)
 
+    def with_shift(self, shift):
+        return self._rebuild(shifts=self.shifts + (shift,))
+
     def _rebuild(self, **overrides):
         """One place that knows a plan's fields, so a new field cannot be dropped silently."""
         fields = {
             "placements": self.placements,
             "purchases": self.purchases,
             "duties": self.duties,
+            "shifts": self.shifts,
             "funding": self.funding,
             "tape_index": self.tape_index,
             "origin": self.origin,
         }
         fields.update(overrides)
         return LayoutPlan(**fields)
+
+    # -- the emitter's view of the same description
+
+    def shift_for(self, worker, step):
+        for shift in self.shifts:
+            if shift.worker == int(worker) and shift.covers(step):
+                return shift
+        return None
+
+    def posted_workers(self, step):
+        return tuple(sorted({shift.worker for shift in self.shifts if shift.covers(step)}))
+
+    def plots(self, worker):
+        """This unit's owned tiles in one fixed order: (tile, verb, crop, earliest step), by tile.
+
+        Sorted by coordinates rather than by insertion, because the emitter must not depend on
+        dictionary or set iteration order: the same plan and the same observation give the same row.
+        """
+        out = {}
+        for placement in self.placements:
+            if placement.worker != int(worker) or placement.at is None:
+                continue
+            key = tuple(placement.at)
+            if key not in out or placement.step < out[key][3]:
+                out[key] = (key, placement.verb, placement.crop, placement.step)
+        return [out[key] for key in sorted(out)]
 
     # -- validation
 
@@ -390,6 +481,18 @@ class LayoutPlan:
             if duty.worker > len(self.hire_steps):
                 reasons.append("duty_unit_unbound:unit=%s jobs=%s" % (duty.worker, duty.jobs))
 
+        reasons.extend(self._validate_shifts())
+        if self.shifts and timed_checks_apply:
+            for placement in new_placements:
+                if placement.at is None:
+                    continue
+                if self.shift_for(placement.worker, placement.step) is None:
+                    reasons.append(
+                        "placement_outside_shift:step=%s unit=%s %s at=%s"
+                        % (placement.step, placement.worker, placement.verb,
+                           tuple(placement.at))
+                    )
+
         spend = [p for p in self.purchases if not p.parent_backed]
         reasons.extend(self._validate_spend(facts, costs))
         reasons.extend(self._seed_ledger(costs))
@@ -400,6 +503,7 @@ class LayoutPlan:
             "n_purchases": len(self.purchases),
             "n_new_orders": len(spend),
             "n_duties": len(self.duties),
+            "n_shifts": len(self.shifts),
             "land_buy_steps": list(self.land_buy_steps),
             "board_size": facts.board_size,
             "unlocked_quadrants": list(facts.unlocked_quadrants),
@@ -409,6 +513,35 @@ class LayoutPlan:
             "plan_quotes_parent_rows": self.has_parent_content(),
         }
         return ValidationResult(ok=not reasons, reasons=tuple(reasons), checked=checked)
+
+    def _validate_shifts(self):
+        """A duty window has to be a window, on a unit the plan can put somewhere, one window per unit.
+
+        Two different units may of course be on duty at the same step; what is refused is two
+        overlapping windows for the *same* unit, because ``shift_for`` would then have to pick one
+        by list order, which is the thing this representation cannot allow.
+        """
+        reasons = []
+        hired = len(self.hire_steps)
+        per_worker = {}
+        for shift in self.shifts:
+            if shift.mode not in ("all", "idle"):
+                reasons.append("shift_out_of_range:unit=%s unknown mode=%s" % (shift.worker,
+                                                                               shift.mode))
+            if shift.from_step > shift.to_step or shift.to_step > LAST_STEP or shift.from_step < 0:
+                reasons.append(
+                    "shift_out_of_range:unit=%s %s..%s" % (shift.worker, shift.from_step,
+                                                           shift.to_step)
+                )
+            if shift.worker > hired:
+                reasons.append("shift_unit_unbound:unit=%s" % shift.worker)
+            for other in per_worker.setdefault(shift.worker, []):
+                if other.from_step <= shift.to_step and shift.from_step <= other.to_step:
+                    reasons.append("shift_collision:unit=%s %s..%s overlaps %s..%s"
+                                   % (shift.worker, other.from_step, other.to_step,
+                                      shift.from_step, shift.to_step))
+            per_worker[shift.worker].append(shift)
+        return reasons
 
     def _validate_spend(self, facts, costs):
         """Price the orders this plan adds against cash in hand plus declared receipts.
@@ -522,6 +655,8 @@ class LayoutPlan:
             "n_orders": len(self.purchases),
             "n_parent_backed_orders": sum(1 for p in self.purchases if p.parent_backed),
             "n_duties": len(self.duties),
+            "n_shifts": len(self.shifts),
+            "shifts": [shift.as_dict() for shift in self.shifts],
             "land_buy_steps": list(self.land_buy_steps),
             "n_hires": len(self.hire_steps),
             "n_parent_backed_placements": sum(1 for p in self.placements if p.parent_backed),
@@ -624,30 +759,113 @@ def parent_repair_layer(action, view, state, rows, step):
     return action
 
 
-# --------------------------------------------------------------------- constructor
+# --------------------------------------------------------------------- the emitter
+#
+# Everything below is a pure function of (plan, observation, base row, step). No set or dict
+# iteration reaches a decision: tile candidates are visited in coordinate order and unit slots in
+# index order, so the same plan and the same observation always give the same row.
+
+MOVE_STEP = {"NORTH": (0, -1), "SOUTH": (0, 1), "EAST": (1, 0), "WEST": (-1, 0)}
+# Axis preference when both axes are off: the larger remaining distance first, ties broken by this
+# fixed order. Documented because it decides which tiles a plan can reach before dawn resets the
+# unit to the shed, and therefore decides the measured value of the layout.
+AXIS_PREFERENCE = ("NORTH", "SOUTH", "EAST", "WEST")
+
+
+def _is_plant(tile):
+    return isinstance(tile, dict) and tile.get("kind") == "PLANT"
+
+
+def _ready(tile, day, crops=None):
+    """The pinned engine's own harvest predicate: yield on the tile and past first_yield_day."""
+    if not _is_plant(tile) or int(tile.get("yield_units", 0)) <= 0:
+        return False
+    spec = (crops or PINNED_CROPS).get(tile.get("crop"))
+    if spec is None:
+        return False
+    return day - int(tile.get("planted_day", day)) >= spec["first_yield_day"]
+
+
+def _needs_water(tile):
+    return _is_plant(tile) and not tile.get("watered_today")
+
+
+def _worth_watering(tile, day, crops=None):
+    """Watering is worth a turn when it either keeps the plant alive or still adds yield.
+
+    The pinned engine only adds the watering bonus inside ``window_start..max_yield_day`` after
+    planting and doubles the scheduled production of an ongoing crop, so harvesting a wheat the
+    moment it touches ``first_yield_day`` banks 1 unit where watering twice more would bank 3.
+    """
+    if not _is_plant(tile) or tile.get("watered_today"):
+        return False
+    spec = (crops or PINNED_CROPS).get(tile.get("crop"))
+    if spec is None:
+        return False
+    age = day - int(tile.get("planted_day", day))
+    if spec["ongoing"]:
+        return True
+    window_start = (spec["max_yield_day"] + 1) // 2
+    return age <= spec["max_yield_day"] and int(tile.get("yield_units", 0)) < spec["max_yield"] \
+        and age + 1 >= window_start
+
+
+def _is_weed(tile):
+    return isinstance(tile, dict) and tile.get("kind") == "WEED"
+
+
+def _is_empty_structure(tile):
+    return isinstance(tile, dict) and tile.get("kind") in ("COOP", "PASTURE") \
+        and "animal" not in tile
+
+
+def step_toward(from_xy, to_xy, board_size=BOARD_SIZE):
+    """One legal move verb closing the Manhattan gap, or ``PASS`` when already there.
+
+    A move that would leave the board is never emitted: the engine swallows it and the turn is
+    lost, so refusing it here is the cheaper mistake.
+    """
+    fx, fy = int(from_xy[0]), int(from_xy[1])
+    tx, ty = int(to_xy[0]), int(to_xy[1])
+    if (fx, fy) == (tx, ty):
+        return "PASS"
+    dx, dy = tx - fx, ty - fy
+    ranked = sorted(AXIS_PREFERENCE, key=lambda verb: (-abs(MOVE_STEP[verb][0] * dx
+                                                           + MOVE_STEP[verb][1] * dy),
+                                                       AXIS_PREFERENCE.index(verb)))
+    for verb in ranked:
+        mx, my = MOVE_STEP[verb]
+        nx, ny = fx + mx, fy + my
+        if 0 <= nx < board_size and 0 <= ny < board_size and (abs(tx - nx) + abs(ty - ny)
+                                                             < abs(dx) + abs(dy)):
+            return verb
+    return "PASS"
 
 
 class ProductionVolumeConstructor:
-    """Emits one complete 719-row season stream. Only ``copy`` mode works today."""
+    """Emits one complete 719-row season stream in either ``copy`` or ``plan`` mode."""
 
     def __init__(self, folder=TAPE_FOLDER, mode=DEFAULT_MODE, plan=None, tapes=None,
-                 facts=None, costs=None):
+                 facts=None, costs=None, base_rows=None, arm_name=None):
         if mode not in (MODE_COPY, MODE_PLAN):
             raise ValueError("unknown mode %r, expected %r or %r" % (mode, MODE_COPY, MODE_PLAN))
-        if mode == MODE_PLAN:
+        if mode == MODE_PLAN and plan is None:
             raise PlanModeNotImplemented(
-                "plan mode has no layout-to-walk emitter; gate G2 writes plan_row(). "
-                "It raises rather than falling back to the tape, because a tape in plan clothing "
-                "would let G1 measure the parent and call it a construction."
+                "plan mode needs a LayoutPlan. It raises instead of reading the tape, because a "
+                "tape in plan clothing would let G1 measure the parent and call it a construction."
             )
         self.mode = mode
+        self.arm_name = arm_name
+        self.costs = costs
         self.tapes = tapes if tapes is not None else load_tapes(folder)
         self.states = {}
         self.plan = plan
+        self.base_rows = base_rows
         self.validation = None
         if plan is not None:
             self.validation = plan.require_valid(
-                facts if facts is not None else PlanFacts.opening(), costs=costs
+                facts if facts is not None else PlanFacts.opening(),
+                costs if costs is not None else engine_costs()
             )
 
     def __call__(self, observation, configuration=None):
@@ -668,11 +886,152 @@ class ProductionVolumeConstructor:
     def parent_row(self, plan_index, step):
         return deepcopy(self.tapes[int(plan_index)][step])
 
-    def plan_row(self, observation, state, step):
-        raise PlanModeNotImplemented(
-            "plan_row() is G2's deliverable: a walk order and verb timing derived from "
-            "LayoutPlan placements. Nothing here pretends it exists."
-        )
+    def base_row(self, observation, step):
+        """The row the plan is an edit of: the compiled parent stream this plan rides on.
+
+        ``copy`` mode and the online path read the routed tape. The offline ceiling hands in the
+        *recorded* parent stream, because that stream already carries the parent's own repairs and
+        re-applying them to it would price a repair twice.
+        """
+        if self.base_rows is not None:
+            return deepcopy(self.base_rows[step])
+        return self.parent_row(self.route_plan(observation, self.states.setdefault(
+            int(observation["player"]), parent.DayState()), step), step)
+
+    def plan_row(self, observation, state, step, plan_stock=None):
+        """One legal row for this step, built from the layout and what the observation shows.
+
+        Rules, all of them the pinned engine's:
+          * a unit that does not exist today has no row: ``farm["hands"]`` is the engine's own
+            hand list, so a plan may not put work on a slot nobody hired;
+          * ``PLANT`` / ``BUILD_*`` fire only on a tile the observation reports as empty, which is
+            ``None`` and not ``"LOCKED"``, because both are silent no-ops that still cost the turn;
+          * ``PLANT`` additionally respects the engine's atomic same-crop seed drop: if the turn's
+            total demand for a crop exceeds ``private["seeds"]`` the whole batch is dropped, so a
+            plan never adds a plant that would take the parent's own plant down with it;
+          * an owned plant is watered before the dawn refresh, harvested when the engine says it is
+            ready, and cleared with ``DIG`` when it has gone to weed;
+          * a ``mode="idle"`` shift only consumes turns the base row leaves as ``PASS``, so that
+            arm cannot be a re-timing of existing work in disguise;
+          * declared purchases are appended, never inserted before the parent's orders, and dropped
+            once ``main.MAX_ORDERS`` is reached, because the engine processes at most that many.
+        """
+        if self.plan is None:
+            raise PlanModeNotImplemented("plan_row() needs a LayoutPlan; see __init__")
+        farm = observation["farms"][int(observation["player"])]
+        private = observation["private"]
+        positions = [farm["farmer"], *(farm.get("hands") or [])]
+        tiles = farm["tiles"]
+        seeds = private.get("seeds") or {}
+        day = int(observation.get("day", step // TURNS_PER_DAY))
+        row = self.base_row(observation, step)
+        units = [list(row.get("farmer") or ["PASS"]),
+                 *[list(hand or ["PASS"]) for hand in (row.get("hands") or [])]]
+        posted = [worker for worker in self.plan.posted_workers(step) if worker < len(positions)]
+
+        demand = {}
+        for act in units:
+            if len(act) >= 2 and act[0] == "PLANT":
+                demand[act[1]] = demand.get(act[1], 0) + 1
+
+        for worker in posted:
+            while len(units) <= worker:
+                units.append(["PASS"])     # the unit exists but the base row left it unsubmitted
+            shift = self.plan.shift_for(worker, step)
+            if shift.mode == "idle" and units[worker][0] != "PASS":
+                continue                      # never displace planned work
+            verb = self._worker_verb(worker, positions[worker], tiles, seeds, demand, day, step)
+            if verb is None:
+                continue                      # keep the base verb: the plan has nothing for this unit
+            if verb[0] == "PLANT":
+                demand[verb[1]] = demand.get(verb[1], 0) + 1
+            units[worker] = list(verb)
+
+        costs = self.costs if self.costs is not None else engine_costs()
+        land_done = max(0, len(farm.get("unlocked_quadrants") or ()) - 1)
+        money = int(farm.get("money") or 0)
+        orders = list(row.get("market") or [])
+        for purchase in self.plan.purchases:
+            if purchase.step != step or not purchase.order or purchase.parent_backed:
+                continue
+            if len(orders) >= parent.MAX_ORDERS:
+                break                         # the engine's own cap; appending more would be dropped
+            order = list(purchase.order)
+            cost = costs.order_cost(order, land_buys_done=land_done,
+                                    hires_today=int(farm.get("hires_today") or 0))
+            if cost is not None and cost > money:
+                # the pinned engine swallows an unaffordable buy silently and never goes negative,
+                # so a plan that pretends otherwise is quoting a spend that will not happen
+                continue
+            money -= max(0, cost or 0)
+            orders.append(order)
+        for item, quantity in sorted((plan_stock or {}).items()):
+            if int(quantity) > 0 and len(orders) < parent.MAX_ORDERS:
+                orders.append(["SELL", item, int(quantity)])
+        return {"farmer": units[0], "hands": units[1:], "market": orders}
+
+    def _worker_verb(self, worker, position, tiles, seeds, demand, day, step):
+        """The next verb for a unit on duty, or ``None`` to leave its base verb alone."""
+        plots = self.plan.plots(worker)
+        if not plots:
+            return None
+        fx, fy = int(position[0]), int(position[1])
+
+        def tile_of(at):
+            x, y = at
+            if not (0 <= x < len(tiles[0]) and 0 <= y < len(tiles)):
+                return "OFFBOARD"
+            return tiles[y][x]
+
+        # 1. work under foot wins, because it costs no walking turn
+        standing = tile_of((fx, fy))
+        for at, verb, crop, earliest in plots:
+            if (at[0], at[1]) != (fx, fy):
+                continue
+            tile = standing
+            if _worth_watering(tile, day):
+                return ["WATER"]
+            if _ready(tile, day):
+                return ["HARVEST"]
+            if _needs_water(tile):
+                return ["WATER"]               # alive first: two unwatered dawns and it is a weed
+            if _is_weed(tile) or _is_empty_structure(tile):
+                return ["DIG"]
+            if verb in BUILD_VERBS and tile is None:
+                return [verb]
+            if verb == "PLANT" and tile is None and crop and step >= earliest:
+                # the engine drops every same-crop PLANT of this turn when the turn's demand passes
+                # the seeds on hand, so the plan leaves the parent's own demand intact
+                if int(seeds.get(crop, 0)) > demand.get(crop, 0):
+                    return ["PLANT", crop]
+            break
+
+        # 2. otherwise route toward the most urgent owned tile: a plant worth watering (the bonus
+        # window is still open, or it is only one unwatered dawn from becoming a weed), then one
+        # that can be harvested, then an empty plot waiting for a seed, then a build, then weeds
+        tiers = ([lambda at, v, c, e, t: _worth_watering(t, day)],
+                 [lambda at, v, c, e, t: _ready(t, day)],
+                 [lambda at, v, c, e, t: _needs_water(t)],
+                 [lambda at, v, c, e, t: (v == "PLANT" and t is None and c
+                                          and int(seeds.get(c, 0)) > demand.get(c, 0)
+                                          and step >= e)],
+                 [lambda at, v, c, e, t: (v in BUILD_VERBS and t is None)],
+                 [lambda at, v, c, e, t: _is_weed(t)])
+        for tests in tiers:
+            candidates = []
+            for at, verb, crop, earliest in plots:
+                tile = tile_of(at)
+                if any(test(at, verb, crop, earliest, tile) for test in tests):
+                    candidates.append(at)
+            if not candidates:
+                continue
+            target = sorted(candidates, key=lambda at: (abs(at[0] - fx) + abs(at[1] - fy),
+                                                        at[1], at[0]))[0]
+            move = step_toward((fx, fy), target, len(tiles))
+            if move == "PASS":
+                return None
+            return [move]
+        return None
 
     def act(self, observation):
         step = int(observation["step"])
@@ -682,16 +1041,116 @@ class ProductionVolumeConstructor:
             state = self.states[player] = parent.DayState()
         state.last_step = step
 
-        plan_index = self.route_plan(observation, state, step)
         view = parent.FarmView(observation)
-        rows = self.tapes[plan_index]
         if self.mode == MODE_PLAN:
-            raise PlanModeNotImplemented("act() in plan mode: see plan_row()")
-        action = self.parent_row(plan_index, step)
+            action = self.plan_row(observation, state, step)
+            rows = self.base_rows if self.base_rows is not None else self.tapes[
+                self.route_plan(observation, state, step)]
+        else:
+            plan_index = self.route_plan(observation, state, step)
+            rows = self.tapes[plan_index]
+            action = self.parent_row(plan_index, step)
         return parent_repair_layer(action, view, state, rows, step)
 
 
 _CONSTRUCTOR = None
+
+
+# --------------------------------------------------------------- preregistered arm family
+#
+# The family is frozen here rather than searched, because gate G2 asks for a ceiling, not a winner.
+# Every arm is an edit of the parent's own plan (``parent_plan``), so its hire and land steps are
+# the parent's and the validation reasons stay comparable.
+#
+# The measured census of the 16 recorded screening streams is what fixes the targets: the parent
+# fires a tile verb on 75 of the 100 tiles in every one of them, and the only ground no seed ever
+# works is the SE quadrant, which its two ``BUY_LAND`` orders never reach. So "change the layout"
+# in this engine means "buy the third quadrant and post a unit to it", and an arm that only
+# re-works bought ground would be displacing the parent rather than constructing anything.
+
+SE_RING = ((5, 5), (6, 5), (5, 6), (6, 6), (7, 5), (5, 7), (7, 6), (6, 7),
+           (7, 7), (8, 5), (5, 8), (8, 6), (8, 7), (7, 8), (6, 8), (8, 8))
+LAND_STEP = 300          # day 12 hour 4: after the parent's own buys at 150 and 265
+DUTY_FROM = 312          # day 13 hour 0, the first full day after the land can be in hand
+SEED_STEP = 301          # one order, before any plant can need the seed
+TOUR_TURNS = 16          # a touring window: walk out, water the row, walk back
+TOUR_EVERY = 48          # every other day, which is the engine's own watering deadline
+TOUR_CYCLES = 7          # days 13, 15, 17, 19, 21, 23, 25
+ARM_PROBE = "probe_no_duty"
+
+
+def _se_arm(name, crop, plots, workers, duty="full", tape_index=0):
+    """Buy SE, put ``workers`` on the first ``plots`` SE tiles, and fund ``plots`` seeds.
+
+    ``duty="full"`` posts each unit from the first duty day to the end of the season.
+    ``duty="tour"`` gives each unit disjoint 16-turn windows on alternate days instead, which is
+    the cheapest binding the pinned engine allows: a plant watered on its planting day survives
+    exactly one unwatered dawn, so every-other-day service is the limit rather than a choice.
+
+    Establishment steps are two turns apart across the whole plan, because one unit fires one verb
+    per step and the validator refuses a plan that asks for two: ``placement_unit_busy`` is the
+    engine's own limit, not a style rule.
+    """
+    plan = parent_plan(tape_index)
+    plan = plan.with_purchase(Purchase(step=LAND_STEP, order=("BUY_LAND",)))
+    plan = plan.with_purchase(Purchase(step=SEED_STEP, order=("BUY_SEED", crop, plots)))
+    per_worker = max(1, plots // len(workers))
+    index = 0
+    for worker in sorted(workers):
+        if duty == "full":
+            windows = [DUTY_FROM]
+            plan = plan.with_shift(Shift(worker=worker, from_step=DUTY_FROM, to_step=LAST_STEP))
+        else:
+            windows = [DUTY_FROM + TOUR_EVERY * cycle for cycle in range(TOUR_CYCLES)
+                       if DUTY_FROM + TOUR_EVERY * cycle <= LAST_STEP]
+            for start in windows:
+                plan = plan.with_shift(Shift(worker=worker, from_step=start,
+                                             to_step=min(LAST_STEP, start + TOUR_TURNS - 1)))
+        # one establish-act per plot, inside the unit's first window: a harvested one-time plot is
+        # re-seeded from the same placement, because the emitter's plant test reads the tile the
+        # observation shows rather than a step counter the plan would have to remember
+        for slot in range(per_worker):
+            plan = plan.with_placement(Placement(step=DUTY_FROM + 2 * slot, worker=worker,
+                                                 verb="PLANT", crop=crop, at=SE_RING[index]))
+            index += 1
+    return LayoutPlan(placements=plan.placements, purchases=plan.purchases,
+                      duties=plan.duties, shifts=plan.shifts,
+                      funding=plan.funding, tape_index=plan.tape_index, origin=name)
+
+
+def arm_family():
+    """The frozen G2 family: one instrument probe and five constructed layouts."""
+    return {
+        # emits the base row on every step: the ceiling's own zero, and the test that the emitter
+        # and the encoder cannot move a number by themselves
+        ARM_PROBE: parent_plan(0),
+        # attribution control: the third quadrant bought and nobody posted to it. Its number is the
+        # land price and nothing else, so an arm's loss can be split into price and displacement.
+        "se_land_only": parent_plan(0).with_purchase(
+            Purchase(step=LAND_STEP, order=("BUY_LAND",)),
+        ),
+        "se_wheat_two_units": _se_arm("se_wheat_two_units", "WHEAT", 8, (1, 2)),
+        "se_melon_single_unit": _se_arm("se_melon_single_unit", "MELON", 6, (1,)),
+        "se_melon_tour_one_unit": _se_arm("se_melon_tour_one_unit", "MELON", 6, (1,), duty="tour"),
+        "se_melon_tour_two_units": _se_arm("se_melon_tour_two_units", "MELON", 12, (1, 2),
+                                           duty="tour"),
+        "se_strawberry_tour_one_unit": _se_arm("se_strawberry_tour_one_unit", "STRAWBERRY", 6,
+                                               (1,), duty="tour"),
+    }
+
+
+
+def arm_names():
+    return tuple(sorted(arm_family()))
+
+
+def plan_for_arm(name, tape_index=0):
+    family = arm_family()
+    if name not in family:
+        raise KeyError("unknown arm %r; the registered family is %s" % (name, sorted(family)))
+    if name == ARM_PROBE:
+        return parent_plan(tape_index)
+    return family[name]
 
 
 def resolve_mode(configuration=None):
@@ -708,12 +1167,38 @@ def agent(observation, configuration=None):
     Unlike ``main.agent`` this does not swallow exceptions. A constructor that quietly returned
     PASS on a bug would turn gate G1 into a false pass, so failures propagate to the recorder,
     which reports them as a crash.
+
+    ``{MODE_KEY: "plan", ARM_KEY: "<arm name>"}`` selects a registered layout; an unknown name
+    raises by name rather than falling through to the tape or to another arm.
     """
     global _CONSTRUCTOR
     mode = resolve_mode(configuration)
-    if _CONSTRUCTOR is None or _CONSTRUCTOR.mode != mode:
-        _CONSTRUCTOR = ProductionVolumeConstructor(mode=mode)
+    arm = None
+    if isinstance(configuration, dict):
+        arm = configuration.get(ARM_KEY)
+    if _CONSTRUCTOR is None or _CONSTRUCTOR.mode != mode or _CONSTRUCTOR.arm_name != arm:
+        _CONSTRUCTOR = build(mode=mode, arm=arm)
     return _CONSTRUCTOR.act(observation)
+
+
+ARM_KEY = "production_volume_arm"
+
+
+def build(mode=DEFAULT_MODE, arm=None, folder=TAPE_FOLDER, costs=None, facts=None,
+          base_rows=None, tape_index=0):
+    """One constructor, with the arm's plan validated against the facts it was drawn on."""
+    if mode == MODE_PLAN:
+        if arm is None:
+            raise PlanModeNotImplemented("plan mode names an arm of the registered family; "
+                                         "see arm_names()")
+        plan = plan_for_arm(arm, tape_index=tape_index)
+    else:
+        plan = None
+    return ProductionVolumeConstructor(
+        folder=folder, mode=mode, plan=plan, costs=costs,
+        facts=facts if facts is not None else PlanFacts.opening(), base_rows=base_rows,
+        arm_name=arm,
+    )
 
 
 def reset_sessions():
@@ -762,34 +1247,45 @@ class PlanFacts:
 
 
 def load_reference(path=None):
-    """The frozen parent reference, from this card's evidence file when it parses.
+    """The frozen parent reference, from this card's evidence file when it carries the fields.
 
-    The recorded file currently carries two ``Loading environment open_spiel_env failed`` lines
-    of stderr ahead of its JSON, so it does not parse; the fallback therefore has to name which
-    reference it used rather than pretend the file was read. A reference with no stated source is
-    not usable as evidence.
+    Two ways for this to lie, and both are refused here. The recorded file's JSON is wrapped under
+    an ``identity`` key (``tools/tape_factory.py identity`` prints the report, the shell added the
+    preamble), so reading the top level would find no ``digest`` and quietly return the module
+    constants while still naming the file as the source. And a file that does not parse at all has
+    to say so. A reference with no stated source for each field is not usable as evidence, so every
+    returned object carries ``source_fields`` naming where each value actually came from.
     """
     path = Path(path or REFERENCE_FILE)
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
-        return {
-            "digest": EXPECTED_DIGEST,
-            "reward": EXPECTED_REWARD,
-            "n_actions": N_ACTIONS,
-            "source": "module constant, because evidence %s is not parseable JSON (%s)"
-            % (path.name, type(exc).__name__),
-        }
     try:
         shown = str(path.relative_to(ROOT)).replace("\\", "/")
     except ValueError:
         shown = str(path)
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        payload = None
+        failure = "evidence %s is not parseable JSON (%s)" % (path.name, type(exc).__name__)
+    else:
+        failure = None
+    body = payload.get("identity") if isinstance(payload, dict) else None
+    if not isinstance(body, dict):
+        body = payload if isinstance(payload, dict) else {}
+    values, source_fields = {}, {}
+    for field, fallback in (("digest", EXPECTED_DIGEST), ("reward", EXPECTED_REWARD),
+                            ("n_actions", N_ACTIONS)):
+        if body.get(field) is not None:
+            values[field] = body[field]
+            source_fields[field] = "evidence file %s" % shown
+        else:
+            values[field] = fallback
+            source_fields[field] = "module constant (%s)" % (failure or "field absent in %s" % shown)
     return {
-        "digest": str(payload.get("digest") or EXPECTED_DIGEST),
-        "reward": float(payload.get("reward") if payload.get("reward") is not None
-                        else EXPECTED_REWARD),
-        "n_actions": int(payload.get("n_actions") or N_ACTIONS),
-        "source": "evidence file %s" % shown,
+        "digest": str(values["digest"]),
+        "reward": float(values["reward"]),
+        "n_actions": int(values["n_actions"]),
+        "source": source_fields["digest"],
+        "source_fields": source_fields,
     }
 
 

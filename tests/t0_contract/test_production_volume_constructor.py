@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 import main as parent
+import tools.production_volume_ceiling as ceiling
 import tools.production_volume_constructor as pc
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -337,10 +338,21 @@ def test_step_718_liquidation_replaces_the_row(tmp_path):
 # ------------------------------------------------------------------ the plan stub
 
 
-def test_plan_mode_raises_instead_of_imitating_the_tape():
+def test_plan_mode_refuses_without_a_plan_instead_of_imitating_the_tape():
+    """G2 filled ``plan_row`` in, and this keeps the invariant that made G1 worth running.
+
+    The hazard is unchanged: a tape wearing plan clothing would let the ceiling measure the parent
+    and call it a construction. So plan mode has to refuse when it has nothing to emit, and it has
+    to refuse by name when it is handed an arm that is not in the registered family.
+    """
     with pytest.raises(NotImplementedError) as info:
         pc.ProductionVolumeConstructor(mode=pc.MODE_PLAN)
-    assert "plan_row" in str(info.value) or "G2" in str(info.value)
+    assert "tape" in str(info.value), "the refusal must name the hazard it is refusing"
+
+    with pytest.raises(KeyError) as unknown:
+        pc.plan_for_arm("se_everything_better")
+    assert "unknown arm" in str(unknown.value)
+    assert pc.ARM_PROBE in str(unknown.value), "the refusal has to name the family it does know"
 
     pc.reset_sessions()
     try:
@@ -350,6 +362,16 @@ def test_plan_mode_raises_instead_of_imitating_the_tape():
     finally:
         pc.DEFAULT_MODE = pc.MODE_COPY
         pc.reset_sessions()
+
+
+def test_plan_mode_with_a_plan_emits_and_never_reads_a_tape_row():
+    """The other half of the same claim: with a plan, plan mode answers, and it answers from it."""
+    candidate = pc.ProductionVolumeConstructor(mode=pc.MODE_PLAN, plan=pc.plan_for_arm(pc.ARM_PROBE),
+                                               tapes=[], costs=pc.Costs(),
+                                               base_rows=scripted_rows({}))
+    action = candidate.plan_row(make_observation(step=0), parent.DayState(), 0)
+    assert set(action) == {"farmer", "hands", "market"}
+    assert candidate.tapes == [], "plan mode must not reach a tape row behind the plan's back"
 
 
 def test_copy_mode_does_not_reach_plan_row():
@@ -579,12 +601,17 @@ def test_module_is_offline_only_and_prints_nothing_per_step():
 def test_identity_reference_matches_this_cards_evidence():
     """The constants the tool falls back on must not drift from the recorded reference.
 
-    The recorded file needs its stderr preamble stripped before it parses, which is a defect in
-    that evidence file and is asserted below rather than fixed here: it is not this task's path.
+    The recorded file wraps the report under an ``identity`` key, so a reader that took the top
+    level would find no ``digest`` there, fall back to the module constant and still name the file
+    as its source. Both shapes are asserted below.
     """
     text = Path(pc.REFERENCE_FILE).read_text(encoding="utf-8")
-    assert text.startswith("Loading environment open_spiel_env failed")
-    payload = json.loads(text[text.index("{"):])
+    assert text.lstrip().startswith("{"), (
+        "the reference is expected to parse as JSON; the file's own note says it was written from "
+        "the first brace of the command's output, because the engine prints an unrelated import "
+        "warning ahead of it"
+    )
+    payload = json.loads(text)["identity"]
     assert payload["digest"] == pc.EXPECTED_DIGEST
     assert payload["reward"] == pc.EXPECTED_REWARD
     assert payload["n_actions"] == pc.N_ACTIONS == 719
@@ -596,8 +623,12 @@ def test_identity_reference_matches_this_cards_evidence():
 def test_load_reference_names_the_source_it_used(tmp_path):
     """A reference with no stated source is not usable as evidence."""
     reference = pc.load_reference()
-    assert "not parseable JSON" in reference["source"], reference["source"]
+    assert reference["source"].startswith("evidence file "), reference["source"]
     assert reference["digest"] == pc.EXPECTED_DIGEST
+    assert reference["reward"] == pc.EXPECTED_REWARD
+    assert set(reference["source_fields"]) == {"digest", "reward", "n_actions"}
+    assert reference["source_fields"]["digest"].startswith("evidence file "), (
+        "the digest must come from the file, not from the constant that happens to equal it")
 
     clean = tmp_path / "reference.json"
     clean.write_text(json.dumps({"digest": "abc", "reward": 12.0, "n_actions": 719}),
@@ -607,9 +638,23 @@ def test_load_reference_names_the_source_it_used(tmp_path):
     assert read["source"].startswith("evidence file ")
     assert str(tmp_path.name) in read["source"]
 
+    wrapped = tmp_path / "wrapped.json"
+    wrapped.write_text(json.dumps({"identity": {"digest": "def", "reward": 4.0}}),
+                       encoding="utf-8")
+    nested = pc.load_reference(wrapped)
+    assert nested["digest"] == "def" and nested["reward"] == 4.0
+    assert nested["source_fields"]["n_actions"].startswith("module constant"), (
+        nested["source_fields"])
+
     missing = pc.load_reference(tmp_path / "does-not-exist.json")
-    assert "not parseable JSON" in missing["source"]
+    assert "not parseable JSON" in missing["source_fields"]["digest"], missing["source"]
     assert missing["digest"] == pc.EXPECTED_DIGEST
+
+    noisy = tmp_path / "stderr-prefixed.json"
+    noisy.write_text("Loading environment open_spiel_env failed: no pyspiel\nnot json at all",
+                     encoding="utf-8")
+    unread = pc.load_reference(noisy)
+    assert "not parseable JSON" in unread["source"], unread["source"]
 
 
 def test_help_answers_without_touching_the_engine():
@@ -617,3 +662,329 @@ def test_help_answers_without_touching_the_engine():
     assert parser.get_default("mode") == pc.MODE_COPY
     with pytest.raises(SystemExit):
         parser.parse_args(["--mode", "beam"])
+
+
+# --------------------------------------------------------------------- the G2 emitter
+#
+# Everything below is about plan mode: the tile-verb refusals, the one-call-one-answer property and
+# the seed rule that makes a whole batch of plants vanish. No engine episode and no simulator run is
+# needed for any of it; the observations are fabricated here.
+
+
+SE_PLOT = (5, 5)
+OPEN_SE = ("NW", "NE", "SW", "SE")
+BOUGHT = ("NW", "NE", "SW")
+
+
+def posted_plan(worker=1, crop="WHEAT", at=SE_PLOT, mode="all", step=312):
+    """The smallest plan that exercises the emitter: one unit, one plot, one land buy before it."""
+    return (pc.parent_plan(0)
+            .with_purchase(pc.Purchase(step=300, order=("BUY_LAND",)))
+            .with_purchase(pc.Purchase(step=301, order=("BUY_SEED", crop, 1)))
+            .with_shift(pc.Shift(worker=worker, from_step=300, to_step=pc.LAST_STEP, mode=mode))
+            .with_placement(pc.Placement(step=step, worker=worker, verb="PLANT", crop=crop, at=at)))
+
+
+def plan_candidate(plan, by_step, facts=None):
+    return pc.ProductionVolumeConstructor(
+        mode=pc.MODE_PLAN, plan=plan, tapes=[], costs=pc.Costs(), base_rows=scripted_rows(by_step),
+        facts=facts or pc.PlanFacts(step=300, money=20000, unlocked_quadrants=BOUGHT))
+
+
+def posted_observation(step, units=((4, 4), (5, 4)), tiles=None, seeds=None, money=20000,
+                       unlocked=BOUGHT):
+    return make_observation(step=step, units=units, tiles=tiles, seeds=seeds, money=money,
+                            unlocked=unlocked)
+
+
+def planted(crop="WHEAT", watered=False, yield_units=1, planted_day=14):
+    return {"kind": "PLANT", "crop": crop, "planted_day": planted_day, "watered_today": watered,
+            "consecutive_unwatered": 0, "yield_units": yield_units, "max_lifespan_step": 480,
+            "fertilized_until_day": -1}
+
+
+def tiles_with(*entries, unlocked=OPEN_SE):
+    locked = tuple(q for q in ("NE", "SW", "SE") if q not in unlocked)
+    tiles = make_tiles(locked_quadrants=locked)
+    for (x, y), tile in entries:
+        tiles[y][x] = tile
+    return tiles
+
+
+def test_plan_mode_refuses_to_plant_on_a_locked_tile():
+    """SE is locked in this observation, so the plan may walk toward it but never verb on it."""
+    candidate = plan_candidate(posted_plan(), {312: {"farmer": ["PASS"], "hands": [["PASS"]],
+                                                     "market": []}})
+    locked = posted_observation(312, tiles=tiles_with(), unlocked=BOUGHT, seeds={"WHEAT": 4})
+    verbs = [candidate.plan_row(locked, parent.DayState(), step)["hands"][0]
+             for step in range(312, 330)]
+    assert all(verb[0] in pc.MOVE_VERBS + ("PASS",) for verb in verbs), verbs
+    assert "PLANT" not in [verb[0] for verb in verbs]
+    assert any(verb[0] in pc.MOVE_VERBS for verb in verbs), \
+        "a plan that cannot act on the tile must still be trying to reach it"
+
+
+def test_plan_mode_refuses_to_plant_or_build_on_an_occupied_tile():
+    """The pinned engine swallows a PLANT on a non-empty tile and the turn is gone: refuse it."""
+    standing = posted_observation(312, units=((4, 4), SE_PLOT), seeds={"WHEAT": 4},
+                                  tiles=tiles_with((SE_PLOT, planted())))
+    action = plan_candidate(posted_plan(), {312: {"farmer": ["PASS"], "hands": [["PASS"]],
+                                                  "market": []}}).plan_row(
+        standing, parent.DayState(), 312)
+    assert action["hands"][0][0] != "PLANT", action
+
+    build_plan = posted_plan().with_placement(
+        pc.Placement(step=313, worker=1, verb="BUILD_PASTURE", at=(6, 5)))
+    occupied = posted_observation(312, units=((4, 4), (6, 5)), seeds={"WHEAT": 4},
+                                  tiles=tiles_with(((6, 5), planted(crop="CARROT"))))
+    built = plan_candidate(build_plan, {312: {"farmer": ["PASS"], "hands": [["PASS"]],
+                                              "market": []}})
+    standing = posted_observation(313, units=((4, 4), (6, 5)), seeds={"WHEAT": 4},
+                                  tiles=tiles_with(((6, 5), planted(crop="CARROT"))))
+    assert built.plan_row(standing, parent.DayState(), 313)["hands"][0] != ["BUILD_PASTURE"]
+    empty = posted_observation(313, units=((4, 4), (6, 5)), seeds={"WHEAT": 4},
+                               tiles=tiles_with())
+    assert built.plan_row(empty, parent.DayState(), 313)["hands"][0] == ["BUILD_PASTURE"]
+
+
+def test_plan_mode_waters_a_still_growing_plant_before_harvesting_a_finished_one():
+    """Harvesting at first_yield_day banks one unit; the same tile watered twice banks three."""
+    candidate = plan_candidate(posted_plan(), {360: {"farmer": ["PASS"], "hands": [["PASS"]],
+                                                     "market": []}})
+    growing = posted_observation(360, units=((4, 4), SE_PLOT), seeds={"WHEAT": 4},
+                                 tiles=tiles_with((SE_PLOT, planted())))
+    assert candidate.plan_row(growing, parent.DayState(), 360)["hands"][0] == ["WATER"]
+    spent = posted_observation(360, units=((4, 4), SE_PLOT), seeds={"WHEAT": 4},
+                               tiles=tiles_with((SE_PLOT, planted(watered=True, yield_units=4,
+                                                                  planted_day=2))))
+    assert candidate.plan_row(spent, parent.DayState(), 360)["hands"][0] == ["HARVEST"]
+
+
+def test_plan_row_is_the_same_row_when_asked_twice():
+    """Determinism: no set or dict iteration order may reach a decision."""
+    plan = posted_plan()
+    by_step = {312: {"farmer": ["PASS"], "hands": [["PASS"], ["PASS"]],
+                     "market": [["SELL", "WHEAT", 2]]}}
+    observation = posted_observation(312, units=((4, 4), (5, 4), (4, 5)),
+                                     tiles=tiles_with(), seeds={"WHEAT": 3})
+    first = None
+    for _ in range(5):
+        action = plan_candidate(plan, by_step).plan_row(
+            json.loads(json.dumps(observation)), parent.DayState(), 312, plan_stock={"WHEAT": 2})
+        first = first if first is not None else action
+        assert action == first, action
+    keeper = plan_candidate(plan, by_step)
+    keeper.plan_row(json.loads(json.dumps(observation)), parent.DayState(), 400)
+    keeper.plan_row(json.loads(json.dumps(observation)), parent.DayState(), 401)
+    again = keeper.plan_row(json.loads(json.dumps(observation)), parent.DayState(), 312,
+                            plan_stock={"WHEAT": 2})
+    assert again == first, "a later call changed an earlier step's answer"
+
+
+def test_plan_mode_does_not_add_a_plant_that_would_drop_the_turns_whole_crop_batch():
+    """Demand above seeds turns every same-crop PLANT of the turn into PASS, so a plan that pushes
+    the turn over that line destroys the parent's own plants with it."""
+    by_step = {312: {"farmer": ["PLANT", "WHEAT"], "hands": [["PASS"], ["PLANT", "WHEAT"]],
+                     "market": []}}
+    tight = posted_observation(312, units=((4, 4), SE_PLOT, (6, 5)), tiles=tiles_with(),
+                              seeds={"WHEAT": 2})
+    action = plan_candidate(posted_plan(), by_step).plan_row(tight, parent.DayState(), 312)
+    assert action["hands"][0] == ["PASS"], action
+    assert action["farmer"] == ["PLANT", "WHEAT"] and action["hands"][1] == ["PLANT", "WHEAT"]
+
+    room = posted_observation(312, units=((4, 4), SE_PLOT, (6, 5)), tiles=tiles_with(),
+                              seeds={"WHEAT": 3})
+    with_room = plan_candidate(posted_plan(), by_step).plan_row(room, parent.DayState(), 312)
+    assert with_room["hands"][0] == ["PLANT", "WHEAT"], with_room
+
+
+def test_probe_arm_returns_the_base_row_on_every_step():
+    """The representation's own zero: with no shift and no order of its own, plan mode is identity.
+
+    This is the property the fastsim probe cluster rests on, checked on rows rather than on a
+    simulator final, so it holds in a fresh clone with no binaries and no recorded traces.
+    """
+    by_step = {7: {"farmer": ["PLANT", "MELON"], "hands": [["WATER"]],
+                   "market": [["BUY_SEED", "MELON", 2]]},
+               24: {"farmer": ["NORTH"], "hands": [], "market": [["SELL", "WHEAT", 3]]}}
+    rows = scripted_rows(by_step)
+    candidate = plan_candidate(pc.parent_plan(0), by_step)
+    for step in range(pc.N_ACTIONS):
+        observation = posted_observation(step, units=((4, 4), (5, 4), (4, 5)))
+        assert candidate.plan_row(observation, parent.DayState(), step) == rows[step], step
+
+
+def test_idle_shift_never_displaces_a_planned_verb():
+    """``mode="idle"`` may only consume turns the base row leaves as PASS, never a verb."""
+    by_step = {312: {"farmer": ["PASS"], "hands": [["WATER"]], "market": []}}
+    standing = posted_observation(312, units=((4, 4), SE_PLOT), tiles=tiles_with(),
+                                  seeds={"WHEAT": 1})
+    kept = plan_candidate(posted_plan(mode="idle"), by_step).plan_row(standing,
+                                                                      parent.DayState(), 312)
+    assert kept["hands"][0] == ["WATER"], kept
+
+    idle_only = {312: {"farmer": ["PASS"], "hands": [["PASS"]], "market": []}}
+    empty_at_hand = tiles_with((SE_PLOT, None))
+    free = posted_observation(312, units=((4, 4), SE_PLOT), tiles=empty_at_hand,
+                              seeds={"WHEAT": 1})
+    turned = plan_candidate(posted_plan(mode="idle"), idle_only).plan_row(
+        free, parent.DayState(), 312)["hands"][0]
+    assert turned[0] != "PASS", "an idle turn standing on a plantable tile should be used"
+
+
+def test_validation_refuses_a_placement_outside_any_duty_shift():
+    plan = (pc.parent_plan(0)
+            .with_shift(pc.Shift(worker=1, from_step=400, to_step=500))
+            .with_placement(pc.Placement(step=312, worker=1, verb="PLANT", crop="WHEAT",
+                                         at=SE_PLOT)))
+    reasons = plan.validate().reasons
+    assert any(reason.startswith("placement_outside_shift") for reason in reasons), reasons
+
+
+def test_validation_refuses_two_windows_that_overlap_on_one_unit():
+    """``shift_for`` would otherwise pick between them by list order, which is what this rule
+    exists to make impossible. Different units may of course work the same window."""
+    plan = (pc.parent_plan(0)
+            .with_shift(pc.Shift(worker=1, from_step=300, to_step=400))
+            .with_shift(pc.Shift(worker=1, from_step=390, to_step=500)))
+    reasons = plan.validate().reasons
+    assert any(reason.startswith("shift_collision:unit=1") for reason in reasons), reasons
+    second = plan.with_shift(pc.Shift(worker=2, from_step=300, to_step=400))
+    assert not any(reason.startswith("shift_collision:unit=2")
+                   for reason in second.validate().reasons), second.validate().reasons
+
+
+def test_every_registered_arm_is_a_valid_layout_on_recorded_cash():
+    """The family is small, named, and each member survives validation at the cash the parent had.
+
+    A frozen family that cannot be drawn is not a ceiling measurement, it is a bug report.
+    """
+    family = pc.arm_family()
+    strategy = sorted(name for name in family if name != pc.ARM_PROBE)
+    assert 3 <= len(strategy) <= 6, strategy
+    assert pc.ARM_PROBE in family, "the probe is the ceiling's own zero"
+    facts = pc.PlanFacts(step=pc.LAND_STEP, money=14000, unlocked_quadrants=BOUGHT)
+    for name, plan in sorted(family.items()):
+        result = plan.validate(facts, costs=pc.Costs())
+        assert result.ok, "%s: %s" % (name, result.reasons[:4])
+    assert pc.plan_for_arm("se_melon_tour_one_unit").shifts, "a touring arm needs its windows"
+    assert not pc.plan_for_arm(pc.ARM_PROBE).shifts, "the probe must post nobody"
+    for name, plan in sorted(family.items()):
+        if name == pc.ARM_PROBE:
+            continue
+        assert plan.summary()["n_plant"] >= 1 or name == "se_land_only", name
+
+
+def test_pinned_growth_tables_are_the_engines_own():
+    """The emitter's harvest and watering decisions read these, so a stale literal is a wrong plan."""
+    module = pytest.importorskip("kaggle_environments.envs.kaggriculture.kaggriculture")
+    assert pc.PINNED_CROPS == {crop: dict(spec) for crop, spec in module.CROPS.items()}
+    assert pc.PINNED_ANIMALS == {name: dict(spec) for name, spec in module.ANIMALS.items()}
+
+
+# ------------------------------------------------------------- the G2 driver's fail-closed rules
+
+
+class _point_at:
+    """Point the ceiling driver's substrate constants at a temporary directory."""
+
+    def __init__(self, root):
+        self.root = Path(root)
+
+    def __enter__(self):
+        self.saved = (ceiling.REFS, ceiling.ROLLOUT)
+        ceiling.REFS = self.root / "refs"
+        ceiling.ROLLOUT = self.root / "rollout.exe"
+        return self
+
+    def __exit__(self, *exc):
+        ceiling.REFS, ceiling.ROLLOUT = self.saved
+
+
+def _fake_refs(refs, seeds):
+    refs.mkdir(parents=True, exist_ok=True)
+    rows = {}
+    for seed in seeds:
+        path = refs / ("ref_%d.txt" % seed)
+        path.write_text(
+            "%d 1\nCONFIG 720 10 3000 10 24 100 0.005 3 4 24 1\n1 0 0 0 1\n1 0 0 0 1\nTRUTH\n"
+            "3000 3000 1 1 1 1 1 1 1 1 1 1\n" % seed, encoding="utf-8", newline="\n")
+        rows[str(seed)] = {"sha256": ceiling.sha256_file(path), "final": [3000.0, 3000.0],
+                           "statuses": ["DONE", "DONE"]}
+    (refs / "refs_manifest.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
+
+
+def test_the_driver_refuses_a_seed_it_has_no_reference_trace_for(tmp_path):
+    """Fail closed: an arm measured against nothing would still print a paired number."""
+    with _point_at(tmp_path):
+        _fake_refs(ceiling.REFS, [1900000])
+        problems = ceiling.missing_reference_traces([1900000, 1900007])
+    text = "\n".join(problems)
+    assert len(problems) == 2, problems          # rollout.exe is absent too in a fresh clone
+    assert "ref_1900007.txt" in text
+    assert "tools/fastsim_record_refs.py --band 1900007 1900007" in text
+    with _point_at(tmp_path):
+        (tmp_path / "rollout.exe").write_text("", encoding="utf-8")
+        with pytest.raises(SystemExit) as refused:
+            ceiling.require_traces([1900000, 1900007])
+    assert "G2 ceiling cannot run" in str(refused.value)
+    assert "1900007" in str(refused.value)
+
+
+def test_the_driver_refuses_a_trace_whose_hash_left_the_manifest(tmp_path):
+    """The trace *is* the parent arm of the pair, so a drifted file is a drifted baseline."""
+    with _point_at(tmp_path):
+        _fake_refs(ceiling.REFS, [1900000])
+        (ceiling.REFS / "ref_1900000.txt").write_text("tampered\n", encoding="utf-8")
+        problems = ceiling.missing_reference_traces([1900000])
+    assert any("does not match the audited manifest" in problem for problem in problems), problems
+
+
+def test_roundtrip_of_a_recorded_trace_is_exact_or_the_run_stops(tmp_path):
+    """decode -> encode must return the identical triples, both seats, before any arm is trusted."""
+    with _point_at(tmp_path):
+        _fake_refs(ceiling.REFS, [1900000])
+        trace = ceiling.fs.load_trace(str(ceiling.REFS / "ref_1900000.txt"))
+        assert ceiling.roundtrip_is_exact(trace) is None
+    broken = {"turns": [[([(99, 0, 1)], ()), ([(0, 0, 1)], ())]]}
+    assert ceiling.roundtrip_is_exact(broken) is not None
+
+
+def test_paired_statistics_are_a_hand_checkable_number():
+    """One-sided 95% lower bound with Student t at n-1 degrees of freedom, not a normal z."""
+    stats = ceiling.paired_statistics([100.0, 300.0, -100.0, 200.0, 0.0])
+    assert stats["n_clusters"] == 5
+    assert stats["mean_gain"] == pytest.approx(100.0)
+    assert stats["positive_clusters"] == 3 and stats["zero_clusters"] == 1
+    assert stats["t_one_sided_95"] == ceiling.T_ONE_SIDED_95[4]
+    expected = 100.0 - stats["t_one_sided_95"] * stats["sd"] / (5 ** 0.5)
+    assert stats["lower_bound_95_one_sided"] == pytest.approx(round(expected, 1))
+    with pytest.raises(ValueError):
+        ceiling.paired_statistics([100.0])
+
+
+def test_a_probe_that_moves_the_number_is_a_tooling_failure_not_a_result():
+    """The verdict function must refuse to call a non-zero identity probe anything at all."""
+    arms = {pc.ARM_PROBE: {"mean_gain": 0.0, "passes_frozen_line": False},
+            "se_melon_tour_one_unit": {"mean_gain": -25000.0, "passes_frozen_line": False}}
+    assert ceiling.verdict(arms)["status"] == "DECIDED_CONSTRUCTION_NO_HEADROOM"
+    broken = {pc.ARM_PROBE: {"mean_gain": 12.0, "passes_frozen_line": False},
+              "se_melon_tour_one_unit": {"mean_gain": 9000.0, "passes_frozen_line": True}}
+    assert ceiling.verdict(broken)["status"] == "TOOLING_FAILURE"
+
+
+def test_the_ceiling_driver_never_touches_the_engine():
+    """Gate G2 spends zero Python-engine games, and the import list is the checkable form of that."""
+    imported = set()
+    for line in Path(ceiling.__file__).read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("import "):
+            imported.add(stripped[len("import "):].split(" ")[0].split(" as ")[0].split(".")[0])
+        elif stripped.startswith("from "):
+            imported.add(stripped[len("from "):].split(" ")[0].split(".")[0])
+    assert "kaggle_environments" not in imported, sorted(imported)
+    assert "env.run" not in Path(ceiling.__file__).read_text(encoding="utf-8")
+    assert imported <= {"__future__", "argparse", "hashlib", "json", "math", "os", "statistics",
+                        "subprocess", "sys", "time", "copy", "pathlib", "path", "export_trace",
+                        "fastsim_search", "production_volume_constructor", "production_volume_ceiling",
+                        "scan_parent_stream"}, sorted(imported)

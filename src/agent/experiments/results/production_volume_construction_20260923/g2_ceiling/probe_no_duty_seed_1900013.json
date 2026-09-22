@@ -1,0 +1,42 @@
+{
+ "arm": "probe_no_duty",
+ "arm_final_seat0": 47632,
+ "candidate_stream_sha256": "4c68ef04ff8d20c2e3e379b77761829c538d6cc7bd701199633110245149e5fd",
+ "captured_at_utc": "2026-09-22T18:10:59Z",
+ "card": "CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923",
+ "census": {
+  "belief_money_final": 47065,
+  "changed_steps": 0,
+  "directives": {
+   "built": 19,
+   "dug": 35,
+   "harvest_miss": 30,
+   "harvested": 446,
+   "planted": 239,
+   "water_miss": 13,
+   "weed_over": 2
+  },
+  "hires_submitted_by_plan": 0,
+  "incremental_harvest": {},
+  "incremental_quoted": {},
+  "plan_spend": 0
+ },
+ "command": "PYTHONHASHSEED=0 tools/production_volume_ceiling.py --ceiling",
+ "diff": {
+  "arm_verb_mix_on_changed_steps": {},
+  "changed_step_list": [],
+  "first_changes": [],
+  "n_changed_steps": 0
+ },
+ "engine": "kaggle_environments 1.32.7 source sha256 bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+ "evaluator": "tools/fastsim/rollout.exe (vendored C++ port, tools/fastsim/NOTICE.md); no Python-engine episode was run for this row",
+ "gate": "G2_ceiling",
+ "one_cluster": true,
+ "paired_gain_seat0": 0,
+ "parent_final_seat0": 47632,
+ "recorded_seat1_final": 43540,
+ "reference_trace_sha256": "4c68ef04ff8d20c2e3e379b77761829c538d6cc7bd701199633110245149e5fd",
+ "rollout_seat1_final": 43540,
+ "seed": 1900013,
+ "truth_section": "carried through from the recorded trace, unmodified"
+}
