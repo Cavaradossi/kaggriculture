@@ -45,11 +45,13 @@
 原 V53 未提交备注已[逐字保留](history/oss.md#rs-074)，包括上传瞬间的 PENDING 状态和包来源；
 上传台账原记录也保留。瞬时状态不覆盖本节的较新观察。
 
-本轮 Git 交接核查（`2026-09-22T15:13Z` 之后，已 `git fetch origin`）：`main` 与 `origin/main` 同为 `fa19efc`，
-不超前也不落后；仓库修复走独立支（P0 为 `chore/win/repo-hygiene-p0`，本支 `docs/win/current-state-backfill`），
-不占研究线分支。共 65 个 worktree。主检出停在 `exp/win/clone-plan-identity`，有 1 个跟踪改动
-（`replay_catalog/references/oss-ladder-2026-09-21.json`，是操作者在飞的刷新，按"别人在飞的未提交项不删不代提交"处理）
-与 214 个未跟踪项（含 160 MB 决策语料；对应的 `.gitignore` 规则已在 P0 支上，等合并才生效）。
+本轮 Git 交接核查（`2026-09-22T16:05Z`；命令 `git rev-parse --short main`、`git rev-parse --short origin/main`、
+`git worktree list | wc -l`，读者复跑这三条即知本段是否已过期）：修复链 P0+P1 已合入本地 `main`（合并提交
+`7abe833`），`origin/main` 仍是 `fa19efc` 等操作者推送；共 67 个 worktree。主检出停在 `exp/win/clone-plan-identity`，
+有 1 个跟踪改动（`replay_catalog/references/oss-ladder-2026-09-21.json`，是操作者在飞的刷新，
+按"别人在飞的未提交项不删不代提交"处理）与约 200 个未跟踪项（含 160 MB 决策语料）。
+`.gitignore` 的语料与二进制规则已在 main 上，但主检出所在分支尚未含该规则，所以在主目录里这些项仍然可见——
+该计数随并行会话浮动，不作为任何判据。
 `v46-mix-diff` 仍是无提交 HEAD 且大量暂存新增。以上均未触碰，不自动清理、不切换，也不当作 main 已合入能力。
 历史迁移清单保留原文哈希，不重写旧决定。
 
