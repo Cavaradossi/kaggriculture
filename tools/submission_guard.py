@@ -35,6 +35,22 @@ def _is_fingerprint_v1(value):
     return bool(value) and FINGERPRINT_V1.match(value) is not None
 
 
+def comparable_fingerprint(artifact):
+    """The row's fingerprint in v1 grammar, from either field.
+
+    Rows registered before tools/fingerprint_v1.py existed carry an ad-hoc probe
+    string in behavior_fingerprint that cannot be compared with anything. Those
+    lineages can still be made comparable by recomputing the probe from the
+    retained package bytes and recording it in behavior_fingerprint_v1; the
+    legacy string is kept because it is what the original upload attested to.
+    """
+    for key in ("behavior_fingerprint_v1", "behavior_fingerprint"):
+        value = artifact.get(key)
+        if _is_fingerprint_v1(value):
+            return value
+    return None
+
+
 def _blocked(reason, **facts):
     result = {"allowed": False, "reason": reason}
     result.update(facts)
@@ -66,11 +82,9 @@ def submission_plan(limits, role, artifact_id, canonical_sha256,
                  and a.get("canonical_sha256_v1") == canonical_sha256_v1))]
     same_behavior = [a for a in known_artifacts
                      if _is_fingerprint_v1(behavior_fingerprint)
-                     and _is_fingerprint_v1(a.get("behavior_fingerprint"))
-                     and a.get("behavior_fingerprint") == behavior_fingerprint]
+                     and comparable_fingerprint(a) == behavior_fingerprint]
     blind_spots = [a.get("artifact_id") for a in known_artifacts
-                   if a.get("behavior_fingerprint")
-                   and not _is_fingerprint_v1(a.get("behavior_fingerprint"))]
+                   if comparable_fingerprint(a) is None]
 
     if role == "challenger":
         if not behavior_fingerprint:
