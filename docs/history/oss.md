@@ -617,3 +617,26 @@ V53 包 `dist/oss-v53-opening-signature-20260921.tar.gz` 的 canonical v3 为 `6
 
 <!-- END ORIGINAL rs-074 -->
 
+### 2026-09-22 OSS refresh: latest-two 胜出但保护集失败
+
+本轮目录捕获索引为
+`replay_catalog/references/oss-captures-2026-09-22-new.json`，共 29 个本次返回
+条目；其中 6 个可运行，21 个 `no_agent_extracted`，2 个拉取失败。哈希和 seed-0
+行为指纹在本批没有形成重复组。详细筛选结果和时间范围见
+`replay_catalog/references/oss-refresh-2026-09-22-new.json`；DAG 已由
+`python tools/build_oss_lineage_dag.py --capture replay_catalog/references/oss-captures-2026-09-22-new.json`
+更新，新增 29 个 source 节点，无 upload 节点。
+
+现查 latest-two 为 `pipe18` 与 `farmer-wheat`。新来源中只有
+`aurax7/kaggriculture-shop-router-reactive-v7` 同时通过 16-seed 双座位直接筛选：
+对 farmer-wheat 为 `15W/0D/1L`（Wilson 下界 `0.717`），对 pipe18 为
+`16W/0D/0L`（Wilson 下界 `0.806`），全部 `DONE`。然而它对 V53、V50、Peak Farm、
+Countering 和 Peak holdout 的异构保护筛选分别为 `0/8`、`0/8`、`1/8`、`1/8`、
+`0/8` seed-cluster 胜，均无 crash但明确退化。结论是 matchup-specific，不能称
+本地最强，未打包、未运行 submission guard、未上传、未创建 submission tag。
+
+`harveyel/kaggriculture-v15-market-stack` 在 8-seed 初筛对两个 latest-two 均为
+`7W/0D/1L`，但没有完成发布级保护证据，不能上传。其余四个可运行来源没有通过
+当前筛选。此次保留的 method signal 是 reactive horizon、同回合 sale race、
+front-loading、survival guard 和低 spread attack 的组合；整包结果不证明任一模块
+的独立因果价值。21 个未提取来源仍保留为方法信号或待补资产，不作空壳结论。

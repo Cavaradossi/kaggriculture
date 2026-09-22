@@ -155,7 +155,7 @@ def build(insight_doc: dict, existing: dict) -> dict:
     }
 
 
-def refresh_nodes(refresh_doc: dict) -> tuple[list[dict], list[dict]]:
+def refresh_nodes(refresh_doc: dict, manifest_path: str) -> tuple[list[dict], list[dict]]:
     """Materialize source/upload lineage recorded by an OSS refresh manifest."""
     nodes: list[dict] = []
     edges: list[dict] = []
@@ -172,7 +172,7 @@ def refresh_nodes(refresh_doc: dict) -> tuple[list[dict], list[dict]]:
             "behavior_family": candidate.get("behavior_family"),
             "closed_loop_games": True,
             "license_status": candidate.get("license_status"),
-            "refresh_manifest": "replay_catalog/references/oss-refresh-2026-09-22.json",
+            "refresh_manifest": manifest_path,
             "not": [
                 "not a self-developed artifact",
                 "refresh evidence is time-scoped",
@@ -191,7 +191,7 @@ def refresh_nodes(refresh_doc: dict) -> tuple[list[dict], list[dict]]:
             "artifact_id": upload.get("artifact_id"),
             "declared_source": source,
             "tag": upload.get("tag"),
-            "refresh_manifest": "replay_catalog/references/oss-refresh-2026-09-22.json",
+            "refresh_manifest": manifest_path,
             "closed_loop_games": False,
             "not": [
                 "not a self-developed artifact",
@@ -204,15 +204,15 @@ def refresh_nodes(refresh_doc: dict) -> tuple[list[dict], list[dict]]:
             "to": source_id,
             "evidence": {
                 "relation": "OSS_REFRESH_UPLOAD",
-                "manifest": "replay_catalog/references/oss-refresh-2026-09-22.json",
+                "manifest": manifest_path,
                 "closed_loop": False,
             },
         })
     return nodes, edges
 
 
-def merge_refresh(existing: dict, refresh_doc: dict) -> dict:
-    nodes, edges = refresh_nodes(refresh_doc)
+def merge_refresh(existing: dict, refresh_doc: dict, manifest_path: str) -> dict:
+    nodes, edges = refresh_nodes(refresh_doc, manifest_path)
     merged = {node["id"]: node for node in existing["nodes"]}
     merged.update({node["id"]: node for node in nodes})
     edge_rows = list(existing["edges"])
@@ -231,29 +231,83 @@ def merge_refresh(existing: dict, refresh_doc: dict) -> dict:
         "edges": edge_rows,
         "refresh_manifests": sorted(set(
             existing.get("refresh_manifests", [])
-            + ["replay_catalog/references/oss-refresh-2026-09-22.json"]
+            + [manifest_path]
         )),
     }
     return out
+
+
+def capture_nodes(capture_doc: dict, manifest_path: str) -> list[dict]:
+    """Materialize static capture rows as provenance-only source nodes."""
+    nodes = []
+    captured_at = capture_doc["captured_at"]
+    for capture in capture_doc.get("captures", []):
+        probe = capture.get("identity_probe") or {}
+        nodes.append({
+            "id": f"source:{capture['kernel_id']}",
+            "kind": "oss_notebook_static_capture",
+            "captured_at": capture.get("captured_at", captured_at),
+            "source": capture.get("source"),
+            "source_url": capture.get("source_url"),
+            "status": capture.get("status"),
+            "main_sha256": capture.get("decoded_main_sha256"),
+            "notebook_sha256": capture.get("notebook_sha256"),
+            "extract_path": capture.get("extract_path"),
+            "identity_probe": {
+                "status": probe.get("status"),
+                "seed": probe.get("seed"),
+                "digest": probe.get("digest"),
+                "steps": probe.get("steps"),
+                "reward": probe.get("reward"),
+            } if probe else None,
+            "refresh_manifest": manifest_path,
+            "closed_loop_games": False,
+            "not": [
+                "not a self-developed artifact",
+                "static capture is not a strength or promotion result",
+            ],
+        })
+    return nodes
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--insight", type=Path, default=INSIGHT)
     parser.add_argument("--refresh", type=Path, default=REFRESH)
+    parser.add_argument("--capture", type=Path, default=None,
+                        help="static capture index to materialize as source nodes")
     parser.add_argument("--dag", type=Path, default=DAG_PATH)
     parser.add_argument("--check", action="store_true", help="report without writing")
     args = parser.parse_args()
     insight_path = args.insight if args.insight.is_absolute() else ROOT / args.insight
     dag_path = args.dag if args.dag.is_absolute() else ROOT / args.dag
     refresh_path = args.refresh if args.refresh.is_absolute() else ROOT / args.refresh
+    capture_path = (
+        args.capture if args.capture and args.capture.is_absolute()
+        else ROOT / args.capture if args.capture else None
+    )
     insight_doc = json.loads(insight_path.read_text(encoding="utf-8"))
     rebuilt = build(insight_doc, json.loads(dag_path.read_text(encoding="utf-8")))
     if refresh_path.is_file():
         rebuilt = merge_refresh(
             rebuilt,
             json.loads(refresh_path.read_text(encoding="utf-8")),
+            refresh_path.relative_to(ROOT).as_posix(),
         )
+    if capture_path and capture_path.is_file():
+        capture_manifest = capture_path.relative_to(ROOT).as_posix()
+        merged = {node["id"]: node for node in rebuilt["nodes"]}
+        merged.update({
+            node["id"]: node
+            for node in capture_nodes(
+                json.loads(capture_path.read_text(encoding="utf-8")),
+                capture_manifest,
+            )
+        })
+        rebuilt["nodes"] = list(merged.values())
+        rebuilt["refresh_manifests"] = sorted(set(
+            rebuilt.get("refresh_manifests", []) + [capture_manifest]
+        ))
     rebuilt["source"] = " | ".join([
         dag_path.name + " prior content",
         f"python tools/build_oss_lineage_dag.py --insight {insight_path.relative_to(ROOT).as_posix()}",
@@ -263,6 +317,8 @@ def main() -> int:
         "from": insight_path.relative_to(ROOT).as_posix(),
         "refresh": refresh_path.relative_to(ROOT).as_posix()
         if refresh_path.is_file() else None,
+        "capture": capture_path.relative_to(ROOT).as_posix()
+        if capture_path and capture_path.is_file() else None,
         "added": "static captures of 2026-09-21, refresh-manifest source/upload nodes, "
                  "the _R108_DATA shared-payload group and the in-slot upload packages",
         "still": "a provenance graph, not a ranking or a promotion gate",

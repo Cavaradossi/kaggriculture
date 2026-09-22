@@ -79,6 +79,29 @@ V53 新捕获与本地冻结源码相同，已包含 V219/V233、CARROT2、PREDI
   的 `lineage_tracking.status` 记录 `RECORDED_IN_DAG`；来源节点、上传节点和
   `derived_from` 边缺一不可。没有这一步，refresh 只能算临时结果，不能算完成入库。
 
+### 2026-09-22 新一轮目录捕获与保护筛选
+
+本轮目录捕获索引为
+`replay_catalog/references/oss-captures-2026-09-22-new.json`，覆盖本次返回的
+29 个条目：6 个可提取并通过 seed-0 身份冒烟，21 个 `no_agent_extracted`，
+2 个拉取失败。它是带时间范围的目录快照，不是“全站无遗漏”的证明；失败和暂时
+不可提取的来源仍保留为方法收割对象。结果汇总见
+`replay_catalog/references/oss-refresh-2026-09-22-new.json`，并已写入
+`oss-lineage-dag.json` 的 29 个 source 节点。
+
+六个可运行来源中，`aurax7/kaggriculture-shop-router-reactive-v7` 是唯一同时
+通过两个当时 latest-two promotion controls 的候选：对 farmer-wheat 为
+16 个 seed clusters 中 15 胜 1 负，对 pipe18 为 16 胜 0 负，均无 crash。
+但在异构保护集上对 V53、V50、Peak Farm、Countering 以及 Peak holdout 均明显
+退化；因此它是 matchup-specific observation，不是当前最强候选，也没有上传。
+`harveyel/kaggriculture-v15-market-stack` 在 8-seed 初筛中表现较好，但没有进入
+16-seed/保护集发布门。其余新可运行来源在当前 latest-two 初筛中未形成严格优胜。
+
+本轮的可复用方法信号包括 reactive market horizon、same-turn sale race、
+front-loading、survival guard 和低 spread attack 的组合，但整包优势不能归因到
+其中任何一个模块。无可提取来源不写成“无 insight”；它们继续进入方法注册和后续
+人工/资产补抓队列。无候选满足发布门，`upload` 保持为 `null`。
+
 ### 机制账本（2026-09-15）
 
 结构化机制账本位于 `replay_catalog/references/oss-mechanism-inventory.json`

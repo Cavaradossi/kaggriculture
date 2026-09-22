@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "kind": "oss_refresh_and_screen",
+  "captured_at": "2026-09-22T14:33:27.101023+00:00",
+  "source": "python tools/audit_open_source.py --discover; python tools/open_source_lineage_ingest.py --probe; tools/winrate_gate.py",
+  "engine": "kaggle-environments==1.32.7",
+  "capture_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+  "coverage": {
+    "directory_entries": 29,
+    "loadable_agents": 6,
+    "no_agent_extracted": 21,
+    "pull_error": 2,
+    "not_full_catalog_claim": true
+  },
+  "dedup": {
+    "exact_main_sha_groups": [],
+    "g0_pass_digest_groups": [],
+    "semantic_status": "no_behavior-equivalent pair established in this six-agent batch",
+    "near_family_note": "dmitriigluzdov rescue and more-wheat have different source and probe hashes; equal seed-0 reward is not equivalence evidence"
+  },
+  "candidates": [
+    {
+      "source": "harveyel/kaggriculture-v15-market-stack",
+      "main_sha256": "d6565929be5283a5decf00c986359542ee1c106d7819815f8c69ccab35e363dd",
+      "status": "RUNNABLE",
+      "screen_results": {
+        "farmer_wheat": "7W/0D/1L seed clusters; 0 crash; STRICTLY_BETTER",
+        "pipe18": "7W/0D/1L seed clusters; 0 crash; STRICTLY_BETTER"
+      },
+      "result_paths": [
+        "src/agent/experiments/results/oss_refresh_20260922_v15_vs_farmer.json",
+        "src/agent/experiments/results/oss_refresh_20260922_v15_vs_pipe18.json"
+      ],
+      "promotion": "NOT_AUTHORIZED_PROTECTION_NOT_RUN"
+    },
+    {
+      "source": "dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800",
+      "main_sha256": "4889137f1adf1f9266b2ad5a6ac6700c40e9be6dfe3654e39db375fb55b71341",
+      "status": "RUNNABLE",
+      "screen_results": {
+        "farmer_wheat": "5W/1D/2L seed clusters; 0 crash; INCONCLUSIVE",
+        "pipe18": "4W/1D/3L seed clusters; 0 crash; INCONCLUSIVE"
+      },
+      "result_paths": [
+        "src/agent/experiments/results/oss_refresh_20260922_rescue_vs_farmer.json",
+        "src/agent/experiments/results/oss_refresh_20260922_rescue_vs_pipe18.json"
+      ],
+      "promotion": "REJECTED_FOR_CURRENT_SCREEN"
+    },
+    {
+      "source": "dmitriigluzdov/kaggriculture-more-wheat-smarter-sales",
+      "main_sha256": "0565e742904024379315cfc4d3228616a214c7939d0c7804f494bc4e3d4700c7",
+      "status": "RUNNABLE",
+      "screen_results": {
+        "farmer_wheat": "5W/1D/2L seed clusters; 0 crash; INCONCLUSIVE",
+        "pipe18": "4W/1D/3L seed clusters; 0 crash; INCONCLUSIVE"
+      },
+      "result_paths": [
+        "src/agent/experiments/results/oss_refresh_20260922_morewheat_vs_farmer.json",
+        "src/agent/experiments/results/oss_refresh_20260922_morewheat_vs_pipe18.json"
+      ],
+      "promotion": "REJECTED_FOR_CURRENT_SCREEN"
+    },
+    {
+      "source": "haideptry/the-2965-master-hybrid-engine",
+      "main_sha256": "f49823c156a6505f20da5a12a53bbb818e6ef33beda62d12dec2432bb3d79c2e",
+      "status": "RUNNABLE",
+      "screen_results": {
+        "farmer_wheat": "5W/1D/2L seed clusters; 0 crash; INCONCLUSIVE",
+        "pipe18": "6W/1D/1L seed clusters; 0 crash; INCONCLUSIVE"
+      },
+      "result_paths": [
+        "src/agent/experiments/results/oss_refresh_20260922_master_vs_farmer.json",
+        "src/agent/experiments/results/oss_refresh_20260922_master_vs_pipe18.json"
+      ],
+      "promotion": "REJECTED_FOR_CURRENT_SCREEN"
+    },
+    {
+      "source": "xuanzhang001/kaggriculture-auto-top1",
+      "main_sha256": "10f58185b916392ca39697c83f67f455df81a74dfb6eb1aacd60fd81d50c9970",
+      "status": "RUNNABLE",
+      "screen_results": {
+        "farmer_wheat": "0W/6D/2L seed clusters; 0 crash; INCONCLUSIVE",
+        "pipe18": "1W/1D/6L seed clusters; 0 crash; INCONCLUSIVE"
+      },
+      "result_paths": [
+        "src/agent/experiments/results/oss_refresh_20260922_autotop1_vs_farmer.json",
+        "src/agent/experiments/results/oss_refresh_20260922_autotop1_vs_pipe18.json"
+      ],
+      "promotion": "REJECTED_FOR_CURRENT_SCREEN"
+    },
+    {
+      "source": "aurax7/kaggriculture-shop-router-reactive-v7",
+      "main_sha256": "527c0bee7877ec2a310b0c9140c3e87e1e4eefbaee4a9aae67bd4fb96f4eb970",
+      "status": "RUNNABLE",
+      "license_status": "APACHE-2.0_HEADER_CAPTURED",
+      "screen_results": {
+        "farmer_wheat_16": "15W/0D/1L seed clusters; Wilson lower 0.717; 0 crash; STRICTLY_BETTER",
+        "pipe18_16": "16W/0D/0L seed clusters; Wilson lower 0.806; 0 crash; STRICTLY_BETTER",
+        "v53_8": "0W/0D/8L seed clusters; WORSE",
+        "v50_8": "0W/0D/8L seed clusters; WORSE",
+        "peak_8": "1W/0D/7L seed clusters; WORSE",
+        "counter_8": "1W/0D/7L seed clusters; WORSE",
+        "peak_holdout_8": "0W/0D/8L seed clusters; WORSE"
+      },
+      "result_paths": [
+        "src/agent/experiments/results/oss_refresh_20260922_reactivev7_vs_farmer_16.json",
+        "src/agent/experiments/results/oss_refresh_20260922_reactivev7_vs_pipe18_16.json",
+        "src/agent/experiments/results/oss_refresh_20260922_reactivev7_vs_v53.json",
+        "src/agent/experiments/results/oss_refresh_20260922_reactivev7_vs_v50.json",
+        "src/agent/experiments/results/oss_refresh_20260922_reactivev7_vs_peak.json",
+        "src/agent/experiments/results/oss_refresh_20260922_reactivev7_vs_counter.json",
+        "src/agent/experiments/results/oss_refresh_20260922_reactivev7_vs_peak_holdout.json"
+      ],
+      "promotion": "NO_UPLOAD_HETEROGENEOUS_PROTECTION_FAILED",
+      "method_signal": "full V45 chassis plus same-turn sale race escalator, survival guard, horizon-24 advance sales, front-loading and low-spread attack; strong against current slots but highly matchup-specific in this panel"
+    }
+  ],
+  "method_only_sources": [
+    "ahmedberatozer/kaggriculture-v57-funding-order-invariant",
+    "prvsiyan/kaggriculture-hybrid-state-ledger-20260922",
+    "shiiin9/your-market-list-is-an-order-book",
+    "hakdevelopment/kaggriculture-2887-score-fieldcraft-agent",
+    "nihilisticneuralnet/kaggriculture-clone-race-horizon",
+    "busyaprime/v54-fork-wins-72-5-head-to-head-against-v54"
+  ],
+  "upload": null,
+  "lineage_tracking": {
+    "dag_path": "replay_catalog/references/oss-lineage-dag.json",
+    "capture_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+    "status": "RECORDED_IN_DAG",
+    "upload_nodes": []
+  }
+}
