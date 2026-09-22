@@ -105,6 +105,20 @@
   "prohibitions": "no online search, no model fitting, no network access, no GPU work, no new dependency in the submission package"
  },
 
+ "instruments_reused": [
+  "tools/tape_factory.py: RecordingAgent, record_episode, replay_recorded_tape and compare_record_replay already implement record-then-replay-equivalence, so G1 does not get a new recorder; only a constructor policy is written",
+  "tools/fastsim_record_refs.py plus tools/fastsim_gate.py: reference traces and the step-exact fastsim-to-engine proof (P0 added the build and recording bootstrap)",
+  "tools/market_cash_recorder.py: realised fills and revenue per product, so volume claims are counted from fills",
+  "tools/tape_walking_census.py: walking and idle worker-turn counts required by SCHED-01",
+  "tools/joint_forward_edit.py: the earlier joint-edit instrument, kept for cross-checking that a construction difference is not a re-timing difference in disguise",
+  "tools/oss_reload_h2h.py and tools/winrate_gate.py: paired per-game comparison for the promotion gate",
+  "tools/submission_guard.py and tools/package.py: canonical hash and fixed-probe behaviour fingerprint at G4",
+  "tools/mission_chain_seed_walk.py: band_clean verification before and after allocation"
+ ],
+ "instruments_new": [
+  "a constructor policy that decides tile placement, building placement and worker-to-task binding from decision-time observation only, exposed as the agent callable tape_factory already accepts"
+ ],
+
  "gates": {
   "G0_instrument_bootstrap": "fastsim binaries built, traces recorded for the screening band and each trace's sha256 checked against tools/fastsim/refs/refs_manifest.json where a row exists; band_clean reported for all three bands; any mismatch stops the card as a tooling failure",
   "G1_builder_zero_difference": "before any number from the builder is trusted: run it with a layout fixed to the parent's own placements and require it to emit a stream whose 719 rows and terminal cash reproduce the parent exactly on every recorded screening seed, and require the fastsim-to-engine gate to agree step for step on that identity stream. A non-zero difference means the representation is not faithful, and the card stops as a tooling failure rather than reporting a ceiling.",
