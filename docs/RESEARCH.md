@@ -24,18 +24,21 @@
 | 对象 | 已核实状态 | 真源 / 限制 |
 |---|---|---|
 | Git production | 根 `main.py` 仍是 shop-router-0909；默认包依赖 `actions.json`、Apache `LICENSE.txt` | `src/agent/params/strategy.json` 只控制 legacy；线上 V53 不等于根入口已更新 |
-| latest-two | pipe18 `56445007` 读 2647.4、farmer-wheat `56445003` 读 2390.7，均 COMPLETE；捕获 `2026-09-22T15:13:51Z` | 在槽分仍在漂（同一天的 12:40Z 读作 2662.0 / 2409.6），所以这是瞬时观测不是收敛值；已出槽的 V53 2306.6、V50 2292.2 不再变动 |
+| latest-two | pipe18 `56445007` 读 2582.2、自研移植 `56470272` 读 2365.1，均 COMPLETE；捕获 `2026-09-22T21:45:19Z`。**本表上一版写 `{56445007, 56445003}`，那是 15:13Z 的读数，已被 17:11Z 的上传挤掉** | 两包都还在漂：一小时内 56470272 从 2349.5(21:02Z) 升到 2365.1、pipe18 从 2576.7 升到 2582.2 ⇒ 瞬时观测不是收敛值。出槽读数 farmer-wheat `56445003` 2369.0、yummers 2483.4、farmer-john 2535.0、V53 2306.6。V53 在 15:13Z 与 21:45Z 两次读数完全相同，与"出槽即冻结"一致；但 farmer-wheat 2390.7→2369.0 落在它出槽前后无法用这两点分辨 ⇒ 上一版"已出槽不再变动"是假设，不是已证事实 |
 | incumbent | registry `current_incumbent_artifact_id` 仍为 `null`；`anchor_submission_ids` 本轮已改指当前在槽两包 | 政策未变：没有命名 incumbent ⇒ `submission_guard` 拒绝一切 restore；anchor 是观测，不是上传指令。56426854/56426863 两包无处登记已记在 `unregistered_uploads` |
 | V53 恢复与登记 | 本机 `dist/oss-v53-opening-signature-20260921.tar.gz` 实存；canonical v3 `690e61d5...c3f5f`；registry 行与 `sub/2026-09-20-oss-v53-opening-signature-56401279` 现在都在 | 只缺"能从 fresh clone 独立重建"的冻结源码。本节此前写"尚缺 registry 行、submission tag"，`git tag -l` 与 registry 现查（2026-09-22）都推翻它 |
 | 代码/载荷血缘 | V53 正确来源 `ahmedberatozer/kaggriculture-v53-opening-signature`，kernel `135112273`；新抓取解码源码与本地及上传包内 `main.py` 相同 | 捕获 `2026-09-21T09:59:56+08:00`，SHA `20fe549d...e0a9d0e`；详见 §2.3 OSS 清单。旧索引的 `no_agent_extracted` 已过时 |
 | main 与分支 | 第23–28、32、36–38卡的证据都已在 `origin/main`；只有第39卡（`8a3b544`）和第40卡（`a6989f5`→`f9c1f76` 及其两条更正提交）未合 | 逐支 `git merge-base --is-ancestor <sha> origin/main` 核过（2026-09-22）；本节此前写"main 已有至第22卡、第23–28卡在独立分支"不成立。下表仍只索引分支证据，不把未合入工具写成 main 能力 |
 
-**线上观察**：`captured_at=2026-09-22T15:13:51.355257+00:00`，`kind=kaggle_cli_submission_list`；
-调用 `tools.kaggle_cli.run_kaggle("competitions", "submissions", "kaggriculture", "--csv")`，
+**线上观察**：最近一次读取 `captured_at=2026-09-22T21:45:19Z`，前一次 `15:13:51Z`，
+`kind=kaggle_cli_submission_list`；调用 `tools.kaggle_cli.run_kaggle("competitions", "submissions", "kaggriculture", "--csv")`，
 底层命令 `kaggle competitions submissions kaggriculture --csv`。当前在槽两包分别上传于
-`2026-09-21T22:54:56.927000+00:00`（pipe18 `56445007`）与 `2026-09-21T22:54:28.387000+00:00`
-（farmer-wheat `56445003`）；额度同一分钟现查为 `numTotal=64`、`numAllowedNow=5`
-（`competitions submission-limits kaggriculture --json`）。
+`2026-09-21T22:54:56.927000+00:00`（pipe18 `56445007`）与 `2026-09-22T17:11:14.837000+00:00`
+（自研市场微观结构移植 `56470272`，它把 farmer-wheat 挤出计分窗）；`numTotal=64`、`numAllowedNow=5`
+是 `15:13Z` 那次与列表同一分钟的额度读数（`competitions submission-limits kaggriculture --json`），
+21:45Z 本轮只重读列表、**未重查额度**，所以下一次在线动作前额度必须重查。
+本表此前两小时把在槽两包写成 `{56445007, 56445003}`：**占分槽的是一次自研上传，而注册表与台账都没有它的行**，
+这就是同一小时内把它补上的原因（行的补记滞后四小时，事实与证据路径见 `docs/SUBMISSIONS.md` 的 21:02Z 一节）。
 此处只记录身份和状态，不据列表推导 W/D/L 或收敛。下一次在线动作前必须重新查询——距截止不足 14 天，
 有效窗口已是 1 天（`REPLAY_GOVERNANCE.md`）。
 本轮仅审计 V53 的近期有限样本（§2.3），没有发布 V50/V53 的全量公开胜率或收敛结论。

@@ -1,0 +1,45 @@
+{
+ "captured_at": "2026-09-22T21:45:19Z",
+ "source": "tools/kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv')",
+ "kind": "kaggle_cli_submission_list",
+ "why": "docs/RESEARCH.md section 1 is the only current-state index and it still named the scored window as {56445007, 56445003}, a reading from 15:13Z that the 17:11Z upload superseded. A stale slot list is an upload-safety hazard, not a cosmetic error: the package it omits is the one holding a scored slot, and the row correcting it is on this branch.",
+ "supersedes": "live-slot-state-2026-09-22T2103Z.json",
+ "latest_two": [
+  {
+   "ref": "56470272",
+   "uploaded_at": "2026-09-22T17:11:14.837000+00:00",
+   "status": "COMPLETE",
+   "public_score": 2365.1
+  },
+  {
+   "ref": "56445007",
+   "uploaded_at": "2026-09-21T22:54:56.927000+00:00",
+   "status": "COMPLETE",
+   "public_score": 2582.2
+  }
+ ],
+ "movement_between_the_two_reads_this_hour": {
+  "56470272": {
+   "at_21_02Z": 2349.5,
+   "at_21_45Z": 2365.1
+  },
+  "56445007": {
+   "at_21_02Z": 2576.7,
+   "at_21_45Z": 2582.2
+  },
+  "reading": "Both occupants moved upward within 43 minutes, so neither is converged. This is an observation and does not authorize rotation; the two-hour and public-window rules still apply."
+ },
+ "outside_the_window": {
+  "56445003": 2369.0,
+  "56426854": 2535.0,
+  "56426863": 2483.4,
+  "56401279": 2306.6
+ },
+ "frozen_after_displacement": {
+  "measured": "V53 56401279 reads 2306.6 at both 15:13Z and 21:45Z, which is consistent with a displaced submission freezing.",
+  "not_resolvable": "farmer-wheat 56445003 read 2390.7 at 15:13Z and 2369.0 now, but it was still in the window between 15:13Z and 17:11Z, so these two points cannot say whether displacement froze it. The earlier index sentence claiming out-of-slot packages no longer move is therefore recorded as an assumption, not a measurement."
+ },
+ "not_re_read_this_call": [
+  "competition submission limits (numTotal and numAllowedNow are from the 15:13Z read; any online action must query them again)"
+ ]
+}
