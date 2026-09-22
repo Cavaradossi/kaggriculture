@@ -1,0 +1,115 @@
+{
+ "captured_at": "2026-09-22T21:02:34Z",
+ "source": "tools.kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv') then ('competitions','leaderboard','kaggriculture','--download','-p',<temp>) and read the csv inside the zip",
+ "kind": "derived_diagnostic",
+ "note": "The scored latest-two window holds only the two most recent submissions; rows are sorted by server date descending. Both the public score and the rank shown here are dynamic readings.",
+ "latest_submissions": [
+  {
+   "submission_id": "56470272",
+   "file_name": "sub-v7m1-onto-pipe18-isolated.tar.gz",
+   "submitted_at_server": "2026-09-22 17:11:14.837000",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": "2349.5",
+   "description_first_160": "CARD-V7-M1-ONTO-PIPE18 self-port: reactive-v7 advance_sales->frontload onto pipe18; Wilson gate PASS (16 seeds paired 0.8125 lower 0.570) but magnitude 0.73pct "
+  },
+  {
+   "submission_id": "56445007",
+   "file_name": "pipe18.tar.gz",
+   "submitted_at_server": "2026-09-21 22:54:56.927000",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": "2576.7",
+   "description_first_160": "OSS Pipe18 observation challenger 20260922"
+  },
+  {
+   "submission_id": "56445003",
+   "file_name": "farmer-wheat.tar.gz",
+   "submitted_at_server": "2026-09-21 22:54:28.387000",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": "2369.0",
+   "description_first_160": "OSS Farmer Wheat Seller observation challenger 20260922"
+  },
+  {
+   "submission_id": "56426863",
+   "file_name": "oss-yummers-20260921.tar.gz",
+   "submitted_at_server": "2026-09-21 11:07:13.233000",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": "2483.4",
+   "description_first_160": "OSS Yummers; 8-seed screen 5W3L vs V53; suspected shared behavior family; observation challenger; Apache notice included"
+  },
+  {
+   "submission_id": "56426854",
+   "file_name": "oss-farmer-john-idle-seller-20260921.tar.gz",
+   "submitted_at_server": "2026-09-21 11:06:56.610000",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": "2535.0",
+   "description_first_160": "OSS Farmer John idle seller; 8-seed screen 5W3L vs V53; suspected shared behavior family; observation challenger; no license file captured"
+  },
+  {
+   "submission_id": "56401279",
+   "file_name": "oss-v53-opening-signature-20260921.tar.gz",
+   "submitted_at_server": "2026-09-20 16:33:42.113000",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": "2306.6",
+   "description_first_160": "CARD-OSS-V53-OPENING-SIGNATURE; V53 vs V50 8W0D0L seed clusters, 16W0D0L games; canonical 690e61d5; observation challenger"
+  }
+ ],
+ "leaderboard_rows": 9862,
+ "ours_on_leaderboard": [
+  {
+   "Rank": "480",
+   "TeamId": "16658365",
+   "TeamName": "OnlyFarms",
+   "LastSubmissionDate": "2026-09-22 17:11:14",
+   "Score": "2576.7",
+   "SubmissionCount": "2",
+   "TeamMemberUserNames": "hoowoo"
+  }
+ ],
+ "top_of_leaderboard": [
+  {
+   "Rank": "1",
+   "TeamId": "16732748",
+   "TeamName": "DSM",
+   "LastSubmissionDate": "2026-09-22 15:54:11",
+   "Score": "3120.6",
+   "SubmissionCount": "2",
+   "TeamMemberUserNames": "denden12,masspeaks,shimishige"
+  },
+  {
+   "Rank": "2",
+   "TeamId": "16770421",
+   "TeamName": "Vadim Vasilenko",
+   "LastSubmissionDate": "2026-09-22 09:26:51",
+   "Score": "3091.8",
+   "SubmissionCount": "2",
+   "TeamMemberUserNames": "vadimvasilenko"
+  },
+  {
+   "Rank": "3",
+   "TeamId": "16623559",
+   "TeamName": "DECEM",
+   "LastSubmissionDate": "2026-09-22 14:57:30",
+   "Score": "3052.0",
+   "SubmissionCount": "2",
+   "TeamMemberUserNames": "zy1343930734"
+  },
+  {
+   "Rank": "4",
+   "TeamId": "16718819",
+   "TeamName": "Majkel1337",
+   "LastSubmissionDate": "2026-09-22 08:58:14",
+   "Score": "3051.4",
+   "SubmissionCount": "2",
+   "TeamMemberUserNames": "majkel1337"
+  },
+  {
+   "Rank": "5",
+   "TeamId": "16730612",
+   "TeamName": "Unknown Mother-Goose",
+   "LastSubmissionDate": "2026-09-22 15:36:06",
+   "Score": "3040.5",
+   "SubmissionCount": "2",
+   "TeamMemberUserNames": "linkinpony"
+  }
+ ]
+}

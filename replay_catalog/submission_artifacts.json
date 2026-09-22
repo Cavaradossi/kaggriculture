@@ -554,15 +554,48 @@
     "status": "PENDING",
     "latest_two": false
    }
+  },
+  {
+   "artifact_id": "ART-SELF-V7M1-ONTO-PIPE18-20260922",
+   "submission_ids": [
+    "56470272"
+   ],
+   "canonical_sha256": "2c84e108beb2901fb51b28ffa0be80f490a79a856171063622252de2d3f60935",
+   "canonical_sha256_v1": "d353edc0a1e0f7db95a83128a3e72ed911db617648d67536ebadee5a29eeff6a",
+   "canonical_sha256_v2": "071dff1c7f00287e6d2aa64e4a74b33c78668eb0f60913651104afa40abdb55c",
+   "canonical_sha256_v3": "2c84e108beb2901fb51b28ffa0be80f490a79a856171063622252de2d3f60935",
+   "source_sha256": "60b1a32efd706084e902a39f2c1d3d1cd81c08068264f454d2e3db50330e3114",
+   "package_sha256": "2491348465b26d978f946accb0f3e8c35fe6913bc516dfcdfcafab90d6bae4fb",
+   "source": "dist/sub-v7m1-onto-pipe18-isolated.tar.gz",
+   "behavior_fingerprint": "fingerprint_v1:4bb83cf2828b6095:97a66f02235f1fa3",
+   "source_tag": "sub/2026-09-22-v7m1-onto-pipe18-56470272",
+   "status": "UPLOADED_IN_LATEST_TWO_OBSERVATION_CHALLENGER",
+   "restore_eligible": false,
+   "evidence": "replay_catalog/references/artifact-recoverability-2026-09-22T2105Z.json",
+   "lineage": {
+    "primary_parent": "ART-OSS-PIPE18-20260922",
+    "ported_change": "reactive-v7 advance_sales front-load market layer",
+    "behavior_family": "pipe18 plus a market microstructure layer"
+   },
+   "latest_public_observation": {
+    "captured_at": "2026-09-22T21:02:34Z",
+    "source": "tools/kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv')",
+    "kind": "submission_status_observation",
+    "submission_id": "56470272",
+    "status": "COMPLETE",
+    "public_score": 2349.5,
+    "latest_two": true
+   },
+   "note": "Self-developed market microstructure port onto the pipe18 parent, uploaded 2026-09-22T17:11:14.837000+00:00 under explicit operator authorisation as an observation challenger. This row was written at 21:05Z, four hours after the upload: the tagged commit f016851 carried the submission tag but no artifact row and no docs/SUBMISSIONS.md row, so a scored slot was held by an upload the register did not describe. Every hash above re-derives from the retained tarball with the repository's own functions, and canonical_sha256_v3 matches the hash the live submission description quotes, which is why the row could be completed rather than listed under unregistered_uploads. Not a strict promotion claim: the port's own gate reported its magnitude below the pre-registered floor. restore_eligible stays false because the package bytes live in the gitignored dist/, reproducible on this machine but not from a clone. Merge-time caveat: unmerged commit 7fbd9d7 on exp/win/clone-plan-identity registers the same upload as ART-V7-M1-ONTO-PIPE18-20260923 with a 17:20Z single-game observation of 600.0 and a non-fingerprint_v1 probe string; one upload needs one row, and this one carries the later score and the guard-grammar fingerprint."
   }
  ],
  "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
  "anchor_submission_ids": [
-  "56445007",
-  "56445003"
+  "56470272",
+  "56445007"
  ],
- "anchor_captured_at": "2026-09-22T15:13:51.355257+00:00",
- "anchor_source": "kaggle competitions submissions kaggriculture --csv via tools/kaggle_cli.run_kaggle; both rows observed COMPLETE",
+ "anchor_captured_at": "2026-09-22T21:02:34Z",
+ "anchor_source": "tools/kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv') read at 2026-09-22T21:02:34Z; both rows COMPLETE. Replaces the 2026-09-22T15:13Z pair {56445007, 56445003}, which the 17:11Z upload pushed out of the scored window.",
  "unregistered_uploads": [
   {
    "submission_id": "56426854",
