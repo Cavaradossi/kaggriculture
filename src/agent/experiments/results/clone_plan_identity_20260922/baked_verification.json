@@ -1,0 +1,79 @@
+{
+ "schema_version": 1,
+ "kind": "atomic_policy_export_verification",
+ "card": "CARD-BC-PPO-ATOMIC-SIM-20260922",
+ "captured_at": "2026-09-22T04:33:13Z",
+ "source": "python tools/atomic_policy_export.py --episodes 4 --first-seed 1760200",
+ "weights": {
+  "path": "src\\agent\\experiments\\results\\clone_plan_identity_20260922\\clone_weights.json",
+  "sha256": "8b4ba5c9e79fbf0c018635e42d9cc9ab28f5734c1f36ddf33619c59a1d714e30",
+  "trained_under_card": "CARD-CLONE-PLAN-IDENTITY-20260922",
+  "shapes": {
+   "global_width": 79,
+   "slot_width": 17,
+   "trunk": 10,
+   "order_slots": 10,
+   "parameters": 4094,
+   "cap": 4096,
+   "fits_parameter_cap": true,
+   "estimated_multiply_adds_per_turn": 9920,
+   "latency_limit_seconds": 0.001,
+   "episode_limit_seconds": 6.0
+  },
+  "parameters": 4094
+ },
+ "shipped_form": {
+  "path": "src\\agent\\experiments\\results\\clone_plan_identity_20260922\\baked_atomic_clone.py",
+  "sha256": "53e012918c30da5139038bb55483cc0c39dde375534eb7277fd850dd666bd86a",
+  "imports_outside_the_python_library_allowlist": [],
+  "carries_training_only_helpers": true,
+  "static_audit": {
+   "bytes": 106766,
+   "imports": [
+    "math",
+    "random",
+    "time"
+   ],
+   "problems": []
+  },
+  "turns_where_vendored_disagreed_with_reference": 0,
+  "disagreement_examples": []
+ },
+ "seeds": [
+  1760200,
+  1760201,
+  1760202,
+  1760203
+ ],
+ "cash": {
+  "clone": [
+   2946.0,
+   2878.0,
+   2880.0,
+   2905.0
+  ],
+  "teacher_same_seeds": [
+   105944.0,
+   76937.0,
+   68335.0,
+   87325.0
+  ],
+  "clone_over_teacher": 0.03429126752741913,
+  "line": 0.9
+ },
+ "turn_latency_seconds": {
+  "samples": 2876,
+  "mean": 0.0002273259731317237,
+  "p50": 0.00022260000696405768,
+  "p95": 0.00028899998869746923,
+  "p99": 0.0003845000173896551,
+  "max": 0.011403000011341646,
+  "limit_p99": 0.001
+ },
+ "episode_inference_seconds": 0.16344737468170933,
+ "episode_limit_seconds": 6.0,
+ "fallback_turns": 0,
+ "schema_problems": [],
+ "not_measured_here": "engine-side rejection counts for illegal verb and item combinations; the engine accepts the action dict and drops what it will not execute, so only schema validity and status are reported.",
+ "verdict": "FAIL"
+}

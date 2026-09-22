@@ -67,6 +67,13 @@
    "defect_in_this_registration": "compute_budget stated 'No training run, no simulator, no paired engine gate' while gate P2's reading three is by definition a trained student. Both sentences were written in one commit and cannot both be honoured.",
    "resolution": "The more specific clause won: P2 names reading three and fixes its 0.70 line before any number existed, so running the student cannot fit a threshold to a result. The cost was measured and not assumed: torch 2.14.0+cu126 on cuda, 120 epochs at batch 1024 over 68,928 fitting rows, 27 s wall clock, recorded in s1_clone.json and log_s1_clone.txt. No simulator and no paired engine gate was run, so the rest of the budget line stands.",
    "diagnostics_added_after_the_gates_were_decided": "Two reported readings were added once P1 and P2 had their verdicts, and neither opens, closes or moves a gate: agreement as the step integer is quantised, and the exported weights re-scored row by row through the shipped pure-Python forward. Both are labelled in identity_ceiling.json."
+  },
+  {
+   "id": "A2",
+   "captured_at": "2026-09-22T04:27:56Z",
+   "what_changed_after_the_decision": "A six-arm probe (tools/atomic_clone_craft_probe.py, craft_probe.json and craft_probe_fix_arms.json) shows the reading-three number 0.3054 was measured on an architecture with two uncorrected defects: worker-slot features are added to the trunk with no non-linearity, and the step reaches the network only as four smooth phase numbers. A synthetic control that is a pure threshold on the worker-slot index scored 0.754 on the registered architecture and 0.901 once the slot features are mixed non-linearly, and the real labels rose to 0.7436 with a step one-hot plus mixing at trunk 64 (74,844 parameters).",
+   "what_does_not_change": "The registered gate is a shippable 4,096-parameter student at 0.70, and every arm above the line sits at 13k-75k parameters with a step one-hot that alone costs 7,190 parameters, so the decision label stands. What is withdrawn is the extra sentence that the student 'cannot represent it, so this is not a training failure'.",
+   "probe_defect_recorded": "The probe's first draft used 'memorise 512 real rows' as its plumbing self-test. That is not a valid discriminator: 512 teacher rows are up to 718 steps times 13 slots through one 10-unit trunk, so a low score cannot separate a broken path from an unrepresentable function. The corrected rule uses a synthetic label the architecture can express; the wrong draft is kept in the script docstring rather than replaced silently."
   }
  ]
 }
