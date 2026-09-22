@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -10,6 +11,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 PREREG_DIR = ROOT / "src" / "agent" / "experiments" / "prereg"
+RESEARCH_DOC = ROOT / "docs" / "RESEARCH.md"
+CARD_ID_PATTERN = re.compile(r"CARD-[A-Z0-9]+(?:-[A-Z0-9]+)*")
 
 METHOD_FAMILIES = {
     "RL", "DP", "SUPERVISED_ML", "OR", "HEURISTIC", "SEARCH",
@@ -75,9 +78,30 @@ def card_id(card: dict[str, Any], path: Path) -> str:
     return str(card.get("card_id") or card.get("card") or path.stem)
 
 
-def strict_card(card: dict[str, Any]) -> bool:
-    status = str(card.get("status", ""))
-    return card.get("classification_version") == 1 or status.startswith("PLAN_READY")
+def strict_card(card: dict[str, Any], cid: str, ready_ids: set[str]) -> bool:
+    """Whether this card must satisfy the full schema rather than be reported as legacy.
+
+    A preregistration's own `status` string is not evidence that the card is current: eleven archived
+    preregs still say `PLAN_READY` long after their campaigns closed, and docs/BLUEPRINT.md states
+    that a `PLAN_READY` in an old record applied only at the time it was written. docs/RESEARCH.md is
+    the only current-state index, so readiness is read from there and a prereg status alone never
+    makes a card strict.
+    """
+    return card.get("classification_version") == 1 or cid in ready_ids
+
+
+def ready_card_ids(path: Path = RESEARCH_DOC) -> set[str]:
+    """Card ids docs/RESEARCH.md marks `PLAN_READY`, the only live authorization in the portfolio."""
+    if not path.is_file():
+        return set()
+    lines = path.read_text(encoding="utf-8").splitlines()
+    ready = set()
+    for index, line in enumerate(lines):
+        if "PLAN_READY" not in line:
+            continue
+        for window in lines[max(0, index - 3):index + 4]:
+            ready.update(CARD_ID_PATTERN.findall(window))
+    return ready
 
 
 def display_path(path: Path) -> str:
@@ -85,11 +109,12 @@ def display_path(path: Path) -> str:
     return str(resolved.resolve().relative_to(ROOT.resolve())).replace("\\", "/")
 
 
-def classify(path: Path, card: dict[str, Any]) -> dict[str, Any]:
+def classify(path: Path, card: dict[str, Any], ready_ids: frozenset[str] = frozenset()) -> dict[str, Any]:
     cid = card_id(card, path)
     missing: list[str] = []
     errors: list[str] = []
-    legacy = not strict_card(card)
+    legacy = not strict_card(card, cid, ready_ids)
+    stale_plan_ready = str(card.get("status", "")).startswith("PLAN_READY") and cid not in ready_ids
     for field in CLASSIFICATION_FIELDS:
         if not present(card.get(field)):
             missing.append(field)
@@ -147,6 +172,7 @@ def classify(path: Path, card: dict[str, Any]) -> dict[str, Any]:
         "status": "LEGACY_UNCLASSIFIED" if legacy else ("INVALID" if errors else "VALID"),
         "missing_classification": missing,
         "errors": errors,
+        "stale_plan_ready": stale_plan_ready,
     }
 
 
@@ -156,12 +182,13 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args()
     paths = [Path(value) for value in args.paths] or sorted(PREREG_DIR.glob("*.json"))
+    ready_ids = ready_card_ids()
     rows = []
     for raw_path in paths:
         path = raw_path if raw_path.is_absolute() else ROOT / raw_path
         try:
             card = json.loads(path.read_text(encoding="utf-8"))
-            rows.append(classify(path, card))
+            rows.append(classify(path, card, ready_ids))
         except Exception as exc:
             rows.append({
                 "card_id": path.stem,
@@ -169,12 +196,16 @@ def main() -> int:
                 "status": "INVALID",
                 "missing_classification": [],
                 "errors": [f"{type(exc).__name__}: {exc}"],
+                "stale_plan_ready": False,
             })
     if args.as_json:
         print(json.dumps(rows, ensure_ascii=False, indent=2))
     else:
         for row in rows:
             detail = "; ".join(row["errors"]) or ", ".join(row["missing_classification"])
+            if row["stale_plan_ready"]:
+                detail = "; ".join(filter(None, [detail, "status says PLAN_READY but "
+                                                           "docs/RESEARCH.md does not index it"]))
             print(f"{row['status']:20} {row['card_id']} {detail}".rstrip())
     if any(row["status"] == "INVALID" for row in rows):
         return 2
