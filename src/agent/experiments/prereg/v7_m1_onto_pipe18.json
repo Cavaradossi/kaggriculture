@@ -1,0 +1,82 @@
+{
+  "boundary": "Wilson promotion gate passed on two independent forward blocks; the 1.0 pct magnitude floor in MODELING is NOT met, so this artifact is below the repository's promotion rule and is uploaded only under explicit operator authorization to observe live behaviour. Against V50 the parent pipe18 is already saturated (16-0) and this candidate is 14-2, so it is not better than the parent there. License review waived by operator as a workflow gate; upstream attribution retained.",
+  "candidate": {
+    "package": "dist/sub-v7m1-onto-pipe18-isolated.tar.gz",
+    "package_sha256": "2491348465b26d978f946accb0f3e8c35fe6913bc516dfcdfcafab90d6bae4fb",
+    "path": "src/agent/experiments/candidates/v7_m1_onto_pipe18/main.py",
+    "source_sha256": "60b1a32efd706084e902a39f2c1d3d1cd81c08068264f454d2e3db50330e3114"
+  },
+  "card_id": "CARD-V7-M1-ONTO-PIPE18-20260923",
+  "class": "PRODUCTION_CANDIDATE",
+  "gates": {
+    "magnitude_floor_1pct_of_parent_cash": "FAIL (pooled mean +657 on ~90k cash = 0.73 pct)",
+    "wilson_lower_over_0.5": "PASS (pooled 16 seeds, 0.570)"
+  },
+  "license": "OPERATOR_WAIVED_AS_WORKFLOW_GATE; attribution header added; no license conclusion asserted",
+  "panels": {
+    "vs_V50_block_7300_7307": {
+      "games": "14W/0D/2L",
+      "paired": 0.875,
+      "parent_control_same_block": {
+        "games": "16W/0D/0L",
+        "saturated": true
+      },
+      "seed_clusters": "7/0/1"
+    },
+    "vs_V53_block_8800_8807": {
+      "games": "16W/0D/0L",
+      "mean_margin": 634,
+      "paired": 1.0,
+      "parent_control_same_block": {
+        "games": "12W/0D/4L",
+        "paired": 0.75,
+        "seed_clusters": "6/0/2"
+      },
+      "seed_clusters": "8/0/0"
+    },
+    "vs_pipe18_parent_blockB_8800_8807": {
+      "games": "14W/0D/2L",
+      "mean_margin": 854,
+      "paired": 0.875,
+      "seed_clusters": "7/0/1",
+      "wilson": [
+        0.529,
+        0.978
+      ]
+    },
+    "vs_pipe18_parent_confirmC_8808_8815": {
+      "games": "14W/0D/2L",
+      "mean_margin": 399,
+      "paired": 0.875,
+      "seed_clusters": "7/0/1",
+      "wilson": [
+        0.529,
+        0.978
+      ]
+    },
+    "vs_pipe18_pooled_16_seeds": {
+      "mean_margin": 657,
+      "paired": 0.8125,
+      "seed_clusters": "13/0/3",
+      "wilson": [
+        0.57,
+        0.934
+      ]
+    }
+  },
+  "parents": {
+    "ported_segment": {
+      "name": "aurax7/kaggriculture-shop-router-reactive-v7",
+      "source_sha256": "527c0bee7877ec2a310b0c9140c3e87e1e4eefbaee4a9aae67bd4fb96f4eb970"
+    },
+    "primary": {
+      "artifact_id": "ART-OSS-PIPE18-20260922",
+      "name": "pipe18",
+      "source_sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+      "submission_id": "56445007"
+    }
+  },
+  "status": "READY_FOR_OPERATOR_UPLOAD_BY_SPECIAL_AUTHORIZATION",
+  "submission_capable": true,
+  "unique_change": "Port the aurax7 reactive-v7 market-microstructure chain (advance_sales -> frontload) verbatim onto the repaired pipe18 chassis as a trailing gated layer; module 2 (_r60_* survival guard) was ported too but is instrumented-proven inert on this chassis (1438 calls, 0 changes, 0 errors)."
+}

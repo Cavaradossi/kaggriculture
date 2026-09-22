@@ -1,0 +1,92 @@
+{
+  "candidate_sha256": {},
+  "candidates": [
+    "v7port_on"
+  ],
+  "candidates_summary": {
+    "v7port_on": {
+      "crashes": 0,
+      "cvar10_reward": 53129.0,
+      "game_wdl": {
+        "D": 0,
+        "L": 4,
+        "W": 12
+      },
+      "games": 16,
+      "mean_margin": 455.875,
+      "mean_reward": 96762.375,
+      "min_reward": 53129.0,
+      "seed_clusters": {
+        "ci_high": 0.9285223111419724,
+        "ci_low": 0.40926987910258916,
+        "draws": 0,
+        "losses": 2,
+        "n": 8,
+        "paired_score": 0.75,
+        "wins": 6
+      }
+    }
+  },
+  "notes": [
+    "This is a train screen, not an upload gate.",
+    "Wilson n is the number of seed clusters per candidate/opponent.",
+    "Public notebook author scores are not used.",
+    "An opponent panel is SATURATED_NO_RESOLUTION when the candidate recorded no losing game against it; the panel then cannot rank or accept. The test keys on game losses, not seed-cluster losses.",
+    "PAIRED_SHIFT diagnostics remain reportable under saturation when aligned cells move in one direction.",
+    "Paired-shift statistics use seed clusters as the independent unit (`sign_test_two_sided_p`); the cell-level view is kept separately as `cell_sign_test_two_sided_p`. Effect sizes are per game: the win-margin delta averaged over the seed's cells (`margin_delta_per_seed`, `mean_margin_delta_per_seed`); per-seed sums are `margin_delta_sum_by_seed` / `own_reward_delta_sum_by_seed`. Our own reward delta overstates the shift, so it must not be quoted as the effect size."
+  ],
+  "opponents": [
+    "v53"
+  ],
+  "paired_shifts_vs_first_candidate": {
+    "candidates": {},
+    "control": "v7port_on",
+    "note": "Paired shifts compare aligned opponent/seed/seat cells against the first candidate. They are diagnostic signals, not acceptance or promotion conclusions."
+  },
+  "pairs": {
+    "v7port_on__vs__v53": {
+      "crashes": 0,
+      "cvar10_reward": 53129.0,
+      "game_wdl": {
+        "D": 0,
+        "L": 4,
+        "W": 12
+      },
+      "games": 16,
+      "mean_margin": 455.875,
+      "mean_reward": 96762.375,
+      "min_reward": 53129.0,
+      "seed_clusters": {
+        "ci_high": 0.9285223111419724,
+        "ci_low": 0.40926987910258916,
+        "draws": 0,
+        "losses": 2,
+        "n": 8,
+        "paired_score": 0.75,
+        "wins": 6
+      }
+    }
+  },
+  "panel_resolution": {
+    "v7port_on": "RESOLVED"
+  },
+  "ranking": [
+    "v7port_on"
+  ],
+  "schema": "public_candidate_screen_v2",
+  "seats": [
+    "candidate_first",
+    "candidate_second"
+  ],
+  "seeds": [
+    7300,
+    7301,
+    7302,
+    7303,
+    7304,
+    7305,
+    7306,
+    7307
+  ],
+  "workers": 2
+}

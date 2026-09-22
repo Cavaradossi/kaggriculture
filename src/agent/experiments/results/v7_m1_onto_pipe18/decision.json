@@ -1,0 +1,60 @@
+{
+  "card_id": "CARD-V7-M1-ONTO-PIPE18-20260923",
+  "decision": "READY_FOR_OPERATOR_UPLOAD_BY_SPECIAL_AUTHORIZATION",
+  "gates": {
+    "magnitude_floor_1pct_of_parent_cash": "FAIL (pooled mean +657 on ~90k cash = 0.73 pct)",
+    "wilson_lower_over_0.5": "PASS (pooled 16 seeds, 0.570)"
+  },
+  "panels": {
+    "vs_V50_block_7300_7307": {
+      "games": "14W/0D/2L",
+      "paired": 0.875,
+      "parent_control_same_block": {
+        "games": "16W/0D/0L",
+        "saturated": true
+      },
+      "seed_clusters": "7/0/1"
+    },
+    "vs_V53_block_8800_8807": {
+      "games": "16W/0D/0L",
+      "mean_margin": 634,
+      "paired": 1.0,
+      "parent_control_same_block": {
+        "games": "12W/0D/4L",
+        "paired": 0.75,
+        "seed_clusters": "6/0/2"
+      },
+      "seed_clusters": "8/0/0"
+    },
+    "vs_pipe18_parent_blockB_8800_8807": {
+      "games": "14W/0D/2L",
+      "mean_margin": 854,
+      "paired": 0.875,
+      "seed_clusters": "7/0/1",
+      "wilson": [
+        0.529,
+        0.978
+      ]
+    },
+    "vs_pipe18_parent_confirmC_8808_8815": {
+      "games": "14W/0D/2L",
+      "mean_margin": 399,
+      "paired": 0.875,
+      "seed_clusters": "7/0/1",
+      "wilson": [
+        0.529,
+        0.978
+      ]
+    },
+    "vs_pipe18_pooled_16_seeds": {
+      "mean_margin": 657,
+      "paired": 0.8125,
+      "seed_clusters": "13/0/3",
+      "wilson": [
+        0.57,
+        0.934
+      ]
+    }
+  },
+  "summary": "Wilson promotion gate passed on two independent forward blocks; the 1.0 pct magnitude floor in MODELING is NOT met, so this artifact is below the repository's promotion rule and is uploaded only under explicit operator authorization to observe live behaviour. Against V50 the parent pipe18 is already saturated (16-0) and this candidate is 14-2, so it is not better than the parent there. License review waived by operator as a workflow gate; upstream attribution retained."
+}
