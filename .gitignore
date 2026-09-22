@@ -73,7 +73,6 @@ src/agent/experiments/results/pipe16_overlay_delta_20260921/ctl_*.json
 
 # Compiled candidate packages are regenerable scratch (each carries a 1 MB actions.json copy).
 src/agent/experiments/results/**/packages/
-# Compiled candidate packages are regenerable scratch (each carries a 1 MB actions.json copy).
 
 # Card 37 G1 census rows embed 719 price snapshots per game (1.9 MB total);
 # the derived room-and-ceiling report g1_room.json is the kept evidence and the raw
@@ -91,6 +90,18 @@ src/agent/experiments/results/**/candidate_train_*.txt
 src/agent/experiments/results/**/*_streams*
 src/agent/experiments/results/**/*.exe
 src/agent/experiments/results/**/replays/
-src/agent/experiments/results/**/packages/
 
 src/agent/experiments/results/**/baked_atomic_clone.py
+
+# Observation/action corpus for the atomic cloning cards: 160 MB of per-decision pairs.
+# tools/atomic_clone_data.py states the policy -- "The corpus stays on disk untracked, like
+# raw replays; only the aggregates and the latency distribution are committed."
+src/agent/experiments/results/**/corpus/
+
+# Compiled C++ engine port binaries are build products, not sources: see
+# tools/fastsim/NOTICE.md for the one-line build. tools/fastsim/rollout.exe stays tracked on
+# purpose (it is the gate's committed fixture); ignoring a pattern never untracks a tracked file.
+tools/fastsim/*.exe
+# Recorded screening traces regenerate from the pinned engine; tools/fastsim_record_refs.py
+# writes them and tools/fastsim/refs/refs_manifest.json (tracked) pins each one's audited sha256.
+tools/fastsim/refs/ref_*.txt
