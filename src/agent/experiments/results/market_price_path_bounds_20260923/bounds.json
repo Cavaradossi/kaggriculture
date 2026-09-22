@@ -1,0 +1,176 @@
+{
+ "schema_version": 1,
+ "kind": "price_path_lever_bounds",
+ "card_of_origin": "CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923",
+ "captured_at": "2026-09-22T20:57:00Z",
+ "source": "python tools/market_price_path_bounds.py",
+ "engine_source": "D:\\project\\kaggriculture\\.venv\\Lib\\site-packages\\kaggle_environments\\envs\\kaggriculture\\kaggriculture.py",
+ "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+ "volumes_and_prices_are_from": "CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923 gate G0 acceptance, 2026-09-22T19:20:35Z run seed 2000000 seat 0, read from the committed file on branch exp/win/sold-unit-dominance-census at f4b37cf58eecc5aec5cc7bb7ccf8e67f60352c91; a delivered unit is one the engine committed, so units and revenue are engine events, not a model.",
+ "buy_to_withdraw": {
+  "verb": "BUY_PRODUCT",
+  "products_the_engine_allows_to_buy": [
+   "WHEAT",
+   "FERTILIZER"
+  ],
+  "quote_uses_post_buy_inventory": true,
+  "round_trip_nets_zero_by_construction": true,
+  "why_that_closes_the_family": "the two buyable products are not where our season's value is, and buying to resell is priced by the engine so the round trip returns nothing; what is left is moving our own supply in time, which is the sell-timing family and already judged."
+ },
+ "sell_quantity_cap": {
+  "assumption": "one undisturbed window: no town consumption and no opponent supply between our own units, so the k-th unit of ours is quoted at inventory plus k",
+  "price_floor": 1,
+  "products_where_capping_beats_selling_all": [],
+  "maximum_gain_over_all_products": 0,
+  "what_this_does_not_bound": "the cross-window question. Our season averages are far above a single-window collapse, so our sales are not one window; moving volume between windows is timing, and the cap claim is not a licence to say holding back is free."
+ },
+ "products": {
+  "CARROT": {
+   "engine_curve": {
+    "base": 35,
+    "I0": 10000,
+    "T": 450,
+    "below_func": "hinge",
+    "below_target": 1.0,
+    "above_func": "sqrt",
+    "above_target": 0.7
+   },
+   "realised_mean_price": 63.94,
+   "quote_at_that_inventory": 64,
+   "inventory": 9621,
+   "offset_from_I0": -379,
+   "next_unit_quote": 64,
+   "units_in_season": 84,
+   "revenue_selling_all": 5144,
+   "best_units": 84,
+   "best_revenue": 5144,
+   "gain_from_capping": 0
+  },
+  "FERTILIZER": {
+   "engine_curve": {
+    "base": 100,
+    "I0": 10000,
+    "T": 200,
+    "below_func": "linear",
+    "below_target": 0.4,
+    "above_func": "linear",
+    "above_target": 0.4
+   },
+   "realised_mean_price": 43.446,
+   "quote_at_that_inventory": 43,
+   "inventory": 10283,
+   "offset_from_I0": 283,
+   "next_unit_quote": 43,
+   "units_in_season": 343,
+   "revenue_selling_all": 4858,
+   "best_units": 343,
+   "best_revenue": 4858,
+   "gain_from_capping": 0
+  },
+  "MELON": {
+   "engine_curve": {
+    "base": 250,
+    "I0": 10000,
+    "T": 300,
+    "below_func": "log",
+    "below_target": 0.2,
+    "above_func": "sq",
+    "above_target": 3.6
+   },
+   "realised_mean_price": 198.153,
+   "quote_at_that_inventory": 198,
+   "inventory": 10072,
+   "offset_from_I0": 72,
+   "next_unit_quote": 197,
+   "units_in_season": 72,
+   "revenue_selling_all": 9371,
+   "best_units": 72,
+   "best_revenue": 9371,
+   "gain_from_capping": 0
+  },
+  "MILK": {
+   "engine_curve": {
+    "base": 160,
+    "I0": 10000,
+    "T": 122,
+    "below_func": "sqrt",
+    "below_target": 0.6,
+    "above_func": "linear",
+    "above_target": 1.6
+   },
+   "realised_mean_price": 25.874,
+   "quote_at_that_inventory": 26,
+   "inventory": 10064,
+   "offset_from_I0": 64,
+   "next_unit_quote": 24,
+   "units_in_season": 191,
+   "revenue_selling_all": 350,
+   "best_units": 191,
+   "best_revenue": 350,
+   "gain_from_capping": 0
+  },
+  "STRAWBERRY": {
+   "engine_curve": {
+    "base": 120,
+    "I0": 10000,
+    "T": 100,
+    "below_func": "sqrt",
+    "below_target": 0.7,
+    "above_func": "linear",
+    "above_target": 1.6
+   },
+   "realised_mean_price": 20.245,
+   "quote_at_that_inventory": 20,
+   "inventory": 10052,
+   "offset_from_I0": 52,
+   "next_unit_quote": 18,
+   "units_in_season": 249,
+   "revenue_selling_all": 354,
+   "best_units": 249,
+   "best_revenue": 354,
+   "gain_from_capping": 0
+  },
+  "WHEAT": {
+   "engine_curve": {
+    "base": 25,
+    "I0": 10000,
+    "T": 400,
+    "below_func": "sqrt",
+    "below_target": 0.8,
+    "above_func": "log",
+    "above_target": 0.2
+   },
+   "realised_mean_price": 30.596,
+   "quote_at_that_inventory": 31,
+   "inventory": 9958,
+   "offset_from_I0": -42,
+   "next_unit_quote": 31,
+   "units_in_season": 297,
+   "revenue_selling_all": 6645,
+   "best_units": 297,
+   "best_revenue": 6645,
+   "gain_from_capping": 0
+  },
+  "WOOL": {
+   "engine_curve": {
+    "base": 200,
+    "I0": 10000,
+    "T": 105,
+    "below_func": "log",
+    "below_target": 0.2,
+    "above_func": "sq",
+    "above_target": 3.2
+   },
+   "realised_mean_price": 246.908,
+   "quote_at_that_inventory": 247,
+   "inventory": 9747,
+   "offset_from_I0": -253,
+   "next_unit_quote": 247,
+   "units_in_season": 271,
+   "revenue_selling_all": 64011,
+   "best_units": 271,
+   "best_revenue": 64011,
+   "gain_from_capping": 0
+  }
+ }
+}

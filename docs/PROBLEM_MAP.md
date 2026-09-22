@@ -100,7 +100,7 @@ EVAL-01 ─ task checks, closed-loop comparison, promotion ───────
 - **输入/输出**：己方库存、市场库存、未来供给区间、剩余期限和订单槽 -> 产品 sell cap/rank。
 - **判定**：BUY/SELL/town/lockstep 微场景与引擎一致；expected、robust、CVaR 必须各自递推，不能共享错误 continuation。
 - **指标**：policy regret、worst-case/CVaR value、calibration、闭环 paired margin。
-- **边界**：单品简化 DP 只能生成假设，不能直接授权多产品生产策略。公开高分层的生产包络切片（土地日、畜、作物格、肥料/小麦卖量）是 Observe 结果，不是对共享市场价格路径价值的证伪；未达 dump 规模库存之前，不得用这些切片关闭本问题。
+- **边界**：单品简化 DP 只能生成假设，不能直接授权多产品生产策略。公开高分层的生产包络切片（土地日、畜、作物格、肥料/小麦卖量）是 Observe 结果，不是对共享市场价格路径价值的证伪；未达 dump 规模库存之前，不得用这些切片关闭本问题。**但两族具体杠杆已被 pin 源码与自己的成交记录定价到零，不得再用"未达 dump 规模"把它们请回来**：① 买断抽供——`BUY_PRODUCT` 限定 `WHEAT`/`FERTILIZER`（`kaggriculture.py:598`）且按买入后库存报价、回合内往返净额为零（`:599-601`）；② 配额/封顶——在无一扰动的窗口内报价被 `PRICE_FLOOR=1` 托住，前缀和对"全卖"取最大，故窗口内少卖不赚（推算与反解工作点在 MODELING §3.3）。跨窗口的量挪动属卖时点族，由该族的实测判决管。
 
 ### OPP-01 对手隐藏供给与阶段估计
 
