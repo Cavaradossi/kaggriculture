@@ -353,6 +353,7 @@ G1 下一步改用引擎作为唯一现金真源直接跑那 6 条重写。
 - 引擎/代码事实以 pin 和确定性测试为准；开源来源、top-tier 回放、自身回放分别记录，不混用因果与相关。
 - 外部证据缺 `captured_at`、精确 `source` 或 `kind` 时不可引用；时效窗口只查 [REPLAY_GOVERNANCE](REPLAY_GOVERNANCE.md)。
 - 本页不维护动态榜分排行；上传事实归 [SUBMISSIONS](SUBMISSIONS.md)，长期方法归 [MODELING](MODELING.md)，实施合同归 [BLUEPRINT](BLUEPRINT.md)。
+- 研究卡的方法族、决策范围和部署形态按 `BLUEPRINT.md` 的制度登记；已完成历史卡的回填索引见 `replay_catalog/references/research-method-classification.json`。回填不改变历史 verdict，也不把方法分类当作晋级证据。
 - 卡片决定后，本页只留组合判断必要摘要；完整过程追加路线档案并更新历史索引。不再把已决定卡的“当前状态”叠加到文首。
 - 失败结论必须带实现、状态/动作空间、对手、划分和预算范围；重开须指出新证据或合同改变。
 - 维护不等于实验或晋级授权；复核后至多保留一个可执行 `PLAN_READY`，或明确记录没有就绪卡的原因。

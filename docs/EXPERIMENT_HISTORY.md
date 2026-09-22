@@ -7,6 +7,10 @@
 
 先按路线定位，再用卡 ID、submission ID、commit 或工具名搜索分卷，不必通读全部档案。
 原文中的“当前”、`PLAN_READY`、关闭路线或下一步指令是历史事实，不是现行授权。
+
+历史卡的方法族、决策范围和部署形态索引见
+`replay_catalog/references/research-method-classification.json`。该索引只做
+可追溯归类，不改变原卡结论；无法从证据确认的字段保留为未知，不按卡名猜测。
 部分记录缺合格外部来源或含过时排行榜，只能定位待核实材料，不能直接引用数字。
 引擎机制按 pin 保持有效，对手池和榜单按 [REPLAY_GOVERNANCE](REPLAY_GOVERNANCE.md) 判断时效。
 
