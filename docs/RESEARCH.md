@@ -5,12 +5,12 @@
 
 ## 1. 当前状态
 
-**唯一 PLAN_READY 卡**：`CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923`（lane `planning`，class
+**唯一在跑的卡**（状态 `RUNNING`）：`CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923`（lane `planning`，class
 `PRODUCTION_CANDIDATE`，分支 `exp/win/production-volume-construction`，预注册
 `src/agent/experiments/prereg/production_volume_construction_20260923.json`，2026-09-22T16:07Z 过
 `tools/validate_research_card.py` = VALID）。它回答一个问题：**改变田块布局与建造次序（而不是只改既有磁带
 的时点或数量）之后，是否存在一份在冻结配对门上超过出货父包 ≥ +2,000 金币/局的 719 步计划？** 合同细节、
-预算、门与停止条件只在预注册文件里；本轮尚未运行任何结果性实验，第一道门 `G1` 之前不花引擎局数。
+预算、门与停止条件只在预注册文件里。`G0` 已过（16:21Z）：`validate.exe` 按登记的 g++ 命令构建、录好 32 条筛选参考带并逐条 sha256 入册、零差异臂在 1900000/1900001 上快仿终局与引擎**逐位相同**（85632/71651、108421/99554，`stepwise_ok` 真）——**引擎局数仍为 0**，`G1` 构造器忠实性尚未开始。
 上一轮的 `STOP_AND_REPORT` 由这张卡接替：2026-09-21 操作者批准的四批计划已结题，其中最后一条待执行项"订单索引落位"
 就是第36卡，`2026-09-21T14:38Z` 判 `DECIDED_ORDER_INDEX_PLACEMENT_BELOW_FUNDING_LINE`，证据与决定已随
 `ea43db9` 合入 main（`src/agent/experiments/results/market_order_index_compaction_20260921/decision.json`）。
@@ -241,7 +241,7 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 
 **class** `PRODUCTION_CANDIDATE` · **submission_capable** `true` · **distance_to_upload** 一张卡内两门：
 G3 配对晋级门 + G4 发布验证；通过后交操作者上传，本卡不自行上传、不打 tag、不动槽位。
-状态 `PLAN_READY`（唯一一张）。分支 `exp/win/production-volume-construction`（从 `main` = `d866488` 开）。
+状态 `RUNNING`（唯一一张；`PLAN_READY` 于 2026-09-22T16:07Z 登记、16:21Z 过 `G0` 后转运行）。分支 `exp/win/production-volume-construction`（从 `main` = `d866488` 开）。
 预注册 `src/agent/experiments/prereg/production_volume_construction_20260923.json`（含方法族 SEARCH、
 部署形态 FIXED_TAPE、`tape_or_action_artifact` 与 `replay_equivalence`、六个 Problem Map 合同、
 三段互斥 seed 带 1900000-1900767、引擎与局数上限、五条停止条件、产物清单）。
