@@ -89,8 +89,14 @@ classification basis and confidence. Historical verdicts are immutable.
 `tools/validate_research_card.py` owns schema validation for new cards. It
 accepts legacy cards without the new fields and reports them as
 `LEGACY_UNCLASSIFIED`; it fails a new or `PLAN_READY` card that lacks required
-classification or method-family elements. The tool must remain backward
-compatible with existing preregistration JSON and must not rewrite cards.
+classification or method-family elements. Whether a card is current is read
+from `docs/RESEARCH.md`, never from the preregistration's own `status` string:
+thirteen closed campaigns still carry `PLAN_READY` in their JSON, and
+`docs/BLUEPRINT.md` itself states that a `PLAN_READY` in an old record applied
+only at the time it was written. A prereg that claims readiness the index does
+not back is reported as a stale claim, and only a card the index names is held
+to the full schema. The tool must remain backward compatible with existing
+preregistration JSON and must not rewrite cards.
 The index is updated when a completed card is archived or its implementation
 classification is corrected. It may be retired only when its owner is moved
 to a successor index with an explicit migration note.
@@ -327,7 +333,7 @@ tools/                       # 均不随包发布
   pin_env.py                 # pin + 记哈希
   boundary_scan.py           # CI 边界扫描
   provenance_gate.py         # 外部证据可引用性门（captured_at/source/kind）
-  package.py                 # 打包 + artifact 校验（PKG-001..004）
+  package.py                 # 打包 + artifact 校验（PKG-001..004）+ 出货根件齐全性
   perf_baseline.py           # T6 性能基线（PERF-001/002）
   calibrate_opp.py           # E6 对手区间标定报告
   evaluate_animal_allocation.py             # E4 统一时间线结果
