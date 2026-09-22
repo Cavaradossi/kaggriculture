@@ -13,6 +13,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from tools import sold_unit_cash_screen as screen  # noqa: E402
+from tools import sold_unit_revenue_decomposition as decompose  # noqa: E402
 
 
 def test_an_examiner_whose_bytes_left_the_registered_pin_stops_the_screen():
@@ -109,6 +110,22 @@ def test_the_seat_swap_is_reported_as_fact_rather_than_assumption():
 def test_the_seed_span_is_inclusive_at_both_ends():
     assert screen.parse_seed_span("7-9") == [7, 8, 9]
     assert screen.parse_seed_span("7") == [7]
+
+
+def test_the_revenue_split_adds_back_up_to_the_coin_it_explains():
+    """Units at the old price, old volume at the new price, and the cross term, with nothing lost."""
+    rows = decompose.product_rows({"WOOL": {"units": 300, "revenue": 75000.0}},
+                                  {"WOOL": {"units": 250, "revenue": 50000.0}})
+    row = rows[0]
+    assert (row["units_change"], row["revenue_change"]) == (50, 25000.0)
+    assert row["earned_by_extra_units"] == 10000.0
+    assert row["earned_by_price_path"] == 12500.0
+    assert row["interaction"] == 2500.0
+    assert round(row["earned_by_extra_units"] + row["earned_by_price_path"]
+                 + row["interaction"], 6) == row["revenue_change"]
+    lost = decompose.product_rows({}, {"WHEAT": {"units": 4, "revenue": 100.0}})[0]
+    assert lost["units_change"] == -4
+    assert lost["mean_price_candidate"] == 0.0
 
 
 def test_the_planned_cluster_count_fits_the_registered_game_ceiling():
