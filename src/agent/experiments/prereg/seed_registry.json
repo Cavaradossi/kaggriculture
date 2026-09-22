@@ -1453,6 +1453,27 @@
    },
    "status": "PLAN_READY",
    "note": "Fresh disjoint blocks reserved before implementation. No seed has been read."
+  },
+  "production_volume_construction_20260923": {
+   "screening": {
+    "lo": 1900000,
+    "hi": 1900255,
+    "unread": true
+   },
+   "confirmation": {
+    "lo": 1900256,
+    "hi": 1900511,
+    "unread_until_screening_pass": true
+   },
+   "sealed_holdout": {
+    "lo": 1900512,
+    "hi": 1900767,
+    "sealed_unread": true
+   },
+   "status": "PLAN_READY_NOT_STARTED",
+   "card": "CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923",
+   "branch": "exp/win/production-volume-construction",
+   "note": "Allocated fresh on 2026-09-22T16:04Z; band_clean verified for 1900000-1900015 before allocation. Nothing consumed yet."
   }
  },
  "e0_calibrate": [

@@ -5,13 +5,19 @@
 
 ## 1. 当前状态
 
-**组合状态**：`STOP_AND_REPORT`。2026-09-21 操作者批准的四批计划已结题：其中最后一条待执行项"订单索引落位"
+**唯一 PLAN_READY 卡**：`CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923`（lane `planning`，class
+`PRODUCTION_CANDIDATE`，分支 `exp/win/production-volume-construction`，预注册
+`src/agent/experiments/prereg/production_volume_construction_20260923.json`，2026-09-22T16:07Z 过
+`tools/validate_research_card.py` = VALID）。它回答一个问题：**改变田块布局与建造次序（而不是只改既有磁带
+的时点或数量）之后，是否存在一份在冻结配对门上超过出货父包 ≥ +2,000 金币/局的 719 步计划？** 合同细节、
+预算、门与停止条件只在预注册文件里；本轮尚未运行任何结果性实验，第一道门 `G1` 之前不花引擎局数。
+上一轮的 `STOP_AND_REPORT` 由这张卡接替：2026-09-21 操作者批准的四批计划已结题，其中最后一条待执行项"订单索引落位"
 就是第36卡，`2026-09-21T14:38Z` 判 `DECIDED_ORDER_INDEX_PLACEMENT_BELOW_FUNDING_LINE`，证据与决定已随
 `ea43db9` 合入 main（`src/agent/experiments/results/market_order_index_compaction_20260921/decision.json`）。
 本节此前把它写成"下一张可执行卡"，等于把一张已判负的卡留在当前态索引里；这里只更正索引，不改该卡结论。
 四批计划里唯一没有下落的是"城镇抽取速率普查"：`git grep` 在 docs、预注册和结果台账里都找不到它的卡或决定，
-只有本机一个未被任何提交引用的 `src/agent/experiments/results/town_drain_price_path_20260921/`。
-下一张卡要由操作者从 §2 的路线结论里重新选；连续否定之后不自动登记第三张非生产卡。
+只有本机一个未被任何提交引用的 `src/agent/experiments/results/town_drain_price_path_20260921/`——这张新卡不吞并它，
+仍等操作者决定登记还是作废。
 目标仍是最终官方第一名；现有证据没有证明近期自研候选取得可稳定晋级的收益。
 近期线上主力来自开源整包复现，但“历史所有提交都是开源”不准确：自研 h5 `56277621` 曾实际上传，
 见 [上传台账](SUBMISSIONS.md)。上传、局部现金增益和最终竞争优势是不同事实。
@@ -231,6 +237,31 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 
 ## 4. 当前卡与阻塞项
 
+### CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923
+
+**class** `PRODUCTION_CANDIDATE` · **submission_capable** `true` · **distance_to_upload** 一张卡内两门：
+G3 配对晋级门 + G4 发布验证；通过后交操作者上传，本卡不自行上传、不打 tag、不动槽位。
+状态 `PLAN_READY`（唯一一张）。分支 `exp/win/production-volume-construction`（从 `main` = `d866488` 开）。
+预注册 `src/agent/experiments/prereg/production_volume_construction_20260923.json`（含方法族 SEARCH、
+部署形态 FIXED_TAPE、`tape_or_action_artifact` 与 `replay_equivalence`、六个 Problem Map 合同、
+三段互斥 seed 带 1900000-1900767、引擎与局数上限、五条停止条件、产物清单）。
+
+- **它问什么**：出货入口的行为已被证明基本等于它所播那盘磁带（磁带身份+步能把工人动作查到 0.9997，
+  入口的局部修补只改到 0.9998）；而"改既有磁带的时点/数量/顺序"这一整类表面被第 8/20/21/23/28/29/31/33/34/36
+  十张卡量到只剩几十金币。本卡换**表示**：让计划自己决定田块放什么、建筑放哪里、谁去做，
+  而不是在既有磁带的行上做编辑。问题只有一句：这种表示能否产出父包没排进去的产量，并在冻结配对门上
+  值 ≥ +2,000 金币/局。
+- **先证明把手可达，再测效应**：G1 是**零引擎局**的快筛上界（位精确 C++ 快仿，已经 P0 补上可复现构建与
+  录制说明）。上界不到 +2,000 就直接判 `DECIDED_CONSTRUCTION_NO_HEADROOM` 收卡，不建候选、不开配对门。
+  这条顺序是刻意的：本卡的整个前提是一个未量的上界。
+- **仪器诚实**：收入一律按 `tools/market_cash_recorder.py` 的**实际成交**计数，不再用报价量累加
+  （第 20:20Z 那条"最后两天 78,189 件值 412 万"的作废教训）；G2 要求"零差异布局"逐拍复现父包动作流与终局现金，
+  否则说明构造器不是忠实表示；快仿与钉死引擎任何一步不一致 = 工具失败，停卡，不作策略判负。
+- **不重复装配**：本卡不改既有 13 条磁带、不引入 RL/蒸馏/模型导出（第39/40卡已把那条路的前提量过），
+  也不把开源整包复现算作自研成果；若候选派生自第三方父包，归属写清"父包 + 自研构造 + 验证"。
+- **登记**：seed 带已进 `seed_registry.json` 的 `reserved_future_blocks`，未消费；分配前 `band_clean` 为真、
+  登记后复查为假（保护生效）。第36卡留下的 `1650524-1650551` 与第40卡的 `1760112-1760127` 仍封存未读。
+
 **2026-09-22 03:05Z `CARD-CLONE-PLAN-IDENTITY-20260922`（class `FOUNDATION`，lane `learning`，分支 `exp/win/clone-plan-identity`，预注册 `src/agent/experiments/prereg/clone_plan_identity_20260922.json`）判定 `DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE`，产物 `src/agent/experiments/results/clone_plan_identity_20260922/identity_ceiling.json`**：
 - **这张卡问什么**：上一卡（第39卡）的原子克隆把工人动作类型做到 0.299，诊断是"观测里没有教师正在播的那盘磁带"。本卡只回答一个问题——把磁带身份和位置装进观测之后，教师行为到底能不能从公开状态里读出来。
 - **P0 PASS**：加宽后的特征器在 8 个走查局的 5,744 个决策拍上零缺键（每局 718 拍），纯 Python 前向仍是 4,094 参数、p99 0.66 ms、单局 0.289 s；由观测推得的磁带身份与入口实际所播计划在每一拍一致，唯一偏差就是注册的 648 步收尾换带。
@@ -273,9 +304,12 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 **这张卡没有说的**：没到现金资助线**不等于**对胜率无影响（这条正是选择器自己留下的告诫）；也没有给"不存在的库"定过价——要更多产量只剩"生成新延续"，而那条路 CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920 量到 −97,334，需要的是新机制，不是新的一行表。产物：`src/agent/experiments/results/tape_routing_coverage_20260921/coverage.json`、`substitution.json`；仪器 `tools/tape_routing_coverage_probe.py`（4 条契约测试，含"表若不再有盲点就要求重述问题"的守卫）；种子用已登记的 6296-6303，**不开新带、不作未见数据声称**。
 
 
-**没有创建研究卡。** 本次维护文档并进行静态证据综合，未运行新策略实验、读取封存 holdout、切换分支或上传。
-没有 `PLAN_READY` 的原因：待完成组合选择、当前考官冻结、最新包可恢复性与证据登记，
-以及未合入训练资产的协议复核；已有失败不自动授权下一张相邻试验。
+**上述"没有创建研究卡"只属于 2026-09-21 那一轮。** 那一轮做文档维护与静态证据综合，未运行新策略实验、
+未读封存 holdout、未切换分支、未上传；当时不登记 `PLAN_READY` 的原因是组合选择未完成、当前考官未冻结、
+最新包可恢复性与证据登记不足、以及未合入训练资产的协议复核。这些原因中，考官冻结与证据登记仍部分成立
+（在槽最强只到 2026-09-22T15:58Z 的现查值，货架里 16 行指向 gitignored `.research/` 因而 fresh clone 不可执行），
+但"没有可登记的卡"已不再是事实：§4 的 `CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923` 把第一个未量过的
+上界写成了带零局判负门的可执行合同。已有失败不自动授权相邻试验这条规矩不变。
 
 后续可据以下问题选择一张卡，但尚未形成完整假设、划分、预算和验收合同：
 

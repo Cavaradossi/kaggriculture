@@ -1,0 +1,144 @@
+{
+ "kind": "preregistration",
+ "card_id": "CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923",
+ "topic": "production-volume-construction",
+ "branch": "exp/win/production-volume-construction",
+ "lane": "planning",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "distance_to_upload": "one gate: this card's paired engine gate (G3) plus release verification (G4). It does not hand off to another card before an upload decision.",
+ "status": "PLAN_READY",
+ "registered_at_utc": "2026-09-22T16:05:36Z (Beijing 2026-09-23 00:05:36)",
+ "authorisation_note": "Portfolio rule satisfied: the previous two decided cards (39 bc-ppo-atomic-sim, 40 clone-plan-identity) were FOUNDATION, so the next action must be a PRODUCTION_CANDIDATE, STOP_AND_REPORT, or operator synthesis approval. This card is that PRODUCTION_CANDIDATE, opened after the synthesis recorded in docs/RESEARCH.md section 1.",
+
+ "classification_version": 1,
+ "method_family": "SEARCH",
+ "decision_scope": "FULL_POLICY",
+ "deployment_form": "FIXED_TAPE",
+ "base_policy": "shipped entry point: root main.py (main_sha256 118f1ca60b4d1fdd) replaying actions.json (committed-blob sha256 17d503f2fd20d59f), plus its shop-pair routing table",
+ "unique_change": "the plan representation changes from editing when and how much an existing tape row fires, to constructing a whole 719-step action stream whose tile verbs, building placements and plot assignments are chosen by the plan itself",
+ "fallback": "construction-time: any step the builder cannot fill legally falls back to the parent tape row for that step, so the candidate is always a complete 719-row stream. Deployment-time: the shipped entry point and its _online_pass_fallback stay intact and the exported artifact is compared byte-wise against the parent before anything is offered for upload.",
+
+ "method_specification": {
+  "search_space": "one season plan per candidate: per-day plot assignment (which tile gets which crop, where BUILD_COOP / BUILD_PASTURE go), the worker-to-task binding that those placements imply, the fertiliser and seed purchase quantities that fund them, and the sell schedule for the resulting output. Order re-timing alone is explicitly excluded because ten earlier cards already priced that surface.",
+  "mutation_operator": "constructive generation from a layout seed rather than tape editing: place the buildings and plots first, then derive the task order that the layout makes executable, then derive the purchase and sell rows that keep cash non-negative at the moment each order is submitted (the pinned engine silently rejects an unaffordable BUY_LAND and never goes negative).",
+  "evaluator": "stage 0 and 1 use the vendored C++ fastsim rollout (tools/fastsim_search.py) whose step-for-step agreement with the pinned 1.32.7 engine is proven by tools/fastsim_gate.py; stage 3 uses the pinned Python engine only. Realised revenue is counted from actual fills through tools/market_cash_recorder.py, never from quoted sell quantities: quoting a sell is not selling.",
+  "budget": "see the budget block of this file",
+  "acceptance_rule": "a candidate advances only if its paired per-game realised-cash margin over the frozen mechanism control is at least +2000 coins with a positive one-sided 95% bound and at least 11 of 16 seed clusters positive on both examiners, per the registered funding line in docs/EXPERIMENT_HISTORY.md",
+  "deduplication": "each candidate carries the sha256 of its generated 719-row stream; candidates with an identical stream hash are collapsed before any engine spend, and any candidate whose behaviour fingerprint matches a ledger artifact in replay_catalog/submission_artifacts.json is dropped as not-a-challenger",
+  "compiled_output": "src/agent/experiments/results/production_volume_construction_20260923/candidate_streams/ - one action JSON per surviving candidate, plus the builder that produced it and its replay-equivalence proof"
+ },
+
+ "tape_or_action_artifact": "candidate artifact is a 719-row action stream in the same schema as actions.json rows (farmer, hands, market), exported by the builder and validated against the engine's action protocol",
+ "replay_equivalence": "tools/fastsim_gate.py must report final-cash agreement AND step-wise money/market-inventory exactness for every promoted candidate on its recorded reference seeds; a mismatch is a tooling failure that stops the card, not a strategy verdict",
+
+ "question": "In the pinned engine, does there exist a plan that changes tile layout and build order (not merely when existing tape rows fire) whose realised season cash beats the shipped entry point by at least +2000 per game under the registered paired gate?",
+
+ "hypothesis": "The gap between our in-slot packages and the top of the field is production volume that the frozen tape never schedules, not the price or timing of what it does schedule. A representation that can place buildings and assign plots should therefore be the first one able to express the missing volume.",
+
+ "why_not_already_priced": [
+  "cards 8, 20, 21, 23, 28, 29, 31, 33, 34, 36 all measured surfaces reachable by editing existing tapes (timing, quantity, order index, tape choice, executor hand-off) and none produced an effect near the funding line",
+  "cards 14 to 19 measured an offline schedule compiled onto the tape and lost by roughly 97000 coins per cluster on about 96 clusters; that negative covers the schedule-to-tape abstraction, not a representation that decides tile placement itself",
+  "card 42 left a step-checked fast oracle and the finding that no item-level quantity changed under joint editing, which is what makes a layout-level representation the next untested step",
+  "the demand-side arithmetic in docs/RESEARCH.md gives a 150000-200000 coin ceiling for high-value livestock and berry scheduling against our current 90000-170000 band, so headroom is asserted only as an upper bound and is this card's first measurement, not an assumption of profit"
+ ],
+
+ "engine_basis": "kaggle-environments 1.32.7, source sha256 bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e, verified by tools/verify_engine.py before any run",
+
+ "problem_contracts": [
+  "TAPE-01: frozen agent, seed and engine pin in, 719 submitted actions out, with step-exact replay proof and equal terminal cash",
+  "SCHED-01: task graph, path cost, inventory and unit state in, an executable mission sequence out; this card must attach tools/tape_walking_census.py walking and idle counts and may not substitute a census for the effect-size gate",
+  "ECON-01: legal decision-time state and price scenarios in, an invest-or-produce task with intent, reserved resources, dependencies, completion predicate, deadline and fallback out",
+  "MECH-01: engine version plus micro-scenario in, state transitions and capability profile out, field-exact",
+  "OPP-01: public history window in, opponent interval and archetype posteriors out; used only to pick heterogeneous examiners, never to condition the candidate on hidden state",
+  "EVAL-01: frozen candidate, role-separated controls, frozen opponent shelf and splits in, promote / reject / continue / inconclusive out. This card's G3 and G4 are that gate."
+ ],
+
+ "frozen_parent_package": {
+  "path": "main.py plus actions.json at this branch's base commit d866488",
+  "main_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+  "tape_sha256_committed_blob": "17d503f2fd20d59f",
+  "note": "the Windows working copy of actions.json hashes 978925b8f2e1 because of CRLF; every identity claim in this card is stated against committed blob bytes, and any run must say which it compared"
+ },
+
+ "frozen_examiners": {
+  "mechanism_control": "the frozen parent package above, same seed, mirrored seats, for attributing the representation change",
+  "promotion_control": "the strongest package occupying latest-two at the moment G3 runs, re-queried with tools/kaggle_cli.py competitions submissions kaggriculture --csv and recorded with its capture time; as of 2026-09-22T15:58:44Z that is pipe18 56445007 reading 2634.9, and this value must not be reused without a fresh query",
+  "heterogeneous_examiners": "at least two executable packages from outside the parent's behaviour family, drawn only from tracked paths under tests/fixtures (the 16 shelf rows pointing into gitignored .research are unusable in a fresh clone), recorded with their shelf hashes",
+  "regression_controls": "king-buy30-sell25 and tschinkel-router, kept so a new failure mode is distinguishable from a stronger field"
+ },
+
+ "inputs_outputs": {
+  "inputs": "legal decision-time observation only: own farm tiles, positions, private inventories and shed, public market prices and unlocked shops. No future information, no opponent private state, no engine internals.",
+  "outputs": "one 719-row action stream per candidate plus: realised fills and revenue per product, terminal cash for both seats, walking and idle worker counts, and the builder inputs that produced it"
+ },
+
+ "data_splits": {
+  "rule": "three disjoint bands allocated fresh for this card, verified with tools/mission_chain_seed_walk.py before any consumption; seats within one seed are one cluster, never two samples",
+  "construction_screening": {"lo": 1900000, "hi": 1900255, "consumed": false},
+  "confirmation": {"lo": 1900256, "hi": 1900511, "consumed": false, "unread_until_screening_pass": true},
+  "sealed_holdout": {"lo": 1900512, "hi": 1900767, "consumed": false, "sealed": true, "note": "read at most once, only to confirm an accepted candidate; never used to choose anything"},
+  "authority": "src/agent/experiments/prereg/seed_registry.json is the ledger; this card appends its rows there and never resolves a registry conflict by taking one whole file",
+  "registry_row": "added in the same commit as this file; band 1900000-1900015 was probed clean with tools/mission_chain_seed_walk.py at 2026-09-22T16:04Z"
+ },
+
+ "metrics_primary": [
+  "paired per-game realised-cash margin against each frozen examiner, averaged per seed cluster, with one-sided 95% lower bound and count of positive clusters",
+  "per-game win / draw / loss over the same clusters, reported per opponent rather than pooled",
+  "realised unit counts per product versus the parent, so a claimed volume gain is visible as volume and not only as cash"
+ ],
+ "metrics_secondary": [
+  "walking and idle worker-turn share from tools/tape_walking_census.py, to distinguish extra output from extra busyness",
+  "cash minimum within the season and the number of silently rejected orders, since the engine swallows an unaffordable buy instead of failing"
+ ],
+ "not_a_metric": "action agreement with any teacher, tape edit distance, realised-revenue modelled from quoted sell quantities, and any Bradley-Terry reading of the dynamic public leaderboard",
+
+ "budget": {
+  "stage_zero_reference_work": "build the fastsim binaries per tools/fastsim/NOTICE.md and record reference traces for the screening band at about 6 seconds per seed; roughly 10 minutes for the first 64 seeds",
+  "stage_zero_engine_cap": "0 games - the ceiling is measured in fastsim only",
+  "g1_builder_cap": "0 games - builder correctness is proven by contract tests plus tools/fastsim_gate.py step-exactness on recorded traces",
+  "g2_screening_engine_cap": "200 games maximum on the screening band",
+  "g3_confirmation_engine_cap": "320 games maximum, dual seats over 16 fresh confirmation clusters against two examiners",
+  "workers": "2 concurrent engine workers, chosen for a 16 GB machine rather than the 32 hardware threads; any run that cannot prove byte-identical resumption must be split, not restarted",
+  "memory": "no candidate may hold more than 4 complete season states at once",
+  "wall_clock": "3.5 hours per day of engine time, and the card stops rather than extends once any stage cap is spent",
+  "prohibitions": "no online search, no model fitting, no network access, no GPU work, no new dependency in the submission package"
+ },
+
+ "gates": {
+  "G0_instrument_bootstrap": "fastsim binaries built, traces recorded for the screening band and each trace's sha256 checked against tools/fastsim/refs/refs_manifest.json where a row exists; band_clean reported for all three bands; any mismatch stops the card as a tooling failure",
+  "G1_ceiling_before_building": "in fastsim, the constructed-layout family must show a realised-cash advantage over the parent of at least +2000 per game on the screening band with at least 11 of 16 clusters positive. If it does not, the card closes as DECIDED_CONSTRUCTION_NO_HEADROOM with zero engine spend. This gate exists because the whole premise is an unmeasured ceiling.",
+  "G2_builder_equivalence": "the builder run with a zero-difference layout must emit a stream that reproduces the parent's terminal cash and action stream exactly on every recorded screening seed; a non-zero difference proves the builder is not a faithful representation",
+  "G3_paired_promotion_gate": "frozen pinned engine, 16 fresh confirmation clusters, mirrored seats, both examiners, the registered +2000 and 11-of-16 rule, zero crashes and zero illegal actions, plus a measured worst-turn cost inside the online budget",
+  "G4_release_verification": "docs/SUBMIT_CHECKLIST.md set, tools/submission_guard.py with the canonical package hash and a fixed-probe behaviour fingerprint, confirmation that the candidate is neither an exact artifact nor behaviour-equivalent to any ledger row, package audit, and a recorded statement of which latest-two slot would be displaced and how it stays recoverable"
+ },
+
+ "stop_conditions": [
+  "G1 shows no headroom at the registered magnitude - close the representation, not the tuning knobs",
+  "any fastsim-to-engine disagreement on a promoted candidate - tooling failure, stop and report, no verdict about strategy",
+  "the confirmation panel yields no losses for every candidate against every examiner - record SATURATED_NO_RESOLUTION and do not rank or promote from it",
+  "any stage budget spent - report the partial result with its limits rather than moving the line",
+  "the only way to make a number work is to change what is being counted - stop instead"
+ ],
+
+ "deliverables": [
+  "this preregistration and its seed-registry rows",
+  "a builder module with contract tests that fail closed if the layout representation loses expressiveness or the fallback stops being a no-op",
+  "src/agent/experiments/results/production_volume_construction_20260923/ holding the ceiling measurement, per-cluster paired rows, the census counts, and decision.json",
+  "a RESEARCH.md decision entry naming what this card does and does not refute",
+  "only if G3 passes: a candidate package with canonical hash, behaviour fingerprint, replay-equivalence proof and a submission-guard record handed to the operator - no upload by this card itself"
+ ],
+
+ "non_goals": [
+  "no reinforcement learning, distillation or model export in this card; that route's budget and interfaces are priced by cards 39 and 40 and are not reopened here",
+  "no re-timing, re-quantitying or re-routing of the existing 13 tapes",
+  "no claim that a reproduced open-source package is a self-research result; if a surviving candidate derives from a third-party parent, attribution stays package-plus-construction-plus-verification",
+  "no online action of any kind, including submissions and tags, which belong to the operator"
+ ],
+
+ "attribution_rule": "candidate policy content derived from a third-party parent is credited to its author; this repository's contribution is the layout-expressing construction, the paired verification of it, and the recorded ceiling - stated per artefact in the results directory",
+
+ "decision": null,
+ "decision_ref": null,
+ "preregistration_amendments": []
+}
