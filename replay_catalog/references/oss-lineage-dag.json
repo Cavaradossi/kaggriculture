@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "kind": "oss_lineage_dag",
-  "captured_at": "2026-09-22T13:53:02.029203+00:00",
+  "captured_at": "2026-09-22T15:13:04.801863+00:00",
   "source": "oss-lineage-dag.json prior content | python tools/build_oss_lineage_dag.py --insight replay_catalog/references/insight-oss-2026-09-21.json",
   "engine_pin": "kaggle-environments==1.32.7",
   "note": "Provenance graph, not a ranking and not a promotion gate. Payload nodes are third-party reproductions: they are reference material and examiners, never self-research results or upload candidates. behaviorally_same_as and outcome_same_as edges come from executed play in the pinned engine, so they survive repackaging that changes file hashes.",
@@ -497,7 +497,7 @@
     {
       "id": "upload:56401279",
       "kind": "kaggle_upload_package",
-      "captured_at": "2026-09-22T13:53:02.023521+00:00",
+      "captured_at": "2026-09-22T15:13:04.796411+00:00",
       "submission_id": "56401279",
       "declared_source": "ahmedberatozer/kaggriculture-v53-opening-signature",
       "archive_path": "dist/oss-v53-opening-signature-20260921.tar.gz",
@@ -515,7 +515,7 @@
     {
       "id": "upload:56383801",
       "kind": "kaggle_upload_package",
-      "captured_at": "2026-09-22T13:53:02.028719+00:00",
+      "captured_at": "2026-09-22T15:13:04.801392+00:00",
       "submission_id": "56383801",
       "declared_source": "ahmedberatozer/kaggriculture-v50-early-yarn-commit",
       "archive_path": "dist/oss-v50-early-yarn-20260920.tar.gz",
@@ -2249,6 +2249,564 @@
       "not": [
         "not a self-developed artifact",
         "public convergence is not established by this manifest"
+      ]
+    },
+    {
+      "id": "source:ghazarosghazaros/kaggriculture-k0013-v46-advance6",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:26:23.771130+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull ghazarosghazaros/kaggriculture-k0013-v46-advance6 -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\ghazarosghazaros__kaggriculture-k0013-v46-advance6\\capture-4uq3as34 -m",
+      "source_url": "https://www.kaggle.com/code/ghazarosghazaros/kaggriculture-k0013-v46-advance6",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "3d4b78ff70b530b0d50527598cc21ec574d36888156a053856a25b66b16389f9",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:evgendvorkin/kaggriculture",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:26:46.675965+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull evgendvorkin/kaggriculture -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\evgendvorkin__kaggriculture\\capture-cihb9taq -m",
+      "source_url": "https://www.kaggle.com/code/evgendvorkin/kaggriculture",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "14dfbaf38210853cfba9ceb8360cfbfb25ee0a2e793946b2db7ed8c6b2581eea",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:ahmedberatozer/kaggriculture-v57-funding-order-invariant",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:26:51.074855+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull ahmedberatozer/kaggriculture-v57-funding-order-invariant -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\ahmedberatozer__kaggriculture-v57-funding-order-invariant\\capture-pjlc2ex9 -m",
+      "source_url": "https://www.kaggle.com/code/ahmedberatozer/kaggriculture-v57-funding-order-invariant",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "60dedb3792a8bd632d76c05acd32d7eb9b318cb5d4fd546e53606f0baf2d06bb",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:flexonafft/kaggriculture-multi-route-farming-agent",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:26:57.740238+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull flexonafft/kaggriculture-multi-route-farming-agent -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\flexonafft__kaggriculture-multi-route-farming-agent\\capture-4q9f29ek -m",
+      "source_url": "https://www.kaggle.com/code/flexonafft/kaggriculture-multi-route-farming-agent",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "b9f001c14726d36b5f52b0466b7c6cce2ade77229f9fc6c6ea58c40a9664798a",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:harveyel/kaggriculture-v15-market-stack",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:27:14.041179+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull harveyel/kaggriculture-v15-market-stack -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\harveyel__kaggriculture-v15-market-stack\\capture-s4wvwz15 -m",
+      "source_url": "https://www.kaggle.com/code/harveyel/kaggriculture-v15-market-stack",
+      "status": "pulled",
+      "main_sha256": "d6565929be5283a5decf00c986359542ee1c106d7819815f8c69ccab35e363dd",
+      "notebook_sha256": "b0dd64da0136b734dcfd6f4a72700ef2fd70ffeba113b790c756a4ca790fa4ec",
+      "extract_path": ".research/open_source/extracted_agents_20260922_new/harveyel__kaggriculture-v15-market-stack/capture-gliwzyu4/main.py",
+      "identity_probe": {
+        "status": "DONE",
+        "seed": 0,
+        "digest": "9adc08a1bd496c3783cbba951c1bf099a3c1925878244bb9f1d7378e0d9f64a5",
+        "steps": 720,
+        "reward": 204421.0
+      },
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:prvsiyan/kaggriculture-frontier-the-soil-remembers-rain",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:27:28.609980+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull prvsiyan/kaggriculture-frontier-the-soil-remembers-rain -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\prvsiyan__kaggriculture-frontier-the-soil-remembers-rain\\capture-_sylqb3a -m",
+      "source_url": "https://www.kaggle.com/code/prvsiyan/kaggriculture-frontier-the-soil-remembers-rain",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "b5c336a546e3aa3121a0929f79d7792b6e45a58c46dc6f1009e66f0252bb75d3",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:prvsiyan/kaggriculture-frontier-the-moon-counts-melons",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:27:35.741707+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull prvsiyan/kaggriculture-frontier-the-moon-counts-melons -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\prvsiyan__kaggriculture-frontier-the-moon-counts-melons\\capture-fbuuxwx1 -m",
+      "source_url": "https://www.kaggle.com/code/prvsiyan/kaggriculture-frontier-the-moon-counts-melons",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "512cbf6d24653fcac29710286c0fdb0431d3dd5650a0784b8e01de3475b4d15f",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:27:43.245880+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull anhadmahajan06/kaggriculture-autonomous-ai-farming-agent -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\anhadmahajan06__kaggriculture-autonomous-ai-farming-agent\\capture-dcglr_xg -m",
+      "source_url": "https://www.kaggle.com/code/anhadmahajan06/kaggriculture-autonomous-ai-farming-agent",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "25db1f5cd7d142f8300520f2115ed1ac86a96bbed41bf0374fcbb7254ff24b2c",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:27:53.668869+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800 -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\dmitriigluzdov__kaggriculture-7-turn-rescue-historical-lb-2800\\capture-n98ftx1_ -m",
+      "source_url": "https://www.kaggle.com/code/dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800",
+      "status": "pulled",
+      "main_sha256": "4889137f1adf1f9266b2ad5a6ac6700c40e9be6dfe3654e39db375fb55b71341",
+      "notebook_sha256": "1c91f65a90b76310bff893a5201ccbdf145bb9028e2c9539d06c84f768a3946b",
+      "extract_path": ".research/open_source/extracted_agents_20260922_new/dmitriigluzdov__kaggriculture-7-turn-rescue-historical-lb-2800/capture-r9nzliwb/main.py",
+      "identity_probe": {
+        "status": "DONE",
+        "seed": 0,
+        "digest": "66ba4b3c24e413a9f1c2eb12d142e980c6d62ef939021b331ff9894a49e893ce",
+        "steps": 720,
+        "reward": 204489.0
+      },
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:leoprovorov/god-s-mode-hacked-stores",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:28:05.044436+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull leoprovorov/god-s-mode-hacked-stores -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\leoprovorov__god-s-mode-hacked-stores\\capture-rgrnigyq -m",
+      "source_url": "https://www.kaggle.com/code/leoprovorov/god-s-mode-hacked-stores",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "4d773b07e2440f41731112e87d235b6950355378ca3044f49af5cdb1b8f2534f",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:haodou092/kaggriculture-harvest-ledger",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:28:27.664963+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull haodou092/kaggriculture-harvest-ledger -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\haodou092__kaggriculture-harvest-ledger\\capture-bg_e32d9 -m",
+      "source_url": "https://www.kaggle.com/code/haodou092/kaggriculture-harvest-ledger",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "dd207db167e7dafeb9e2b301e594c3fcaad527ab19eb5d9df7a76372c7f5f01f",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:leoprovorov/kaggricult-man-reverse-engineering",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:28:46.846825+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull leoprovorov/kaggricult-man-reverse-engineering -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\leoprovorov__kaggricult-man-reverse-engineering\\capture-b84q0btr -m",
+      "source_url": "https://www.kaggle.com/code/leoprovorov/kaggricult-man-reverse-engineering",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "2b66ee7dd962e2914a4cc782218173a77b3c9b33cf7009cbb95a7c11905dc720",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:avndope/measure-first",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:28:53.612935+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull avndope/measure-first -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\avndope__measure-first\\capture-nuxa2uqo -m",
+      "source_url": "https://www.kaggle.com/code/avndope/measure-first",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "47bd1dec3ec393a5b5d3ae6e28720e0a7f2fa0afa074ee825a0774b7ffb9aa36",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:prvsiyan/kaggriculture-hybrid-state-ledger-20260922",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:29:08.160445+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull prvsiyan/kaggriculture-hybrid-state-ledger-20260922 -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\prvsiyan__kaggriculture-hybrid-state-ledger-20260922\\capture-zc8vlzer -m",
+      "source_url": "https://www.kaggle.com/code/prvsiyan/kaggriculture-hybrid-state-ledger-20260922",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "b6ffd060db63fe4f65bd37106cd8fb604a2cd93baad4b2a03c2fd014d6974ed3",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:dmitriigluzdov/kaggriculture-more-wheat-smarter-sales",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:29:16.714059+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull dmitriigluzdov/kaggriculture-more-wheat-smarter-sales -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\dmitriigluzdov__kaggriculture-more-wheat-smarter-sales\\capture-8my647jz -m",
+      "source_url": "https://www.kaggle.com/code/dmitriigluzdov/kaggriculture-more-wheat-smarter-sales",
+      "status": "pulled",
+      "main_sha256": "0565e742904024379315cfc4d3228616a214c7939d0c7804f494bc4e3d4700c7",
+      "notebook_sha256": "c569516274b2e2ff0146f65e5a2f923342a5444d8d34f2e4323cea7164d2187d",
+      "extract_path": ".research/open_source/extracted_agents_20260922_new/dmitriigluzdov__kaggriculture-more-wheat-smarter-sales/capture-qtmh6rt5/main.py",
+      "identity_probe": {
+        "status": "DONE",
+        "seed": 0,
+        "digest": "06341c13a3d021badf359a1451c6d95b801cf753875f31f4bf571f8e7d92c979",
+        "steps": 720,
+        "reward": 204489.0
+      },
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:degnonguidi/best-agent-ranking",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:29:30.543094+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull degnonguidi/best-agent-ranking -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\degnonguidi__best-agent-ranking\\capture-gm3166j7 -m",
+      "source_url": "https://www.kaggle.com/code/degnonguidi/best-agent-ranking",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "a47bbedfb121a1970e130a8b8165de625d90521b7d26bec56c98c1b1250684d2",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:haideptry/the-2965-master-hybrid-engine",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:29:35.602554+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull haideptry/the-2965-master-hybrid-engine -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\haideptry__the-2965-master-hybrid-engine\\capture-6ywfxtry -m",
+      "source_url": "https://www.kaggle.com/code/haideptry/the-2965-master-hybrid-engine",
+      "status": "pulled",
+      "main_sha256": "f49823c156a6505f20da5a12a53bbb818e6ef33beda62d12dec2432bb3d79c2e",
+      "notebook_sha256": "b16b434c350280065562bdb906ecd3b523088efe0a3bc81bf1afb086617c894e",
+      "extract_path": ".research/open_source/extracted_agents_20260922_new/haideptry__the-2965-master-hybrid-engine/capture-015opqdm/main.py",
+      "identity_probe": {
+        "status": "DONE",
+        "seed": 0,
+        "digest": "73eb7fde31f95521561afc1273e72b58d0cba540d68d81dac9689876ca444609",
+        "steps": 720,
+        "reward": 204414.0
+      },
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:shiiin9/your-market-list-is-an-order-book",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:29:51.961990+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull shiiin9/your-market-list-is-an-order-book -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\shiiin9__your-market-list-is-an-order-book\\capture-d54wcu9v -m",
+      "source_url": "https://www.kaggle.com/code/shiiin9/your-market-list-is-an-order-book",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "bcd3503d92b1685b8bbf0ea04f4430334693cde716aaf151b92b1d6dc1f3a468",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:nihilisticneuralnet/kaggriculture-clone-race-horizon",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:30:07.327134+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull nihilisticneuralnet/kaggriculture-clone-race-horizon -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\nihilisticneuralnet__kaggriculture-clone-race-horizon\\capture-p_f5ncb2 -m",
+      "source_url": "https://www.kaggle.com/code/nihilisticneuralnet/kaggriculture-clone-race-horizon",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "4debc7c2a4ac6400bb4489744ac3c70c55cd4d137ee3cd376d63e708942b6f23",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:leoprovorov/a-song-of-ice-and-fire-fixed-flexible",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:30:12.741315+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull leoprovorov/a-song-of-ice-and-fire-fixed-flexible -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\leoprovorov__a-song-of-ice-and-fire-fixed-flexible\\capture-6a_ry35q -m",
+      "source_url": "https://www.kaggle.com/code/leoprovorov/a-song-of-ice-and-fire-fixed-flexible",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "e7c20e5ef9c64da5fb20d81e92f0040a5c008ec597aa66ffaf85d1898fcffc94",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:shivam2212/high-speed-compressed-replay-retrival",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:30:21.354624+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull shivam2212/high-speed-compressed-replay-retrival -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\shivam2212__high-speed-compressed-replay-retrival\\capture-fi1y7qs5 -m",
+      "source_url": "https://www.kaggle.com/code/shivam2212/high-speed-compressed-replay-retrival",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "b52f9b5271ddc2ee1589fa200dde30050a3c4b4ebd23f9cfdf342f2031c0188a",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:hakdevelopment/kaggriculture-2887-score-fieldcraft-agent",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:30:29.339296+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull hakdevelopment/kaggriculture-2887-score-fieldcraft-agent -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\hakdevelopment__kaggriculture-2887-score-fieldcraft-agent\\capture-xxcum7_u -m",
+      "source_url": "https://www.kaggle.com/code/hakdevelopment/kaggriculture-2887-score-fieldcraft-agent",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "7d9eb4931cec6f608700f5c188e46800814ac1ae8324f25e63cf2954f533579f",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:busyaprime/v54-fork-wins-72-5-head-to-head-against-v54",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:30:50.147656+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull busyaprime/v54-fork-wins-72-5-head-to-head-against-v54 -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\busyaprime__v54-fork-wins-72-5-head-to-head-against-v54\\capture-0e33p1yg -m",
+      "source_url": "https://www.kaggle.com/code/busyaprime/v54-fork-wins-72-5-head-to-head-against-v54",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "393fedaf711400d1f508c4d54173a95e6cc6184edd10a74f4637d0604db24395",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:xuanzhang001/kaggriculture-auto-top1",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:30:53.495152+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull xuanzhang001/kaggriculture-auto-top1 -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\xuanzhang001__kaggriculture-auto-top1\\capture-s9tphyg6 -m",
+      "source_url": "https://www.kaggle.com/code/xuanzhang001/kaggriculture-auto-top1",
+      "status": "pulled",
+      "main_sha256": "10f58185b916392ca39697c83f67f455df81a74dfb6eb1aacd60fd81d50c9970",
+      "notebook_sha256": "418fd9b9d9352c42e974c825824f71f12b9c051794f6a27e14afbea45a9ca9f6",
+      "extract_path": ".research/open_source/extracted_agents_20260922_new/xuanzhang001__kaggriculture-auto-top1/capture-ak3tktuo/main.py",
+      "identity_probe": {
+        "status": "DONE",
+        "seed": 0,
+        "digest": "597fd6fa78a154669a4a2429c744b2e42da0110eb2cd31117e505bfa8280217c",
+        "steps": 720,
+        "reward": 204426.0
+      },
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:ahmedberatozer/kaggriculture-v56-smarter-seeds-and-fertilizer",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:31:04.628343+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull ahmedberatozer/kaggriculture-v56-smarter-seeds-and-fertilizer -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\ahmedberatozer__kaggriculture-v56-smarter-seeds-and-fertilizer\\capture-uqtjzxhy -m",
+      "source_url": "https://www.kaggle.com/code/ahmedberatozer/kaggriculture-v56-smarter-seeds-and-fertilizer",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "de231713ca88ebb780560c01425344bca978f931df34b7ecf0e92a78b5aa9cce",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:ahmedberatozer/kaggriculture-v55-one-turn-market-race-edge",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:31:45.249772+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull ahmedberatozer/kaggriculture-v55-one-turn-market-race-edge -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\ahmedberatozer__kaggriculture-v55-one-turn-market-race-edge\\capture-xwzu3pgp -m",
+      "source_url": "https://www.kaggle.com/code/ahmedberatozer/kaggriculture-v55-one-turn-market-race-edge",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "6c526c9f6a37fb77f7158271be6a5a38c2666d010d161f355c1ba09ee44630cc",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:ahmedberatozer/kaggriculture-v54-productive-wheat-and-patient",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:31:53.084505+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull ahmedberatozer/kaggriculture-v54-productive-wheat-and-patient -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\ahmedberatozer__kaggriculture-v54-productive-wheat-and-patient\\capture-89puw7ni -m",
+      "source_url": "https://www.kaggle.com/code/ahmedberatozer/kaggriculture-v54-productive-wheat-and-patient",
+      "status": "pull_error",
+      "main_sha256": null,
+      "notebook_sha256": null,
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:aurax7/kaggriculture-shop-router-reactive-v7",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:33:01.567861+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull aurax7/kaggriculture-shop-router-reactive-v7 -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\aurax7__kaggriculture-shop-router-reactive-v7\\capture-s1uowh9p -m",
+      "source_url": "https://www.kaggle.com/code/aurax7/kaggriculture-shop-router-reactive-v7",
+      "status": "pulled",
+      "main_sha256": "527c0bee7877ec2a310b0c9140c3e87e1e4eefbaee4a9aae67bd4fb96f4eb970",
+      "notebook_sha256": "a1b9fef2e5b768df66e77d88e4d93aa5a4f269bb9ef8e58a6002189eef6bdadc",
+      "extract_path": ".research/open_source/extracted_agents_20260922_new/aurax7__kaggriculture-shop-router-reactive-v7/capture-0a1e6yrf/main.py",
+      "identity_probe": {
+        "status": "DONE",
+        "seed": 0,
+        "digest": "99e8d5886b398fa0d104c34187afce9d8a646623685e8d3a0f7d29c52b3e60f5",
+        "steps": 720,
+        "reward": 203720.0
+      },
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ]
+    },
+    {
+      "id": "source:nathanjacob/kaggriculture-pipe19",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-22T14:33:22.266487+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull nathanjacob/kaggriculture-pipe19 -p D:\\project\\kaggriculture\\.research\\open_source\\pulls_20260922_new\\nathanjacob__kaggriculture-pipe19\\capture-a_exa_p_ -m",
+      "source_url": "https://www.kaggle.com/code/nathanjacob/kaggriculture-pipe19",
+      "status": "pull_error",
+      "main_sha256": null,
+      "notebook_sha256": null,
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
       ]
     }
   ],
@@ -4494,13 +5052,15 @@
     }
   ],
   "last_rebuild": {
-    "at": "2026-09-22T13:53:02.029781+00:00",
+    "at": "2026-09-22T15:13:04.803337+00:00",
     "from": "replay_catalog/references/insight-oss-2026-09-21.json",
     "refresh": "replay_catalog/references/oss-refresh-2026-09-22.json",
+    "capture": "replay_catalog/references/oss-captures-2026-09-22-new.json",
     "added": "static captures of 2026-09-21, refresh-manifest source/upload nodes, the _R108_DATA shared-payload group and the in-slot upload packages",
     "still": "a provenance graph, not a ranking or a promotion gate"
   },
   "refresh_manifests": [
+    "replay_catalog/references/oss-captures-2026-09-22-new.json",
     "replay_catalog/references/oss-refresh-2026-09-22.json"
   ]
 }
