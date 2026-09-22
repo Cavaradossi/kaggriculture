@@ -164,11 +164,12 @@
    "screening_refs_recorded": "32 traces for seeds 1900000-1900031 appended to tools/fastsim/refs/refs_manifest.json with sha256",
    "band_clean_before_allocation": true,
    "band_protected_after_registration": true,
-   "identity_leg": "zero-edit candidate through tools/fastsim_gate.py on 1900000 and 1900001: sim_final equals engine_final exactly (85632/71651 and 108421/99554), DONE DONE, stepwise_ok true",
-   "evidence": "src/agent/experiments/results/production_volume_construction_20260923/g0_instrument_identity.json",
-   "evidence_sha256_16": "efe0c2f06d03c7ac",
+   "identity_leg": "zero-edit candidate through tools/fastsim_gate.py --work-dir on 1900000, 1900001, 1900002: sim_final equals engine_final exactly (85632/71651, 108421/99554, 70004/61685), all DONE DONE, stepwise_ok true; re-running 1900000/1900001 reproduced the same finals, so the band is deterministic",
+   "evidence": "src/agent/experiments/results/production_volume_construction_20260923/g0_identity_zero_edit.json",
+   "evidence_sha256_16": "8423ea437097fd00",
    "engine_games_spent": 0,
-   "note": "instrument identity only; no strategy arm measured, no candidate built"
+   "note": "instrument identity only; no strategy arm measured, no candidate built",
+   "defect_fixed_in_place": "tools/fastsim_gate.py wrote scratch and its g0 row into card fastsim_rollout_search_20260921's directory because WORK was hardcoded; it now takes --work-dir with that directory kept as the default, guarded by two contract tests"
   },
   "g1_constructor_policy": "not started"
  }

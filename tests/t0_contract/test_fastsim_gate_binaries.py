@@ -86,3 +86,22 @@ def test_help_does_not_require_the_bootstrap_inputs():
                           capture_output=True, text=True, env=env)
     assert done.returncode == 0, done.stdout + done.stderr
     assert "--cand" in done.stdout
+
+
+def test_work_directory_is_created_and_absolute(tmp_path):
+    target = tmp_path / "nested" / "not-yet-made"
+    resolved = gate.prepare_work_dir(str(target))
+    assert os.path.isabs(resolved)
+    assert os.path.isdir(resolved)
+    assert resolved == os.path.abspath(str(target))
+
+
+def test_gate_resolves_its_scratch_through_one_argument():
+    """Every scratch and evidence path must come from --work-dir, not a sibling card's constant."""
+    source = open(gate.__file__, encoding="utf-8").read()
+    occurrences = [line for line in source.splitlines() if "fs.WORK" in line]
+    assert len(occurrences) == 1 and "default=fs.WORK" in occurrences[0], occurrences
+    body = source.split("def main(")[1]
+    assert "os.path.join(fs.WORK" not in body, \
+        "scratch and evidence paths must use the resolved work directory"
+    assert body.count("os.path.join(work, ") == 3

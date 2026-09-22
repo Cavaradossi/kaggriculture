@@ -94,6 +94,17 @@ def replay_on_engine(stream0, stream1, seed):
     return money, inv, statuses
 
 
+def prepare_work_dir(path):
+    """Where scratch traces and the g0 row go. Each card must file its own evidence.
+
+    The default is the directory of the card that built this gate. Reusing the gate from another
+    card without an override silently wrote that card's evidence into the first card's directory.
+    """
+    resolved = os.path.abspath(path)
+    os.makedirs(resolved, exist_ok=True)
+    return resolved
+
+
 def missing_inputs(seeds):
     """What this gate needs but a fresh clone does not carry, each with its own remedy.
 
@@ -128,14 +139,17 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cand", required=True, help="candidate_*_edits.json")
     parser.add_argument("--seeds", type=int, nargs="+", required=True)
+    parser.add_argument("--work-dir", default=fs.WORK,
+                        help="scratch and g0 evidence directory; defaults to the card that owns this gate")
     args = parser.parse_args()
     # After parsing (so --help still works), before any engine work is paid for.
     require_inputs(args.seeds)
+    work = prepare_work_dir(args.work_dir)
     edits = json.load(open(args.cand, encoding="utf-8"))["edits"]
     results = []
     for seed in args.seeds:
         base = fs.load_trace(os.path.join(fs.REFS, "ref_%d.txt" % seed))
-        cand_path = os.path.join(fs.WORK, "g0_cand_%d.txt" % seed)
+        cand_path = os.path.join(work, "g0_cand_%d.txt" % seed)
         fs.write_candidate(base, edits, cand_path)
         lst = cand_path + ".list"
         with open(lst, "w", encoding="utf-8", newline="\n") as handle:
@@ -155,7 +169,7 @@ def main():
         # recompute the fastsim trajectory by a second rollout with truth off: we
         # only have finals from rollout; step-wise agreement is checked by
         # validate.exe over the candidate written WITH its own truth below.
-        cand_with_truth = os.path.join(fs.WORK, "g0_full_%d.txt" % seed)
+        cand_with_truth = os.path.join(work, "g0_full_%d.txt" % seed)
         fs.write_candidate(base, edits, cand_with_truth)
         # patch TRUTH with the real engine trajectory so validate.exe checks step-wise
         text = open(cand_with_truth, encoding="utf-8").read().splitlines()
@@ -174,7 +188,7 @@ def main():
                "validate_out": val.stdout.strip()[:160]}
         results.append(row)
         print(json.dumps(row), flush=True)
-    out = os.path.join(fs.WORK, "g0_%s.json" % os.path.basename(args.cand).replace(".json", ""))
+    out = os.path.join(work, "g0_%s.json" % os.path.basename(args.cand).replace(".json", ""))
     json.dump({"edits": edits, "results": results,
                "all_final_agree": all(r["final_agree"] for r in results),
                "all_stepwise_ok": all(r["stepwise_ok"] for r in results)},
