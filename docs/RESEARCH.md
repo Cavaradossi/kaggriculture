@@ -1,6 +1,6 @@
 # Kaggriculture Research Portfolio
 
-> Owner：当前研究状态与组合决策的唯一索引。更新于 2026-09-22。
+> Owner：当前研究状态与组合决策的唯一索引。更新于 2026-09-23。
 > 完整旧卡按路线保存在 [EXPERIMENT_HISTORY](EXPERIMENT_HISTORY.md)；旧状态不构成当前授权。
 
 ## 1. 当前状态
@@ -24,20 +24,30 @@
 | 对象 | 已核实状态 | 真源 / 限制 |
 |---|---|---|
 | Git production | 根 `main.py` 仍是 shop-router-0909；默认包依赖 `actions.json`、Apache `LICENSE.txt` | `src/agent/params/strategy.json` 只控制 legacy；线上 V53 不等于根入口已更新 |
-| latest-two | pipe18 `56445007` 读 2647.4、farmer-wheat `56445003` 读 2390.7，均 COMPLETE；捕获 `2026-09-22T15:13:51Z` | 在槽分仍在漂（同一天的 12:40Z 读作 2662.0 / 2409.6），所以这是瞬时观测不是收敛值；已出槽的 V53 2306.6、V50 2292.2 不再变动 |
+| latest-two | `56480046` oss-v15-market-stack 读 2311.8（09-23 02:30Z 上传）、`56470272` sub-v7m1-onto-pipe18 读 2282.1（09-22 17:11Z）；pipe18 与 farmer-wheat 已出槽，读数停在 2533.1 / 2369.0 | 捕获 `2026-09-23T13:16Z`。**在槽两包都比出槽的 pipe18 低约 220–250 分**，而本表 09-22 版写的"在槽两包＝pipe18+farmer-wheat"已被今天这次上传取代 |
 | incumbent | registry `current_incumbent_artifact_id` 仍为 `null`；`anchor_submission_ids` 本轮已改指当前在槽两包 | 政策未变：没有命名 incumbent ⇒ `submission_guard` 拒绝一切 restore；anchor 是观测，不是上传指令。56426854/56426863 两包无处登记已记在 `unregistered_uploads` |
 | V53 恢复与登记 | 本机 `dist/oss-v53-opening-signature-20260921.tar.gz` 实存；canonical v3 `690e61d5...c3f5f`；registry 行与 `sub/2026-09-20-oss-v53-opening-signature-56401279` 现在都在 | 只缺"能从 fresh clone 独立重建"的冻结源码。本节此前写"尚缺 registry 行、submission tag"，`git tag -l` 与 registry 现查（2026-09-22）都推翻它 |
 | 代码/载荷血缘 | V53 正确来源 `ahmedberatozer/kaggriculture-v53-opening-signature`，kernel `135112273`；新抓取解码源码与本地及上传包内 `main.py` 相同 | 捕获 `2026-09-21T09:59:56+08:00`，SHA `20fe549d...e0a9d0e`；详见 §2.3 OSS 清单。旧索引的 `no_agent_extracted` 已过时 |
 | main 与分支 | 第23–28、32、36–38卡的证据都已在 `origin/main`；只有第39卡（`8a3b544`）和第40卡（`a6989f5`→`f9c1f76` 及其两条更正提交）未合 | 逐支 `git merge-base --is-ancestor <sha> origin/main` 核过（2026-09-22）；本节此前写"main 已有至第22卡、第23–28卡在独立分支"不成立。下表仍只索引分支证据，不把未合入工具写成 main 能力 |
 
-**线上观察**：`captured_at=2026-09-22T15:13:51.355257+00:00`，`kind=kaggle_cli_submission_list`；
-调用 `tools.kaggle_cli.run_kaggle("competitions", "submissions", "kaggriculture", "--csv")`，
-底层命令 `kaggle competitions submissions kaggriculture --csv`。当前在槽两包分别上传于
-`2026-09-21T22:54:56.927000+00:00`（pipe18 `56445007`）与 `2026-09-21T22:54:28.387000+00:00`
-（farmer-wheat `56445003`）；额度同一分钟现查为 `numTotal=64`、`numAllowedNow=5`
-（`competitions submission-limits kaggriculture --json`）。
+**线上观察（2026-09-23T13:13Z / 13:16Z 现查，取代 09-22T15:13Z 那段；旧段保留在下面只做对照）**：
+调用 `tools.kaggle_cli.run_kaggle("competitions", "submissions", "kaggriculture", "--csv")` 与
+`("competitions", "submission-limits", "kaggriculture", "--json")`，底层命令
+`kaggle competitions submissions kaggriculture --csv`、`kaggle competitions leaderboard kaggriculture --download`。
+在槽两包见上表；额度 `numToday=1`、`numTotal=66`、`numAllowedNow=4`。全榜 9,903 行
+（同一天 05:42Z 为 9,882 行），我们 rank 1046 / 2311.8，第一名 `DSM` 3159.9，前五十门槛 2798.7，
+rank500 = 2522.0。按今天的榜，出槽冻住的 pipe18 读数 2533.1 落在 rank≈470。
+完整快照相位：`replay_catalog/references/leaderboard-2026-09-23T1313Z.json`（含 27 个未变动包的逐项漂移）。
 此处只记录身份和状态，不据列表推导 W/D/L 或收敛。下一次在线动作前必须重新查询——距截止不足 14 天，
 有效窗口已是 1 天（`REPLAY_GOVERNANCE.md`）。
+
+**榜分读数本身有多粗（零引擎局，两个已捕获快照相减，2026-09-23T13:13Z）**：05:42Z 的前五十名里有 27 队
+在这 7.5 小时内没有新上传，也就是包一个字节都没动，公开读数仍平均偏 20.1 分、标准差 22.4、区间 −51.8…+46.5；
+我们自己是其中一个（2323.2 → 2311.8）。同一区间里发生过的最大两次变动（−807.6、−711.5）都出在**期间上传过新包**
+的队上，所以那不是噪声而是换包代价。⇒ 一条钉给后续所有读数的口径：**一件冻结包的一次公开榜读数精度约 ±25 分**，
+小于这个宽度的榜分差不算证据，也不得用来轮换；而第一名与我们差 848 分，是这一宽度的 34 倍，
+所以榜顶的领先不是读数噪声，是真的做得比我们好。pipe18 从 09-22 15:13Z 的 2647.4 到今天冻在 2533.1，
+这 −114 分发生在它仍在槽内打的那段时间里，不能读成"出槽后被重新估计"。
 本轮仅审计 V53 的近期有限样本（§2.3），没有发布 V50/V53 的全量公开胜率或收敛结论。
 最新 CLI 行与时间来源保存在 [自身证据](../replay_catalog/references/insight-own-replays-2026-09-21.json)；observer 累计缓存计数不是完整 submission 统计。
 
@@ -54,6 +64,45 @@
 该计数随并行会话浮动，不作为任何判据。
 `v46-mix-diff` 仍是无提交 HEAD 且大量暂存新增。以上均未触碰，不自动清理、不切换，也不当作 main 已合入能力。
 历史迁移清单保留原文哈希，不重写旧决定。
+
+**2026-09-23T13:22Z 组合选择：为什么这里仍然没有 `PLAN_READY`，以及什么会改变它**。
+最近的三张卡（`exp/win/sold-unit-dominance-census`、`exp/win/top-tier-public-recruitment`、
+`exp/win/oss-component-integration-onto-ladder-base`）与建造卡连起来，把"我们还能改哪一层"逐层量完了：
+
+| 决策面 | 已量到的边界 | 判定 |
+|---|---|---|
+| 换带 / 路由 / 收尾选择 | 出货库内 13 条延续逐格替换，最好 +212/−161（视为打平） | 第20/21/28卡与售罄单位普查：低于 +2,000 现金资助线 |
+| 卖时点与价格 | 报价=可见库存代入曲线（9/9 精确），但预测无增益；收尾前移实测判负 | 第37卡与市场线：净机制量为负 |
+| 买地与扩地 | 步 151 已是父包的最早可成交瞬间；日 11–18 买到手 −13,251；删自家买单 −17,512 | 第42卡：多买为负 |
+| 产量与田块布局（含劳力） | 快仿联合筛 13,328 局，最好臂 −7,582/局、0/16 正簇，零引擎局收口 | 建造卡 `DECIDED_CONSTRUCTION_NO_HEADROOM` |
+| 学磁带（蒸馏 / 克隆 / 小型网络） | 查表 0.9997 而 4,096 出货预算学生 0.3054，机制解释是预算装不下"能寻址磁带的设计 + 两个决策层" | 第39/40卡：复现磁带没有净增能力 |
+| 把自有模块搬到本地最强基座 pipe18 | 20 个模块 7 个已在父包内、市场族已消费（+0.73%<1.0% 地板），可移植臂在 128 局里逐位吐出基座自己的动作 | 第47卡 `DECIDED_INTEGRATION_ADDS_NOTHING` |
+| 从公开池再招整包 | released 池里没有整包赢过 pipe18；榜前五十里只有 1 位作者的 3 个版本我们拿得到 | 招募卡：入口已闭 |
+
+按"立项先算机制收益上界 ÷ 判定成本"这条规矩，上面每一格要再开卡，都得先说清**新增的状态或表示是什么**，
+而不是把同一层换个说法再搜一遍。这一条筛下来只找出一格这样的候选，它已经在
+`2026-09-23T13:33Z` 登记为 `CARD-SELL-ORDER-LOT-SHAPE-20260923`（分支 `exp/win/sell-order-lot-shape`，
+lane `market`，class `PRODUCTION_CANDIDATE`）：第18卡把"小单高频"写进了自己的定式，
+而仓库里没有任何一张卡消费过这句——改每拍成交件数而不动商品、日子与总件数，是这一族唯一没量过的形状。
+其余各格仍按上表收口，不换说法重开；不为过门而降低任何门槛。
+
+还开着的只有两件事，都不归本分支做：
+① **把本地最强件放回槽位**。现查（`2026-09-23T13:16Z`）在槽两包读 2311.8 / 2282.1，而已出槽冻住的 pipe18
+读 2533.1。同一张榜（13:13Z，9,903 行）上 2533.1 落在 rank≈470，我们现在在 rank 1046 —— 也就是把最强件
+放回场上大约值 580 个名次位，而且这个差（+221 分）是下面量出的读数宽度 ±25 的 8.8 倍，不是噪声。
+这是今天最便宜的一条增益，但上传、tag、槽位与可恢复性核查一律归操作者，且不得据此绕过 `submission_guard`
+（registry 的 `current_incumbent_artifact_id` 仍是 `null`；距截止 7 天，`numAllowedNow=4`）。
+② **自研这张卡已经跑完并收口**：`CARD-SELL-ORDER-LOT-SHAPE-20260923`（分支 `exp/win/sell-order-lot-shape`）
+在 G0 那道零局上界上判 `DECIDED_LOT_SHAPE_BOUND_BELOW_FUNDING_LINE`——父包每局确实被自己的块内深度压掉 5,308 金币，
+但任何封顶规则能挪动的部分只有 628（每拍 12 件）到 41（25 件），而 50/100 两级**根本没开火**：
+32 局里最宽的成交块只有 32 件，磁带那 1,245 条"卖 1000 件"在进市场前就被容量 100 的仓库切碎了。
+10 件以下没注册也就没关，但那是换对象的问题（要先证明不造成父包没有的仓库溢出），不是再搜一遍预算的问题。
+于是自研剩下的入口仍只有换对象级别的两条：一个真能表达田块动词布局的构造器（建造卡留下的账是：
+它自己的快仿臂里有退化臂，写"这套构造不行"之前必须先点名哪些臂只是没干活），
+或把参数预算按决策层拆开、只让网络接管工人侧的学生。两条都要新的表示与新的预注册，都不自动开工。
+
+**这一节的口径**：上面所有榜分都带 ±25 的读数宽度（前一节实测），任何小于这个宽度的榜分变化不得写成趋势；
+所有"判负"只覆盖被测的那个实现与那一层，不覆盖方法族。
 
 ## 2. 当前组合判断
 
