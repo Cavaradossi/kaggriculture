@@ -51,8 +51,9 @@ rank500 = 2522.0。按今天的榜，出槽冻住的 pipe18 读数 2533.1 落在
 本轮仅审计 V53 的近期有限样本（§2.3），没有发布 V50/V53 的全量公开胜率或收敛结论。
 
 **讨论区通道今天打开了一条新读法，并拿到一条官方答复（2026-09-23T14:22Z 抓取，零局）**：
-`tools/kaggle_cli.py` 到不了讨论区（装的 kaggle CLI 只有 competitions/datasets/kernels/models/files/forums/benchmarks/config/auth/quota，没有 `discussions`），
-直接 HTTP 抓又只拿到 JS 壳；这轮改用 browser-use 逐帖读正文与评论，相位存在
+（此处首版写"CLI 到不了讨论区"，**是错的，14:38Z 就地改**：装的 kaggle CLI 的动词是 `topics` / `topic-messages`，不是 `discussions`，
+`kaggle competitions topics list kaggriculture` 直接返回 20 条主题；同一批里还有 `episodes` 与 `logs` 两个此前没人用的读端点。
+浏览器逐帖读仍然可行，只是不再是唯一路。）
 `replay_catalog/references/forum-capture-2026-09-23T1422Z.json`。三条与我们有关的：
 ① **官方（Bovard Doerschuk-Tiberi，帖子 742165）答"同一提交的并发对局会互相覆盖分数增量"**：
 "final scores 会用 Bradley-Terry 重算，两场胜都会正确计入"。
@@ -119,6 +120,20 @@ lane `market`，class `PRODUCTION_CANDIDATE`）：第18卡把"小单高频"写�
 于是自研剩下的入口仍只有换对象级别的两条：一个真能表达田块动词布局的构造器（建造卡留下的账是：
 它自己快仿臂里那笔"哪些臂只是没干活"的账已在 09-23 逐臂核掉：五根臂每局真改 95–292 步、多收 160–1,922 件仍输 25,160–49,130，只有恒等控制与只改 1 步的小臂不计作"测过为负"），
 或把参数预算按决策层拆开、只让网络接管工人侧的学生。两条都要新的表示与新的预注册，都不自动开工。
+
+**第一次读平台侧的自己（2026-09-23T14:37Z，零局，只读）**：`kaggle competitions episodes <submission_id>` 列出我们自己提交实际打过的局，
+`kaggle competitions logs <episode_id> <agent_index>` 给我们这一方逐拍的 duration（对手那一侧返回 403，读不到）。
+相位 `replay_catalog/references/live_episode_agent_log_audit-2026-09-23T1437Z.json`。四条读数：
+① **局数比读数给人的感觉大一个量级**：在槽的 `56480046` 已有 110 局、`56470272` 148 局，全部 COMPLETED、全部 public 型（各只有 1 局 validation 型），
+最近一局在几分钟前完成 ⇒ "公开局数量是否够"这一项以前只能猜，现在能查。
+② **包一离槽就不攒局**：pipe18 `56445007` 共 181 局，最新一局创建于 02:29:05，比 `56480046` 顶掉它（02:30:14）只早 69 秒，此后再没有新局
+⇒ 上一段那句"最终分按局重算，所以不在场上就不攒局"从推理变成了测量。
+③ **超时解释不了我们的成绩**：抽 18 局（每包 6 局）全部跑满 719 拍，整局自家 agent 累计 4.8–10.0 秒，对比 60 秒季度余量
+⇒ 帖子 742341 说的"TLE 直接判负"在我们这些局里没发生，我们的败不是拍数超时。
+④ **但每拍硬限的形状第一次看得见**：`56480046`（开源 v15 市场栈）在 4,314 个采样拍里有 **5 拍超过 1 秒**、最坏 1.556 秒；
+pipe18 与 v7m1-on-pipe18 最坏只到 0.73 / 0.93 秒。按 AGENTS.md 对钉死配置的读法，超一拍是扣总余量而不是判负，十秒量级的整局消耗无伤；
+记下来是因为这是第一次看见 Kaggle 机器上的尖峰形状——此前只有本机基线（每局总时 p99 0.14–0.26 秒），两把尺子不能互替。
+边界：episode 行里没有 agent 名单、且只有我们那一侧的日志可读，所以 6 局取样的最大值是样本最大不是上界；Kaggle 给的是不带时区的 UTC 墙上时间，按 UTC 读。
 
 **2026-09-23T14:25Z 招募线覆盖度的一条更正（零局，只改一个计数）**：13:13Z 全榜配 14:19Z 穷举 listing
 （`replay_catalog/references/top_tier_kernel_census_2026-09-23T1419Z.json`）再走一遍，榜前五十里唯一发码的作者还是 aurax7 那一队
