@@ -641,12 +641,12 @@
     "behavior_family": "pipe18 plus a market microstructure layer"
    },
    "latest_public_observation": {
-    "captured_at": "2026-09-22T22:34:27Z",
+    "captured_at": "2026-09-23T01:18:40Z",
     "source": "tools/kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv')",
     "kind": "submission_status_observation",
     "submission_id": "56470272",
     "status": "COMPLETE",
-    "public_score": 2348.7,
+    "public_score": 2325.2,
     "latest_two": true,
     "prior_observations": [
      {
@@ -656,16 +656,20 @@
      {
       "captured_at": "2026-09-22T21:45:19Z",
       "public_score": 2365.1
+     },
+     {
+      "captured_at": "2026-09-22T22:34:27Z",
+      "public_score": 2348.7
      }
     ],
     "converged": false,
     "episode_window": {
-     "captured_at": "2026-09-22T22:33:43Z",
-     "public_episodes": 84,
-     "window_hours": 5.12,
-     "public_episodes_per_hour": 16.41
+     "captured_at": "2026-09-23T01:18:12Z",
+     "public_episodes": 96,
+     "window_hours": 7.91,
+     "public_episodes_per_hour": 12.14
     },
-    "note": "three reads over 91 minutes moved 2349.5 -> 2365.1 -> 2348.7, so this publicScore is mid-drift; see replay_catalog/references/live-slot-state-2026-09-22T2234Z.json"
+    "note": "four reads over 8 hours went 2349.5 -> 2365.1 -> 2348.7 -> 2325.2 while episodes kept landing, so this publicScore is mid-drift; see replay_catalog/references/live-slot-state-2026-09-23T0118Z.json"
    },
    "note": "Self-developed market microstructure port onto the pipe18 parent, uploaded 2026-09-22T17:11:14.837000+00:00 under explicit operator authorisation as an observation challenger. This row was written at 21:05Z, four hours after the upload: the tagged commit f016851 carried the submission tag but no artifact row and no docs/SUBMISSIONS.md row, so a scored slot was held by an upload the register did not describe. Every hash above re-derives from the retained tarball with the repository's own functions, and canonical_sha256_v3 matches the hash the live submission description quotes, which is why the row could be completed rather than listed under unregistered_uploads. Not a strict promotion claim: the port's own gate reported its magnitude below the pre-registered floor. restore_eligible stays false because the package bytes live in the gitignored dist/, reproducible on this machine but not from a clone. Merge-time caveat: unmerged commit 7fbd9d7 on exp/win/clone-plan-identity registers the same upload as ART-V7-M1-ONTO-PIPE18-20260923 with a 17:20Z single-game observation of 600.0 and a non-fingerprint_v1 probe string; one upload needs one row, and this one carries the later score and the guard-grammar fingerprint.",
    "behavior_fingerprint_v1": "fingerprint_v1:4bb83cf2828b6095:97a66f02235f1fa3",
