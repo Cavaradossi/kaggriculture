@@ -105,3 +105,6 @@ tools/fastsim/*.exe
 # Recorded screening traces regenerate from the pinned engine; tools/fastsim_record_refs.py
 # writes them and tools/fastsim/refs/refs_manifest.json (tracked) pins each one's audited sha256.
 tools/fastsim/refs/ref_*.txt
+
+# Working directory where recruited arms are extracted for a run; never a source.
+.panel/

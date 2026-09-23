@@ -5,13 +5,24 @@
 
 ## 1. 当前状态
 
-**组合状态**：`STOP_AND_REPORT`。2026-09-21 操作者批准的四批计划已结题：其中最后一条待执行项"订单索引落位"
+**组合状态**（2026-09-23 05:33Z 复评）：一张 `PLAN_READY`——`CARD-TOP-TIER-PUBLIC-RECRUITMENT-20260923`
+（class `DIAGNOSTIC`，lane `oss`，分支 `exp/win/top-tier-public-recruitment`，卡块见 §4，合同
+`src/agent/experiments/prereg/top_tier_public_recruitment_20260923.json`，`tools/validate_research_card.py` 报 VALID，
+种子带 `2400200-2400327` 注册前走查 128 次命中全部来自本卡预注册自身、外部命中 0）。
+它要回答的是上一张卡留下的唯一还有量级空间的入口：**本仓可恢复的四个强包彼此差 ≤0.031 簇胜率**
+（`CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923`，`05:17Z` 判 `DECIDED_PANEL_CANNOT_SEPARATE_THE_RECOVERABLE_TOP_FOUR`，
+分支 `exp/win/tracked-slot-strength-ranking`，未合），所以在集合内部再排序不可能移动名次；
+剩下的办法是把集合变大——去公开代码页找我们**还没有**的可运行整包。
+2026-09-21 操作者批准的四批计划已结题：其中最后一条待执行项"订单索引落位"
 就是第36卡，`2026-09-21T14:38Z` 判 `DECIDED_ORDER_INDEX_PLACEMENT_BELOW_FUNDING_LINE`，证据与决定已随
 `ea43db9` 合入 main（`src/agent/experiments/results/market_order_index_compaction_20260921/decision.json`）。
 本节此前把它写成"下一张可执行卡"，等于把一张已判负的卡留在当前态索引里；这里只更正索引，不改该卡结论。
 四批计划里唯一没有下落的是"城镇抽取速率普查"：`git grep` 在 docs、预注册和结果台账里都找不到它的卡或决定，
 只有本机一个未被任何提交引用的 `src/agent/experiments/results/town_drain_price_path_20260921/`。
-下一张卡要由操作者从 §2 的路线结论里重新选；连续否定之后不自动登记第三张非生产卡。
+下一张卡要由操作者从 §2 的路线结论里重新选；连续否定之后不自动登记第三张非生产卡。**本轮这张卡没有踩这条**：
+它前面最近的一张已判定卡是 `04:16Z` 的 `PRODUCTION_CANDIDATE`，连续非生产计数在它那一刻归零；
+`05:17Z` 判定的 `CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923` 是归零后的第 1 张，**本卡是第 2 张**。
+所以本卡判定之后，下一步只能是 `PRODUCTION_CANDIDATE` 或 `STOP_AND_REPORT`，不再自动登记第三张。
 目标仍是最终官方第一名；现有证据没有证明近期自研候选取得可稳定晋级的收益。
 近期线上主力来自开源整包复现，但“历史所有提交都是开源”不准确：自研 h5 `56277621` 曾实际上传，
 见 [上传台账](SUBMISSIONS.md)。上传、局部现金增益和最终竞争优势是不同事实。
@@ -273,9 +284,51 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 **这张卡没有说的**：没到现金资助线**不等于**对胜率无影响（这条正是选择器自己留下的告诫）；也没有给"不存在的库"定过价——要更多产量只剩"生成新延续"，而那条路 CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920 量到 −97,334，需要的是新机制，不是新的一行表。产物：`src/agent/experiments/results/tape_routing_coverage_20260921/coverage.json`、`substitution.json`；仪器 `tools/tape_routing_coverage_probe.py`（4 条契约测试，含"表若不再有盲点就要求重述问题"的守卫）；种子用已登记的 6296-6303，**不开新带、不作未见数据声称**。
 
 
-**没有创建研究卡。** 本次维护文档并进行静态证据综合，未运行新策略实验、读取封存 holdout、切换分支或上传。
-没有 `PLAN_READY` 的原因：待完成组合选择、当前考官冻结、最新包可恢复性与证据登记，
-以及未合入训练资产的协议复核；已有失败不自动授权下一张相邻试验。
+### CARD-TOP-TIER-PUBLIC-RECRUITMENT-20260923（`PLAN_READY`，2026-09-23 05:33Z 登记）
+
+**class** `DIAGNOSTIC`。**submission_capable** `false`。**distance_to_upload** 不直接：本卡只能让"本仓可上场的包"这个集合变大。
+若真找到一个赢过我们全部现有的公开整包，**上场它是另一张 `PRODUCTION_CANDIDATE` 卡的事**，
+而"复现别人的整包"永远不会被写成本研自研成果。合同
+`src/agent/experiments/prereg/top_tier_public_recruitment_20260923.json`，分支 `exp/win/top-tier-public-recruitment`，
+产物目录 `src/agent/experiments/results/top_tier_public_recruitment_20260923/`。
+
+- **只回答一个问题**：别人**已经公开发布**的那些 agent 里，有没有我们**手上没有**、且能在钉死环境里跑完一季、
+  并且在上一张卡冻结的那套面板上赢过我们最强可恢复包（pipe18 `56445007`）的？
+- **为什么是这一问**：`05:17Z` 那张卡把"我们可恢复的东西"内部差界在 **≤0.031 簇胜率**、
+  而 32 簇的分辨率地板是 **0.051** ⇒ 在这个集合里再排序**不可能**移动名次。
+  于是唯一还有量级空间的入口是**把集合变大**。本仓最强可恢复包 `2026-09-23T04:38:43Z` 读 2533.1。
+- **候选选取规则（先写死再执行）**：① 先用 CLI 现取一份**带日期的榜单快照**（旧的 09-21 快照已过有效期，
+  本卡不许引用它做任何"离榜首多少分"的说法）；② 取 Code 页 `dateRun` 与 `voteCount` 两路列表，
+  只留作者命中榜单前五十队伍的 kernel；③ 丢掉我们已可恢复的（比对 fixture / `dist/` 归档 / `oss-captures-*.json` 里的哈希）；
+  ④ 只留**真能跑完一局**的（分析型 notebook、跑不起来的一律拒并记原因）；⑤ 最多五个，按队伍榜位从高到低取。
+- **`05:28Z` 已看到的公开动向（只用于选测，不作强度证据）**：过去 24 小时 Code 页新出现
+  tetsutani 的"需求保持回合卖出时机"及其他人提交件、master engine 第 4 版、harvest ledger、"土壤记得"、
+  标题写 2944 / 2945 分档的候选与分析件、top10 录像数据集。**我们的 captures 已经知道 2944/2945/thomas/tetsutani 这些名字**
+  （grep 命中 12–17 个文件），但**没有那一档可运行整包**。
+- **Problem Map 合同**：`docs/PROBLEM_MAP.md` 的 `EVAL-01 实验与外部有效性`（按 seed cluster 计、双座位不算两次独立样本、
+  固定回放不给晋级证据）＋ `OPP-01`（对手是外部池，我们的结论只覆盖已发布的那部分）。
+- **冻结不变的东西**：参照臂 pipe18；三个考官与 `CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923` **完全同一批 fixture**
+  （king 只当回归探针——上一张卡量到它对我们所有包 32/32 全胜、饱和不可排序），
+  统计量、簇数、双座位取平均的口径全部继承，两张卡的读数因此可以并排看。
+- **门**：`G0` 身份与可跑性（零竞赛局：新榜单快照 + 候选表 + 每候选一局证明它是 agent + 字节钉死）；
+  `G1` 位相同自对必须逐簇严格 `0.0`；`G2a` 每候选在两个反应式考官上各 8 簇（32 局）——
+  **这一档只决定"要不要再花钱"，明文规定它不是非劣证明（不显著 ≠ 非劣）**；
+  `G2` 过筛者扩到 32 簇×两考官，**"赢过我们现有全部"要求两个反应式考官上下界同时为正**。
+- **预算**：≤700 局（屏 5 候选 ×2 考官 ×32 局 = 320，扩样 2–3 个 ≈ 256–384，身份门 ≈ 20；
+  **上限会先绑住，因此本卡选择停在五个候选，不降门槛**）；按本硬件约 5.5 秒/局/worker，
+  两考官进程串行起（上一张卡 `04:49Z` 实测空闲 2.83/15.69 GiB、负载 81% ⇒ 内存是约束时不开第二个）。
+- **停止条件**：取不到可归属的榜单快照 ⇒ 本卡任何数字都不许被引用；`G0` 无候选存活 ⇒ **报"招募为空"就是答案**；
+  `G1` 非零；任一格崩溃/非法/超时/未终局；局数上限先于面板跑完 ⇒ 报屏选读数并点名未扩样的候选。
+- **交付物**：本预注册（先于任何结果性运行）、带日期的榜单快照、`g0_candidates.json`（每行含 owner/slug/version/
+  捕获时间/源码哈希/载荷哈希/许可状态/拒绝原因）、屏选与正式台账、配对汇总、`decision.json`、以及 §4 改判。
+  **另记一条义务而非工作**：`replay_catalog/external-evidence.json` 在本基点上不存在（它由 `fix/win/gates-and-defects` 引入），
+  所以本卡写进 `references/` 的每个证据文件将来两支相遇时必须由那把 provenance 门自己的 builder 补一行——
+  不在这里凭空造那张表。
+- **计数纪律**：这是**连续第二张非生产卡**（前一张 `05:17Z` `DIAGNOSTIC`；再前一张 `04:16Z` 是 `PRODUCTION_CANDIDATE`）。
+  因此本卡判完之后，下一步只能是 `PRODUCTION_CANDIDATE` 或 `STOP_AND_REPORT`，不再自动登记第三张非生产卡。
+- **本卡不说的话**：三个 fixture 不是公开配对池；标题里的分数是别人在动态榜上的自述，只用来选测；
+  采纳整包不产生自研能力，价值仅在"不把最后一个槽浪费在更弱的东西上"；
+  跑不起来的 kernel 什么也不说明——那只是"我们不能用它"。
 
 后续可据以下问题选择一张卡，但尚未形成完整假设、划分、预算和验收合同：
 
