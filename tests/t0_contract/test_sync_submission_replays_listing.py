@@ -137,3 +137,36 @@ def test_the_full_sync_path_still_downloads_and_writes(tmp_path, monkeypatch):
 
 def forbidden_write(document, output):
     raise AssertionError("stop the test before it writes a manifest")
+
+
+def test_progress_line_is_flushed_so_a_long_sync_is_watchable(tmp_path, monkeypatch):
+    """Redirected stdout is block-buffered, so an unflushed progress line means no progress.
+
+    Measured 2026-09-23: 42 of 97 episodes had landed on disk while the sync's own log file was
+    still 0 bytes, which makes a half-hour network job indistinguishable from a stall.
+    """
+    recorded = []
+    real_print = print
+
+    def recorder(*args, **kwargs):
+        recorded.append((args, kwargs))
+        real_print(*args, **kwargs)
+
+    monkeypatch.setattr("builtins.print", recorder)
+    monkeypatch.setattr(sync, "run_cli", lambda *args: "")
+    monkeypatch.setattr(sync, "episode_listing", lambda submission_id: list(WINDOW))
+    monkeypatch.setattr(sync, "submission_snapshot", lambda submission_id: {})
+    monkeypatch.setattr(sync, "manifest",
+                        lambda *args, **kwargs: {"episodes": [], "summary": {}, "snapshot": {}})
+    monkeypatch.setattr(sync, "require_listing_coverage", lambda document, listing: None)
+    monkeypatch.setattr(sync, "write_manifest", lambda document, output: None)
+    monkeypatch.setattr(
+        "sys.argv", ["sync_submission_replays.py", "56470272",
+                     "--replay-root", str(tmp_path / "replay"),
+                     "--catalog-root", str(tmp_path / "catalog")])
+
+    sync.main()
+    progress = [call for call in recorded
+                if str(call[0][0]).startswith("download episode")]
+    assert len(progress) == 3
+    assert all(kwargs.get("flush") is True for _, kwargs in progress)

@@ -242,7 +242,7 @@ def main():
         episode_id = int(row["id"])
         if episode_raw_present(destination, episode_id) or args.no_download:
             continue
-        print(f"download episode {episode_id}")
+        print(f"download episode {episode_id}", flush=True)
         run_cli("competitions", "replay", episode_id, "-p", destination)
 
     snapshot = submission_snapshot(args.submission_id)
