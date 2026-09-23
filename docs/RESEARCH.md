@@ -30,19 +30,28 @@
 | 代码/载荷血缘 | V53 正确来源 `ahmedberatozer/kaggriculture-v53-opening-signature`，kernel `135112273`；新抓取解码源码与本地及上传包内 `main.py` 相同 | 捕获 `2026-09-21T09:59:56+08:00`，SHA `20fe549d...e0a9d0e`；详见 §2.3 OSS 清单。旧索引的 `no_agent_extracted` 已过时 |
 | main 与分支 | 第23–28、32、36–38卡的证据都已在 `origin/main`；只有第39卡（`8a3b544`）和第40卡（`a6989f5`→`f9c1f76` 及其两条更正提交）未合 | 逐支 `git merge-base --is-ancestor <sha> origin/main` 核过（2026-09-22）；本节此前写"main 已有至第22卡、第23–28卡在独立分支"不成立。下表仍只索引分支证据，不把未合入工具写成 main 能力 |
 
-**线上观察**：最近一次读取 `captured_at=2026-09-22T21:45:19Z`，前一次 `15:13:51Z`，
+**线上观察**：最近一次读取 `captured_at=2026-09-23T01:18:40Z`，之前依次 `22:34:27Z`、`21:45:19Z`、`15:13:51Z`，
 `kind=kaggle_cli_submission_list`；调用 `tools.kaggle_cli.run_kaggle("competitions", "submissions", "kaggriculture", "--csv")`，
 底层命令 `kaggle competitions submissions kaggriculture --csv`。当前在槽两包分别上传于
 `2026-09-21T22:54:56.927000+00:00`（pipe18 `56445007`）与 `2026-09-22T17:11:14.837000+00:00`
-（自研市场微观结构移植 `56470272`，它把 farmer-wheat 挤出计分窗）；`numTotal=64`、`numAllowedNow=5`
-是 `15:13Z` 那次与列表同一分钟的额度读数（`competitions submission-limits kaggriculture --json`），
-21:45Z 本轮只重读列表、**未重查额度**，所以下一次在线动作前额度必须重查。
+（自研市场微观结构移植 `56470272`，它把 farmer-wheat 挤出计分窗）；额度 01:18Z 现读 `numTotal=65`、
+`numAllowedNow=5`（`competitions submission-limits kaggriculture --json`），而 15:13Z 同一命令读的是 64——
+列表里最新行仍是 17:11:14Z 那笔，没有新上传能解释这个 +1，所以它记为"未证的计数变化"，
+下一次在线动作前额度仍必须现查、不得复用本次读数。
 本表此前两小时把在槽两包写成 `{56445007, 56445003}`：**占分槽的是一次自研上传，而注册表与台账都没有它的行**，
 这就是同一小时内把它补上的原因（行的补记滞后四小时，事实与证据路径见 `docs/SUBMISSIONS.md` 的 21:02Z 一节）。
-此处只记录身份和状态，不据列表推导 W/D/L 或收敛。下一次在线动作前必须重新查询——距截止不足 14 天，
-有效窗口已是 1 天（`REPLAY_GOVERNANCE.md`）。
+此处只记录身份和状态，不据列表推导 W/D/L 或收敛。下一次在线动作前必须重新查询——09-23 01:18Z 现读距 09-30 截止还剩 7 天，
+快照有效窗口已是 1 天（`REPLAY_GOVERNANCE.md`）。
 本轮仅审计 V53 的近期有限样本（§2.3），没有发布 V50/V53 的全量公开胜率或收敛结论。
 最新 CLI 行与时间来源保存在 [自身证据](../replay_catalog/references/insight-own-replays-2026-09-21.json)；observer 累计缓存计数不是完整 submission 统计。
+
+**发布验证跑（合并态 `cebbd3b`，09-23 01:42Z）**：`SUBMIT_CHECKLIST.md` 的六条发布命令在 `integration/win/gates-plus-restores`
+（= `fix/win/gates-and-defects` ＋ 本支 ＋ `exp/win/chassis-slack-census` 三支合一，零冲突）上全绿，用时一并量出：
+默认快集 1225 过 / 4 skip（2 m 50 s）、release 标记集 68 过（1 m 04 s）、`boundary_scan.py` OK、
+`smoke720.py` 双方 DONE、719 步非空动作、2.55 s 一局、`print_build_id.py` 给 `oss0909+cebbd3b.sha256:118f1ca6…`
+（前缀与 0909 入口一致）、`package.py` PACKAGE OK 且包 canonical `f63d529e…`、无逃逸成员、无 pycache、空目录 smoke 通过。
+同时合并态全量 t0 892 过 / 4 skip / 0 红。⇒ **发布管线本身不是当前卡点**；卡点是还没有可发布的自研候选，
+而下一张卡由操作者从 §2 路线结论里选（本文件第 14 行）。这些数不是晋级证据，只说明"能安全发布"这件事今天可复现。
 
 参赛身份只读 `replay_catalog/references/operator-identity.json`。display name 不用于 `TeamNames` 匹配。
 原 V53 未提交备注已[逐字保留](history/oss.md#rs-074)，包括上传瞬间的 PENDING 状态和包来源；
