@@ -1,0 +1,77 @@
+{
+ "kind": "kaggle_forum_capture_via_browser",
+ "captured_at": "2026-09-23T14:22:00+00:00",
+ "source": "browser-use MCP: navigate_page to each topic URL then evaluate_script on document.body.innerText (unauthenticated read, no interaction). tools/kaggle_cli.py cannot reach this channel: the installed kaggle CLI exposes only competitions, datasets, kernels, models, files, forums, benchmarks, config, auth, quota - there is no discussions command, and a plain HTTPS fetch of the topic list returns a JavaScript shell with no topics.",
+ "competition": "kaggriculture",
+ "authority_note": "Rank 4 in the AGENTS.md evidence order: competition documentation and staff statements. A participant self-report is a hypothesis source only, never a mechanism proof, and no conclusion below rests on an unverified claim.",
+ "topics": [
+  {
+   "id": 742165,
+   "title": "Suspected Elo Race Condition When Episodes Finish Concurrently",
+   "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/742165",
+   "author": "gaolicious",
+   "last_activity_relative_to_capture": "staff reply 2 days ago",
+   "reporter_claim": "Two episodes of the same submission finished at the same time; one had already moved the score to 675.99 and the other then wrote 600.0, so the read-modify-write appears to lose the first update.",
+   "staff_reply": {
+    "author": "Bovard Doerschuk-Tiberi (Kaggle staff)",
+    "text": "We'll be using bradley terry for the final scores, which will properly count both of those wins"
+   },
+   "what_this_changes_for_us": [
+    "The live publicScore is an accumulated number that a concurrent-episode race can drop a win from; that is a named candidate mechanism for the score instability we measured today (untouched packages drifting mean 20.1 points with sd 22.4 in 7.5 hours), where docs/RESEARCH.md previously recorded the cause as unverified. A named mechanism is not a proven share: we have not measured how much of our own drift the race explains.",
+    "The final ranking is recomputed with Bradley-Terry over the episodes, so what banks is the win and loss record the package accumulates before the deadline, not the transient reading. That is consistent with the operator's observation that an early public loss can still be raised by later wins.",
+    "It raises the cost of leaving the strongest package out of latest-two: a package that is not playing adds no episodes to that final re-estimation. This strengthens the operator's own step-two decision and is not an instruction from us."
+   ]
+  },
+  {
+   "id": 742341,
+   "title": "BUG? I had more coins but was marked as the loser",
+   "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/742341",
+   "author": "dzjiann",
+   "last_activity_relative_to_capture": "5 hours ago",
+   "reporter_claim": "A replay showed 866 more coins than the opponent yet recorded the reporter as the loser.",
+   "resolution_reached_in_thread": [
+    "KawattaTaido (rank 17) checked both the browser replay and the downloaded match JSON and found the browser replay showed a different match from the JSON, so it is a replay display issue rather than winner determination; the topic author confirmed the seeds differed.",
+    "wsc-MISX (rank 6) offered the other live explanation: a timeout loss (overage beyond the extra 60 seconds) loses regardless of coins, and stated that the agent log for your own submission can be downloaded and shows per-step duration, stdout and stderr."
+   ],
+   "what_this_changes_for_us": [
+    "Replay-based attribution must be built on the downloaded match JSON, not on what the browser replay displays. Our replay tools already read downloaded episodes; this is a reason to keep the browser view out of any evidence chain.",
+    "A per-step duration log is downloadable for our own submissions. That is the only direct instrument for checking the online overage budget from the platform side; our release checks measure local p99 and smoke timings instead. Any future release verification should say whether it looked at that log."
+   ]
+  },
+  {
+   "id": 742449,
+   "title": "Why aren't these agents planting in the southeast?",
+   "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/742449",
+   "author": "Ahmet Yasin Tat",
+   "last_activity_relative_to_capture": "17 hours ago",
+   "claims": [
+    "A participant ranked 3322nd asserts that the number one on the public leaderboard actively uses the southeast quadrant.",
+    "A counter-argument in the same thread: it is unclear that the southeast pays within 30 days because it needs more hires and the hire cost keeps rising.",
+    "Another participant confirms some top games do plant in the southeast but not many."
+   ],
+   "what_this_changes_for_us": "Hypothesis only, and it collides with measurements we already own: the land lane found the third paid land negative at every reachable timing (-13,251 when it transacts in days 11 to 18, -12,856 when bought earlier than the transacting window) and the construction lane found five working layout arms losing 25,160 to 49,130 while adding 160 to 1,922 harvested units, because the extra output has to clear a 100-unit shed and a shared market. The hire-cost counter is the same Fibonacci hire cost our own engine audit pins. Nothing here reopens those gates; it does say that if a southeast claim is ever tested, the test must include the hire ladder it implies rather than the land alone."
+  },
+  {
+   "id": 737885,
+   "title": "Beware of scammers asking for source code (pinned, staff)",
+   "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/737885",
+   "author": "Bovard Doerschuk-Tiberi (Kaggle staff)",
+   "last_activity_relative_to_capture": "10 hours ago",
+   "related_topic": {"id": 742035, "title": "Scam alert: fake Kaggle Staff account (bovarddd) asking Kaggriculture participants for their code", "author": "masspeaks", "votes": 31},
+   "what_this_changes_for_us": "Operational security, not strategy: a lookalike account is soliciting source code from participants and a staff pinned warning is active as of this capture. Our own posture is unchanged and consistent with it: nothing is shared, credentials never enter Git, and no external account is treated as an authority for a repository action."
+  },
+  {
+   "id": 738619,
+   "title": "Learnings from PPO to 80k terminal cash",
+   "url": "https://www.kaggle.com/competitions/kaggriculture/discussion/738619",
+   "author": "Mark Schatza",
+   "votes": 22,
+   "last_activity_relative_to_capture": "3 days ago",
+   "what_this_changes_for_us": "Noted as a method disclosure in the same family as the Snorlax and KKY threads: an end-to-end PPO run reported at 80k terminal cash, which is below our shipped entry's measured 100,532 mean and far below the OSS base we already hold. It is an author self-report that was not read here beyond its title and activity stamp, so it is a lead to read before citing, not a measurement."
+  }
+ ],
+ "not_used_for_any_conclusion": [
+  "No card, gate, threshold or slot decision in this repository was changed on the strength of these pages.",
+  "The board-noise width reported alongside this capture was measured from our own two dated leaderboard snapshots, not from anything stated here."
+ ]
+}
