@@ -1,0 +1,290 @@
+{
+ "kind": "field cash ladder",
+ "captured_at": "2026-09-23T16:32:10.139533+00:00",
+ "source": "python tools/field_cash_ladder.py --ranks 1 2 3 5 10 25 60 150 400 800 2000 5000 --episodes-per-team 5 --out .research/field_ladder/report.json (collection), then the same file with --analyse-only (analysis)",
+ "instrument": "tools/field_cash_ladder.py. The collection ran from the byte-identical pre-promotion copy at .research/measure_field_ladder.py; the analysis in this file was recomputed with the committed tool.",
+ "raw_ledger": ".research/field_ladder/games.jsonl (one row per episode: both team names, both final rewards, board rank of the sampled team; no replay bytes kept)",
+ "what_this_is": "Final cash and within-game margin measured on other teams' live episodes, arranged by board rank, to answer two questions our own replays cannot: how much a game at the top of the board is actually decided by, and whether the money distance to rank one is reachable by the mechanisms we have priced.",
+ "leaderboard_export": {
+  "captured_at": "2026-09-23T16:15:48.652955+00:00",
+  "board_rows": 9921
+ },
+ "games_recorded": 82,
+ "games_joined_to_board_scores": 82,
+ "margins_by_board_level": {
+  "ranks_0_to_100": {
+   "games": 46,
+   "mean_team_cash": 98422,
+   "mean_opponent_cash": 96729,
+   "median_abs_margin": 4607,
+   "mean_cash_share": 0.5052,
+   "share_under_2000": 0.28,
+   "win_rate_of_the_higher_rated_seat": 0.87
+  },
+  "ranks_100_to_200": {
+   "games": 10,
+   "mean_team_cash": 98702,
+   "mean_opponent_cash": 95805,
+   "median_abs_margin": 6981,
+   "mean_cash_share": 0.5109,
+   "share_under_2000": 0.5,
+   "win_rate_of_the_higher_rated_seat": 1.0
+  },
+  "ranks_400_to_500": {
+   "games": 10,
+   "mean_team_cash": 95798,
+   "mean_opponent_cash": 98157,
+   "median_abs_margin": 634,
+   "mean_cash_share": 0.4938,
+   "share_under_2000": 0.7,
+   "win_rate_of_the_higher_rated_seat": 0.8
+  },
+  "ranks_800_to_900": {
+   "games": 6,
+   "mean_team_cash": 96099,
+   "mean_opponent_cash": 95868,
+   "median_abs_margin": 444,
+   "mean_cash_share": 0.5005,
+   "share_under_2000": 1.0,
+   "win_rate_of_the_higher_rated_seat": 0.83
+  },
+  "ranks_2000_to_2100": {
+   "games": 5,
+   "mean_team_cash": 85969,
+   "mean_opponent_cash": 88084,
+   "median_abs_margin": 1505,
+   "mean_cash_share": 0.4923,
+   "share_under_2000": 0.6,
+   "win_rate_of_the_higher_rated_seat": 0.8
+  },
+  "ranks_5000_to_5100": {
+   "games": 5,
+   "mean_team_cash": 66756,
+   "mean_opponent_cash": 113697,
+   "median_abs_margin": 58194,
+   "mean_cash_share": 0.3483,
+   "share_under_2000": 0.0,
+   "win_rate_of_the_higher_rated_seat": 0.8
+  }
+ },
+ "rank_versus_cash_level": {
+  "teams_sampled": 17,
+  "correlation_between_rank_and_mean_cash": -0.651,
+  "sign_note": "A negative value here is the expected direction: rank one is the smallest number and banks the most, so the sign carries no information by itself. What matters is whether the rungs are ordered, which the upper-field restriction below tests.",
+  "upper_field_only": {
+   "rank_cutoff": 2000,
+   "teams": 16,
+   "correlation": -0.19,
+   "spread_of_mean_cash": 33848
+  },
+  "highest_mean_cash": {
+   "rank": 800,
+   "mean_cash": 119817
+  },
+  "lowest_mean_cash": {
+   "rank": 5000,
+   "mean_cash": 66756
+  },
+  "reading": "Read the whole-board correlation and the upper-field correlation as different questions. The whole board is dominated by the bottom rungs, whose teams are simply out-produced, so its correlation mostly restates 'the last place teams earn less'. Inside the upper field, 16 teams spread over 33848 coins of mean cash with correlation -0.19 against rank: level does not order the top of the board, so per-team cash cannot be read as skill there, and the within-game margin is the usable outcome proxy."
+ },
+ "per_sampled_team": {
+  "Boey": {
+   "games": 7,
+   "mean_own_cash": 106947,
+   "mean_opponent_cash": 99439,
+   "mean_margin": 7508,
+   "mean_cash_share": 0.5186,
+   "wins": 6
+  },
+  "M & M & P & Q": {
+   "games": 4,
+   "mean_own_cash": 97525,
+   "mean_opponent_cash": 100161,
+   "mean_margin": -2636,
+   "mean_cash_share": 0.4939,
+   "wins": 1
+  },
+  "DSM": {
+   "games": 5,
+   "mean_own_cash": 106458,
+   "mean_opponent_cash": 94673,
+   "mean_margin": 11785,
+   "mean_cash_share": 0.5293,
+   "wins": 5
+  },
+  "DECEM": {
+   "games": 5,
+   "mean_own_cash": 89863,
+   "mean_opponent_cash": 83610,
+   "mean_margin": 6252,
+   "mean_cash_share": 0.5184,
+   "wins": 4
+  },
+  "THIRD FARM CLUB": {
+   "games": 5,
+   "mean_own_cash": 99607,
+   "mean_opponent_cash": 100051,
+   "mean_margin": -444,
+   "mean_cash_share": 0.4975,
+   "wins": 2
+  },
+  "KawattaTaido": {
+   "games": 5,
+   "mean_own_cash": 95192,
+   "mean_opponent_cash": 99952,
+   "mean_margin": -4760,
+   "mean_cash_share": 0.4876,
+   "wins": 1
+  },
+  "in blue": {
+   "games": 5,
+   "mean_own_cash": 100367,
+   "mean_opponent_cash": 104977,
+   "mean_margin": -4611,
+   "mean_cash_share": 0.4878,
+   "wins": 2
+  },
+  "sonny_01": {
+   "games": 5,
+   "mean_own_cash": 106351,
+   "mean_opponent_cash": 95095,
+   "mean_margin": 11256,
+   "mean_cash_share": 0.5343,
+   "wins": 5
+  },
+  "안녕하세요이세입니다잘부탁드립니다": {
+   "games": 5,
+   "mean_own_cash": 104382,
+   "mean_opponent_cash": 103820,
+   "mean_margin": 562,
+   "mean_cash_share": 0.501,
+   "wins": 2
+  },
+  "David Wang": {
+   "games": 1,
+   "mean_own_cash": 119817,
+   "mean_opponent_cash": 119172,
+   "mean_margin": 645,
+   "mean_cash_share": 0.5013,
+   "wins": 1
+  },
+  "Densike": {
+   "games": 5,
+   "mean_own_cash": 88355,
+   "mean_opponent_cash": 86857,
+   "mean_margin": 1498,
+   "mean_cash_share": 0.5107,
+   "wins": 3
+  },
+  "Dieter": {
+   "games": 5,
+   "mean_own_cash": 97900,
+   "mean_opponent_cash": 100440,
+   "mean_margin": -2540,
+   "mean_cash_share": 0.4951,
+   "wins": 3
+  },
+  "goodpjw2008": {
+   "games": 5,
+   "mean_own_cash": 91053,
+   "mean_opponent_cash": 96514,
+   "mean_margin": -5461,
+   "mean_cash_share": 0.4875,
+   "wins": 1
+  },
+  "itsuki-data": {
+   "games": 5,
+   "mean_own_cash": 87213,
+   "mean_opponent_cash": 92494,
+   "mean_margin": -5281,
+   "mean_cash_share": 0.4866,
+   "wins": 0
+  },
+  "Nokubonga Ngema": {
+   "games": 5,
+   "mean_own_cash": 91355,
+   "mean_opponent_cash": 91207,
+   "mean_margin": 148,
+   "mean_cash_share": 0.5004,
+   "wins": 3
+  },
+  "PixelPuff": {
+   "games": 5,
+   "mean_own_cash": 85969,
+   "mean_opponent_cash": 88084,
+   "mean_margin": -2115,
+   "mean_cash_share": 0.4923,
+   "wins": 1
+  },
+  "chengsongtao": {
+   "games": 5,
+   "mean_own_cash": 66756,
+   "mean_opponent_cash": 113697,
+   "mean_margin": -46941,
+   "mean_cash_share": 0.3483,
+   "wins": 1
+  }
+ },
+ "coins_per_rating_point": {
+  "games_joined": 82,
+  "coins_per_rating_point": 34.0,
+  "slope_standard_error": 2.2,
+  "residual_sd_coins": 8161,
+  "share_of_cash_gap_variance_explained": 0.736,
+  "why_it_must_not_be_scaled_to_a_ranking_gap": "This is a matchup slope: in one shared table, how much more the better-rated seat banks than the worse-rated one, which includes the weaker seat being crowded out, not just the stronger one producing more. Multiplying it by a ranking gap therefore double-counts. Check the `rank_versus_cash_level` figure before reading any cash level as a ranking: if sampled rank barely predicts per-game cash while rating gaps predict within-game gaps, the two questions are separate and only the second one is measured by this slope."
+ },
+ "against_our_recorded_cash": {
+  "our_mean_final_cash_in_our_episodes": 97315,
+  "our_own_games": 71,
+  "our_board_score": 2328.6,
+  "best_ranked_team_sampled": {
+   "team": "Boey",
+   "sampled_rank": 1,
+   "board_score": 3099.8,
+   "mean_final_cash_in_their_episodes": 106947,
+   "mean_margin_in_their_episodes": 7508,
+   "games": 7
+  },
+  "cash_level_difference_vs_us": 9632,
+  "margin_difference_vs_us": 8347
+ },
+ "rejected_coins_to_the_top_by_pooled_slope": {
+  "our_board_score": 2328.6,
+  "leader_board_score": 3099.8,
+  "rating_points_between": 771.2,
+  "coins_implied_by_the_slope": 26221,
+  "ninety_five_percent_band": [
+   22895,
+   29546
+  ],
+  "share_of_a_season_bankroll": 0.26,
+  "verdict": "NOT USABLE AS A PRICE FOR RANK ONE - see why_it_must_not_be_scaled_to_a_ranking_gap in coins_per_rating_point; the arithmetic is kept so the rejection can be audited, not quoted.",
+  "caveat": "The slope is estimated on games this instrument sampled, whose pairs span the whole board; applying it to our own gap assumes the relation is linear over that range, which the residual spread here does not test. Compare it against the directly measured cash difference in against_our_recorded_cash rather than preferring it."
+ },
+ "our_own_band_for_comparison": {
+  "source_file": "live_field_margin_measurement-2026-09-23T1556Z.json",
+  "captured_at": "2026-09-23T15:56:22.369030+00:00",
+  "games": 71,
+  "win_draw_loss": [
+   31,
+   2,
+   38
+  ],
+  "mean_margin": -839.3,
+  "median_margin": -61.0,
+  "margin_sd": 3572.6,
+  "share_of_games_decided_by_less_than_2000": 0.9014084507042254,
+  "mean_cash_share": 0.4978
+ },
+ "limits": [
+  "Sampled by board rank at capture time, one team per rank, most recent completed public episodes of that team's score-matched submission. Kaggle's slot pairing decides the opponents, so which seats a top team occupied against other top teams is not controlled here.",
+  "A team's cash level is partly a property of whom it is paired with: two heavy sellers on the same board depress each other's prices, so cross-team cash comparisons carry the pool, not only the policy. The within-game margin and the cash share are the pool-corrected statistics.",
+  "Only both seats' identity and final cash are read. Opponent code, logs, and in-game decisions are not part of this instrument and are not recoverable from these files, so every margin here is an outcome with no mechanism attached.",
+  "Board rank is a dynamic Bradley-Terry reading of a publicScore, and this instrument treats the export's rank ordering as the ladder position. A rank is not a cash measurement, and the recorded reading precision of a frozen package's publicScore is about plus or minus 25 points.",
+  "Each rank is a handful of games, so a rung with one or two games is a single draw from a wide distribution and not a level estimate. The thinness gradient is read off the rungs that carry at least five games, and the report keeps the per-team game counts for that check.",
+  "The pooled coins-per-rating-point slope is reported with its rejection attached. It is not a price for rank one and must not be scaled to a ranking gap; only the directly measured cash and margin differences against our own games may be quoted.",
+  "A team's cash level is partly a property of whom it is paired with: two heavy sellers on the same board depress each other's prices, so cross-team cash comparisons carry the pool, not only the policy.",
+  "Episodes are the most recent ones per submission, and a submission that left the slots stops producing games, so late-season sampling is uneven by construction.",
+  "Only identities and final cash are read. Opponent code, logs and in-game decisions are not part of this instrument and are not recoverable from these files."
+ ]
+}
