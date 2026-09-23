@@ -138,7 +138,10 @@ pipe18 与 v7m1-on-pipe18 最坏只到 0.73 / 0.93 秒。按 AGENTS.md 对钉死
 **顺带量到线上其实有两个预算，我们此前只测过其中一个**：下载的 episode 配置里 `actTimeout=1s`、`runTimeout=1200s`、`shedCapacity=100`、`maxMarketOrdersPerTurn=10`，
 而我们三包局子的**服务器墙钟**中位 214 秒、p95 331 秒、最长 674 秒 ⇒ 除了 60 秒 agent 余量，整局还有 1,200 秒的硬顶，
 现在最重的在槽包已经用到它的 56%——**以后任何线上组件的可用空间是 1.8 倍余量，不是无限**，这条要写进任何"更大模型也能上线"的论证里。
-另记两个限制：episode 里 `steps[*].info` 两座位都是空、`configuration.seed` 为 null ⇒ 光靠回放认不出对手是谁、也不能重放成配对局，对手的分布要另走 `team-submissions`。
+另记两个限制（第一版写错、已改）：认不出对手不是回放文件的性质——**每步 cell 的 info 是空的，但 episode 顶层 info 带 `TeamNames`、`Agents` 和这局的 `seed`**，
+`configuration.seed` 仍是 null，所以要重放某局必须从 `info.seed` 取种子（拿到种子也不等于能重放：那要两边程序，我们只有自己那半）。
+这样一份"对手是谁 + 对手拿了多少 + 榜上多少分"的连接才做得起来，见下面那条在跑的活场样本测量。
+**但这条连接只到"钱"为止**：在一份存盘 episode 上逐列量过，`observation.farms` 里对手那条除 `money` 外全是我方镜像（田块 720/720、站位 720/720、手数相同，只有现金有 364/720 步不同且终局等于其 reward），第二座位的 action 列 606/720 步与我方逐字相同 ⇒ **对手怎么打的，下载不到、也无从声称**。
 
 **2026-09-23T14:25Z 招募线覆盖度的一条更正（零局，只改一个计数）**：13:13Z 全榜配 14:19Z 穷举 listing
 （`replay_catalog/references/top_tier_kernel_census_2026-09-23T1419Z.json`）再走一遍，榜前五十里唯一发码的作者还是 aurax7 那一队
