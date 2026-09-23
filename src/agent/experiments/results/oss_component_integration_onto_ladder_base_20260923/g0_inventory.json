@@ -1,0 +1,172 @@
+{
+  "kind": "research_card_gate",
+  "card_id": "CARD-OSS-COMPONENT-INTEGRATION-ONTO-LADDER-BASE-20260923",
+  "gate": "G0",
+  "executed_at": "2026-09-23T10:49:41Z",
+  "question_answered_here": "base 里已经有哪些件、还差哪些件、哪些已经试过，以及 G2a 要造几臂",
+  "engine_games_run": 0,
+  "frozen_base": {
+    "parent_id": "Pipe18",
+    "artifact_id": "ART-OSS-PIPE18-20260922",
+    "package": "dist/oss-refresh-20260922/pipe18.tar.gz",
+    "package_sha256": "c4058314674046d76bd519e3e70bc89270cbe5fc57d9fdd4c03950e445ce6210",
+    "member": "main.py",
+    "member_sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+    "member_bytes": 1022762,
+    "identity_check": "member sha256 equals the prefix recorded on DAG node source:nathanjacob/kaggriculture-pipe-18-six-layers (a4a563c6...20d7)"
+  },
+  "registry_column_added": {
+    "file": "replay_catalog/references/strategy-module-registry.json",
+    "parent_rows_added": 1,
+    "presence_rows_added": 7,
+    "validation": "python tools/strategy_module_assembly.py validate -> ok",
+    "convention": "only rows the static audit can decide are written; everything else stays absent, which the matrix derives as NOT_TESTED",
+    "how": "whole-line splices at unique anchors, verified by deleting exactly the spliced ranges and re-deriving the previous file; the effect is then checked by strategy_module_assembly validate and by this gate's audit artifact"
+  },
+  "module_diff_against_base": {
+    "already_in_base_by_static_audit": [
+      "terminal_dominance_certificate",
+      "overflow_shedroom",
+      "h5_sale_race",
+      "front_run_bundle",
+      "funded_opening",
+      "day11_sheep_v233x",
+      "weedlag"
+    ],
+    "probed_and_not_found": [
+      "orderpri2"
+    ],
+    "no_static_probe_registered": [
+      "anti_wheat_shock",
+      "zero_idle_wheat_microcycle",
+      "carrot2_herd2_cowswap",
+      "macro_mix",
+      "market_priority",
+      "third_land_option",
+      "yarn_selector",
+      "jitter_residual",
+      "method_suite_validator_selector",
+      "lightgbm_xgboost_selector",
+      "game_theory_order_selector",
+      "local_rl_parameter_ranker"
+    ],
+    "probe_quality_caveat": [
+      "terminal_dominance_certificate / overflow_shedroom / h5_sale_race / front_run_bundle / funded_opening / day11_sheep_v233x match module-specific identifiers (def plan_terminal(, _PRE_ROOM_AGENT, EXP283 adaptive arm, FRONT_RUN_ITEMS, _R42_OPENING, _R46_SHEEP_AGENT), so a match is real evidence of presence",
+      "weedlag matches only the generic tokens weed / DIG / blocked; its presence is the weakest row here and is not used to exclude anything",
+      "a non-match is never evidence of absence: pipe18 is a compiled bundle, and the same mechanism can be carried by a tape instead of by python"
+    ],
+    "audit_artifact": "g0_source_audit_pipe18.json"
+  },
+  "already_consumed_on_this_base": [
+    {
+      "component": "advance_sales -> frontload market layer",
+      "from": "aurax7/kaggriculture-shop-router-reactive-v7",
+      "attempt": "ART-V7-M1-ONTO-PIPE18-20260923, submission 56470272",
+      "local_reading": "16 seed clusters 13W/0D/3L, paired 0.8125, Wilson lower 0.570, mean margin ~0.73% of parent cash - below the 1.0% magnitude floor",
+      "consequence": "the market-ordering family gets no second arm on this base: an extra variant of that layer is the closest thing to a measurement of its headroom, and it came in under the floor",
+      "note": "this branch was cut from main d866488, so the ledger row lives on the newer main commit 7fbd9d7; quoted from there rather than restated"
+    },
+    {
+      "component": "third paid land bought earlier",
+      "attempt": "CARD-PRODUCTION-CHAIN-GENERATION / quadrant plan regeneration reads",
+      "local_reading": "-13,251 when the third plot fills on days 11-18, -12,856 when it does not",
+      "consequence": "third_land_option is excluded from the shortlist, not re-tested"
+    }
+  ],
+  "shortlist_for_g2a": [
+    {
+      "module_id": "zero_idle_wheat_microcycle",
+      "arm_name": "base+zero-idle",
+      "layer": "opening_funding",
+      "why_in": "whole-mechanism production claim from haideptry/the-2950-peak-farm, no static pattern to decide presence, and the base carries no equivalent layer per the audit",
+      "interface": "reorders the wheat buy -> plant -> harvest -> sell loop inside the compiled plan's action emission; falls back to parent_continuation"
+    },
+    {
+      "module_id": "carrot2_herd2_cowswap",
+      "arm_name": "base+herd-swap",
+      "layer": "production_commitment",
+      "why_in": "present in both Peak and Counter packages, absent from the base, and it changes what is committed to rather than the order of already-chosen verbs",
+      "interface": "swaps the second carrot/herd slot commitment to cow where the shop offers it; no-op when the shop has none"
+    },
+    {
+      "module_id": "anti_wheat_shock",
+      "arm_name": "base+shock-guard",
+      "layer": "market_ordering",
+      "why_in": "kept as the third arm only because its BLOCKED_INTERFACE status was recorded against V50's python layering, and this base is a different shape; the interface is re-specified here rather than inherited",
+      "risk": "closest neighbour of the consumed frontload family, so it carries the highest chance of reading ~0.0"
+    }
+  ],
+  "excluded_from_shortlist": {
+    "orderpri2": "same family as the consumed frontload layer; probed 0/3 patterns but that is not a claim of absence, and the family's headroom already has a number (+0.73%)",
+    "third_land_option": "engine-measured negative on this lineage, see already_consumed",
+    "macro_mix, market_priority, yarn_selector, jitter_residual": "self-research selectors with no built implementation; they need a new decision layer, which is the next lane in the operator's order (integration first, then self-research)",
+    "game_theory_order_selector, lightgbm_xgboost_selector, local_rl_parameter_ranker, method_suite_validator_selector": "method_asset layer: offline selectors, not patches on a 720-step compiled plan, and blocked on interface before"
+  },
+  "current_local_strongest_decision": {
+    "left_as": "V50 (registry current_local_strongest)",
+    "why": [
+      "the ladder records no V50 arm, so there is no head-to-head between V50 and Pipe18 to read",
+      "the ladder's own caveat says margins do not compose: two V45-line packs at +12.8k over pipe16 sit at -3.1k/-5.6k against V53 (captured 2026-09-21T23:16:52.060798+00:00)"
+    ],
+    "what_the_ladder_does_show": [
+      {
+        "vs": [
+          "pipe16",
+          "pipe18_20260922"
+        ],
+        "mean_margin_left_minus_right": -424,
+        "clusters": 8,
+        "positive": 0,
+        "games": 16
+      },
+      {
+        "vs": [
+          "pipe18_20260922",
+          "v53"
+        ],
+        "mean_margin_left_minus_right": 1132,
+        "clusters": 8,
+        "positive": 8,
+        "games": 16
+      }
+    ],
+    "ladder_read_from": {
+      "path": "D:\\project\\kaggriculture\\replay_catalog\\references\\oss-ladder-2026-09-21.json",
+      "captured_at": "2026-09-21T23:16:52.060798+00:00",
+      "status": "the pipe18 rows are uncommitted in that checkout (branch exp/win/clone-plan-identity, working tree modified at 2026-09-23T10:49Z) and are not on main; read there, not copied, because another worktree's uncommitted work is not this branch's to move",
+      "consequence": "these two pairs are a lead, not a committed fact; a promotion decision may not rest on them until the rows land on main"
+    },
+    "recoverability_note": "V50's registry path points into gitignored .research/, which exists only in the shared main checkout; Pipe18 is recoverable from the tracked dist tarball. Strength and recoverability are different columns and this gate does not merge them",
+    "operator_scope": "naming an incumbent and moving pointers in replay_catalog/submission_artifacts.json stays with the operator; nothing here authorises an upload or a restore"
+  },
+  "gate_result": {
+    "status": "PASS",
+    "queue_read_from": "python tools/strategy_module_assembly.py queue --parent Pipe18",
+    "queueable_modules": [
+      "orderpri2",
+      "anti_wheat_shock",
+      "zero_idle_wheat_microcycle",
+      "carrot2_herd2_cowswap",
+      "third_land_option",
+      "macro_mix",
+      "market_priority",
+      "yarn_selector",
+      "jitter_residual",
+      "game_theory_order_selector",
+      "lightgbm_xgboost_selector",
+      "local_rl_parameter_ranker",
+      "method_suite_validator_selector"
+    ],
+    "already_present_modules": [
+      "terminal_dominance_certificate",
+      "overflow_shedroom",
+      "h5_sale_race",
+      "weedlag",
+      "front_run_bundle",
+      "funded_opening",
+      "day11_sheep_v233x"
+    ],
+    "arms_carried_forward": 3,
+    "budget_impact": "G2a at 16 clusters x (1 control + 3 arms) x 2 examiners x 2 seats = 192 games, inside the registered 560 and leaving the confirmation band intact"
+  }
+}

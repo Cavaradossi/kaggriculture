@@ -30,6 +30,16 @@
   ],
   "parents": [
     {
+      "parent_id": "Pipe18",
+      "role": "current_integration_base",
+      "source": "nathanjacob/kaggriculture-pipe-18-six-layers",
+      "artifact_id": "ART-OSS-PIPE18-20260922",
+      "package": "dist/oss-refresh-20260922/pipe18.tar.gz",
+      "member": "main.py",
+      "member_sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+      "node_id": "source:nathanjacob/kaggriculture-pipe-18-six-layers"
+    },
+    {
       "parent_id": "V39",
       "role": "attribution_baseline",
       "source": "ahmedberatozer/kaggriculture-v39-ready-before-the-rush",
@@ -86,6 +96,7 @@
       "low_power": false,
       "present_in_parent": ["V50"],
       "compatibility": {
+        "Pipe18": "PRESENT_IN_PARENT",
         "V50": "PRESENT_IN_PARENT",
         "Pipe7": "PRESENT_IN_PARENT"
       }
@@ -105,6 +116,7 @@
       "low_power": false,
       "present_in_parent": ["V50"],
       "compatibility": {
+        "Pipe18": "PRESENT_IN_PARENT",
         "V50": "PRESENT_IN_PARENT",
         "Peak": "PRESENT_IN_PARENT",
         "Counter": "PRESENT_IN_PARENT"
@@ -125,6 +137,7 @@
       "low_power": true,
       "present_in_parent": ["V50"],
       "compatibility": {
+        "Pipe18": "PRESENT_IN_PARENT",
         "V50": "PRESENT_IN_PARENT"
       }
     },
@@ -163,6 +176,7 @@
       "low_power": false,
       "present_in_parent": ["V50"],
       "compatibility": {
+        "Pipe18": "PRESENT_IN_PARENT",
         "V50": "PRESENT_IN_PARENT",
         "Peak": "PRESENT_IN_PARENT",
         "Counter": "PRESENT_IN_PARENT"
@@ -207,6 +221,7 @@
       "low_power": false,
       "present_in_parent": ["V46", "V49", "V50"],
       "compatibility": {
+        "Pipe18": "PRESENT_IN_PARENT",
         "V39": "STATIC_COMPATIBLE",
         "V50": "PRESENT_IN_PARENT"
       }
@@ -245,6 +260,7 @@
       "low_power": false,
       "present_in_parent": ["V50"],
       "compatibility": {
+        "Pipe18": "PRESENT_IN_PARENT",
         "V50": "PRESENT_IN_PARENT",
         "Peak": "PRESENT_IN_PARENT"
       }
@@ -264,6 +280,7 @@
       "low_power": false,
       "present_in_parent": ["V50"],
       "compatibility": {
+        "Pipe18": "PRESENT_IN_PARENT",
         "V50": "PRESENT_IN_PARENT"
       }
     },

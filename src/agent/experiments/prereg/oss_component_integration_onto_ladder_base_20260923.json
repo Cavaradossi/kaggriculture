@@ -1,7 +1,7 @@
 {
  "card_id": "CARD-OSS-COMPONENT-INTEGRATION-ONTO-LADDER-BASE-20260923",
  "topic": "oss-component-integration-onto-ladder-base",
- "status": "PLAN_READY",
+ "status": "RUNNING_G0_DONE",
  "classification_version": 1,
  "registered_at": "2026-09-23T10:25:00+00:00",
  "lane": "oss",
@@ -91,8 +91,9 @@
  ],
  "progress": {
   "registered": "2026-09-23T10:25Z 预注册完成，未跑任何竞赛局",
-  "next": "G0：先跑 tools/mission_chain_seed_walk.py 走查 2400600-2400663，再把 Pipe18 列补进 strategy-module-registry.json 并出差集表",
+  "next": "G1: byte-identical replica of the base must score exactly 0.0 per cluster, each arm runs one episode, and the OFF path must be a no-op",
   "g0_seed_walk": "done at registration: band 2400600-2400663 claimed only by this card; allocation written to seed_registry.json (21 inserted lines, 0 deleted)",
-  "g0_games": "zero competition games run"
+  "g0_games": "zero competition games run",
+  "g0_outcome": "PASS at 2026-09-23T10:50Z, zero competition games. Pipe18 is now a parent column in replay_catalog/references/strategy-module-registry.json; the registered static audit finds 7 of the 20 modules already in the base (terminal_dominance_certificate, overflow_shedroom, h5_sale_race, front_run_bundle, funded_opening, day11_sheep_v233x, weedlag), 1 probed not found (orderpri2), 12 with no probe at all. The market-ordering family is not re-armed here: the frontload variant already ported onto this base (ART-V7-M1-ONTO-PIPE18-20260923, submission 56470272) read +0.73% of parent cash, under the 1.0% magnitude floor. G2a carries three arms: base+zero-idle, base+herd-swap, base+shock-guard. current_local_strongest stays V50 - the ladder has no V50 arm, so no head-to-head exists, and its own caveat says margins do not compose. Artifacts: g0_inventory.json, g0_source_audit_pipe18.json"
  }
 }
