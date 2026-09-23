@@ -1,0 +1,58 @@
+{
+ "captured_at": "2026-09-22T21:05:00Z",
+ "source": "python - within the incumbent-restore worktree: sha256 of each retained tar, tools.package.canonical_content_sha256_v3(tar), sha256 of each tar member, git cat-file blob HEAD:<fixture>/main.py for fixture-backed rows",
+ "kind": "derived_diagnostic",
+ "why": "AGENTS.md requires the recoverability of the latest-two members a candidate would displace to be checked before upload, and the register must say which anchors can actually be rebuilt.",
+ "packages_measured": {
+  "dist/sub-v7m1-onto-pipe18-isolated.tar.gz": {
+   "present": true,
+   "package_sha256": "2491348465b26d978f946accb0f3e8c35fe6913bc516dfcdfcafab90d6bae4fb",
+   "canonical_sha256_v3": "2c84e108beb2901fb51b28ffa0be80f490a79a856171063622252de2d3f60935",
+   "members": {
+    "main.py": "60b1a32efd706084e902a39f2c1d3d1cd81c08068264f454d2e3db50330e3114"
+   },
+   "matches_the_hash_in_the_live_submission_description": true,
+   "in_git": false
+  },
+  "dist/oss-refresh-20260922/pipe18.tar.gz": {
+   "present": true,
+   "package_sha256": "c4058314674046d76bd519e3e70bc89270cbe5fc57d9fdd4c03950e445ce6210",
+   "canonical_sha256_v3": "dca85cb116aa4cb7d7093e2a5cb9d19e3043f08b56053cb972abb764300fd478",
+   "members": {
+    "main.py": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7"
+   },
+   "matches_catalog_row": true,
+   "in_git": false
+  },
+  "dist/oss-refresh-20260922/farmer-wheat.tar.gz": {
+   "present": true,
+   "package_sha256": "9db6046a9845c84b76ff346fed9ca8e8b279d8e358d04c5b354d4f64f7a03bb2",
+   "canonical_sha256_v3": "d690b7c82ec27632be22695dcc04dae77deed929ea2d0b3a42385436d6c766d4",
+   "members": {
+    "main.py": "3abd40ee238911772bfc496d61283e119707f81a19797fe2f0b47aa3039ceb5e"
+   },
+   "matches_catalog_row": true,
+   "in_git": false
+  }
+ },
+ "behavior_fingerprint_v1_recomputed": {
+  "captured_at": "2026-09-22T21:14:00Z",
+  "source": "each retained tar extracted to a temporary folder, then PYTHONHASHSEED=0 python tools/fingerprint_v1.py <extracted>/main.py run from this worktree",
+  "probe": "pinned kaggle_environments 1.32.7, seats [candidate, pass], seeds 424242 and 777001",
+  "values": {
+   "dist/sub-v7m1-onto-pipe18-isolated.tar.gz": "fingerprint_v1:4bb83cf2828b6095:97a66f02235f1fa3",
+   "dist/oss-refresh-20260922/pipe18.tar.gz": "fingerprint_v1:ce73bdd24de20e0b:0ad97762c07ac01a",
+   "dist/oss-refresh-20260922/farmer-wheat.tar.gz": "fingerprint_v1:569cdbb0fc2d7dd1:cb6e12d23e3e2591"
+  },
+  "reading": "All three differ, so the self-developed port is not a behavior-equivalent capture of the parent that shares its scored window. tools/submission_guard.py compares fingerprints in this grammar only, and the register's older rows carry pre-v1 probe strings it classifies as legacy, so recording the v1 value for the two packages now occupying the window is what turns the next challenger's equivalence test from a string match into a real comparison."
+ },
+ "fixture_backed_rows_whose_committed_blob_equals_the_recorded_source_sha256": [
+  "ART-OSS-V53-OPENING-SIGNATURE-20260921",
+  "ART-OSS-TWO-COINS-ISOLATED",
+  "ART-OSS-HERD-SAFE-2700-ISOLATED",
+  "ART-OSS-PEAK-FARM-20260920",
+  "ART-OSS-COUNTERING-BIG3-20260920",
+  "ART-OSS-V50-EARLY-YARN-20260920"
+ ],
+ "reading": "Both current slot occupants are rebuildable to the coin on this machine and neither is rebuildable from a clone, because dist/ is gitignored. The only rows that are reproducible from a fresh clone are the six fixture-backed ones above, and their bytes are verified byte-for-byte against the register. That gap - not a missing flag - is what keeps the safety anchor from being clone-reproducible."
+}

@@ -39,7 +39,10 @@
     "public_wdl": "56W/1D/13L",
     "worst_public_margin": -1208.0,
     "interpretation": "NEW_QUALITATIVE_LOSS_EVIDENCE; newly synced public episodes included two wins (+274, +282) and two losses (-178, -1208). The -1208 loss is worse than the prior -710 tail and can justify a preregistered bounded refresh-attribution card."
-   }
+   },
+   "behavior_fingerprint_v1": "fingerprint_v1:8931e650c1e15ef1:a9e694cae9bc8c33",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:26:57+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-v46-isolated.tar.gz"
   },
   {
    "artifact_id": "ART-OSS-PIPE7-REPAIRED-ISOLATED",
@@ -81,7 +84,10 @@
     "semantics": "unchanged; unified diff is 8 lines containing exactly one removed blank line",
     "verification": "py_compile passes after repair; 6926 of 6927 lines are byte-identical to the published bytes",
     "boundary": "The author's intended behavior cannot be observed directly because the published bytes do not parse; this repair is inferred to be semantics-preserving, not proven. Note pipe-5 failed at the same line 696, so the defect travels with this author's lineage."
-   }
+   },
+   "behavior_fingerprint_v1": "fingerprint_v1:19b45f2175714018:2c16e487acded161",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:27:05+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-pipe7-repaired-isolated.tar.gz"
   },
   {
    "artifact_id": "ART-SELF-H5-SALE-RACE",
@@ -114,7 +120,10 @@
     "episode_snapshot": "replay_catalog/references/submission-56277621-episode-snapshot-2026-09-16T1145Z.json",
     "interpretation": "NO_PUBLIC_GAMES_NOT_STRENGTH_EVIDENCE"
    },
-   "catalog_evidence": "src/agent/experiments/results/h5_vs_v45_promotion_control/decision.json"
+   "catalog_evidence": "src/agent/experiments/results/h5_vs_v45_promotion_control/decision.json",
+   "behavior_fingerprint_v1": "fingerprint_v1:c779897af4e3ae97:fd67e7254ea7a89f",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:27:13+00:00",
+   "behavior_fingerprint_v1_source": "src\\agent\\experiments\\results\\ledger_pruned_sale_race_continuation\\candidate_h5.tar.gz"
   },
   {
    "artifact_id": "ART-AHMED-V45-ISOLATED",
@@ -143,7 +152,10 @@
     "public_score": 2720.5,
     "latest_two": true
    },
-   "catalog_evidence": "replay_catalog/submissions/56266203.json"
+   "catalog_evidence": "replay_catalog/submissions/56266203.json",
+   "behavior_fingerprint_v1": "fingerprint_v1:e5cad972f39b92de:13eac04729b37273",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:27:20+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-v45-isolated.tar.gz"
   },
   {
    "artifact_id": "ART-SHIP-MAIN-PRODUCTION",
@@ -160,7 +172,10 @@
    "source": "dist/sub-ship-main-production.tar.gz",
    "package_commit": "4010e04",
    "build_id": "0.1+4010e04.c46195f1.cf2f1a8d.839e5ecb.470a9ac4",
-   "note": "Versioned identity: v1 and v3 are verified; old legacy value retained only for audit history."
+   "note": "Versioned identity: v1 and v3 are verified; old legacy value retained only for audit history.",
+   "behavior_fingerprint_v1": "fingerprint_v1:40dd5e10f55a0b84:4165204b9b58e2c0",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:27:28+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-ship-main-production.tar.gz"
   },
   {
    "artifact_id": "ART-YARN-HERD14",
@@ -207,7 +222,10 @@
    "source_tag": "sub/2026-09-13-top1-cap2-56205001",
    "restore_eligible": false,
    "status": "RETIRED_LEGACY",
-   "note": "RETIRED_LEGACY. 56205001 was an accidental restore accepted when latest-two no longer contained 55475353; do not restore again. Hungarian lock is not the upload incumbent."
+   "note": "RETIRED_LEGACY. 56205001 was an accidental restore accepted when latest-two no longer contained 55475353; do not restore again. Hungarian lock is not the upload incumbent.",
+   "behavior_fingerprint_v1": "fingerprint_v1:d08f26ace3250c64:4df8294d3f87cb1b",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:27:37+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-TOP1-CAP2-55475353-6ad08fe.tar.gz"
   },
   {
    "artifact_id": "ART-FERT-PAIR",
@@ -232,7 +250,10 @@
    "package_commit": "add829c",
    "build_id": "oss0909+add829c",
    "source_tag": "sub/2026-09-10-oss-0909-isolated-56146840",
-   "note": "Isolated shop-router-0909 whole package plus ONLINE PASS wrapper. Operator authorized displacing King restore 56114315."
+   "note": "Isolated shop-router-0909 whole package plus ONLINE PASS wrapper. Operator authorized displacing King restore 56114315.",
+   "behavior_fingerprint_v1": "fingerprint_v1:c5b8e021563691b2:8097028bc4990beb",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:27:45+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-oss-0909-isolated-56146840.tar.gz"
   },
   {
    "artifact_id": "ART-OSS-TWO-COINS-ISOLATED",
@@ -246,7 +267,10 @@
    "source": "dist/sub-two-coins-isolated-56176853.tar.gz",
    "fixture": "tests/fixtures/opponents/oss-two-coins-lb-2650",
    "source_tag": null,
-   "note": "Archive members match the frozen fixture after CRLF normalization where applicable. Only effective configuration delta versus ART-OSS-HERD-SAFE-2700 is settings.sale_horizon 2 versus 3. No annotated submission tag, LICENSE.txt package member, or audited replay manifest exists. Not an incumbent safety anchor."
+   "note": "Archive members match the frozen fixture after CRLF normalization where applicable. Only effective configuration delta versus ART-OSS-HERD-SAFE-2700 is settings.sale_horizon 2 versus 3. No annotated submission tag, LICENSE.txt package member, or audited replay manifest exists. Not an incumbent safety anchor.",
+   "behavior_fingerprint_v1": "fingerprint_v1:0eed7e3a59452fbc:ce085bcc201a55d0",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:27:52+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-two-coins-isolated-56176853.tar.gz"
   },
   {
    "artifact_id": "ART-PUBLIC-KING-V4E-RC4",
@@ -280,7 +304,10 @@
    "behavior_fingerprint": "e5528af1aaa601fb94decf7b66ec0f5b286c49bb1a98e01a442627fa07d03043",
    "source": "dist/sub-guru-isolated-challenger.tar.gz",
    "note": "Isolated Guru overlay copy. Highest frozen publicScore of any of our uploads; local dual-seat H2H is the weakest of the OSS-era set, so the frozen score is time-biased evidence, not current strength.",
-   "behavior_fingerprint_note": "Full 64-hex seed-0-vs-PASS digest; an earlier truncated 32-hex value in this entry was a defect and is corrected."
+   "behavior_fingerprint_note": "Full 64-hex seed-0-vs-PASS digest; an earlier truncated 32-hex value in this entry was a defect and is corrected.",
+   "behavior_fingerprint_v1": "fingerprint_v1:886c55502b16677d:ff6b2981a22ccdf6",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:27:59+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-guru-isolated-challenger.tar.gz"
   },
   {
    "artifact_id": "ART-OSS-HERD-SAFE-2700-ISOLATED",
@@ -299,7 +326,10 @@
    "source_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977",
    "package_sha256": "c39aaffaca3401fab080f169debce46cb93b2a117c71153e4ffa54430a38aa1f",
    "fixture": "tests/fixtures/submissions/herd-safe-2700",
-   "source_tag": null
+   "source_tag": null,
+   "behavior_fingerprint_v1": "fingerprint_v1:6e04e04aa2c3c8b7:9570a87bf1bd12a8",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:28:06+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-herd-safe-2700-isolated.tar.gz"
   },
   {
    "artifact_id": "ART-SALE-DEPTH-PRIORITY-E01",
@@ -314,7 +344,10 @@
    "behavior_fingerprint": "8752d9ab06ad0df87d83f41812742dababe13e2fa23090a20c2f2b61d7334673",
    "source": "dist/sub-sale-depth-priority-e01-56203590.tar.gz",
    "note": "Original upload package was not retained locally. Hash recomputed from the member set under src/agent/experiments/candidates/sale_depth_priority_e01 on exp/win/sale-depth-priority; treat as RECONSTRUCTED for duplicate detection only.",
-   "behavior_fingerprint_note": "Full 64-hex seed-0-vs-PASS digest; an earlier truncated 32-hex value in this entry was a defect and is corrected."
+   "behavior_fingerprint_note": "Full 64-hex seed-0-vs-PASS digest; an earlier truncated 32-hex value in this entry was a defect and is corrected.",
+   "behavior_fingerprint_v1": "fingerprint_v1:6d3ff5be48d563f6:85b06cfb7e40c62a",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:28:13+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-sale-depth-priority-e01-56203590.tar.gz"
   },
   {
    "artifact_id": "ART-AHMED-V41-ISOLATED",
@@ -333,7 +366,10 @@
    "status": "PARTIAL_REVIEW",
    "restore_eligible": false,
    "evidence": "replay_catalog/references/onlyfarms-submission-closeout-2026-09-14.json",
-   "note": "Local archive main.py equals local upstream extract. CLI upload description matches their hash prefixes. No server archive download or release gate is reconstructed; no promotion."
+   "note": "Local archive main.py equals local upstream extract. CLI upload description matches their hash prefixes. No server archive download or release gate is reconstructed; no promotion.",
+   "behavior_fingerprint_v1": "fingerprint_v1:a7fc507eb251a5b1:fd67e7254ea7a89f",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:28:21+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-v41-isolated.tar.gz"
   },
   {
    "artifact_id": "ART-AHMED-V43-ISOLATED",
@@ -353,7 +389,10 @@
    "status": "WAITING_FOR_CONVERGENCE",
    "restore_eligible": false,
    "evidence": "src/agent/experiments/results/oss_v43_reproduction/decision.json",
-   "note": "Isolated source-bytes reproduction of Ahmed V43. Uploaded after release verification and a preregistered direct H2H gate against source-locked V42. The package-level panel is SATURATED_NO_RESOLUTION for ranking; no incumbent promotion or restore."
+   "note": "Isolated source-bytes reproduction of Ahmed V43. Uploaded after release verification and a preregistered direct H2H gate against source-locked V42. The package-level panel is SATURATED_NO_RESOLUTION for ranking; no incumbent promotion or restore.",
+   "behavior_fingerprint_v1": "fingerprint_v1:c779897af4e3ae97:fd67e7254ea7a89f",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:28:28+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-v43-isolated.tar.gz"
   },
   {
    "artifact_id": "ART-AHMED-V44-ISOLATED",
@@ -384,7 +423,10 @@
     "public_score": 2680.7,
     "latest_two": true
    },
-   "catalog_evidence": "replay_catalog/submissions/56258575.json"
+   "catalog_evidence": "replay_catalog/submissions/56258575.json",
+   "behavior_fingerprint_v1": "fingerprint_v1:c779897af4e3ae97:fd67e7254ea7a89f",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:28:35+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-v44-isolated.tar.gz"
   },
   {
    "artifact_id": "ART-AHMED-V49-ISOLATED",
@@ -404,7 +446,10 @@
    "status": "PENDING",
    "restore_eligible": false,
    "evidence": "src/agent/experiments/results/oss_v49_screen_20260919/decision.json",
-   "note": "Isolated Ahmed V49 source reproduction. Local promotion screen against in-slot V46 passed 16W/0D/0L seed clusters with Wilson lower 0.806; package-level result does not prove the funded-sale mechanism causal value or online convergence."
+   "note": "Isolated Ahmed V49 source reproduction. Local promotion screen against in-slot V46 passed 16W/0D/0L seed clusters with Wilson lower 0.806; package-level result does not prove the funded-sale mechanism causal value or online convergence.",
+   "behavior_fingerprint_v1": "fingerprint_v1:52b8540008b88b63:de973214dcf1b016",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:28:43+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-v49-isolated.tar.gz"
   },
   {
    "artifact_id": "ART-OSS-PEAK-FARM-20260920",
@@ -424,7 +469,10 @@
    "restore_eligible": false,
    "evidence": "src/agent/experiments/results/oss_20260920_v49_screen/decision.json",
    "note": "Observation challenger uploaded by explicit operator override because the local 8-seed gate is low-power for small effects. Local screen vs V49 was 6W/0D/2L seed clusters, 12W/0D/4L games, 0 crash; this is not a strict promotion-gate pass. Uploaded as 56380562 on 2026-09-20T04:38:43.027000+00:00.",
-   "fixture": "tests/fixtures/opponents/oss-peak-farm"
+   "fixture": "tests/fixtures/opponents/oss-peak-farm",
+   "behavior_fingerprint_v1": "fingerprint_v1:958cbc0af1835fce:2be30fb0a87ecdbb",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:28:51+00:00",
+   "behavior_fingerprint_v1_source": "dist\\oss-peak-farm-20260920.tar.gz"
   },
   {
    "artifact_id": "ART-OSS-COUNTERING-BIG3-20260920",
@@ -444,7 +492,10 @@
    "restore_eligible": false,
    "evidence": "src/agent/experiments/results/oss_20260920_v49_screen/decision.json",
    "note": "Observation challenger uploaded by explicit operator override because the local 8-seed gate is low-power for small effects. Local screen vs V49 was 5W/0D/3L seed clusters, 10W/0D/6L games, 0 crash; this is not a strict promotion-gate pass. Decoded source and seed-0 behavior digest duplicate laveshjadon/kagriculture-winning-notebook. Uploaded as 56380573 on 2026-09-20T04:39:17.517000+00:00.",
-   "fixture": "tests/fixtures/opponents/oss-countering-big3"
+   "fixture": "tests/fixtures/opponents/oss-countering-big3",
+   "behavior_fingerprint_v1": "fingerprint_v1:70cec1b985775892:4730b02a7e42bb98",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:28:59+00:00",
+   "behavior_fingerprint_v1_source": "dist\\oss-countering-big3-20260920.tar.gz"
   },
   {
    "artifact_id": "ART-OSS-V50-EARLY-YARN-20260920",
@@ -465,7 +516,10 @@
    "restore_eligible": false,
    "evidence": "src/agent/experiments/results/oss_20260920_full_refresh/v50_vs_v49.json",
    "note": "Isolated Ahmed V50 source reproduction. Local screen against V49 was 8W/0D/0L seed clusters, 16W/0D/0L games, 0 crash, Wilson lower 0.6756. Uploaded as 56383801 on 2026-09-20T06:46:54.087000+00:00. Package-level result does not prove v233x or weedlag independent causal value.",
-   "fixture": "tests/fixtures/opponents/oss-v50-early-yarn"
+   "fixture": "tests/fixtures/opponents/oss-v50-early-yarn",
+   "behavior_fingerprint_v1": "fingerprint_v1:4ce49a4b614e4ffb:093d5127510231a6",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:29:07+00:00",
+   "behavior_fingerprint_v1_source": "dist\\oss-v50-early-yarn-20260920.tar.gz"
   },
   {
    "artifact_id": "ART-OSS-V53-OPENING-SIGNATURE-20260921",
@@ -487,7 +541,10 @@
    "evidence": ".research/v53_registry_row_draft.json + .research/community_chassis_20260921/slot_ordering_panel.json",
    "note": "In-slot latest-two member uploaded 2026-09-20T16:33:42Z as 56401279. Direct adoption of public notebook ahmedberatozer/kaggriculture-v53-opening-signature; not a self-research result. Frozen source now clone-reproducible via the fixture path; package_commit/source_tag remain for the operator ledger pass. restore_eligible stays false until the operator names this artifact id in a restore request.",
    "package_commit": "696429c",
-   "tag_note": "tag points at the registration commit carrying the clone-reproducible fixture bytes; package_commit is that commit, not a Kaggle build step"
+   "tag_note": "tag points at the registration commit carrying the clone-reproducible fixture bytes; package_commit is that commit, not a Kaggle build step",
+   "behavior_fingerprint_v1": "fingerprint_v1:60ae5b4bbd8b85ed:bea55e1dcdac850b",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:29:14+00:00",
+   "behavior_fingerprint_v1_source": "dist\\oss-v53-opening-signature-20260921.tar.gz"
   },
   {
    "artifact_id": "ART-OSS-FARMER-WHEAT-20260922",
@@ -520,7 +577,10 @@
     "submission_id": "56445003",
     "status": "PENDING",
     "latest_two": false
-   }
+   },
+   "behavior_fingerprint_v1": "fingerprint_v1:569cdbb0fc2d7dd1:cb6e12d23e3e2591",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:29:23+00:00",
+   "behavior_fingerprint_v1_source": "dist\\oss-refresh-20260922\\farmer-wheat.tar.gz"
   },
   {
    "artifact_id": "ART-OSS-PIPE18-20260922",
@@ -553,16 +613,77 @@
     "submission_id": "56445007",
     "status": "PENDING",
     "latest_two": false
-   }
+   },
+   "behavior_fingerprint_v1": "fingerprint_v1:ce73bdd24de20e0b:0ad97762c07ac01a",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:29:31+00:00",
+   "behavior_fingerprint_v1_source": "dist\\oss-refresh-20260922\\pipe18.tar.gz"
+  },
+  {
+   "artifact_id": "ART-SELF-V7M1-ONTO-PIPE18-20260922",
+   "submission_ids": [
+    "56470272"
+   ],
+   "canonical_sha256": "2c84e108beb2901fb51b28ffa0be80f490a79a856171063622252de2d3f60935",
+   "canonical_sha256_v1": "d353edc0a1e0f7db95a83128a3e72ed911db617648d67536ebadee5a29eeff6a",
+   "canonical_sha256_v2": "071dff1c7f00287e6d2aa64e4a74b33c78668eb0f60913651104afa40abdb55c",
+   "canonical_sha256_v3": "2c84e108beb2901fb51b28ffa0be80f490a79a856171063622252de2d3f60935",
+   "source_sha256": "60b1a32efd706084e902a39f2c1d3d1cd81c08068264f454d2e3db50330e3114",
+   "package_sha256": "2491348465b26d978f946accb0f3e8c35fe6913bc516dfcdfcafab90d6bae4fb",
+   "source": "dist/sub-v7m1-onto-pipe18-isolated.tar.gz",
+   "behavior_fingerprint": "fingerprint_v1:4bb83cf2828b6095:97a66f02235f1fa3",
+   "source_tag": "sub/2026-09-22-v7m1-onto-pipe18-56470272",
+   "status": "UPLOADED_IN_LATEST_TWO_OBSERVATION_CHALLENGER",
+   "restore_eligible": false,
+   "evidence": "replay_catalog/references/artifact-recoverability-2026-09-22T2105Z.json",
+   "lineage": {
+    "primary_parent": "ART-OSS-PIPE18-20260922",
+    "ported_change": "reactive-v7 advance_sales front-load market layer",
+    "behavior_family": "pipe18 plus a market microstructure layer"
+   },
+   "latest_public_observation": {
+    "captured_at": "2026-09-23T01:18:40Z",
+    "source": "tools/kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv')",
+    "kind": "submission_status_observation",
+    "submission_id": "56470272",
+    "status": "COMPLETE",
+    "public_score": 2325.2,
+    "latest_two": true,
+    "prior_observations": [
+     {
+      "captured_at": "2026-09-22T21:02:34Z",
+      "public_score": 2349.5
+     },
+     {
+      "captured_at": "2026-09-22T21:45:19Z",
+      "public_score": 2365.1
+     },
+     {
+      "captured_at": "2026-09-22T22:34:27Z",
+      "public_score": 2348.7
+     }
+    ],
+    "converged": false,
+    "episode_window": {
+     "captured_at": "2026-09-23T01:18:12Z",
+     "public_episodes": 96,
+     "window_hours": 7.91,
+     "public_episodes_per_hour": 12.14
+    },
+    "note": "four reads over 8 hours went 2349.5 -> 2365.1 -> 2348.7 -> 2325.2 while episodes kept landing, so this publicScore is mid-drift; see replay_catalog/references/live-slot-state-2026-09-23T0118Z.json"
+   },
+   "note": "Self-developed market microstructure port onto the pipe18 parent, uploaded 2026-09-22T17:11:14.837000+00:00 under explicit operator authorisation as an observation challenger. This row was written at 21:05Z, four hours after the upload: the tagged commit f016851 carried the submission tag but no artifact row and no docs/SUBMISSIONS.md row, so a scored slot was held by an upload the register did not describe. Every hash above re-derives from the retained tarball with the repository's own functions, and canonical_sha256_v3 matches the hash the live submission description quotes, which is why the row could be completed rather than listed under unregistered_uploads. Not a strict promotion claim: the port's own gate reported its magnitude below the pre-registered floor. restore_eligible stays false because the package bytes live in the gitignored dist/, reproducible on this machine but not from a clone. Merge-time caveat: unmerged commit 7fbd9d7 on exp/win/clone-plan-identity registers the same upload as ART-V7-M1-ONTO-PIPE18-20260923 with a 17:20Z single-game observation of 600.0 and a non-fingerprint_v1 probe string; one upload needs one row, and this one carries the later score and the guard-grammar fingerprint.",
+   "behavior_fingerprint_v1": "fingerprint_v1:4bb83cf2828b6095:97a66f02235f1fa3",
+   "behavior_fingerprint_v1_captured_at": "2026-09-22T21:29:39+00:00",
+   "behavior_fingerprint_v1_source": "dist\\sub-v7m1-onto-pipe18-isolated.tar.gz"
   }
  ],
  "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
  "anchor_submission_ids": [
-  "56445007",
-  "56445003"
+  "56470272",
+  "56445007"
  ],
- "anchor_captured_at": "2026-09-22T15:13:51.355257+00:00",
- "anchor_source": "kaggle competitions submissions kaggriculture --csv via tools/kaggle_cli.run_kaggle; both rows observed COMPLETE",
+ "anchor_captured_at": "2026-09-22T21:02:34Z",
+ "anchor_source": "tools/kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv') read at 2026-09-22T21:02:34Z; both rows COMPLETE. Replaces the 2026-09-22T15:13Z pair {56445007, 56445003}, which the 17:11Z upload pushed out of the scored window.",
  "unregistered_uploads": [
   {
    "submission_id": "56426854",

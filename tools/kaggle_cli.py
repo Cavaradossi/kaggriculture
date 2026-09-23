@@ -14,6 +14,7 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -69,3 +70,29 @@ def run_kaggle(*args, timeout=120, check=True):
         cmd, cwd=ROOT, text=True, capture_output=True, encoding="utf-8", errors="replace",
         env=kaggle_env(), timeout=timeout, check=check,
     )
+
+
+def main(argv=None):
+    """Forward this script's arguments to the Kaggle CLI and relay what it printed.
+
+    Measured 2026-09-22: ``python tools/kaggle_cli.py competitions submissions
+    kaggriculture --csv`` exited 0 having printed nothing, because this module had no
+    entry point. A read-only query that returns empty output is indistinguishable from
+    a query that found nothing, so an unusable invocation must fail loudly instead.
+    """
+    args = list(sys.argv[1:] if argv is None else argv)
+    if not args:
+        print("usage: python tools/kaggle_cli.py <kaggle arguments...>", file=sys.stderr)
+        return 2
+    try:
+        result = run_kaggle(*args, check=False)
+    except FileNotFoundError as exc:
+        print(f"kaggle_cli: {exc}", file=sys.stderr)
+        return 127
+    sys.stdout.write(result.stdout)
+    sys.stderr.write(result.stderr)
+    return result.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

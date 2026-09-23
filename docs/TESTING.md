@@ -6,6 +6,12 @@ OS-lock release/exclusion, CSV footer noise, incomplete replay rejection,
 child timeout/output limits, Windows memory enforcement, pressure pruning and
 deduplication after eviction. Run with the existing project venv. These are
 offline infrastructure checks, not EVAL-01 and not evidence of strategy strength.
+One of them is machine-state dependent by design: `test_child_timeout_and_output_budget`
+runs through `tools/observer_storage.bounded_run`, which refuses to start a child unless at
+least 2 GiB is free, so on a loaded machine it fails with `insufficient available RAM; child
+not started`. That red is the guard working, not a regression — read it off `GlobalMemoryStatusEx`
+before blaming a branch (measured 2026-09-23T01:23Z: 1.79 GiB free of 15.69, 88% load, while the
+other nine cases in the same file passed).
 
 ## Production 与旧实现的验收边界
 

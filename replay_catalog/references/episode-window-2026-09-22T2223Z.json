@@ -1,0 +1,45 @@
+{
+ "captured_at": "2026-09-22T22:23:41Z",
+ "source": "python tools/sync_submission_replays.py episode_listing(<submission-id>) via kaggle competitions episodes <id> -v, read in-process from the incumbent-restore worktree",
+ "kind": "kaggle_episode_window_listing",
+ "why": "Upload discipline item 9 requires re-checking public episode counts, not just status and publicScore. docs/RESEARCH.md and the 21:02Z slot note both recorded 'not converged, do not rotate' while the episode counts behind that sentence had never been read.",
+ "scope_limit_of_this_endpoint": "The episodes endpoint returns a bounded recent window and does not name the teams, so this file establishes counts, states and rates but NOT self-play exclusion. Self-play needs the two-seat team names inside the raw replays: 84 episodes at about 22-32 MB each is roughly 2 GB, which is not worth pulling for this check, and tools/sync_submission_replays.py does not support pulling only the retention sample.",
+ "submissions": {
+  "56470272": {
+   "role": "self-developed market-microstructure port, in the scored window",
+   "episodes_in_window": 84,
+   "public": 83,
+   "validation": 1,
+   "states": {"COMPLETED": 84},
+   "first_episode_end": "2026-09-22T17:16:23Z",
+   "last_episode_end": "2026-09-22T22:12:33Z",
+   "hours_observed": 4.94,
+   "public_episodes_per_hour": 16.81
+  },
+  "56445007": {
+   "role": "pipe18 parent lineage, in the scored window",
+   "episodes_in_window": 161,
+   "public": 160,
+   "validation": 1,
+   "states": {"COMPLETED": 161},
+   "first_episode_end": "2026-09-21T22:58:30Z",
+   "last_episode_end": "2026-09-22T22:17:52Z",
+   "hours_observed": 23.32,
+   "public_episodes_per_hour": 6.86
+  },
+  "56445003": {
+   "role": "farmer-wheat, displaced from the window by the 17:11Z upload",
+   "episodes_in_window": 148,
+   "public": 147,
+   "validation": 1,
+   "states": {"COMPLETED": 148},
+   "last_episode_end": "2026-09-22T16:59:28Z",
+   "note": "No episode has ended after 16:59:28Z although the listing was read at 22:23Z, so pairing for a displaced submission stops at or shortly after displacement."
+  }
+ },
+ "readings": [
+  "83 public games in 4.9 hours means the self-developed port is not converged: its publicScore moved 2349.5 at 21:02Z to 2365.1 at 21:45Z while still accumulating games at about 17 an hour, twice the parent's rate.",
+  "Episode rate is not a final-evaluation quantity. The official procedure keeps the two latest submissions playing for roughly two weeks after the 09-30 deadline and scores one Bradley-Terry pass over those episodes, so what accumulates now does not carry forward; nothing here authorises rotating a slot.",
+  "One earlier open question is now half answered. The register's previous note asked whether displaced submissions keep scoring. Their episode generation demonstrably stops, which is the mechanism by which a score would freeze; the freeze itself still needs a second read of publicScore after 21:45Z, so it is recorded as measured-stop, unmeasured-freeze."
+ ]
+}
