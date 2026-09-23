@@ -116,8 +116,13 @@ The short operational path is:
 screen -> package/guard -> upload -> tag -> ledger -> convergence`.
 
 The path is reusable for every new OSS refresh.  It must preserve the capture
-command, `captured_at`, `kind`, source/main/package hashes, license caveat,
-lineage family, paired result, and the exact upload tag.  It is a release
+command, `captured_at`, `kind`, source/main/package hashes, the upstream author
+and capture reference, lineage family, paired result, and the exact upload tag.
+A license *review* is no longer one of those steps: the operator abolished it on
+2026-09-23 ("许可证审查毫无意义，相关审查都应废止"), so a capture without a license
+sidecar is recorded as such and stops being a gate or a caveat.  Shipping the
+upstream `LICENSE.txt` itself is unchanged, because that file is the attribution
+condition imposed by the license, not a review we perform.  The path is a release
 workflow, not a replacement for the research card or the strict promotion
 gate.
 
