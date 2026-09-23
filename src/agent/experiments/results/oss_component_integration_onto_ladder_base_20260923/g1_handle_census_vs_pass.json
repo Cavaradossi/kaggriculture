@@ -1,0 +1,785 @@
+{
+  "kind": "handle_census",
+  "card_id": "CARD-OSS-COMPONENT-INTEGRATION-ONTO-LADDER-BASE-20260923",
+  "base_member_sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+  "opponent": "pass",
+  "seeds_note": "outside the registered band 2400600-2400663; diagnostics only",
+  "episodes": [
+    {
+      "seed": 7100,
+      "steps": 719,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "our_money": 137330.0,
+      "opponent_money": 3000.0,
+      "opponent_agent": "pass",
+      "market_orders_emitted": 1024,
+      "orders_without_a_verb": 141,
+      "orders_by_kind": {
+        "BUY_PRODUCT": 75,
+        "BUY_PRODUCT:WHEAT": 49,
+        "SELL": 356,
+        "BUY_SEED": 172,
+        "HIRE": 266,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT:FERTILIZER": 26
+      },
+      "animal_buy_orders_by_item": {
+        "COW": 5,
+        "SHEEP": 4,
+        "GOOSE": 3
+      },
+      "hand_slots_seen": 6049,
+      "hand_idle_while_farmer_works": 271,
+      "shop_items_seen_on_day_starts": {
+        "PET_CAFE": 72,
+        "BRUNCH_SPOT": 39,
+        "PIZZA_SHOP": 12,
+        "ICE_CREAM_SHOP": 9
+      },
+      "wheat_price_samples_step_price_our_stock_market_stock": [
+        [
+          0,
+          25.0,
+          0,
+          10000
+        ],
+        [
+          1,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          2,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          3,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          4,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          5,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          6,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          7,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          8,
+          27.0,
+          3,
+          9994
+        ],
+        [
+          9,
+          27.0,
+          3,
+          9994
+        ]
+      ],
+      "wheat_price_min": 25.0,
+      "wheat_price_max": 43.0,
+      "wheat_median_price": 36.0,
+      "wheat_market_inventory_quarterile": 9779,
+      "wheat_steps_price_ge_1_3x_median": 0,
+      "wheat_steps_price_high_and_our_shed_ge_8": 0,
+      "wheat_steps_price_high_and_market_thin": 0,
+      "observation_keys": {
+        "0": [
+          "day",
+          "farms",
+          "hour",
+          "market",
+          "player",
+          "private",
+          "remainingOverageTime",
+          "step",
+          "town"
+        ],
+        "24": [
+          "day",
+          "farms",
+          "hour",
+          "market",
+          "player",
+          "private",
+          "remainingOverageTime",
+          "step",
+          "town"
+        ]
+      }
+    },
+    {
+      "seed": 7101,
+      "steps": 719,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "our_money": 203782.0,
+      "opponent_money": 3000.0,
+      "opponent_agent": "pass",
+      "market_orders_emitted": 945,
+      "orders_without_a_verb": 97,
+      "orders_by_kind": {
+        "BUY_PRODUCT": 71,
+        "BUY_PRODUCT:WHEAT": 45,
+        "SELL": 312,
+        "BUY_SEED": 188,
+        "HIRE": 263,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT:FERTILIZER": 26
+      },
+      "animal_buy_orders_by_item": {
+        "COW": 9,
+        "SHEEP": 3
+      },
+      "hand_slots_seen": 5984,
+      "hand_idle_while_farmer_works": 242,
+      "shop_items_seen_on_day_starts": {
+        "SMOOTHIE_SHOP": 42,
+        "ICE_CREAM_SHOP": 63,
+        "BRUNCH_SPOT": 27
+      },
+      "wheat_price_samples_step_price_our_stock_market_stock": [
+        [
+          0,
+          25.0,
+          0,
+          10000
+        ],
+        [
+          1,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          2,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          3,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          4,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          5,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          6,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          7,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          8,
+          27.0,
+          3,
+          9994
+        ],
+        [
+          9,
+          27.0,
+          3,
+          9994
+        ]
+      ],
+      "wheat_price_min": 25.0,
+      "wheat_price_max": 45.0,
+      "wheat_median_price": 38.0,
+      "wheat_market_inventory_quarterile": 9670,
+      "wheat_steps_price_ge_1_3x_median": 0,
+      "wheat_steps_price_high_and_our_shed_ge_8": 0,
+      "wheat_steps_price_high_and_market_thin": 0,
+      "observation_keys": {
+        "0": [
+          "day",
+          "farms",
+          "hour",
+          "market",
+          "player",
+          "private",
+          "remainingOverageTime",
+          "step",
+          "town"
+        ],
+        "24": [
+          "day",
+          "farms",
+          "hour",
+          "market",
+          "player",
+          "private",
+          "remainingOverageTime",
+          "step",
+          "town"
+        ]
+      }
+    },
+    {
+      "seed": 7102,
+      "steps": 719,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "our_money": 191829.0,
+      "opponent_money": 3000.0,
+      "opponent_agent": "pass",
+      "market_orders_emitted": 960,
+      "orders_without_a_verb": 122,
+      "orders_by_kind": {
+        "BUY_PRODUCT": 71,
+        "BUY_PRODUCT:WHEAT": 45,
+        "SELL": 302,
+        "BUY_SEED": 188,
+        "HIRE": 263,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT:FERTILIZER": 26
+      },
+      "animal_buy_orders_by_item": {
+        "COW": 9,
+        "SHEEP": 3
+      },
+      "hand_slots_seen": 5984,
+      "hand_idle_while_farmer_works": 238,
+      "shop_items_seen_on_day_starts": {
+        "ICE_CREAM_SHOP": 39,
+        "SMOOTHIE_SHOP": 24,
+        "BAKERY": 21,
+        "BRUNCH_SPOT": 18,
+        "PIZZA_SHOP": 24,
+        "YARN_STORE": 6
+      },
+      "wheat_price_samples_step_price_our_stock_market_stock": [
+        [
+          0,
+          25.0,
+          0,
+          10000
+        ],
+        [
+          1,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          2,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          3,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          4,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          5,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          6,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          7,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          8,
+          27.0,
+          3,
+          9994
+        ],
+        [
+          9,
+          27.0,
+          3,
+          9994
+        ]
+      ],
+      "wheat_price_min": 25.0,
+      "wheat_price_max": 47.0,
+      "wheat_median_price": 39.0,
+      "wheat_market_inventory_quarterile": 9644,
+      "wheat_steps_price_ge_1_3x_median": 0,
+      "wheat_steps_price_high_and_our_shed_ge_8": 0,
+      "wheat_steps_price_high_and_market_thin": 0,
+      "observation_keys": {
+        "0": [
+          "day",
+          "farms",
+          "hour",
+          "market",
+          "player",
+          "private",
+          "remainingOverageTime",
+          "step",
+          "town"
+        ],
+        "24": [
+          "day",
+          "farms",
+          "hour",
+          "market",
+          "player",
+          "private",
+          "remainingOverageTime",
+          "step",
+          "town"
+        ]
+      }
+    },
+    {
+      "seed": 7103,
+      "steps": 719,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "our_money": 186880.0,
+      "opponent_money": 3000.0,
+      "opponent_agent": "pass",
+      "market_orders_emitted": 960,
+      "orders_without_a_verb": 118,
+      "orders_by_kind": {
+        "BUY_PRODUCT": 71,
+        "BUY_PRODUCT:WHEAT": 45,
+        "SELL": 306,
+        "BUY_SEED": 188,
+        "HIRE": 263,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT:FERTILIZER": 26
+      },
+      "animal_buy_orders_by_item": {
+        "COW": 9,
+        "SHEEP": 3
+      },
+      "hand_slots_seen": 5984,
+      "hand_idle_while_farmer_works": 243,
+      "shop_items_seen_on_day_starts": {
+        "ICE_CREAM_SHOP": 60,
+        "PET_CAFE": 24,
+        "PIZZA_SHOP": 21,
+        "FARMERS_MARKET": 12,
+        "BAKERY": 9,
+        "SMOOTHIE_SHOP": 6
+      },
+      "wheat_price_samples_step_price_our_stock_market_stock": [
+        [
+          0,
+          25.0,
+          0,
+          10000
+        ],
+        [
+          1,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          2,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          3,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          4,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          5,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          6,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          7,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          8,
+          27.0,
+          3,
+          9994
+        ],
+        [
+          9,
+          27.0,
+          3,
+          9994
+        ]
+      ],
+      "wheat_price_min": 25.0,
+      "wheat_price_max": 47.0,
+      "wheat_median_price": 39.0,
+      "wheat_market_inventory_quarterile": 9644,
+      "wheat_steps_price_ge_1_3x_median": 0,
+      "wheat_steps_price_high_and_our_shed_ge_8": 0,
+      "wheat_steps_price_high_and_market_thin": 0,
+      "observation_keys": {
+        "0": [
+          "day",
+          "farms",
+          "hour",
+          "market",
+          "player",
+          "private",
+          "remainingOverageTime",
+          "step",
+          "town"
+        ],
+        "24": [
+          "day",
+          "farms",
+          "hour",
+          "market",
+          "player",
+          "private",
+          "remainingOverageTime",
+          "step",
+          "town"
+        ]
+      }
+    },
+    {
+      "seed": 7104,
+      "steps": 719,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "our_money": 170515.0,
+      "opponent_money": 3000.0,
+      "opponent_agent": "pass",
+      "market_orders_emitted": 964,
+      "orders_without_a_verb": 118,
+      "orders_by_kind": {
+        "BUY_PRODUCT": 72,
+        "BUY_PRODUCT:WHEAT": 45,
+        "SELL": 308,
+        "BUY_SEED": 188,
+        "HIRE": 264,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT:FERTILIZER": 27
+      },
+      "animal_buy_orders_by_item": {
+        "COW": 9,
+        "SHEEP": 3
+      },
+      "hand_slots_seen": 6004,
+      "hand_idle_while_farmer_works": 245,
+      "shop_items_seen_on_day_starts": {
+        "PIZZA_SHOP": 27,
+        "BAKERY": 42,
+        "SMOOTHIE_SHOP": 27,
+        "ICE_CREAM_SHOP": 27,
+        "PET_CAFE": 9
+      },
+      "wheat_price_samples_step_price_our_stock_market_stock": [
+        [
+          0,
+          25.0,
+          0,
+          10000
+        ],
+        [
+          1,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          2,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          3,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          4,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          5,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          6,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          7,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          8,
+          27.0,
+          3,
+          9994
+        ],
+        [
+          9,
+          27.0,
+          3,
+          9994
+        ]
+      ],
+      "wheat_price_min": 25.0,
+      "wheat_price_max": 46.0,
+      "wheat_median_price": 39.0,
+      "wheat_market_inventory_quarterile": 9636,
+      "wheat_steps_price_ge_1_3x_median": 0,
+      "wheat_steps_price_high_and_our_shed_ge_8": 0,
+      "wheat_steps_price_high_and_market_thin": 0,
+      "observation_keys": {
+        "0": [
+          "day",
+          "farms",
+          "hour",
+          "market",
+          "player",
+          "private",
+          "remainingOverageTime",
+          "step",
+          "town"
+        ],
+        "24": [
+          "day",
+          "farms",
+          "hour",
+          "market",
+          "player",
+          "private",
+          "remainingOverageTime",
+          "step",
+          "town"
+        ]
+      }
+    },
+    {
+      "seed": 7105,
+      "steps": 719,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "our_money": 163417.0,
+      "opponent_money": 3000.0,
+      "opponent_agent": "pass",
+      "market_orders_emitted": 972,
+      "orders_without_a_verb": 117,
+      "orders_by_kind": {
+        "BUY_PRODUCT": 71,
+        "BUY_PRODUCT:WHEAT": 45,
+        "SELL": 319,
+        "BUY_SEED": 188,
+        "HIRE": 263,
+        "BUY_ANIMAL": 12,
+        "BUY_LAND": 2,
+        "BUY_PRODUCT:FERTILIZER": 26
+      },
+      "animal_buy_orders_by_item": {
+        "COW": 5,
+        "SHEEP": 4,
+        "GOOSE": 3
+      },
+      "hand_slots_seen": 5984,
+      "hand_idle_while_farmer_works": 241,
+      "shop_items_seen_on_day_starts": {
+        "BRUNCH_SPOT": 39,
+        "BAKERY": 24,
+        "SMOOTHIE_SHOP": 30,
+        "PET_CAFE": 18,
+        "YARN_STORE": 15,
+        "PIZZA_SHOP": 6
+      },
+      "wheat_price_samples_step_price_our_stock_market_stock": [
+        [
+          0,
+          25.0,
+          0,
+          10000
+        ],
+        [
+          1,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          2,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          3,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          4,
+          27.0,
+          5,
+          9994
+        ],
+        [
+          5,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          6,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          7,
+          27.0,
+          4,
+          9994
+        ],
+        [
+          8,
+          27.0,
+          3,
+          9994
+        ],
+        [
+          9,
+          27.0,
+          3,
+          9994
+        ]
+      ],
+      "wheat_price_min": 25.0,
+      "wheat_price_max": 42.0,
+      "wheat_median_price": 39.0,
+      "wheat_market_inventory_quarterile": 9745,
+      "wheat_steps_price_ge_1_3x_median": 0,
+      "wheat_steps_price_high_and_our_shed_ge_8": 0,
+      "wheat_steps_price_high_and_market_thin": 0,
+      "observation_keys": {
+        "0": [
+          "day",
+          "farms",
+          "hour",
+          "market",
+          "player",
+          "private",
+          "remainingOverageTime",
+          "step",
+          "town"
+        ],
+        "24": [
+          "day",
+          "farms",
+          "hour",
+          "market",
+          "player",
+          "private",
+          "remainingOverageTime",
+          "step",
+          "town"
+        ]
+      }
+    }
+  ]
+}
