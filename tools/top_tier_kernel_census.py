@@ -46,24 +46,65 @@ def read_leaderboard(zip_path: Path) -> list:
     return rows
 
 
-def read_kernel_listing(page_size: int) -> dict:
-    listings = {}
-    for sort in ("dateRun", "scoreDescending", "voteCount"):
-        done = run_kaggle("kernels", "list", "--competition", "kaggriculture",
-                          "--sort-by", sort, "--page-size", str(page_size), "--csv",
-                          check=False)
-        if done.returncode:
-            raise ValueError("kernel listing failed for %s: %s" % (sort, done.stderr[:200]))
-        lines = [line for line in done.stdout.splitlines() if line.strip()]
-        start = next((i for i, line in enumerate(lines)
-                      if line.split(",")[0].strip() == "ref"), None)
-        if start is None:
-            raise ValueError("no ref column in the %s listing; refusing to read it as empty"
-                             % sort)
-        listings[sort] = [row for row in csv.DictReader(io.StringIO("\n".join(lines[start:])))
-                          if row.get("ref")]
+LISTING_SORTS = ("dateRun", "scoreDescending", "voteCount")
+MAX_LISTING_PAGES = 40
+
+
+def listing_page(sort, page, page_size):
+    """Fetch one page of the competition kernel listing and return its rows."""
+    done = run_kaggle("kernels", "list", "--competition", "kaggriculture",
+                      "--sort-by", sort, "--page-size", str(page_size),
+                      "--page", str(page), "--csv", check=False)
+    if done.returncode:
+        raise ValueError("kernel listing failed for %s page %d: %s"
+                         % (sort, page, str(done.stderr)[:200]))
+    text = done.stdout if isinstance(done.stdout, str) else done.stdout.decode("utf-8", "replace")
+    lines = [line for line in text.splitlines() if line.strip()]
+    start = next((i for i, line in enumerate(lines)
+                  if line.split(",")[0].strip() == "ref"), None)
+    if start is None:
+        raise ValueError("no ref column in the %s page %d listing; refusing to read it as empty"
+                         % (sort, page))
+    return [row for row in csv.DictReader(io.StringIO("\n".join(lines[start:])))
+            if row.get("ref")]
+
+
+def exhaustive_listing(page_size, sorts=LISTING_SORTS, page_reader=listing_page,
+                       max_pages=MAX_LISTING_PAGES):
+    """Page each sort to its end. Returns (rows per sort, coverage per sort).
+
+    The listing is capped near 100 rows per call while the competition holds 618 kernels, so
+    reading one page used to report a ceiling over a quarter of the publishing authors.
+    """
+    listings, coverage = {}, {}
+    for sort in sorts:
+        rows, seen, reached_end, pages = [], set(), False, 0
+        for page in range(1, max_pages + 1):
+            pages = page
+            batch = page_reader(sort, page, page_size)
+            for row in batch:
+                if row["ref"] not in seen:
+                    seen.add(row["ref"])
+                    rows.append(row)
+            if len(batch) < page_size:
+                reached_end = True
+                break
+        listings[sort] = rows
+        coverage[sort] = {"pages": pages, "rows": len(rows), "reached_end": reached_end}
+        if not reached_end:
+            raise ValueError(
+                "%s did not exhaust within %d pages of %d rows (%d unique so far); a ceiling "
+                "read off a truncated listing is not a ceiling"
+                % (sort, max_pages, page_size, len(rows)))
     if not any(listings.values()):
         raise ValueError("every kernel listing came back empty; that is not a real answer")
+    return listings, coverage
+
+
+def read_kernel_listing(page_size, sorts=LISTING_SORTS, page_reader=listing_page,
+                        max_pages=MAX_LISTING_PAGES):
+    listings, _ = exhaustive_listing(page_size, sorts=sorts, page_reader=page_reader,
+                                     max_pages=max_pages)
     return listings
 
 
@@ -138,13 +179,34 @@ def rows_with_releases(board: list, kernels_by_author: dict, top: int,
     return sorted(rows, key=lambda item: item["rank"])
 
 
+RANK_BANDS = ((50, "1-50"), (250, "51-250"), (500, "251-500"), (1000, "501-1000"),
+              (None, "1001+"))
+
+
+def rank_band_counts(positions: dict) -> dict:
+    """How many publishing authors sit in each placement band of this board."""
+    counts = {label: 0 for _, label in RANK_BANDS}
+    unplaced = 0
+    for position in positions.values():
+        rank = position.get("best_rank")
+        if rank is None:
+            unplaced += 1
+            continue
+        for ceiling, label in RANK_BANDS:
+            if ceiling is None or rank <= ceiling:
+                counts[label] += 1
+                break
+    counts["unplaced"] = unplaced
+    return counts
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--leaderboard-zip", required=True)
     parser.add_argument("--snapshot-out", required=True)
     parser.add_argument("--census-out", required=True)
     parser.add_argument("--top", type=int, default=50)
-    parser.add_argument("--page-size", type=int, default=60)
+    parser.add_argument("--page-size", type=int, default=100)
     parser.add_argument("--known-token", action="append", default=[],
                         help="a slug or title fragment we already carry, repeatable")
     parser.add_argument("--our-team-id", default="16658365")
@@ -154,7 +216,7 @@ def main(argv=None) -> int:
     if not zip_path.is_absolute():
         zip_path = ROOT / zip_path
     board = read_leaderboard(zip_path)
-    listings = read_kernel_listing(args.page_size)
+    listings, listing_coverage = exhaustive_listing(args.page_size)
     kernels_by_author = group_kernels_by_author(listings)
     released_rows = rows_with_releases(board, kernels_by_author, args.top, args.known_token)
 
@@ -180,13 +242,17 @@ def main(argv=None) -> int:
                                "-p <dir>, file %s sha256 %s"
                                % (zip_path.name,
                                   hashlib.sha256(zip_path.read_bytes()).hexdigest()[:16])),
-        "kernel_source": ("tools.kaggle_cli.run_kaggle('kernels','list','--competition',"
-                          "'kaggriculture','--sort-by',<sort>,'--page-size',%d,'--csv') "
-                          "for sort in dateRun, scoreDescending, voteCount" % args.page_size),
+        "kernel_source": ("tools.top_tier_kernel_census.exhaustive_listing -> "
+                          "run_kaggle('kernels','list','--competition','kaggriculture',"
+                          "'--sort-by',<sort>,'--page-size',%d,'--page',<n>,'--csv') for sort "
+                          "in %s, paged until each sort returns a short page"
+                          % (args.page_size, ", ".join(LISTING_SORTS))),
+        "kernel_listing_coverage": listing_coverage,
         "card_note": "This is gate G0 census output. A score here is the opponent's public "
                      "Bradley-Terry reading at capture time; it selects what to measure and "
-                     "is never the measurement, and the kernel listing only reaches the "
-                     "page size asked for, so a team with no hit may simply not be listed.",
+                     "is never the measurement. The listing is now read to exhaustion, so an "
+                     "author absent here publishes nothing; a team that publishes nothing at "
+                     "all is still invisible to this join.",
         "board_size": len(board),
         "teams_above_us": (sum(1 for value in scores if value > our_score)
                            if our_score is not None else None),
@@ -196,6 +262,7 @@ def main(argv=None) -> int:
         "our_team": (ours[0] if ours else None),
         "released_pool_ceiling": {
             "publishing_authors": len(author_positions),
+            "publishing_authors_by_best_rank_band": rank_band_counts(author_positions),
             "best_rank_among_publishing_authors": (ranked_authors[0] if ranked_authors
                                                    else None),
             "publishing_authors_inside_top_fifty": [

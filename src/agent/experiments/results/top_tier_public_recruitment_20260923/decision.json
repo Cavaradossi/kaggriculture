@@ -238,5 +238,52 @@
     "g2a_screen_summary.json",
     "planning_kernels_listing_20260923T0528Z.json",
     "replay_catalog/references/leaderboard-2026-09-23.json"
+  ],
+  "amendments": [
+    {
+      "amended_at": "2026-09-23T07:26:00+00:00",
+      "what_changed": "The G0 census read one page per sort of the kernel listing, which served 58 authors. The listing actually holds 618 kernels by 252 authors and the CLI serves ~100 rows a page, so paging was required; tools/top_tier_kernel_census.py now pages every sort to exhaustion and raises if a sort will not end.",
+      "verdict_effect": "None inside the preregistered band. candidate_selection_rule step_two cuts at the top fifty of the board, and over the exhaustive listing exactly one publishing author is inside it (best rank 23, publicScore 2908.7 at capture), the same aurax7 team the card screened.",
+      "corrected_census_numbers": {
+        "board_rows": 9884,
+        "publishing_authors": 252,
+        "publishing_authors_by_best_rank_band": {
+          "1-50": 1,
+          "51-250": 5,
+          "251-500": 18,
+          "501-1000": 25,
+          "1001+": 186,
+          "unplaced": 17
+        },
+        "listing_coverage": {
+          "dateRun": {
+            "pages": 7,
+            "rows": 618,
+            "reached_end": true
+          },
+          "scoreDescending": {
+            "pages": 7,
+            "rows": 618,
+            "reached_end": true
+          },
+          "voteCount": {
+            "pages": 7,
+            "rows": 618,
+            "reached_end": true
+          }
+        },
+        "score_at_rank": {
+          "10": 2966.5,
+          "25": 2894.4,
+          "50": 2817.1,
+          "100": 2747.4,
+          "250": 2650.0,
+          "500": 2533.9
+        },
+        "census_artifact": "src\\agent\\experiments\\results\\top_tier_public_recruitment_20260923\\g0_leaderboard_kernel_census_exhaustive_20260923.json"
+      },
+      "what_this_card_never_saw": "23 publishing authors sit between rank 51 and rank 500 (5 in 51-250, 18 in 251-500), a band that contains the board level of our strongest recoverable package. Screening them is a different question than the one preregistered here and needs its own card with an explicit band change. Two of the top-50 author's six kernels (reactive-router-v2 and -v6) were also never pulled, because the intake capped candidates at five.",
+      "self_play_note": "Nothing in this amendment used an engine game: the correction is a selection-evidence re-run over a committed board export and a live listing."
+    }
   ]
 }

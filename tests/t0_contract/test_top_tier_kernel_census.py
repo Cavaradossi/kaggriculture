@@ -12,8 +12,8 @@ import zipfile
 import pytest
 
 from tools.top_tier_kernel_census import (
-    already_held, author_of, group_kernels_by_author, position_of_authors,
-    read_leaderboard, rows_with_releases,
+    already_held, author_of, exhaustive_listing, group_kernels_by_author,
+    position_of_authors, rank_band_counts, read_leaderboard, rows_with_releases,
 )
 
 COLUMNS = ["Rank", "TeamId", "TeamName", "LastSubmissionDate", "Score",
@@ -98,3 +98,51 @@ def test_already_held_is_a_name_hint_and_not_the_hash_check():
     assert already_held("someone/shop-router-reactive-v7", "Shop Router Reactive V7",
                         ["router-reactive"]) is True
     assert already_held("someone/other-thing", "Other Thing", ["router-reactive"]) is False
+
+
+def rows_for(page, page_size, total):
+    """A synthetic listing: full pages until `total` rows have been served."""
+    start = (page - 1) * page_size
+    return [{"ref": "author%d/kernel%d" % (index % 7, index), "title": "t",
+             "lastRunTime": "", "totalVotes": "0"}
+            for index in range(start, min(start + page_size, total))]
+
+
+def test_pages_are_read_until_one_comes_back_short():
+    calls = []
+
+    def reader(sort, page, page_size):
+        calls.append((sort, page))
+        return rows_for(page, page_size, total=250)
+
+    listings, coverage = exhaustive_listing(100, sorts=("dateRun",), page_reader=reader)
+    assert [page for _, page in calls] == [1, 2, 3]
+    assert coverage["dateRun"] == {"pages": 3, "rows": 250, "reached_end": True}
+    assert len(listings["dateRun"]) == 250
+
+
+def test_a_listing_that_never_ends_is_refused_rather_than_reported_as_a_ceiling():
+    def reader(sort, page, page_size):
+        return rows_for(page, page_size, total=10 ** 9)
+
+    with pytest.raises(ValueError, match="did not exhaust"):
+        exhaustive_listing(100, sorts=("dateRun",), page_reader=reader, max_pages=5)
+
+
+def test_a_row_served_twice_by_overlapping_pages_counts_once():
+    def reader(sort, page, page_size):
+        return [{"ref": "author/shared-kernel", "title": "t"},
+                {"ref": "author/kernel-%d" % page, "title": "t"}] if page < 3 else [
+                    {"ref": "author/shared-kernel", "title": "t"}]
+
+    listings, coverage = exhaustive_listing(2, sorts=("dateRun",), page_reader=reader)
+    refs = [row["ref"] for row in listings["dateRun"]]
+    assert len(refs) == len(set(refs)) == coverage["dateRun"]["rows"]
+
+
+def test_an_author_sits_in_exactly_one_placement_band():
+    bands = rank_band_counts({"a": {"best_rank": 12}, "b": {"best_rank": 120},
+                              "c": {"best_rank": 260}, "d": {"best_rank": 900},
+                              "e": {"best_rank": 4100}, "f": {"best_rank": None}})
+    assert bands == {"1-50": 1, "51-250": 1, "251-500": 1, "501-1000": 1, "1001+": 1,
+                     "unplaced": 1}
