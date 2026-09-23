@@ -1,7 +1,12 @@
 {
  "card_id": "CARD-SELL-ORDER-LOT-SHAPE-20260923",
  "class": "PRODUCTION_CANDIDATE",
- "status": "PLAN_READY",
+ "status": "DECIDED_LOT_SHAPE_BOUND_BELOW_FUNDING_LINE",
+ "decided_at": "2026-09-23T14:06Z",
+ "amendments": {
+  "A1_bound_definition": "Gate G0 was implemented with a first ceiling that credited a displaced unit with the price its own block opened at. That is an estimate, not an upper bound, because the town drains shared inventory between turns; corrected in place to definition version 2, which credits the best price that product demonstrably fetched later in the same game from either seat. The two games recorded under version 1 were deleted, not merged into the reading. Six t0 contract tests now pin the arithmetic. No threshold, band or arm ladder moved.",
+  "A2_arms_that_cannot_fire": "The registered ladder {12, 25, 50, 100} included caps that cannot fire on this parent: the widest settled block across the 32 G0 games was 32 units, so the 50 and 100 arms emit the parent's rows unchanged. They are reported as non-working rather than as tested-and-negative, and the closure is stated for the caps that did fire (12 gives 628.3, 25 gives 41.3 coins per cluster)."
+ },
  "classification_version": 1,
  "submission_capable": true,
  "distance_to_upload": "one_zero_game_ceiling_bound_then_one_identity_gate_then_a_paired_cash_screen_on_the_frozen_parent; release verification only after a screen winner exists",
@@ -102,5 +107,13 @@
   "It does not claim anything about the live opponent mix: both examiners are fixed replays in the pinned engine, and a paired win there is mechanism evidence, not promotion evidence.",
   "It does not touch the local strongest base pipe18. If a cap wins on this parent, moving it onto that base is a separate card with a fresh selection."
  ],
- "progress": {"stage": "PLAN_READY", "games_spent": 0, "updated_at": "2026-09-23T13:33Z"}
+ "progress": {
+  "stage": "CLOSED_AT_G0",
+  "games_spent": 32,
+  "candidate_games_spent": 0,
+  "readings": {"g0_walk_loss_mean": 5308.3, "g0_ceiling_mean_per_cluster": {"cap_12": 628.3, "cap_25": 41.3, "cap_50": 0.0, "cap_100": 0.0}, "funding_line_per_cluster": 2000.0, "widest_settled_block_observed": 32},
+  "band_left_unread": "2410032-2410127",
+  "decision": "src/agent/experiments/results/sell_order_lot_shape_20260923/decision.json",
+  "updated_at": "2026-09-23T14:06Z"
+ }
 }
