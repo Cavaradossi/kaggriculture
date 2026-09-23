@@ -206,6 +206,9 @@ def main(argv=None) -> int:
     parser.add_argument("--snapshot-out", required=True)
     parser.add_argument("--census-out", required=True)
     parser.add_argument("--top", type=int, default=50)
+    parser.add_argument("--band", type=int, default=500,
+                        help="also list every publishing author placed inside this rank, "
+                             "which is how the unscreened part of the pool becomes visible")
     parser.add_argument("--page-size", type=int, default=100)
     parser.add_argument("--known-token", action="append", default=[],
                         help="a slug or title fragment we already carry, repeatable")
@@ -231,6 +234,9 @@ def main(argv=None) -> int:
     for author, position in author_positions.items():
         position["kernel_count"] = len(kernels_by_author[author])
         position["kernels"] = [entry["ref"] for entry in kernels_by_author[author]]
+        position["kernels_held_by_name_hint"] = [
+            already_held(entry["ref"], entry.get("title") or "", args.known_token)
+            for entry in kernels_by_author[author]]
     ranked_authors = sorted((position for position in author_positions.values()
                              if position["best_rank"] is not None),
                             key=lambda position: position["best_rank"])
@@ -267,6 +273,9 @@ def main(argv=None) -> int:
                                                    else None),
             "publishing_authors_inside_top_fifty": [
                 position for position in ranked_authors if position["best_rank"] <= 50],
+            "publishing_authors_inside_band": [
+                position for position in ranked_authors if position["best_rank"] <= args.band],
+            "band_used": args.band,
             "publishing_authors_by_best_rank": ranked_authors[:20],
         },
         "top_rows_with_released_kernels": [row for row in released_rows
