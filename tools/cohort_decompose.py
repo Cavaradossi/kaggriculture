@@ -304,6 +304,9 @@ def print_report(rep):
 
 
 def main():
+    # Live replay team names are user-chosen text; the console default codec raises on them.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=8)
     ap.add_argument("--p0", default="main.py")

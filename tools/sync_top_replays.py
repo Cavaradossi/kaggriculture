@@ -305,6 +305,9 @@ def collect_top_losses(top_n, losses_per_team, scan_limit, replay_root, output,
 
 
 def main():
+    # Live replay team names are user-chosen text; the console default codec raises on them.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser()
     parser.add_argument("--top", type=int, default=10)
     parser.add_argument("--episodes-per-team", type=int, default=2)

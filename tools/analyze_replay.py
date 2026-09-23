@@ -237,6 +237,10 @@ def print_report(path, rep):
 
 
 def main():
+    # Team names in a live replay are whatever the other team typed; the Windows console default
+    # codec raises UnicodeEncodeError and kills the run partway through a batch.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("replay")
     ap.add_argument("--seat", type=int, default=None)
