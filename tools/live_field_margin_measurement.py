@@ -31,7 +31,10 @@ sys.path.insert(0, str(ROOT))
 from tools.kaggle_cli import run_kaggle  # noqa: E402
 
 OUR_TEAM = "OnlyFarms"
-DEFAULT_PACKAGES = {"56480046": "in-slot package A", "56470272": "in-slot package B"}
+# Labels match those in the committed artifact so a re-run joins the same lineage, not a new one.
+DEFAULT_PACKAGES = {"56480046": "v15-market-stack in-slot",
+                   "56470272": "v7m1-onto-pipe18 in-slot",
+                   "56445007": "pipe18 out-of-slot"}
 BANDS = [(0.0, 2000.0), (2000.0, 2300.0), (2300.0, 2500.0), (2500.0, 2700.0), (2700.0, 4000.0)]
 FUNDING_LINE = 2000.0
 
