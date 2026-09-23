@@ -76,6 +76,28 @@
 <a id="route-oss"></a>
 ### 开源复现与机制血缘
 
+#### 2026-09-23 OSS-Direct / OSS-Compose 双路线制度化与 V7-M1 组合负例
+
+开源 intake 现固定拆成两个独立产物：`direct_candidate` 负责完整包的恢复、
+去重、整包筛选和发布；`module_harvest` 负责模块边界、接口、fallback、冲突
+和迁移测试。两者共享血缘与证据，但一个失败不覆盖另一个，具体制度见
+`docs/STRATEGY.md §5`、`docs/BLUEPRINT.md §OSS intake and semantic dedup contract`
+和 `docs/OPEN_SOURCE_COMPARISON.md`。
+
+对 Pipe18 叠加 reactive-v7 市场层的既有候选
+`ART-V7-M1-ONTO-PIPE18-20260923` 做了组合归档：本地相对 Pipe18 为
+`13/0/3` seed clusters、Wilson lower `0.570`，但相对 V50 为 `14W/0D/2L`，
+而 Pipe18 parent 同块为 `16W/0D/0L`；线上 submission `56470272` 在
+`2026-09-22T17:20:24.7720555Z` 观察为 `COMPLETE`、publicScore `600.0`。
+结论是条件性收益，未形成稳健组合，不能晋级或上传替换。
+
+2026-09-23 重新运行策略模块注册表后，V50 的 `combo-pool` 大小为 `0`：
+安全层、订单层、funded opening 和 day-11 sheep 已在 V50，anti-wheat-shock
+接口阻塞，其余候选尚未完成 V50 单模块迁移或仍属
+`INCONCLUSIVE_LOW_POWER`。因此本轮没有合法的 V50 组合可继续装配；下一步
+必须先为一个未测试模块建立新的、单独预注册的 V50 迁移卡。证据见
+`src/agent/experiments/results/oss_compose_v7m1_20260923/decision.json`。
+
 [完整原记录](history/oss.md)。V44/V45 因果表述、确认口径和 tag 恢复限制已在历史记录中更正；
 V53 上传备注保留在 [原 OSS refresh](history/oss.md#rs-074)，上传瞬间状态不当作当前值。
 可复用：静态提取、载荷哈希、DAG、家族指纹、隔离加载和包级比较。
