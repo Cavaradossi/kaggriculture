@@ -17,6 +17,7 @@ import io
 import json
 import re
 import sys
+import time
 import zipfile
 from pathlib import Path
 
@@ -48,16 +49,28 @@ def read_leaderboard(zip_path: Path) -> list:
 
 LISTING_SORTS = ("dateRun", "scoreDescending", "voteCount")
 MAX_LISTING_PAGES = 40
+LISTING_ATTEMPTS = 3
 
 
 def listing_page(sort, page, page_size):
-    """Fetch one page of the competition kernel listing and return its rows."""
-    done = run_kaggle("kernels", "list", "--competition", "kaggriculture",
-                      "--sort-by", sort, "--page-size", str(page_size),
-                      "--page", str(page), "--csv", check=False)
-    if done.returncode:
-        raise ValueError("kernel listing failed for %s page %d: %s"
-                         % (sort, page, str(done.stderr)[:200]))
+    """Fetch one page of the competition kernel listing and return its rows.
+
+    The API drops connections mid-crawl on a minority of pages, and one dropped page silently
+    shrinks the pool the census reports on, so a failed read is retried a bounded number of times
+    before the tool refuses the whole census.
+    """
+    failure = None
+    for attempt in range(LISTING_ATTEMPTS):
+        done = run_kaggle("kernels", "list", "--competition", "kaggriculture",
+                          "--sort-by", sort, "--page-size", str(page_size),
+                          "--page", str(page), "--csv", check=False)
+        if not done.returncode:
+            break
+        failure = str(done.stderr)[:200]
+        time.sleep(2 * (attempt + 1))
+    else:
+        raise ValueError("kernel listing failed for %s page %d after %d attempts: %s"
+                         % (sort, page, LISTING_ATTEMPTS, failure))
     text = done.stdout if isinstance(done.stdout, str) else done.stdout.decode("utf-8", "replace")
     lines = [line for line in text.splitlines() if line.strip()]
     start = next((i for i, line in enumerate(lines)
