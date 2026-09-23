@@ -1,7 +1,7 @@
 {
   "card_id": "CARD-TOP-TIER-PUBLIC-RECRUITMENT-20260923",
   "topic": "top-tier-public-recruitment",
-  "status": "PLAN_READY",
+  "status": "DECIDED_RELEASED_POOL_OFFERS_NOTHING_ABOVE_OUR_REFERENCE",
   "classification_version": 1,
   "registered_at": "2026-09-23T05:31:00+00:00",
   "lane": "oss",
@@ -10,7 +10,6 @@
   "class": "DIAGNOSTIC",
   "submission_capable": false,
   "distance_to_upload": "None directly. This card can only widen the set of packages this repository is able to field. If it finds a released agent that beats everything we hold, the follow-up that fields it is a separate PRODUCTION_CANDIDATE card, and reproducing somebody else's package is never reported as a self-research result.",
-
   "question": "Among the agents other teams have published on this competition's Code page, is there any we can recover and run that beats the strongest package we already hold, measured on the panel frozen by the previous two cards?",
   "why_this_is_the_next_question": [
     "The card closed at 05:17Z bounded every recoverable package we hold inside 0.031 of cluster win share, so no local ordering of that set can move us. The only remaining lever of the size the objective needs is a package that is not in the set.",
@@ -19,7 +18,6 @@
     "This is the question the panel is now built to answer cheaply. At 32 clusters it resolves a 0.051 win-share difference, which is far below what a 400 point tier gap should look like if it is real, so a negative answer here is informative rather than merely inconclusive."
   ],
   "single_change": "Nothing in any of our programs changes. The card adds candidate programs from outside and measures them; the only in-repository code it touches is the transplanted measurement tooling, which is already audited with its own tests.",
-
   "method_family": "OR",
   "decision_scope": "PARAMETER_SELECTOR",
   "deployment_form": "HYBRID_FALLBACK",
@@ -28,7 +26,6 @@
   "fallback": "If no candidate passes the byte and runnability gate the card reports an empty recruitment and nothing is measured. Each candidate agent keeps whatever fallback its author shipped; this card does not repair or wrap a candidate, because a repaired candidate would no longer be the thing the public score was earned by.",
   "decision_point": "Whether to admit an externally published agent into the set of packages this repository may field.",
   "trigger_condition": "Runs when the recovered package set is bounded and no internal ordering can move it, which is the state recorded at 05:17Z.",
-
   "method_specification": {
     "decision_variables": "One binary per published candidate: admit it into the set of packages this repository can field, or not. No other variable is chosen.",
     "objective": "Maximise cluster win share against the reading examiners, reported as the paired difference against the reference package with a one-sided lower bound.",
@@ -44,7 +41,6 @@
     "budget": "At most 700 engine games, two reading examiners, screen at 8 clusters and full comparison at 32 clusters, two processes started one after the other if free memory is the binding constraint. Detailed arithmetic and the measured seconds per game sit in resource_budget.",
     "fallback_rule": "Report, do not promote. Nothing in this card can authorise an upload, and a candidate with no stated licence is marked cannot-be-fielded even when it wins."
   },
-
   "candidate_selection_rule": {
     "step_one": "Take a fresh dated public leaderboard snapshot with the Kaggle CLI through tools/kaggle_cli.py, recording captured_at, the exact command and kind. Never reuse the 2026-09-21 snapshot, which is outside its validity window.",
     "step_two": "Take the current Code page listing for the competition, at least by dateRun and by voteCount, and keep kernels whose author matches a team inside the top fifty of that fresh snapshot.",

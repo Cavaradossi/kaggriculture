@@ -1,0 +1,623 @@
+{
+  "kind": "reference_ranking",
+  "card_id": "CARD-TOP-TIER-PUBLIC-RECRUITMENT-20260923",
+  "ledger_files": [
+    "oss-countering-big3=src/agent/experiments/results/top_tier_public_recruitment_20260923/g2a_ledger_countering.jsonl",
+    "oss-two-coins-lb-2650=src/agent/experiments/results/top_tier_public_recruitment_20260923/g2a_ledger_twocoins.jsonl"
+  ],
+  "reference_arm": "parent_pipe18",
+  "arm_name_to_submission_id": {
+    "parent_pipe18": "56445007"
+  },
+  "tracked_pair_arm_names": [],
+  "tracked_pair_artifact_ids": null,
+  "submission_id_to_artifact_id": {},
+  "examiners": {
+    "oss-countering-big3": {
+      "program_order_by_mean_win_share": [
+        "parent_pipe18",
+        "recruit_router_v7",
+        "recruit_reactive_router",
+        "recruit_router_v5"
+      ],
+      "per_program": {
+        "parent_pipe18": {
+          "clusters": 8,
+          "mean_cluster_win_share": 1.0,
+          "mean_cluster_margin": 2498.5625,
+          "clusters_won": 8,
+          "clusters_lost": 0,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "recruit_reactive_router": {
+          "clusters": 8,
+          "mean_cluster_win_share": 0.0,
+          "mean_cluster_margin": -15721.1875,
+          "clusters_won": 0,
+          "clusters_lost": 8,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "recruit_router_v5": {
+          "clusters": 8,
+          "mean_cluster_win_share": 0.0,
+          "mean_cluster_margin": -5935.9375,
+          "clusters_won": 0,
+          "clusters_lost": 8,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "recruit_router_v7": {
+          "clusters": 8,
+          "mean_cluster_win_share": 0.25,
+          "mean_cluster_margin": -2729.1875,
+          "clusters_won": 2,
+          "clusters_lost": 6,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        }
+      },
+      "pairwise": {
+        "parent_pipe18": {
+          "recruit_reactive_router": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 1.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 1.0,
+            "clusters_first_better": 8,
+            "clusters_second_better": 0,
+            "clusters_tied": 0,
+            "mean_margin_difference": 18219.75,
+            "margin_difference_standard_deviation": 9554.837305185862,
+            "one_sided_95_percent_lower_bound_margin": 12663.195737433838,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "recruit_router_v5": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 1.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 1.0,
+            "clusters_first_better": 8,
+            "clusters_second_better": 0,
+            "clusters_tied": 0,
+            "mean_margin_difference": 8434.5,
+            "margin_difference_standard_deviation": 5357.971737780738,
+            "one_sided_95_percent_lower_bound_margin": 5318.60595101227,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "recruit_router_v7": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 0.75,
+            "win_share_difference_standard_deviation": 0.4629100498862757,
+            "one_sided_95_percent_lower_bound_win_share": 0.4807976338347223,
+            "clusters_first_better": 6,
+            "clusters_second_better": 0,
+            "clusters_tied": 2,
+            "mean_margin_difference": 5227.75,
+            "margin_difference_standard_deviation": 3855.6166729294328,
+            "one_sided_95_percent_lower_bound_margin": 2985.54088910709,
+            "resolution_floor_win_share": 0.2692023661652777,
+            "clusters_needed_for_share_gain_of_one_tenth": 133
+          }
+        },
+        "recruit_reactive_router": {
+          "parent_pipe18": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": -1.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": -1.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 8,
+            "clusters_tied": 0,
+            "mean_margin_difference": -18219.75,
+            "margin_difference_standard_deviation": 9554.837305185862,
+            "one_sided_95_percent_lower_bound_margin": -23776.304262566162,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "recruit_router_v5": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 8,
+            "mean_margin_difference": -9785.25,
+            "margin_difference_standard_deviation": 9355.240742874705,
+            "one_sided_95_percent_lower_bound_margin": -15225.730163795095,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "recruit_router_v7": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": -0.25,
+            "win_share_difference_standard_deviation": 0.4629100498862757,
+            "one_sided_95_percent_lower_bound_win_share": -0.5192023661652777,
+            "clusters_first_better": 0,
+            "clusters_second_better": 2,
+            "clusters_tied": 6,
+            "mean_margin_difference": -12992.0,
+            "margin_difference_standard_deviation": 9005.089798870096,
+            "one_sided_95_percent_lower_bound_margin": -18228.852131385334,
+            "resolution_floor_win_share": 0.2692023661652777,
+            "clusters_needed_for_share_gain_of_one_tenth": 133
+          }
+        },
+        "recruit_router_v5": {
+          "parent_pipe18": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": -1.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": -1.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 8,
+            "clusters_tied": 0,
+            "mean_margin_difference": -8434.5,
+            "margin_difference_standard_deviation": 5357.971737780738,
+            "one_sided_95_percent_lower_bound_margin": -11550.39404898773,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "recruit_reactive_router": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 8,
+            "mean_margin_difference": 9785.25,
+            "margin_difference_standard_deviation": 9355.240742874705,
+            "one_sided_95_percent_lower_bound_margin": 4344.769836204905,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "recruit_router_v7": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": -0.25,
+            "win_share_difference_standard_deviation": 0.4629100498862757,
+            "one_sided_95_percent_lower_bound_win_share": -0.5192023661652777,
+            "clusters_first_better": 0,
+            "clusters_second_better": 2,
+            "clusters_tied": 6,
+            "mean_margin_difference": -3206.75,
+            "margin_difference_standard_deviation": 2479.471473059185,
+            "one_sided_95_percent_lower_bound_margin": -4648.670709111459,
+            "resolution_floor_win_share": 0.2692023661652777,
+            "clusters_needed_for_share_gain_of_one_tenth": 133
+          }
+        },
+        "recruit_router_v7": {
+          "parent_pipe18": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": -0.75,
+            "win_share_difference_standard_deviation": 0.4629100498862757,
+            "one_sided_95_percent_lower_bound_win_share": -1.0192023661652776,
+            "clusters_first_better": 0,
+            "clusters_second_better": 6,
+            "clusters_tied": 2,
+            "mean_margin_difference": -5227.75,
+            "margin_difference_standard_deviation": 3855.6166729294328,
+            "one_sided_95_percent_lower_bound_margin": -7469.95911089291,
+            "resolution_floor_win_share": 0.2692023661652777,
+            "clusters_needed_for_share_gain_of_one_tenth": 133
+          },
+          "recruit_reactive_router": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 0.25,
+            "win_share_difference_standard_deviation": 0.4629100498862757,
+            "one_sided_95_percent_lower_bound_win_share": -0.019202366165277707,
+            "clusters_first_better": 2,
+            "clusters_second_better": 0,
+            "clusters_tied": 6,
+            "mean_margin_difference": 12992.0,
+            "margin_difference_standard_deviation": 9005.089798870096,
+            "one_sided_95_percent_lower_bound_margin": 7755.147868614666,
+            "resolution_floor_win_share": 0.2692023661652777,
+            "clusters_needed_for_share_gain_of_one_tenth": 133
+          },
+          "recruit_router_v5": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 0.25,
+            "win_share_difference_standard_deviation": 0.4629100498862757,
+            "one_sided_95_percent_lower_bound_win_share": -0.019202366165277707,
+            "clusters_first_better": 2,
+            "clusters_second_better": 0,
+            "clusters_tied": 6,
+            "mean_margin_difference": 3206.75,
+            "margin_difference_standard_deviation": 2479.471473059185,
+            "one_sided_95_percent_lower_bound_margin": 1764.8292908885417,
+            "resolution_floor_win_share": 0.2692023661652777,
+            "clusters_needed_for_share_gain_of_one_tenth": 133
+          }
+        }
+      },
+      "clusters_per_arm": {
+        "parent_pipe18": 8,
+        "recruit_reactive_router": 8,
+        "recruit_router_v5": 8,
+        "recruit_router_v7": 8
+      },
+      "versus_reference": {
+        "recruit_reactive_router": {
+          "clusters": 8,
+          "resolvable": true,
+          "mean_win_share_difference": -1.0,
+          "win_share_difference_standard_deviation": 0.0,
+          "one_sided_95_percent_lower_bound_win_share": -1.0,
+          "clusters_first_better": 0,
+          "clusters_second_better": 8,
+          "clusters_tied": 0,
+          "mean_margin_difference": -18219.75,
+          "margin_difference_standard_deviation": 9554.837305185862,
+          "one_sided_95_percent_lower_bound_margin": -23776.304262566162,
+          "resolution_floor_win_share": 0.0,
+          "clusters_needed_for_share_gain_of_one_tenth": 1
+        },
+        "recruit_router_v5": {
+          "clusters": 8,
+          "resolvable": true,
+          "mean_win_share_difference": -1.0,
+          "win_share_difference_standard_deviation": 0.0,
+          "one_sided_95_percent_lower_bound_win_share": -1.0,
+          "clusters_first_better": 0,
+          "clusters_second_better": 8,
+          "clusters_tied": 0,
+          "mean_margin_difference": -8434.5,
+          "margin_difference_standard_deviation": 5357.971737780738,
+          "one_sided_95_percent_lower_bound_margin": -11550.39404898773,
+          "resolution_floor_win_share": 0.0,
+          "clusters_needed_for_share_gain_of_one_tenth": 1
+        },
+        "recruit_router_v7": {
+          "clusters": 8,
+          "resolvable": true,
+          "mean_win_share_difference": -0.75,
+          "win_share_difference_standard_deviation": 0.4629100498862757,
+          "one_sided_95_percent_lower_bound_win_share": -1.0192023661652776,
+          "clusters_first_better": 0,
+          "clusters_second_better": 6,
+          "clusters_tied": 2,
+          "mean_margin_difference": -5227.75,
+          "margin_difference_standard_deviation": 3855.6166729294328,
+          "one_sided_95_percent_lower_bound_margin": -7469.95911089291,
+          "resolution_floor_win_share": 0.2692023661652777,
+          "clusters_needed_for_share_gain_of_one_tenth": 133
+        }
+      }
+    },
+    "oss-two-coins-lb-2650": {
+      "program_order_by_mean_win_share": [
+        "parent_pipe18",
+        "recruit_router_v5",
+        "recruit_router_v7",
+        "recruit_reactive_router"
+      ],
+      "per_program": {
+        "parent_pipe18": {
+          "clusters": 8,
+          "mean_cluster_win_share": 1.0,
+          "mean_cluster_margin": 8904.1875,
+          "clusters_won": 8,
+          "clusters_lost": 0,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "recruit_reactive_router": {
+          "clusters": 8,
+          "mean_cluster_win_share": 0.0,
+          "mean_cluster_margin": -8962.8125,
+          "clusters_won": 0,
+          "clusters_lost": 8,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "recruit_router_v5": {
+          "clusters": 8,
+          "mean_cluster_win_share": 1.0,
+          "mean_cluster_margin": 6256.1875,
+          "clusters_won": 8,
+          "clusters_lost": 0,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "recruit_router_v7": {
+          "clusters": 8,
+          "mean_cluster_win_share": 1.0,
+          "mean_cluster_margin": 6188.25,
+          "clusters_won": 8,
+          "clusters_lost": 0,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        }
+      },
+      "pairwise": {
+        "parent_pipe18": {
+          "recruit_reactive_router": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 1.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 1.0,
+            "clusters_first_better": 8,
+            "clusters_second_better": 0,
+            "clusters_tied": 0,
+            "mean_margin_difference": 17867.0,
+            "margin_difference_standard_deviation": 7035.008274946905,
+            "one_sided_95_percent_lower_bound_margin": 13775.83612470008,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "recruit_router_v5": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 8,
+            "mean_margin_difference": 2648.0,
+            "margin_difference_standard_deviation": 3358.047519445957,
+            "one_sided_95_percent_lower_bound_margin": 695.149034348294,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "recruit_router_v7": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 8,
+            "mean_margin_difference": 2715.9375,
+            "margin_difference_standard_deviation": 1678.4941899022808,
+            "one_sided_95_percent_lower_bound_margin": 1739.819985101861,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          }
+        },
+        "recruit_reactive_router": {
+          "parent_pipe18": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": -1.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": -1.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 8,
+            "clusters_tied": 0,
+            "mean_margin_difference": -17867.0,
+            "margin_difference_standard_deviation": 7035.008274946905,
+            "one_sided_95_percent_lower_bound_margin": -21958.16387529992,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "recruit_router_v5": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": -1.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": -1.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 8,
+            "clusters_tied": 0,
+            "mean_margin_difference": -15219.0,
+            "margin_difference_standard_deviation": 7743.3736464522635,
+            "one_sided_95_percent_lower_bound_margin": -19722.109207153564,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "recruit_router_v7": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": -1.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": -1.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 8,
+            "clusters_tied": 0,
+            "mean_margin_difference": -15151.0625,
+            "margin_difference_standard_deviation": 7520.573422464445,
+            "one_sided_95_percent_lower_bound_margin": -19524.603667975305,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          }
+        },
+        "recruit_router_v5": {
+          "parent_pipe18": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 8,
+            "mean_margin_difference": -2648.0,
+            "margin_difference_standard_deviation": 3358.047519445957,
+            "one_sided_95_percent_lower_bound_margin": -4600.850965651706,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "recruit_reactive_router": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 1.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 1.0,
+            "clusters_first_better": 8,
+            "clusters_second_better": 0,
+            "clusters_tied": 0,
+            "mean_margin_difference": 15219.0,
+            "margin_difference_standard_deviation": 7743.3736464522635,
+            "one_sided_95_percent_lower_bound_margin": 10715.890792846436,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "recruit_router_v7": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 8,
+            "mean_margin_difference": 67.9375,
+            "margin_difference_standard_deviation": 2293.4662854898415,
+            "one_sided_95_percent_lower_bound_margin": -1265.8130870218965,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          }
+        },
+        "recruit_router_v7": {
+          "parent_pipe18": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 8,
+            "mean_margin_difference": -2715.9375,
+            "margin_difference_standard_deviation": 1678.4941899022808,
+            "one_sided_95_percent_lower_bound_margin": -3692.0550148981392,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "recruit_reactive_router": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 1.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 1.0,
+            "clusters_first_better": 8,
+            "clusters_second_better": 0,
+            "clusters_tied": 0,
+            "mean_margin_difference": 15151.0625,
+            "margin_difference_standard_deviation": 7520.573422464445,
+            "one_sided_95_percent_lower_bound_margin": 10777.521332024695,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "recruit_router_v5": {
+            "clusters": 8,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 8,
+            "mean_margin_difference": -67.9375,
+            "margin_difference_standard_deviation": 2293.4662854898415,
+            "one_sided_95_percent_lower_bound_margin": -1401.6880870218965,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          }
+        }
+      },
+      "clusters_per_arm": {
+        "parent_pipe18": 8,
+        "recruit_reactive_router": 8,
+        "recruit_router_v5": 8,
+        "recruit_router_v7": 8
+      },
+      "versus_reference": {
+        "recruit_reactive_router": {
+          "clusters": 8,
+          "resolvable": true,
+          "mean_win_share_difference": -1.0,
+          "win_share_difference_standard_deviation": 0.0,
+          "one_sided_95_percent_lower_bound_win_share": -1.0,
+          "clusters_first_better": 0,
+          "clusters_second_better": 8,
+          "clusters_tied": 0,
+          "mean_margin_difference": -17867.0,
+          "margin_difference_standard_deviation": 7035.008274946905,
+          "one_sided_95_percent_lower_bound_margin": -21958.16387529992,
+          "resolution_floor_win_share": 0.0,
+          "clusters_needed_for_share_gain_of_one_tenth": 1
+        },
+        "recruit_router_v5": {
+          "clusters": 8,
+          "resolvable": true,
+          "mean_win_share_difference": 0.0,
+          "win_share_difference_standard_deviation": 0.0,
+          "one_sided_95_percent_lower_bound_win_share": 0.0,
+          "clusters_first_better": 0,
+          "clusters_second_better": 0,
+          "clusters_tied": 8,
+          "mean_margin_difference": -2648.0,
+          "margin_difference_standard_deviation": 3358.047519445957,
+          "one_sided_95_percent_lower_bound_margin": -4600.850965651706,
+          "resolution_floor_win_share": 0.0,
+          "clusters_needed_for_share_gain_of_one_tenth": 1
+        },
+        "recruit_router_v7": {
+          "clusters": 8,
+          "resolvable": true,
+          "mean_win_share_difference": 0.0,
+          "win_share_difference_standard_deviation": 0.0,
+          "one_sided_95_percent_lower_bound_win_share": 0.0,
+          "clusters_first_better": 0,
+          "clusters_second_better": 0,
+          "clusters_tied": 8,
+          "mean_margin_difference": -2715.9375,
+          "margin_difference_standard_deviation": 1678.4941899022808,
+          "one_sided_95_percent_lower_bound_margin": -3692.0550148981392,
+          "resolution_floor_win_share": 0.0,
+          "clusters_needed_for_share_gain_of_one_tenth": 1
+        }
+      }
+    }
+  },
+  "reactive_examiners": [
+    "oss-countering-big3",
+    "oss-two-coins-lb-2650"
+  ]
+}

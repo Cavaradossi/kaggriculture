@@ -188,6 +188,15 @@ def compare_pairs(ledger, tracked, alternative):
     }
 
 
+def versus_reference(ledger, reference):
+    """Every arm's paired cluster win share against one reference arm, with its bound."""
+    if reference not in ledger:
+        raise ValueError("reference arm %s is not in this ledger (%s)"
+                         % (reference, sorted(ledger)))
+    return {name: paired_statistic(ledger, name, reference)
+            for name in sorted(ledger) if name != reference}
+
+
 def pair_verdicts(by_examiner, arms, tracked, reactive_examiners):
     """Every alternative pair against the tracked pair, on the reading examiners.
 
@@ -229,10 +238,14 @@ def rank(ledger):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ledger", action="append", required=True)
+    parser.add_argument("--prereg", required=True)
+    parser.add_argument("--reference-arm", default=None,
+                        help="arm to compare everything against, for a card with no tracked "
+                             "pair. Without it the tracked pair is derived from the "
+                             "registration, and a registration that names none is an error.")
     parser.add_argument("--arm-map", action="append", default=[],
                         help="arm_name=submission_id, repeat once per arm, so the short "
                              "ledger names can be checked against the registration")
-    parser.add_argument("--prereg", required=True)
     parser.add_argument("--reactive-examiner", action="append", default=[],
                         help="label of an examiner that carries the strength reading, "
                              "repeat once per reactive examiner")
@@ -244,7 +257,8 @@ def main(argv=None):
     for spec in args.arm_map:
         name, _, submission = spec.partition("=")
         arm_map[name] = submission
-    tracked = tracked_arms_from(arm_map, prereg.get("programs", []))
+    tracked = ([] if args.reference_arm
+               else tracked_arms_from(arm_map, prereg.get("programs", [])))
     artifact_of = {str(row["submission_id"]): row["artifact_id"]
                    for row in prereg.get("programs", [])}
     by_examiner = load_ledgers(args.ledger)
@@ -253,14 +267,21 @@ def main(argv=None):
     if missing:
         raise ValueError("reactive examiners %s are not among the ledgers %s"
                          % (missing, sorted(by_examiner)))
+    if args.reference_arm:
+        for label, ledger in by_examiner.items():
+            if args.reference_arm not in ledger:
+                raise ValueError("reference arm %s is absent from ledger %s"
+                                 % (args.reference_arm, label))
 
     report = {
-        "kind": "tracked_slot_ranking",
+        "kind": "slot_pair_ranking" if tracked else "reference_ranking",
         "card_id": prereg["card_id"],
         "ledger_files": list(args.ledger),
+        "reference_arm": args.reference_arm,
         "arm_name_to_submission_id": arm_map,
         "tracked_pair_arm_names": tracked,
-        "tracked_pair_artifact_ids": [artifact_of[arm_map[name]] for name in tracked],
+        "tracked_pair_artifact_ids": ([artifact_of[arm_map[name]] for name in tracked]
+                                       if tracked else None),
         "submission_id_to_artifact_id": artifact_of,
         "examiners": {},
         "reactive_examiners": list(args.reactive_examiner),
@@ -269,7 +290,21 @@ def main(argv=None):
         entry = rank(ledger)
         entry["clusters_per_arm"] = {name: row["clusters"]
                                      for name, row in entry["per_program"].items()}
+        if args.reference_arm:
+            entry["versus_reference"] = versus_reference(ledger, args.reference_arm)
         report["examiners"][examiner] = entry
+    if args.reference_arm:
+        out_path = ROOT / args.out
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+                            encoding="utf-8")
+        print(json.dumps({
+            examiner: {name: (stat.get("mean_win_share_difference"),
+                              stat.get("one_sided_95_percent_lower_bound_win_share"),
+                              stat.get("clusters"))
+                       for name, stat in entry["versus_reference"].items()}
+            for examiner, entry in report["examiners"].items()}, indent=2, ensure_ascii=False))
+        return 0
 
     # The decision statistic: every alternative pair against the tracked pair, on the
     # examiners that carry the strength reading.

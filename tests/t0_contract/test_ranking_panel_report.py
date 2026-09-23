@@ -8,9 +8,10 @@ import json
 
 import pytest
 
+from tools import ranking_panel_report
 from tools.ranking_panel_report import (
     compare_pairs, load_ledgers, pair_score, pair_verdicts, paired_statistic,
-    per_program, tracked_arms_from,
+    per_program, tracked_arms_from, versus_reference,
 )
 
 
@@ -180,3 +181,26 @@ def test_a_pair_clearly_above_the_tracked_pair_on_both_examiners_is_caught():
     verdicts = pair_verdicts(panel, ["a", "b", "c"], ["a", "c"],
                              ["reactive_one", "reactive_two"])
     assert verdicts["a+b"]["beats_tracked_pair_on_all"] is True
+
+
+def test_versus_reference_compares_every_other_arm_against_one_reference():
+    panel = ledger(parent={1: row(1, 0.0, 0.5), 2: row(2, 0.0, 0.5)},
+                   challenger={1: row(1, 0.0, 1.0), 2: row(2, 0.0, 1.0)})
+    compared = versus_reference(panel, "parent")
+    assert list(compared) == ["challenger"]
+    assert compared["challenger"]["mean_win_share_difference"] == 0.5
+    assert compared["challenger"]["clusters"] == 2
+
+
+def test_a_reference_that_is_not_in_the_ledger_is_an_error_not_an_empty_result():
+    panel = ledger(only={1: row(1, 0.0, 1.0)})
+    with pytest.raises(ValueError, match="not in this ledger"):
+        versus_reference(panel, "absent")
+
+
+def test_the_command_line_arguments_do_not_collide():
+    # A duplicated option string kills the tool at parser construction, which is after
+    # every unit test above still passes. Building the parser is the cheapest guard.
+    with pytest.raises(SystemExit) as exit_info:
+        ranking_panel_report.main(["--help"])
+    assert exit_info.value.code == 0

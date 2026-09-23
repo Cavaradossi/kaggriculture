@@ -208,7 +208,14 @@ def top_level_assignments(text: str):
 
 
 def classify(notebook: Path):
-    source = {"path": str(notebook.relative_to(ROOT)), "title": notebook.stem,
+    try:
+        shown_path = str(notebook.relative_to(ROOT))
+    except ValueError:
+        # A caller may hand over a notebook that is not under the repository, for example a
+        # pull staged in a scratch directory. Recording it as given beats crashing the scan,
+        # which is what the first caller outside main() hit.
+        shown_path = str(notebook)
+    source = {"path": shown_path, "title": notebook.stem,
               "file_sha": sha(notebook.read_text(encoding="utf-8", errors="replace"))[:12]}
     found = {}
     for text in cells(notebook):
