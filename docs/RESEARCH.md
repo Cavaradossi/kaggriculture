@@ -121,8 +121,9 @@ lane `market`，class `PRODUCTION_CANDIDATE`）：第18卡把"小单高频"写�
 它自己快仿臂里那笔"哪些臂只是没干活"的账已在 09-23 逐臂核掉：五根臂每局真改 95–292 步、多收 160–1,922 件仍输 25,160–49,130，只有恒等控制与只改 1 步的小臂不计作"测过为负"），
 或把参数预算按决策层拆开、只让网络接管工人侧的学生。两条都要新的表示与新的预注册，都不自动开工。
 
-**第一次读平台侧的自己（2026-09-23T14:37Z，零局，只读）**：`kaggle competitions episodes <submission_id>` 列出我们自己提交实际打过的局，
-`kaggle competitions logs <episode_id> <agent_index>` 给我们这一方逐拍的 duration（对手那一侧返回 403，读不到）。
+**第一次读自家 agent 的线上逐拍日志（2026-09-23T14:37Z，零局，只读）**：`competitions episodes <submission_id>` 这个端点仓库早有工具在用
+（`tools/submission_episode_snapshot.py`，09-21 的自身回放 12W/4L 就是它读的）；**新的是 `competitions logs <episode_id> <agent_index>`**——
+给我们这一方逐拍 duration（对手那一侧返回 403，读不到），这是"线上推理满足预算"唯一平台侧的证人。
 相位 `replay_catalog/references/live_episode_agent_log_audit-2026-09-23T1437Z.json`。四条读数：
 ① **局数比读数给人的感觉大一个量级**：在槽的 `56480046` 已有 110 局、`56470272` 148 局，全部 COMPLETED、全部 public 型（各只有 1 局 validation 型），
 最近一局在几分钟前完成 ⇒ "公开局数量是否够"这一项以前只能猜，现在能查。
@@ -134,6 +135,10 @@ lane `market`，class `PRODUCTION_CANDIDATE`）：第18卡把"小单高频"写�
 pipe18 与 v7m1-on-pipe18 最坏只到 0.73 / 0.93 秒。按 AGENTS.md 对钉死配置的读法，超一拍是扣总余量而不是判负，十秒量级的整局消耗无伤；
 记下来是因为这是第一次看见 Kaggle 机器上的尖峰形状——此前只有本机基线（每局总时 p99 0.14–0.26 秒），两把尺子不能互替。
 边界：episode 行里没有 agent 名单、且只有我们那一侧的日志可读，所以 6 局取样的最大值是样本最大不是上界；Kaggle 给的是不带时区的 UTC 墙上时间，按 UTC 读。
+**顺带量到线上其实有两个预算，我们此前只测过其中一个**：下载的 episode 配置里 `actTimeout=1s`、`runTimeout=1200s`、`shedCapacity=100`、`maxMarketOrdersPerTurn=10`，
+而我们三包局子的**服务器墙钟**中位 214 秒、p95 331 秒、最长 674 秒 ⇒ 除了 60 秒 agent 余量，整局还有 1,200 秒的硬顶，
+现在最重的在槽包已经用到它的 56%——**以后任何线上组件的可用空间是 1.8 倍余量，不是无限**，这条要写进任何"更大模型也能上线"的论证里。
+另记两个限制：episode 里 `steps[*].info` 两座位都是空、`configuration.seed` 为 null ⇒ 光靠回放认不出对手是谁、也不能重放成配对局，对手的分布要另走 `team-submissions`。
 
 **2026-09-23T14:25Z 招募线覆盖度的一条更正（零局，只改一个计数）**：13:13Z 全榜配 14:19Z 穷举 listing
 （`replay_catalog/references/top_tier_kernel_census_2026-09-23T1419Z.json`）再走一遍，榜前五十里唯一发码的作者还是 aurax7 那一队

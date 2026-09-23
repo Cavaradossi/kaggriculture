@@ -3,7 +3,7 @@
  "captured_at": "2026-09-23T14:37:30+00:00",
  "source": "python -c 'from tools.kaggle_cli import run_kaggle; run_kaggle(\"competitions\",\"episodes\",\"<submission_id>\",\"--format\",\"json\",\"-q\")' then run_kaggle(\"competitions\",\"logs\",\"<episode_id>\",\"<agent_index>\",\"-p\",\".research/episodes\",\"-q\")",
  "competition": "kaggriculture",
- "why_this_exists": "Every closed-loop statement this repository has made rested on paired games in the pinned engine plus a snapshot of the publicScore column. Kaggle exposes the episodes our own submissions actually played and the per-turn log of our own agent, and nothing here had ever read either. This capture is the first platform-side evidence for the two release requirements 'online inference fits the budget' and 'public episode count and self-play exclusion verified'.",
+ "why_this_exists": "The episode listing was already in use here: tools/submission_episode_snapshot.py reads it and the 2026-09-21 own-replay insight came from it. What had never been read is the agent log, 'kaggle competitions logs <episode_id> <agent_index>', which carries the per-turn duration of our own agent on Kaggle's hardware - the only platform-side witness for the release requirement 'online inference fits the budget'. This capture pairs the two so the budget claim and the episode-accumulation claim rest on the same dated read.",
  "probes_per_submission": "6 most recent completed episodes each; agent index tried as 0 then 1 because the episode rows carry no agent list and the API answers 403 for the index that belongs to the opponent",
  "submissions": {
   "56480046": {
@@ -25,6 +25,15 @@
    "server_side_episode_wall_clock_seconds": {"median": 214, "p95": 318, "max": 568}
   }
  },
+ "deployment_envelope_read_from_the_episode_configuration": {
+  "actTimeout_seconds": 1, "runTimeout_seconds": 1200, "shedCapacity": 100, "maxMarketOrdersPerTurn": 10,
+  "observed_episode_wall_clock_seconds_across_the_three_packages": {"median": 214, "p95": 331, "max": 674},
+  "what_it_means": "Two separate budgets have to be respected online, and until now only one of them was measured: the agent's own 60-second season reserve, and a 1,200-second wall clock for the whole episode. Our heaviest in-slot package already takes 674 seconds of that 1,200 at the 95th-to-maximum end on Kaggle hardware, so any future online component has roughly 1.8x of headroom to stay inside the season, not an unlimited one. The agent-time figures above are the reserve half of that story; this is the wall-clock half."
+ },
+ "limits": [
+  "The episode file carries no team or submission identity for either seat: steps[*].info is empty for both agents, so a live field-composition analysis cannot be built from replays alone. The opponent distribution has to come from 'kaggle competitions team-submissions' or from the leaderboard export, not from these files.",
+  "configuration.seed is null in the downloaded episode, so a live game cannot be re-seeded and replayed deterministically here; a live episode is evidence about the population, not a counterfactual pair."
+ ],
  "readings": {
   "episodes_stop_when_a_package_leaves_the_slots": "pipe18's newest episode was created 2026-09-23T02:29:05, ninety seconds before oss-v15-market-stack took a slot at 02:30:14, and nothing has arrived since; the two in-slot packages have 110 and 148 episodes all inside their first 12 to 21 hours. This is the measured form of the statement that a package not playing adds no episodes.",
   "the_sample_is_larger_than_the_reading_suggested": "110 to 181 completed public episodes per package with exactly one validation episode each, so the publicScore column is built on a four-figure-per-package episode count, not on the handful the day-scale drift made it look like.",
