@@ -1453,6 +1453,18 @@
    },
    "status": "PLAN_READY",
    "note": "Fresh disjoint blocks reserved before implementation. No seed has been read."
+  },
+  "sell_order_lot_shape_20260923": {
+   "card": "CARD-SELL-ORDER-LOT-SHAPE-20260923",
+   "branch": "exp/win/sell-order-lot-shape",
+   "preregistration": "src/agent/experiments/prereg/sell_order_lot_shape_20260923.json",
+   "registered_at": "2026-09-23T13:33Z",
+   "g0_bound": {"lo": 2410000, "hi": 2410031, "consumed": false},
+   "g1_identity": {"lo": 2410032, "hi": 2410047, "consumed": false},
+   "g2_screen": {"lo": 2410048, "hi": 2410111, "consumed": false},
+   "sealed": {"lo": 2410112, "hi": 2410127, "sealed_unread": true},
+   "status": "PLAN_READY",
+   "note": "Requested before any run. A file walk over the repository at registration found no claim of 2410000-2410127 anywhere outside this card's own preregistration. tools/mission_chain_seed_walk.py on main still cannot read {lo,hi} band dicts (fix/win/seed-ledger-backfill@6d30988 unmerged), so this row is provenance and the walk is the gate."
   }
  },
  "e0_calibrate": [
