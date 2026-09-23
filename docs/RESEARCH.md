@@ -5,14 +5,19 @@
 
 ## 1. 当前状态
 
-**组合状态**（2026-09-23 05:33Z 复评）：一张 `PLAN_READY`——`CARD-TOP-TIER-PUBLIC-RECRUITMENT-20260923`
-（class `DIAGNOSTIC`，lane `oss`，分支 `exp/win/top-tier-public-recruitment`，卡块见 §4，合同
-`src/agent/experiments/prereg/top_tier_public_recruitment_20260923.json`，`tools/validate_research_card.py` 报 VALID，
-种子带 `2400200-2400327` 注册前走查 128 次命中全部来自本卡预注册自身、外部命中 0）。
+**组合状态**（2026-09-23 06:05Z 复评）：**当前没有 `PLAN_READY` 卡**。本轮登记并跑完的
+`CARD-TOP-TIER-PUBLIC-RECRUITMENT-20260923`（class `DIAGNOSTIC`，lane `oss`，分支
+`exp/win/top-tier-public-recruitment`，卡块见 §4，合同
+`src/agent/experiments/prereg/top_tier_public_recruitment_20260923.json`，种子带 `2400200-2400327`
+注册前走查 128 次命中全部来自本卡预注册自身、外部命中 0）于 `06:04Z` 判
+`DECIDED_RELEASED_POOL_OFFERS_NOTHING_ABOVE_OUR_REFERENCE`：**132 局（上限 700）、0 错误行、0 未终局**。
 它要回答的是上一张卡留下的唯一还有量级空间的入口：**本仓可恢复的四个强包彼此差 ≤0.031 簇胜率**
 （`CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923`，`05:17Z` 判 `DECIDED_PANEL_CANNOT_SEPARATE_THE_RECOVERABLE_TOP_FOUR`，
 分支 `exp/win/tracked-slot-strength-ranking`，未合），所以在集合内部再排序不可能移动名次；
 剩下的办法是把集合变大——去公开代码页找我们**还没有**的可运行整包。
+**答案是这条路不通**：9,882 支有分数的队里，前五十只有 1 支（rank 26、2887.8、成员 `aurax7`）有可归因的公开
+kernel；把它那三个我们没握着的版本拉下来、钉字节、跑屏，**没有一个能在两个反应式考官上都赢过参照包 pipe18**
+（对 `oss-countering-big3` 有两个是 0/8 簇、配对差恰好 −1.000）。
 2026-09-21 操作者批准的四批计划已结题：其中最后一条待执行项"订单索引落位"
 就是第36卡，`2026-09-21T14:38Z` 判 `DECIDED_ORDER_INDEX_PLACEMENT_BELOW_FUNDING_LINE`，证据与决定已随
 `ea43db9` 合入 main（`src/agent/experiments/results/market_order_index_compaction_20260921/decision.json`）。
@@ -284,7 +289,35 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 **这张卡没有说的**：没到现金资助线**不等于**对胜率无影响（这条正是选择器自己留下的告诫）；也没有给"不存在的库"定过价——要更多产量只剩"生成新延续"，而那条路 CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920 量到 −97,334，需要的是新机制，不是新的一行表。产物：`src/agent/experiments/results/tape_routing_coverage_20260921/coverage.json`、`substitution.json`；仪器 `tools/tape_routing_coverage_probe.py`（4 条契约测试，含"表若不再有盲点就要求重述问题"的守卫）；种子用已登记的 6296-6303，**不开新带、不作未见数据声称**。
 
 
-### CARD-TOP-TIER-PUBLIC-RECRUITMENT-20260923（`PLAN_READY`，2026-09-23 05:33Z 登记）
+### CARD-TOP-TIER-PUBLIC-RECRUITMENT-20260923（`DECIDED_RELEASED_POOL_OFFERS_NOTHING_ABOVE_OUR_REFERENCE`，05:33Z 登记 / 06:04Z 判定）
+
+- **门的读数**：G0 现取榜单快照 `2026-09-23T06:00Z` 前完成（`captured_at` 见文件），
+  **9,882 支有分数队**，榜上 rank 10/25/50/100/250/500 分别是 2976.2 / 2891.8 / 2818.0 / 2746.0 / 2652.1 / 2539.4，
+  **我们这队读 rank 1059、2323.2、上面有 1,058 支**；Code 页三个排序共 58 位作者，**其中只有 1 位在前五十**
+  （rank 26、`aurax7`、2887.8），第二位公开发布者 `wzhengbiao` 已在 rank 339（2600.1）。
+  拉下 `aurax7` 那三个我们没握着的 kernel：载荷解码、写成臂、隔离解释器 import 通过、字节与扫描哈希一致，
+  与本机 243 个"已持有哈希"全不重复 ⇒ 三个都准入。**G1 位相同对照恰好 0.0**。
+  G2a 屏（参照 + 三包 × 两反应式考官 × 8 簇 = 128 局，0 错 0 未终局）之后**没有一个候选达到扩样条件**。
+- **屏读数**：对 `oss-countering-big3`，参照 8/8 簇胜（胜率 1.000、现金差 +2,499），
+  `reactive_router` 与 `router_v5` **0/8 簇**（配对胜率差恰好 −1.000、sd 0.000 ⇒ 本仪器能给出的最硬负读数），
+  `router_v7` 2/8（−0.750、LB −1.019）。对 `oss-two-coins-lb-2650`，`v5`/`v7` 与参照同为 1.000，
+  但每簇现金仍少 2,648 / 2,716 金币，`reactive_router` 0/8。
+- **因此"招募为空"就是本卡的答案**：不扩样、不入册、不产生任何可上场的新包；上限 700 局只花 132 局，
+  **省下的正是屏该省下的那部分**。
+- **本卡没说的**：这三个 kernel 最后运行于 9 月 8/14/17 日，而那个队现在读 2887.8 ⇒ 它今天的代理很可能是一个
+  **没发布的新版本**；本卡只说"公开的那三件不如我们的参照包"，不说"那支队不如我们"。
+  同理 fixtures 不是公开配对池；`oss-countering-big3` 惩罚特定行为（上一张卡里我们的 v15 层也在它上面掉过胜率），
+  所以"输给它"不等于全局更弱——但**准入要求的是两个反应式考官同时为正的下界**，这条一个都没满足。
+- **许可**：`kaggle kernels pull -m` 对三个 kernel 都没给出许可字段（`metadata_present: false`）
+  ⇒ 按注册时钉死的规矩，它们是"可测的研究输入、不可上场"。
+- **仪器四处原地修（附 8 条新契约测，全套 t0 见提交正文）**：
+  ① `tools/oss_reproduce.py::classify` 对非 `main()` 调用者会因强制 `relative_to(ROOT)` 崩；
+  ② 新工具 `tools/top_tier_recruit_intake.py` 首版靠"目录 diff"认新文件，重跑同一目录就找不到并炸在 `None` 路径上，
+  改成按 slug 定位 ⇒ 门现在可重入；③ 榜解析器按不存在的 `Score` 列过滤 → 写出 0 行快照，
+  被行数下限守卫拦住（**这条守卫是唯一原因让它在被引用前就暴露**）；
+  ④ `kaggle competitions leaderboard --show` 只回前 20 行，普查必须用 `--download`（9,882 行）。
+- **移交**：未推未合未打 tag，同步命令 `git push origin exp/win/top-tier-public-recruitment`；
+  榜单快照与外部证据的 provenance 行等 `fix/win/gates-and-defects` 那条线合入后由该门自己的 builder 补。
 
 **class** `DIAGNOSTIC`。**submission_capable** `false`。**distance_to_upload** 不直接：本卡只能让"本仓可上场的包"这个集合变大。
 若真找到一个赢过我们全部现有的公开整包，**上场它是另一张 `PRODUCTION_CANDIDATE` 卡的事**，
