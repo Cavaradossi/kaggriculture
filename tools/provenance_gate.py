@@ -49,6 +49,19 @@ EXTERNAL_PATTERN = re.compile(
 INTERNAL_MARKER = re.compile(
     r"[-_](train|validation|val|holdout|screen|census|sweep|diagnostics?|review)$", re.IGNORECASE)
 
+# A filename prefix cannot anticipate how a capture gets named, so the bytes themselves get a
+# vote: an outside observation usually records the command or URL it came from.
+EXTERNAL_SOURCE = re.compile(
+    r"kaggle|https?://|\bcurl\b|\bwget\b|git\s+clone|kernel", re.IGNORECASE)
+
+
+def source_is_external(payload):
+    """True when a file's own provenance fields record an observation taken outside this repo."""
+    if not isinstance(payload, dict):
+        return False
+    return any(isinstance(payload.get(field), str) and EXTERNAL_SOURCE.search(payload[field])
+               for field in ("source", "kind"))
+
 
 def classify_external(names):
     """Split tracked reference filenames into external evidence and everything else.
@@ -56,10 +69,21 @@ def classify_external(names):
     A name matching an internal split or readout (`-train`, `-screen`, `-census`, ...) is not
     external evidence even when it starts with `top-` or `oss-`: those suffixes mark a band we
     allocated ourselves, and rule 1 governs observations taken from outside this repository.
+
+    Measured 2026-09-23: a prefix list alone also misses an outside observation that simply has no
+    known prefix, which is how the Kaggle slot reads named `live-slot-state-*`, `episode-window-*`
+    and `artifact-recoverability-*` sat outside this gate while being cited in docs/RESEARCH.md.
+    Such a file is external when its own `source` or `kind` records the command or URL it came from.
     """
     stem = lambda n: n[:-5] if n.endswith(".json") else n
-    external = sorted(n for n in names
-                      if EXTERNAL_PATTERN.match(n) and not INTERNAL_MARKER.search(stem(n)))
+
+    def looks_external(name):
+        if INTERNAL_MARKER.search(stem(name)):
+            return False
+        return bool(EXTERNAL_PATTERN.match(name)) or source_is_external(
+            read_payload(REFERENCES / name))
+
+    external = sorted(n for n in names if looks_external(n))
     return external, sorted(n for n in names if n not in external)
 
 

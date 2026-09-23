@@ -113,3 +113,35 @@ def test_seed_output_round_trips_through_the_gate(catalog):
     assert rows["leaderboard-2026-09-30.json"]["citable"] is True
     assert rows["oss-captures-2026-09-30.json"]["citable"] is False
     assert rows["oss-captures-2026-09-30.json"]["missing_fields"] == ["captured_at"]
+
+
+def test_a_capture_with_an_unknown_name_is_external_by_its_own_source(catalog):
+    """The prefix list cannot anticipate capture names, so the bytes get a vote.
+
+    Measured 2026-09-23: the Kaggle slot reads named live-slot-state-* and episode-window-*
+    carried captured_at + source + kind and were cited in docs/RESEARCH.md while the gate never
+    looked at them.
+    """
+    references, list_path = catalog
+    _write(references, "live-slot-state-2026-09-23T0118Z.json", COMPLETE)
+    _declare(list_path, [])
+    problems = gate.check()
+    assert len(problems) == 1
+    assert "live-slot-state-2026-09-23T0118Z.json" in problems[0]
+
+
+def test_an_internal_readout_stays_internal_even_when_it_names_kaggle(catalog):
+    references, list_path = catalog
+    _write(references, "idle-feed-screen.json", COMPLETE)
+    _declare(list_path, [])
+    external, other = gate.classify_external(["idle-feed-screen.json"])
+    assert external == [] and other == ["idle-feed-screen.json"]
+    assert gate.check() == []
+
+
+def test_a_tool_report_without_provenance_fields_is_not_invented_as_external(catalog):
+    references, list_path = catalog
+    _write(references, "fingerprint-v1-backfill.json", {"processed": 22, "skipped": 0})
+    _declare(list_path, [])
+    assert gate.classify_external(["fingerprint-v1-backfill.json"])[0] == []
+    assert gate.check() == []
