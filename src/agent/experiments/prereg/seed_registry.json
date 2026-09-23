@@ -77,6 +77,27 @@
   "interpretation": "These historical cards are not independent statistical evidence because they reused the same train/validation/holdout seeds. Preserve their artifacts, but do not treat repeated outcomes as independent confirmations."
  },
  "consumed_allocations": {
+  "oss_component_integration_onto_ladder_base_20260923": {
+  "card": "CARD-OSS-COMPONENT-INTEGRATION-ONTO-LADDER-BASE-20260923",
+  "branch": "exp/win/oss-component-integration-onto-ladder-base",
+  "screen": {
+   "lo": 2400600,
+   "hi": 2400615,
+   "unread": true
+  },
+  "confirmation": {
+   "lo": 2400616,
+   "hi": 2400647,
+   "sealed_unread": true
+  },
+  "reserve": {
+   "lo": 2400648,
+   "hi": 2400663,
+   "sealed_unread": true
+  },
+  "band_walk_at_registration": "tools/mission_chain_seed_walk.py 2400600 2400663 scanned 1877 files and the only claimant was this card's own preregistration seed_band_request, so the band is fresh. band_clean reports false purely because the walker reads the request it was asked about",
+  "games_consumed": 0
+ },
   "pipe7_critical_path_rescue": {
    "card": "CARD-PIPE7-CRITICAL-PATH-RESCUE",
    "branch": "exp/win/pipe7-critical-path-rescue",
