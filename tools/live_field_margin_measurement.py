@@ -40,7 +40,19 @@ FUNDING_LINE = 2000.0
 
 
 def cli(*args):
-    return run_kaggle(*args, check=False)
+    """Tolerant of a slow 36 MB replay: one retry at a longer budget, then the game is skipped.
+
+    A batch died at 41 games when a download passed the CLI default timeout and the exception ended
+    the run, so a timeout must read as a skipped episode, never as a lost batch.
+    """
+    import subprocess
+    for attempt, allowance in enumerate((600, 900)):
+        try:
+            return run_kaggle(*args, check=False, timeout=allowance)
+        except subprocess.TimeoutExpired:
+            print("  attempt %d timed out on the last three arguments of a kaggle call" % (attempt + 1),
+                  flush=True)
+    return type("TimedOut", (), {"returncode": 124, "stdout": "", "stderr": "timed out"})()
 
 
 def first_document(text):
