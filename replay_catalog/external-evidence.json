@@ -700,6 +700,54 @@
    "citable": true,
    "captured_at": "2026-09-21T01:54:34.923571+00:00",
    "kind": "v53_weedlag_static_replay_diagnostic"
+  },
+  {
+   "path": "replay_catalog/references/artifact-recoverability-2026-09-22T2105Z.json",
+   "citable": true,
+   "captured_at": "2026-09-22T21:05:00Z",
+   "kind": "derived_diagnostic",
+   "source": "python - within the incumbent-restore worktree: sha256 of each retained tar, tools.package.canonical_content_sha256_v3(tar), sha256 of each tar member, git cat-file blob HEAD:<fixture>/main.py for fixture-backed rows",
+   "why": "Kaggle CLI read or a file derived from one during the incumbent-restore preparation and the 56470272 observation window. Declared by hand because the gate's name classifier keys on prefixes (oss-, leaderboard-, top-, ...) and does not see live-slot-state-, episode-window- or artifact-recoverability- captures."
+  },
+  {
+   "path": "replay_catalog/references/episode-window-2026-09-22T2223Z.json",
+   "citable": true,
+   "captured_at": "2026-09-22T22:23:41Z",
+   "kind": "kaggle_episode_window_listing",
+   "source": "python tools/sync_submission_replays.py episode_listing(<submission-id>) via kaggle competitions episodes <id> -v, read in-process from the incumbent-restore worktree",
+   "why": "Kaggle CLI read or a file derived from one during the incumbent-restore preparation and the 56470272 observation window. Declared by hand because the gate's name classifier keys on prefixes (oss-, leaderboard-, top-, ...) and does not see live-slot-state-, episode-window- or artifact-recoverability- captures."
+  },
+  {
+   "path": "replay_catalog/references/live-slot-state-2026-09-22T2103Z.json",
+   "citable": true,
+   "captured_at": "2026-09-22T21:02:34Z",
+   "kind": "derived_diagnostic",
+   "source": "tools.kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv') then ('competitions','leaderboard','kaggriculture','--download','-p',<temp>) and read the csv inside the zip",
+   "why": "Kaggle CLI read or a file derived from one during the incumbent-restore preparation and the 56470272 observation window. Declared by hand because the gate's name classifier keys on prefixes (oss-, leaderboard-, top-, ...) and does not see live-slot-state-, episode-window- or artifact-recoverability- captures."
+  },
+  {
+   "path": "replay_catalog/references/live-slot-state-2026-09-22T2145Z.json",
+   "citable": true,
+   "captured_at": "2026-09-22T21:45:19Z",
+   "kind": "kaggle_cli_submission_list",
+   "source": "tools/kaggle_cli.run_kaggle('competitions','submissions','kaggriculture','--csv')",
+   "why": "Kaggle CLI read or a file derived from one during the incumbent-restore preparation and the 56470272 observation window. Declared by hand because the gate's name classifier keys on prefixes (oss-, leaderboard-, top-, ...) and does not see live-slot-state-, episode-window- or artifact-recoverability- captures."
+  },
+  {
+   "path": "replay_catalog/references/live-slot-state-2026-09-22T2234Z.json",
+   "citable": true,
+   "captured_at": "2026-09-22T22:34:27Z",
+   "kind": "kaggle_cli_submission_list",
+   "source": "python -c \"from tools.kaggle_cli import run_kaggle; run_kaggle('competitions','submissions','kaggriculture','--csv')\" ; underlying command: kaggle competitions submissions kaggriculture --csv",
+   "why": "Kaggle CLI read or a file derived from one during the incumbent-restore preparation and the 56470272 observation window. Declared by hand because the gate's name classifier keys on prefixes (oss-, leaderboard-, top-, ...) and does not see live-slot-state-, episode-window- or artifact-recoverability- captures."
+  },
+  {
+   "path": "replay_catalog/references/live-slot-state-2026-09-23T0118Z.json",
+   "citable": true,
+   "captured_at": "2026-09-23T01:18:40Z",
+   "kind": "kaggle_cli_submission_list",
+   "source": "python tools/kaggle_cli.py competitions submissions kaggriculture --csv ; underlying command: kaggle competitions submissions kaggriculture --csv",
+   "why": "Kaggle CLI read or a file derived from one during the incumbent-restore preparation and the 56470272 observation window. Declared by hand because the gate's name classifier keys on prefixes (oss-, leaderboard-, top-, ...) and does not see live-slot-state-, episode-window- or artifact-recoverability- captures."
   }
  ]
 }
