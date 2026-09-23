@@ -126,6 +126,8 @@ replay_catalog/
   references/leaderboard-<YYYY-MM-DD>.json      # 带时间戳的榜单快照（见 §证据新鲜度）
   references/oss-families.json                  # 开源核可执行家族指纹（耐久；非现榜）
   references/top-tape-census-<YYYY-MM-DD>.json  # 公开局走路/买地普查（按 payload captured_at 日期命名，不覆盖）
+  references/live_field_margin_measurement-<YYYY-MM-DDTHHMMZ>.json  # 自家公开局的金币差与阶段曲线（聚合派生，原始局不落盘）
+  references/field_cash_ladder-<YYYY-MM-DDTHHMMZ>.json  # 全榜抽样队的终局金币阶梯（同上，只留身份与两席位现金）
   references/<submission-id>-<topic>.json       # 派生诊断，文件名带来源 submission
 ```
 
@@ -161,6 +163,15 @@ plant/structure/animal 峰值。submission manifest 还记录动态分数快照�
   双方终局余额至少 60,000；它只能提供开放环压力，不能充当 reactive 胜率
   oracle。
 - 手工高分对局是带选择偏差的证据快照，不能据少量样本估计比赛总体分布。
+- **别人家的 episode 也可下载，但只准用来量"钱"（2026-09-23 实测后立的规矩）**：
+  `competitions team-submissions <teamId>` 与 `competitions episodes <submission_id>` 对**任意**队伍都返回结果，
+  且下载到的 replay 里 `rewards` 两个席位都是真值 ⇒ 可以据此回答"榜上某个名次的队伍一局拿多少钱"。
+  三条边界：① 只取身份与两席位终局现金，**不得**用它推断对手的做法——同一份文件里对手那半
+  `observation.farms` 除 `money` 外是我方镜像（田块 720/720、站位 720/720 逐位相同），第二座位的
+  action 列 606/720 步与我方逐字相同，`competitions logs` 对对手索引返回 403；
+  ② 原始文件（约 36 MB/局）抽完即删、不进 Git，仓库只提交带 `captured_at`/`source`/`kind` 的聚合件；
+  ③ 这类聚合是**对场的描述**，不是晋级判据：跨队现金差混进了"谁和谁同桌"（两家都重仓出货会互相压价），
+  而出槽队伍不再攒局，抽样窗口本身就不均衡。
 
 ## 标准流程
 
