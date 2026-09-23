@@ -143,14 +143,15 @@ def test_guarded_returns_the_base_action_when_the_state_shape_surprises_us(monke
 
 
 def test_base_loader_refuses_a_package_that_no_longer_carries_the_frozen_bytes(tmp_path, monkeypatch):
-    loader = load("overlay_base_loader", OVERLAY_DIR / "base_loader.py")
+    import io
     import tarfile
+    loader = load("overlay_base_loader", OVERLAY_DIR / "base_loader.py")
+    monkeypatch.setattr(loader, "CACHE", tmp_path / "not_extracted_yet" / "main.py")
     archive = tmp_path / "pipe18.tar.gz"
     with tarfile.open(archive, "w:gz") as bundle:
         info = tarfile.TarInfo("main.py")
         payload = b"print('not the frozen base')\n"
         info.size = len(payload)
-        import io
         bundle.addfile(info, io.BytesIO(payload))
     monkeypatch.setattr(loader, "PACKAGE", archive)
     with pytest.raises(RuntimeError, match="no longer carries the frozen base"):

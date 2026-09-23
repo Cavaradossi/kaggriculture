@@ -146,6 +146,12 @@ def validate_registry(document: dict[str, Any]) -> None:
             module_id = module.get("module_id", "<unknown>")
             raise ValueError(f"{module_id} missing fields: {', '.join(missing_module)}")
         module_id = module["module_id"]
+        misplaced = sorted(set(module) & parent_ids)
+        if misplaced:
+            raise ValueError(
+                f"{module_id} carries compatibility for {', '.join(misplaced)} at module level; "
+                "those rows belong inside its compatibility object"
+            )
         if module_id in module_ids:
             raise ValueError(f"duplicate module_id: {module_id}")
         module_ids.add(module_id)

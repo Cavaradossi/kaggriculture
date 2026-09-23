@@ -64,3 +64,17 @@ def test_shape_check_catches_the_two_ways_an_action_goes_illegal():
     assert any("cap is 10" in problem for problem in screen.action_shape_problems(too_many))
     bad_verb = {"farmer": ["TELEPORT"], "hands": [], "market": []}
     assert any("unknown worker verb" in problem for problem in screen.action_shape_problems(bad_verb))
+    untyped_quantity = {"farmer": ["PASS"], "hands": [], "market": [["SELL", "WHEAT", "lots"]]}
+    assert any("not a number" in problem
+               for problem in screen.action_shape_problems(untyped_quantity))
+    unknown_order = {"farmer": ["PASS"], "hands": [], "market": [["SHORT", "WHEAT", 3]]}
+    assert any("unparseable" in problem for problem in screen.action_shape_problems(unknown_order))
+
+
+def test_the_base_own_empty_and_zero_slots_are_legal_shapes():
+    """The base emits ~100 empty order slots and a few `SELL WHEAT 0` a season: the engine keeps
+    the later race slots intact for both, so neither may read as an illegal action."""
+    legal = {"farmer": ["PASS"], "hands": [],
+             "market": [[], ["BUY_LAND"], ["HIRE"], ["SELL", "WHEAT", 0],
+                        ["BUY_PRODUCT", "WHEAT", 3]]}
+    assert screen.action_shape_problems(legal) == []

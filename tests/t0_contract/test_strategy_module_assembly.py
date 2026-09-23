@@ -98,3 +98,29 @@ def test_static_source_audit_detects_modules_already_in_v50():
     assert by_id["overflow_shedroom"]["present_by_static_audit"] is True
     assert by_id["h5_sale_race"]["present_by_static_audit"] is True
     assert by_id["orderpri2"]["present_by_static_audit"] is True
+
+
+def test_a_compatibility_row_written_at_module_level_is_rejected():
+    """A spliced line that lands outside its object used to validate clean; it must not.
+
+    A JSON document still parses with a stray key where a sibling belongs, so the queue silently
+    loses the row: the guard is on the field set, not on the parser.
+    """
+    document = load_registry()
+    document["modules"][0]["Pipe18"] = "PRESENT_IN_PARENT"
+    try:
+        validate_registry(document)
+    except ValueError as error:
+        assert "at module level" in str(error)
+    else:
+        raise AssertionError("a stray module-level key passed validation")
+
+
+def test_pipe18_column_records_presence_and_blocked_interfaces():
+    document = load_registry()
+    queue = {row["module_id"]: row for row in queue_for_parent(document, "Pipe18")}
+    assert queue["terminal_dominance_certificate"]["status"] == "PRESENT_IN_PARENT"
+    assert queue["carrot2_herd2_cowswap"]["status"] == "BLOCKED_INTERFACE"
+    assert queue["zero_idle_wheat_microcycle"]["status"] == "BLOCKED_INTERFACE"
+    assert queue["anti_wheat_shock"]["status"] == "NOT_TESTED"
+    assert not queue["front_run_bundle"]["queueable"]

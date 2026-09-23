@@ -58,6 +58,21 @@ def new_seat_state():
             "sites": {}, "last_step": -1}
 
 
+def pickup_block(state, quantity, cow_available, site, access, inventory):
+    """Which donor guard stopped this redirect, or None when every guard holds."""
+    if not quantity:
+        return "zero_quantity"
+    if state["reserved"] < quantity:
+        return "reservation"
+    if cow_available < quantity:
+        return "cow_not_in_shed"
+    if site not in access:
+        return "not_at_shed"
+    if _carry_names(inventory):
+        return "carrying_an_animal"
+    return None
+
+
 class LivestockSubstitution:
     """One instance per agent process; state is keyed by seat because both seats run this code."""
 
@@ -130,8 +145,8 @@ class LivestockSubstitution:
             site = (x, y)
             if _verb(work) == "PICKUP" and _subject(work) == "SHEEP":
                 quantity = _quantity(work)
-                if (quantity and state["reserved"] >= quantity and cow_available >= quantity
-                        and site in access and not _carry_names(inventory)):
+                blocked = pickup_block(state, quantity, cow_available, site, access, inventory)
+                if blocked is None:
                     work[1] = "COW"
                     state["reserved"] -= quantity
                     cow_available -= quantity
@@ -139,6 +154,7 @@ class LivestockSubstitution:
                     self.report["picked_redirects"] += 1
                 else:
                     self.report["skipped"] += 1
+                    self.report["blocked_" + blocked] = self.report.get("blocked_" + blocked, 0) + 1
             elif _verb(work) == "PLACE" and _subject(work) == "SHEEP":
                 carried = state["carrying"].get(actor, 0)
                 tile = farm["tiles"][y][x]

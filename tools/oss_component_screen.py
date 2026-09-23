@@ -39,7 +39,22 @@ VALID_VERBS = {
     "BUILD_COOP", "BUILD_PASTURE", "FEED", "CARE", "COLLECT_FERTILIZER", "PLACE", "PICKUP",
     "DROP", "BUY_LAND",
 }
-MARKET_VERBS = {"BUY_PRODUCT", "BUY_SEED", "BUY_ANIMAL", "SELL", "HIRE"}
+MARKET_VERBS = {"BUY_PRODUCT", "BUY_SEED", "BUY_ANIMAL", "SELL", "HIRE", "BUY_LAND"}
+TYPED_ORDER_VERBS = {"BUY_SEED", "BUY_PRODUCT", "BUY_ANIMAL", "SELL"}
+
+
+def engine_market_order_parser():
+    from kaggle_environments.envs.kaggriculture import kaggriculture as environment_module
+    return environment_module._parse_order
+
+
+def engine_market_order_cap():
+    from kaggle_environments import make
+    return int(make("kaggriculture").configuration["maxMarketOrdersPerTurn"])
+
+
+PARSE_MARKET_ORDER = engine_market_order_parser()
+MAX_MARKET_ORDERS = engine_market_order_cap()
 
 
 def load(name, path):
@@ -110,21 +125,35 @@ def summarize(deltas):
 
 
 def action_shape_problems(action):
-    """The shape violations the engine turns into illegal actions: unknown verb, or too many orders."""
+    """Ask the pinned engine whether each market order parses, rather than guessing a verb list.
+
+    Two shapes the base emits on purpose are not problems: empty order slots (about a hundred a
+    season) and `SELL WHEAT 0` style zero-quantity slots. The engine's `_parse_order` returns None
+    for both and keeps the later slots' order intact, which is what the zero is for. A verb the
+    engine does not know, or a quantity that is present but not an integer, is a problem.
+    """
     problems = []
     if not isinstance(action, dict):
         return ["action is not a dict"]
     for slot in [action.get("farmer"), *(action.get("hands") or [])]:
         verb = slot[0] if isinstance(slot, (list, tuple)) and slot else None
-        if verb is not None and verb not in VALID_VERBS:
+        if isinstance(verb, str) and verb and verb not in VALID_VERBS and verb not in MARKET_VERBS:
             problems.append(f"unknown worker verb {verb}")
     orders = action.get("market") or []
-    if len(orders) > 10:
-        problems.append(f"{len(orders)} market orders, the cap is 10")
+    if len(orders) > MAX_MARKET_ORDERS:
+        problems.append(f"{len(orders)} market orders, the cap is {MAX_MARKET_ORDERS}")
     for order in orders:
-        verb = order[0] if isinstance(order, (list, tuple)) and order else None
-        if verb not in MARKET_VERBS:
-            problems.append(f"unknown market verb {verb}")
+        if not isinstance(order, (list, tuple)) or not order:
+            continue
+        if len(order) >= 3 and str(order[0]) in TYPED_ORDER_VERBS:
+            try:
+                if int(order[2]) <= 0:
+                    continue
+            except (TypeError, ValueError):
+                problems.append(f"quantity is not a number: {list(order)}")
+                continue
+        if PARSE_MARKET_ORDER(list(order)) is None:
+            problems.append(f"unparseable market order {list(order)}")
     return problems
 
 
@@ -162,6 +191,7 @@ def stage_runnability(prereg):
     for arm, path in ARM_FILES.items():
         problems = []
         statuses = []
+        substitution_reports = []
         for seat, candidate_first in enumerate(SEATS):
             module = load(f"oss_component_arm_{arm}", path)
             def agent(observation, configuration, module=module, problems=problems):
@@ -175,10 +205,17 @@ def stage_runnability(prereg):
             environment.run([agent, other] if candidate_first else [other, agent])
             own = 0 if candidate_first else 1
             statuses.append(str(environment.state[own].status))
+            substitution_reports.append(dict(getattr(module.agent, "report", {})))
         report[arm] = {"seed": seed, "statuses": statuses,
                        "finished_a_season": all(status == "DONE" for status in statuses),
                        "illegal_action_shapes": len(problems),
+                       "substitution_counters": substitution_reports,
+                       "arm_ever_fired": any(row.get("picked_redirects") or
+                                             row.get("place_redirects")
+                                             for row in substitution_reports),
                        "examples": problems[:5]}
+    report["arm_introduces_no_new_illegal_shapes"] = (
+        report["herd_swap"]["illegal_action_shapes"] == report["control"]["illegal_action_shapes"])
     return report
 
 

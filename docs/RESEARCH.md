@@ -273,29 +273,47 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 **这张卡没有说的**：没到现金资助线**不等于**对胜率无影响（这条正是选择器自己留下的告诫）；也没有给"不存在的库"定过价——要更多产量只剩"生成新延续"，而那条路 CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920 量到 −97,334，需要的是新机制，不是新的一行表。产物：`src/agent/experiments/results/tape_routing_coverage_20260921/coverage.json`、`substitution.json`；仪器 `tools/tape_routing_coverage_probe.py`（4 条契约测试，含"表若不再有盲点就要求重述问题"的守卫）；种子用已登记的 6296-6303，**不开新带、不作未见数据声称**。
 
 
-**当前有一张 `PLAN_READY`：`CARD-OSS-COMPONENT-INTEGRATION-ONTO-LADDER-BASE-20260923`（2026-09-23 10:25Z 登记）。**
+### CARD-OSS-COMPONENT-INTEGRATION-ONTO-LADDER-BASE-20260923（`DECIDED_INTEGRATION_ADDS_NOTHING`，2026-09-23 10:25Z 登记 / 12:30Z 判定）
+
+**第47卡（按本支索引计数）已判定并停。**
 登记依据是操作者 2026-09-23T10:15Z 的顺序指令：『尝试使用开源代码提升组件整合本地最强模型，如果整合失败，则提交本地天梯赛最强模型；然后转向自研』，
 并附带一条裁定：**许可证审查毫无意义、相关审查一律废止**（`docs/BLUEPRINT.md` 的发布字段已按此改写；
 出货包里的上游 `LICENSE.txt` 保留，那是许可自身要求的署名件，不是我们做的审查）。
+**class** `PRODUCTION_CANDIDATE`。**submission_capable** `true`（本卡判负，因此实际未进发布验证，无 challenger 可交）。
+**distance_to_upload** 登记时为"近"（过 G4 即可交操作者），终止于 `G2a`。
+**Problem Map 合同** 见 `docs/PROBLEM_MAP.md` 的组件装配与配对门条款；**冻结父包** `ART-OSS-PIPE18-20260922`
+（成员 `main.py` sha256 `a4a563c66ea84746…1d6207d7`，取自 tracked `dist/oss-refresh-20260922/pipe18.tar.gz`）；
+**冻结考官** `tests/fixtures/opponents/oss-countering-big3` 与 `oss-two-coins-lb-2650`（与第44/45/46卡同一批 fixture）；
+**唯一变化** 在基座的动作出口叠加一件已注册模块，其余逐位不变；**fallback** 供体原样动作。
 
-- **它回答的问题**：把仓库**已经握着、但不在本地天梯最强基座 pipe18 上**的机制模块逐个移植上去，
-  能不能产出一个在冻结考官面前**配对现金差单侧 95% 下界为正**的组合整包。
-- **为什么是这一张**：① 基座该选谁不用猜——本地天梯（`replay_catalog/references/oss-ladder-2026-09-21.json`，8 seed）
-  上 pipe18 的 Bradley-Terry 强度 44.28，第二名一族 1.29；② 线上却是反的（2026-09-23 09:42Z 现查 `competitions submissions`）：
-  最新两个槽位读 **2304.4 / 2278.3**，而槽外的 `56445007`（pipe18）读 **2533.1** ⇒ 今天的分数不是本地最强件挣的；
-  ③ 第46卡刚量闭"公开池里没有整包赢过 pipe18"，但它不排除**整包里某一块机制挪到 pipe18 上仍有增益**——这一格还没量过。
-- **class / 授权面**：`PRODUCTION_CANDIDATE`、`submission_capable true`、`distance_to_upload` 近（过 G4 发布验证即可交操作者上传）。
-  这是连续三张非生产判定之后唯一被允许的下一步形态。
-- **门的次序**：`G0` 把 `Pipe18` 这一列补进 `replay_catalog/references/strategy-module-registry.json` 并出
-  module×present_in_parent 差集（零竞赛局；已在该基座上试过的 aurax7 v7-m1 市场微结构必须记成已消费，不得当新件）；
-  `G1` 恒等对照逐簇恰好 0.0 + 每臂一局可跑性 + OFF 路径逐位无副作用；`G2a` 16 簇 × (基座 + ≤6 臂) × 2 反应式考官；
-  `G2` 过屏者 32 簇；`G3` 只有赢家做组合消融与反向消融；`G4` 才进发布验证（`--require-commit-identical`、canonical v3、行为指纹、submission_guard）。
-- **带次**：新注册 `2400600-2400663`（屏 2400600-2400615 / 判定 2400616-2400647 / 预留 2400648-2400663）。
-  登记前走查 1877 个文件，带内唯一认领者是本卡预注册自身 ⇒ 干净；`band_clean` 报 false 只是走查器读到了自己看到的请求。
-  main 上的走查器仍不读 `{lo,hi}` 带形（补丁 `fix/win/seed-ledger-backfill@6d30988` 未合），所以台账行仍是 provenance 不是闸门。
-- **本卡不说的话**：组件来自别的底盘不等于有用，撤掉不变的模块不算被证明；配对 sd 在场层是 2.1万–2.5万，
-  若单模块真实增益只有几百金币，16 簇也判不出来 ⇒ 量不出来就按"不可分辨"报，**不写成非劣**；
-  基座本身是开源整包捕获，本卡任何读数都不把整包复现记作自研成果（AGENTS.md）。
+- **它问的问题**：把仓库已经握着、但不在本地天梯最强基座 pipe18 上的机制逐个移植上去，能不能产出一个在冻结考官面前
+  配对现金差单侧 95% 下界为正的整包。**答案是不能，而且读数比"不能"更硬**：16 簇 × 两考官 × 双座位共 128 局全 `DONE`，
+  移植臂在每一局发出的动作与基座**逐位相同**，配对现金差均值 0.0、标准差 0.0、下界 0.0。
+- **为什么没有一件挪得动**（逐条量过，不是推断）：`G0` 用仓库自带的模块标识符静态审计判定 **20 件里 7 件已在基座里**；
+  市场排序族**已被消费**——`56470272` 把 aurax7 的 frontload 层挪到本基座只拿到父包现金的 **+0.73%，低于 1.0% 幅度地板**；
+  "反小麦冲击"那件的触发条件在 6 局 × 719 步里 **一次都没有成立**（小麦峰值 47，对自己中位数 39-40 的 1.3 倍够不着）；
+  "零闲置小麦微循环"读的是供体自己的磁带与指令表，在编译基座的**动作出口边界上不存在这些状态**；
+  剩下能写的只有牲畜替换：它在 6 局里遇到 41 次 `PICKUP SHEEP`、47 次买牛全部成交，
+  但**没有任何一次**牧场工手去牵羊时仓里还有没安置的牛 ⇒ 6 局里只开火 1 次，16 簇屏里 0 次。
+  两只普查仪器对羊次数的计数差 7（41 对 48），两个数都登出来，不做平滑；这点差距不改变结论。
+- **恒等与可跑性都过了**：`G1` 恒等对照 4 簇逐簇恰好 0.0（最大浮点误差 0.0），两臂双座位各跑完一季、非法动作形状 0；
+  非法动作判定改为**直接问安装好的引擎** `_parse_order`，因为第一版用自写动词表把基座故意留的空单与 `SELL WHEAT 0`
+  占位单误判成非法（12–14 处/局，恒等臂同样"非法"才暴露是仪器错）。
+- **带次**：只用注册屏片 2400600-2400615（128 局），判定带 2400616-2400647 与预留带 2400648-2400663 **一个没读**；
+  把手普查与供体守卫探针用带外种子 7100-7105，不计入带次。预算 560，实烧 148 局。
+- **这张卡没有说的**：不判"非劣"（恒等是"没动作可测"，不是"测不出差别"）；不给 `SATURATED_NO_RESOLUTION`
+  （那条是"有臂全胜"，这里是全平）；不把基座自身的开源出身记作自研成果；**不提供任何 challenger**，
+  因此没有可交上传的东西。产物：`src/agent/experiments/results/oss_component_integration_onto_ladder_base_20260923/`
+  下 `decision.json`、`g0_inventory.json`、`g0_source_audit_pipe18.json`、`g1_handle_census*.json`、
+  `g1_identity.json`、`g1_runnability.json`、`g2a_screen.json`、`g2a_ledger.jsonl`；
+  代码 `src/agent/experiments/oss_component_overlay/`、`tools/oss_component_screen.py`（14 条契约测试）、
+  `tools/oss_component_handle_census.py`。分支 `exp/win/oss-component-integration-onto-ladder-base` 就此停住。
+
+**当前没有 `PLAN_READY`。** 本卡是 `PRODUCTION_CANDIDATE`，判负后按操作者顺序，下一步是**第二步：提交本地天梯赛最强件**——
+那是线上动作，`replay_catalog/submission_artifacts.json` 的 incumbent 指针、槽位、tag 与台账行归操作者，
+且本支不产出挑战者（最强可恢复件就是被冻结当基座的 `ART-OSS-PIPE18-20260922`，线上 `56445007`，09:42Z 现读 2533.1，
+在最新两槽之外）；第三步"转向自研"的下一张卡须在 main 上做组合选择，且按 AGENTS.md 只能是
+`PRODUCTION_CANDIDATE`、`STOP_AND_REPORT` 或明确的组合审批。
 
 其余三个尚未成卡的候选问题（不作授权）：
 
