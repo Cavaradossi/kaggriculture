@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "same_family_oss_compose_result",
+  "card_id": "CARD-OSS-COMPOSE-0909-V45-FAMILY-20260923",
+  "captured_at": "2026-09-23T01:45:00Z",
+  "family_id": "tape-shoprouter-first2shops144-plan648-13",
+  "family": [
+    "yhay81/shop-router-0909",
+    "ahmedberatozer/kaggriculture-v39-ready-before-the-rush",
+    "ahmedberatozer/kaggriculture-v42-production-that-fits-the-market",
+    "ahmedberatozer/kaggriculture-v43-recovering-lost-harvests",
+    "ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race",
+    "ahmedberatozer/kaggriculture-v45-first-turn-wheat-round-trip",
+    "ahmedberatozer/kaggriculture-v46-first-turn-microstructure-and-s",
+    "ahmedberatozer/kaggriculture-v49-funded-sale-timing-and-worker"
+  ],
+  "parent": {
+    "name": "V39",
+    "source": ".research/open_source/extracted_agents/v39/main.py",
+    "sha256": "708c7485fa964853b193f175dcd83020602c005e159ce82e38dc350b22e970c8"
+  },
+  "module_source": {
+    "name": "V41 review candidate",
+    "source": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v41-review-candidate/main.py",
+    "sha256": "8951ff93742015cba535b125223cf2e541bb7b602080fc4584f30c2613d210f3"
+  },
+  "candidates": [
+    {"name": "A_v39_parent", "modules": [], "vs_v45_fast": "0W/0D/4L", "behavior_group": "base"},
+    {"name": "B_funded_atomic_opening", "modules": ["opening_v41", "r124"], "vs_v45_fast": "0W/0D/4L", "behavior_group": "opening_changed"},
+    {"name": "C_grain_priority", "modules": ["r127"], "vs_v45_fast": "0W/0D/4L", "behavior_group": "base_equivalent_on_fast_panel"},
+    {"name": "D_service_credit", "modules": ["r127", "r128"], "vs_v45_fast": "0W/0D/4L", "behavior_group": "base_equivalent_on_fast_panel"},
+    {"name": "E_opening_grain_service_credit", "modules": ["opening_v41", "r124", "r127", "r128"], "vs_v45_fast": "0W/0D/4L", "behavior_group": "opening_changed"}
+  ],
+  "evaluation": {
+    "engine": "kaggle-environments==1.32.7",
+    "opponent": "source-locked Ahmed V45",
+    "seeds": [7000, 7001],
+    "seats": "both",
+    "games_per_candidate": 4,
+    "crashes": 0,
+    "status": "FAST_SCREEN_ONLY",
+    "interpretation": "A and C/D are behaviorally indistinguishable on this panel; B/E form a second behavior group caused by the opening module. This is not sufficient to close the family or claim a general module failure."
+  },
+  "decision": "NO_SURVIVOR_ON_FAST_SCREEN",
+  "boundary": "Same-family composition was executed with regenerated candidates. This is not a strict promotion gate."
+}

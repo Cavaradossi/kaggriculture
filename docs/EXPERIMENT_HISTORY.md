@@ -98,6 +98,19 @@
 必须先为一个未测试模块建立新的、单独预注册的 V50 迁移卡。证据见
 `src/agent/experiments/results/oss_compose_v7m1_20260923/decision.json`。
 
+随后按操作者纠正，将目标切换为同一 `0909/V45` 家族，而非要求跨血统。
+该家族的共同 `family_id` 为
+`tape-shoprouter-first2shops144-plan648-13`，从 `0909 -> V39 -> V42 ->
+V43 -> V44 -> V45 -> V46 -> V49`。以 V39 为共同父包，从已审计的 V41
+边界提取器重新生成 5 个候选，包含 funded opening、grain priority 和
+service credit 的单模块及组合版本。
+
+在源锁定 V45、seed `7000,7001`、双座位快速筛选中，5 个候选均为
+`0W/0D/4L`、零 crash；A/C/D 在该面板行为相同，B/E 形成另一组由 opening
+模块造成的行为分层。结论是“同族组合已真正执行，但本批没有 survivor”，
+不是“同族没有可组合模块”。完整结果见
+`src/agent/experiments/results/oss_compose_0909_v45_family_20260923/decision.json`。
+
 [完整原记录](history/oss.md)。V44/V45 因果表述、确认口径和 tag 恢复限制已在历史记录中更正；
 V53 上传备注保留在 [原 OSS refresh](history/oss.md#rs-074)，上传瞬间状态不当作当前值。
 可复用：静态提取、载荷哈希、DAG、家族指纹、隔离加载和包级比较。
