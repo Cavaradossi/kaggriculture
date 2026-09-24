@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-09-24T04:16:00Z",
+  "question": "Can the paired win-rate gate promote a candidate that is not a candidate, and does its second seating measure anything?",
+  "instrument": "tools/winrate_gate.py --mode file",
+  "entry_bytes": {
+    "production_main_md5": "9390d315e79c53572f42f09b84a472c3",
+    "branch": "fix/win/gates-and-defects"
+  },
+  "runs": {
+    "self_match_eight_seeds.json": {
+      "command": "python tools/winrate_gate.py --mode file --candidate main.py --opponent main.py --seeds 0..7 --allow-inconclusive",
+      "games": 16,
+      "independent_clusters": 8,
+      "game_outcomes": {"wins": 0, "draws": 16, "losses": 0},
+      "paired_score": 0.5,
+      "cluster_margin_sum": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      "verdict": "INCONCLUSIVE",
+      "seat_pairs_identical": true,
+      "note": "For every one of the 8 seeds the candidate's reward at seat 0 equals its reward at seat 1 to the coin (for example seed 7: 108809.0 and 108809.0)."
+    },
+    "production_vs_king_mirrored.json": {
+      "command": "python tools/winrate_gate.py --mode file --candidate main.py --opponent tests/fixtures/submissions/king/main.py --seeds 0..3",
+      "games": 8,
+      "independent_clusters": 4,
+      "paired_score": 1.0,
+      "cluster_margin_sum": [18328.0, 25038.0, 32158.0, 15632.0],
+      "cluster_mean_margin": [9164.0, 12519.0, 16079.0, 7816.0],
+      "verdict": "STRICTLY_BETTER",
+      "seat_pairs_identical": true,
+      "note": "A matchup that does differ still produces the same (candidate, opponent) pair under both seat orderings: seed 0 gives 61080/51916 with the candidate first and 61080/51916 with it second. The margin comes from the policies, not from who acts first."
+    }
+  },
+  "engine_source_argument": {
+    "file": ".venv/Lib/site-packages/kaggle_environments/envs/kaggriculture/kaggriculture.py",
+    "pin": "kaggle_environments 1.32.7",
+    "checks": [
+      "state[i].observation.player = i (line 268): each seat is told its own index, so the seat mapping is observable from inside an agent and is asserted in the fast contract test.",
+      "_process_market (line 544) quotes both players from the same pre-commit shared inventory (line 590-601) and only then commits (line 614-618), so a sell cannot get a better price for acting first.",
+      "_commit_unit (line 652-686) fails only on that player's own shed contents, own money, or own shed capacity; BUY_PRODUCT never checks the shared market supply, so there is no scarce-resource race that seat order could decide.",
+      "HIRE and BUY_LAND are per-farm (line 571-581) and the PLANT seed check is per-farm (line 921-929).",
+      "End-of-day randomness is derived per day from the episode seed (line 871), so processing order between seats cannot shift it."
+    ]
+  },
+  "decision": "GATE_IDENTITY_PROVEN_AND_SECOND_SEATING_ONLY_CHECKS_SEAT_INDEPENDENCE",
+  "consequences": [
+    "An exact duplicate of the opponent cannot be promoted: 8/8 seeds report margin 0.0 and the verdict is INCONCLUSIVE under both gate policies. AGENTS.md requires rejecting exact and behaviour-equivalent artifacts, and this gate is now a decision procedure for that rejection rather than an assumption.",
+    "The mirrored half of a gate run adds no evidence about the size of an edge, because no channel in the pinned engine lets seat order change an outcome. Wilson n is already the number of clusters, so the resolution of a fixed budget is set by the number of seeds; do not read 2*seeds games as 2*seeds observations.",
+    "Keep the mirror anyway, for a different reason than measurement: if a candidate did depend on its own seat index (a hardcoded farms[0], a session keyed by index), the two seatings of a self-match would disagree. They agree, which is a live seat-independence check on the current production entry, not just an engine property.",
+    "The standing rule that two seats are not two independent samples understates the case here: for the compared policies they are the same measurement. Nothing published changes; the cluster-based statistics already used were the correct ones."
+  ],
+  "not_claimed": [
+    "No claim that seat order can never matter in the abstract. The argument is per-channel and covers money-changing channels in this pin; a future engine pin must re-run these three checks.",
+    "No promotion evidence in this file. Production vs the king fixture is a sanity matchup against a weak bundled opponent, not a challenger result.",
+    "No behaviour-equivalence test of any real candidate was run here; only the identity direction was proven."
+  ],
+  "contract_tests": "tests/t0_contract/test_winrate_gate_seat_identity.py"
+}
