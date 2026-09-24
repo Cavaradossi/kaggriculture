@@ -9,7 +9,7 @@
   "submission_capable": false,
   "distance_to_upload": "this card ships no candidate and buys no release gate. If it finds a losing line, the mix change becomes its own PRODUCTION_CANDIDATE card with the unchanged paired gate; if it finds none, the mix question closes with numbers and no candidate follows from it",
   "registered_at_utc": "2026-09-24T10:45:00Z",
-  "status": "PLAN_READY",
+  "status": "DECIDED_NO_FLOOR_CONCENTRATION",
   "authorized_by": "operator selection at 10:40Z 2026-09-24. After three consecutive non-production decisions the portfolio rule allows only a PRODUCTION_CANDIDATE, STOP_AND_REPORT or an explicit operator pick, and the operator named the entry left open by CARD-TOWN-DRAIN-PRICE-PATH-20260921: production mix rather than sell timing",
   "problem_contracts": {
     "primary": "ECON-01 capital and production commitments - its inputs already name the product lines and the cash each commitment ties up",
@@ -121,5 +121,7 @@
   "handoff_note": "one card, one question. After its decision this branch stops; the next card needs a fresh portfolio selection.",
   "amendments": [
     "2026-09-24 10:47Z, written before any engine run and before any artifact exists: the registered budget line miscounted itself. Mirrored seating inside each seed means two games per seed per examiner, so the declared plan is 8 seeds x two examiners x two seat orders = 32 games, and the wall-clock expectation moves from 15 to about 30 minutes at three workers. No gate, band, threshold or judgement bar is touched, and no run had been started when this was written. The first pass of this amendment missed the matching count in metrics_primary; it is fixed here rather than back-dated."
-  ]
+  ],
+  "decided_at_utc": "2026-09-24T10:56:13.030890+00:00",
+  "decision_artifact": "src\\agent\\experiments\\results\\production_mix_realized_price_20260924\\decision.json"
 }
