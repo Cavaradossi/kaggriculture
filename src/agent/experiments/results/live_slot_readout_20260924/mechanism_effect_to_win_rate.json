@@ -1,0 +1,407 @@
+{
+  "kind": "mechanism_effect_to_win_rate_conversion",
+  "captured_at": "2026-09-24T05:25:00Z",
+  "source": "arithmetic over three committed artifacts, no engine games: mechanism means and spreads from results/tape_routing_coverage_20260921/substitution.json (12 tapes x 4 seeds of own-cash delta against the parent tape), margins from results/live_slot_readout_20260924/snapshot_*.json (803 public games), and the 16-arm table from results/quadrant_plan_regeneration_20260921/layer_capacity_probe.json read out of commit d73388b. Win-rate lift = mean over live margins of the Normal CDF of (margin + mean) / sd, which is the probability the shifted game is won, minus the observed base win rate.",
+  "question": "Our live games are decided by a few hundred coins, so would a coin mechanism below the +2,000 funding line actually move the metric that decides the leaderboard?",
+  "live_games": 803,
+  "live_base_win_rate": 0.5866,
+  "margin_sample_composition": {
+    "check": {
+      "rows": 803,
+      "distinct_episode_ids": 803,
+      "wins": 454,
+      "draws": 34,
+      "losses": 315,
+      "margin_sign_matches_outcome_column": true
+    },
+    "pooled_lifetime_win_rate": 0.5866,
+    "per_submission": [
+      {
+        "submission_id": "56426854",
+        "public_games": 123,
+        "lifetime_win_rate": 0.585,
+        "last_25_games_win_rate": 0.36,
+        "median_margin_coins": 30.0
+      },
+      {
+        "submission_id": "56445007",
+        "public_games": 180,
+        "lifetime_win_rate": 0.486,
+        "last_25_games_win_rate": 0.3,
+        "median_margin_coins": 0.0
+      },
+      {
+        "submission_id": "56470272",
+        "public_games": 194,
+        "lifetime_win_rate": 0.495,
+        "last_25_games_win_rate": 0.44,
+        "median_margin_coins": 0.0
+      },
+      {
+        "submission_id": "56480046",
+        "public_games": 155,
+        "lifetime_win_rate": 0.684,
+        "last_25_games_win_rate": 0.54,
+        "median_margin_coins": 557.0
+      },
+      {
+        "submission_id": "56506970",
+        "public_games": 74,
+        "lifetime_win_rate": 0.709,
+        "last_25_games_win_rate": 0.42,
+        "median_margin_coins": 271.0
+      },
+      {
+        "submission_id": "56506987",
+        "public_games": 77,
+        "lifetime_win_rate": 0.74,
+        "last_25_games_win_rate": 0.66,
+        "median_margin_coins": 542.0
+      }
+    ],
+    "why_the_base_win_rate_is_not_our_current_strength": "the pool is each package's whole life, and this morning's decay reading showed every package's lifetime win rate sits above its recent one; the per-package column makes that visible, so the pool is used here only as a distribution of decided margins, not as a strength estimate",
+    "margin_band_counts": [
+      {
+        "abs_margin_at_most": 100,
+        "games": 164,
+        "share": 0.2042
+      },
+      {
+        "abs_margin_at_most": 250,
+        "games": 266,
+        "share": 0.3313
+      },
+      {
+        "abs_margin_at_most": 500,
+        "games": 379,
+        "share": 0.472
+      },
+      {
+        "abs_margin_at_most": 1000,
+        "games": 540,
+        "share": 0.6725
+      },
+      {
+        "abs_margin_at_most": 2000,
+        "games": 649,
+        "share": 0.8082
+      }
+    ]
+  },
+  "answer": "The coin bar is not the right unit, and the missing number is the per-game spread of the effect, not the size of the bar. Read arm by arm, the bar also mis-ranks: a small reliable mechanism can be worth more win rate than a large noisy one.",
+  "why": [
+    "A coin amount added to every game moves the win rate hard at our band: +500 coins would be +21.7 points, +1,135 coins +31.3 points, +2,000 coins +36.1 points, because 33 percent of our live games are decided by 250 coins or less. That model is wrong on its face: no policy edit shifts every game by the same amount.",
+    "Convolving the same mean effects through the live margins with a per-game spread gives a much smaller and spread-dependent answer. At the spread actually measured for whole-tape substitutions (sd 3894 coins), +500 buys about nothing (-0.01 points), +1,135 buys 5.41 points and +2,000 buys 12.35 points; at half that spread the same +1,135 buys 13.2 points, and if the effect were certain it buys 31.3.",
+    "So the payoff of one and the same mean effect spans roughly six fold depending on how noisy the mechanism is per game, and the record does not carry that number: the committed per-arm readings quote mean and per-cluster signs, not the sd of the per-game paired effect. The +2,000 coin funding line is therefore neither generous nor stingy in win-rate terms; what it silently assumes is a particular mechanism spread.",
+    "Reading the same arithmetic arm by arm over the 16 knobs of the class the parent is built from reverses the coin ranking. buy_carrot_seed_x2_whole_season is worth -28.53 points of win rate (mean -616.2 coins, per-game sd 14.5); buy_wheat_seed_x1.5_days1-5 is worth -7.79 points even though its mean is -1533.4 coins, which is 2.5x larger. A mechanism 2.5x smaller in coins is therefore 3.7x more damaging in the metric that decides the leaderboard, and both arms sit below the +2,000 coin funding line in absolute size. Reliability, not magnitude, is what flips a decided game."
+  ],
+  "consequence": [
+    "Reading rule for any future candidate, added to MODELING as a unit-of-account rule and not as a threshold: a paired engine run must report, per arm, the mean AND the sd of the per-game paired effect, and translate the mean into the win-rate band implied by its own spread. The +2,000 coin per cluster funding line is unchanged.",
+    "Corollary the arm table forces on the search direction: every knob in the class the parent is built from moves the season by 14-47094 coins per game of spread (0.01-23.5 funding lines), so a coin edit of that family cannot be a small precise lever no matter what its mean says. If a candidate is to reach the funding line through the win-rate metric rather than through raw cash, it has to be an edit that leaves the plan alone and touches a narrow slice of the season.",
+    "What this does not do: it does not rescue any specific rejected mechanism. The only positive-effect reading in the corpus used here is a whole-tape substitution that was within noise of the parent (tape 2, mean +15 coins, sd 133), worth +0.75 points.",
+    "It does sharpen the operator's trade-off: at the spread we can measure, the funding line corresponds to about +12 points of live win rate, so a candidate that clears it is a real move up the leaderboard, and a mechanism below it is not automatically worthless but cannot be promoted on these numbers."
+  ],
+  "limits": [
+    "Mechanism effects are own-cash deltas against the parent tape on four seeds per substitution; the sample of substitutions is 12 tapes by 4 seeds and the sd mixes real seasonal variance with substitution quality.",
+    "The live margins are ours at our band against the live field; the leaderboard top band has margins around 4,607 coins, where the same effect converts to a smaller win-rate move.",
+    "Convolution treats the mechanism effect as independent of the opponent's play. This morning's land-channel reading showed the opponent's bank also moves, so the true margin effect is neither purely own-cash nor independent.",
+    "The 16-arm table comes from the fastsim oracle, whose step-equivalence to the pinned engine was audited on edited and generated streams, and it is a paired own-cash comparison against the parent tape. The points quoted for those arms are conversions of a simulated coin delta, not live-field measurements."
+  ],
+  "table": [
+    {
+      "tape": 2,
+      "seeds": 4,
+      "mean_effect_coins": 15.2,
+      "effect_sd_coins": 132.7,
+      "win_rate_if_shift_were_certain": 0.0374,
+      "win_rate_lift_at_measured_spread": 0.0075
+    },
+    {
+      "tape": 10,
+      "seeds": 4,
+      "mean_effect_coins": -10610.2,
+      "effect_sd_coins": 8933.2,
+      "win_rate_if_shift_were_certain": -0.5156,
+      "win_rate_lift_at_measured_spread": -0.4041
+    },
+    {
+      "tape": 1,
+      "seeds": 4,
+      "mean_effect_coins": -8158.5,
+      "effect_sd_coins": 5026.8,
+      "win_rate_if_shift_were_certain": -0.5106,
+      "win_rate_lift_at_measured_spread": -0.4551
+    },
+    {
+      "tape": 4,
+      "seeds": 4,
+      "mean_effect_coins": -7546.0,
+      "effect_sd_coins": 3922.9,
+      "win_rate_if_shift_were_certain": -0.5081,
+      "win_rate_lift_at_measured_spread": -0.4755
+    },
+    {
+      "tape": 5,
+      "seeds": 4,
+      "mean_effect_coins": -7765.2,
+      "effect_sd_coins": 3874.4,
+      "win_rate_if_shift_were_certain": -0.5093,
+      "win_rate_lift_at_measured_spread": -0.4808
+    },
+    {
+      "tape": 11,
+      "seeds": 4,
+      "mean_effect_coins": -8049.8,
+      "effect_sd_coins": 3915.4,
+      "win_rate_if_shift_were_certain": -0.5093,
+      "win_rate_lift_at_measured_spread": -0.4843
+    },
+    {
+      "tape": 7,
+      "seeds": 4,
+      "mean_effect_coins": -8041.0,
+      "effect_sd_coins": 3784.4,
+      "win_rate_if_shift_were_certain": -0.5093,
+      "win_rate_lift_at_measured_spread": -0.4872
+    },
+    {
+      "tape": 8,
+      "seeds": 4,
+      "mean_effect_coins": -8054.2,
+      "effect_sd_coins": 3784.3,
+      "win_rate_if_shift_were_certain": -0.5093,
+      "win_rate_lift_at_measured_spread": -0.4874
+    },
+    {
+      "tape": 3,
+      "seeds": 4,
+      "mean_effect_coins": -8061.2,
+      "effect_sd_coins": 3771.5,
+      "win_rate_if_shift_were_certain": -0.5093,
+      "win_rate_lift_at_measured_spread": -0.4878
+    },
+    {
+      "tape": 6,
+      "seeds": 4,
+      "mean_effect_coins": -8078.2,
+      "effect_sd_coins": 3783.3,
+      "win_rate_if_shift_were_certain": -0.5093,
+      "win_rate_lift_at_measured_spread": -0.4878
+    },
+    {
+      "tape": 12,
+      "seeds": 4,
+      "mean_effect_coins": -22242.8,
+      "effect_sd_coins": 11481.5,
+      "win_rate_if_shift_were_certain": -0.5255,
+      "win_rate_lift_at_measured_spread": -0.5041
+    },
+    {
+      "tape": 9,
+      "seeds": 4,
+      "mean_effect_coins": -13181.2,
+      "effect_sd_coins": 4915.7,
+      "win_rate_if_shift_were_certain": -0.5193,
+      "win_rate_lift_at_measured_spread": -0.5122
+    }
+  ],
+  "knob_class_paired_effects": {
+    "source": "src/agent/experiments/results/quadrant_plan_regeneration_20260921/layer_capacity_probe.json @ commit d73388b (branch exp/win/quadrant-plan-regeneration)",
+    "what": "the 16 knobs of the class the production parent is built from, each run on 16 seeds against the unedited parent tape in the fastsim oracle; d_money is the per-seed own-cash delta, so mean and sd here are exactly the two quantities the reading rule asks for",
+    "identity_control_exact": true,
+    "known_answer_control": {
+      "what": "the zero-spread conversion branch must read exactly 0.00 for an arm that changes nothing; this caught a precedence bug in the first version of this arithmetic",
+      "identity_control_win_rate_lift_points": [
+        0.0
+      ]
+    },
+    "arms": [
+      {
+        "arm": "no_edit_identity_control",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 0,
+        "mean_paired_effect_coins": 0.0,
+        "effect_sd_coins": 0.0,
+        "win_rate_lift_points_at_own_spread": 0.0
+      },
+      {
+        "arm": "sell_wool_x1.5_days1-5",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 0,
+        "mean_paired_effect_coins": 0.0,
+        "effect_sd_coins": 0.0,
+        "win_rate_lift_points_at_own_spread": 0.0
+      },
+      {
+        "arm": "buy_fertilizer_x2_days1-10",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 0,
+        "mean_paired_effect_coins": -124.3,
+        "effect_sd_coins": 41.3,
+        "win_rate_lift_points_at_own_spread": -11.88
+      },
+      {
+        "arm": "buy_carrot_seed_x2_whole_season",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 0,
+        "mean_paired_effect_coins": -616.2,
+        "effect_sd_coins": 14.5,
+        "win_rate_lift_points_at_own_spread": -28.53
+      },
+      {
+        "arm": "buy_wheat_seed_x1.5_days1-5",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 8,
+        "mean_paired_effect_coins": -1533.4,
+        "effect_sd_coins": 47094.2,
+        "win_rate_lift_points_at_own_spread": -7.79
+      },
+      {
+        "arm": "buy_wheat_seed_x2_days1-5",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 7,
+        "mean_paired_effect_coins": -3599.9,
+        "effect_sd_coins": 42782.6,
+        "win_rate_lift_points_at_own_spread": -9.65
+      },
+      {
+        "arm": "land_add_days1-5",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 6,
+        "mean_paired_effect_coins": -12856.0,
+        "effect_sd_coins": 37637.3,
+        "win_rate_lift_points_at_own_spread": -19.2
+      },
+      {
+        "arm": "land_add_days1-10",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 6,
+        "mean_paired_effect_coins": -12862.6,
+        "effect_sd_coins": 39669.9,
+        "win_rate_lift_points_at_own_spread": -18.65
+      },
+      {
+        "arm": "land_add_days11-18",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 1,
+        "mean_paired_effect_coins": -13250.6,
+        "effect_sd_coins": 13197.4,
+        "win_rate_lift_points_at_own_spread": -37.38
+      },
+      {
+        "arm": "hire_plus_2_whole_season",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 0,
+        "mean_paired_effect_coins": -16068.1,
+        "effect_sd_coins": 11463.6,
+        "win_rate_lift_points_at_own_spread": -44.65
+      },
+      {
+        "arm": "land_remove_days11-18",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 0,
+        "mean_paired_effect_coins": -17512.5,
+        "effect_sd_coins": 14345.8,
+        "win_rate_lift_points_at_own_spread": -42.14
+      },
+      {
+        "arm": "buy_melon_seed_x2_whole_season",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 4,
+        "mean_paired_effect_coins": -20859.7,
+        "effect_sd_coins": 21429.5,
+        "win_rate_lift_points_at_own_spread": -37.75
+      },
+      {
+        "arm": "land_add_days1-5_and_wheat_seed_x1.5",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 4,
+        "mean_paired_effect_coins": -22950.6,
+        "effect_sd_coins": 34570.6,
+        "win_rate_lift_points_at_own_spread": -30.12
+      },
+      {
+        "arm": "buy_wheat_seed_x3_days1-5",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 0,
+        "mean_paired_effect_coins": -67932.8,
+        "effect_sd_coins": 29484.0,
+        "win_rate_lift_points_at_own_spread": -55.55
+      },
+      {
+        "arm": "buy_wheat_seed_half_days1-5",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 0,
+        "mean_paired_effect_coins": -88106.8,
+        "effect_sd_coins": 28028.3,
+        "win_rate_lift_points_at_own_spread": -57.45
+      },
+      {
+        "arm": "hire_minus_2_whole_season",
+        "seeds": 16,
+        "seeds_ahead_of_parent": 0,
+        "mean_paired_effect_coins": -88734.8,
+        "effect_sd_coins": 27168.8,
+        "win_rate_lift_points_at_own_spread": -57.53
+      }
+    ],
+    "arms_total": 16,
+    "arms_with_positive_mean": 0,
+    "best_mean_paired_effect_excluding_inert_arms": -124.3,
+    "effect_sd_coins_range": [
+      14.5,
+      47094.2
+    ],
+    "effect_sd_in_funding_lines": [
+      0.01,
+      23.5
+    ],
+    "inert_arms": [
+      "no_edit_identity_control",
+      "sell_wool_x1.5_days1-5"
+    ]
+  },
+  "payoff_sensitivity": {
+    "note": "win-rate lift of one mean effect as a function of its own per-game spread, convolved through the live margins",
+    "grid": [
+      {
+        "mean_effect_coins": 500.0,
+        "lift_by_effect_sd": {
+          "sd_0": 0.2167,
+          "sd_500": 0.1645,
+          "sd_1000": 0.101,
+          "sd_2000": 0.041,
+          "sd_3895": -0.0001,
+          "sd_10000": -0.0333
+        }
+      },
+      {
+        "mean_effect_coins": 1135.0,
+        "lift_by_effect_sd": {
+          "sd_0": 0.3126,
+          "sd_500": 0.2911,
+          "sd_1000": 0.2295,
+          "sd_2000": 0.1323,
+          "sd_3895": 0.0541,
+          "sd_10000": -0.0104
+        }
+      },
+      {
+        "mean_effect_coins": 2000.0,
+        "lift_by_effect_sd": {
+          "sd_0": 0.3611,
+          "sd_500": 0.3519,
+          "sd_1000": 0.3266,
+          "sd_2000": 0.2341,
+          "sd_3895": 0.1235,
+          "sd_10000": 0.0205
+        }
+      }
+    ]
+  },
+  "mean_coins_needed": {
+    "plus_5_points_at_measured_spread": 1086,
+    "plus_10_points_at_measured_spread": 1698,
+    "effect_sd_coins": 3894.9
+  }
+}

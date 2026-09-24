@@ -34,19 +34,20 @@
       "id": "rollout_search_g3_tschinkel",
       "recorded_reading": "+324.8 coins per cluster, cluster sd 356.4, 32 clusters, 27 positive, one-sided 95 lower +221.1 coins = 13.09 points with lower bound +8.95",
       "source": "src/agent/experiments/results/fastsim_rollout_search_20260921/g3_tschinkel.json, kind g2_live_screen_card30, seeds 1200216-1200247, examiner tschinkel, harness tools/tape_variant_rollout.py --band confirm --out that file",
-      "screen_class": "bit-exact fast simulator over full-season schedules, declared screening and not promotion evidence"
+      "screen_class": "pinned Python engine paired reading, not a fastsim screen: the candidate stream and the base stream each play the live tschinkel examiner over 16 clusters with mirrored seats and the reported statistic is the paired delta (tools/fastsim_g2_screen.py). The fastsim is where the three sell-quantity edits were found, not where this number was measured"
     },
     {
       "id": "rollout_search_g2_screen",
       "recorded_reading": "+159.0 coins per cluster, cluster sd 192.4, 16 clusters = 8.97 points with lower bound +4.40",
       "source": "src/agent/experiments/results/fastsim_rollout_search_20260921/g2_screen.json, same harness and card",
-      "screen_class": "the same fastsim screen at its earlier band, so it is the weaker of the two rollout readings"
+      "screen_class": "the same fastsim screen at its earlier band, so it is the weaker of the two rollout readings",
+      "status_at_registration": "dropped before any run: it is the weaker reading of the same rollout search, and the merge rule for positive readings on one frozen tape is to take the best single arm, so running both buys nothing"
     },
     {
       "id": "advance_sell_1",
       "recorded_reading": "+82.0 coins per cluster, sd 97.0, 32 clusters = 6.56 points with lower bound +4.40",
       "source": "src/agent/experiments/results/market_order_index_compaction_20260921/decision.json field result.advance_sell_1, harness tools/market_order_index_screen.py with the placement-only overlay tools/market_order_index_overlay.py",
-      "screen_class": "already a pinned-engine paired reading, judged below the coin bar by CARD-MARKET-ORDER-INDEX-COMPACTION-20260921"
+      "screen_class": "pinned-engine paired reading from card 36's g3 stage (16 clusters, both examiners of that harness, mirrored seats), judged below the coin bar. Its harness EXAMINERS table points at machine-local .research paths, so this card substitutes the two committed promotion fixtures"
     }
   ],
   "candidate_form": {
@@ -112,6 +113,12 @@
   ],
   "handoff_note": "one card, one question. After its decision this branch stops, and any promotion or packaging step needs its own card and the operator's slot decision.",
   "amendments": [
-    "2026-09-24 11:38Z, before any engine game: recorded how the band was verified clean, because the walk's self-claim behaviour reads as a collision to anyone who has not met it before."
-  ]
+    "2026-09-24 11:38Z, before any engine game: recorded how the band was verified clean, because the walk's self-claim behaviour reads as a collision to anyone who has not met it before.",
+    "2026-09-24 11:5xZ, still before any engine game: three corrections to what I had written. (1) The two rollout readings are engine paired readings, not fastsim screening readings; the fastsim is only where the edits were chosen. (2) The second rollout arm is dropped before running, as the weaker reading of the same search, because positive readings on one frozen tape merge by taking the best single arm. (3) Both source harnesses carry machine-local examiner paths, so the runs use the two committed promotion fixtures instead, and G0 gains a first step: re-record the reference traces and match them to the committed manifest hashes, since a clean checkout cannot otherwise rebuild the candidate stream.",
+    "Nothing in these amendments changes a gate, a threshold, a bar or the coin reading that is reported beside the point reading."
+  ],
+  "reproduction_inputs": {
+    "rollout arm needs reference traces": "tools/fastsim_g2_screen.py builds the candidate and base action streams from tools/fastsim/refs/ref_<seed>.txt, and a fresh checkout carries only refs_manifest.json. G0 therefore starts by re-recording the band with tools/fastsim_record_refs.py --band 1200216 1200247 and comparing every produced sha256 against the committed manifest entry: the manifest was written by the same recorder, so agreement is a byte-exactness claim about the engine, not a tautology. A single mismatch is G0 failure and the arm gets no engine games",
+    "conversion instrument": "tools/winrate_unit_mechanism_ranking.py lifted from docs/win/current-state-board-refresh with its two live readout snapshots, so lift_points here is the same function that produced the 13.09/8.97/6.56 point figures the operator is acting on, reading the same 803-episode margin sample"
+  }
 }
