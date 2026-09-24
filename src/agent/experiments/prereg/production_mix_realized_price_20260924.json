@@ -1,0 +1,103 @@
+{
+  "kind": "research_card_preregistration",
+  "card_id": "CARD-PRODUCTION-MIX-REALIZED-PRICE-20260924",
+  "topic": "production-mix-realized-price",
+  "branch": "exp/win/production-mix-realized-price",
+  "lane": "market",
+  "classification_version": 1,
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "distance_to_upload": "this card ships no candidate and buys no release gate. If it finds a losing line, the mix change becomes its own PRODUCTION_CANDIDATE card with the unchanged paired gate; if it finds none, the mix question closes with numbers and no candidate follows from it",
+  "registered_at_utc": "2026-09-24T10:45:00Z",
+  "status": "PLAN_READY",
+  "authorized_by": "operator selection at 10:40Z 2026-09-24. After three consecutive non-production decisions the portfolio rule allows only a PRODUCTION_CANDIDATE, STOP_AND_REPORT or an explicit operator pick, and the operator named the entry left open by CARD-TOWN-DRAIN-PRICE-PATH-20260921: production mix rather than sell timing",
+  "problem_contracts": {
+    "primary": "ECON-01 capital and production commitments - its inputs already name the product lines and the cash each commitment ties up",
+    "dependencies": [
+      "MARKET-01 for what a realised price is: the quoted price is market_price at visible inventory, orders fill per unit in queue index order, and the town withdraws at a fixed rate rather than acting as a buyer pool (boundary correction landed on main in e627776)",
+      "TAPE-01 because the object is the shipped recording's own production, not a generated plan",
+      "MECH-01 for the seed and shed ledgers that decide whether a committed sale is real production or a bought-back resale",
+      "LEDGER-FEAS for the accounting identity this card's exactness gate rests on",
+      "EVAL-01 for the closed-loop gate this card deliberately does not reach"
+    ]
+  },
+  "question": "For each product the shipped entry actually commits on the pinned engine, how many units leave the shed and at what realised mean price, and does any line earn less than the seed, feed and animal purchases that run it? In other words: is the loss on this chassis in the mix itself, and not in when the mix is sold?",
+  "hypothesis": {
+    "statement": "At least one thin product on this recording sells the bulk of its units at or near the one-coin floor, so its season revenue is smaller than the purchases that keep its line running, and dropping that line is a mix change rather than a timing change.",
+    "what_would_falsify_it": "every product clears its own attributable spend with margin, and no product spends a majority of its committed units at the floor. Then the mix is not where the money leaks, and the census's leftover question closes without a candidate",
+    "why_this_is_not_a_reopened_channel": "the sell-timing family is closed on measured grounds in both directions: advancement lost on CARD-TAPE-SALE-HORIZON-20260921 and on CARD-ENDGAME-CLIP-RELEASE-20260921, deferral lost because the season-tail band belongs to whoever is not selling at the margin (CARD-TOWN-DRAIN-PRICE-PATH-20260921). This card changes no order time and no quantity; it only prices what each line already earns"
+  },
+  "grounding_measurements_zero_engine_games": {
+    "shipped_corpus": "actions.json at this checkout holds 13 recordings of 719 rows each",
+    "requested_sell_orders_by_item": {
+      "WHEAT": 285778, "CARROT": 225722, "FERTILIZER": 196613, "STRAWBERRY": 141563,
+      "WOOL": 139908, "MILK": 111953, "EGG": 105916, "MELON": 82036, "TOMATO": 81100
+    },
+    "purchase_side_by_item": {"BUY_SEED WHEAT": 2129, "BUY_SEED STRAWBERRY": 441, "BUY_SEED CARROT": 393, "BUY_SEED MELON": 157, "BUY_PRODUCT WHEAT": 1831, "BUY_PRODUCT FERTILIZER": 477, "BUY_ANIMAL SHEEP": 99, "BUY_ANIMAL COW": 56, "BUY_ANIMAL GOOSE": 4, "BUY_LAND": 26, "HIRE": 3557},
+    "why_this_is_not_the_object": "those are order requests summed over every step, not fills: a recording that replays a SELL row each step requests far more than it can ship. The object is therefore committed units and coins, which only the engine's own bookkeeping gives, and that is what this card measures",
+    "all_nine_products_appear": "the recording touches milk, wool and egg as well as the four crops, so the question is not vacuous: the entry does run animal lines whose field-wide season-tail band the census measured at 22.5 and 25 percent of base per day"
+  },
+  "frozen_parent": {
+    "commit": "e627776",
+    "main_py_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+    "main_py_work_copy_and_commit_blob_note": "work copy hash equals the seed-purchase-ceiling card's frozen parent hash, so this is the same entry, not a rebuild of it",
+    "actions_json_work_copy_sha256": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+    "actions_json_commit_blob_oid": "42393cb9eadd3a03d45f5d1c9858784a8e36c2c7",
+    "line_ending_note": "the tape is LF in the object store and CRLF in a Windows working copy, so the object id is the identity and the work copy hash is reported beside it rather than hidden"
+  },
+  "frozen_examiners": [
+    "tests/fixtures/opponents/oss-countering-big3",
+    "tests/fixtures/opponents/oss-v53-opening-signature"
+  ],
+  "examiner_rejected_up_front": "tests/fixtures/opponents/king-buy30-sell25 is saturated for our packages and would fix prices without exercising the market phase, so it is not used",
+  "why_two_examiners_for_a_measurement": "a realised price is a property of the shared market, so the opponent pool is part of the measurement rather than a control to be averaged away. Eight seeds per examiner, reported per examiner and only then pooled",
+  "instrument": {
+    "name": "tools/market_cash_recorder.py, already on main",
+    "what_it_records": "every coin the engine itself moves, tagged by step, seat, operation, item, coins and whether the unit committed, reached only through _commit_unit, _do_hire and _do_buy_land",
+    "exactness_claim": "cash_summary proves the daily identity: coins logged for one farm in one day must equal that farm's observed change in cash over the same day",
+    "legality": "offline only. It reads the engine's private bookkeeping, so nothing derived from it is a legal online input, and this card ships no online consumer"
+  },
+  "data_splits": {
+    "attribution_band": "1900140-1900155 (16 seeds), declared here before any run",
+    "walk": "tools/mission_chain_seed_walk.py 1900140 1900172 on this checkout reported band_clean true over 1,862 scanned files at 10:44Z; the registry line for the band is added with the run artifacts",
+    "seating": "each seed plays both seat orders so a seat asymmetry cannot masquerade as a product margin; the second seat is a check, never a second sample",
+    "holdout": "untouched. Nothing sealed is read by this card"
+  },
+  "metrics_primary": [
+    "per product per examiner: committed sell units, coins received, realised mean price, share of the entry's total revenue",
+    "per product: fraction of committed units sold at the one-coin floor, and the season window in which those units leave",
+    "per line: attributable spend from the same run - BUY_SEED for that crop, BUY_ANIMAL for that animal line, and the wheat bought back while that line runs",
+    "per run: the daily cash identity, which must hold on every one of the 16 runs"
+  ],
+  "gates": {
+    "G1_exactness": "zero verdict value, must pass first: the daily identity holds on all 16 runs and the recorder's own contract tests pass on this checkout. A failure is a tooling defect; no verdict may be recorded from such a run",
+    "G2_floor_concentration": "at least one product sells 50 percent or more of its committed units at the one-coin floor while its line is running. This alone is a description, not yet a loss",
+    "G3_losing_line": "the same product's season revenue is below its attributable spend on the same runs, on both examiners. Both examiners must agree, because a price that only collapses against one pool is an opponent effect and not a mix effect"
+  },
+  "budgets": {
+    "engine_games": "16 (8 seeds x two examiners, mirrored seating inside each seed, serial pool of at most 4 workers sized to the free RAM read at start because this machine shares memory with other sessions)",
+    "wall_clock_expectation": "about 15 minutes",
+    "fastsim_games": "0 - fastsim cannot answer this, it prices against its own market model",
+    "disk": "per-run rows only, a few hundred kilobytes; no raw replay is written"
+  },
+  "stop_conditions": [
+    "G1 fails on any run: TOOLING, fix and rerun, record nothing",
+    "G2 empty: DECIDED_NO_FLOOR_CONCENTRATION, the mix question closes and no candidate follows",
+    "G2 non-empty but G3 fails on either examiner: DECIDED_THIN_BUT_SOLVENT_LINE, reported as a description of the market rather than a claim about our mix",
+    "G3 passes on both examiners: DECIDED_LOSING_LINE_FOUND, and the only authorised next step is a separate PRODUCTION_CANDIDATE card that drops the line and faces the unchanged paired gate"
+  ],
+  "non_goals": [
+    "no change to any funding line, threshold or gate, including the +2,000 coin bar and the win-rate-point reading rule",
+    "no sell-timing change, no order quantity change, no plan generation, no tile layout work",
+    "no online search, model fitting or inference, and no consumer of these numbers inside the package",
+    "no upload: this card cannot authorise one"
+  ],
+  "deliverables": [
+    "tools/production_mix_attribution.py - runs the frozen parent under the recorder and writes per-run and per-product tables",
+    "src/agent/experiments/results/production_mix_realized_price_20260924/{attribution.json, per_run.jsonl, decision.json}",
+    "the seed registry line for 1900140-1900155",
+    "a decision on this card naming what closed, what remains, and which single question the next portfolio turn should ask",
+    "if a durable mechanism boundary changes, one paragraph in docs/MODELING.md rather than a new document"
+  ],
+  "handoff_note": "one card, one question. After its decision this branch stops; the next card needs a fresh portfolio selection."
+}
