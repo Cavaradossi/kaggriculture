@@ -413,6 +413,36 @@ Artifact ID / submission IDs / source commit
 - **上线状态**：上传 **2026-09-20T06:46:54.087000+00:00** 后为 `PENDING`，latest-two `{56383801, 56380573}`，剩余 2。至少等 2 小时并取得足够公开局后再评价。
 - **证据边界**：这是 V50 整包相对 V49 的本地闭环胜利；`v233x` day-11 yarn/sheep commit 与 `weedlag` weed-blocked replay 仍未单独消融，不能写成独立因果已证。
 
+### ART-V7-M1-ONTO-PIPE18-20260923
+
+- **Submission/source**：`56470272`；候选为 Pipe18 上移植
+  `aurax7/kaggriculture-shop-router-reactive-v7` 的
+  `advance_sales -> frontload` 市场层，包
+  `dist/sub-v7m1-onto-pipe18-isolated.tar.gz`。
+- **Git/identity**：远端候选提交 `f016851c5296899003d35fd563eaf6c7983a1e32`；
+  `source_sha256=60b1a32efd706084e902a39f2c1d3d1cd81c08068264f454d2e3db50330e3114`；
+  package SHA-256
+  `2491348465b26d978f946accb0f3e8c35fe6913bc516dfcdfcafab90d6bae4fb`；
+  canonical v1/v2/v3 分别为
+  `d353edc0...eeff6a` / `071dff1...bdb55c` /
+  `2c84e108beb2901fb51b28ffa0be80f490a79a856171063622252de2d3f60935`。
+- **本地证据边界**：相对 Pipe18 的 pooled 16 seed clusters 为
+  `13/0/3`、paired `0.8125`、Wilson lower `0.570`，但均值 margin
+  只占父包现金约 `0.73%`，未通过 `1.0%` magnitude floor；相对 V50
+  为 `14W/0D/2L`，而 Pipe18 parent 同块为 `16W/0D/0L`。这是经特别授权的
+  observation challenger，不是严格晋级证据。
+- **运行验收**：隔离归档仅含 `main.py`；source compile 通过；隔离 seed 0
+  对 PASS 完成 720 steps、`DONE`、无异常，行为 digest
+  `2a9f8dba06a47adb0dc353da511dd07e5cc755e4dcb867efba2b6826ae4d87a4`。
+- **线上观察**：上传时间
+  `2026-09-22T17:11:14.837000+00:00`；本次 CLI 查询
+  `2026-09-22T17:20:24.7720555Z` 返回 `COMPLETE`、publicScore
+  `600.0`。该观察未达到替换 incumbent 的条件，也不能由单一 publicScore
+  反推出具体机制原因。
+- **追溯说明**：`archive/win/v7-m1-onto-pipe18` 指向
+  `4771a360`，与 `f016851` 是相同树内容的不同提交对象；规范 submission tag
+  另指向 `f016851`。artifact registry 中不把它标为 restore eligible。
+
 ### 其余历史 artifacts
 
 `ART-TERMINAL-SWEEP`、`ART-HYBRID-CROP`、`ART-INCUMBENT-LOCK`、`ART-HERD13`、`ART-LIVE-RECOVERY` 仅保留台账和 `EXPERIMENT_HISTORY.md` 中已有证据，不在缺少统一复盘口径时重写结论。`ART-DIAGNOSTIC` 标为 `LEGACY_NO_REVIEW`。
