@@ -1,0 +1,2059 @@
+{
+ "integration": "origin/main",
+ "decided_cards": 125,
+ "counts": {
+  "decided_landed": 72,
+  "decided_missing": 44,
+  "decided_registration_without_evidence": 1,
+  "decided_evidence_without_registration": 8
+ },
+ "cards": [
+  {
+   "card_id": "CARD-0909-HIRE-FEED-TAKEOVER",
+   "status": "DECIDED_REJECT",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/own_0909_hire_feed",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/0909-hire-feed-takeover"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-0909-LOSS-MECHANISMS",
+   "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+   "state": "decided_evidence_without_registration",
+   "prereg_landed": false,
+   "results_landed": true,
+   "prereg": "",
+   "results": "src/agent/experiments/results/0909_loss_mechanisms",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 164
+  },
+  {
+   "card_id": "CARD-AURAX-V5-CANDIDATE-SCREEN",
+   "status": "INVALIDATED_WRONG_SOURCE_ARTIFACT|PLAN_READY|STOP_AND_REPORT",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/aurax_v5_candidate_screen.json",
+   "results": "src/agent/experiments/results/aurax_v5_candidate_screen",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/aurax-v5-candidate",
+    "refs/remotes/origin/exp/win/aurax-v5-exact-capture"
+   ],
+   "ref_count": 2
+  },
+  {
+   "card_id": "CARD-AURAX-V5-EXACT-CAPTURE-SCREEN",
+   "status": "DECIDED_INCONCLUSIVE_SATURATED_TRAIN_PANEL|STOP_AND_REPORT",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/aurax_v5_exact_capture_screen.json",
+   "results": "src/agent/experiments/results/aurax_v5_exact_capture_screen",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/aurax-v5-exact-capture"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-BC-PPO-ATOMIC-SIM-20260922",
+   "status": "DECIDED|DECIDED_CLONE_CANNOT_REPRODUCE_TEACHER",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/bc_ppo_atomic_sim_20260922.json",
+   "results": "src/agent/experiments/results/bc_ppo_atomic_sim_20260922",
+   "carrying_branches": [
+    "refs/heads/exp/win/bc-ppo-atomic-sim"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL",
+   "status": "DECIDED_REJECT",
+   "state": "decided_evidence_without_registration",
+   "prereg_landed": false,
+   "results_landed": true,
+   "prereg": "",
+   "results": "src/agent/experiments/results/buy32_hold5_out_of_family_panel",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 174
+  },
+  {
+   "card_id": "CARD-CASH-CONVERSION-ATTRIBUTION-20260919",
+   "status": "DECIDED_STOP_AT_STAGE_D_THE_GAP_IS_THROUGHPUT_SCALE_AND_NOT_INSIDE_ANY_FROZEN_CANDIDATE_FAMILY",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/cash_conversion_attribution_20260919.json",
+   "results": "src/agent/experiments/results/cash_conversion_attribution_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 105
+  },
+  {
+   "card_id": "CARD-CHASSIS-GAP-ATTRIBUTION-20260919",
+   "status": "DECIDED_H3_NEITHER_NAMED_MECHANISM_ACCOUNTS_FOR_HALF_THE_GAP",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/chassis_gap_attribution_20260919.json",
+   "results": "src/agent/experiments/results/chassis_gap_attribution_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 107
+  },
+  {
+   "card_id": "CARD-CHASSIS-SLACK-CENSUS-20260923",
+   "status": "DECIDED_SLACK_FOUND_BELOW_FUNDING_LINE",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/chassis_slack_census_20260923.json",
+   "results": "src/agent/experiments/results/chassis_slack_census_20260923",
+   "carrying_branches": [
+    "refs/heads/exp/win/chassis-slack-census",
+    "refs/remotes/origin/exp/win/chassis-slack-census",
+    "refs/remotes/origin/integration/win/gates-plus-restores",
+    "refs/remotes/origin/integration/win/governance-merge-rehearsal"
+   ],
+   "ref_count": 4
+  },
+  {
+   "card_id": "CARD-CLONE-PLAN-IDENTITY-20260922",
+   "status": "DECIDED",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/clone_plan_identity_20260922.json",
+   "results": "src/agent/experiments/results/clone_plan_identity_20260922",
+   "carrying_branches": [
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/chassis-slack-census",
+    "refs/heads/exp/win/clone-plan-identity",
+    "refs/heads/exp/win/oss-component-integration-onto-ladder-base"
+   ],
+   "ref_count": 30
+  },
+  {
+   "card_id": "CARD-CLOSE-GAME-DECIDER-20260919",
+   "status": "DECIDED_NO_CLOSE_GAME_LEVER",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/close_game_decider_20260919.json",
+   "results": "src/agent/experiments/results/close_game_decider_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 99
+  },
+  {
+   "card_id": "CARD-CONDITIONAL-FERTILISER-TRIGGER-20260919",
+   "status": "DECIDED_BELOW_BREAK_EVEN_FREE_COVER",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/conditional_fertiliser_trigger_20260919.json",
+   "results": "src/agent/experiments/results/conditional_fertiliser_trigger_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 95
+  },
+  {
+   "card_id": "CARD-CURRENTGEN-PAIRWISE-MATRIX-20260921",
+   "status": "DECIDED|DECIDED_MATRIX_RESOLVED",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/currentgen_pairwise_matrix_20260921.json",
+   "results": "src/agent/experiments/results/currentgen_pairwise_matrix_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 56
+  },
+  {
+   "card_id": "CARD-D1-TEACHER-DISTILL",
+   "status": "DECIDED_REJECT_DAY_LOOKUP_CAPACITY",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/d1_teacher_distill",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/d1-teacher-distill"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-EARLY-ANIMAL-OPENING-PROBE",
+   "status": "DECIDED_ACCEPT_DIAGNOSTIC|Do not implement a Thomas-style early animal financing splice. The specific observed opening mechanism is already present in the Ahmed V42/V43 lineage at equal or stronger intensity: day-0 WHEAT financing, five hires, 2 COW + 2 SHEEP by step 2, and day-6/day-11 land timing.",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/early_animal_opening_probe.json",
+   "results": "src/agent/experiments/results/early_animal_opening_probe",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 154
+  },
+  {
+   "card_id": "CARD-ECON-02",
+   "status": "DECIDED_REJECT",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/econ_overlay",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/econ-02",
+    "refs/remotes/origin/exp/win/p3-port"
+   ],
+   "ref_count": 2
+  },
+  {
+   "card_id": "CARD-ENDGAME-CLIP-RELEASE-20260921",
+   "status": "DECIDED_NEGATIVE_FOR_THE_REGISTERED_SHAPE|stop. No G0 OFF-path byte identity, no runtime gate, no release, no upload. The production entry is unchanged and this card contributes no candidate.",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/endgame_clip_release_20260921.json",
+   "results": "src/agent/experiments/results/endgame_clip_release_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 55
+  },
+  {
+   "card_id": "CARD-ENGINE-1.32.7-MILESTONE",
+   "status": "DECIDED_ACCEPT_FOUNDATION",
+   "state": "decided_evidence_without_registration",
+   "prereg_landed": false,
+   "results_landed": true,
+   "prereg": "",
+   "results": "src/agent/experiments/results/engine_1_32_7_milestone",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 180
+  },
+  {
+   "card_id": "CARD-EVAL-GATE-PROD-CONTRACT",
+   "status": "DECIDED_ACCEPT_FOUNDATION",
+   "state": "decided_evidence_without_registration",
+   "prereg_landed": false,
+   "results_landed": true,
+   "prereg": "",
+   "results": "src/agent/experiments/results/eval_gate_prod_contract",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 174
+  },
+  {
+   "card_id": "CARD-EXPANSION-RECONNECT-CONTRACT",
+   "status": "DECIDED_ACCEPT_FOUNDATION_CONTRACT_ONLY",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/expansion_reconnect_contract.json",
+   "results": "src/agent/experiments/results/expansion_reconnect_contract",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 117
+  },
+  {
+   "card_id": "CARD-EXPORTABLE-TAPE-EXECUTOR-DELIVERY-20260924",
+   "status": "DECIDED_DELIVERY_VERIFIED_WEAKER_THAN_PARENT",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/exportable_tape_executor_delivery_20260924.json",
+   "results": "src/agent/experiments/results/exportable_tape_executor_delivery_20260924",
+   "carrying_branches": [
+    "refs/heads/exp/win/exportable-tape-executor-delivery"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-FAMILY-CHAMPION-MATRIX",
+   "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/family_champion_matrix",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/family-champion-matrix"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-FASTSIM-ROLLOUT-SEARCH-20260921",
+   "status": "DECIDED|DECIDED_SECOND_EXAMINER_NOT_CONFIRMED_STOP_CONDITION_3",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/fastsim_rollout_search_20260921.json",
+   "results": "src/agent/experiments/results/fastsim_rollout_search_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 59
+  },
+  {
+   "card_id": "CARD-FERTILISER-YIELD-BUDGET-20260919",
+   "status": "DECIDED_MECHANISM_ALREADY_TESTED_AND_REJECTED_IN_THIS_REPO",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/fertiliser_yield_budget_20260919.json",
+   "results": "src/agent/experiments/results/fertiliser_yield_budget_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 98
+  },
+  {
+   "card_id": "CARD-FIXED-PANEL-CALIBRATION-20260919",
+   "status": "DECIDED_PANEL_CALIBRATED_HEAD_TO_HEAD_DEFICIT_CONFIRMED_PREDICTION_MISSED_NARROWLY",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/fixed_panel_calibration_20260919.json",
+   "results": "src/agent/experiments/results/fixed_panel_calibration_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 106
+  },
+  {
+   "card_id": "CARD-FRONT-LOADED-SALE-RELEASE-20260919",
+   "status": "DECIDED_REJECT_STAGE0_NO_MEASURABLE_GAIN",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/front_loaded_sale_release_20260919.json",
+   "results": "src/agent/experiments/results/front_loaded_sale_release_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 110
+  },
+  {
+   "card_id": "CARD-FRONTIER-ORACLE-GAP-REVERIFY",
+   "status": "DECIDED_ACCEPT_D1_TEACHER_GAP",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/frontier_oracle_gap_reverify",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/d1-teacher-distill",
+    "refs/remotes/origin/exp/win/frontier-oracle-gap-reverify"
+   ],
+   "ref_count": 2
+  },
+  {
+   "card_id": "CARD-GURU-ISOLATED-CHALLENGER",
+   "status": "DECIDED_ACCEPT_PACKAGE",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/guru_isolated_challenger",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/guru-isolated-challenger"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-GURU-SKU-LAG12",
+   "status": "DECIDED_REJECT",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/guru_sku_lag12",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/guru-sku-lag12"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-H5-SALE-RACE-RELEASE-CONFIRMATION",
+   "status": "DECIDED|RELEASE_READY_AUTHORIZED_CHALLENGER|RUNNING|UPLOADED_FAILED_PROMOTION_CONTROL",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/h5_sale_race_release_confirmation.json",
+   "results": "src/agent/experiments/results/h5_sale_race_release_confirmation",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 145
+  },
+  {
+   "card_id": "CARD-HARVEST-TIMING-OVERLAY-20260921",
+   "status": "DECIDED_HARVEST_TIMING_CEILING_BELOW_SCREEN|DECIDED_HARVEST_TIMING_CEILING_BELOW_SCREEN (stop condition 2 fired before condition 1)",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/harvest_timing_overlay_20260921.json",
+   "results": "src/agent/experiments/results/harvest_timing_overlay_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 59
+  },
+  {
+   "card_id": "CARD-IDLE-FEED-CAPACITY-CENSUS-20260921",
+   "status": "DECIDED",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/idle_feed_capacity_census_20260921.json",
+   "results": "src/agent/experiments/results/idle_feed_capacity_census_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 56
+  },
+  {
+   "card_id": "CARD-JOB-ORDER-RESEQUENCING-20260919",
+   "status": "DECIDED_NOT_FUNDED_AT_P0|DECIDED_NOT_FUNDED_AT_P0_2026-09-19T14:45Z_no_build_no_candidate_pooled_saving_10.89pct_vs_25pct_bar",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/job_order_resequencing_20260919.json",
+   "results": "src/agent/experiments/results/job_order_resequencing_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 92
+  },
+  {
+   "card_id": "CARD-KING-SHELF-ARENA",
+   "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+   "state": "decided_evidence_without_registration",
+   "prereg_landed": false,
+   "results_landed": true,
+   "prereg": "",
+   "results": "src/agent/experiments/results/king_shelf_arena",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 174
+  },
+  {
+   "card_id": "CARD-LEDGER-PRUNED-SALE-RACE-CONTINUATION",
+   "status": "CONTINUE_STAGE_P_LEDGER_CALIBRATION|DECIDED",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/ledger_pruned_sale_race_continuation.json",
+   "results": "src/agent/experiments/results/ledger_pruned_sale_race_continuation",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 146
+  },
+  {
+   "card_id": "CARD-LIVE-SLOT-VERSUS-HELD-PARENT-20260923",
+   "status": "DECIDED_IN_SLOT_PACKAGE_NOT_WEAKER_THAN_HELD_PARENT",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/live_slot_versus_held_parent_20260923.json",
+   "results": "src/agent/experiments/results/live_slot_versus_held_parent_20260923",
+   "carrying_branches": [
+    "refs/heads/exp/win/live-slot-versus-held-parent"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-LOCKED-QUADRANT-ASK-20260921",
+   "status": "CLOSED_FOR_THE_TAPE_EDITING_ROUTE|stop. The channel is real and unpriced by any earlier card, but it cannot be reached by splicing rows into the shipped tape, and no candidate is booked from these readings. Production entry unchanged; no G0, no runtime gate, no release.",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/locked_quadrant_ask_20260921.json",
+   "results": "src/agent/experiments/results/locked_quadrant_ask_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 55
+  },
+  {
+   "card_id": "CARD-MARKET-ORDER-INDEX-COMPACTION-20260921",
+   "status": "DECIDED_ORDER_INDEX_PLACEMENT_BELOW_FUNDING_LINE",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/market_order_index_compaction_20260921.json",
+   "results": "src/agent/experiments/results/market_order_index_compaction_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 57
+  },
+  {
+   "card_id": "CARD-MID-SEASON-SELL-RELEASE-20260919",
+   "status": "DECIDED_REJECT_STAGE0_NO_MEASURABLE_GAIN",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/mid_season_sell_release_20260919.json",
+   "results": "src/agent/experiments/results/mid_season_sell_release_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 57
+  },
+  {
+   "card_id": "CARD-OFFLINE-TAPE-FACTORY",
+   "status": "DECIDED_ACCEPT_FOUNDATION",
+   "state": "decided_evidence_without_registration",
+   "prereg_landed": false,
+   "results_landed": true,
+   "prereg": "",
+   "results": "src/agent/experiments/results/offline_tape_factory",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 165
+  },
+  {
+   "card_id": "CARD-ONLINE-DECISION-BUDGET-BASELINE-20260921",
+   "status": "DECIDED",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/online_decision_budget_baseline_20260921.json",
+   "results": "src/agent/experiments/results/online_decision_budget_baseline_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 55
+  },
+  {
+   "card_id": "CARD-OPPONENT-SHELF",
+   "status": "DECIDED_ACCEPT_FOUNDATION",
+   "state": "decided_evidence_without_registration",
+   "prereg_landed": false,
+   "results_landed": true,
+   "prereg": "",
+   "results": "src/agent/experiments/results/opponent_shelf",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 174
+  },
+  {
+   "card_id": "CARD-ORACLE-CEILING-PROBE-20260919",
+   "status": "DECIDED_CEILING_LIMITED_NOT_FUNDABLE",
+   "state": "decided_registration_without_evidence",
+   "prereg_landed": true,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/oracle_ceiling_probe_20260919.json",
+   "results": "src/agent/experiments/results/oracle_ceiling_probe_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 57
+  },
+  {
+   "card_id": "CARD-OSS-0909-ISOLATED-ADOPT",
+   "status": "DECIDED_ACCEPT",
+   "state": "decided_evidence_without_registration",
+   "prereg_landed": false,
+   "results_landed": true,
+   "prereg": "",
+   "results": "src/agent/experiments/results/oss_0909_isolated_adopt",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 174
+  },
+  {
+   "card_id": "CARD-OSS-ANCHOR-TRIAGE",
+   "status": "DECIDED_ACCEPT_FOUNDATION",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/oss_anchor_triage.json",
+   "results": "src/agent/experiments/results/oss_anchor_triage",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 154
+  },
+  {
+   "card_id": "CARD-OSS-COMPONENT-INTEGRATION-ONTO-LADDER-BASE-20260923",
+   "status": "DECIDED_INTEGRATION_ADDS_NOTHING",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/oss_component_integration_onto_ladder_base_20260923.json",
+   "results": "src/agent/experiments/results/oss_component_integration_onto_ladder_base_20260923",
+   "carrying_branches": [
+    "refs/heads/exp/win/oss-component-integration-onto-ladder-base",
+    "refs/remotes/origin/exp/win/oss-component-integration-onto-ladder-base"
+   ],
+   "ref_count": 2
+  },
+  {
+   "card_id": "CARD-OSS-MECHANISM-INVENTORY-AND-ANCHOR-TRIAGE",
+   "status": "DECIDED_ACCEPT_FOUNDATION|['The mechanism inventory is accepted as foundation infrastructure.', 'guru_dynamic is the only refreshed executable candidate that deserves a later larger ladder or mechanism-classification card, but this triage does not beat high anchor ahmed_v42 and does not authorize upload.', 'v43 requires extractor/static review before it can be compared; no strength claim is made for it.', 'alperen_adaptive and alperen_harvestforge do not advance from this triage.']",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/oss_mechanism_inventory_and_anchor_triage.json",
+   "results": "src/agent/experiments/results/oss_mechanism_inventory_and_anchor_triage",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 154
+  },
+  {
+   "card_id": "CARD-OSS-ROUND-ROBIN",
+   "status": "DECIDED_ACCEPT_PRODUCTION_CANDIDATE_DIAGNOSTIC|The ladder identifies Ahmed V42 as the strongest local source-locked public candidate in this seed block and confirms it beats V41 locally. The result is a local ordering and triage signal only; it does not prove online leaderboard order, does not name an incumbent, and does not authorize another upload from this branch.",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/oss_round_robin.json",
+   "results": "src/agent/experiments/results/oss_round_robin",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/oss-round-robin"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-OSS-V41-COMPOSITION",
+   "status": "INVALIDATED_SATURATED_PANEL_AND_MISSING_CONTROL|STOP_AND_REPORT",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/oss_v41_composition.json",
+   "results": "src/agent/experiments/results/oss_v41_composition",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 164
+  },
+  {
+   "card_id": "CARD-OVERAGE-AWARE-DEGRADE-20260921",
+   "status": "DECIDED",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/overage_aware_degrade_20260921.json",
+   "results": "src/agent/experiments/results/overage_aware_degrade_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 55
+  },
+  {
+   "card_id": "CARD-OVERLAY-FORCESELL",
+   "status": "DECIDED_ACCEPT",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/overlay_window",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/overlay-window"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-PIPE16-OVERLAY-DELTA-20260921",
+   "status": "DECIDED_PIPE16_DELTA_NO_GAIN",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe16_overlay_delta_20260921.json",
+   "results": "src/agent/experiments/results/pipe16_overlay_delta_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 58
+  },
+  {
+   "card_id": "CARD-PIPE7-CRITICAL-BUNDLE-SWAP",
+   "status": "DECIDED_REJECT_INSTRUMENTATION_NO_DOMINANCE",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_critical_bundle_swap.json",
+   "results": "src/agent/experiments/results/pipe7_critical_bundle_swap",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 136
+  },
+  {
+   "card_id": "CARD-PIPE7-CRITICAL-PATH-RESCUE",
+   "status": "DECIDED_REJECT_INVALID_PARENT_SHADOW_AND_STAGE_P_WORSE",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_critical_path_rescue.json",
+   "results": "src/agent/experiments/results/pipe7_critical_path_rescue",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 141
+  },
+  {
+   "card_id": "CARD-PIPE7-JOINT-TERMINAL-ASSIGNMENT",
+   "status": "DECIDED_REJECT_INSTRUMENTATION_NO_CERTIFICATE_AND_RUNTIME",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_joint_terminal_assignment.json",
+   "results": "src/agent/experiments/results/pipe7_joint_terminal_assignment",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 140
+  },
+  {
+   "card_id": "CARD-PIPE7-OPENING-MICROSTRUCTURE",
+   "status": "DECIDED_REJECT_INSTRUMENTATION_NO_STEP0_TRANSFORM|Reject at instrumentation. The candidate was stable and changed behavior at steps 1 and 2, but the preregistered step-0 exact opening transform did not occur in any seed cluster. The parent Pipe7 layer reaching this wrapper was already post-transformed, so the candidate did not implement the single declared three-step opening microstructure.",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_opening_microstructure.json",
+   "results": "src/agent/experiments/results/pipe7_opening_microstructure",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 119
+  },
+  {
+   "card_id": "CARD-PIPE7-OVERFLOW-QUOTE-ORDER",
+   "status": "DECIDED_REJECT_INSTRUMENTATION_NO_MULTI_PRODUCT_TRIGGER",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_overflow_quote_order.json",
+   "results": "src/agent/experiments/results/pipe7_overflow_quote_order",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 134
+  },
+  {
+   "card_id": "CARD-PIPE7-PRODUCT-RACE-SCOPE",
+   "status": "DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_product_race_scope.json",
+   "results": "src/agent/experiments/results/pipe7_product_race_scope",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 135
+  },
+  {
+   "card_id": "CARD-PIPE7-R95-ABLATION",
+   "status": "DECIDED_REJECT_STAGE_S_WILSON",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_r95_ablation.json",
+   "results": "src/agent/experiments/results/pipe7_r95_ablation",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 133
+  },
+  {
+   "card_id": "CARD-PIPE7-R95-NEUTRAL-ROUNDTRIP",
+   "status": "DECIDED_REJECT_STAGE_S_WILSON",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_r95_neutral_roundtrip.json",
+   "results": "src/agent/experiments/results/pipe7_r95_neutral_roundtrip",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 132
+  },
+  {
+   "card_id": "CARD-PIPE7-R95-R97-CARRY",
+   "status": "DECIDED_REJECT_STAGE_S_WILSON|PLAN_READY",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_r95_r97_carry.json",
+   "results": "src/agent/experiments/results/pipe7_r95_r97_carry",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 129
+  },
+  {
+   "card_id": "CARD-PIPE7-R95-R97-EVENT-ATTRIBUTION",
+   "status": "DECIDED_ACCEPT_DIAGNOSTIC_EVENT_LINK",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_r95_r97_event_attribution.json",
+   "results": "src/agent/experiments/results/pipe7_r95_r97_event_attribution",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 130
+  },
+  {
+   "card_id": "CARD-PIPE7-R95-REPLENISHMENT-CYCLE",
+   "status": "DECIDED_REJECT_INSTRUMENTATION_NO_BEHAVIOR_DIFFERENCE",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_r95_replenishment_cycle.json",
+   "results": "src/agent/experiments/results/pipe7_r95_replenishment_cycle",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 131
+  },
+  {
+   "card_id": "CARD-PIPE7-RACE-LOST-PLAN",
+   "status": "DECIDED_REJECT_INSTRUMENTATION_NO_LOST_RACE_OR_BEHAVIOR",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_race_lost_plan.json",
+   "results": "src/agent/experiments/results/pipe7_race_lost_plan",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 124
+  },
+  {
+   "card_id": "CARD-PIPE7-RACE-MIRROR",
+   "status": "DECIDED_REJECT_INSTRUMENTATION_NO_MIRROR_OR_BEHAVIOR",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_race_mirror.json",
+   "results": "src/agent/experiments/results/pipe7_race_mirror",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 125
+  },
+  {
+   "card_id": "CARD-PIPE7-STEP1-SIGNAL-LINEAGE",
+   "status": "DECIDED_REJECT_VALIDATION|DECIDED_REJECT_VALIDATION_NO_CLASS_SUPPORT",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_step1_signal_lineage.json",
+   "results": "src/agent/experiments/results/pipe7_step1_signal_lineage",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 137
+  },
+  {
+   "card_id": "CARD-PIPE7-STEP1-SIGNAL-PREDICTABILITY",
+   "status": "DECIDED_REJECT_SOURCE_GATE",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_step1_signal_predictability.json",
+   "results": "src/agent/experiments/results/pipe7_step1_signal_predictability",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 138
+  },
+  {
+   "card_id": "CARD-PIPE7-STEP1-WHEAT-NETTING",
+   "status": "DECIDED_REJECT_INSTRUMENTATION_NO_PROVABLE_TRANSFORM",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/pipe7_step1_wheat_netting.json",
+   "results": "src/agent/experiments/results/pipe7_step1_wheat_netting",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 139
+  },
+  {
+   "card_id": "CARD-POLICY-P3-PORT",
+   "status": "DECIDED_ACCEPT",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/p3_port",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/p3-port"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-PRIOR-COMPILED-POLICY-20260919",
+   "status": "DECIDED_STOP_AND_SHIP_NOTHING - predictability gate failed on both bands, see results/prior_compiled_policy_20260919/decision.json. Every bar, split and threshold above is the value registered before any fitting run.|STOP_AND_SHIP_NOTHING",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/prior_compiled_policy_20260919.json",
+   "results": "src/agent/experiments/results/prior_compiled_policy_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 95
+  },
+  {
+   "card_id": "CARD-PRODUCTION-MIX-REALIZED-PRICE-20260924",
+   "status": "DECIDED_NO_FLOOR_CONCENTRATION",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/production_mix_realized_price_20260924.json",
+   "results": "src/agent/experiments/results/production_mix_realized_price_20260924",
+   "carrying_branches": [
+    "refs/heads/exp/win/production-mix-realized-price"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923",
+   "status": "DECIDED|DECIDED_CONSTRUCTION_NO_HEADROOM",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/production_volume_construction_20260923.json",
+   "results": "src/agent/experiments/results/production_volume_construction_20260923",
+   "carrying_branches": [
+    "refs/heads/exp/win/production-volume-construction",
+    "refs/remotes/origin/exp/win/production-volume-construction"
+   ],
+   "ref_count": 2
+  },
+  {
+   "card_id": "CARD-PROGRAM-OVERLAY-MUTATION-20260921",
+   "status": "DECIDED|DECIDED_SMALL_BATCH_NO_GAIN",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/program_overlay_mutation_20260921.json",
+   "results": "src/agent/experiments/results/program_overlay_mutation_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 56
+  },
+  {
+   "card_id": "CARD-PUBLIC-CODE-LATEST-V42-SCREEN",
+   "status": "DECIDED_ACCEPT_UPLOADED_WAITING_FOR_CONVERGENCE|UPLOADED_CHALLENGER",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/public_code_latest_v42_screen.json",
+   "results": "src/agent/experiments/results/public_code_latest_v42_screen",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/public-code-2026-09-15"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-PUBLIC-PACKAGE-HUNT",
+   "status": "DECIDED",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/public_package_hunt",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/public-package-hunt-2026-09-08"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-PUBLIC-REFRESH-VICTORY",
+   "status": "DECIDED_NO_UPLOAD|STOP_AND_REPORT",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/public_refresh_victory.json",
+   "results": "src/agent/experiments/results/public_refresh_victory",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 154
+  },
+  {
+   "card_id": "CARD-PURCHASE-FEASIBILITY-CENSUS-20260919",
+   "status": "DECIDED_STOP_AT_STAGE_D_NO_CASH_BLOCKED_PURCHASE_EXISTS_ON_THIS_PANEL",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/purchase_feasibility_census_20260919.json",
+   "results": "src/agent/experiments/results/purchase_feasibility_census_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 99
+  },
+  {
+   "card_id": "CARD-QUADRANT-PLAN-REGENERATION-20260921",
+   "status": "DECIDED_NEGATIVE_AT_G2_FOR_THE_ROW_EDIT_VOCABULARY",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/quadrant_plan_regeneration_20260921.json",
+   "results": "src/agent/experiments/results/quadrant_plan_regeneration_20260921",
+   "carrying_branches": [
+    "refs/heads/exp/win/quadrant-plan-regeneration"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-RATING-SCHEDULE-FIT-20260919",
+   "status": "DECIDED_LAG_SIDE_SUPPORTED_WITHIN_OWN_POOL_CROSS_TIER_STILL_UNIDENTIFIED",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/rating_schedule_fit_20260919.json",
+   "results": "src/agent/experiments/results/rating_schedule_fit_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 99
+  },
+  {
+   "card_id": "CARD-RELEASED-BAND-500-RECRUITMENT-20260923",
+   "status": "DECIDED_BAND_500_OFFERS_NOTHING_ABOVE_REFERENCE",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/released_band_500_recruitment_20260923.json",
+   "results": "src/agent/experiments/results/released_band_500_recruitment_20260923",
+   "carrying_branches": [
+    "refs/heads/exp/win/released-band-500-recruitment"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-RELEASED-BAND-REFRESH-INTAKE-20260923",
+   "status": "DECIDED_FRESH_BATCH_ADDS_NO_UPGRADE",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/released_band_refresh_intake_20260923.json",
+   "results": "src/agent/experiments/results/released_band_refresh_intake_20260923",
+   "carrying_branches": [
+    "refs/heads/exp/win/released-band-refresh-intake"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-SEED-PURCHASE-CEILING-20260924",
+   "status": "DECIDED_NO_SEED_PURCHASE_HEADROOM",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/seed_purchase_ceiling_20260924.json",
+   "results": "src/agent/experiments/results/seed_purchase_ceiling_20260924",
+   "carrying_branches": [
+    "refs/heads/exp/win/seed-purchase-ceiling"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-SELL-ORDER-LOT-SHAPE-20260923",
+   "status": "DECIDED_LOT_SHAPE_BOUND_BELOW_FUNDING_LINE",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/sell_order_lot_shape_20260923.json",
+   "results": "src/agent/experiments/results/sell_order_lot_shape_20260923",
+   "carrying_branches": [
+    "refs/heads/exp/win/sell-order-lot-shape",
+    "refs/remotes/origin/exp/win/sell-order-lot-shape"
+   ],
+   "ref_count": 2
+  },
+  {
+   "card_id": "CARD-SHIP-MAIN-PRODUCTION",
+   "status": "DECIDED_ACCEPT",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/ship_main_production",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/ship-main-production"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-SIM-SAMPLER-FIDELITY-AUDIT-20260922",
+   "status": "DECIDED|DECIDED_PORT_USABLE_AS_RL_SAMPLER",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/sim_sampler_fidelity_20260922.json",
+   "results": "src/agent/experiments/results/sim_sampler_fidelity_20260922",
+   "carrying_branches": [
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/sim-sampler-fidelity"
+   ],
+   "ref_count": 2
+  },
+  {
+   "card_id": "CARD-SLOT-INCREMENT-PROMOTION-PANEL-20260923",
+   "status": "DECIDED_PORT_NOT_CONFIRMED_ON_FRESH_PANEL",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/slot_increment_promotion_panel_20260923.json",
+   "results": "src/agent/experiments/results/slot_increment_promotion_panel_20260923",
+   "carrying_branches": [
+    "refs/heads/exp/win/slot-strength-panel"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923",
+   "status": "DECIDED_DOMINANT_UNITS_NO_CASH",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/sold_unit_dominance_census_20260923.json",
+   "results": "src/agent/experiments/results/sold_unit_dominance_census_20260923",
+   "carrying_branches": [
+    "refs/heads/exp/win/sold-unit-dominance-census",
+    "refs/remotes/origin/exp/win/sold-unit-dominance-census"
+   ],
+   "ref_count": 2
+  },
+  {
+   "card_id": "CARD-STAGE-P-SALE-RACE",
+   "status": "DECIDED_ACCEPT_FOUNDATION",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/stage_p_sale_race.json",
+   "results": "src/agent/experiments/results/stage_p_sale_race",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/stage-p-sale-race"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-TAPE-COMPILER-LAYER-20260919",
+   "status": "DECIDED_ENTRY_POINT_CEILING_AND_OWN_IMPACT_MEASURED_NO_PROMOTABLE_OVERLAY",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/tape_compiler_layer_20260919.json",
+   "results": "src/agent/experiments/results/tape_compiler_layer_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 96
+  },
+  {
+   "card_id": "CARD-TAPE-FORK-TRIGGER-CENSUS",
+   "status": "DECIDED_ACCEPT_DIAGNOSTIC_NO_STAGE1_ENTRY",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/tape_fork_trigger_census.json",
+   "results": "src/agent/experiments/results/tape_fork_trigger_census",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 123
+  },
+  {
+   "card_id": "CARD-TAPE-ORDER-REPAIR-20260919",
+   "status": "DECIDED_STOP_AT_STAGE_D_PREMISE_FALSIFIED",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/tape_order_repair_20260919.json",
+   "results": "src/agent/experiments/results/tape_order_repair_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 110
+  },
+  {
+   "card_id": "CARD-TAPE-ROUTING-COVERAGE-20260921",
+   "status": "DECIDED_CHANNEL_EMPTY",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/tape_routing_coverage_20260921.json",
+   "results": "src/agent/experiments/results/tape_routing_coverage_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 55
+  },
+  {
+   "card_id": "CARD-TAPE-SALE-HORIZON-20260921",
+   "status": "DECIDED_SALE_HORIZON_NO_GAIN",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/tape_sale_horizon_20260921.json",
+   "results": "src/agent/experiments/results/tape_sale_horizon_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 57
+  },
+  {
+   "card_id": "CARD-TAPE-SEQUENCE-EXECUTOR-20260919",
+   "status": "DECIDED_NOT_FUNDED_AT_P0|DECIDED_NOT_FUNDED_AT_P0_2026-09-19T14:20Z_no_build_no_candidate_p0_slack_1.26pct_vs_8.0pct_bar",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/tape_sequence_executor_20260919.json",
+   "results": "src/agent/experiments/results/tape_sequence_executor_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 93
+  },
+  {
+   "card_id": "CARD-TAPE-VARIANT-ROLLOUT-SEARCH-20260919",
+   "status": "DECIDED_NO_VARIANT_SURVIVES_THE_SCREEN|DECIDED_NO_VARIANT_SURVIVES_THE_SCREEN_2026-09-19T15:20Z_18_real_edits_all_negative_stop_conditions_4",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/tape_variant_rollout_search_20260919.json",
+   "results": "src/agent/experiments/results/tape_variant_rollout_search_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 91
+  },
+  {
+   "card_id": "CARD-TERMINAL-EXIT-CONVERSION-20260921",
+   "status": "DECIDED|DECIDED_CLAMP_SYNTAX_LOSES_EIGHT_OF_EIGHT_AND_THE_LANE_CLOSES_ON_ITS_FROZEN_LINE",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/terminal_exit_conversion_20260921.json",
+   "results": "src/agent/experiments/results/terminal_exit_conversion_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 58
+  },
+  {
+   "card_id": "CARD-TILE-DISPATCH-VALUE-20260922",
+   "status": "DECIDED_NEGATIVE_FOR_THE_DISPATCH_LAYER_TAIL_IS_WORLD_DIVERGENCE",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/tile_dispatch_value_20260922.json",
+   "results": "src/agent/experiments/results/tile_dispatch_value_20260922",
+   "carrying_branches": [
+    "refs/heads/exp/win/tile-dispatch-value"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-TOP-TIER-CASH-PROVENANCE-20260919",
+   "status": "DECIDED_STOP_AND_REPORT_NO_MECHANISM_DIFFERENCE_AND_NO_LADDER_OVERLAP",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/top_tier_cash_provenance_20260919.json",
+   "results": "src/agent/experiments/results/top_tier_cash_provenance_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 99
+  },
+  {
+   "card_id": "CARD-TOP-TIER-PUBLIC-RECRUITMENT-20260923",
+   "status": "DECIDED_RELEASED_POOL_OFFERS_NOTHING_ABOVE_OUR_REFERENCE",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/top_tier_public_recruitment_20260923.json",
+   "results": "src/agent/experiments/results/top_tier_public_recruitment_20260923",
+   "carrying_branches": [
+    "refs/heads/exp/win/top-tier-public-recruitment",
+    "refs/remotes/origin/exp/win/top-tier-public-recruitment"
+   ],
+   "ref_count": 2
+  },
+  {
+   "card_id": "CARD-TOWN-DRAIN-PRICE-PATH-20260921",
+   "status": "DECIDED|DECIDED_PRIOR_NOT_USABLE_NO_GAIN_OVER_PERSISTENCE",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/town_drain_price_path_20260921.json",
+   "results": "src/agent/experiments/results/town_drain_price_path_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/exp/win/production-mix-realized-price",
+    "refs/heads/exp/win/town-drain-price-path",
+    "refs/heads/integration/win/town-drain-price-path",
+    "refs/remotes/origin/HEAD",
+    "refs/remotes/origin/main"
+   ],
+   "ref_count": 6
+  },
+  {
+   "card_id": "CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923",
+   "status": "DECIDED_PANEL_CANNOT_SEPARATE_THE_RECOVERABLE_TOP_FOUR",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/tracked_slot_strength_ranking_20260923.json",
+   "results": "src/agent/experiments/results/tracked_slot_strength_ranking_20260923",
+   "carrying_branches": [
+    "refs/heads/exp/win/tracked-slot-strength-ranking"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-V43-LATE-ECONOMY-CANDIDATE",
+   "status": "PLAN_READY|STOP_AND_REPORT",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/v43_late_economy_candidate.json",
+   "results": "src/agent/experiments/results/v43_late_economy_candidate",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 153
+  },
+  {
+   "card_id": "CARD-V43-LATE-ECONOMY-PROBE",
+   "status": "DECIDED_INCONCLUSIVE_OPEN_LOOP_NOT_REPRODUCIBLE|STOP_AND_REPORT",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/v43_late_economy_probe.json",
+   "results": "src/agent/experiments/results/v43_late_economy_probe",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 154
+  },
+  {
+   "card_id": "CARD-V44-COUPLED-MACRO-TEACHER",
+   "status": "DECIDED_REJECT_STAGE0_PROBE|PLAN_READY",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/v44_coupled_macro_teacher.json",
+   "results": "src/agent/experiments/results/v44_coupled_macro_teacher",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/coupled-macro-teacher"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-V45-COMMITMENT-FINANCE-MACRO",
+   "status": "DECIDED|DECIDED_REJECT_STAGE_P_NO_TRIGGER",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/v45_commitment_finance_macro.json",
+   "results": "src/agent/experiments/results/v45_commitment_finance_macro",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 143
+  },
+  {
+   "card_id": "CARD-V45-OFFLINE-TEACHER-INPUTS",
+   "status": "DECIDED_ACCEPT_INPUTS_REJECT_SIMPLE_VARIANTS",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/v45_offline_teacher",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/v45-offline-teacher"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-V45-ROBUST-OPENING-TRANSACTION",
+   "status": "DECIDED_REJECT_TEACHER_GATE",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/v45_robust_opening_transaction.json",
+   "results": "src/agent/experiments/results/v45_robust_opening_transaction",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 142
+  },
+  {
+   "card_id": "CARD-V45-SHORT-WINDOW-TEACHER-SEARCH",
+   "status": "DECIDED_REJECT_TEACHER_GATE_WITH_IMPLEMENTATION_LIMIT",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/v45_short_window_teacher_search.json",
+   "results": "src/agent/experiments/results/v45_short_window_teacher_search",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 144
+  },
+  {
+   "card_id": "CARD-V46-ADVANCE-DEBT-NETTING",
+   "status": "DECIDED_REJECT_STAGE_S_WILSON|Stage S failed the preregistered strict improvement gate because Wilson95 lower bound 0.4471270094606239 is not greater than 0.5. Promotion seeds 6136-6151 remain unread and closed. No package, upload, production change, or promotion conclusion.",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "src/agent/experiments/prereg/v46_advance_debt_netting.json",
+   "results": "src/agent/experiments/results/v46_advance_debt_netting",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/v46-advance-debt-netting"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CARD-V46-DEEP-TAIL-REFRESH",
+   "status": "DECIDED_CONFIRM_PREVIOUS_REJECT_COARSE_ONLY",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/v46_deep_tail_refresh.json",
+   "results": "src/agent/experiments/results/v46_deep_tail_refresh",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 118
+  },
+  {
+   "card_id": "CARD-V46-LOSS-REFRESH-ATTRIBUTION",
+   "status": "CONFIRM_PREVIOUS_REJECT. The three new public losses do not overturn CARD-V46-PUBLIC-LOSS-ATTRIBUTION. No future production candidate is nominated from this refresh.|DECIDED_CONFIRM_PREVIOUS_REJECT",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/v46_loss_refresh_attribution.json",
+   "results": "src/agent/experiments/results/v46_loss_refresh_attribution",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 121
+  },
+  {
+   "card_id": "CARD-V46-MODULE-ATTRIBUTION",
+   "status": "Accept diagnostic signal: the next useful production question should focus on the race/mirror family, not sale advance. This does not authorize upload, V46 package promotion, copying V46 race, or seed reuse.|DECIDED_ACCEPT_DIAGNOSTIC_RACE_FAMILY_SIGNAL",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/v46_module_attribution.json",
+   "results": "src/agent/experiments/results/v46_module_attribution",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 126
+  },
+  {
+   "card_id": "CARD-V46-OPPONENT-MIX-DIFFERENTIATION",
+   "status": "DECIDED_REJECT_INSTRUMENTATION_NO_MIX_VARIATION|PLAN_READY",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/v46_opponent_mix_differentiation.json",
+   "results": "src/agent/experiments/results/v46_opponent_mix_differentiation",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 57
+  },
+  {
+   "card_id": "CARD-V46-PUBLIC-LOSS-ATTRIBUTION",
+   "status": "DECIDED_REJECT_NO_LOCAL_REPEATED_FAMILY|Reject as a production entry. The preregistered attribution gate required a repeated local family in at least two losses, same directional sign, plausible cash scale, and enough locality to implement without replacing the parent package. The observed recurrences are replay correlations, not counterfactual value or a safe single-variable candidate.",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/v46_public_loss_attribution.json",
+   "results": "src/agent/experiments/results/v46_public_loss_attribution",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 122
+  },
+  {
+   "card_id": "CARD-V46-TAIL-LOSS-ATTRIBUTION",
+   "status": "DECIDED_CONFIRM_PREVIOUS_REJECT|The new tail losses are valid new failure evidence, but they do not overturn CARD-V46-PUBLIC-LOSS-ATTRIBUTION or CARD-V46-LOSS-REFRESH-ATTRIBUTION. No local repeated deployable mechanism family was established.",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/v46_tail_loss_attribution.json",
+   "results": "src/agent/experiments/results/v46_tail_loss_attribution",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-gap-attribution"
+   ],
+   "ref_count": 120
+  },
+  {
+   "card_id": "CARD-V53-OVERLAY-DELTA-20260921",
+   "status": "DECIDED|DECIDED_V53_DELTA_NO_FLIP",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/v53_overlay_delta_20260921.json",
+   "results": "src/agent/experiments/results/v53_overlay_delta_20260921",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 56
+  },
+  {
+   "card_id": "CARD-WHEAT-BOOK-PROFITABILITY-20260919",
+   "status": "DECIDED_STOP_AT_STAGE_A_THE_CHURN_CHANNEL_IS_ALREADY_EQUAL_IN_CASH",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/wheat_book_profitability_20260919.json",
+   "results": "src/agent/experiments/results/wheat_book_profitability_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 99
+  },
+  {
+   "card_id": "CARD-WHEAT-OUTPUT-SOURCE-20260919",
+   "status": "DECIDED_STOP_AT_STAGE_A_WHOLE_GAP_IS_YIELD_PER_PLANTING_AND_THEY_RUN_MORE_CREW",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/wheat_output_source_20260919.json",
+   "results": "src/agent/experiments/results/wheat_output_source_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 99
+  },
+  {
+   "card_id": "CARD-WORKER-TASK-QUEUE-20260919",
+   "status": "DECIDED_STOP_AT_P1_FIX_ATTEMPTS_EXHAUSTED - three named defects found and fixed with tests; the layer still issues one fifth of the recording's work and goes broke doing it, and the reason is a design boundary, not a tuning slip. See results/worker_task_queue_20260919/decision.json. Every bar above is the value registered before the first run.|STOP_AT_P1_FIX_ATTEMPTS_EXHAUSTED",
+   "state": "decided_landed",
+   "prereg_landed": true,
+   "results_landed": true,
+   "prereg": "src/agent/experiments/prereg/worker_task_queue_20260919.json",
+   "results": "src/agent/experiments/results/worker_task_queue_20260919",
+   "carrying_branches": [
+    "refs/heads/chore/win/decided-card-landing-audit",
+    "refs/heads/chore/win/repo-hygiene-p0",
+    "refs/heads/docs/win/current-state-backfill",
+    "refs/heads/docs/win/current-state-board-refresh",
+    "refs/heads/exp/win/bc-ppo-atomic-sim",
+    "refs/heads/exp/win/chassis-slack-census"
+   ],
+   "ref_count": 93
+  },
+  {
+   "card_id": "CONSERVATIVE-INTENT-EVAL-CONFIRM-001",
+   "status": "DECIDED_REJECT_EVAL_YARN14",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/conservative_intent_eval_confirm",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/conservative-intent-eval-confirm"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "CONSERVATIVE-INTENT-POLICY-DISTILL-001",
+   "status": "DECIDED_ACCEPT_DISTILL_NOT_UPLOADABLE",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/conservative_intent_policy_distill",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/conservative-intent-policy-distill"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "HIGH-CAPACITY-STATE-DISTILL-002",
+   "status": "DECIDED_REJECT_DEVELOPMENT_FEASIBILITY",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/high_capacity_state_distill_v2",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/high-capacity-state-distill-v2"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "YARN14-CALIBRATED-ENSEMBLE-DISTILL-001",
+   "status": "DECIDED_REJECT_OFFLINE_CALIBRATION",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/yarn14_calibrated_ensemble_distill",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/yarn14-calibrated-ensemble"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "YARN14-ENSEMBLE-CAPACITY-DISTILL-001",
+   "status": "DECIDED_REJECT_OFFLINE_MODEL_SELECTION",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/yarn14_ensemble_capacity_distill",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/yarn14-ensemble-capacity"
+   ],
+   "ref_count": 1
+  },
+  {
+   "card_id": "YARN14-SAFE-RESIDUAL-DISTILL-001",
+   "status": "DECIDED_REJECT_CONFIRM_TRAIN",
+   "state": "decided_missing",
+   "prereg_landed": false,
+   "results_landed": false,
+   "prereg": "",
+   "results": "src/agent/experiments/results/yarn14_safe_residual_distill",
+   "carrying_branches": [
+    "refs/remotes/origin/exp/win/yarn14-safe-residual-distill"
+   ],
+   "ref_count": 1
+  }
+ ]
+}
