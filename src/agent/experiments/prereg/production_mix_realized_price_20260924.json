@@ -86,7 +86,7 @@
     "per product per examiner: committed sell units, coins received, realised mean price, share of the entry's total revenue",
     "per product: fraction of committed units sold at the one-coin floor, and the season window in which those units leave",
     "per line: attributable spend from the same run - BUY_SEED for that crop, BUY_ANIMAL for that animal line, and the wheat bought back while that line runs",
-    "per run: the daily cash identity, which must hold on every one of the 16 runs"
+    "per run: the daily cash identity, which must hold on every one of the 32 runs"
   ],
   "gates": {
     "G1_exactness": "zero verdict value, must pass first: the daily identity holds on all 32 runs and the recorder's own contract tests pass on this checkout. A failure is a tooling defect; no verdict may be recorded from such a run",
@@ -120,6 +120,6 @@
   ],
   "handoff_note": "one card, one question. After its decision this branch stops; the next card needs a fresh portfolio selection.",
   "amendments": [
-    "2026-09-24 10:47Z, written before any engine run and before any artifact exists: the registered budget line miscounted itself. Mirrored seating inside each seed means two games per seed per examiner, so the declared plan is 8 seeds x two examiners x two seat orders = 32 games, and the wall-clock expectation moves from 15 to about 30 minutes at three workers. No gate, band, threshold or judgement bar is touched, and no run had been started when this was written."
+    "2026-09-24 10:47Z, written before any engine run and before any artifact exists: the registered budget line miscounted itself. Mirrored seating inside each seed means two games per seed per examiner, so the declared plan is 8 seeds x two examiners x two seat orders = 32 games, and the wall-clock expectation moves from 15 to about 30 minutes at three workers. No gate, band, threshold or judgement bar is touched, and no run had been started when this was written. The first pass of this amendment missed the matching count in metrics_primary; it is fixed here rather than back-dated."
   ]
 }
