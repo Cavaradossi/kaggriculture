@@ -1,0 +1,109 @@
+{
+ "advance_sell_1": {
+  "per_examiner": {
+   "countering-big3": {
+    "clears_the_2000_coin_bar": false,
+    "cluster_sd": 87.64,
+    "clusters": 16,
+    "mean": 83.5,
+    "one_sided_95_coins": 47.46,
+    "positive": 12,
+    "win_rate_points": 6.96,
+    "win_rate_points_at_lower_bound": 4.12
+   },
+   "v53-opening-signature": {
+    "clears_the_2000_coin_bar": false,
+    "cluster_sd": 86.99,
+    "clusters": 16,
+    "mean": 52.88,
+    "one_sided_95_coins": 17.11,
+    "positive": 10,
+    "win_rate_points": 4.59,
+    "win_rate_points_at_lower_bound": 1.43
+   }
+  },
+  "pooled": {
+   "clears_the_2000_coin_bar": false,
+   "cluster_sd": 87.29,
+   "clusters": 32,
+   "mean": 68.19,
+   "one_sided_95_coins": 42.81,
+   "win_rate_points": 5.82,
+   "win_rate_points_at_lower_bound": 3.73
+  },
+  "reading_on_a_fresh_band": "the recorded band 1650508-1650523 gave 82.0 coins at sd 97.0 over 32 clusters; this fresh band 1900156-1900171 against different examiners gives 68.2 pooled at the same spread, so the size is not an artifact of the seeds it was first measured on",
+  "recorded_on_card_36": {
+   "band": [
+    1650508,
+    1650523
+   ],
+   "clusters": 32,
+   "mean": 82.0,
+   "sd": 97.0
+  }
+ },
+ "card": "CARD-POINT-UNIT-PROMOTION-RERUN-20260924",
+ "decided_at_utc": "2026-09-24T12:22:49.456983+00:00",
+ "decision": "DECIDED_POINT_UNIT_CANDIDATE_FOUND",
+ "evidence": {
+  "gate": "src\\agent\\experiments\\results\\point_unit_promotion_rerun_20260924\\gate.json",
+  "instrument": "tools/point_unit_promotion_rerun.py",
+  "placement_rows": "src\\agent\\experiments\\results\\point_unit_promotion_rerun_20260924\\placement_rows.json",
+  "preregistration": "src/agent/experiments/prereg/point_unit_promotion_rerun_20260924.json"
+ },
+ "gates": {
+  "G0a_reference_traces": "PASS",
+  "G0b_rollout_reproduction": {
+   "clusters_compared": 32,
+   "mismatches": {},
+   "verdict": "PASS"
+  },
+  "G1_identity_control": {
+   "all_zero": true,
+   "clusters": 32,
+   "verdict": "PASS"
+  },
+  "conversion_self_check": {
+   "margin_sample": {
+    "base_win_rate": 0.5865504358655044,
+    "games": 803
+   },
+   "zero_effect_reads_zero_points": true
+  }
+ },
+ "next_action_for_the_operator": "one decision: whether advance_sell_1 becomes a promotion card that compiles the placement overlay into the shipped entry and faces EVAL-01 unchanged. Nothing in this branch may answer it",
+ "rollout_arm": {
+  "conclusion": "the recorded reading reproduces exactly, so nothing was wrong with the measurement: the gain belongs to the opponent it was measured against. Against the two promotion controls the same arm averages 13.3 and 109.7 coins per cluster with lower bounds -145.5 and -61.9, so it is an opponent-pool effect and not a candidate",
+  "per_examiner": {
+   "countering-big3": {
+    "cluster_sd": 385.95,
+    "mean": 13.25,
+    "one_sided_95_coins": -145.47,
+    "positive": 9,
+    "win_rate_points": -0.71,
+    "win_rate_points_at_lower_bound": -8.11
+   },
+   "v53-opening-signature": {
+    "cluster_sd": 417.12,
+    "mean": 109.66,
+    "one_sided_95_coins": -61.88,
+    "positive": 10,
+    "win_rate_points": 3.41,
+    "win_rate_points_at_lower_bound": -4.2
+   }
+  },
+  "recorded_against_tschinkel": {
+   "cluster_sd": 356.37,
+   "clusters": 32,
+   "mean": 324.77,
+   "positive": 27
+  }
+ },
+ "surviving_arm": "advance_sell_1",
+ "what_this_does_not_do": [
+  "it does not lower or edit the +2,000 coins per seed cluster bar: every arm's coin reading is reported with clears_the_2000_coin_bar False, and CARD-MARKET-ORDER-INDEX-COMPACTION-20260921 keeps its own verdict DECIDED_ORDER_INDEX_PLACEMENT_BELOW_FUNDING_LINE untouched",
+  "it does not promote anything: a surviving arm still faces EVAL-01 closed-loop comparison, then packaging, the submission guard and the operator's slot decision, none of which this card touches",
+  "it does not combine arms or add points: the honest merge for positive readings on one frozen tape is to take the best single arm, and the second rollout arm was dropped before running for that reason",
+  "it does not claim the effect is large: +3.73 points at the pooled one-sided bound, against a measured ceiling of roughly +8,347 coins per game to reach the top of the board, is a real but small mechanism"
+ ]
+}

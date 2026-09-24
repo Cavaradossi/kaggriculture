@@ -1,7 +1,14 @@
 {
+ "G0a_reference_traces": {
+  "G0a": "PASS",
+  "hash_mismatches": [],
+  "not_in_committed_manifest": [],
+  "not_reproduced": [],
+  "seeds_needed": 32
+ },
  "G0b_rollout_reproduction": {
   "G0b": "PASS",
-  "clusters_compared": 2,
+  "clusters_compared": 32,
   "criterion": "every played cluster must match the recorded per-cluster delta within 1 coin. The aggregate is not the criterion: a subset of clusters cannot reproduce a 32-cluster mean",
   "mismatches": {},
   "recorded_aggregate": {
@@ -11,10 +18,10 @@
    "positive_clusters": 27
   },
   "reproduced_aggregate_of_played_seeds": {
-   "cluster_sd": 366.28,
-   "clusters": 2,
-   "mean": 476.0,
-   "positive": 2
+   "cluster_sd": 356.37,
+   "clusters": 32,
+   "mean": 324.77,
+   "positive": 27
   }
  },
  "G1_identity_placement": {
@@ -23,14 +30,42 @@
   "summary": {
    "clears_the_2000_coin_bar": false,
    "cluster_sd": 0.0,
-   "clusters": 4,
+   "clusters": 32,
    "mean": 0.0,
    "one_sided_95_coins": 0.0,
    "per_cluster": {
-    "countering-big3|1200216": 0.0,
-    "countering-big3|1200217": 0.0,
-    "v53-opening-signature|1200216": 0.0,
-    "v53-opening-signature|1200217": 0.0
+    "countering-big3|1900156": 0.0,
+    "countering-big3|1900157": 0.0,
+    "countering-big3|1900158": 0.0,
+    "countering-big3|1900159": 0.0,
+    "countering-big3|1900160": 0.0,
+    "countering-big3|1900161": 0.0,
+    "countering-big3|1900162": 0.0,
+    "countering-big3|1900163": 0.0,
+    "countering-big3|1900164": 0.0,
+    "countering-big3|1900165": 0.0,
+    "countering-big3|1900166": 0.0,
+    "countering-big3|1900167": 0.0,
+    "countering-big3|1900168": 0.0,
+    "countering-big3|1900169": 0.0,
+    "countering-big3|1900170": 0.0,
+    "countering-big3|1900171": 0.0,
+    "v53-opening-signature|1900156": 0.0,
+    "v53-opening-signature|1900157": 0.0,
+    "v53-opening-signature|1900158": 0.0,
+    "v53-opening-signature|1900159": 0.0,
+    "v53-opening-signature|1900160": 0.0,
+    "v53-opening-signature|1900161": 0.0,
+    "v53-opening-signature|1900162": 0.0,
+    "v53-opening-signature|1900163": 0.0,
+    "v53-opening-signature|1900164": 0.0,
+    "v53-opening-signature|1900165": 0.0,
+    "v53-opening-signature|1900166": 0.0,
+    "v53-opening-signature|1900167": 0.0,
+    "v53-opening-signature|1900168": 0.0,
+    "v53-opening-signature|1900169": 0.0,
+    "v53-opening-signature|1900170": 0.0,
+    "v53-opening-signature|1900171": 0.0
    },
    "positive": 0,
    "standard_error_coins": 0.0,
@@ -40,57 +75,113 @@
  },
  "G2_placement_gate": {
   "band": [
-   1200216,
-   1200217
+   1900156,
+   1900171
   ],
   "per_examiner": {
    "countering-big3": {
     "clears_the_2000_coin_bar": false,
-    "cluster_sd": 77.78,
-    "clusters": 2,
-    "mean": 150.0,
-    "one_sided_95_coins": 59.53,
+    "cluster_sd": 87.64,
+    "clusters": 16,
+    "mean": 83.5,
+    "one_sided_95_coins": 47.46,
     "per_cluster": {
-     "countering-big3|1200216": 95.0,
-     "countering-big3|1200217": 205.0
+     "countering-big3|1900156": 40.5,
+     "countering-big3|1900157": 106.0,
+     "countering-big3|1900158": 91.0,
+     "countering-big3|1900159": 18.0,
+     "countering-big3|1900160": 120.0,
+     "countering-big3|1900161": 110.0,
+     "countering-big3|1900162": 4.0,
+     "countering-big3|1900163": 154.0,
+     "countering-big3|1900164": 171.0,
+     "countering-big3|1900165": -9.0,
+     "countering-big3|1900166": 241.5,
+     "countering-big3|1900167": -1.0,
+     "countering-big3|1900168": -25.0,
+     "countering-big3|1900169": 94.0,
+     "countering-big3|1900170": 240.0,
+     "countering-big3|1900171": -19.0
     },
-    "positive": 2,
-    "standard_error_coins": 55.0,
-    "win_rate_points": 11.18,
-    "win_rate_points_at_lower_bound": 5.44
+    "positive": 12,
+    "standard_error_coins": 21.91,
+    "win_rate_points": 6.96,
+    "win_rate_points_at_lower_bound": 4.12
    },
    "v53-opening-signature": {
     "clears_the_2000_coin_bar": false,
-    "cluster_sd": 103.94,
-    "clusters": 2,
-    "mean": 70.5,
-    "one_sided_95_coins": -50.4,
+    "cluster_sd": 86.99,
+    "clusters": 16,
+    "mean": 52.88,
+    "one_sided_95_coins": 17.11,
     "per_cluster": {
-     "v53-opening-signature|1200216": -3.0,
-     "v53-opening-signature|1200217": 144.0
+     "v53-opening-signature|1900156": -5.5,
+     "v53-opening-signature|1900157": 122.0,
+     "v53-opening-signature|1900158": 31.0,
+     "v53-opening-signature|1900159": 10.0,
+     "v53-opening-signature|1900160": 75.0,
+     "v53-opening-signature|1900161": 152.0,
+     "v53-opening-signature|1900162": -70.0,
+     "v53-opening-signature|1900163": 90.0,
+     "v53-opening-signature|1900164": 133.0,
+     "v53-opening-signature|1900165": -50.0,
+     "v53-opening-signature|1900166": 208.5,
+     "v53-opening-signature|1900167": 0.0,
+     "v53-opening-signature|1900168": -51.0,
+     "v53-opening-signature|1900169": -3.0,
+     "v53-opening-signature|1900170": 184.0,
+     "v53-opening-signature|1900171": 20.0
     },
-    "positive": 1,
-    "standard_error_coins": 73.5,
-    "win_rate_points": 5.51,
-    "win_rate_points_at_lower_bound": -4.64
+    "positive": 10,
+    "standard_error_coins": 21.75,
+    "win_rate_points": 4.59,
+    "win_rate_points_at_lower_bound": 1.43
    }
   },
   "pooled": {
    "clears_the_2000_coin_bar": false,
-   "cluster_sd": 87.89,
-   "clusters": 4,
-   "mean": 110.25,
-   "one_sided_95_coins": 37.96,
+   "cluster_sd": 87.29,
+   "clusters": 32,
+   "mean": 68.19,
+   "one_sided_95_coins": 42.81,
    "per_cluster": {
-    "countering-big3|1200216": 95.0,
-    "countering-big3|1200217": 205.0,
-    "v53-opening-signature|1200216": -3.0,
-    "v53-opening-signature|1200217": 144.0
+    "countering-big3|1900156": 40.5,
+    "countering-big3|1900157": 106.0,
+    "countering-big3|1900158": 91.0,
+    "countering-big3|1900159": 18.0,
+    "countering-big3|1900160": 120.0,
+    "countering-big3|1900161": 110.0,
+    "countering-big3|1900162": 4.0,
+    "countering-big3|1900163": 154.0,
+    "countering-big3|1900164": 171.0,
+    "countering-big3|1900165": -9.0,
+    "countering-big3|1900166": 241.5,
+    "countering-big3|1900167": -1.0,
+    "countering-big3|1900168": -25.0,
+    "countering-big3|1900169": 94.0,
+    "countering-big3|1900170": 240.0,
+    "countering-big3|1900171": -19.0,
+    "v53-opening-signature|1900156": -5.5,
+    "v53-opening-signature|1900157": 122.0,
+    "v53-opening-signature|1900158": 31.0,
+    "v53-opening-signature|1900159": 10.0,
+    "v53-opening-signature|1900160": 75.0,
+    "v53-opening-signature|1900161": 152.0,
+    "v53-opening-signature|1900162": -70.0,
+    "v53-opening-signature|1900163": 90.0,
+    "v53-opening-signature|1900164": 133.0,
+    "v53-opening-signature|1900165": -50.0,
+    "v53-opening-signature|1900166": 208.5,
+    "v53-opening-signature|1900167": 0.0,
+    "v53-opening-signature|1900168": -51.0,
+    "v53-opening-signature|1900169": -3.0,
+    "v53-opening-signature|1900170": 184.0,
+    "v53-opening-signature|1900171": 20.0
    },
-   "positive": 3,
-   "standard_error_coins": 43.95,
-   "win_rate_points": 8.75,
-   "win_rate_points_at_lower_bound": 3.29
+   "positive": 22,
+   "standard_error_coins": 15.43,
+   "win_rate_points": 5.82,
+   "win_rate_points_at_lower_bound": 3.73
   },
   "recorded_reading": {
    "band": [
@@ -101,55 +192,83 @@
    "mean": 82.0,
    "sd": 97.0
   },
-  "survives": false
+  "survives": true
  },
  "G2_rollout_gate": {
   "band": [
    1200216,
-   1200217
+   1200231
   ],
   "per_examiner": {
    "countering-big3": {
     "clears_the_2000_coin_bar": false,
-    "cluster_sd": 275.77,
-    "clusters": 2,
-    "mean": -54.0,
-    "one_sided_95_coins": -374.77,
+    "cluster_sd": 385.95,
+    "clusters": 16,
+    "mean": 13.25,
+    "one_sided_95_coins": -145.47,
     "per_cluster": {
      "1200216": 141.0,
-     "1200217": -249.0
+     "1200217": -249.0,
+     "1200218": 23.0,
+     "1200219": 85.0,
+     "1200220": -45.0,
+     "1200221": 21.0,
+     "1200222": -150.0,
+     "1200223": -133.0,
+     "1200224": 104.0,
+     "1200225": 1195.0,
+     "1200226": 71.0,
+     "1200227": -726.0,
+     "1200228": -81.0,
+     "1200229": 28.0,
+     "1200230": -285.0,
+     "1200231": 213.0
     },
-    "positive": 1,
-    "standard_error_coins": 195.0,
-    "win_rate_points": -3.95,
-    "win_rate_points_at_lower_bound": -19.78
+    "positive": 9,
+    "standard_error_coins": 96.49,
+    "win_rate_points": -0.71,
+    "win_rate_points_at_lower_bound": -8.11
    },
    "v53-opening-signature": {
     "clears_the_2000_coin_bar": false,
-    "cluster_sd": 268.7,
-    "clusters": 2,
-    "mean": -57.0,
-    "one_sided_95_coins": -369.55,
+    "cluster_sd": 417.12,
+    "clusters": 16,
+    "mean": 109.66,
+    "one_sided_95_coins": -61.88,
     "per_cluster": {
      "1200216": 133.0,
-     "1200217": -247.0
+     "1200217": -247.0,
+     "1200218": 35.0,
+     "1200219": 101.5,
+     "1200220": -77.0,
+     "1200221": 21.0,
+     "1200222": 16.0,
+     "1200223": -11.0,
+     "1200224": 338.0,
+     "1200225": 1573.0,
+     "1200226": 60.0,
+     "1200227": -111.0,
+     "1200228": -73.0,
+     "1200229": 28.0,
+     "1200230": -233.0,
+     "1200231": 201.0
     },
-    "positive": 1,
-    "standard_error_coins": 190.0,
-    "win_rate_points": -4.14,
-    "win_rate_points_at_lower_bound": -19.68
+    "positive": 10,
+    "standard_error_coins": 104.28,
+    "win_rate_points": 3.41,
+    "win_rate_points_at_lower_bound": -4.2
    }
   },
   "survives": false
  },
- "any_arm_survives": false,
- "captured_at": "2026-09-24T12:02:39.922693+00:00",
+ "any_arm_survives": true,
+ "captured_at": "2026-09-24T12:05:02.210153+00:00",
  "card": "CARD-POINT-UNIT-PROMOTION-RERUN-20260924",
  "coin_bar_left_untouched": 2000.0,
- "dry_run_limit": 2,
+ "dry_run_limit": null,
  "margin_sample": {
   "base_win_rate": 0.5865504358655044,
   "games": 803
  },
- "source": "python tools/point_unit_promotion_rerun.py --limit 2 --skip-g0a --workers 3"
+ "source": "python tools/point_unit_promotion_rerun.py --workers 3"
 }
