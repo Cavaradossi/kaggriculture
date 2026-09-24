@@ -326,6 +326,8 @@ V53 上传备注保留在 [原 OSS refresh](history/oss.md#rs-074)，上传瞬�
 
 ## 归档补录：有判决与证据、但任何 ref 上都找不到预注册文件的决定卡（2026-09-24 11:3xZ）
 
+本表 18 行按 route 计：learning 9、oss 4、market 2、planning 2、foundation 1（逐行统计，不是估的；落这批的第一条提交信息里手抄成 8/5/3/2/2，那是抄错，以本行为准）。
+
 这批 18 张由 `tools/decided_card_landing_audit.py` 量出：判决写在 `results/<目录>/decision.json`，证据也在同一提交里，但 `src/agent/experiments/prereg/` 下没有对应预注册文件（早于登记格式或当时漏写）。按 `AGENTS.md`「漏预注册不得补写伪预注册」，这里只做补录，**不新建预注册、不据这些行授权任何动作**；判决与理由逐字取自各自 `decision.json` 的 `decision`/`status` 与 `reason`/`conclusion` 字段，未重写、未截断成别的说法。
 
 - **`CARD-SHIP-MAIN-PRODUCTION`**（route `foundation`，无预注册文件）判决 `DECIDED_ACCEPT`
