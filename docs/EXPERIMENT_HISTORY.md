@@ -323,3 +323,46 @@ V53 上传备注保留在 [原 OSS refresh](history/oss.md#rs-074)，上传瞬�
 - docs/RESEARCH.md: [4. 当前研究卡片](history/foundation.md#rs-071)
 - docs/RESEARCH.md: [5. 滚动目标与计划模式](history/foundation.md#rs-072)
 - docs/RESEARCH.md: [6. 维护规则](history/foundation.md#rs-073)
+
+## 归档补录：有判决与证据、但任何 ref 上都找不到预注册文件的决定卡（2026-09-24 11:3xZ）
+
+这批 18 张由 `tools/decided_card_landing_audit.py` 量出：判决写在 `results/<目录>/decision.json`，证据也在同一提交里，但 `src/agent/experiments/prereg/` 下没有对应预注册文件（早于登记格式或当时漏写）。按 `AGENTS.md`「漏预注册不得补写伪预注册」，这里只做补录，**不新建预注册、不据这些行授权任何动作**；判决与理由逐字取自各自 `decision.json` 的 `decision`/`status` 与 `reason`/`conclusion` 字段，未重写、未截断成别的说法。
+
+- **`CARD-SHIP-MAIN-PRODUCTION`**（route `foundation`，无预注册文件）判决 `DECIDED_ACCEPT`
+  证据 `src/agent/experiments/results/ship_main_production/`；复查 `git show origin/exp/win/ship-main-production:src/agent/experiments/results/ship_main_production/decision.json`。
+- **`CARD-D1-TEACHER-DISTILL`**（route `learning`，无预注册文件）判决 `DECIDED_REJECT_DAY_LOOKUP_CAPACITY`；理由：Day alone cannot represent the accepted D1 teacher plans. A future card needs observable state features and counterfactual option values; threshold tuning on this card is forbidden.
+  证据 `src/agent/experiments/results/d1_teacher_distill/`；复查 `git show origin/exp/win/d1-teacher-distill:src/agent/experiments/results/d1_teacher_distill/decision.json`。
+- **`CARD-FRONTIER-ORACLE-GAP-REVERIFY`**（route `learning`，无预注册文件）判决 `DECIDED_ACCEPT_D1_TEACHER_GAP`
+  证据 `src/agent/experiments/results/frontier_oracle_gap_reverify/`；复查 `git show origin/exp/win/d1-teacher-distill:src/agent/experiments/results/frontier_oracle_gap_reverify/decision.json`。
+- **`CARD-V45-OFFLINE-TEACHER-INPUTS`**（route `learning`，无预注册文件）判决 `DECIDED_ACCEPT_INPUTS_REJECT_SIMPLE_VARIANTS`；理由：The useful offline-training path is not to hand-write shallow sell or terminal-purchase wrappers. V45's terminal buy/hire actions and production-phase sale timing appear integrated into the …
+  证据 `src/agent/experiments/results/v45_offline_teacher/`；复查 `git show origin/exp/win/v45-offline-teacher:src/agent/experiments/results/v45_offline_teacher/decision.json`。
+- **`CONSERVATIVE-INTENT-EVAL-CONFIRM-001`**（route `learning`，无预注册文件）判决 `DECIDED_REJECT_EVAL_YARN14`
+  证据 `src/agent/experiments/results/conservative_intent_eval_confirm/`；复查 `git show origin/exp/win/conservative-intent-eval-confirm:src/agent/experiments/results/conservative_intent_eval_confirm/decision.json`。
+- **`CONSERVATIVE-INTENT-POLICY-DISTILL-001`**（route `learning`，无预注册文件）判决 `DECIDED_ACCEPT_DISTILL_NOT_UPLOADABLE`
+  证据 `src/agent/experiments/results/conservative_intent_policy_distill/`；复查 `git show origin/exp/win/conservative-intent-policy-distill:src/agent/experiments/results/conservative_intent_policy_distill/decision.json`。
+- **`HIGH-CAPACITY-STATE-DISTILL-002`**（route `learning`，无预注册文件）判决 `DECIDED_REJECT_DEVELOPMENT_FEASIBILITY`
+  证据 `src/agent/experiments/results/high_capacity_state_distill_v2/`；复查 `git show origin/exp/win/high-capacity-state-distill-v2:src/agent/experiments/results/high_capacity_state_distill_v2/decision.json`。
+- **`YARN14-CALIBRATED-ENSEMBLE-DISTILL-001`**（route `learning`，无预注册文件）判决 `DECIDED_REJECT_OFFLINE_CALIBRATION`；理由：The frozen 0.80 committee agreement and q10-positive execution rule selected no intent on any grouped OOF row; no model was eligible for closed-loop train.
+  证据 `src/agent/experiments/results/yarn14_calibrated_ensemble_distill/`；复查 `git show origin/exp/win/yarn14-calibrated-ensemble:src/agent/experiments/results/yarn14_calibrated_ensemble_distill/decision.json`。
+- **`YARN14-ENSEMBLE-CAPACITY-DISTILL-001`**（route `learning`，无预注册文件）判决 `DECIDED_REJECT_OFFLINE_MODEL_SELECTION`；理由：No preregistered model passed grouped OOF precision and trigger-rate eligibility; no primary model was frozen.
+  证据 `src/agent/experiments/results/yarn14_ensemble_capacity_distill/`；复查 `git show origin/exp/win/yarn14-ensemble-capacity:src/agent/experiments/results/yarn14_ensemble_capacity_distill/decision.json`。
+- **`YARN14-SAFE-RESIDUAL-DISTILL-001`**（route `learning`，无预注册文件）判决 `DECIDED_REJECT_CONFIRM_TRAIN`；理由：The calibrated intent has causal value on the calibration clusters but the frozen single-CART selector does not generalize with positive mean margin or a strict Wilson lower bound on disjoint …
+  证据 `src/agent/experiments/results/yarn14_safe_residual_distill/`；复查 `git show origin/exp/win/yarn14-safe-residual-distill:src/agent/experiments/results/yarn14_safe_residual_distill/decision.json`。
+- **`CARD-ECON-02`**（route `market`，无预注册文件）判决 `DECIDED_REJECT`
+  证据 `src/agent/experiments/results/econ_overlay/`；复查 `git show origin/exp/win/econ-02:src/agent/experiments/results/econ_overlay/decision.json`。
+- **`CARD-OVERLAY-FORCESELL`**（route `market`，无预注册文件）判决 `DECIDED_ACCEPT`
+  证据 `src/agent/experiments/results/overlay_window/`；复查 `git show origin/exp/win/overlay-window:src/agent/experiments/results/overlay_window/decision.json`。
+- **`CARD-FAMILY-CHAMPION-MATRIX`**（route `oss`，无预注册文件）判决 `DECIDED_ACCEPT_DIAGNOSTIC`
+  证据 `src/agent/experiments/results/family_champion_matrix/`；复查 `git show origin/exp/win/family-champion-matrix:src/agent/experiments/results/family_champion_matrix/decision.json`。
+- **`CARD-GURU-ISOLATED-CHALLENGER`**（route `oss`，无预注册文件）判决 `DECIDED_ACCEPT_PACKAGE`
+  证据 `src/agent/experiments/results/guru_isolated_challenger/`；复查 `git show origin/exp/win/guru-isolated-challenger:src/agent/experiments/results/guru_isolated_challenger/decision.json`。
+- **`CARD-GURU-SKU-LAG12`**（route `oss`，无预注册文件）判决 `DECIDED_REJECT`
+  证据 `src/agent/experiments/results/guru_sku_lag12/`；复查 `git show origin/exp/win/guru-sku-lag12:src/agent/experiments/results/guru_sku_lag12/decision.json`。
+- **`CARD-PUBLIC-PACKAGE-HUNT`**（route `oss`，无预注册文件）判决 `DECIDED`
+  证据 `src/agent/experiments/results/public_package_hunt/`；复查 `git show origin/exp/win/public-package-hunt-2026-09-08:src/agent/experiments/results/public_package_hunt/decision.json`。
+- **`CARD-0909-HIRE-FEED-TAKEOVER`**（route `planning`，无预注册文件）判决 `DECIDED_REJECT`；理由：Stage 1 flipped no screen hire-hole L
+  证据 `src/agent/experiments/results/own_0909_hire_feed/`；复查 `git show origin/exp/win/0909-hire-feed-takeover:src/agent/experiments/results/own_0909_hire_feed/decision.json`。
+- **`CARD-POLICY-P3-PORT`**（route `planning`，无预注册文件）判决 `DECIDED_ACCEPT`
+  证据 `src/agent/experiments/results/p3_port/`；复查 `git show origin/exp/win/p3-port:src/agent/experiments/results/p3_port/decision.json`。
+
+**这张表不关任何东西**：它只把这 18 个结论的证据地位标成「已判定但缺登记」。要复用其中任何数字，先按上行读出原始字段，再判断它能不能支撑新说法；把它当成「已登记的结论」就是越权。
