@@ -30,10 +30,29 @@
   "grounding_measurements_zero_engine_games": {
     "shipped_corpus": "actions.json at this checkout holds 13 recordings of 719 rows each",
     "requested_sell_orders_by_item": {
-      "WHEAT": 285778, "CARROT": 225722, "FERTILIZER": 196613, "STRAWBERRY": 141563,
-      "WOOL": 139908, "MILK": 111953, "EGG": 105916, "MELON": 82036, "TOMATO": 81100
+      "WHEAT": 285778,
+      "CARROT": 225722,
+      "FERTILIZER": 196613,
+      "STRAWBERRY": 141563,
+      "WOOL": 139908,
+      "MILK": 111953,
+      "EGG": 105916,
+      "MELON": 82036,
+      "TOMATO": 81100
     },
-    "purchase_side_by_item": {"BUY_SEED WHEAT": 2129, "BUY_SEED STRAWBERRY": 441, "BUY_SEED CARROT": 393, "BUY_SEED MELON": 157, "BUY_PRODUCT WHEAT": 1831, "BUY_PRODUCT FERTILIZER": 477, "BUY_ANIMAL SHEEP": 99, "BUY_ANIMAL COW": 56, "BUY_ANIMAL GOOSE": 4, "BUY_LAND": 26, "HIRE": 3557},
+    "purchase_side_by_item": {
+      "BUY_SEED WHEAT": 2129,
+      "BUY_SEED STRAWBERRY": 441,
+      "BUY_SEED CARROT": 393,
+      "BUY_SEED MELON": 157,
+      "BUY_PRODUCT WHEAT": 1831,
+      "BUY_PRODUCT FERTILIZER": 477,
+      "BUY_ANIMAL SHEEP": 99,
+      "BUY_ANIMAL COW": 56,
+      "BUY_ANIMAL GOOSE": 4,
+      "BUY_LAND": 26,
+      "HIRE": 3557
+    },
     "why_this_is_not_the_object": "those are order requests summed over every step, not fills: a recording that replays a SELL row each step requests far more than it can ship. The object is therefore committed units and coins, which only the engine's own bookkeeping gives, and that is what this card measures",
     "all_nine_products_appear": "the recording touches milk, wool and egg as well as the four crops, so the question is not vacuous: the entry does run animal lines whose field-wide season-tail band the census measured at 22.5 and 25 percent of base per day"
   },
@@ -70,13 +89,13 @@
     "per run: the daily cash identity, which must hold on every one of the 16 runs"
   ],
   "gates": {
-    "G1_exactness": "zero verdict value, must pass first: the daily identity holds on all 16 runs and the recorder's own contract tests pass on this checkout. A failure is a tooling defect; no verdict may be recorded from such a run",
+    "G1_exactness": "zero verdict value, must pass first: the daily identity holds on all 32 runs and the recorder's own contract tests pass on this checkout. A failure is a tooling defect; no verdict may be recorded from such a run",
     "G2_floor_concentration": "at least one product sells 50 percent or more of its committed units at the one-coin floor while its line is running. This alone is a description, not yet a loss",
     "G3_losing_line": "the same product's season revenue is below its attributable spend on the same runs, on both examiners. Both examiners must agree, because a price that only collapses against one pool is an opponent effect and not a mix effect"
   },
   "budgets": {
-    "engine_games": "16 (8 seeds x two examiners, mirrored seating inside each seed, serial pool of at most 4 workers sized to the free RAM read at start because this machine shares memory with other sessions)",
-    "wall_clock_expectation": "about 15 minutes",
+    "engine_games": "32 (8 seeds x two examiners x two seat orders), serial pool of at most 3 workers sized to the free RAM read at start because this machine shares memory with other sessions",
+    "wall_clock_expectation": "about 30 minutes",
     "fastsim_games": "0 - fastsim cannot answer this, it prices against its own market model",
     "disk": "per-run rows only, a few hundred kilobytes; no raw replay is written"
   },
@@ -99,5 +118,8 @@
     "a decision on this card naming what closed, what remains, and which single question the next portfolio turn should ask",
     "if a durable mechanism boundary changes, one paragraph in docs/MODELING.md rather than a new document"
   ],
-  "handoff_note": "one card, one question. After its decision this branch stops; the next card needs a fresh portfolio selection."
+  "handoff_note": "one card, one question. After its decision this branch stops; the next card needs a fresh portfolio selection.",
+  "amendments": [
+    "2026-09-24 10:47Z, written before any engine run and before any artifact exists: the registered budget line miscounted itself. Mirrored seating inside each seed means two games per seed per examiner, so the declared plan is 8 seeds x two examiners x two seat orders = 32 games, and the wall-clock expectation moves from 15 to about 30 minutes at three workers. No gate, band, threshold or judgement bar is touched, and no run had been started when this was written."
+  ]
 }
