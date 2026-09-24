@@ -1,0 +1,117 @@
+{
+  "kind": "research_card_preregistration",
+  "card_id": "CARD-POINT-UNIT-PROMOTION-RERUN-20260924",
+  "topic": "point-unit-promotion-rerun",
+  "branch": "exp/win/point-unit-promotion-rerun",
+  "lane": "market",
+  "classification_version": 1,
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "three gates: G0 has to reproduce a recorded reading on the same harness before any engine game is bought, G1 is the unchanged pinned-engine paired gate against two frozen examiners with an identity control, and only a clean G1 pass makes a package, the submission guard and the operator's slot decision reachable. Nothing in this card authorises an upload",
+  "registered_at_utc": "2026-09-24T11:35:00Z",
+  "status": "PLAN_READY",
+  "authorized_by": "operator selection at 11:2xZ 2026-09-24. Asked what the next research entry should be after the production-mix card closed, the operator chose: restate the unit in win-rate points and re-run the three mechanisms whose readings have a positive one-sided lower bound in that unit, through the 16-cluster two-examiner gate on the pinned engine. The +2,000 coins per seed cluster bar is not edited anywhere: its number stays in the code, in MODELING and in every other card, and this card reports the coin reading next to the point reading",
+  "what_the_unit_change_does_and_does_not_do": {
+    "does": "makes the acceptance question the one the leaderboard actually pays in. The conversion is the one measured on 803 own-field public episodes (base win rate 0.5866, zero-effect control reads exactly 0.0 points), so a coin delta is translated into expected win-rate points at its own spread and judged on its one-sided 95 percent lower bound",
+    "does_not": "does not lower, rename or bypass any existing gate; does not promote a fastsim reading into promotion evidence, which is exactly why G1 exists; does not make an arm uploadable, since EVAL-01 closed-loop, package audit, the submission guard and latest-two recoverability all still stand between a pass and an upload"
+  },
+  "problem_contracts": {
+    "primary": "EVAL-01 experiment and external validity, because the question is whether measured readings survive the promotion protocol",
+    "dependencies": [
+      "MARKET-01 for why these three arms are market-channel mechanisms and for the shared-pool pricing that makes a coin delta and a win-rate gain different quantities",
+      "POLICY-01 for module assembly: an arm that passes becomes a candidate module with base_policy, unique_change and fallback declared",
+      "MECH-01 and LEDGER-FEAS for the engine and accounting semantics behind the paired reading"
+    ]
+  },
+  "question": "Three mechanisms in this repository have a positive one-sided 95 percent lower bound when their already-measured readings are expressed in win-rate points, and all three were rejected by the +2,000 coins per cluster bar. When each is re-run on the pinned engine against two frozen examiners under the unchanged paired protocol, does any of them keep a positive lower bound - or did the fastsim screen and the small paired runs invent gains that the engine does not pay?",
+  "hypothesis": {
+    "statement": "At least one of the three keeps a positive one-sided lower bound in points on the engine, because the engine runs the same market phase the fastsim reproduces bit-exactly and the coin size of a mechanism is not the same quantity as its effect on the win margin.",
+    "what_would_falsify_it": "every arm's engine lower bound sits at or below zero points, or an arm cannot even reproduce its own recorded reading in its own harness. Then the point unit changes the ranking of nothing that survives contact with the engine, and the unit question closes as a reporting preference rather than a promotion route",
+    "prior_that_makes_this_worth_64_games_per_arm": "the readings being converted are paired engine or bit-exact-simulator deltas, not open-loop correlations: +324.8 coins per cluster at spread 356.4 over 32 clusters, +159.0 at 192.4 over 16, and +82.0 at 97.0 over 32, whose point conversions are 13.09, 8.97 and 6.56 with lower bounds +8.95, +4.40 and +4.40"
+  },
+  "arms_under_test": [
+    {
+      "id": "rollout_search_g3_tschinkel",
+      "recorded_reading": "+324.8 coins per cluster, cluster sd 356.4, 32 clusters, 27 positive, one-sided 95 lower +221.1 coins = 13.09 points with lower bound +8.95",
+      "source": "src/agent/experiments/results/fastsim_rollout_search_20260921/g3_tschinkel.json, kind g2_live_screen_card30, seeds 1200216-1200247, examiner tschinkel, harness tools/tape_variant_rollout.py --band confirm --out that file",
+      "screen_class": "bit-exact fast simulator over full-season schedules, declared screening and not promotion evidence"
+    },
+    {
+      "id": "rollout_search_g2_screen",
+      "recorded_reading": "+159.0 coins per cluster, cluster sd 192.4, 16 clusters = 8.97 points with lower bound +4.40",
+      "source": "src/agent/experiments/results/fastsim_rollout_search_20260921/g2_screen.json, same harness and card",
+      "screen_class": "the same fastsim screen at its earlier band, so it is the weaker of the two rollout readings"
+    },
+    {
+      "id": "advance_sell_1",
+      "recorded_reading": "+82.0 coins per cluster, sd 97.0, 32 clusters = 6.56 points with lower bound +4.40",
+      "source": "src/agent/experiments/results/market_order_index_compaction_20260921/decision.json field result.advance_sell_1, harness tools/market_order_index_screen.py with the placement-only overlay tools/market_order_index_overlay.py",
+      "screen_class": "already a pinned-engine paired reading, judged below the coin bar by CARD-MARKET-ORDER-INDEX-COMPACTION-20260921"
+    }
+  ],
+  "candidate_form": {
+    "method_family": "deterministic market-channel overlay, no learning and no online search",
+    "decision_scope": "the quantity or index placement of market orders in the shipped entry's own action, per arm as recorded",
+    "deployment_form": "the same patched entry the original card ran: a compiled overlay of the shipped main.py, so the paired difference is attributable to the overlay alone",
+    "base_policy": "the shipped entry at origin/main, main.py sha256 118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+    "unique_change": "one arm at a time, control unchanged; the arms are never combined in this card, because the census showed positive readings on the same frozen tape must be merged by taking the best single arm, not by adding points",
+    "fallback": "the shipped entry's own safe fallback path, unmodified"
+  },
+  "frozen_parent": {
+    "commit": "45060be",
+    "main_py_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+    "note": "same entry as CARD-PRODUCTION-MIX-REALIZED-PRICE-20260924, so a pass here is comparable with that card's per-line pricing"
+  },
+  "frozen_examiners": [
+    "tests/fixtures/opponents/oss-countering-big3",
+    "tests/fixtures/opponents/oss-v53-opening-signature"
+  ],
+  "examiner_rejected_up_front": "the old king and 0909 families are saturated or already beaten by these arms and would register nothing; the promotion controls named by card 32 stay as the two above",
+  "data_splits": {
+    "reproduction_band": "each arm's own recorded seeds, used only to reproduce its recorded reading, never as new evidence",
+    "engine_band": "1900156-1900171 declared here before any run: 16 seed clusters per arm per examiner, mirrored seating inside each seed as the seat-independence check and never as a second sample",
+    "walk": "tools/mission_chain_seed_walk.py 1900156 1900188 reports band_clean true over 2,303 scanned files once this file is set aside, and reports band_clean false while this file is present: the walk counts the declaring registration as a claimant, so a band declared before the run always self-collides. Checked at 11:38Z; the same walk says 1900200-1900240 is genuinely occupied by other cards.",
+    "holdout": "untouched; nothing sealed is read"
+  },
+  "metrics_primary": [
+    "per cluster paired coin delta against the same-seed control: mean, cluster sd, standard error, one-sided 95 lower bound, positive-cluster count out of 16",
+    "the same delta converted to win-rate points with its own lower bound, using the 803-episode conversion and the zero-effect control that must read exactly 0.0",
+    "identity control: the unmodified entry against itself must read 0.0 coins and 0.0 points per cluster, otherwise nothing in this card is a result",
+    "illegal actions and crashes, which must be zero, and the coin reading kept beside the point reading rather than replaced by it"
+  ],
+  "gates": {
+    "G0_reproducibility": "zero engine games. Each arm must reproduce its recorded mean, cluster sd and positive-cluster count inside its own harness on its own recorded seeds. An arm that cannot is dropped as UNREPRODUCIBLE and reported; it does not get engine games and does not get a verdict",
+    "G1_identity": "the unmodified entry against each examiner over the declared band reads 0.0 coins and 0.0 points per cluster, cluster by cluster",
+    "G2_paired_engine": "per arm and examiner, 16 clusters against the same-seed control. An arm survives only if its one-sided 95 lower bound is above zero in points on both examiners; the coin delta is reported next to it, and the +2,000 coin bar is shown as unmet or met without changing the decision rule",
+    "G3_not_in_this_card": "a surviving arm goes to EVAL-01 closed-loop promotion and then the release path as its own card. This card stops at naming the survivor"
+  },
+  "budgets": {
+    "engine_games": "up to 192: three arms times two examiners times 16 clusters with mirrored seats inside each cluster. If G0 drops arms the count drops with them",
+    "wall_clock_expectation": "about 20 to 35 minutes at two to three workers, sized from the free memory read at start; serial if free memory is under 2 GiB, because this machine shares RAM with other sessions and a paged-out pool produces fake timeouts",
+    "fastsim_games": "one reproduction run per arm on its recorded seeds, minutes",
+    "disk": "per-cluster rows and one artifact per arm; no raw replay written"
+  },
+  "stop_conditions": [
+    "G0 fails for every arm: DECIDED_NOT_REPRODUCIBLE, zero engine games bought, and the point-unit question closes on the ground that the readings themselves do not hold",
+    "G1 identity control nonzero: TOOLING, fix the harness and rerun. No verdict may be recorded from such a run",
+    "G2 with no arm positive on both examiners: DECIDED_POINT_UNIT_ADDS_NO_ENGINE_CANDIDATE, and the conclusion is that the unit change reorders nothing that survives the engine",
+    "G2 with a survivor: DECIDED_POINT_UNIT_CANDIDATE_FOUND for that arm only, written as one arm, with the next action being an operator decision on the promotion card, not a package and not an upload"
+  ],
+  "non_goals": [
+    "no edit to the +2,000 coin bar or to any other registered threshold in code or documents",
+    "no combining of arms and no additivity claim: positive readings on one frozen tape are merged by taking the best arm",
+    "no fastsim reading treated as promotion evidence, which is the whole reason G1 exists",
+    "no packaging, no submission guard run, no upload, no slot or incumbent action, and no holdout read"
+  ],
+  "deliverables": [
+    "tools/point_unit_promotion_rerun.py, or a stated reuse of the arms' own runners if they already take the paired-engine stage",
+    "src/agent/experiments/results/point_unit_promotion_rerun_20260924/{reproduction.json, gate.json, per_cluster.jsonl, decision.json}",
+    "the seed registry line for 1900156-1900171",
+    "a decision on this card naming which arms reproduced, which survived the engine, and what the unit change is worth as a promotion route",
+    "one index line in docs/RESEARCH.md and, if the durable conclusion changes, a MODELING paragraph about what a win-rate-point unit can and cannot buy"
+  ],
+  "handoff_note": "one card, one question. After its decision this branch stops, and any promotion or packaging step needs its own card and the operator's slot decision.",
+  "amendments": [
+    "2026-09-24 11:38Z, before any engine game: recorded how the band was verified clean, because the walk's self-claim behaviour reads as a collision to anyone who has not met it before."
+  ]
+}
