@@ -1,0 +1,120 @@
+{
+ "schema_version": 1,
+ "kind": "atomic_clone_corpus_and_stage_s0",
+ "card": "CARD-BC-PPO-ATOMIC-SIM-20260922",
+ "captured_at": "2026-09-22T01:16:15Z",
+ "source": "python tools/atomic_clone_data.py --band 1750000 1750007 --max-episodes 8",
+ "seeds": [
+  1750000,
+  1750001,
+  1750002,
+  1750003,
+  1750004,
+  1750005,
+  1750006,
+  1750007
+ ],
+ "shapes": {
+  "global_width": 61,
+  "slot_width": 8,
+  "trunk": 10,
+  "order_slots": 10,
+  "parameters": 3824,
+  "cap": 4096,
+  "fits_parameter_cap": true,
+  "estimated_multiply_adds_per_turn": 8570,
+  "latency_limit_seconds": 0.001,
+  "episode_limit_seconds": 6.0
+ },
+ "coverage": {
+  "decision_rows": 5744,
+  "rows_with_problems": 0,
+  "episodes_recorded": 8,
+  "rows_per_episode": [
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718
+  ],
+  "feature_widths": [
+   61
+  ],
+  "worker_slots_seen": [
+   1,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "units_issued_per_turn": {
+   "1": 240,
+   "4": 192,
+   "5": 544,
+   "6": 369,
+   "7": 16,
+   "8": 354,
+   "9": 371,
+   "10": 622,
+   "11": 1460,
+   "12": 1510,
+   "13": 66
+  },
+  "orders_issued_per_turn": {
+   "0": 2407,
+   "1": 1790,
+   "2": 760,
+   "3": 258,
+   "4": 101,
+   "5": 66,
+   "6": 59,
+   "7": 40,
+   "8": 56,
+   "9": 90,
+   "10": 117
+  },
+  "unit_overflow_rows": 0,
+  "order_overflow_rows": 0,
+  "terminal_rows": 8
+ },
+ "teacher_final_cash": {
+  "seeds": 8,
+  "min": 51678.0,
+  "median": 82515.0,
+  "mean": 83174.625,
+  "max": 102487.0
+ },
+ "latency_seconds": {
+  "shipped_path": {
+   "samples": 5744,
+   "mean": 0.0003898165911618446,
+   "p50": 0.0003608999977586791,
+   "p95": 0.0003971999976783991,
+   "p99": 0.0005466999864438549,
+   "max": 0.13650999999663327
+  },
+  "ungated_path": {
+   "samples": 5744,
+   "mean": 0.00038149127784001653,
+   "p50": 0.00040639999497216195,
+   "p99": 0.0006009000062476844,
+   "max": 0.0027139000012539327
+  }
+ },
+ "episode_inference_seconds_estimate": 0.2798883124542044,
+ "limits": {
+  "p99": 0.001,
+  "episode": 6.0
+ },
+ "failures": [],
+ "verdict": "PASS"
+}

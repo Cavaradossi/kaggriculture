@@ -1,0 +1,80 @@
+{
+ "card_id": "CARD-CLONE-PLAN-IDENTITY-20260922",
+ "title": "Is the shipped chassis reproducible from the state it publishes? Plan identity and step position decide whether atomic cloning has an upper bound at all",
+ "registered_at": "2026-09-22T02:15:00+00:00",
+ "branch": "exp/win/clone-plan-identity",
+ "lane_scope": "learning",
+ "class": "FOUNDATION",
+ "submission_capable": false,
+ "distance_to_upload": "This card produces no candidate. It measures how much of the shipped entry point's per-turn atomic action is recoverable at all, which is the precondition for any cloned initialisation and therefore for the BC-then-refine route. A pass hands the next decision to a refinement card, which would still be four gates from an upload.",
+ "problem_map_contract": "LEARN-01 supplies the imitation task contract: teacher, per-turn state, action vocabulary, and the agreement metric that authorises a learner to run. TAPE-01 supplies the object being imitated: the 13 complete action tapes and the plan-selection rule that chooses between them. EVAL-01 is not reached by this card.",
+ "why_this_is_next": "CARD-BC-PPO-ATOMIC-SIM-20260922 decided DECIDED_CLONE_CANNOT_REPRODUCE_TEACHER: a history-free atomic student cloned the market order verb at 0.892 against a 0.42 majority floor but the per-worker verb at 0.299 against a 0.165 floor, and a capacity control past the parameter cap moved the worker verb only from 0.269 to 0.316. Reading the entry point closes the loop on why: it is not a planner, it is a tape player. main.py selects one of 13 complete action tapes by the ordered first two shops it has seen, then repairs it locally. Its per-worker verb is therefore mostly a function of which tape is playing and which step of it we are on, and the encoder registered by the previous card publishes neither: it carries shop counts with the order thrown away, and one scalar step/719 with no positional structure. Before spending a training run on another guess, measure what the published state can bound.",
+ "question": "What fraction of the shipped entry point's per-turn per-worker verb is determined by (tape identity, step within the episode, worker slot), and does adding the local tile under that worker raise the recoverable fraction to the level where a cloned initialisation could exist?",
+ "hypothesis": "The tape identity and step position carry most of the decision: a table keyed on them, fitted on one seed band, should predict the teacher's per-worker verb well above the 0.165 majority-class floor on an unseen band. If it does not, no encoder built from the published observation can clone the chassis at atomic granularity, and the BC-then-refine route has no admissible initialisation for a reason that is about the object, not about network size or label availability.",
+ "rl_declaration": {
+  "agent": "No policy is trained here. The object studied is the shipped entry point's per-turn decision, and the learner in stage P0 is a conditional-frequency table with a majority fallback: the smallest predictor that can express tape identity and step position.",
+  "environment": "kaggle_environments 1.32.7 pinned, 720 steps, the live tschinkel examiner on the rival seat, fresh seed bands recorded by tools/atomic_clone_data.py. No simulator is used by this card.",
+  "observation_state": "Two predictor scopes, both read only from what the agent is handed at its own turn. Scope one: the ordered first two shops observed so far, which is what main.py keys its plan choice on, plus the step index and the worker slot. Scope two adds the tile kind under the worker, whether that tile is watered, its growth stage, and what the worker is carrying. Nothing else from the observation is allowed into scope one or two, so a high score is a statement about those fields only.",
+  "action": "The teacher's per-worker unit verb, the 18-way categorical of tools/atomic_policy.py. Market orders are excluded because the previous card already cloned them at 0.892.",
+  "reward": "None. This card has no objective to optimise; it measures predictability, so there is no reward, return or discount factor to declare. Reward design belongs to a refinement card that may only be written if this one passes.",
+  "return_and_discount_factor": "Not applicable, declared explicitly rather than left silent.",
+  "policy_value_model": "A per-(key, verb) count table normalised to a distribution, with the per-slot majority verb as fallback when a key is unseen. No value function.",
+  "transition_termination": "Episode transitions are the engine's own; termination is step 719. Recording stops at the engine's own end and every recorded episode is 718 decidable steps.",
+  "exploration_exploration": "None. The teacher's actions are recorded, never sampled.",
+  "learning_algorithm": "Conditional frequency counting with add-one smoothing, fitted on the training band only and scored on the validation band. A 3,824-parameter clone run is reported for continuity only if the gate passes.",
+  "hyperparameters": "Smoothing 1.0, no binning of the step index other than the two candidate keys declared below, bands registered before recording, seed 20260922 for anything stochastic. No tuning loop: the two keyings are fixed at registration.",
+  "evaluation_and_deployment_constraints": "Top-1 agreement on validation-band steps, per worker slot and overall, against the 0.165 majority floor. Parameters are irrelevant here because a table is not shipped; the reason this card must not be skipped is that a table is also the cheapest possible deployment, so an agreement number from it is a real ceiling for any small network reading the same fields."
+ },
+ "data": {
+  "recording": "Engine episodes of the shipped entry point versus the live tschinkel examiner, dumped by tools/atomic_clone_data.py with the tape-identity fields added to the feature builder.",
+  "bands": {
+   "stage_p0_walk": "1760000-1760007, 8 episodes, walked before recording and inside the training band",
+   "fitting": "1760000-1760095, 96 episodes",
+   "scoring": "1760096-1760111, 16 episodes",
+   "sealed_and_not_read": "1760112-1760127, 16 episodes, reserved for a later refinement card"
+  },
+  "corpus_handling": "Per-seed jsonl corpora stay untracked; only coverage and agreement aggregates are committed."
+ },
+ "gates": {
+  "P0_recording_and_identity_fields": "The widened feature builder runs on 100 percent of steps of the 8 walked episodes with no missing key, the tape identity it derives matches the plan index main.py would have chosen for the same ordered shop pair on every recorded step, and the pure-Python forward still fits the registered 4,096-parameter cap at trunk 10. Any failure is DECIDED_ENCODER_CANNOT_SEE_THE_TAPE_CHOICE and stops the card.",
+  "P1_admissibility": "On the 16 scoring episodes, top-1 agreement for the per-worker verb from tape identity plus step plus slot alone is at least 0.35. Below that the tape itself is not recoverable from the published state and no encoder over that state can clone the chassis, which is DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE with the card closed and no clone run written. 0.35 is chosen as more than double the 0.165 majority floor: it asks only that the script carry real signal, not that it be sufficient.",
+  "P2_sufficiency_for_a_clone_initialisation": "Reported for three readings, and the third one is the gate. Reading one is the table over tape identity plus step plus slot. Reading two adds the tile under the worker, its water and growth state, and what the worker carries. Reading three is not a table but the trained student over the widened encoder, because that is the object the route would actually ship: identity one-hot, positional phase, the same slot fields, and the rest of the published global block. Reading three must reach at least 0.70 on the per-worker verb against the registered 0.85 clone line, since a number below it means the widened state still cannot reach the gate the refinement route needs. Below 0.70 the card decides DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE.",
+  "P3_reported_not_gating": "The agreement of the teacher's emitted verb against the raw tape row it was playing, per plan and per day: the direct read of how much the local repairs overwrite the script. It explains a P1 or P2 number and is reported whatever they say."
+ },
+ "decision_labels": [
+  "DECIDED_TAPE_IDENTITY_AND_POSITION_RECOVER_CHASSIS",
+  "DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE",
+  "DECIDED_ENCODER_CANNOT_SEE_THE_TAPE_CHOICE"
+ ],
+ "note_on_the_order_of_these_numbers": "P1 is low on purpose. The route is killed only by evidence that the script cannot be read at all, not by evidence that more than the script is needed; that asymmetry is the point of measuring before training. Both lines were set before any episode was recorded on these bands.",
+ "compute_budget": "112 engine episodes of recording at about 6 s each, chunked with the registered resume flags; the table fit and scoring are arithmetic over the recorded corpus and take seconds. No training run, no simulator, no paired engine gate.",
+ "stop_conditions": "P0 is a correctness gate and a shape gate, not a performance gate; P1 is the whole result of the card. No threshold is lowered after seeing a number. A pass does not authorise a refinement card by itself: the portfolio decision to spend a clone run and a simulator budget on it belongs to the operator, and this card is a FOUNDATION and must stop and report either way.",
+ "deliverables": [
+  "src/agent/experiments/prereg/clone_plan_identity_20260922.json, this file, before any recording or outcome-bearing run",
+  "tools/atomic_policy.py: the tape-identity and positional fields added to the global feature block, and the ordered shop pair exposed for the table key",
+  "tools/atomic_clone_data.py: the identity fields recorded per row so the table can be fitted without replaying episodes",
+  "tools/tape_identity_ceiling.py: the two-scope table, its agreement report and the tape-versus-emitted cross-check",
+  "src/agent/experiments/results/clone_plan_identity_20260922/: coverage, agreement by scope and by slot, decision.json",
+  "tests/t0_contract/test_tape_identity.py: that the derived plan index equals the plan main.py would pick for the same ordered shop pair"
+ ],
+ "status": "DECIDED",
+ "decision": "DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE, which is the registered label for reading three below 0.70; this card's own P1 shows the label's wording is wrong, because the tape is representable from the published state at 0.9997 and what fails is compressing it into the registered encoder",
+ "decision_ref": "src/agent/experiments/results/clone_plan_identity_20260922/identity_ceiling.json",
+ "amendments": [
+  {
+   "id": "A1",
+   "captured_at": "2026-09-22T03:02:47Z",
+   "defect_in_this_registration": "compute_budget stated 'No training run, no simulator, no paired engine gate' while gate P2's reading three is by definition a trained student. Both sentences were written in one commit and cannot both be honoured.",
+   "resolution": "The more specific clause won: P2 names reading three and fixes its 0.70 line before any number existed, so running the student cannot fit a threshold to a result. The cost was measured and not assumed: torch 2.14.0+cu126 on cuda, 120 epochs at batch 1024 over 68,928 fitting rows, 27 s wall clock, recorded in s1_clone.json and log_s1_clone.txt. No simulator and no paired engine gate was run, so the rest of the budget line stands.",
+   "diagnostics_added_after_the_gates_were_decided": "Two reported readings were added once P1 and P2 had their verdicts, and neither opens, closes or moves a gate: agreement as the step integer is quantised, and the exported weights re-scored row by row through the shipped pure-Python forward. Both are labelled in identity_ceiling.json."
+  },
+  {
+   "id": "A2",
+   "captured_at": "2026-09-22T04:27:56Z",
+   "what_changed_after_the_decision": "A six-arm probe (tools/atomic_clone_craft_probe.py, craft_probe.json and craft_probe_fix_arms.json) shows the reading-three number 0.3054 was measured on an architecture with two uncorrected defects: worker-slot features are added to the trunk with no non-linearity, and the step reaches the network only as four smooth phase numbers. A synthetic control that is a pure threshold on the worker-slot index scored 0.754 on the registered architecture and 0.901 once the slot features are mixed non-linearly, and the real labels rose to 0.7436 with a step one-hot plus mixing at trunk 64 (74,844 parameters).",
+   "what_does_not_change": "The registered gate is a shippable 4,096-parameter student at 0.70, and every arm above the line sits at 13k-75k parameters with a step one-hot that alone costs 7,190 parameters, so the decision label stands. What is withdrawn is the extra sentence that the student 'cannot represent it, so this is not a training failure'.",
+   "probe_defect_recorded": "The probe's first draft used 'memorise 512 real rows' as its plumbing self-test. That is not a valid discriminator: 512 teacher rows are up to 718 steps times 13 slots through one 10-unit trunk, so a low score cannot separate a broken path from an unrepresentable function. The corrected rule uses a synthetic label the architecture can express; the wrong draft is kept in the script docstring rather than replaced silently.",
+   "budget_within_answer": "Answered at 06:12Z by two further probe files: a 2x2 of slot mixing and 86-cell step binning at trunk 8 inside the 4,096 cap scored 0.3162-0.3320 on the scoring band, and the synthetic plumbing control on that budget architecture reached only 0.7217. The order heads cost 2,250 of the 3,476 parameters, leaving about 1.2k for the worker side, so the registered gate still fails - now with a reason: one 4,096-parameter budget cannot hold both an addressable design network and two decision layers. Files: craft_probe_budget_a.json, craft_probe_budget_b.json."
+  }
+ ]
+}

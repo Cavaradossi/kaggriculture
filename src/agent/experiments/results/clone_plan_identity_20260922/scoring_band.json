@@ -1,0 +1,149 @@
+{
+ "schema_version": 1,
+ "kind": "atomic_clone_corpus_and_stage_s0",
+ "card": "CARD-CLONE-PLAN-IDENTITY-20260922",
+ "captured_at": "2026-09-22T02:46:44Z",
+ "source": "python tools/atomic_clone_data.py --band 1760096 1760111 --max-episodes 16 --offset 0 --max-seconds 420 --label scoring_band",
+ "seeds": [
+  1760096,
+  1760097,
+  1760098,
+  1760099,
+  1760100,
+  1760101,
+  1760102,
+  1760103,
+  1760104,
+  1760105,
+  1760106,
+  1760107,
+  1760108,
+  1760109,
+  1760110,
+  1760111
+ ],
+ "shapes": {
+  "global_width": 79,
+  "slot_width": 17,
+  "trunk": 10,
+  "order_slots": 10,
+  "parameters": 4094,
+  "cap": 4096,
+  "fits_parameter_cap": true,
+  "estimated_multiply_adds_per_turn": 9920,
+  "latency_limit_seconds": 0.001,
+  "episode_limit_seconds": 6.0
+ },
+ "coverage": {
+  "decision_rows": 11488,
+  "rows_with_problems": 0,
+  "episodes_recorded": 16,
+  "rows_per_episode": [
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718
+  ],
+  "feature_widths": [
+   79
+  ],
+  "worker_slots_seen": [
+   1,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "units_issued_per_turn": {
+   "1": 480,
+   "4": 384,
+   "5": 1088,
+   "6": 738,
+   "7": 31,
+   "8": 664,
+   "9": 746,
+   "10": 1240,
+   "11": 2789,
+   "12": 3152,
+   "13": 176
+  },
+  "orders_issued_per_turn": {
+   "0": 4850,
+   "1": 3614,
+   "2": 1474,
+   "3": 505,
+   "4": 192,
+   "5": 131,
+   "6": 118,
+   "7": 78,
+   "8": 111,
+   "9": 179,
+   "10": 236
+  },
+  "unit_overflow_rows": 0,
+  "order_overflow_rows": 0,
+  "plans_seen": [
+   0,
+   2,
+   5,
+   6,
+   9
+  ],
+  "pre_route_rows": 2288,
+  "tape_vs_emitted": {
+   "slot_positions": 107318,
+   "matching_tape_verb": 107259,
+   "agreement": 0.9995
+  },
+  "terminal_rows": 16
+ },
+ "teacher_final_cash": {
+  "seeds": 16,
+  "min": 43853.0,
+  "median": 94293.0,
+  "mean": 90408.4375,
+  "max": 146700.0
+ },
+ "latency_seconds": {
+  "shipped_path": {
+   "samples": 11488,
+   "mean": 0.0004621810149541372,
+   "p50": 0.00043149999692104757,
+   "p95": 0.0004888999974355102,
+   "p99": 0.0006895999977132306,
+   "max": 0.21736200001032557
+  },
+  "ungated_path": {
+   "samples": 11488,
+   "mean": 0.0004594770978004929,
+   "p50": 0.0004867999959969893,
+   "p99": 0.000723899996955879,
+   "max": 0.0019893999997293577
+  }
+ },
+ "episode_inference_seconds_estimate": 0.3318459687370705,
+ "limits": {
+  "p99": 0.001,
+  "episode": 6.0
+ },
+ "failures": [],
+ "verdict": "PASS"
+}

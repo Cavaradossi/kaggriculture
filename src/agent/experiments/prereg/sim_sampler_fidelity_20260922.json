@@ -1,0 +1,48 @@
+{
+ "card_id": "CARD-SIM-SAMPLER-FIDELITY-AUDIT-20260922",
+ "class": "FOUNDATION",
+ "submission_capable": false,
+ "distance_to_upload": "none: this card produces no policy and no margin claim. It decides whether the route-5 training card may be registered at all, because the only sampler fast enough for a large atomic action space is the vendored C++ port, and a port validated only on our own smooth recorded tapes has never been shown to agree with the engine on action streams it was not tuned on",
+ "registered_at": "2026-09-22T00:30:00+00:00",
+ "branch": "exp/win/sim-sampler-fidelity",
+ "lane_scope": "learning",
+ "problem_map_contract": "MECH-01 (executable semantics) for the fidelity claim; LEARN-01 for what a sampler must provide; EVAL-01 stays the only promotion gate and is not touched here",
+ "question": "Does the validated fast simulator agree with the pinned Python engine step for step when both seats are driven by a seeded uniform-random policy over the whole action grammar, and is generating experience with a policy inside the loop fast enough that a route-5 training card could fit in a stated compute budget?",
+ "why_this_is_the_next_rl_step": "Route 1 is already priced: the cross-continuation oracle over the 13 shipped plans (CARD-CONTINUATION-SELECTOR-CEILING-20260920) measured hindsight selection at mean +6,393 with a one-sided 95% lower bound of +712 against a +2,000 funding line, so any learned selector on that macro space is bounded below the line before training. Routes 2, 3 and 4 (cards 24-28) failed on label availability and teacher reachability, not on trainer quality. The objective's own prerequisite for route 5 is a throughput, action-space, reward and deployment audit, and that audit is what this card is.",
+ "agent": "no learned agent. Two seeded uniform-random drivers, one in Python against the pinned engine and one compiled into the C++ port, plus a measured batched-inference cost model for a network that would drive the loop",
+ "environment": {
+  "python_side": "kaggle_environments==1.32.7 as pinned by src/agent/params/caps.json, make('kaggriculture') with the recorded-configuration path used by tools/fastsim_record_refs.py",
+  "cpp_side": "tools/fastsim/sim.hpp, the community port with our hinge-pricing patch, previously validated 18/18 step-for-step against the same pin and reported ECHO 0 on 32 train plus 32 validation reference traces",
+  "seed_band": "fresh band requested from tools/mission_chain_seed_walk.py before any run; band recorded in the results manifest"
+ },
+ "random_policy_definition": "per turn, per seat: one unit action per living worker slot; each unit op drawn uniformly from the port's 16 unit ops (PASS, four moves, PICKUP, DROP, PLACE, PLANT, WATER, HARVEST, FERTILIZE, DIG, BUILD_COOP, BUILD_PASTURE, FEED, COLLECT_FERTILIZER, CARE), with its argument drawn uniformly from that op's domain (crop id, animal id, item id) and a count in 1..3 where the op takes one; market orders: count drawn uniformly 0..3, each from the six market ops (HIRE, BUY_LAND, BUY_SEED, BUY_PRODUCT, BUY_ANIMAL, SELL) with a uniform item in the op's domain and quantity 1..5. No legality mask is applied on either side: both engines must reject what they reject, because the rejection pattern is part of what a sampler has to reproduce. Deterministic given the seed, with PYTHONHASHSEED=0.",
+ "state_action_reward_for_the_route_this_unblocks": {
+  "state": "public observation only: day, hour, cash, per-product shed units, positions of farmer and hands, tile kinds under foot and in the four neighbours, livestock and building counts, unlocked shop list, per-product market price and inventory, and remaining steps. The feature builder is the same one a deployed network must use, so the audit reports it as reachable or not rather than assuming",
+  "action": "per living worker: one unit verb plus its argument; per seat: up to ten market orders. This is the full atomic grammar, which is what route 5 means",
+  "reward": "engine reward, which is terminal money; no shaping. The paired game margin against the current promotion control remains the deciding quantity at the later gate, not here",
+  "return_discount": "gamma = 1.0 over the finite 719-step episode, terminal reward only, matching the engine's own accounting"
+ },
+ "compute_budget_for_the_route_being_gated": "a route-5 training card would need at least 20,000,000 agent-steps of on-policy experience inside 6 core-hours: 20,000,000 / 720 = about 27,800 episodes, so a sampler must sustain at least 1.3 games per core-second, and that is the throughput line this audit measures. The same arithmetic is reported for a batched network in the loop, since a per-step Python call would be the real ceiling, not the C++ step cost",
+ "gates": {
+  "A1_grammar": "the engine's action verbs (BUILD_COOP, BUILD_PASTURE, BUY_ANIMAL, BUY_LAND, BUY_PRODUCT, BUY_SEED, CARE, COLLECT_FERTILIZER, DIG, DROP, EAST, FEED, FERTILIZE, HARVEST, HIRE, NORTH, PASS, PICKUP, PLACE, PLANT, SELL, SOUTH, WATER, WEST) must each be both implemented by the port and exercised at least 200 times in the random corpus. A verb missing from either side fails the gate and the card is DECIDED_NOT_A_FULL_GRAMMAR_SAMPLER",
+  "A2_fidelity": "32 random two-seat episodes, 719 steps each: the port's per-step money for both seats and its market inventory vector must match the pinned engine exactly on every step, that is 0 divergent steps out of about 23,000. Any divergence stops the card; the report names the first divergent step, the seat, the product and the verbs issued at that step",
+  "A3_throughput": "in-sim random-policy rollout must sustain at least 1.3 games per core-second, reported next to the known tape-replay rate of about 1,600 games per core-second so the cost of generating actions rather than replaying them is visible. The batched-network-in-the-loop figure is a measured Python-side cost per state (encode plus one forward of a candidate 2-layer multilayer perceptron at the size a deployable policy would use) multiplied by the step count, and is reported as a budget arithmetic result, not as a claim about a trained policy",
+  "A4_reward_alignment": "terminal money must be identical to the engine's on the same corpus, stated separately from A2 even though A2 implies it, because it is the quantity a training loop optimises"
+ },
+ "reported_without_gating": "the terminal-cash distribution under uniform-random play, both seats random. If random play always ends near the starting 3,000, then an exploration distribution built this way is far from any playable state and the follow-on card must bootstrap from the shipped tapes instead of from scratch; this is a fact the route-5 design depends on, so it is recorded whether or not it is pretty",
+ "splits": "train band for the corpus, one disjoint validation band for a 8-episode confirmation set. 不读封存 holdout 带",
+ "budget": "40 pinned-engine episodes at 8 to 25 seconds each, run 4 workers at a time in one process pool, results written per episode so the run is resumable; the C++ side runs in seconds. Wall clock under 25 minutes, one command per stage so nothing exceeds the 10-minute limit",
+ "stop_conditions": "A1 or A2 failing stops route 5 for this substrate and the card reports where the port diverges, which is itself a usable result because every later fastsim screening number depends on that agreement. A3 failing does not close the mechanism, only the budget, and is reported as such",
+ "deliverables": [
+  "src/agent/experiments/prereg/sim_sampler_fidelity_20260922.json (this file, written before any run)",
+  "tools/fastsim/policy_bench.cpp, an in-sim seeded random driver over the full grammar",
+  "tools/sim_sampler_audit.py, driver for the 40-episode corpus, the step comparison, the throughput bench and the budget arithmetic",
+  "src/agent/experiments/results/sim_sampler_fidelity_20260922/{audit.json, decision.json, per_episode/}",
+  "tests/t0_contract/test_sim_sampler_audit.py, pinning the verb map against the engine's own list, the seeded driver's determinism, and the trace round-trip",
+  "docs: MODELING gains the sampler-validity boundary, RESEARCH gains the dated record and the route-5 registration decision"
+ ],
+ "status": "DECIDED",
+ "decision": "DECIDED_PORT_USABLE_AS_RL_SAMPLER",
+ "decision_ref": "src/agent/experiments/results/sim_sampler_fidelity_20260922/decision.json",
+ "decision_note": "40 fresh-seed episodes driven by the uniform-random grammar policy: the port reproduced both seats' money and the market inventory vector on all 28,760 acting steps with zero divergences, every one of the 24 verbs was issued at least 3,893 times on the engine side and 232,413 times in-sim, and a policy inside the loop sustained 684 games per core-second against the 1.3 line. A torch policy living outside the loop still affords 90 games per core-second per step and 505 batched, so no compiled-in network is needed. One constraint came back with the capability: uniform-random play ends at 0 coins in 80 of 80 seats, so from-scratch exploration carries no gradient and any training card on this substrate must start from behaviour cloning on the shipped tapes."
+}

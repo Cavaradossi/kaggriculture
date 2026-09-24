@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "experiment_decision",
+  "card_id": "CARD-STAGE-P-SALE-RACE",
+  "decided_at": "2026-09-16T08:35:08.0552739+08:00",
+  "status": "DECIDED_ACCEPT_FOUNDATION",
+  "stop": "STOP_AND_REPORT",
+  "class": "FOUNDATION",
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "production_changed": false,
+  "uploaded": false,
+  "summary": "Stage P mechanism reproduction succeeded as a pipeline POC: a source-locked V43 parent was generated, a clear state-function sale-race wrapper compiled, and the candidate ran DONE/DONE with late action changes in every preregistered train and confirmation game. The result does not authorize upload or production changes.",
+  "evidence": {
+    "prereg": "src/agent/experiments/prereg/stage_p_sale_race.json",
+    "tool": "tools/stage_p_sale_race.py",
+    "contract_test": "tests/t0_contract/test_stage_p_sale_race.py",
+    "manifest": "src/agent/experiments/results/stage_p_sale_race/manifest.json",
+    "train_probe": "src/agent/experiments/results/stage_p_sale_race/train_probe.json",
+    "confirmation": "src/agent/experiments/results/stage_p_sale_race/confirmation.json"
+  },
+  "source_lock": {
+    "parent": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v43-recovering-lost-harvests/capture-o62mymwp/main.py",
+    "parent_sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
+    "generated_candidate_sha256": "528f41f3ba990a7159a8c6da9772ccc3ae15c877b91aa8d3d01dd13495f1ab74",
+    "generated_control_sha256": "3abe0ca715ba18647c138d0c28f59f34371e1ea28d4378e290ab33760d2c12dc"
+  },
+  "train_probe": {
+    "seeds": [
+      5404,
+      5405,
+      5406,
+      5407
+    ],
+    "games": 8,
+    "candidate_wins": 4,
+    "candidate_draws": 0,
+    "candidate_losses": 4,
+    "changed_games": 8,
+    "late_changed_games": 8,
+    "sale_race_escalations": 2,
+    "crashes": 0
+  },
+  "confirmation": {
+    "seeds": [
+      5408,
+      5409,
+      5410,
+      5411,
+      5412,
+      5413,
+      5414,
+      5415
+    ],
+    "games": 16,
+    "candidate_wins": 14,
+    "candidate_draws": 0,
+    "candidate_losses": 2,
+    "changed_games": 16,
+    "late_changed_games": 16,
+    "sale_race_escalations": 0,
+    "crashes": 0
+  },
+  "aggregate": {
+    "games": 24,
+    "candidate_wins": 18,
+    "candidate_draws": 0,
+    "candidate_losses": 6,
+    "changed_games": 24,
+    "late_changed_games": 24,
+    "sale_race_escalations": 2,
+    "crashes": 0
+  },
+  "supported_conclusions": [
+    "The offline-to-online Stage P loop is feasible for this mechanism class: read a public mechanism, rewrite it as a small state-function wrapper, compile it onto a source-locked parent, and observe deterministic late action changes in the real engine.",
+    "The stable reproduced behavior is clone-like reserve-horizon injection. The confirmation split did not observe lost-race escalation, so this card does not prove the full V44 same-turn-sale-race explanation.",
+    "This result is a high-prior candidate for a later production-capable card, but only after choosing a current parent, an out-of-family panel, runtime budget, and a no-op protection set."
+  ],
+  "unsupported_conclusions": [
+    "Do not claim that this wrapper explains all of V44's package-level improvement.",
+    "Do not claim that the candidate is stronger than V43, V44, V42, or any online submission from this Stage P card.",
+    "Do not upload or package this generated candidate from the current card."
+  ],
+  "next_question": "Can the same reserve-horizon state function be rebuilt as a production-capable, no-op protected head on a current strong parent and pass an out-of-family closed-loop panel?"
+}

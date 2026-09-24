@@ -1,0 +1,32 @@
+{
+  "card_id": "CARD-TILE-DISPATCH-VALUE-20260922",
+  "decision": "DECIDED_NEGATIVE_FOR_THE_DISPATCH_LAYER_TAIL_IS_WORLD_DIVERGENCE",
+  "decided_at": "2026-09-22T11:58:00Z",
+  "supersedes": "an earlier decision on this card read DECIDED_NEGATIVE_AT_GATE0_ON_BOTH_BASES on the claim that no step's ex-post best exceeded +2,000. That claim was produced by a bug in this card's own statistic and is retracted; see statistics_correction.json in this directory.",
+  "question": "With the backbone's schedule and market orders fixed, does choosing a different in-field job for one hand at one step buy money worth training for?",
+  "answer": "No, and for a sharper reason than first written. The typical per-step room is tens of coins, the steps that look rich are rich in both directions at once, and the money in the tail is not produced - it is other products' prices moving after the edit perturbed the market. Single-step terminal cash cannot price this layer.",
+  "measured_on_the_corrected_statistic": {
+    "seeds": [1400121, 1400122, 1400123, 1400124],
+    "sampling": "one step every 6 turns of every day, in-place field verbs only, up to 6 alternatives per hand slot",
+    "weak_base_our_entry": {"arms": 21270, "steps": 424, "peeking_median": 42.0, "peeking_p90": 2136.0, "peeking_p95": 15458.0, "peeking_max": 34305.0, "peeking_share_above_2000": 0.104, "rule_median": -384.0, "rule_p01": -30458.0, "rule_p99": 9931.0, "rule_share_below_minus_2000": 0.224, "rule_net_if_applied_everywhere": -803483.0},
+    "strong_base_oss_pipe18": {"arms": 21561, "steps": 428, "peeking_median": 25.5, "peeking_p90": 2823.0, "peeking_p95": 7685.0, "peeking_max": 44974.0, "peeking_share_above_2000": 0.121, "rule_median": -251.0, "rule_p01": -31294.0, "rule_p99": 12335.0, "rule_share_below_minus_2000": 0.18, "rule_net_if_applied_everywhere": -633829.0},
+    "events_after_grouping_repeated_offers": {"weak": {"events": 308, "median": 76.0, "events_above_2000": 39}, "strong": {"events": 273, "median": 106.0, "events_above_2000": 48}}
+  },
+  "why_this_is_not_a_pass": {
+    "the_distribution_is_two_sided": "a swap chosen without any peeking costs more than 2,000 on 22.4% of sampled steps and gains more than 2,000 on 1.4%, and applying that rule at every sampled step loses between 158,000 and 200,000 coins a season. An upper bound built by keeping only the winners of a symmetric coin is not room.",
+    "the_tail_produces_less": "all eight largest arms across both bases are the same verb, WATER on item 0, and each ends with fewer units produced and sold than the backbone it replaced (-7 to -71 units). The cash arrives as realised prices on products whose sold counts did not change, e.g. strawberry 66.0 to 227.1 and milk 223.9 to 260.2 on one seed.",
+    "the_same_edit_rescues_two_different_policies": "seed 1400122 finishes near 133,000 on both backbones and the identical edit at the identical step 13 lifts it +34,305 on ours and +44,974 on pipe18. That is a property of the world, not of the policy being measured.",
+    "engine_verified": "8 of 8 of those largest arms reproduce coin-exact on the pinned engine (tools/dispatch_tail_check.py), so the port is not the explanation. The measurement is real and it is measuring the trajectory the edit created, not the choice."
+  },
+  "what_this_card_establishes": "The dispatch layer is closed as a training target on the evidence available from single-step edits: it has no asymmetric room, and terminal cash is structurally unable to detect the room it might have. What is now measurable and unpriced is a different quantity: our own supply moving the shared price curve, which belongs to the market lane and would need an edit class that holds the world fixed.",
+  "stop_conditions_triggered": ["the non-peeking arm is negative on the median step and by roughly -200,000 a season when applied everywhere, on both bases", "no arm class showed an asymmetric ceiling once the two-sided swing was measured"],
+  "preregistration_deviations_recorded": {
+    "step_sampling": "preregistered five day windows (days 1, 8, 14, 21, 26); executed a 6-turn grid across every day. The executed grid is denser, so it had more chances to find the rich steps and found them.",
+    "bias_controls": "preregistration required no-op and illegal-rejection counts and shop_world_changed per cluster. Neither was implemented in the first run, which is part of why the divergence reading was missed. Replaced by the explicit engine attribution in tail_gate0_*.json, which is the stronger test of the same worry.",
+    "deliverable": "the promised t0 contract test for the census was skipped in the first commit and is present now; the missing test is the direct cause of the survived defect.",
+    "identity_arm": "implemented as preregistered: a season whose port cash differs from the engine's is refused, and the unedited season reproduced exactly (140,911 and 3,611 at seed 1400120)."
+  },
+  "consequence_for_the_portfolio": "Two consequences. First, the planning lane may not reopen the dispatch question with a bigger model: the instrument, not the model, is the limit. Second, a supply-withholding question is now costed and unpriced - one withheld wheat harvest was worth up to +18,311 on our tape through price effects alone - but the previous sell-side measurements bound it from the other direction, so it needs a design that holds the market trajectory fixed before it can be priced at all. Choosing it is an operator decision, not this branch's.",
+  "artifacts": ["tools/dispatch_upper_bound_census.py", "tools/dispatch_arm_parity_check.py", "tools/dispatch_tail_check.py", "tests/t0_contract/test_dispatch_upper_bound_census.py", "src/agent/experiments/results/tile_dispatch_value_20260922/gate0_weak_v2.json", "gate0_strong_v2.json", "statistics_correction.json", "tail_gate0_weak_v2.json", "tail_gate0_strong_v2.json", "parity/parity.json"],
+  "not_done": ["no model was trained, so LEARN-01 and DISTILL-01 stay untouched by this card", "no upload, no tag, no merge, no push", "seeds 1400125-1400159 were never opened; 1400120 was played only for the parity control and 1400121-1400124 twice, the second time on identical bytes"]
+}

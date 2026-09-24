@@ -1,0 +1,507 @@
+{
+ "schema_version": 1,
+ "kind": "sim_sampler_fidelity_audit",
+ "card": "CARD-SIM-SAMPLER-FIDELITY-AUDIT-20260922",
+ "captured_at": "2026-09-22T00:39:49Z",
+ "source": "python tools/sim_sampler_audit.py --band 1740000 1740039 --games 2000",
+ "corpus": {
+  "episodes": 40,
+  "failed": [],
+  "seeds": [
+   1740000,
+   1740001,
+   1740002,
+   1740003,
+   1740004,
+   1740005,
+   1740006,
+   1740007,
+   1740008,
+   1740009,
+   1740010,
+   1740011,
+   1740012,
+   1740013,
+   1740014,
+   1740015,
+   1740016,
+   1740017,
+   1740018,
+   1740019,
+   1740020,
+   1740021,
+   1740022,
+   1740023,
+   1740024,
+   1740025,
+   1740026,
+   1740027,
+   1740028,
+   1740029,
+   1740030,
+   1740031,
+   1740032,
+   1740033,
+   1740034,
+   1740035,
+   1740036,
+   1740037,
+   1740038,
+   1740039
+  ],
+  "acting_steps_compared": 28760,
+  "money_and_inventory_rows_compared": 86280
+ },
+ "A1_grammar": {
+  "python_side_verbs": {
+   "DIG": 4010,
+   "BUY_ANIMAL": 14182,
+   "PLANT": 3893,
+   "BUY_LAND": 14301,
+   "HIRE": 14564,
+   "DROP": 4105,
+   "PASS": 3983,
+   "BUY_PRODUCT": 14408,
+   "WEST": 3909,
+   "PICKUP": 4030,
+   "BUILD_PASTURE": 4000,
+   "NORTH": 3946,
+   "FEED": 3980,
+   "FERTILIZE": 3959,
+   "BUY_SEED": 14293,
+   "WATER": 3946,
+   "EAST": 4042,
+   "BUILD_COOP": 3966,
+   "PLACE": 4020,
+   "COLLECT_FERTILIZER": 4025,
+   "SELL": 14186,
+   "SOUTH": 3988,
+   "HARVEST": 3906,
+   "CARE": 3930
+  },
+  "in_sim_verbs": {
+   "PASS": 232864,
+   "NORTH": 232440,
+   "SOUTH": 233976,
+   "EAST": 233828,
+   "WEST": 233570,
+   "PICKUP": 232759,
+   "DROP": 232810,
+   "PLACE": 233268,
+   "PLANT": 232413,
+   "WATER": 232980,
+   "HARVEST": 233175,
+   "FERTILIZE": 233328,
+   "DIG": 232643,
+   "BUILD_COOP": 233296,
+   "BUILD_PASTURE": 233941,
+   "FEED": 232785,
+   "COLLECT_FERTILIZER": 234049,
+   "CARE": 233697,
+   "HIRE": 717275,
+   "BUY_LAND": 716913,
+   "BUY_SEED": 717521,
+   "BUY_PRODUCT": 717256,
+   "BUY_ANIMAL": 718819,
+   "SELL": 718274
+  },
+  "verbs_missing_from_corpus": [],
+  "line": "each verb issued at least 200 times on both sides"
+ },
+ "A2_fidelity": {
+  "validator_passes": 40,
+  "validator_failures": [],
+  "exact_steps": 28760
+ },
+ "A3_throughput": {
+  "unit_op": {
+   "PASS": 232864,
+   "NORTH": 232440,
+   "SOUTH": 233976,
+   "EAST": 233828,
+   "WEST": 233570,
+   "PICKUP": 232759,
+   "DROP": 232810,
+   "PLACE": 233268,
+   "PLANT": 232413,
+   "WATER": 232980,
+   "HARVEST": 233175,
+   "FERTILIZE": 233328,
+   "DIG": 232643,
+   "BUILD_COOP": 233296,
+   "BUILD_PASTURE": 233941,
+   "FEED": 232785,
+   "COLLECT_FERTILIZER": 234049,
+   "CARE": 233697
+  },
+  "market_op": {
+   "HIRE": 717275,
+   "BUY_LAND": 716913,
+   "BUY_SEED": 717521,
+   "BUY_PRODUCT": 717256,
+   "BUY_ANIMAL": 718819,
+   "SELL": 718274
+  },
+  "final_money": {
+   "min": 0.0,
+   "p25": 0.0,
+   "median": 0.0,
+   "p75": 0.0,
+   "max": 61.0
+  },
+  "games": 2000,
+  "steps": 1436000,
+  "seconds": 2.922,
+  "games_per_core_second": 684.37,
+  "steps_per_core_second": 491375.0,
+  "line_games_per_core_second": 1.3
+ },
+ "A3_python_side_policy_cost": {
+  "device": "cpu",
+  "torch": "2.14.0+cu126",
+  "network_shape": [
+   64,
+   128,
+   36
+  ],
+  "forward_seconds_batch1": 1.2949499941896647e-05,
+  "forward_seconds_batch256_amortised": 2.9175781264711985e-07,
+  "state_encode_seconds": 2.462499978719279e-06,
+  "games_per_core_second_if_policy_is_python_per_step": 90.24270641762776,
+  "games_per_core_second_if_policy_is_python_batched": 504.9710991122053
+ },
+ "A4_reward_alignment": {
+  "finals_by_episode": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "statuses": [
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ],
+   [
+    "DONE",
+    "DONE"
+   ]
+  ]
+ },
+ "reported_random_play_outcome": {
+  "episodes": 80,
+  "median_final_money": 0.0,
+  "best_final_money": 0.0,
+  "worst_final_money": 0.0,
+  "at_or_below_start_3000": 80
+ },
+ "decision": "DECIDED_PORT_USABLE_AS_RL_SAMPLER"
+}

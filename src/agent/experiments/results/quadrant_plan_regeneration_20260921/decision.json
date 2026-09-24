@@ -1,0 +1,71 @@
+{
+ "kind": "card_decision",
+ "card_id": "CARD-QUADRANT-PLAN-REGENERATION-20260921",
+ "topic": "quadrant-plan-regeneration",
+ "class": "PRODUCTION_CANDIDATE",
+ "decided_at_utc": "2026-09-21T23:41:05Z",
+ "verdict": "CLOSED_FOR_THE_ROW_EDIT_VOCABULARY_REGENERATION_NEEDS_A_LAYOUT_BUILD",
+ "one_line": "Screened jointly at 13,328 games on 16 walked-clean seeds and re-verified step for step on the pinned engine: no market-order edit adds a unit of production, buying the third quadrant without a plan that can work it loses 13k cash, the crew knob is negative in both directions, and the only positive channel is a +1,135 price shading below the funding line.",
+ "gates_reached": [
+  "S0",
+  "G1",
+  "G2",
+  "G3",
+  "G4 funding line applied to the surviving price channel"
+ ],
+ "gates_not_reached": [
+  "G5"
+ ],
+ "submission_capable": false,
+ "distance_to_upload": "not applicable - no candidate survived G2",
+ "defect_found_and_fixed_in_place": "tools/fastsim_search.py read turns_per_day from the wrong CONFIG token, so a season indexed 0..7 instead of 0..29 and two of the five edit windows selected no turn at all; pinned by tests/t0_contract/test_fastsim_screening_instruments.py. The earlier card that used this search (CARD-FASTSIM-ROLLOUT-SEARCH-20260921) ran with the same defect, so its readings on the land and late-season factors were measured over empty windows and must not be cited as mechanism results.",
+ "evidence": [
+  "quadrant_plan_regeneration_20260921/layer_capacity_probe.json",
+  "quadrant_plan_regeneration_20260921/attribution_v2rank0.json",
+  "fastsim_rollout_search_20260921/search_joint_v2.json",
+  "fastsim_rollout_search_20260921/g0_candidate_joint_v2_0_edits.json"
+ ],
+ "readings": [
+  "G2 fails, and it fails the same way before and after the window defect: no market-order edit at any size adds a unit of production. Wheat seed at x1.5, x2 and x3 costs -52, -114 and -1,369 units, at half -1,705, and doubling carrot seed leaves units exactly unchanged while spending 616 more - seed that cannot be planted at the land and crew this plan already commits.",
+  "the land question is now measured rather than mismeasured: buying the third paid quadrant mid-season lands (quadrants +1.0) and still loses 13,251 cash and 298 units, buying it early never lands at all (quadrants +0.0) and loses 12,856 purely to displaced purchases, while deleting the tape's own mid-season buy costs 17,512 cash and 527 units. The recording is therefore already close to a good land schedule, and a quadrant added to a plan that cannot work it is a pure loss.",
+  "crew is at an interior optimum and both directions are now priced: two fewer hands per day cost 1,704 units and 88,735 cash; two more hands on the rows the tape already staffs cost 239 units and 16,068 cash. Together with the S0 and G1 finding that a HIRE cannot buy a slot on a day-start row, the crew knob has no positive direction inside this vocabulary.",
+  "the only positive channel is price, not volume: a single wool sell-quantity shading in days 6-11 moves the same units to better realised prices for +1,135 cash per game (14 of 16 seeds, opponent -52). That is below this lane's +2,000 funding line and is the channel cards 36 and 37 already characterised.",
+  "a screening-methodology finding for the portfolio: the island best measured 6,688 on its own four seeds and 1,187 when re-scored on the full sixteen, a 5.6 times shrinkage. Island means on four seeds cannot rank candidates; only the band-wide re-score can."
+ ],
+ "stop_conditions_consumed": [
+  "stop condition 2 (G2 shows no added units) fires for the row-edit vocabulary and is now stated with the corrected land measurement rather than the mismeasured one.",
+  "stop condition 3 (mean below the funding line): the best surviving channel is +1,135 against +2,000 per cluster."
+ ],
+ "next_reading": "Do not widen this vocabulary again, and do not re-run this panel to look for a better number: every probe in it that can move production moves it down. The card's question - a plan generated with the third quadrant inside its commitments from the start - needs a generator whose field verbs cover the new tiles, and the honest blocker named in S0 and G1 is still the tail policy. What this card newly provides is an oracle: the simulator replays any 719-step action stream, generated or recorded, at 0.04 s per game instead of 5.4 s, and is now step-for-step verified on edited streams, so a layout-capable generator can be screened at thousands of plans an hour and gated on the Python engine afterwards. That is a build, a new card and a new preregistration, and it is the operator's portfolio choice, not this branch's.",
+ "branch_stops_here": "per the repository rule that one branch executes one card, this branch takes no further measurements; merge, tag and slot decisions belong to the operator",
+ "deliverables_status": {
+  "tools/regeneration_beam.py and its contract test": "delivered (7e90204), 9 tests",
+  "results dir with the cost sheet, the executable-option census and the paired readings": "cost sheet and census delivered; the paired readings are conditional on a candidate surviving G2 and none did, so they are recorded as not produced rather than quietly dropped",
+  "tools/candidate_firing_probe.py promoted into the lane gate set with tests": "delivered (7e90204); its EQUIVALENT_TO_CONTROL semantics are what this card applied to the land factor",
+  "added beyond the deliverables list": "tools/fastsim_effect_attribution.py, tools/fastsim_layer_capacity_probe.py, tools/fastsim/stats.cpp, the resume checkpoint in tools/fastsim_search.py, the CONFIG-token fix and tests/t0_contract/test_fastsim_screening_instruments.py"
+ },
+ "seed_band_registered": "1400000-1400015 consumed as screening band in prereg/seed_registry.json; no validation band opened",
+ "oracle_boundary_on_generated_streams": {
+  "verified_at_utc": "2026-09-21T23:58:06Z",
+  "verdict": "ORACLE_OK_ON_GENERATED_STREAMS",
+  "arms": [
+   "continue_shipped",
+   "generate_land_crew0_wheat",
+   "generate_land_crew4_melon",
+   "generate_noland_crew2_carrot"
+  ],
+  "seeds": [
+   6296,
+   6299
+  ],
+  "games": 8,
+  "stepwise_exact": "8 of 8",
+  "finals_agree": true,
+  "identity_control": "the continue-shipped arm reproduces the parent cash of 103,417 and 143,658 from the S0 and G1 record, so the captured stream is the same behaviour that was priced there",
+  "coverage": "all 18 field verbs appear in the generated streams and none fell outside the encoder vocabulary",
+  "measured_cost": "engine 3.7 to 4.7 s per game against 0.023 to 0.036 s in the simulator including process start, so about 160 times per game single-file and about 130 times in the batch mode the search actually uses",
+  "rerun_command": "python tools/fastsim_generated_stream_gate.py --seeds 6296 6299",
+  "what_it_licenses": "the oracle claim in next_reading is now a measurement rather than an assumption: a future generator can be screened in the simulator on streams whose field verbs it chose itself, and gated on the pinned engine only for the survivors",
+  "what_it_does_not_license": "it verifies that the port reproduces the engine on these streams; it does not say any generated plan is good. Every generated arm here lost to the shipped continuation by 87k to 132k cash, which is the tail-policy finding restated."
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "schema_version": 1,
+ "kind": "atomic_policy_export_verification",
+ "card": "CARD-BC-PPO-ATOMIC-SIM-20260922",
+ "captured_at": "2026-09-22T01:53:52Z",
+ "source": "python tools/atomic_policy_export.py --episodes 4 --first-seed 1750096",
+ "weights": {
+  "path": "src\\agent\\experiments\\results\\bc_ppo_atomic_sim_20260922\\clone_weights.json",
+  "sha256": "82ccc816aadd82bde6eec97e5d7f231c3de49c9b2e8e583d414eb9e6311cb4f5",
+  "shapes": {
+   "global_width": 61,
+   "slot_width": 8,
+   "trunk": 10,
+   "order_slots": 10,
+   "parameters": 3824,
+   "cap": 4096,
+   "fits_parameter_cap": true,
+   "estimated_multiply_adds_per_turn": 8570,
+   "latency_limit_seconds": 0.001,
+   "episode_limit_seconds": 6.0
+  },
+  "parameters": 3824
+ },
+ "candidate": {
+  "path": "src\\agent\\experiments\\results\\bc_ppo_atomic_sim_20260922\\candidate_atomic_clone.py",
+  "sha256": "354e19dd1a75d2a7f26a4635c172453dfc286401d45e83663a281738c731c991"
+ },
+ "seeds": [
+  1750096,
+  1750097,
+  1750098,
+  1750099
+ ],
+ "cash": {
+  "clone": [
+   780.0,
+   630.0,
+   580.0,
+   850.0
+  ],
+  "teacher_same_seeds": [
+   82105.0,
+   82083.0,
+   135105.0,
+   128946.0
+  ],
+  "clone_over_teacher": 0.006631810741198256,
+  "line": 0.9
+ },
+ "turn_latency_seconds": {
+  "samples": 2876,
+  "mean": 0.00016167420026135757,
+  "p50": 0.00015529998927377164,
+  "p95": 0.00019809999503195286,
+  "p99": 0.00028639999800361693,
+  "max": 0.002590000003692694,
+  "limit_p99": 0.001
+ },
+ "episode_inference_seconds": 0.11624374998791609,
+ "episode_limit_seconds": 6.0,
+ "fallback_turns": 0,
+ "schema_problems": [],
+ "not_measured_here": "engine-side rejection counts for illegal verb and item combinations; the engine accepts the action dict and drops what it will not execute, so only schema validity and status are reported.",
+ "verdict": "FAIL"
+}

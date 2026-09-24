@@ -1,0 +1,85 @@
+{
+ "schema_version": 1,
+ "kind": "atomic_clone_craft_probe",
+ "card": "CARD-CLONE-PLAN-IDENTITY-20260922",
+ "class": "UNREGISTERED_PROBE_opens_closes_and_moves_no_gate",
+ "captured_at": "2026-09-22T04:22:44Z",
+ "source": "python tools/atomic_clone_craft_probe.py --device cuda",
+ "registered_reference": {
+  "epochs": 120,
+  "batch": 1024,
+  "learning_rate": 0.0003,
+  "trunk": 10,
+  "parameters": 4094,
+  "fitting_band_unit_action": 0.306,
+  "scoring_band_unit_action": 0.3054,
+  "table_ceiling_scoring_band": 0.9997
+ },
+ "rules": {
+  "R1": "positive_control_slot_label below 0.95 voids the expression claim (first draft said memorise_subset, which conflates addressing with plumbing)",
+  "R2": "longer_and_hotter at or below 0.40 with R1 clear means craft is not the binding constraint at the registered architecture",
+  "R3": "step_one_hot at or above 0.90 on both bands means addressing was the missing ingredient",
+  "R4": "step_one_hot low while the table nails the same key means a label or feature defect comes first"
+ },
+ "torch": "2.14.0+cu126",
+ "arms": [
+  {
+   "arm": "positive_control_slot_label",
+   "settings": {
+    "step_one_hot": false,
+    "mix_slots": false,
+    "trunk": 10,
+    "synthetic_label": true,
+    "subset_rows": 512
+   },
+   "parameters": 4094,
+   "over_registered_parameter_cap": false,
+   "rows_trained_on": 512,
+   "epochs": 600,
+   "learning_rate": 0.001,
+   "seconds": 2.2,
+   "fitting_band_unit_action": 0.7541,
+   "scoring_band_unit_action": 0.6954,
+   "scoring_band_order_action": 0.8713
+  },
+  {
+   "arm": "positive_control_mixing",
+   "settings": {
+    "step_one_hot": false,
+    "mix_slots": true,
+    "trunk": 32,
+    "synthetic_label": true,
+    "subset_rows": 512
+   },
+   "parameters": 13532,
+   "over_registered_parameter_cap": true,
+   "rows_trained_on": 512,
+   "epochs": 600,
+   "learning_rate": 0.001,
+   "seconds": 2.1,
+   "fitting_band_unit_action": 0.9007,
+   "scoring_band_unit_action": 0.7476,
+   "scoring_band_order_action": 0.868
+  },
+  {
+   "arm": "addressable_mixing_trunk64",
+   "settings": {
+    "step_one_hot": true,
+    "mix_slots": true,
+    "trunk": 64,
+    "synthetic_label": false,
+    "subset_rows": 68928
+   },
+   "parameters": 74844,
+   "over_registered_parameter_cap": true,
+   "rows_trained_on": 68928,
+   "epochs": 600,
+   "learning_rate": 0.001,
+   "seconds": 136.4,
+   "fitting_band_unit_action": 0.7345,
+   "scoring_band_unit_action": 0.7436,
+   "scoring_band_order_action": 0.9962
+  }
+ ],
+ "verdict": "R1_TRAINING_PATH_BROKEN_STUDENT_CLAIMS_VOID"
+}

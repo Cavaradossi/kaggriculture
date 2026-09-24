@@ -1,0 +1,82 @@
+{
+  "card_id": "CARD-TILE-DISPATCH-VALUE-20260922",
+  "topic_token": "tile-dispatch-value",
+  "status": "DECIDED_NEGATIVE_FOR_THE_DISPATCH_LAYER_TAIL_IS_WORLD_DIVERGENCE",
+  "approved_by": "operator instruction 2026-09-22T05:05Z: approve, start in the stated order",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": false,
+  "distance_to_upload": "not this card; any release still needs the full SUBMIT_CHECKLIST path and an explicit operator order",
+  "lane_anchor": "planning",
+  "branch": "exp/win/tile-dispatch-value",
+  "base_commit": "fa19efc",
+  "problem_contracts": ["MECH-01", "SCHED-01", "TAPE-01", "LEARN-01", "POLICY-01", "EVAL-01", "LEDGER-FEAS"],
+
+  "hypothesis": "Holding the schedule and the market emissions fixed, replacing only which hand takes which in-field job at a step - chosen by value instead of by the recording - gains measurable terminal cash. Gate 0 measures the ceiling of that layer before any model is trained.",
+
+  "action_surface": {
+    "what_moves": "field verbs issued to hands (which unit, which destination job) at one step",
+    "what_is_frozen": "the backbone's own schedule, its market orders, purchases, hiring, and all later steps",
+    "fallback": "the backbone's own action at that step, always",
+    "not_in_scope": "sale timing, emission quantity, buy timing, land timing, herd size, route order - each already closed by measurement in this repository"
+  },
+
+  "backbones": {
+    "weak": "our shipped entry, main.py with actions.json (0909 lineage), the current production package",
+    "strong": "tests/fixtures/opponents/oss-pipe18 (unmodified public bytes, sha256 a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7, NOTICE.md records provenance)",
+    "why_both": "meat on the weak base alone can mean our own tape dispatches badly, which is a tape repair not a new capability; meat on both is the layer being real. Both readings are only available by running the same edit semantics on both."
+  },
+
+  "gate0_upper_bound": {
+    "question": "how much terminal cash could a perfect single-step dispatcher buy, assuming every later step is still the backbone's own?",
+    "method": "record one backbone season through the pinned engine; at sampled steps where the observation offers two or more legal in-field job choices, emit one stream per alternative keeping everything else identical; replay each edited stream through tools/fastsim (bit-exact port) and read terminal cash per seat; report the per-step improvement distribution and, per season, the sum over steps of the best improvement",
+    "why_the_sum_is_generous": "it lets every step choose its own ex-post best, so no legal online policy can do better than the sum while the futures assumption holds; it is an upper bound on this layer, not an achievable value",
+    "identity_arm_required_first": "zero replacements must reproduce the unedited season to the coin on every seed; two seats each, both exactly 0.0, before any real arm is read",
+    "bias_and_controls": [
+      "the backbone keeps internal state that assumes its own original action, so a replacement can be legal yet inconsistent with what the backbone later believes; count engine no-ops and illegal rejections per arm and report the no-op rate as a reading, never as a mechanism conclusion",
+      "editing field verbs changes tile states, which changes shop draws for later days; record shop_world_changed per cluster and report the fraction - part of the spread is real world divergence, not sampling noise",
+      "an arm that changes nothing in the action stream is not evidence of anything: report the share of arms whose emitted stream actually differs"
+    ],
+    "step_sampling": "every step of days 1, 8, 14, 21, 26 (five windows), all hands at each sampled step; recorded per season so the count of eligible steps is auditable",
+    "seeds": {
+      "band": "1400120-1400159",
+      "count": 40,
+      "why_clean": "tools/mission_chain_seed_walk.py reports 1399990-140260 unused and 1400120 and above were never played; the 1400000-1400119 trace bank this thread consumed is declared in src/agent/experiments/results/panel_seed_consumption_20260922/consumption.json and is NOT reused here",
+      "holdout": "not read, not registered by this card"
+    },
+    "judgement": {
+      "close_the_card": "the generous sum is below the funding line on both bases",
+      "proceed_to_training": "the sum clears the funding line on at least one base AND the p95 single-step improvement clears it by a factor that survives the paired-noise arithmetic in budget.g2",
+      "report_and_stop": "meat on the weak base only: that is a tape defect to fix in the tape, not a new capability, and it is recorded as such"
+    },
+    "funding_line": "mean paired gain >= +2,000 terminal cash per game, one-sided 95% lower bound above zero, this being the line the planning lane has used throughout"
+  },
+
+  "budget": {
+    "gate0_compute": "one engine season per backbone per seed for recording and enumeration (~5 s), then 2 to 4 port replays per eligible step at 0.04 s; measured so far: port 0.04 s a season against engine 4.7 s, 120-seed bank parity proven coin-exact",
+    "gate0_estimate": "about 2,000 port replays per season, 80 s single core, 40 seeds x 2 bases about 1.8 core-hours, roughly 8 minutes on 8 workers; hard cap 25 minutes wall clock per run with checkpoint resume, and the resume must be proved bit-identical against a short direct run",
+    "g2_if_reached": "paired gate on the pinned engine, same seed mirrored seats: field-verb lane dispersion measured at sd about 21,000 to 24,000, so resolving +2,000 needs about 891 clusters (2.3 core-hours a candidate arm); if the acceptance line is instead the measured 16,100 gross-revenue deficit, 14 clusters (2.2 minutes) suffices - the operator has not fixed which line a layer-level candidate must clear, and training does not start before that answer",
+    "memory": "streams are text, kept per season in the results directory; no model training in Gate 0, so no GPU and no torch import"
+  },
+
+  "deliverables": [
+    "src/agent/experiments/prereg/tile_dispatch_value_20260922.json (this file)",
+    "tools/dispatch_upper_bound_census.py, plus its t0 contract test with the committed fixture stream",
+    "src/agent/experiments/results/tile_dispatch_value_20260922/{identity.json,gate0_weak.json,gate0_strong.json,decision.json}",
+    "a decision recorded against gate0.judgement, and no training code if the card closes there"
+  ],
+
+  "stop_conditions": [
+    "identity arm not exactly 0.0 on every seed and seat: TOOLING, fix the instrument, do not read arms",
+    "share of arms whose stream actually changed below 0.5: the edit is not reaching the engine, report as instrument failure",
+    "eligible-step count zero on a backbone: that base is untested, not inert",
+    "any illegal action or crash in a backbone arm: report per backbone, never silently drop",
+    "gate0 sum below the funding line on both bases: card closes with the numbers, no student, no promotion claim"
+  ],
+
+  "red_lines": [
+    "oss-pipe18 is an examiner and a base, never a candidate; its bytes stay unmodified and the license notice stays beside it",
+    "an exact or behaviour-equivalent artifact is not a challenger: any later candidate must first fail a behaviour-equivalence check against its own base",
+    "no upload, no tag, no merge, no push from this card without an explicit operator order",
+    "no threshold gets lowered mid-card to let something pass; the line is the one written above before any number exists"
+  ]
+}

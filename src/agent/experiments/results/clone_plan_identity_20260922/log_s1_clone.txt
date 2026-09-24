@@ -1,0 +1,33 @@
+D:\project\kaggriculture\tools\atomic_policy_trainer.py:336: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  total += float(loss) * len(index)
+torch 2.14.0+cu126 device cuda cuda available True
+corpus rows train 68928 validation 11488
+epoch 9 train 6.993 valid 6.944 unit verb 0.211 order verb 0.874 weighted 0.573 (3s)
+epoch 19 train 6.358 valid 6.342 unit verb 0.253 order verb 0.874 weighted 0.591 (5s)
+epoch 29 train 6.021 valid 6.005 unit verb 0.257 order verb 0.874 weighted 0.594 (7s)
+epoch 39 train 5.772 valid 5.762 unit verb 0.281 order verb 0.877 weighted 0.607 (9s)
+epoch 49 train 5.596 valid 5.587 unit verb 0.296 order verb 0.886 weighted 0.618 (11s)
+epoch 59 train 5.477 valid 5.471 unit verb 0.300 order verb 0.891 weighted 0.623 (13s)
+epoch 69 train 5.399 valid 5.396 unit verb 0.303 order verb 0.895 weighted 0.625 (16s)
+epoch 79 train 5.349 valid 5.346 unit verb 0.304 order verb 0.897 weighted 0.627 (18s)
+epoch 89 train 5.319 valid 5.317 unit verb 0.305 order verb 0.898 weighted 0.628 (20s)
+epoch 99 train 5.303 valid 5.302 unit verb 0.305 order verb 0.899 weighted 0.629 (22s)
+epoch 109 train 5.296 valid 5.296 unit verb 0.305 order verb 0.899 weighted 0.629 (25s)
+epoch 119 train 5.295 valid 5.295 unit verb 0.305 order verb 0.899 weighted 0.629 (27s)
+{
+ "agreement": {
+  "unit_verb": 0.30541008964013494,
+  "unit_argument": 0.7221495530848049,
+  "unit_count": 0.842816655766296,
+  "order_verb": 0.8992513927576602,
+  "order_item": 0.5052426463765426,
+  "order_quantity": 0.833163217964183
+ },
+ "weighted": 0.6290080122090805,
+ "worst_logit_gap": 2.355268305720415e-06,
+ "action_mismatches": 0,
+ "parameters": 4094,
+ "sha256": "8b4ba5c9e79fbf0c",
+ "gate": "FAIL"
+}

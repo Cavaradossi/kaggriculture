@@ -1,0 +1,332 @@
+{
+ "kind": "preregistration",
+ "card_id": "CARD-QUADRANT-PLAN-REGENERATION-20260921",
+ "topic": "quadrant-plan-regeneration",
+ "branch": "exp/win/quadrant-plan-regeneration",
+ "lane": "planning",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "distance_to_upload": "one beam stage, one executable-candidate readout, one paired gate, one runtime gate and one package audit away",
+ "registered_at_utc": "2026-09-21T22:22:00Z",
+ "status": "DECIDED_NEGATIVE_AT_G2_FOR_THE_ROW_EDIT_VOCABULARY",
+ "authorized_by": "operator decision recorded 22:19Z approving the direction named in docs/history/planning.md rs-008: regenerate the plan rather than edit the shipped tape",
+ "problem_contracts": [
+  "TAPE-01",
+  "SCHED-01",
+  "ASSIGN-01",
+  "ROUTE-01",
+  "MECH-01",
+  "EVAL-01"
+ ],
+ "prior_verdicts_read_before_registering": {
+  "method": "grep over docs/history/planning.md and docs/EXPERIMENT_HISTORY.md for tape, plan generation, splice and sell-side verdicts",
+  "in-library_selection_is_empty": "rs-008 measured the hindsight best of the 13 shipped tapes at only +3,701 cash over the default route (se 1,944, 8 seeds), with the default already optimal in 5 of 8 - and only about 51.5% of steps have compatible assumed crew between two different tapes, so switching is not free",
+  "whole_foreign_tape_transplants_are_worse": "the best of 13 transplanted public tapes was 19,731 cash worse than the inherited one and won 0 of 78 against the same examiner, where the inherited tape won 10 of 104",
+  "the_sell_side_is_clamped_from_both_directions": "shading our own fertiliser sells raised our realised price by 8.04% - so price is not external to our flow - yet all four shading levels lost money, -6,135 to -19,317, always on the same single seed",
+  "tape_shape_gate_already_exists": "tools/tape_panel.py refuses a package whose tape count is wrong, because agent() swallows exceptions into a PASS fallback and a mis-shaped package can otherwise complete 719 rounds doing nothing at 3,000 coins",
+  "stage_one_never_ran": "CARD-OFFLINE-TAPE-FACTORY wrote the generator connected_schedule_factory and Stage 1 - an unbounded-offline engine rollout beam at named fork events, production continuation always kept as a candidate - into the contract and forbade running it there. It has never been executed once. This card runs it.",
+  "local_gate_semantics": "docs/SUBMISSIONS.md holds three cases where a local STRICTLY_BETTER gate did not hold publicly, so this card treats its paired gate as an anti-regression filter plus a contextual effect size, never as a candidate ranker"
+ },
+ "question": "When a plan is generated with the last quadrant inside its commitments from the start, instead of the shipped recording which never asks for it, does it finish the season producing more goods - and does the extra production pay for the land, the crew and the seed it needs?",
+ "hypothesis": "The shipped recording is at a local optimum for everything a row edit can reach: selection inside the library, sell timing, sell quantity and crew size are each measured closed. Its one structural omission is that it stops at two of three paid quadrants, so about a quarter of the map is never worked at all. Regenerating the plan around a third-quadrant commitment should raise units, which is the only lever this session's evidence has not already priced away.",
+ "why_this_is_not_the_closed_channels": "It is not selection between recordings, not a splice into one, and not a timing or quantity change to goods already produced. The beam builds the suffix from the engine's own rollouts, so purchases, crew and work all come from one plan object - the failure rs-008 recorded when a recording's market orders were inherited while its labour was regenerated is designed out by construction.",
+ "candidate_form": "A recorded 719-step tape for one generated plan, spliced into the shipped package at the plan's own routing key, with the shipped tape kept as the always-available continuation fallback. Nothing about the online entry's decision structure changes: table lookup, thin legality patch, existing fallback.",
+ "representation_contract": "The beam is offline and unbounded. Online reads only what the shipped entry already reads. No search, model or fitting in the online path; the 10-order clip, the 144 and 648 routing steps and the last-step liquidation stay as they are.",
+ "gates": {
+  "S0_beam_cost": "one fork, one option set, one seed: measure seconds per rollout, how many options stay executable, and how large the beam has to be to cover the option space in the wall-clock the lane can spend. Registers nothing about value.",
+  "G1_continuation_executability": "every generated suffix must run to DONE on the pinned engine with zero crashes and zero fallback turns, must commit its own land and crew purchases, and must be replayable byte-equal, with production continuation always present as a candidate so a failing option cannot be reported as a win by being compared only against broken siblings.",
+  "G2_units_before_coins": "the primary readout is filled units of each product against the same-seed shipped parent, with the coin figure reported next to the revenue and spend split from the coin recorder. Units are required first because this lane has twice measured coin moves of tens of thousands against unchanged unit counts, which are price-path effects and not production.",
+  "G3_firing_probe": "no cash number is read before tools/candidate_firing_probe.py reports the candidate's own mechanism observable moving; EQUIVALENT_TO_CONTROL means the splice never landed and is an instrument finding, not a null result.",
+  "G4_paired_gain": "terminal cash paired against the same-seed shipped parent in both seat orders on a band registered before the run, with this card's own cluster sd measured first and the lane's funding line applied to the mean.",
+  "G5_runtime_and_release": "per-turn budget on the spliced table, package audit and the release set. Only a PRODUCTION_CANDIDATE reaches this gate and the operator still decides."
+ },
+ "option_set_at_the_fork": "declared before running, not tuned afterwards: land timing (buy the third quadrant at the fork or not), crew size added at the fork (0, 2, 4, 6 hands), and the crop worked on the new tiles (wheat, carrot, melon). Sixteen options with the shipped continuation always included, so 17 arms per seed.",
+ "budget": "Offline. S0 is one episode per arm on one seed, about 6 seconds each, so roughly two minutes. A full beam at four forks over eight seeds would be about 900 episodes, near 1.5 core-hours, and fastsim may prune candidates but may never promote one.",
+ "data_splits": "Seeds 6296-6299 are already consumed and stay exploratory. Any paired gate needs a walked band registered before it runs, and the beam's own rollout seeds must not be reused as that band.",
+ "metrics_primary": "filled units per product added over the parent, then paired terminal cash per cluster.",
+ "stop_conditions": [
+  "S0 shows the beam cannot stay executable - its own purchases or crew do not land - in which case the generator, not the plan, is the blocker and the card reports instead of tuning.",
+  "G2 shows no added units: the third quadrant cannot be worked inside a season that starts at the fork, and the lane closes on arithmetic.",
+  "G4 mean below the funding line: keep the recording as an artifact, report, do not promote."
+ ],
+ "non_goals": [
+  "No RL, no learned model, no online search.",
+  "No claim that this beats the shipped tape until a paired gate says so on a registered band.",
+  "No push, merge, tag or upload from this branch."
+ ],
+ "deliverables": [
+  "tools/regeneration_beam.py and its contract test",
+  "src/agent/experiments/results/quadrant_plan_regeneration_20260921/ with the cost sheet, the executable-option census and the paired readings",
+  "tools/candidate_firing_probe.py promoted into the lane's gate set, with its tests"
+ ],
+ "handoff_note": "rs-008 pinned this direction and forbade the earlier card from running Stage 1; the operator approved running it at 22:19Z on 2026-09-21. The prior crew-compatibility figure of 51.5% is the reason a generated suffix must carry its own hiring, not borrow the recording's.",
+ "s0_g1_result": {
+  "run_at_utc": "2026-09-21T22:32:00Z",
+  "file": "src/agent/experiments/results/quadrant_plan_regeneration_20260921/s0_g1_beam.json",
+  "cost_per_rollout_seconds": "5.4 to 6.8 on the pinned Python engine, so 34 arms over two seeds is three to six minutes",
+  "harness_is_sound": {
+   "shipped_continuation_arm": "cash versus parent exactly 0.0 on both seeds, which is the byte-identity check on every other arm and proves the wrapper is the function the engine calls",
+   "land_knob_lands": "the third quadrant unlocks in every generated arm on both seeds",
+   "crop_knob_moves": "wheat -91,209 against melon -92,889 on seed 6296, so the choice is visible",
+   "crew_knob_is_blocked": "0, 2 and 5 hands gave identical cash and peak crew stayed 11: the recording's own day-start rows already fill the ten order slots, so a HIRE cannot be added without displacing a planned purchase. This is the mechanism behind rs-008's finding that inheriting a recording's market orders while regenerating its labour is unpayable."
+  },
+  "the_blocker": "a hand-written reactive tail kept only about 12 to 15 percent of the recording's season - it loses 91,209 to 132,077 against a parent holding 103,417 and 143,658 - while the land, crop and crew knobs move thousands. No beam width can rank its way out of a tail that cannot express what the recording does.",
+  "what_this_answers_for_the_operator": "the route approved at 22:19Z was 'regenerate the plan'. The harness for it now exists and is cheap, but the deciding variable is the tail policy, not the search and not the land. Two ways to get a competitive tail: build the scheduler properly, which is this lane's own large project and whose last attempt measured 2.1 times less cash than the tape; or evaluate the learned policy from the RL lane as the tail under this same harness, which is the hybrid shape POLICY-01 already allows and which needs no new engine work here.",
+  "next_step": "G2 units-before-coins stays the primary readout whenever a tail is in place that can hold a season. Until then the beam's only honest use is as an instrument that reports the cost of a tail in one number."
+ },
+ "amendments": [
+  {
+   "at_utc": "2026-09-21T22:30:00Z",
+   "what_changed": "the crew knob was first written as 'hands to have in total minus the recording's count', which is never positive because the recording already fields nine to eleven hands; then as 'hands to add, offered on each day's first turn'.",
+   "what_survived": "the second form is what the table above reports, and it still cannot buy a slot, so the finding is the order budget, not the arithmetic."
+  },
+  {
+   "at_utc": "2026-09-21T23:22:27Z",
+   "what_changed": "G2 was registered as a readout on generated plan suffixes. It was first executed on the transplanted fastsim joint search instead, because that was the priced question the previous decision left open, and the same unit-before-coins rule governs both.",
+   "what_survived": "the gate and its reason. Nothing was re-thresholded: the search candidate fails it, and the failure is reported together with the panel that shows no row edit in this layer can pass it."
+  },
+  {
+   "at_utc": "2026-09-21T23:41:05Z",
+   "topic": "g2_window_defect",
+   "what_changed": "the transplanted search computed a turn's day as turn divided by the CONFIG token at index 6, which is the shed capacity (100), not turns per day (24). A season then indexed 0..7 instead of 0..29, so the windows (11,18) and (19,29) selected no turn at all and (0,4) and (5,10) covered days 1..21 and 21..30 instead of 1..5 and 6..11. Fixed to read index 5, with a contract test on the CONFIG order.",
+   "what_it_voids": "the first G2 read of this session (tag joint_train): its winner, its attribution and the mechanism sentence that called the land factor inert. The land factor was never tested by that run, so no claim about land may be read out of it.",
+   "what_survives": "the units-before-coins verdict and the identity controls. The ECHO probe, the engine gate and the per-item unit arrays are independent of the day index, and the corrected run repeats the same finding with a different winner.",
+   "provenance_note": "the same defect was present in CARD-FASTSIM-ROLLOUT-SEARCH-20260921, whose searches therefore never exercised the land or late-season factors; recorded here rather than rewriting that card's archive.",
+   "correction_recorded_at_utc": "2026-09-21T23:41:05Z",
+   "what_the_corrected_run_showed": "with the day index fixed, land is NOT inert: adding a buy on days 11-18 commits the third paid quadrant (quadrants +1.0) and costs 13,251 cash with 298 fewer units; adding one on days 1-5 or 1-10 never commits at all (quadrants +0.0, cash -12,856) because the engine silently refuses the purchase at that instant and the only surviving effect is the order the prepend pushed past the ten-per-turn cap; deleting the tape's own buy in that window loses one quadrant, 527 units and 17,512 cash"
+  }
+ ],
+ "g2_joint_scale_result": {
+  "decided_at_utc": "2026-09-21T23:41:05Z",
+  "supersedes": "an earlier read of the same gate taken while the instrument computed days as turns divided by the shed capacity; see the amendment tagged g2_window_defect",
+  "evidence_files": [
+   "quadrant_plan_regeneration_20260921/layer_capacity_probe.json",
+   "quadrant_plan_regeneration_20260921/attribution_v2rank0.json",
+   "fastsim_rollout_search_20260921/search_joint_v2.json",
+   "fastsim_rollout_search_20260921/g0_candidate_joint_v2_0_edits.json"
+  ],
+  "substrate_verified": {
+   "engine": "kaggle_environments 1.32.7, replayed through tools/fastsim_gate.py",
+   "seeds": [
+    1400000,
+    1400011
+   ],
+   "final_agreement": true,
+   "stepwise_agreement": true,
+   "note": "the candidate streams stay inside the ten-orders-per-turn budget (over_cap_orders delta 0), so the agreement is a check of the whole edited stream, not of a truncation rule"
+  },
+  "joint_search": {
+   "population": 256,
+   "generations": 12,
+   "islands": 8,
+   "episodes": 13328,
+   "band": "1400000-1400015, walked clean before the run",
+   "best_island_gain_on_4_seeds": 6688.0,
+   "same_candidate_gain_on_16_seeds": 1186.9,
+   "overfit_factor": 5.6,
+   "winner_edits": [
+    {
+     "kind": "scale_sell",
+     "window": [
+      0,
+      4
+     ],
+     "crop": "STRAWBERRY",
+     "factor": 0.5
+    },
+    {
+     "kind": "scale_buy",
+     "window": [
+      0,
+      4
+     ],
+     "crop": "MILK",
+     "factor": 1.5
+    },
+    {
+     "kind": "scale_buy",
+     "window": [
+      11,
+      18
+     ],
+     "crop": "MELON",
+     "factor": 2.0
+    },
+    {
+     "kind": "scale_sell",
+     "window": [
+      5,
+      10
+     ],
+     "crop": "WOOL",
+     "factor": 2.0
+    }
+   ],
+   "winner_inert_edits": [
+    0,
+    1,
+    2
+   ],
+   "all_eight_finalists_within": "the top eight candidates all scored 1,186.9, which is the price channel alone; the search converged onto one edit and dressed it in three inert ones"
+  },
+  "winner_mechanism": {
+   "d_seat0_money": 1135.2,
+   "d_seat1_money": -51.8,
+   "d_revenue": 1172.2,
+   "d_spend": 37.0,
+   "d_units_produced": 0.0,
+   "d_units_sold": 0.0,
+   "d_quadrants": 0.0,
+   "item_by_item": "produced and sold unit arrays are element-wise identical to the parent on all 16 seeds"
+  },
+  "layer_capacity_panel_16_seeds": {
+   "no_edit_identity_control": {
+    "d_units": 0.0,
+    "d_money": 0.0,
+    "d_spend": 0.0,
+    "d_revenue": 0.0,
+    "d_quadrants": 0.0
+   },
+   "buy_wheat_seed_x1.5_days1-5": {
+    "d_units": -51.8,
+    "d_money": -1533.4,
+    "d_spend": 222.2,
+    "d_revenue": -1311.2,
+    "d_quadrants": 0.0
+   },
+   "buy_wheat_seed_x2_days1-5": {
+    "d_units": -113.6,
+    "d_money": -3599.9,
+    "d_spend": 131.2,
+    "d_revenue": -3468.7,
+    "d_quadrants": 0.0
+   },
+   "buy_wheat_seed_x3_days1-5": {
+    "d_units": -1368.9,
+    "d_money": -67932.8,
+    "d_spend": -10115.0,
+    "d_revenue": -78047.8,
+    "d_quadrants": -2.0
+   },
+   "buy_wheat_seed_half_days1-5": {
+    "d_units": -1704.6,
+    "d_money": -88106.8,
+    "d_spend": -20165.1,
+    "d_revenue": -108271.9,
+    "d_quadrants": -1.9
+   },
+   "buy_carrot_seed_x2_whole_season": {
+    "d_units": 0.0,
+    "d_money": -616.2,
+    "d_spend": 616.2,
+    "d_revenue": 0.0,
+    "d_quadrants": 0.0
+   },
+   "buy_melon_seed_x2_whole_season": {
+    "d_units": -561.1,
+    "d_money": -20859.7,
+    "d_spend": -2564.7,
+    "d_revenue": -23424.4,
+    "d_quadrants": 0.0
+   },
+   "buy_fertilizer_x2_days1-10": {
+    "d_units": 0.0,
+    "d_money": -124.3,
+    "d_spend": 368.2,
+    "d_revenue": 243.9,
+    "d_quadrants": 0.0
+   },
+   "hire_plus_2_whole_season": {
+    "d_units": -238.7,
+    "d_money": -16068.1,
+    "d_spend": 7612.1,
+    "d_revenue": -8455.9,
+    "d_quadrants": 0.0
+   },
+   "hire_minus_2_whole_season": {
+    "d_units": -1704.3,
+    "d_money": -88734.8,
+    "d_spend": -17135.2,
+    "d_revenue": -105870.0,
+    "d_quadrants": -1.0
+   },
+   "land_add_days1-5": {
+    "d_units": -390.6,
+    "d_money": -12856.0,
+    "d_spend": -3573.8,
+    "d_revenue": -16429.8,
+    "d_quadrants": 0.0
+   },
+   "land_add_days1-10": {
+    "d_units": -388.8,
+    "d_money": -12862.6,
+    "d_spend": -3620.8,
+    "d_revenue": -16483.4,
+    "d_quadrants": 0.0
+   },
+   "land_add_days11-18": {
+    "d_units": -298.4,
+    "d_money": -13250.6,
+    "d_spend": 3851.4,
+    "d_revenue": -9399.2,
+    "d_quadrants": 1.0
+   },
+   "land_add_days1-5_and_wheat_seed_x1.5": {
+    "d_units": -742.4,
+    "d_money": -22950.6,
+    "d_spend": -5942.3,
+    "d_revenue": -28892.9,
+    "d_quadrants": -1.0
+   },
+   "land_remove_days11-18": {
+    "d_units": -527.4,
+    "d_money": -17512.5,
+    "d_spend": -1941.7,
+    "d_revenue": -19454.2,
+    "d_quadrants": -1.0
+   },
+   "sell_wool_x1.5_days1-5": {
+    "d_units": 0.0,
+    "d_money": 0.0,
+    "d_spend": 0.0,
+    "d_revenue": 0.0,
+    "d_quadrants": 0.0
+   }
+  },
+  "readings": [
+   "G2 fails, and it fails the same way before and after the window defect: no market-order edit at any size adds a unit of production. Wheat seed at x1.5, x2 and x3 costs -52, -114 and -1,369 units, at half -1,705, and doubling carrot seed leaves units exactly unchanged while spending 616 more - seed that cannot be planted at the land and crew this plan already commits.",
+   "the land question is now measured rather than mismeasured: buying the third paid quadrant mid-season lands (quadrants +1.0) and still loses 13,251 cash and 298 units, buying it early never lands at all (quadrants +0.0) and loses 12,856 purely to displaced purchases, while deleting the tape's own mid-season buy costs 17,512 cash and 527 units. The recording is therefore already close to a good land schedule, and a quadrant added to a plan that cannot work it is a pure loss.",
+   "crew is at an interior optimum and both directions are now priced: two fewer hands per day cost 1,704 units and 88,735 cash; two more hands on the rows the tape already staffs cost 239 units and 16,068 cash. Together with the S0 and G1 finding that a HIRE cannot buy a slot on a day-start row, the crew knob has no positive direction inside this vocabulary.",
+   "the only positive channel is price, not volume: a single wool sell-quantity shading in days 6-11 moves the same units to better realised prices for +1,135 cash per game (14 of 16 seeds, opponent -52). That is below this lane's +2,000 funding line and is the channel cards 36 and 37 already characterised.",
+   "a screening-methodology finding for the portfolio: the island best measured 6,688 on its own four seeds and 1,187 when re-scored on the full sixteen, a 5.6 times shrinkage. Island means on four seeds cannot rank candidates; only the band-wide re-score can."
+  ],
+  "stop_conditions_consumed": [
+   "stop condition 2 (G2 shows no added units) fires for the row-edit vocabulary and is now stated with the corrected land measurement rather than the mismeasured one.",
+   "stop condition 3 (mean below the funding line): the best surviving channel is +1,135 against +2,000 per cluster."
+  ],
+  "next_reading": "Do not widen this vocabulary again, and do not re-run this panel to look for a better number: every probe in it that can move production moves it down. The card's question - a plan generated with the third quadrant inside its commitments from the start - needs a generator whose field verbs cover the new tiles, and the honest blocker named in S0 and G1 is still the tail policy. What this card newly provides is an oracle: the simulator replays any 719-step action stream, generated or recorded, at 0.04 s per game instead of 5.4 s, and is now step-for-step verified on edited streams, so a layout-capable generator can be screened at thousands of plans an hour and gated on the Python engine afterwards. That is a build, a new card and a new preregistration, and it is the operator's portfolio choice, not this branch's.",
+  "oracle_boundary_on_generated_streams": {
+   "verified_at_utc": "2026-09-21T23:58:06Z",
+   "verdict": "ORACLE_OK_ON_GENERATED_STREAMS",
+   "arms": [
+    "continue_shipped",
+    "generate_land_crew0_wheat",
+    "generate_land_crew4_melon",
+    "generate_noland_crew2_carrot"
+   ],
+   "seeds": [
+    6296,
+    6299
+   ],
+   "games": 8,
+   "stepwise_exact": "8 of 8",
+   "finals_agree": true,
+   "identity_control": "the continue-shipped arm reproduces the parent cash of 103,417 and 143,658 from the S0 and G1 record, so the captured stream is the same behaviour that was priced there",
+   "coverage": "all 18 field verbs appear in the generated streams and none fell outside the encoder vocabulary",
+   "measured_cost": "engine 3.7 to 4.7 s per game against 0.023 to 0.036 s in the simulator including process start, so about 160 times per game single-file and about 130 times in the batch mode the search actually uses",
+   "rerun_command": "python tools/fastsim_generated_stream_gate.py --seeds 6296 6299",
+   "what_it_licenses": "the oracle claim in next_reading is now a measurement rather than an assumption: a future generator can be screened in the simulator on streams whose field verbs it chose itself, and gated on the pinned engine only for the survivors",
+   "what_it_does_not_license": "it verifies that the port reproduces the engine on these streams; it does not say any generated plan is good. Every generated arm here lost to the shipped continuation by 87k to 132k cash, which is the tail-policy finding restated."
+  }
+ }
+}

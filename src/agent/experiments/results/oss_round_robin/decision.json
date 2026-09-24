@@ -1,0 +1,95 @@
+{
+  "card_id": "CARD-OSS-ROUND-ROBIN",
+  "status": "DECIDED_ACCEPT_PRODUCTION_CANDIDATE_DIAGNOSTIC",
+  "captured_at": "2026-09-15T08:10:46+08:00",
+  "branch": "exp/win/oss-round-robin",
+  "commit_prereg": "a50348b",
+  "source_manifest": "src/agent/experiments/prereg/oss_round_robin.json",
+  "capture_index": "replay_catalog/references/oss-captures-2026-09-15-latest.json",
+  "result_jsonl": "src/agent/experiments/results/oss_round_robin/ladder.jsonl",
+  "summary_json": "src/agent/experiments/results/oss_round_robin/summary.json",
+  "seeds": [5200, 5201, 5202, 5203, 5204, 5205, 5206, 5207],
+  "candidate_count": 11,
+  "pair_count": 55,
+  "games": 880,
+  "status_counts": {"DONE": 880},
+  "crashes": 0,
+  "requested_workers": 2,
+  "effective_workers": 2,
+  "aborted_probe": {
+    "requested_workers": 8,
+    "status": "ABORTED_MEMORY_PRESSURE",
+    "interpretation": "Eight pair workers spawned too many isolated public-agent child processes on this Windows host and produced OpenBLAS allocation failures. No result rows were accepted from that aborted run."
+  },
+  "ranking": [
+    {
+      "name": "ahmed_v42",
+      "paired_score": 0.94375,
+      "wilson_low": 0.8703051205249909,
+      "wilson_high": 0.9773126635222778,
+      "wins": 72,
+      "draws": 7,
+      "losses": 1,
+      "mean_margin": 24383.075,
+      "cvar10_reward": 69926.875
+    },
+    {
+      "name": "guru_dynamic",
+      "paired_score": 0.775,
+      "wilson_low": 0.6722414413787861,
+      "wilson_high": 0.8527040408536264,
+      "wins": 57,
+      "draws": 10,
+      "losses": 13,
+      "mean_margin": 22119.7375,
+      "cvar10_reward": 66097.625
+    },
+    {
+      "name": "lynn_farming_v4",
+      "paired_score": 0.7125,
+      "wilson_low": 0.6053718636507878,
+      "wilson_high": 0.8000643535898247,
+      "wins": 50,
+      "draws": 14,
+      "losses": 16,
+      "mean_margin": 22060.95625,
+      "cvar10_reward": 66033.125
+    }
+  ],
+  "key_pairs": {
+    "ahmed_v42__vs__v41": {
+      "paired_score": 0.9375,
+      "wins": 7,
+      "draws": 1,
+      "losses": 0,
+      "mean_margin": 2559.5,
+      "crashes": 0
+    },
+    "ahmed_v42__vs__guru_dynamic": {
+      "paired_score": 0.875,
+      "wins": 7,
+      "draws": 0,
+      "losses": 1,
+      "mean_margin": 2303.5625,
+      "crashes": 0
+    },
+    "ahmed_v42__vs__lynn_farming_v4": {
+      "paired_score": 0.9375,
+      "wins": 7,
+      "draws": 1,
+      "losses": 0,
+      "mean_margin": 2465.8125,
+      "crashes": 0
+    },
+    "ahmed_v42__vs__rohitt_route": {
+      "paired_score": 0.875,
+      "wins": 6,
+      "draws": 2,
+      "losses": 0,
+      "mean_margin": 2559.1875,
+      "crashes": 0
+    }
+  },
+  "decision": "The ladder identifies Ahmed V42 as the strongest local source-locked public candidate in this seed block and confirms it beats V41 locally. The result is a local ordering and triage signal only; it does not prove online leaderboard order, does not name an incumbent, and does not authorize another upload from this branch.",
+  "next_step": "Use Ahmed V42 as the first comparison target for future newly ingested public agents. Add resumable per-pair output before the next full ladder run."
+}

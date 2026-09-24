@@ -1,0 +1,72 @@
+{
+  "schema": "aurax_v5_exact_capture_screen_decision_v1",
+  "card_id": "CARD-AURAX-V5-EXACT-CAPTURE-SCREEN",
+  "captured_at": "2026-09-15T00:05:00+00:00",
+  "source": ".venv/Scripts/python.exe tools/public_candidate_screen.py --candidate ... --candidate-sha256 ... --seeds 5248-5263",
+  "engine_pin": "kaggle-environments==1.32.7",
+  "source_audit": {
+    "registered_v5_path": ".research/open_source/extracted_agents/aurax7__kaggriculture-shop-router-reactive-v5/capture-dhkm78hy/main.py",
+    "registered_v5_sha256": "7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea",
+    "candidate_hashes_checked_before_games": true,
+    "all_candidate_hashes_matched": true
+  },
+  "train": {
+    "seeds": "5248-5263",
+    "seats": "both",
+    "games": 512,
+    "rows": 512,
+    "all_status_done": true,
+    "non_done_games": 0,
+    "validation_read": false,
+    "holdout_read": false
+  },
+  "results": {
+    "aurax_v5": {
+      "game_wdl": "128W/0D/0L",
+      "mean_reward": 106246.59375,
+      "mean_margin": 8038.765625,
+      "min_reward": 64701.0,
+      "cvar10_reward": 65735.38461538461,
+      "crashes": 0
+    },
+    "aurax_v4": {
+      "game_wdl": "128W/0D/0L",
+      "mean_reward": 114696.5,
+      "mean_margin": 26455.59375,
+      "min_reward": 64327.0,
+      "cvar10_reward": 65787.76923076923,
+      "crashes": 0
+    },
+    "v41": {
+      "game_wdl": "128W/0D/0L",
+      "mean_reward": 106252.2890625,
+      "mean_margin": 8040.2421875,
+      "min_reward": 64714.0,
+      "cvar10_reward": 65745.69230769231,
+      "crashes": 0
+    },
+    "production_0909": {
+      "game_wdl": "32W/32D/64L",
+      "mean_reward": 102209.765625,
+      "mean_margin": 1317.2265625,
+      "min_reward": 58084.0,
+      "cvar10_reward": 59377.07692307692,
+      "crashes": 0
+    }
+  },
+  "panel_resolution": {
+    "aurax_v5": "SATURATED_NO_RESOLUTION",
+    "aurax_v4": "SATURATED_NO_RESOLUTION",
+    "v41": "SATURATED_NO_RESOLUTION",
+    "production_0909": "RESOLVED"
+  },
+  "decision": "STOP_AND_REPORT",
+  "status": "DECIDED_INCONCLUSIVE_SATURATED_TRAIN_PANEL",
+  "conclusion": "The registered v5 capture is operationally sound on train, but this examiner panel cannot distinguish it from v4 or V41. The exact-source correction fixes provenance; it does not create a strength ranking. No promotion, module extraction, upload, validation read or holdout read is authorized.",
+  "evidence": {
+    "train_jsonl": "src/agent/experiments/results/aurax_v5_exact_capture_screen/train_screen.jsonl",
+    "train_summary": "src/agent/experiments/results/aurax_v5_exact_capture_screen/train_summary.json",
+    "capture_manifest": "replay_catalog/references/oss-captures-2026-09-14-v5.json"
+  },
+  "next_question": "Find a preregisterable independent examiner that produces non-saturated disagreement for the 13-tape family before any v5 module attribution or promotion."
+}

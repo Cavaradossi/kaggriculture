@@ -1,0 +1,33 @@
+{
+  "card_id": "CARD-TILE-DISPATCH-VALUE-20260922",
+  "kind": "statistics_correction",
+  "made_at": "2026-09-22T11:55:00Z",
+  "defect_found_in": "tools/dispatch_upper_bound_census.py, pool_report, present since the first run of this card",
+  "what_the_code_did": "pool_report took each season's already-summarised block (count, median, p90, max, sum_of_positives) and treated those five numbers as the population to pool. The pooled count of 424 was the sum of step counts, while the pooled values were 20 summary numbers, so the reported share_above_2000 was computed over medians and maxima of four seasons rather than over the 424 measured steps.",
+  "what_it_reported": {"weak_peeking": {"count": 424, "median": 41.0, "p90": 204.5, "share_above_2000": 0.0}, "strong_peeking": {"count": 428, "median": 28.0, "p90": 195.0, "share_above_2000": 0.0}},
+  "what_the_same_measurements_say": {
+    "weak_peeking": {"count": 424, "median": 42.0, "p75": 338.0, "p90": 2136.0, "p95": 15458.0, "p99": 31816.0, "max": 34305.0, "share_above_2000": 0.104, "share_positive": 0.639},
+    "strong_peeking": {"count": 428, "median": 25.5, "p75": 243.0, "p90": 2823.0, "p95": 7685.0, "p99": 31288.0, "max": 44974.0, "share_above_2000": 0.121, "share_positive": 0.528},
+    "events_grouped_by_arm_identity": {
+      "weak": {"events": 308, "median": 76.0, "events_above_2000": 39, "sum_of_positives": 583608.0},
+      "strong": {"events": 273, "median": 106.0, "events_above_2000": 48, "sum_of_positives": 564696.0}
+    }
+  },
+  "headline_claim_retracted": "no step's ex-post best exceeds +2,000 - false. 44 of 424 steps on our tape and 52 of 428 on pipe18 exceed it, up to +34,305 and +44,974.",
+  "direction_of_the_correction": "it removes a false negative. The bug made a passing-looking layer read as an empty one; correcting it is not a threshold change, because the corrected statistic is then tested against the same funding line.",
+  "why_the_layer_still_closes": {
+    "two_sided_swing": "the same single swap scored without peeking has pooled percentiles p01 -30,458 / p05 -10,558 / median -384 / p90 +34 / p99 +9,931 on our tape (and -31,294 / -7,445 / -251 / 0 / +12,335 on pipe18). 22.4% of sampled steps lose more than 2,000 against 1.4% that gain more than 2,000, so the layer is not asymmetrically rich; it is noisy in both directions.",
+    "the_big_arms_are_not_producing_more": "all eight largest arms on both bases are the same verb, WATER on WHEAT, and every one of them ends the season with LESS produced and LESS sold than the backbone: -7 to -71 units. Money arrives as other products' realised prices moving (strawberry 66.0 to 227.1, milk 223.9 to 260.2, on one seed) while their sold counts stay identical.",
+    "world_property_not_policy_property": "seed 1400122 ends near 133,000 coins on both backbones and the same edit at the same step 13 lifts it by +34,305 on our tape and +44,974 on pipe18. Two different policies rescued by one identical swap in one identical world is what a market-trajectory property looks like, not a shared mistake to correct.",
+    "terminal_cash_is_the_wrong_meter": "the preregistration already named this bias - editing a field verb changes tile states, which changes later shop draws - and required shop_world_changed and no-op counts as readings. Terminal cash on a perturbed trajectory mixes the value of the choice with the value of the world it happened to land in, so this edit class cannot price the layer at all."
+  },
+  "engine_verification_of_the_tail": {"arms_checked": 8, "arms_reproducing_coin_exact_on_the_pinned_engine": 8, "evidence": "src/agent/experiments/results/tile_dispatch_value_20260922/tail_gate0_weak_v2.json, tail_gate0_strong_v2.json", "note": "the port was never in doubt here; this rules out a port artifact as the explanation of the tail"},
+  "instrument_fixes_made_with_this_correction": [
+    "pool_report now pools the raw per-step values and reports p75/p95/p99 with share_above_2000 and share_positive",
+    "event_report added: one repeated offer is one chance, grouped by the arm identity the census now records in best_arm_per_step, falling back to step proximity and saying so",
+    "derive_totals added as the single code path for a reading, with --rederive so a stored census can be re-read without touching the engine",
+    "tools/dispatch_tail_check.py added: replays the largest arms on the pinned engine and attributes them through the port counters",
+    "tests/t0_contract/test_dispatch_upper_bound_census.py added - the deliverable this card first promised and skipped, which is why the defect survived. Nine tests, known-answer, no engine and no port."
+  ],
+  "seeds": {"consumed_before": [1400120, 1400121, 1400122, 1400123, 1400124], "replayed_after_the_fix": [1400121, 1400122, 1400123, 1400124], "proof_of_replay_fidelity": "per_step_best, per_step_rule and engine_cash are byte-identical to the first run on both bases", "never_opened": "1400125-1400159"}
+}

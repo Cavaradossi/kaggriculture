@@ -1,0 +1,114 @@
+{
+  "card_id": "CARD-AURAX-V5-CANDIDATE-SCREEN",
+  "class": "PRODUCTION_CANDIDATE",
+  "status": "PLAN_READY",
+  "submission_capable": true,
+  "distance_to_upload": "train_screen_first",
+  "problem_ids": [
+    "POLICY-01",
+    "EVAL-01"
+  ],
+  "registered_at": "2026-09-14T12:35:00+00:00",
+  "branch": "exp/win/aurax-v5-candidate",
+  "starting_point": {
+    "base_ref": "origin/main",
+    "base_commit": "5347e04",
+    "production_entrypoint": "main.py",
+    "production_behavior": "shop-router-0909",
+    "root_behavior_changes_allowed": false
+  },
+  "observation_assumption_solution": {
+    "observations": [
+      "Aurax v5 is the newest captured successor of the aurax7 reactive line. The capture has full source provenance and hash records in replay_catalog/references/oss-captures-2026-09-14-v5.json.",
+      "Aurax v4 was already imported efficiently as an isolated online challenger, and V41 is the current highest observed OnlyFarms online submission at the latest recorded CLI snapshot.",
+      "The earlier Tschinkel, Two Coins and Herd-Safe 2700 examiner set saturated for v39, v41 and aurax_v5, so that panel can reject broken candidates but cannot rank strong same-family candidates.",
+      "Static diff from v4 to v5 shows a changed funded opening order, care-credit horizon logic, grain reserve trimming, input protection and animal survival repair. These are plausible fixes for cash starvation, overprotecting grain, wasted care, malformed observations and late animal loss."
+    ],
+    "assumptions": [
+      "If v5 is genuinely stronger, the intact v5 source should beat or at least not regress against v4, V41 and root production before any local module extraction is attempted.",
+      "Adding root production_0909 as an examiner should make the panel less saturated for same-family candidates and prevent noise ranking among all-win rows.",
+      "A source-preserving train screen is the cheapest test of package value; module attribution comes only after the complete package shows a reproducible advantage."
+    ],
+    "candidate_solution": "Run intact file agents only. Compare aurax_v5, v41, aurax_v4 and production_0909 against Tschinkel, Two Coins, Herd-Safe 2700 and production_0909 on paired seeds and both seats. Do not edit production code during this card."
+  },
+  "candidate_files": {
+    "production_0909": "main.py",
+    "aurax_v4": ".research/open_source/extracted_agents/aurax_v4/main.py",
+    "v41": ".research/open_source/extracted_agents/v41/main.py",
+    "aurax_v5": ".research/open_source/extracted_agents/aurax_v5/main.py"
+  },
+  "opponents": {
+    "tschinkel": "tests/fixtures/submissions/tschinkel/main.py",
+    "two_coins": "tests/fixtures/opponents/oss-two-coins-lb-2650/main.py",
+    "herd_safe_2700": "tests/fixtures/submissions/herd-safe-2700/main.py",
+    "production_0909": "main.py"
+  },
+  "splits": {
+    "train": {
+      "lo": 5200,
+      "hi": 5215,
+      "seats": "both"
+    },
+    "validation": {
+      "lo": 5216,
+      "hi": 5231,
+      "seats": "both",
+      "sealed_unread_until_train_pass": true
+    },
+    "holdout": {
+      "lo": 5232,
+      "hi": 5247,
+      "seats": "both",
+      "sealed_unread_until_validation_pass": true
+    }
+  },
+  "metrics": [
+    "DONE/DONE and isolated-agent failures",
+    "per-game cash W/D/L",
+    "seed-clustered W/D/L and paired_score per candidate/opponent",
+    "panel_resolution from tools/public_candidate_screen.py",
+    "mean_reward, min_reward, cvar10_reward and mean_margin as descriptive diagnostics"
+  ],
+  "train_gate": {
+    "fail_closed": [
+      "any candidate load failure",
+      "any non-DONE game for aurax_v5",
+      "panel_resolution for aurax_v5 is SATURATED_NO_RESOLUTION after adding production_0909",
+      "aurax_v5 has lower seed-cluster paired_score than aurax_v4, v41 or production_0909 against any opponent",
+      "aurax_v5 has no strict seed-cluster paired_score advantage over every listed peer on at least one opponent"
+    ],
+    "continue_to_validation": "aurax_v5 has zero non-DONE games, the panel is resolved for aurax_v5, it is not worse than every peer on every opponent by seed-cluster paired_score, and it has at least one strict advantage over each listed peer.",
+    "stop_and_report": "If the train gate fails or remains inconclusive, record the exact bottleneck and do not read validation or holdout."
+  },
+  "validation_gate": {
+    "continue_to_holdout": "same structure as train_gate on validation seeds",
+    "stop_and_report": "If validation fails or remains inconclusive, do not read holdout."
+  },
+  "upload_boundary": {
+    "allowed_by_this_card": false,
+    "requirements_after_holdout": [
+      "repository release suite",
+      "package audit",
+      "submission guard with canonical package hash",
+      "fresh latest-two check",
+      "explicit upload instruction"
+    ]
+  },
+  "forbidden": [
+    "Kaggle upload",
+    "restore",
+    "editing root main.py",
+    "editing actions.json",
+    "editing LICENSE.txt",
+    "module extraction before the intact package train result",
+    "reading validation or holdout before their gates open",
+    "using notebook author scores as EVAL-01 evidence"
+  ],
+  "deliverables": [
+    "src/agent/experiments/results/aurax_v5_candidate_screen/train_screen.jsonl",
+    "src/agent/experiments/results/aurax_v5_candidate_screen/train_summary.json",
+    "src/agent/experiments/results/aurax_v5_candidate_screen/decision.json",
+    "docs/RESEARCH.md",
+    "docs/EXPERIMENT_HISTORY.md"
+  ]
+}

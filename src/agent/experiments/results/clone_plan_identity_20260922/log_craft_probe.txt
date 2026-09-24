@@ -1,0 +1,42 @@
+rows fit 68928 score 11488 torch 2.14.0+cu126 device cuda
+{"arm": "positive_control_slot_label", "parameters": 4094, "over_registered_parameter_cap": false, "rows_trained_on": 512, "epochs": 600, "learning_rate": 0.001, "seconds": 1.9, "fitting_band_unit_action": 0.7541, "scoring_band_unit_action": 0.6954, "scoring_band_order_action": 0.8713}
+{"arm": "memorise_subset", "parameters": 4094, "over_registered_parameter_cap": false, "rows_trained_on": 512, "epochs": 600, "learning_rate": 0.001, "seconds": 1.7, "fitting_band_unit_action": 0.2294, "scoring_band_unit_action": 0.2294, "scoring_band_order_action": 0.8742}
+{"arm": "longer_and_hotter", "parameters": 4094, "over_registered_parameter_cap": false, "rows_trained_on": 68928, "epochs": 600, "learning_rate": 0.001, "seconds": 128.9, "fitting_band_unit_action": 0.3321, "scoring_band_unit_action": 0.3316, "scoring_band_order_action": 0.9169}
+{"arm": "wider_with_mixing", "parameters": 13532, "over_registered_parameter_cap": true, "rows_trained_on": 68928, "epochs": 600, "learning_rate": 0.001, "seconds": 154.2, "fitting_band_unit_action": 0.3787, "scoring_band_unit_action": 0.3782, "scoring_band_order_action": 0.9326}
+{"arm": "step_one_hot", "parameters": 11284, "over_registered_parameter_cap": true, "rows_trained_on": 68928, "epochs": 600, "learning_rate": 0.001, "seconds": 140.0, "fitting_band_unit_action": 0.3696, "scoring_band_unit_action": 0.371, "scoring_band_order_action": 0.9484}
+{"arm": "step_one_hot_trunk64", "parameters": 70684, "over_registered_parameter_cap": true, "rows_trained_on": 68928, "epochs": 600, "learning_rate": 0.001, "seconds": 130.7, "fitting_band_unit_action": 0.494, "scoring_band_unit_action": 0.4978, "scoring_band_order_action": 0.9977}
+{
+ "verdict": "R1_TRAINING_PATH_BROKEN_STUDENT_CLAIMS_VOID",
+ "fitting_and_scoring_by_arm": {
+  "positive_control_slot_label": [
+   0.7541,
+   0.6954,
+   4094
+  ],
+  "memorise_subset": [
+   0.2294,
+   0.2294,
+   4094
+  ],
+  "longer_and_hotter": [
+   0.3321,
+   0.3316,
+   4094
+  ],
+  "wider_with_mixing": [
+   0.3787,
+   0.3782,
+   13532
+  ],
+  "step_one_hot": [
+   0.3696,
+   0.371,
+   11284
+  ],
+  "step_one_hot_trunk64": [
+   0.494,
+   0.4978,
+   70684
+  ]
+ }
+}

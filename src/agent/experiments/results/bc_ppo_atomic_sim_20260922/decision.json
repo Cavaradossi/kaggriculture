@@ -1,0 +1,123 @@
+{
+ "schema_version": 1,
+ "kind": "card_decision",
+ "card": "CARD-BC-PPO-ATOMIC-SIM-20260922",
+ "decided_at": "2026-09-22T01:57:07Z",
+ "branch": "exp/win/bc-ppo-atomic-sim",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "decision": "DECIDED_CLONE_CANNOT_REPRODUCE_TEACHER",
+ "stages": {
+  "S0_encoder_and_budget": "PASS",
+  "S1_clone_reproduces_teacher": "FAIL",
+  "S2_refinement_gain_in_simulator": "NOT_RUN",
+  "S3_transfer_identity_on_learned_streams": "NOT_RUN",
+  "S4_authoritative_paired_gate": "NOT_RUN"
+ },
+ "s0_readings": {
+  "decision_rows": 5744,
+  "rows_per_episode": [
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718
+  ],
+  "truncated_turns_at_registered_shape": {
+   "worker_slots_8": 4029,
+   "order_slots_6": 303
+  },
+  "truncated_turns_at_amended_shape": 0,
+  "parameters": 3824,
+  "cap": 4096,
+  "trunk": 10,
+  "p99_seconds_shipped": 0.0005466999864438549,
+  "p99_seconds_ungated": 0.0006009000062476844,
+  "episode_inference_seconds": 0.2798883124542044
+ },
+ "s1_readings": {
+  "corpus_rows": {
+   "train": 68928,
+   "validation": 11488
+  },
+  "supervised_validation_positions": 261785,
+  "validation_agreement": {
+   "unit_verb": 0.29919381145440144,
+   "unit_argument": 0.6568937329700273,
+   "unit_count": 0.8442506811989101,
+   "order_verb": 0.8922614902506963,
+   "order_item": 0.49698965192850425,
+   "order_quantity": 0.8320790216368767
+  },
+  "majority_class_floor": {
+   "unit_verb": 0.1653,
+   "unit_argument": 0.6412,
+   "unit_count": 0.8502,
+   "order_verb": 0.8706,
+   "order_item": 0.3524,
+   "order_quantity": 0.8249
+  },
+  "weighted_agreement": 0.62076131176347,
+  "lines": {
+   "verb_heads": 0.85,
+   "weighted": 0.8
+  },
+  "export_sha256": "82ccc816aadd82bde6eec97e5d7f231c3de49c9b2e8e583d414eb9e6311cb4f5",
+  "parity_worst_logit_gap": 1.6119506511813597e-06,
+  "parity_action_mismatches": 0,
+  "engine_cash_clone": [
+   780.0,
+   630.0,
+   580.0,
+   850.0
+  ],
+  "engine_cash_teacher_same_seats": [
+   82105.0,
+   82083.0,
+   135105.0,
+   128946.0
+  ],
+  "engine_clone_over_teacher": 0.006631810741198256,
+  "engine_line": 0.9,
+  "engine_p99_seconds": 0.00028639999800361693,
+  "fallback_turns_in_engine": 0,
+  "schema_problems": 0
+ },
+ "capacity_control": {
+  "unit_verb_by_trunk": {
+   "10": 0.269,
+   "24": 0.2859,
+   "64": 0.3106,
+   "128": 0.3162
+  },
+  "parameters_by_trunk": {
+   "10": 3824,
+   "24": 8780,
+   "64": 22940,
+   "128": 45596
+  },
+  "order_verb_by_trunk": {
+   "10": 0.8751,
+   "24": 0.8792,
+   "64": 0.905,
+   "128": 0.9102
+  },
+  "note": "Runs past the registered 4,096-parameter cap on purpose; they explain the failure and cannot pass any gate."
+ },
+ "what_this_closes": "Route 5 as registered: a history-free atomic policy that clones the shipped entry point, then gets refined in the certified simulator. The clone clause of S1 fails on both of its readings, so refinement never runs and no engine paired gate is claimed.",
+ "what_this_does_not_close": "Atomic action learning in general. The control shows the binding constraint is the state, not the width: this feature set carries no route or plan step, so the teacher's per-worker verb is not identifiable from it. Testing that would need a new encoder, which is a different card and the operator's portfolio choice.",
+ "not_measured": [
+  "engine-side rejection counts for illegal verb and item combinations; the engine accepts the dict and drops what it will not execute, so only schema validity and end status are reported",
+  "the sealed holdout band 1750112-1750127, never read"
+ ],
+ "evidence": [
+  "src/agent/experiments/results/bc_ppo_atomic_sim_20260922/s0_corpus_and_latency.json",
+  "src/agent/experiments/results/bc_ppo_atomic_sim_20260922/s1_clone.json",
+  "src/agent/experiments/results/bc_ppo_atomic_sim_20260922/export_verification.json",
+  "src/agent/experiments/results/bc_ppo_atomic_sim_20260922/capacity_control.json",
+  "src/agent/experiments/prereg/bc_ppo_atomic_sim_20260922.json"
+ ]
+}

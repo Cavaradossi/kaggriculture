@@ -1,0 +1,81 @@
+{
+  "card_id": "CARD-STAGE-P-SALE-RACE",
+  "class": "FOUNDATION",
+  "status": "DECIDED_ACCEPT_FOUNDATION",
+  "submission_capable": false,
+  "distance_to_upload": "none",
+  "problem_ids": [
+    "TAPE-01",
+    "VALUE-01",
+    "EVAL-01"
+  ],
+  "registered_at": "2026-09-16T00:00:00+08:00",
+  "stage": "P",
+  "hypothesis": "A small offline-authored state-function wrapper can reproduce the V44 same-turn sale-race mechanism on top of source-locked V43 without copying a full action tape or changing production.",
+  "observation": "The OSS mechanism ledger records V44 _EXP283_SAME_TURN_SALE_RACE: clone-like opponent detection plus a sale-race loss detector escalates the R37 reserve horizon from 8 to 24. V44 package H2H beat V43 and V42, but package-level H2H does not prove that EXP283 is causal.",
+  "assumption": "The mechanism is a composable state function: if clone-like route execution and a same-turn lost sale race are detected, temporarily increasing the reserve horizon is enough to reproduce the relevant V44 behavior class on a V43 parent.",
+  "falsifiable_prediction": "The generated Stage P candidate should compile, run DONE/DONE, expose nonzero sale-race telemetry on clone-like V43-family games when the trigger occurs, and produce auditable action differences only after the registered sale-race window. If no trigger or action difference occurs on the train probe, the card stops as an uninformative POC rather than expanding to a large H2H.",
+  "solution": "Generate a research-only V43 derivative under .research using tools/stage_p_sale_race.py. The wrapper uses clear _SALE_RACE_* names, checks clone-like position/similarity, detects dropped stock lost to rival same-turn sales, and injects a longer R37 reserve horizon only through the existing _r36_reserve hook.",
+  "inputs": {
+    "parent": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v43-recovering-lost-harvests/capture-o62mymwp/main.py",
+    "parent_sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
+    "reference_mechanism": "replay_catalog/references/oss-mechanism-inventory.json::_EXP283_SAME_TURN_SALE_RACE"
+  },
+  "splits": {
+    "build_and_contract": {
+      "seeds": [],
+      "purpose": "source hash, wrapper boundary, synthetic trigger tests"
+    },
+    "train_probe": {
+      "seeds": [
+        5404,
+        5405,
+        5406,
+        5407
+      ],
+      "seats": "both",
+      "opponent": "source-locked V43",
+      "purpose": "trigger/action-change/connection probe only"
+    },
+    "confirmation": {
+      "seeds": [
+        5408,
+        5409,
+        5410,
+        5411,
+        5412,
+        5413,
+        5414,
+        5415
+      ],
+      "sealed_until_train_probe_passes": true
+    }
+  },
+  "metrics": [
+    "source SHA-256 check",
+    "generated source compile check",
+    "DONE/DONE and crash count",
+    "sale_race_clone_turns / sale_race_horizon_turns / sale_race_escalations",
+    "changed_steps and late_changed_steps versus source-locked V43",
+    "candidate/control terminal reward as descriptive evidence only"
+  ],
+  "gates": {
+    "contract": "T0 tests pass and generated variants have exact parent source hash.",
+    "train_probe": "0 crashes, at least one trigger or late action difference on seeds 5404-5407. If absent, stop as INCONCLUSIVE_NO_TRIGGER.",
+    "stage_p_success": "The mechanism compiles and connects back to the parent while producing the predicted guarded behavior. This is not a production promotion gate."
+  },
+  "forbidden": [
+    "root main.py, actions.json, LICENSE.txt, or production behavior changes",
+    "upload, package, restore, or submission guard",
+    "reading confirmation seeds before train_probe passes",
+    "claiming V44 package-level H2H proves this mechanism's causal value",
+    "using author claims or leaderboard score as outcome evidence"
+  ],
+  "deliverables": [
+    "tools/stage_p_sale_race.py",
+    "tests/t0_contract/test_stage_p_sale_race.py",
+    "src/agent/experiments/results/stage_p_sale_race/manifest.json",
+    "src/agent/experiments/results/stage_p_sale_race/train_probe.json",
+    "src/agent/experiments/results/stage_p_sale_race/decision.json"
+  ]
+}

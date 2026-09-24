@@ -1,0 +1,187 @@
+{
+ "schema_version": 1,
+ "kind": "atomic_clone_capacity_control",
+ "card": "CARD-BC-PPO-ATOMIC-SIM-20260922",
+ "captured_at": "2026-09-22T01:51:01Z",
+ "source": "python tools/atomic_clone_capacity_control.py --epochs 60",
+ "epochs": 60,
+ "corpus": {
+  "train_rows": 68928,
+  "validation_rows": 11488
+ },
+ "note": "Deliberately off the registered 4,096-parameter budget: this asks whether the clone's verb failure is size or information, and cannot pass any gate.",
+ "runs": [
+  {
+   "trunk": 10,
+   "parameters": 3824,
+   "seconds": 24.6,
+   "agreement": {
+    "unit_verb": 0.269,
+    "unit_argument": 0.6428,
+    "unit_count": 0.8502,
+    "order_verb": 0.8751,
+    "order_item": 0.4372,
+    "order_quantity": 0.8297
+   },
+   "majority": {
+    "unit_verb": 0.1653,
+    "unit_argument": 0.6412,
+    "unit_count": 0.8502,
+    "order_verb": 0.8706,
+    "order_item": 0.3524,
+    "order_quantity": 0.8249
+   },
+   "clone_predicts": {
+    "unit_verb": [
+     0.041,
+     0.416,
+     0.002,
+     0.004,
+     0.005,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.439,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.017,
+     0.011,
+     0.064
+    ]
+   }
+  },
+  {
+   "trunk": 24,
+   "parameters": 8780,
+   "seconds": 25.6,
+   "agreement": {
+    "unit_verb": 0.2859,
+    "unit_argument": 0.6477,
+    "unit_count": 0.8456,
+    "order_verb": 0.8792,
+    "order_item": 0.4829,
+    "order_quantity": 0.8312
+   },
+   "majority": {
+    "unit_verb": 0.1653,
+    "unit_argument": 0.6412,
+    "unit_count": 0.8502,
+    "order_verb": 0.8706,
+    "order_item": 0.3524,
+    "order_quantity": 0.8249
+   },
+   "clone_predicts": {
+    "unit_verb": [
+     0.08,
+     0.3,
+     0.001,
+     0.009,
+     0.007,
+     0.01,
+     0.0,
+     0.001,
+     0.016,
+     0.439,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.076,
+     0.012,
+     0.05
+    ]
+   }
+  },
+  {
+   "trunk": 64,
+   "parameters": 22940,
+   "seconds": 29.0,
+   "agreement": {
+    "unit_verb": 0.3106,
+    "unit_argument": 0.6779,
+    "unit_count": 0.8485,
+    "order_verb": 0.905,
+    "order_item": 0.5313,
+    "order_quantity": 0.8353
+   },
+   "majority": {
+    "unit_verb": 0.1653,
+    "unit_argument": 0.6412,
+    "unit_count": 0.8502,
+    "order_verb": 0.8706,
+    "order_item": 0.3524,
+    "order_quantity": 0.8249
+   },
+   "clone_predicts": {
+    "unit_verb": [
+     0.085,
+     0.245,
+     0.002,
+     0.01,
+     0.037,
+     0.026,
+     0.0,
+     0.008,
+     0.036,
+     0.407,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.069,
+     0.036,
+     0.038
+    ]
+   }
+  },
+  {
+   "trunk": 128,
+   "parameters": 45596,
+   "seconds": 42.8,
+   "agreement": {
+    "unit_verb": 0.3162,
+    "unit_argument": 0.7209,
+    "unit_count": 0.8496,
+    "order_verb": 0.9102,
+    "order_item": 0.5591,
+    "order_quantity": 0.8408
+   },
+   "majority": {
+    "unit_verb": 0.1653,
+    "unit_argument": 0.6412,
+    "unit_count": 0.8502,
+    "order_verb": 0.8706,
+    "order_item": 0.3524,
+    "order_quantity": 0.8249
+   },
+   "clone_predicts": {
+    "unit_verb": [
+     0.082,
+     0.233,
+     0.002,
+     0.015,
+     0.036,
+     0.029,
+     0.0,
+     0.006,
+     0.042,
+     0.407,
+     0.002,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.072,
+     0.042,
+     0.031
+    ]
+   }
+  }
+ ]
+}

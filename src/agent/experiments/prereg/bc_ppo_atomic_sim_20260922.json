@@ -1,0 +1,104 @@
+{
+ "card_id": "CARD-BC-PPO-ATOMIC-SIM-20260922",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "distance_to_upload": "four stages plus a release gate: S0 encoder and latency, S1 behaviour cloning that must reproduce the shipped entry point, S2 in-simulator refinement, S3 cross-engine transfer of the learned streams, S4 the authoritative paired live-opponent gate. Upload only on S4 pass plus release verification and an operator decision",
+ "registered_at": "2026-09-22T00:47:00+00:00",
+ "branch": "exp/win/bc-ppo-atomic-sim",
+ "lane_scope": "learning",
+ "problem_map_contract": "LEARN-01 owns the question 'does a learned policy meet the task'; TAPE-01 and ECON-01 are the consumers being replaced; EVAL-01 is the only promotion gate and is what S4 runs; MECH-01 is the semantics the sampler was certified against in CARD-SIM-SAMPLER-FIDELITY-AUDIT-20260922",
+ "question": "Can one small network, initialised by cloning the shipped entry point's per-turn atomic decisions and then refined inside the certified simulator, be exported as fixed weights and beat the current promotion control on the pinned engine against live opponents?",
+ "why_this_is_next": "The route-1 ceiling is already measured below the funding line (hindsight oracle over the 13 shipped continuations: mean +6,393, one-sided 95% lower bound +712, line +2,000), and routes 2-4 in cards 24-28 died on label and teacher reachability, not on the trainer. The sampler audit that precedes this card certified the C++ port on unmasked random action streams, which is what removes the throughput wall that closed route 5 the first time.",
+ "rl_declaration": {
+  "agent": "A history-free multilayer perceptron policy pi(a|s): the action for the current turn is a pure function of the current public observation, so there is no agent-side state to maintain, no cache to invalidate, and export is a weight vector. The shipped entry point is the teacher for cloning and the control for S4.",
+  "environment": "Training and evaluation inside tools/fastsim (community port with the hinge patch, certified step-exact against kaggle_environments 1.32.7 on 40 unmasked random-stream episodes and on generated plans). Promotion decided only on the pinned Python engine with live opponent agents.",
+  "observation_state": "Public fields only, read the way the deployed entry point reads them: step, day, hour, own cash, own shed totals per product, own seed counts, own worker count and positions, own tile kinds and water/harvest state within a radius, livestock and structure counts, both farms' visible cash and stock, market price and inventory per product, unlocked shop list. No hidden seed, no opponent private inventory, no future shop. The builder must run on 100% of recorded steps with no missing key, which is S0.",
+  "action": "Per living worker slot, a factorised categorical: unit verb over the 18 engine verbs, argument over the 12 items, count bucket over 4 values, for up to 13 slots. Per seat, up to 10 market order slots: order verb over 7 (including NONE), item over 12, quantity bucket over 6. The shipped decoder computes an argument or quantity head only when the chosen verb reads it, which buys headroom on slower hardware. Illegal combinations are not masked at inference: the engine rejects them, which is the behaviour the sampler was certified on, and the rejection count is reported at S1 and S4. Shape amended by A1; the text as first registered is quoted there.",
+  "reward_return_discount": "Engine reward, which is terminal money; gamma = 1.0, finite 719-step horizon, no shaping and no intermediate reward, because the only quantity the competition scores is final cash. The advantage the critic regresses is the terminal cash minus a batch baseline; the contest margin against the control is computed at S4 only, never used for training.",
+  "policy_value_model": "Policy: shared 64-unit trunk with one head per decision slot (18+12+4 per worker, 7+12+6 per order slot). Critic: same trunk, scalar state value. Sizes are capped by the deployment budget below, not by taste.",
+  "transition_termination": "One environment step per turn; termination at step 718 (DONE) or on a crashed/illegal status, which is counted and never silently repaired.",
+  "exploration": "Policy-gradient stochasticity only: a categorical sampling with a temperature of 1.0 during refinement and temperature 0 (argmax) at inference and in all evaluation. No epsilon-greedy, no action masking, no search, no online planning. This matters because a masked or searched sampler would not be the object certified by the audit.",
+  "learning_algorithm": "Stage one, behaviour cloning: cross-entropy on every head plus an L2 penalty, teacher targets are the actions the shipped entry point actually issued. Stage two, proximal policy optimisation from the cloned initialisation: clipped surrogate with ratio clip 0.2, generalised advantage estimation with 0.95, value coefficient 0.5, entropy bonus 0.01 decaying to zero, minibatch 1024, learning rate 3e-4 with cosine decay, 4 epochs per rollout batch.",
+  "hyperparameters": "Fixed at registration: total parameters at most 4,096, batch 1,024 transitions, 4 million transitions of refinement, gradient accumulation off, seed 20260922, fp32 weights only. The registered trunk width of 64 units is withdrawn by A1 as arithmetically unsatisfiable against that cap; the trunk is derived from the cap instead and comes out at 10 units, 3,824 parameters. Anything a run would need to change to pass is a failure of the card, not a knob.",
+  "evaluation_metrics": "S0 feature coverage and per-turn latency; S1 per-head top-1 agreement, teacher cash ratio, illegal-action count; S2 in-simulator terminal cash versus the cloned policy over paired seeds; S3 sim-versus-engine terminal cash identity on learned streams; S4 paired cash margin versus the control with both seats clustered by seed, one-sided 95% lower bound, crash and fallback counts, p99 inference latency, model content hash and behaviour fingerprint.",
+  "deployment_constraints": "Inference is a pure-Python forward pass over lists with fixed exported weights: no torch, no numpy, no network, no file reads, no training, no search. Budget: p99 at most 1.0 ms per turn and total episode inference at most 6 seconds on this machine, well inside actTimeout 1 s and the 60 s overage pool. A model that does not fit that budget is pruned or distilled, never shipped with a faster engine."
+ },
+ "hard_precondition_from_the_audit": "Uniform-random play ends at 0 coins in 80 of 80 measured seats, so refinement starts from the cloned policy and never from scratch exploration. A training run that begins from a random initialisation would be sampling a state distribution with no reward gradient and is out of contract for this card.",
+ "data": {
+  "cloning_corpus": "Engine-recorded episodes of the shipped entry point versus the live tschinkel examiner on a fresh band, dumping per-step (public observation, issued action) pairs for both decision levels. 128 episodes, split by seed: 96 train, 16 validation, 16 holdout, bands disjoint and the holdout unread until S4.",
+  "refinement_corpus": "Self-generated inside the simulator: the opponent seat is a frozen pool (the tschinkel tape, the pipe16 tape and the shipped entry point) chosen per episode by seed hash, so no opponent is learning against us; self-play against our own checkpoint is a declared ablation, not the default, and is only reported if run.",
+  "splits": "Every band registered before running, disjoint, with the seed walk recorded; the sealed holdout band stays unread until S4.",
+  "bands": {
+   "stage_s0_measurement": "1750000-1750007, 8 episodes, inside the training band",
+   "clone_training": "1750000-1750095, 96 episodes",
+   "clone_validation": "1750096-1750111, 16 episodes",
+   "sealed_holdout_read_only_at_S4": "1750112-1750127, 16 episodes",
+   "refinement_and_paired_gate_bands": "registered with each stage before it runs; no band is reused across training and evaluation"
+  }
+ },
+ "gates": {
+  "S0_encoder_and_budget": "The feature builder consumes only the agent-facing observation, covers 100% of steps of 8 recorded episodes with no missing key, and the exported pure-Python forward is measured at p99 at most 1.0 ms per turn with at most 6 s total per episode. Failure is DECIDED_NOT_DEPLOYABLE_AT_THIS_SIZE and no training happens.",
+  "S1_clone_reproduces_teacher": "On validation seeds, per-head top-1 agreement at least 0.85 for verbs and at least 0.80 overall weighted, and running the cloned policy in the pinned engine reaches at least 0.90 of the teacher's terminal cash on the same seeds with zero crashes and zero illegal-status endings. Failure is DECIDED_CLONE_CANNOT_REPRODUCE_TEACHER and closes the card without any refinement run.",
+  "S2_refinement_gain_in_simulator": "At least 4 million transitions of proximal policy optimisation from the cloned weights, evaluated on at least 16 seed clusters with both seats, paired by seed inside the simulator: mean terminal-cash gain over the cloned policy at least +2,000 and a one-sided 95% lower bound above zero. Failure is DECIDED_NO_SIMULATED_GAIN and does not reach the engine gate.",
+  "S3_transfer_identity_on_learned_streams": "At least 8 episodes generated by the refined policy replayed on the pinned engine and on the simulator with identical terminal cash, extending the audit's equivalence from random streams to policy streams. Any divergence stops the promotion and is reported with its first step.",
+  "S4_authoritative_paired_gate": "Pinned-engine paired games versus the current promotion control with heterogeneous examiners, fresh band, both seats clustered by seed, at least 16 clusters: mean margin at least +2,000, one-sided 95% lower bound at least 0, at least 11 of 16 clusters positive, zero crashes, zero illegal actions, fallback exercised and recorded, model hash and behaviour fingerprint recorded. This is the only gate that can authorise release verification."
+ },
+ "decision_labels": [
+  "DECIDED_NOT_DEPLOYABLE_AT_THIS_SIZE",
+  "DECIDED_CLONE_CANNOT_REPRODUCE_TEACHER",
+  "DECIDED_NO_SIMULATED_GAIN",
+  "DECIDED_SIM_GAIN_NOT_TRANSFERABLE",
+  "DECIDED_NOT_CONFIRMED_ON_LIVE_OPPONENTS",
+  "DECIDED_ATOMIC_POLICY_CONFIRMED"
+ ],
+ "stop_conditions": "Any gate failure stops the chain and the card reports; no threshold is lowered after seeing a result, and a failed S4 is a decision, not a reason to re-run on a new band without a stated change. If the simulator binding cannot be built to a stated per-step cost, that is a blocking finding and the card stops at the binding with the measured number.",
+ "compute_budget": "S0 and S1: at most 128 pinned-engine episodes for the corpus and a few minutes of GPU training on this machine. The binding must be measured before refinement is allowed to run, with the declared requirement of at least 10 simulated games per core-second through the Python boundary; if the boundary cannot reach that, S2 does not run. S2: at most 6 core-hours. S3 and S4: at most 64 engine games each, chunked and resumable with per-episode results on disk.",
+ "deliverables": [
+  "src/agent/experiments/prereg/bc_ppo_atomic_sim_20260922.json (this file, before any outcome-bearing run)",
+  "tools/fastsim/sim_bind.cpp plus tools/sim_sampler_binding.py: a stepping interface with a measured per-step cost",
+  "tools/atomic_clone_data.py: the (observation, action) corpus dump with band registration",
+  "tools/atomic_policy_trainer.py: cloning then proximal policy optimisation, checkpoints with weight hashes",
+  "tools/atomic_policy_export.py: fixed weights plus a pure-Python forward, latency measured in the same call path the package will use",
+  "src/agent/experiments/results/bc_ppo_atomic_sim_20260922/: stage results and decision.json",
+  "tests/t0_contract/test_atomic_policy_inference.py: the exported forward is deterministic, matches torch within 1e-6, is history-free, and never imports torch at package time",
+  "docs: RESEARCH record, MODELING conclusion on whether imitation transfers to the atomic space, BLUEPRINT entry for the shipped inference module if and only if S4 passes"
+ ],
+ "status": "DECIDED",
+ "decision": "DECIDED_CLONE_CANNOT_REPRODUCE_TEACHER",
+ "decision_ref": "src/agent/experiments/results/bc_ppo_atomic_sim_20260922/decision.json",
+ "amendments": [
+  {
+   "id": "A1",
+   "amended_at": "2026-09-22T01:18:04Z",
+   "supersedes": "the A1 entry committed in 444605c, which mis-stated the registered parameter cap as 8,192 and described a trunk of 20; the cap was 4,096 as registered",
+   "field": "declared network size: trunk width, worker slots, market order slots, decode path",
+   "as_registered": {
+    "action": "Per living worker slot, a factorised categorical: unit verb over the 18 engine verbs, argument over the 12 items, count bucket over 4 values. Per seat, up to 8 market order slots: order verb over 7 (including NONE), item over 12, quantity bucket over 6.",
+    "hyperparameters": "Fixed at registration: trunk 64 hidden units, total parameters at most 4,096, batch 1024 transitions, 4 million transitions of refinement, gradient accumulation off, seed 20260922, fp32 weights only."
+   },
+   "defect_found": "The registered pair cannot be satisfied. Parameters are (inputs + 1) x trunk for the trunk, trunk x slot width for the slot projection, trunk x 34 + 34 for the three unit heads and trunk x 25 x order slots + 25 x order slots for the order heads, which is 254 x trunk + 184 at the registered 8 order slots and 354 x trunk + 284 at the corrected shape. At trunk 64 that is 16,440 and 22,988 parameters against a 4,096 cap: no network of the registered width fits the registered budget, so the size could not be tested as written.",
+   "resolution": "Both numeric gates were kept and the size derived from them. The cap stays 4,096 and the turn budget stays 1.0 ms at p99; the largest trunk that fits the cap at the corrected shape is 10 units, which costs 3,824 parameters. The clause 'trunk 64' is withdrawn because it contradicts the cap, not because the run needed room. Worker slots are shared-parameter, so widening them to 13 costs only latency, while order slots cost both: at 10 slots the head matrices dominate the count, 250 x trunk of the 354 x trunk total. At trunk 10 the shipped path measures 0.55 ms at p99; the latency gate only bit at trunk 20, the width built from the misread cap.",
+   "shape_evidence": "Stage S0 dumped the shipped entry point's own decisions over 8 episodes and found the registered slot counts could not express them: 8 worker slots truncated 4,029 of 5,744 turns and 6 order slots truncated 303 turns. The engine publishes no hand cap at all - _do_hire is bounded only by a Fibonacci hiring cost and hires_today resets daily - so 13 is the largest unit count observed in recorded play, while 10 is the engine's own maxMarketOrdersPerTurn. At 13 and 10 the same dump truncates nothing.",
+   "sequence": "S0 ran three times on the same 8 seeds: at the registered-but-unbuildable shape the dump still measures coverage and truncation, then once at trunk 20 and cap 8,192 (0.930 ms gated, 1.082 ms ungated, 7,364 parameters, an artefact of reading the cap wrong), then at the corrected trunk 10 inside the registered cap. The committed artefact is the last run. No training run has read any of them.",
+   "measured_at_the_registered_cap": {
+    "decision_rows": 5744,
+    "rows_per_episode": 718,
+    "rows_with_problems": 0,
+    "truncated_turns": 0,
+    "parameters": 3824,
+    "trunk": 10,
+    "shipped_p99_ms": 0.5467,
+    "ungated_p99_ms": 0.6009,
+    "inference_seconds_per_episode": 0.28,
+    "teacher_terminal_cash": {
+     "min": 51678,
+     "median": 82515,
+     "max": 102487
+    }
+   },
+   "evidence": "src/agent/experiments/results/bc_ppo_atomic_sim_20260922/s0_corpus_and_latency.json",
+   "what_did_not_change": "Every numeric gate: p99 at most 1.0 ms per turn, at most 6 s per episode, at most 4,096 parameters, and the S1 to S4 thresholds."
+  }
+ ],
+ "decided_at": "2026-09-22T01:59:32Z"
+}

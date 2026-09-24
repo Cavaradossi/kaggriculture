@@ -1,0 +1,65 @@
+{
+  "card_id": "CARD-V44-COUPLED-MACRO-TEACHER",
+  "class": "DIAGNOSTIC",
+  "status": "PLAN_READY",
+  "submission_capable": false,
+  "distance_to_upload": "not_uploadable_diagnostic",
+  "problem_ids": [
+    "TAPE-01",
+    "VALUE-01",
+    "EVAL-01"
+  ],
+  "hypothesis": {
+    "observation": "A naked early BUY_LAND fork changed the parent path but produced no gain at offsets 6 and 3, while replay evidence associates stronger outcomes with earlier expansion plus a different production portfolio.",
+    "assumption": "The useful unit may be a coupled macro: land expansion plus a small seed reserve, evaluated from the real parent state and followed by the parent continuation.",
+    "falsifiable_prediction": "At least one coupled macro should change a non-trivial set of games without increasing crashes or illegal outcomes and should avoid the losses seen in the near-parent naked land fork. If every coupled macro is non-improving or regresses, this narrow land-plus-seed teacher family is not useful for V44.",
+    "solution": "Replay source-locked V44 from the episode start. At the parent first BUY_LAND step minus a preregistered offset, append one of three bounded bundles: BUY_LAND only, BUY_LAND plus four TOMATO seeds, or BUY_LAND plus four WHEAT seeds. Do not replace the parent continuation or use future information.",
+    "controlled_result": "Compare each candidate with the same source-locked parent, opponent, seed, and seat. Report per-cell W/D/L, seed-cluster summaries, changed actions, first-land shift, errors, and minimum reward delta.",
+    "conclusion_rule": "Accept diagnostically only if all rows are DONE with zero failures and at least one coupled arm has changed games with no worse mean delta than the parent on the smoke panel. Any production wrapper or upload requires a new PRODUCTION_CANDIDATE card.",
+    "intuition_verdict": "QUESTIONABLE"
+  },
+  "source": {
+    "parent": "src/agent/experiments/results/v44_finite_land_planner/agents/v44_source_locked.py",
+    "parent_source_sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+    "prior": "src/agent/experiments/results/continuation_aware_planner/planner_prior.json",
+    "prior_warning": "Descriptive replay evidence only; not counterfactual value or promotion evidence."
+  },
+  "data": {
+    "smoke_seeds": [
+      5480,
+      5481
+    ],
+    "offsets": [
+      6,
+      3,
+      1
+    ],
+    "opponents": {
+      "ahmed_v42": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v42-production-that-fits-the-marke/capture-6pyc34n_/main.py",
+      "tschinkel_public_fixture": "tests/fixtures/submissions/tschinkel/main.py"
+    },
+    "seats": "both"
+  },
+  "gates": {
+    "diagnostic_accept": "Every candidate row is DONE with zero failures, at least one arm changes actions, and at least one coupled arm is not worse than the source-locked parent on the smoke panel.",
+    "stop": "Stop after this smoke if every coupled arm is worse or unchanged. Do not read validation or holdout and do not modify the production entrypoint."
+  },
+  "budgets": {
+    "stage0_probe": "1 seed x 1 opponent x 2 seats x offset 6 x 3 arms; workers 1. Continue only if at least one coupled arm changes actions without negative mean_delta.",
+    "stage1_smoke": "If stage0 passes, expand to 2 seeds x 2 opponents x 2 seats x 3 offsets x 3 arms; workers 4.",
+    "runtime": "offline only; no online search or production code changes"
+  },
+  "forbidden": [
+    "editing root main.py",
+    "changing actions.json or LICENSE.txt",
+    "reading validation or holdout",
+    "Kaggle upload",
+    "using public replay reward as promotion evidence"
+  ],
+  "deliverables": [
+    "tools/run_v44_coupled_macro_teacher.py",
+    "tests/t0_contract/test_v44_coupled_macro_teacher.py",
+    "src/agent/experiments/results/v44_coupled_macro_teacher/teacher_summary.json",
+    "src/agent/experiments/results/v44_coupled_macro_teacher/decision.json"
+  ]
+}

@@ -1,0 +1,136 @@
+{
+ "schema_version": 1,
+ "kind": "atomic_clone_corpus_and_stage_s0",
+ "card": "CARD-BC-PPO-ATOMIC-SIM-20260922",
+ "captured_at": "2026-09-22T01:29:41Z",
+ "source": "python tools/atomic_clone_data.py --band 1750096 1750111 --max-episodes 16",
+ "seeds": [
+  1750096,
+  1750097,
+  1750098,
+  1750099,
+  1750100,
+  1750101,
+  1750102,
+  1750103,
+  1750104,
+  1750105,
+  1750106,
+  1750107,
+  1750108,
+  1750109,
+  1750110,
+  1750111
+ ],
+ "shapes": {
+  "global_width": 61,
+  "slot_width": 8,
+  "trunk": 10,
+  "order_slots": 10,
+  "parameters": 3824,
+  "cap": 4096,
+  "fits_parameter_cap": true,
+  "estimated_multiply_adds_per_turn": 8570,
+  "latency_limit_seconds": 0.001,
+  "episode_limit_seconds": 6.0
+ },
+ "coverage": {
+  "decision_rows": 11488,
+  "rows_with_problems": 0,
+  "episodes_recorded": 16,
+  "rows_per_episode": [
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718,
+   718
+  ],
+  "feature_widths": [
+   61
+  ],
+  "worker_slots_seen": [
+   1,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "units_issued_per_turn": {
+   "1": 480,
+   "4": 384,
+   "5": 1088,
+   "6": 740,
+   "7": 30,
+   "8": 642,
+   "9": 787,
+   "10": 1219,
+   "11": 2790,
+   "12": 3174,
+   "13": 154
+  },
+  "orders_issued_per_turn": {
+   "0": 4873,
+   "1": 3658,
+   "2": 1428,
+   "3": 500,
+   "4": 186,
+   "5": 128,
+   "6": 115,
+   "7": 76,
+   "8": 108,
+   "9": 179,
+   "10": 237
+  },
+  "unit_overflow_rows": 0,
+  "order_overflow_rows": 0,
+  "terminal_rows": 16
+ },
+ "teacher_final_cash": {
+  "seeds": 16,
+  "min": 72852.0,
+  "median": 102902.0,
+  "mean": 105328.3125,
+  "max": 155076.0
+ },
+ "latency_seconds": {
+  "shipped_path": {
+   "samples": 11488,
+   "mean": 0.0004075477193682141,
+   "p50": 0.0003930999955628067,
+   "p95": 0.0004361000028438866,
+   "p99": 0.0005858000076841563,
+   "max": 0.21182469998893794
+  },
+  "ungated_path": {
+   "samples": 11488,
+   "mean": 0.00041231244784888034,
+   "p50": 0.00043990000267513096,
+   "p99": 0.0006021000008331612,
+   "max": 0.0033719000057317317
+  }
+ },
+ "episode_inference_seconds_estimate": 0.2926192625063777,
+ "limits": {
+  "p99": 0.001,
+  "episode": 6.0
+ },
+ "failures": [],
+ "verdict": "PASS"
+}

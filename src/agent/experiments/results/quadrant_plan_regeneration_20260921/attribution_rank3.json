@@ -1,0 +1,369 @@
+{
+ "kind": "fastsim_effect_attribution",
+ "card_id": "CARD-QUADRANT-PLAN-REGENERATION-20260921",
+ "candidate": "src/agent/experiments/results/fastsim_rollout_search_20260921/candidate_joint_train_3_edits.json",
+ "label": "rank3",
+ "edits": [
+  {
+   "kind": "scale_sell",
+   "window": [
+    0,
+    29
+   ],
+   "crop": "WOOL",
+   "factor": 1.5
+  },
+  {
+   "kind": "land",
+   "window": [
+    11,
+    18
+   ],
+   "mode": "remove"
+  },
+  {
+   "kind": "scale_sell",
+   "window": [
+    0,
+    4
+   ],
+   "crop": "MELON",
+   "factor": 1.5
+  },
+  {
+   "kind": "land",
+   "window": [
+    19,
+    29
+   ],
+   "mode": "remove"
+  },
+  {
+   "kind": "scale_sell",
+   "window": [
+    0,
+    4
+   ],
+   "crop": "MILK",
+   "factor": 1.5
+  },
+  {
+   "kind": "scale_buy",
+   "window": [
+    19,
+    29
+   ],
+   "crop": "WHEAT",
+   "factor": 1.5
+  }
+ ],
+ "edit_touch_counts_on_first_seed": [
+  {
+   "changed_turns": 42,
+   "net_orders_added": -3
+  },
+  {
+   "changed_turns": 0,
+   "net_orders_added": 0
+  },
+  {
+   "changed_turns": 7,
+   "net_orders_added": 0
+  },
+  {
+   "changed_turns": 0,
+   "net_orders_added": 0
+  },
+  {
+   "changed_turns": 26,
+   "net_orders_added": -3
+  },
+  {
+   "changed_turns": 0,
+   "net_orders_added": 0
+  }
+ ],
+ "inert_edits": [
+  1,
+  3,
+  5
+ ],
+ "seeds": [
+  1400000,
+  1400001,
+  1400002,
+  1400003,
+  1400004,
+  1400005,
+  1400006,
+  1400007,
+  1400008,
+  1400009,
+  1400010,
+  1400011,
+  1400012,
+  1400013,
+  1400014,
+  1400015
+ ],
+ "rows": [
+  {
+   "seed": 1400000,
+   "d_seat0_money": 2282.0,
+   "d_seat1_money": 1184.0,
+   "d_margin": 1098.0,
+   "d_seat0_spend": 46.0,
+   "d_seat0_revenue": 2328.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 1.0,
+   "d_seat0_discarded": -1.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400001,
+   "d_seat0_money": 327.0,
+   "d_seat1_money": -510.0,
+   "d_margin": 837.0,
+   "d_seat0_spend": 42.0,
+   "d_seat0_revenue": 369.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 1.0,
+   "d_seat0_discarded": -1.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400002,
+   "d_seat0_money": -79.0,
+   "d_seat1_money": -162.0,
+   "d_margin": 83.0,
+   "d_seat0_spend": 0.0,
+   "d_seat0_revenue": -79.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 0.0,
+   "d_seat0_discarded": 0.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400003,
+   "d_seat0_money": 324.0,
+   "d_seat1_money": -504.0,
+   "d_margin": 828.0,
+   "d_seat0_spend": 40.0,
+   "d_seat0_revenue": 364.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 1.0,
+   "d_seat0_discarded": -1.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400004,
+   "d_seat0_money": 2172.0,
+   "d_seat1_money": 308.0,
+   "d_margin": 1864.0,
+   "d_seat0_spend": 42.0,
+   "d_seat0_revenue": 2214.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 1.0,
+   "d_seat0_discarded": -1.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400005,
+   "d_seat0_money": -106.0,
+   "d_seat1_money": -115.0,
+   "d_margin": 9.0,
+   "d_seat0_spend": 0.0,
+   "d_seat0_revenue": -106.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 5.0,
+   "d_seat0_discarded": -5.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400006,
+   "d_seat0_money": 984.0,
+   "d_seat1_money": -602.0,
+   "d_margin": 1586.0,
+   "d_seat0_spend": 39.0,
+   "d_seat0_revenue": 1023.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 1.0,
+   "d_seat0_discarded": -1.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400007,
+   "d_seat0_money": 1989.0,
+   "d_seat1_money": 842.0,
+   "d_margin": 1147.0,
+   "d_seat0_spend": 34.0,
+   "d_seat0_revenue": 2023.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 1.0,
+   "d_seat0_discarded": -1.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400008,
+   "d_seat0_money": 615.0,
+   "d_seat1_money": -396.0,
+   "d_margin": 1011.0,
+   "d_seat0_spend": 46.0,
+   "d_seat0_revenue": 661.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 1.0,
+   "d_seat0_discarded": -1.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400009,
+   "d_seat0_money": 1291.0,
+   "d_seat1_money": -311.0,
+   "d_margin": 1602.0,
+   "d_seat0_spend": 45.0,
+   "d_seat0_revenue": 1336.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 1.0,
+   "d_seat0_discarded": -1.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400010,
+   "d_seat0_money": 871.0,
+   "d_seat1_money": -421.0,
+   "d_margin": 1292.0,
+   "d_seat0_spend": 40.0,
+   "d_seat0_revenue": 911.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 1.0,
+   "d_seat0_discarded": -1.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400011,
+   "d_seat0_money": 2255.0,
+   "d_seat1_money": 113.0,
+   "d_margin": 2142.0,
+   "d_seat0_spend": 41.0,
+   "d_seat0_revenue": 2296.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 1.0,
+   "d_seat0_discarded": -1.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400012,
+   "d_seat0_money": 689.0,
+   "d_seat1_money": -394.0,
+   "d_margin": 1083.0,
+   "d_seat0_spend": 47.0,
+   "d_seat0_revenue": 736.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 1.0,
+   "d_seat0_discarded": -1.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400013,
+   "d_seat0_money": 929.0,
+   "d_seat1_money": -436.0,
+   "d_margin": 1365.0,
+   "d_seat0_spend": 40.0,
+   "d_seat0_revenue": 969.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 1.0,
+   "d_seat0_discarded": -1.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400014,
+   "d_seat0_money": 1304.0,
+   "d_seat1_money": 176.0,
+   "d_margin": 1128.0,
+   "d_seat0_spend": 48.0,
+   "d_seat0_revenue": 1352.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 1.0,
+   "d_seat0_discarded": -1.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  },
+  {
+   "seed": 1400015,
+   "d_seat0_money": 1296.0,
+   "d_seat1_money": -203.0,
+   "d_margin": 1499.0,
+   "d_seat0_spend": 42.0,
+   "d_seat0_revenue": 1338.0,
+   "d_seat0_produced": 0.0,
+   "d_seat0_sold": 1.0,
+   "d_seat0_discarded": -1.0,
+   "d_quadrants_seat0": 0.0,
+   "quadrants_seat0_end": 3.0,
+   "d_over_cap_orders_seat0": 0.0,
+   "money_never_negative": true
+  }
+ ],
+ "mean": {
+  "d_seat0_money": 1071.4,
+  "d_seat1_money": -89.4,
+  "d_margin": 1160.9,
+  "d_seat0_spend": 37.0,
+  "d_seat0_revenue": 1108.4,
+  "d_seat0_produced": 0.0,
+  "d_seat0_sold": 1.2,
+  "d_seat0_discarded": -1.2,
+  "d_quadrants_seat0": 0.0,
+  "quadrants_seat0_end": 3.0,
+  "d_over_cap_orders_seat0": 0.0,
+  "money_never_negative": 1.0
+ },
+ "seeds_with_positive_seat0_money": 14,
+ "seeds_with_positive_margin": 16,
+ "seeds_with_added_production": 0,
+ "note": "margin is what the search optimised; seat0 money is what a deployment earns. A gain that shows up only in seat1 money is a shared-pool interaction with this particular recorded opponent, not a capability."
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "card_id": "CARD-PUBLIC-CODE-LATEST-V42-SCREEN",
+  "status": "DECIDED_ACCEPT_UPLOADED_WAITING_FOR_CONVERGENCE",
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "uploaded_waiting_for_convergence",
+  "branch": "exp/win/public-code-2026-09-15",
+  "base_ref": "origin/main",
+  "problem_ids": ["POLICY-01", "EVAL-01"],
+  "created_at": "2026-09-14T16:00:24Z",
+  "observation": [
+    "The 2026-09-14T16:00Z public code list contains new or updated kernels after the previous v5 capture, including Ahmed V42.",
+    "Ahmed V42, Guru dynamic, and Rohitt route replay have distinct source hashes but the same seed-0-vs-PASS identity digest as the recent 0909 repair family, so exact source hashes must be enforced before any paired result is interpreted.",
+    "Lynn Farming Score V4 extracts as an independent executable source with a lower seed-0-vs-PASS reward, so it is screened only as a low-cost sanity check."
+  ],
+  "assumption": [
+    "If Ahmed V42 contains a real improvement over V41, it should beat V41 directly on a small fresh train block before any validation, holdout, packaging, or upload work.",
+    "A candidate that only ties V41 head-to-head or wins only against weak controls does not justify upload because latest-two already contains V41.",
+    "A candidate with a mismatched source hash, non-DONE result, or incomplete provenance cannot be cited or uploaded."
+  ],
+  "solution": [
+    "Ingest the latest public kernels into a dated OSS capture index without executing notebook cells.",
+    "Run a hash-locked train screen for Ahmed V42 and Lynn V4 directly against the local V41 fixture.",
+    "Stop immediately unless Ahmed V42 is strictly better than V41 on the train block with zero crashes and no source mismatch."
+  ],
+  "candidate_sources": {
+    "ahmed_v42": {
+      "kernel_id": "ahmedberatozer/kaggriculture-v42-production-that-fits-the-marke",
+      "capture_index": "replay_catalog/references/oss-captures-2026-09-15-latest.json",
+      "main_path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v42-production-that-fits-the-marke/capture-6pyc34n_/main.py",
+      "main_sha256": "ffeb182b4dfcba9f8be87b45549a3259e6497898d37925dcfab061cb97aa81ae"
+    },
+    "lynn_farming_score_v4": {
+      "kernel_id": "lynnsakurai/farming-score-v4-a-better-shop",
+      "capture_index": "replay_catalog/references/oss-captures-2026-09-15-latest.json",
+      "main_path": ".research/open_source/extracted_agents/lynnsakurai__farming-score-v4-a-better-shop/capture-zma569i7/main.py",
+      "main_sha256": "82d87084a84d4249f93a663dbc706104177cefbec5c82b712958c5ce1623f3e8"
+    }
+  },
+  "control": {
+    "name": "v41_uploaded_challenger",
+    "main_path": ".research/open_source/extracted_agents/v41/main.py",
+    "main_sha256": "8951ff93742015cba535b125223cf2e541bb7b602080fc4584f30c2613d210f3",
+    "submission_id": "56227059"
+  },
+  "splits": {
+    "train": {
+      "lo": 5296,
+      "hi": 5303,
+      "seeds": [5296, 5297, 5298, 5299, 5300, 5301, 5302, 5303],
+      "seats": ["candidate_first", "candidate_second"]
+    },
+    "validation": {
+      "lo": 5304,
+      "hi": 5319,
+      "sealed_unread_until_train_pass": true
+    },
+    "holdout": {
+      "lo": 5320,
+      "hi": 5335,
+      "sealed_unread_until_validation_pass": true
+    }
+  },
+  "metrics": {
+    "primary": "Direct head-to-head seed-cluster paired score versus V41 over both seats.",
+    "secondary": ["game W/D/L", "mean reward", "mean margin", "crash count"],
+    "not_metrics": ["public notebook score claims", "public leaderboard minute movement", "license status"]
+  },
+  "train_gate": {
+    "required_source_hashes": "all candidates must match candidate_sources exactly",
+    "required_status": "all games DONE",
+    "ahmed_v42_minimum": "paired_score > 0.5 versus V41 and game losses == 0",
+    "lynn_role": "descriptive only; cannot authorize upload in this card",
+    "on_fail": "DECIDED_REJECT_OR_INCONCLUSIVE_TRAIN_SCREEN; do not read validation or holdout"
+  },
+  "upload_gate": {
+    "allowed_only_if": [
+      "Ahmed V42 passes train, validation, and holdout against V41 under exact source hash checks.",
+      "Release verification passes: pytest, boundary_scan, smoke720, build id, one run_episode, package, and submission guard.",
+      "Current Kaggle submission limits and latest-two state are queried immediately before upload."
+    ],
+    "forbidden_actions_before_gate": [
+      "Do not modify root main.py, actions.json, or LICENSE.txt.",
+      "Do not upload from train-only evidence.",
+      "Do not restore or rotate latest-two from publicScore movement."
+    ]
+  },
+  "compute_budget": {
+    "train_games": 32,
+    "workers": "2 to 4 for train; increase only after memory is stable",
+    "stop_on_first_gate_failure": true
+  },
+  "deliverables": [
+    "replay_catalog/references/oss-captures-2026-09-15-latest.json",
+    "src/agent/experiments/results/public_code_latest_v42_screen/train_screen.jsonl",
+    "src/agent/experiments/results/public_code_latest_v42_screen/train_summary.json",
+    "src/agent/experiments/results/public_code_latest_v42_screen/decision.json",
+    "docs/RESEARCH.md",
+    "docs/EXPERIMENT_HISTORY.md"
+  ]
+}
