@@ -1,0 +1,53 @@
+{
+ "card_id": "CARD-TOWN-DRAIN-PRICE-PATH-20260921",
+ "card_number": 38,
+ "card_number_note": "main's RESEARCH table reserves ordinal 38, but parallel unmerged branches already hold cards 38-41; the portfolio renumbering at merge owns this field, not this file",
+ "class": "DIAGNOSTIC",
+ "submission_capable": false,
+ "distance_to_upload": "none: this card produces no candidate code and no margin claim; it prices one mechanism and ships one table",
+ "registered_at": "2026-09-21T23:12:00+00:00",
+ "amended_at": "2026-09-21T23:16:00+00:00",
+ "amendment_reason": "written before any episode was read: drafting the instrument showed the first predictor list did not define the forecast the consumer would actually run, so the four predictors and the two targets are now stated as formulas and the gated horizon is fixed to day-ahead. No result existed at amendment time; the cohort pre-count that motivated the 40-per-cohort cap reads only filenames and module_version, no prices",
+ "branch": "exp/win/town-drain-price-path",
+ "lane_scope": "market",
+ "question": "Is the shared market's own town consumption big enough, over a real season, to move a product's price by more than the cost of waiting one day - and is the visible market inventory a sufficient statistic for the price an agent will be quoted next turn?",
+ "stage0_fact": "Engine source (pinned 1.32.7): market_price(item, inventory) is deterministic in the visible inventory, I0=10000 for every product while the target T is 300-400, so the whole usable price range sits within about 4% of I0; _town_consume withdraws at a fixed rate (single-product shops x2 every 4 steps, town centre one unit per product every 24 steps) with no buyer pool, so inventory may go above I0 and prices may sit above base. Local replay store already holds 136+ field episodes in replay/reference/* with observation.market.inventory and observation.market.prices per step and both players' issued market lists per step, so the census costs zero engine games.",
+ "hypothesis": "H1 (sufficiency): observed price equals market_price(item, visible inventory) up to a small number of discrete inventory-offset residues, i.e. the visible inventory is a sufficient statistic and the quote an agent reads is the curve evaluated at a nearby inventory. H2 (no carry): because production keeps inventories within a few hundred units of I0 where the curve is near-flat, the median price change attributable to town consumption alone is below 2% of base per day for every product, so 'defer the sale to earn a better price' has no field-wide carry to collect. This is the quantitative closure of the sell-timing family that cards 23/28/29/31/33/36/37 each priced only on our own games; if H2 is false for three or more products the family reopens and the next card must be a PRODUCTION_CANDIDATE on that product.",
+ "agent": "none: no policy is run or compared. The instrument reads issued actions and observations from recorded episodes only",
+ "environment": "recorded competition episodes (open-loop field data), engine module_version recorded per episode; only episodes with module_version == 1.32.7 enter the census because CARROT/TOMATO/EGG below-target pricing changed shape between 1.32.6 and 1.32.7",
+ "observation_action": "inputs per (episode, step, item): observation.market.inventory[item], observation.market.prices[item], observation.town.unlocked_shops, and both seats' action.market lists; step 0 has no previous observation so it is excluded from one-step-ahead cells",
+ "reward_return_metric": "no reward and no return: this is a market-measurement card. Reported quantities are (a) residue observed_price - market_price(item, inventory) in price units, (b) median absolute error of three pre-declared one-step-ahead predictors, (c) units per tick and per day of town consumption measured on order-free steps, (d) price change per day on order-free steps, as price units and as percent of base",
+ "predictors_preregistered": {
+  "same_step_curve": "market_price(item, inventory) evaluated on the same observation as the price being checked: the sufficiency identity for G1, not a forecast",
+  "persist": "observed price at the earlier observation of the same episode (what an agent gets for free by remembering)",
+  "drain_forecast": "market_price(item, inventory_at_earlier_observation minus the town units that observation's visible shop list implies will be withdrawn before the target step): shop ticks are every 4 steps, single-product shops withdrawing 2 per product and other shops 1, plus 1 per TOWN_CENTER_PRODUCT every 24 steps, and the tick at step t lands between observation t and observation t+1",
+  "book": "MARKET_PARAMS[item]['base'] * 0.6, the legacy season-plan booking that card 17 already found to overstate realised income"
+ },
+ "targets": "step-ahead is the price at observation i+1 predicted from observation i and is reported at both horizons; day-ahead is the price at observation i+24 predicted from observation i and is the gated target, because one step carries at most one town tick while one day carries six",
+ "order_free_step_definition": "a step where neither seat issues any market order with a positive quantity among BUY_SEED, BUY_PRODUCT, BUY_ANIMAL, SELL; on such a step nothing but town consumption can move a product's inventory, so observed inventory change is the drain and observed price change is the drain's price effect. Steps where a seat's action is None (crashed or terminated) count as issuing nothing and are reported separately in counted_as_order_free",
+ "cells": "per item, and per (item, day bucket) with day buckets 0-4, 5-9, 10-14, 15-19, 20-24, 25-29; residues additionally split by order-free versus market-active steps",
+ "seeds": "no seeds: episodes are identified by info.EpisodeId; the split below is by EpisodeId, not by seed band, because no engine episode is generated",
+ "split": "train/validation/holdout are disjoint by hash: holdout = episodes where sha256(EpisodeId) mod 4 == 0, validation = mod 4 == 1, train = the rest. Thresholds are set and reported on train; the holdout is read once for G2 and never used to choose cells, buckets or predictors. No seeded holdout band is touched.",
+ "cohort_budget": "at most 200 episodes, allocated across cohorts rather than globally so the reading stays field-wide: every replay/reference/*/episodes directory contributes its lowest-EpisodeId episodes, capped at 40 per directory. The 2026-09-21 pre-count found 610 stored episodes across seven reference cohorts and all of them report module_version 1.32.7, so the version filter is expected to exclude nothing; the per-cohort total, 1.32.7 count and other-version count are still reported so exclusion cannot be silent",
+ "gates": {
+  "G0_coverage": "tool stops, no reading: every discovered episode is either parsed or listed in failed[], and parsed + failed == discovered; at least 40 episodes on module_version 1.32.7, otherwise the decision is INSUFFICIENT_1_32_7_COVERAGE",
+  "G1_sufficiency": "for each of the 9 products on train rows, the three most common exact residue values must cover at least 90% of that product's rows; a product failing is reported as NOT_SUFFICIENT rather than dragging the whole card",
+  "G2_consumer_value": "on holdout rows and the day-ahead target, median absolute error of drain_forecast must be at most half that of persist for at least 7 of the 9 products. The step-ahead target is reported at the same two margins but not gated: at one step apart the forecast can differ from persistence only when a town tick falls between them, so it cannot be the consumer test",
+  "G3_mechanism_reading": "reported, not a pass/fail for any candidate: median price change per day on order-free steps per product, in price units and as percent of base. H2 stands only if it is below 2% of base for every product; the sell-timing family reopens if it is at or above 5% of base for three or more products"
+ },
+ "decision_labels": ["DECIDED_PRIOR_USABLE_CARRY_CLOSED", "DECIDED_PRIOR_USABLE_CARRY_OPEN", "DECIDED_PRIOR_NOT_USABLE_DIFFUSE", "INSUFFICIENT_1_32_7_COVERAGE", "TOOL_STOPPED_INCOMPLETE_COVERAGE"],
+ "stop_conditions": "G0 failure or a diffuse residue stops the card with no candidate code and no table promotion. If G1 passes but G2 fails, the curve is exact yet carries nothing an agent cannot read off the price field, so only the drain and carry measurement is kept and the price-bucket prior is not registered as a consumer.",
+ "on_pass": "the residue and carry table is registered as the input to two named consumers: (1) the price-bucket prior for the merged sell-order overlays tools/market_order_index_overlay.py and tools/tape_sale_horizon_overlay.py and for any future sell-release layer, (2) a pre-package diagnostic in docs/BLUEPRINT.md that fails when a package's booked unit prices leave the measured band. docs/PROBLEM_MAP.md MARKET-01 gains the boundary correction that SELL is bounded by own shed inventory and by the town withdrawal rate, with no buyer-pool absorption cap.",
+ "budget": "0 engine games, at most 200 recorded episodes; single process with per-episode aggregate caches under the results directory so a run is resumable; one episode payload is loaded, aggregated and released at a time, so peak memory stays at one episode; expected wall clock under 10 minutes",
+ "deliverables": [
+  "src/agent/experiments/prereg/town_drain_price_path_20260921.json (this file, before any outcome-bearing run)",
+  "tools/town_drain_price_census.py",
+  "src/agent/experiments/results/town_drain_price_path_20260921/{per_episode/*.json, census.json, decision.json}",
+  "tests/t0_contract/test_town_drain_price_census.py",
+  "docs: PROBLEM_MAP MARKET-01 correction, BLUEPRINT consumer registration, RESEARCH dated section with the measured carry"
+ ],
+ "status": "DECIDED",
+ "decision": "DECIDED_PRIOR_NOT_USABLE_NO_GAIN_OVER_PERSISTENCE",
+ "decision_ref": "src/agent/experiments/results/town_drain_price_path_20260921/decision.json",
+ "decision_note": "G0 passed on 142 episodes with zero failures and zero version exclusions; G1 passed for all nine products with residue exactly zero; G2 passed for none, so the price-bucket prior is not registered and the carry/drain tables are the kept output. The preregistered reopening condition fired on MILK, STRAWBERRY and WOOL, whose day-bucket carry reaches 22.5, 25 and 21 percent of base per day at the season tail while WHEAT is zero in every bucket."
+}
