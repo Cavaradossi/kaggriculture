@@ -1,0 +1,49 @@
+{
+ "gate": "G2_promotion_screen",
+ "card_id": "CARD-SLOT-INCREMENT-PROMOTION-PANEL-20260923",
+ "measured_at": "2026-09-23T04:09:00+00:00",
+ "engine_games_used": 550,
+ "design": "parent and ported arms, 32 fresh clusters 2300008-2300039, three committed examiners of different payload lineages, both seat orders, identical seed per arm and examiner",
+ "registered_acceptance": "one-sided Wilson or lower-bound statistic strictly above zero against every examiner, and mean paired margin at least plus 2000 coins per cluster on at least one examiner",
+ "per_examiner": {
+  "oss-countering-big3": {
+   "clusters": 32,
+   "mean_paired_delta": 280.875,
+   "paired_delta_standard_deviation": 946.9659785420641,
+   "one_sided_95_percent_lower_bound": 5.52400884721618,
+   "clusters_better_than_control": 18,
+   "clusters_worse_than_control": 14,
+   "mean_cluster_score_delta": 0.0625,
+   "clusters_needed_for_target": 2,
+   "resolution_floor_at_measured_clusters": 275.3509911527838,
+   "positive_clusters": 18,
+   "negative_clusters": 14
+  },
+  "oss-two-coins-lb-2650": {
+   "clusters": 32,
+   "mean_paired_delta": 146.96875,
+   "paired_delta_standard_deviation": 285.37205306293544,
+   "one_sided_95_percent_lower_bound": 63.99060776604044,
+   "clusters_better_than_control": 22,
+   "clusters_worse_than_control": 10,
+   "mean_cluster_score_delta": 0.0,
+   "clusters_needed_for_target": 1,
+   "resolution_floor_at_measured_clusters": 82.97814223395957,
+   "positive_clusters": 22,
+   "negative_clusters": 10
+  },
+  "oss-v53-opening-signature": {
+   "clusters": 32,
+   "mean_paired_delta": 12.59375,
+   "paired_delta_standard_deviation": 734.847180047793,
+   "one_sided_95_percent_lower_bound": -201.0790787572794,
+   "clusters_better_than_control": 9,
+   "clusters_worse_than_control": 23,
+   "mean_cluster_score_delta": 0.078125,
+   "clusters_needed_for_target": 1,
+   "resolution_floor_at_measured_clusters": 213.67282875727943,
+   "positive_clusters": 9,
+   "negative_clusters": 23
+  }
+ }
+}

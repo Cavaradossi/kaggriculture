@@ -1,0 +1,348 @@
+{
+  "kind": "online_decision_budget_baseline",
+  "captured_at": "2026-09-24T09:32:26.374954+00:00",
+  "source": "python tools/decision_budget_measure.py --seeds 1900300 1900301 --opponent tests\\fixtures\\opponents\\oss-countering-big3\\main.py",
+  "machine": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.15",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD"
+  },
+  "engine_pin": {
+    "act_timeout_seconds": 1.0,
+    "episode_reserve_seconds": 60.0
+  },
+  "entry_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+  "tape_sha256": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+  "equivalence": {
+    "seeds": {
+      "(1900300,)": [
+        [
+          "7acfa485419da9e7",
+          "89712.0"
+        ]
+      ],
+      "(1900301,)": [
+        [
+          "2fe8693dc6bb03c4",
+          "147246.0"
+        ]
+      ]
+    },
+    "all_variants_identical_per_seed": true
+  },
+  "runs": [
+    {
+      "variant": "none",
+      "seed": 1900300,
+      "turns": 719,
+      "cold_start_ms": 7.539,
+      "p50_ms": 0.0615,
+      "p95_ms": 0.1146,
+      "p99_ms": 0.2458,
+      "max_ms": 61.4294,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.115,
+      "reserve_fraction": 0.00204,
+      "action_digest": "7acfa485419da9e7",
+      "cash_seat0": 89712.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "none",
+      "seed": 1900300,
+      "turns": 719,
+      "cold_start_ms": 1.035,
+      "p50_ms": 0.059,
+      "p95_ms": 0.1007,
+      "p99_ms": 0.2135,
+      "max_ms": 68.7439,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.119,
+      "reserve_fraction": 0.00201,
+      "action_digest": "7acfa485419da9e7",
+      "cash_seat0": 89712.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "none",
+      "seed": 1900301,
+      "turns": 719,
+      "cold_start_ms": 1.002,
+      "p50_ms": 0.0608,
+      "p95_ms": 0.1084,
+      "p99_ms": 0.2364,
+      "max_ms": 61.6086,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.115,
+      "reserve_fraction": 0.00193,
+      "action_digest": "2fe8693dc6bb03c4",
+      "cash_seat0": 147246.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "none",
+      "seed": 1900301,
+      "turns": 719,
+      "cold_start_ms": 1.152,
+      "p50_ms": 0.0617,
+      "p95_ms": 0.1038,
+      "p99_ms": 0.2343,
+      "max_ms": 78.8599,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.133,
+      "reserve_fraction": 0.00223,
+      "action_digest": "2fe8693dc6bb03c4",
+      "cash_seat0": 147246.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "copy",
+      "seed": 1900300,
+      "turns": 719,
+      "cold_start_ms": 0.772,
+      "p50_ms": 0.0834,
+      "p95_ms": 0.1422,
+      "p99_ms": 0.3524,
+      "max_ms": 73.6592,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.142,
+      "reserve_fraction": 0.00238,
+      "action_digest": "7acfa485419da9e7",
+      "cash_seat0": 89712.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "copy",
+      "seed": 1900300,
+      "turns": 719,
+      "cold_start_ms": 0.852,
+      "p50_ms": 0.0902,
+      "p95_ms": 0.1574,
+      "p99_ms": 0.3743,
+      "max_ms": 74.1323,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.151,
+      "reserve_fraction": 0.00254,
+      "action_digest": "7acfa485419da9e7",
+      "cash_seat0": 89712.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "copy",
+      "seed": 1900301,
+      "turns": 719,
+      "cold_start_ms": 0.824,
+      "p50_ms": 0.0824,
+      "p95_ms": 0.1414,
+      "p99_ms": 0.2697,
+      "max_ms": 82.0986,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.149,
+      "reserve_fraction": 0.0025,
+      "action_digest": "2fe8693dc6bb03c4",
+      "cash_seat0": 147246.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "copy",
+      "seed": 1900301,
+      "turns": 719,
+      "cold_start_ms": 0.749,
+      "p50_ms": 0.0784,
+      "p95_ms": 0.1303,
+      "p99_ms": 0.2128,
+      "max_ms": 66.7441,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.131,
+      "reserve_fraction": 0.00219,
+      "action_digest": "2fe8693dc6bb03c4",
+      "cash_seat0": 147246.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "table",
+      "seed": 1900300,
+      "turns": 719,
+      "cold_start_ms": 0.712,
+      "p50_ms": 0.0662,
+      "p95_ms": 0.1076,
+      "p99_ms": 0.203,
+      "max_ms": 60.7652,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.115,
+      "reserve_fraction": 0.00192,
+      "action_digest": "7acfa485419da9e7",
+      "cash_seat0": 89712.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "table",
+      "seed": 1900300,
+      "turns": 719,
+      "cold_start_ms": 0.71,
+      "p50_ms": 0.0647,
+      "p95_ms": 0.1089,
+      "p99_ms": 0.2014,
+      "max_ms": 60.139,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.113,
+      "reserve_fraction": 0.00189,
+      "action_digest": "7acfa485419da9e7",
+      "cash_seat0": 89712.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "table",
+      "seed": 1900301,
+      "turns": 719,
+      "cold_start_ms": 0.722,
+      "p50_ms": 0.066,
+      "p95_ms": 0.106,
+      "p99_ms": 0.2116,
+      "max_ms": 70.0628,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.125,
+      "reserve_fraction": 0.00209,
+      "action_digest": "2fe8693dc6bb03c4",
+      "cash_seat0": 147246.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "table",
+      "seed": 1900301,
+      "turns": 719,
+      "cold_start_ms": 0.944,
+      "p50_ms": 0.0674,
+      "p95_ms": 0.1147,
+      "p99_ms": 0.2057,
+      "max_ms": 60.5832,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.118,
+      "reserve_fraction": 0.00199,
+      "action_digest": "2fe8693dc6bb03c4",
+      "cash_seat0": 147246.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "edit",
+      "seed": 1900300,
+      "turns": 719,
+      "cold_start_ms": 0.8,
+      "p50_ms": 0.066,
+      "p95_ms": 0.1081,
+      "p99_ms": 0.26,
+      "max_ms": 65.9633,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.12,
+      "reserve_fraction": 0.00202,
+      "action_digest": "7acfa485419da9e7",
+      "cash_seat0": 89712.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "edit",
+      "seed": 1900300,
+      "turns": 719,
+      "cold_start_ms": 0.803,
+      "p50_ms": 0.0581,
+      "p95_ms": 0.0962,
+      "p99_ms": 0.2046,
+      "max_ms": 66.6173,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.116,
+      "reserve_fraction": 0.00195,
+      "action_digest": "7acfa485419da9e7",
+      "cash_seat0": 89712.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "edit",
+      "seed": 1900301,
+      "turns": 719,
+      "cold_start_ms": 0.844,
+      "p50_ms": 0.0617,
+      "p95_ms": 0.1066,
+      "p99_ms": 0.2966,
+      "max_ms": 65.0481,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.118,
+      "reserve_fraction": 0.00199,
+      "action_digest": "2fe8693dc6bb03c4",
+      "cash_seat0": 147246.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    },
+    {
+      "variant": "edit",
+      "seed": 1900301,
+      "turns": 719,
+      "cold_start_ms": 0.984,
+      "p50_ms": 0.0576,
+      "p95_ms": 0.0922,
+      "p99_ms": 0.2269,
+      "max_ms": 73.9966,
+      "turns_over_one_second": 0,
+      "episode_act_seconds": 0.122,
+      "reserve_fraction": 0.00204,
+      "action_digest": "2fe8693dc6bb03c4",
+      "cash_seat0": 147246.0,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ]
+    }
+  ],
+  "fallback": [
+    {
+      "cold_start_ms": 0.784,
+      "calls": 800,
+      "schema_valid_fallbacks": 800,
+      "worst_ms": 74.7677,
+      "p99_ms": 0.0255
+    }
+  ]
+}

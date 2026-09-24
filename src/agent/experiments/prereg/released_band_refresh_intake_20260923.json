@@ -1,0 +1,80 @@
+{
+ "card_id": "CARD-RELEASED-BAND-REFRESH-INTAKE-20260923",
+ "topic": "released-band-refresh-intake",
+ "branch": "exp/win/released-band-refresh-intake",
+ "lane": "oss",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "distance_to_upload": "本卡按固定流水线上线：discover/capture/extract/audit/dedup/runnability 已完成，剩 behavior probe、smoke、paired screen、package audit、submission guard、上传、tag、台账与 DAG、收敛观察。",
+ "status": "DECIDED_FRESH_BATCH_ADDS_NO_UPGRADE",
+ "registered_at": "2026-09-23T19:01:15.766886+00:00",
+ "question": "2026-09-23 白天新发布的公开整包里，是否存在一个在我们冻结的考官面前配对赢过在槽参照的，值得占用一次上传额度？",
+ "operator_instruction": "操作者 18:55Z 指令：按 docs/BLUEPRINT.md 与 docs/REPLAY_GOVERNANCE.md 固化的 discover → capture → extract → audit → exact/canonical dedup → behavior probe → smoke → paired screen → package audit → submission guard → proxy-aware upload → tag → ledger/DAG → convergence wait 流水线上线最强开源代码，并在提交后继续自研。",
+ "frozen_parent": "在槽参照 = 56480046 oss-v15-market-stack（第46卡同池配对显示它不比出槽的 pipe18 弱）；pipe18 56445007 作次参照。",
+ "admitted_arms": [
+  "aurax7-kaggriculture-reactive-router",
+  "statma-kaggriculture-herd-safe-sale-window-race-ca25",
+  "statma-kaggriculture-tetsutani-demand-preserving",
+  "wzhengbiao-kaggriculture-hybu-submit",
+  "yasutakababa-kaggriculture-late-purchase-v16-submit"
+ ],
+ "refused_arms": {},
+ "stages_completed": [
+  "discover (kernels list --sort-by dateCreated + band-500 census)",
+  "capture (tools/top_tier_recruit_intake.py pulls)",
+  "extract (tools/oss_reproduce.py decoder, 同一件不另写第二个)",
+  "static audit + runnability (isolated load + one episode vs pass)",
+  "exact/canonical dedup (held_hashes 382, oss-lineage-dag.json)"
+ ],
+ "stages_remaining": [
+  "behavior probe (tools/oss_reproduce_fingerprint.py 固定探针)",
+  "smoke (tools/smoke720.py)",
+  "paired screen (冻结考官, 按簇)",
+  "package audit",
+  "submission guard",
+  "proxy-aware upload",
+  "tag",
+  "ledger/registry/DAG",
+  "convergence wait"
+ ],
+ "splits": "沿用第45卡已登记带次（screen 与 confirmation 分开），本卡不新读封存带；已消费带不得重新包装成未见验证。",
+ "metrics": "配对终局现金差按 seed cluster；双座位算一簇；过既有 +2,000 金币/簇 且 ≥11/16 正簇才可声明候选，不降线、不挑考官。",
+ "resource_budget": "behavior probe + smoke 各 1-2 局；配对筛每臂 8 簇 × 2 考官 × 2 座位 = 32 局；整卡真引擎局上限 240 局。",
+ "stop_conditions": [
+  "任何臂在固定考官上配对差下界 ≤0 即淘汰",
+  "全部臂淘汰则本卡判负收口，不开第二个带",
+  "无合格候选不得占用上传额度"
+ ],
+ "artifacts": [
+  "intake-refresh-20260923.json",
+  "intake-today.json",
+  "register-refresh-20260923.json"
+ ],
+ "known_gaps": "admitted_arms 只有名字与来源，尚无强度结论；register 文件里含每臂的作者榜位与 payload 哈希。",
+ "correction_19_02Z": "第一版预注册把 admitted_arms 写成空表：我按顶层键 admitted 去读产物，而那些文件把名单放在嵌套层（本次已用递归查找定位）。现在按产物里真实出现的名单回填，未新增任何臂。",
+ "decided_at": "2026-09-24T01:02:00+00:00",
+ "decision": {
+  "verdict": "DECIDED_FRESH_BATCH_ADDS_NO_UPGRADE",
+  "reading": "best arm wzhengbiao hybu +362/簇（7/8 正）对 pipe16，其次 yasutakababa +231（6/8）、statma sale-window +48（5/8）、statma tetsutani −259（3/8）、aurax7 reactive-router −11,734（0/8）；零 error、零非法局、80 局",
+  "why_not_an_upgrade": "全部远低于 +2,000 金币/簇 资助线；且 8 簇在此前同类配对里可分辨下限约 ±930 ⇒ 前几名与参照不可区分（不得写成非劣）。aurax7 那条早期 router 大幅落后，说明**队名榜位不能替实现定级**（第45卡按榜位筛而拒绝按名字猜，这条测量支持它）。",
+  "upload_authorization": "无。本批不产生可上传包；最强公开实现仍是我方已握有的 0909 家族，以及操作者 00:20Z 已上线的两支（其读数在本次捕获时仅 41 分钟，仍在禁判窗口内）。",
+  "evidence": "src/agent/experiments/results/released_band_refresh_intake_20260923/g2_paired_vs_pipe16.json",
+  "stages_completed": [
+   "discover",
+   "capture",
+   "extract",
+   "static audit + runnability",
+   "exact/canonical dedup",
+   "behavior probe (runnability + illegal-turn counter inside intake)",
+   "paired screen"
+  ],
+  "stages_not_reached": [
+   "package audit for a candidate",
+   "submission guard",
+   "upload",
+   "tag",
+   "ledger/DAG row",
+   "convergence wait"
+  ]
+ }
+}

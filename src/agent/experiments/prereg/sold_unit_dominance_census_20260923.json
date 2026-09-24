@@ -1,0 +1,243 @@
+{
+ "card_id": "CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923",
+ "class": "PRODUCTION_CANDIDATE",
+ "status": "DECIDED_DOMINANT_UNITS_NO_CASH",
+ "submission_capable": true,
+ "distance_to_upload": "one_instrument_gate_plus_one_existence_census_then_paired_screen_if_survivors",
+ "registered_at": "2026-09-22T19:10Z",
+ "registered_at_local_wall_clock": "2026-09-23T03:10+08:00",
+ "branch": "exp/win/sold-unit-dominance-census",
+ "lane": "planning",
+ "problem_ids": [
+  "TAPE-01",
+  "ECON-01",
+  "MARKET-01",
+  "EVAL-01",
+  "POLICY-01"
+ ],
+ "hypothesis": {
+  "observation": "Every channel that reorders, re-times or re-prices the shipped tape has been priced negative (cards 23/28/29/35/36/37/42/43), and card 42's joint screen rejected its own cash winner precisely because per-product delivered counts were unchanged digit for digit. Card 42's recorded layer probe (16 seeds, exact identity control) shows 15 of 16 input-side arms lowering delivered units, and the one arm with positive units (buy_fertilizer_x2_days1-10, +3.1/seed) has d_produced exactly 0: it grew nothing and paid 459 to earn 323. The entry's own gap to the public chassis is in delivered volume, not order placement.",
+  "assumption": "Cash is the wrong search objective for volume: a schedule that is componentwise not-worse in delivered units and strictly better in at least one is a distinct, price-independent object, and no prior card in this repository has enumerated for it. Realized per-product unit counts can be read from the pinned engine's own commit events rather than from a port.",
+  "prediction": "Within a bounded multi-factor neighbourhood of the shipped tape, reusing card 30 and card 42's already-registered move vocabulary unchanged and only swapping the objective, at least one enumerated schedule delivers a strictly greater count of some product while delivering no fewer units of any other product, measured from engine commit events over the G1 band.",
+  "solution": "G0 builds a per-product delivered-unit recorder on the same hook pattern as tools/market_cash_recorder.py and proves it reconciles per-product revenue against the seat's realized market revenue and reproduces observed cash change. G1 enumerates the frozen move vocabulary against the parent and keeps only schedules passing the componentwise delivered-unit filter, with no cash term in the objective at all. If the survivor set is empty the volume question closes at the enumerated population size; if it is not, G2 prices the survivors in the pinned engine as an ordinary paired cash screen. Nothing is promoted without that screen."
+ },
+ "unique_change": "The objective and acceptance filter only: the parent package, the move vocabulary, the seed band layout and the examiner set are inherited from already-decided cards unchanged. No new market model, no new schedule language, no re-tuning of previously priced moves.",
+ "method_family": "SEARCH",
+ "decision_scope": "FULL_POLICY",
+ "deployment_form": "FIXED_TAPE",
+ "base_policy": "root main.py shop-router-0909 entry, frozen byte identity below",
+ "fallback": "The accepted schedule is a replacement of tape rows only; if the recorder is unavailable, the identity check fails, or an emitted row is rejected by the engine, the entry plays the parent tape unchanged. No online search, fitting or model inference is introduced.",
+ "search_space": "The already-registered joint multi-factor edits over the 13 played tapes x 719 rows of actions.json: per-day quantity multipliers for seed, fertiliser, hire and land purchases, sale-quantity scaling per product window, and animal placement timing. Bounded to at most four simultaneous factors per arm, as in card 30 and card 42.",
+ "mutation_operator": "Rewrite of already-emitted action rows in the played tape (quantity, day window, or which row carries the order). No new verb, no coordinate: tile verbs still act on the unit's standing tile, and the parent's walk order is not reordered inside an arm.",
+ "evaluator": "pinned kaggle_environments 1.32.7, engine source sha256 bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e, read through the delivered-unit recorder. G1 does not score cash at all; G2 uses the paired engine screen.",
+ "acceptance_rule": "Componentwise non-degradation: for every product, delivered units (units whose sale the engine committed) of the candidate are greater than or equal to the parent's on the same seed and seat, with at least one product strictly greater, and no additional shed overflow. Cash, price and win rate are excluded from this filter by construction.",
+ "deduplication": "By the 720-step action-stream hash the repository already uses for payload families, not by source text or by summary numbers; arms that hash equal to the parent or to each other are counted once.",
+ "compiled_output": "Accepted arms stay tape rows in the shipped actions.json layout, so the deployable artifact is the same fixed tape the entry already reads; nothing about the online loop changes.",
+ "tape_or_action_artifact": "src/agent/experiments/results/sold_unit_dominance_census_20260923/candidate_tape.json - the edited rows in the same 13 x 719 slot layout the entry reads, one file per survivor, each carrying the parent's committed blob hash it was derived from",
+ "replay_equivalence": "G0 requires parent-versus-parent to be exactly zero on every recorded quantity, and every emitted candidate tape must reproduce its own fastsim-free engine replay digit for digit before any delta is read: same seed, same examiner, same seat, replayed actions equal to the emitted rows. A tape whose replay differs is an enumerator defect, not a candidate.",
+ "budget": "G0 at most 12 engine games for identity and reconciliation. G1 at most 200 engine games (arm x seed x seat, one examiner). G2 only if G1 yields survivors, at most 320 engine games across two examiners, both seats, seed clusters counted once. Total ceiling 532 engine games, roughly 22 single-core minutes at the measured 2.5 s per game, run serially where memory needs it.",
+ "frozen_parent": {
+  "entry_main_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+  "actions_json_committed_blob_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+  "engine_package": "kaggle-environments==1.32.7",
+  "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+  "note": "The tape hash is the committed blob, not a working copy: the working tree of this repository holds both CRLF and LF copies of the same file depending on the checkout, so only the blob form is reproducible from a fresh clone."
+ },
+ "data": {
+  "bands": {
+   "g0_instrument": {
+    "lo": 2000000,
+    "hi": 2000063,
+    "use": "identity and reconciliation only, not a scientific band"
+   },
+   "g1_census": {
+    "lo": 2000064,
+    "hi": 2000255,
+    "use": "existence enumeration for delivered-unit dominance"
+   },
+   "g2_screen": {
+    "lo": 2000256,
+    "hi": 2000511,
+    "use": "paired cash screen for survivors only"
+   },
+   "sealed": {
+    "lo": 2000512,
+    "hi": 2000767,
+    "use": "unread holdout, opened only by a later card"
+   }
+  },
+  "band_walk": "python tools/mission_chain_seed_walk.py 2000000 2000767 reported band_clean true over 1874 scanned files before registration",
+  "seats": "both; a seed with two seats is one cluster, not two observations",
+  "splits_are_disjoint": true
+ },
+ "frozen_examiners": [
+  {
+   "role": "in_slot_reference",
+   "artifact": "tests/fixtures/opponents/oss-pipe18",
+   "why": "current latest-two member and the strongest verified public lineage"
+  },
+  {
+   "role": "in_slot_reference",
+   "artifact": "tests/fixtures/opponents/oss-farmer-wheat",
+   "why": "the other current latest-two member"
+  },
+  {
+   "role": "parent_control",
+   "artifact": "root main.py",
+   "why": "the frozen parent itself, used for the paired delta and the identity control"
+  }
+ ],
+ "metrics": [
+  "per-product delivered units and produced units, candidate minus parent, same seed and seat",
+  "arm count surviving the componentwise filter, and the enumerated population size",
+  "recorder reconciliation error: per-product revenue sum versus realized market revenue, and unit count versus committed orders",
+  "identity control: parent against parent must give exactly zero on every quantity",
+  "for survivors only: paired cash delta per seed cluster, clusters strictly positive, one-sided 95% lower bound, crash and illegal-action counts"
+ ],
+ "gates": {
+  "g0_instrument": "Identity control exact on three seeds and both seats; per-product revenue reconciles to the seat's realized market revenue to the coin; two processes agree digit for digit. Any failure means the recorder is wrong and no G1 number may be read.",
+  "g1_existence": "Enumerate the frozen vocabulary over the G1 band with cash excluded from the objective; report the population size and the survivor set.",
+  "g2_paired_cash": "Run only if survivors exist, in the pinned engine, both seats, against both in-slot references; a survivor that does not pair positive is reported and not promoted.",
+  "release": "Any candidate leaving G2 positive still requires the full release set, the fail-closed submission guard, package audit and the operator's slot decision."
+ },
+ "stop_conditions": [
+  "identity control nonzero, or reconciliation failure: the instrument is wrong, report the defect, no conclusion about volume",
+  "empty survivor set: DECIDED_NO_DOMINANT_SCHEDULE_IN_ENUMERATED_NEIGHBOURHOOD, with the claim limited to the enumerated population and vocabulary",
+  "survivors exist but none pairs positive in G2: DECIDED_DOMINANT_UNITS_NO_CASH, which is also evidence that delivered units and cash decouple on this parent",
+  "game budget exhausted before the enumeration completes: report the partial population and stop; the band layout is not reused to finish the job",
+  "an arm survives only by changing walk order or introducing a coordinate: that is outside this card's unique change, so it is reported as a defect of the enumerator, not as a candidate"
+ ],
+ "deliverables": [
+  "tools/delivered_units_recorder.py plus its contract tests",
+  "src/agent/experiments/results/sold_unit_dominance_census_20260923/g0_identity.json",
+  "the same directory holding g1_census.json with the population size, per-arm unit vectors and the survivor set, and g2_screen.json only if there are survivors",
+  "a decision.json naming the decision, the measured quantities and the explicit non-refutation scope",
+  "docs/RESEARCH.md updated with the decision and the stable conclusion routed to docs/MODELING.md"
+ ],
+ "assembly_pipeline": {
+  "already_in_parent": [
+   "tape playback",
+   "shop route at step 144",
+   "final plan switch at step 648",
+   "terminal liquidation at step 718",
+   "weed and shed repairs",
+   "market order truncation to ten"
+  ],
+  "single_module_transfer": "one replacement tape row set, applied to the parent unchanged",
+  "combination_ablation": "not applicable unless two survivors are combined, which would be a separate card",
+  "reverse_ablation": "a survivor must lose its dominance when its own edited rows are removed"
+ },
+ "progress": {
+  "g0": {
+   "recorded_at": "2026-09-22T19:21Z",
+   "recorded_at_as_first_written": "2026-09-23T03:21Z",
+   "evidence": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g0_identity.json",
+   "cross_process_copy": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g0_identity_process2.json",
+   "games": 12,
+   "engine": "pinned kaggle_environments 1.32.7",
+   "entry_sha256_verified": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+   "repeats_identical": true,
+   "second_process_identical": true,
+   "all_coin_gaps_zero": true,
+   "statuses": "all runs DONE/DONE",
+   "committed_sell_rows_per_seed": {
+    "2000000": 3001,
+    "2000001": 2903,
+    "2000002": 2901
+   },
+   "delivered_unit_examples_seed_2000000_seat_0": {
+    "WOOL": 271,
+    "FERTILIZER": 343,
+    "STRAWBERRY": 249,
+    "WHEAT": 297,
+    "MILK": 191,
+    "MELON": 72,
+    "CARROT": 84
+   },
+   "not_instrumented": "produced units; see tools/delivered_units_recorder.py docstring for why a shed-derived count would double-count same-turn harvests",
+   "g1_open": false
+  },
+  "g1": {
+   "recorded_at": "2026-09-22T19:45Z",
+   "recorded_at_as_first_written": "2026-09-23T03:45Z",
+   "evidence_first_cluster": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g1_census_seed2000064.json",
+   "arms_registered": 10,
+   "seeds_run": [
+    2000064,
+    2000065,
+    2000066,
+    2000067,
+    2000068,
+    2000069,
+    2000070,
+    2000071,
+    2000072,
+    2000073
+   ],
+   "games": 200,
+   "distinct_candidate_streams": 10,
+   "survivors": [
+    "single_days_1_5_x20"
+   ],
+   "reading": "One arm of ten dominates, and only on four of ten clusters: doubling the parent's quantity-bearing orders in days 1-5 delivers five to seven more WHEAT units and no fewer of anything else. The other six clusters lose a product to the same arm, so the certificate is per world. Whether six wheat units are worth their shared-market price impact is G2's question, not this one.",
+   "defect_fixed_before_any_run": "market slots are padded with empty lists, so the verb test ran before the length test and raised IndexError; caught with zero games played and fixed in place",
+   "summary": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g1_census_summary.json",
+   "survivor_rows": 4
+  },
+  "g2": {
+   "recorded_at": "2026-09-22T20:33Z",
+   "decision": "DECIDED_DOMINANT_UNITS_NO_CASH",
+   "evidence": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g2_screen.json",
+   "decision_evidence": "src/agent/experiments/results/sold_unit_dominance_census_20260923/decision.json",
+   "mechanism_evidence": "src/agent/experiments/results/sold_unit_dominance_census_20260923/g2_revenue_decomposition.json",
+   "clusters": 15,
+   "seeds": "2000256-2000270, read; 2000271-2000511 unread; the sealed band untouched",
+   "games": "120 cluster games, 12 wiring, 4 reverse ablation and resume proof, 8 revenue attribution, at most 133 discarded by the segmentation defect named in A4: at most 277 of the registered 320",
+   "pooled_mean": 350.1,
+   "pooled_one_sided_95_lower_bound": -4059.7,
+   "positive_clusters_of_15": 8,
+   "per_examiner_means": {"king-buy30-sell25": 2352.6, "oss-v53-opening-signature": -776.1},
+   "neither_examiner_resolves": true,
+   "reverse_ablation_exact": true,
+   "resume_proof_identical": true,
+   "reading": "The survivor's extra wheat is real and never costs another product - 1 to 28 more units across all 60 cells of the screen - and it is worth about 276 coins a season. The same edit moves realized prices by 25,000 to 40,000 coins, with the sign set by the world and by who holds the other side of the book, so the gate's registered cash bar cannot be cleared by delivering volume. That the arm loses money is not established either: no examiner resolves in either direction at 15 clusters."
+  }
+ },
+ "preregistration_amendments": [
+  {
+   "id": "A1",
+   "recorded_at": "2026-09-22T19:30Z",
+   "recorded_at_as_first_written": "2026-09-23T03:30Z",
+   "before_any_further_outcome_was_read": true,
+   "what": "G1 enumerates ten seed clusters of the registered band (2000064-2000073), not all 192 seeds the band could hold.",
+   "why": "The registered G1 ceiling is 200 engine games and each arm is played as a paired episode, so 10 arms x 10 seeds x 2 games is exactly the budget. Stating the cluster count now keeps the population from being chosen after the numbers are seen.",
+   "scope_effect": "Any decision naming an empty survivor set is bounded by these ten clusters and this ten-arm vocabulary; it is not a claim about the whole band or about other vocabularies."
+  },
+  {
+   "id": "A2",
+   "recorded_at": "2026-09-22T19:55Z",
+   "before_any_further_outcome_was_read": true,
+   "what": "The two registered in-slot examiner paths do not exist, so G2 runs against the examiner set below instead: king-buy30-sell25 (committed blob sha256 708a5f03b54bc6ecc5414f502b2ff0b56cdc83ac3c900448a7286d82fbb47f48) and oss-v53-opening-signature (committed blob sha256 20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e).",
+   "defect_found": "frozen_examiners named tests/fixtures/opponents/oss-pipe18 and tests/fixtures/opponents/oss-farmer-wheat. Neither directory exists in any branch of this repository. The bytes for those two packages live only in the gitignored .research/ extraction and dist/*.tar.gz of one machine, and replay_catalog/submission_artifacts.json records both as status UPLOADED_WAITING_PUBLIC with license UNVERIFIED_NO_LICENSE_CAPTURED, so no clone of this repository could have replayed G2 as registered.",
+   "second_defect": "G1 as run used tests/fixtures/opponents/king-buy30-sell25, which was not in the registered examiner set. That deviation is ratified here rather than hidden: the survivor certificate is a certificate against the king examiner, and G2 re-runs the pairing against a second, third-party examiner so the cash question is not asked of one world generator only.",
+   "why": "Chosen by two rules stated before any G2 number was read: the examiner must be tracked in Git so the gate is reproducible from a clone, and it must be byte-verifiable against a catalog row. The king is in-repo authored and is the examiner G1 already saw; oss-v53-opening-signature is the fixture whose bytes the catalog row ART-OSS-V53-OPENING-SIGNATURE-20260921 already pins as source_sha256, so the second examiner is an unrelated third-party strategy at a measured strength. Neither was selected by its effect on this candidate.",
+   "scope_effect": "G2 answers the paired-cash question against these two examiners and the parent control. It is not a measurement against the current live latest-two pair, whose bytes are not in the repository; a decision of DECIDED_DOMINANT_UNITS_NO_CASH or a positive reading must say so."
+  },
+  {
+   "id": "A3",
+   "recorded_at": "2026-09-22T19:55Z",
+   "what": "Every hand-written timestamp in this file before A2 was the machine's Beijing wall clock wearing a Z suffix. The four affected fields now carry the true UTC value plus recorded_at_as_first_written, so the ordering of events is unchanged and the mistake is visible.",
+   "why": "The card id dates from the local calendar (20260923) while the machine's UTC was still 2026-09-22, and the tools write captured_at from gmtime. The result was preregistration stamps eight hours ahead of the evidence they describe, which would read as a pre-registration written after the run. Repo rule: convert +8 for Beijing, never treat a bare clock as UTC.",
+   "scope_effect": "No measurement changes. Any later reader comparing this file with the results directory should use the captured_at fields in the JSON evidence as the clock of record."
+  },
+  {
+   "id": "A4",
+   "recorded_at": "2026-09-22T20:26Z",
+   "before_any_further_outcome_was_read": true,
+   "what": "G2 reads 15 seed clusters (2000256-2000270) and then closes, not the 37 first planned, under registered stop condition 4: the game budget is spent.",
+   "why": "The first version of tools/sold_unit_cash_screen.py segmented its run by wall clock but queued every remaining cluster into one worker pool, so when the clock fired the pool kept draining and played episodes whose results were thrown away. The evidence file's own stamps bound the waste: recording stopped at 2026-09-22T20:11:23Z with seven clusters while the process ran on until 20:20:03Z, about 640 seconds of engine time, which at this engine's fastest observed rate of 4.8 seconds a game is at most 133 discarded games. The tool now segments by cluster count, refuses to read a directory where one seed was recorded twice, and counts the discarded games against the ceiling instead of ignoring them.",
+   "accounted_games": "15 clusters x 8 = 120, plus 12 spent wiring the cells, plus 4 for the reverse ablation and the resume proof, plus 8 for the revenue attribution on two already-recorded worlds, plus at most 133 discarded: at most 277 of the registered 320.",
+   "scope_effect": "The screen's population is these 15 clusters against the two examiners named in A2. The remaining 236 seeds of the G2 band stay unread and are recorded as unread in the seed registry; the sealed band was never opened."
+  }
+ ]
+}

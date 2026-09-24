@@ -1,0 +1,362 @@
+--- 
++++ 
+@@ -0,0 +1,14 @@
++# ===== ATTRIBUTION (added by the porting card; upstream notices retained below) =====
++# Derivative work assembled for Kaggriculture research:
++#   - primary/base: pipe18 OSS package, source sha256 a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7
++#     (its own header and upstream Apache-2.0 notices follow immediately below)
++#   - ported segment appended at the end of this file:
++#     aurax7/kaggriculture-shop-router-reactive-v7, source sha256 527c0bee7877ec2a310b0c9140c3e87e1e4eefbaee4a9aae67bd4fb96f4eb970
++#     Ported verbatim as AST source segments: advance_sales -> frontload chain,
++#     _future_market/_simulate/_price/_shape/_fib/_standard, and the _r60_* guard
++#     cluster, plus constants hoisted from that module. No behavioural edit was made
++#     to the ported code; the only additions are the gating wrappers and this header.
++#   License review was waived by the operator as a workflow gate; no license
++#   conclusion is asserted here. Upstream license/attribution status is unchanged.
++# ===== END ATTRIBUTION =====
++
+@@ -6878,0 +6893,344 @@
++
++
++# ===== PORTED from aurax7 reactive-v7: module 1 + module 2 (both OFF) =====
++_SEED_COST = {'WHEAT': 10, 'CARROT': 20, 'TOMATO': 50, 'STRAWBERRY': 100, 'MELON': 80}
++_LAND_PRICES = [1000, 2000, 4000]
++_MARKET_PARAMS = {'WHEAT': {'base': 25, 'I0': 10000, 'T': 400, 'below_func': 'sqrt', 'below_target': 0.8, 'above_func': 'log', 'above_target': 0.2}, 'CARROT': {'base': 35, 'I0': 10000, 'T': 450, 'below_func': 'hinge', 'below_target': 1.0, 'above_func': 'sqrt', 'above_target': 0.7}, 'TOMATO': {'base': 60, 'I0': 10000, 'T': 200, 'below_func': 'hinge', 'below_target': 0.4, 'above_func': 'sqrt', 'above_target': 0.6}, 'STRAWBERRY': {'base': 120, 'I0': 10000, 'T': 100, 'below_func': 'sqrt', 'below_target': 0.7, 'above_func': 'linear', 'above_target': 1.6}, 'MELON': {'base': 250, 'I0': 10000, 'T': 300, 'below_func': 'log', 'below_target': 0.2, 'above_func': 'sq', 'above_target': 3.6}, 'EGG': {'base': 50, 'I0': 10000, 'T': 332, 'below_func': 'hinge', 'below_target': 0.4, 'above_func': 'log', 'above_target': 0.2}, 'MILK': {'base': 160, 'I0': 10000, 'T': 122, 'below_func': 'sqrt', 'below_target': 0.6, 'above_func': 'linear', 'above_target': 1.6}, 'WOOL': {'base': 200, 'I0': 10000, 'T': 105, 'below_func': 'log', 'below_target': 0.2, 'above_func': 'sq', 'above_target': 3.2}, 'FERTILIZER': {'base': 100, 'I0': 10000, 'T': 200, 'below_func': 'linear', 'below_target': 0.4, 'above_func': 'linear', 'above_target': 0.4}}
++_PRICE_FLOOR = 1
++_ANIMAL_COST = {'CHICKEN': 150, 'GOOSE': 300, 'COW': 400, 'SHEEP': 500}
++_HINGE_GAIN = 8.0
++LOOKAHEAD = 2
++MIN_UNITS = 1
++PREMIUM = ('STRAWBERRY', 'WOOL', 'EGG', 'MILK', 'MELON', 'CARROT', 'TOMATO')
++PROTECT_FIRST = True
++
++def advance_sales(obs, market, future_market, telemetry=None, max_orders=10, items=PREMIUM):
++    """market: list of orders (already front-loaded or not). future_market: callable(obs) -> next step's tape market list or None.
++    Returns a new list (advanced sells prepended) or the original list."""
++    try:
++        step = int(obs["step"])
++        if step % 24 == 23 or step >= 718:
++            return market
++        nxt = []
++        for off in range(1, LOOKAHEAD + 1):
++            m_off = future_market(obs, off) if LOOKAHEAD > 1 else future_market(obs)
++            if m_off:
++                nxt += [o for o in m_off if isinstance(o, (list, tuple)) and o]
++        if not nxt:
++            return market
++        want = {}
++        # the parent's sale-credit overlay funds feed purchases from the FIRST order of a turn when it is a
++        # non-wheat SELL; advancing that item starves the credit -> leave the first-listed sell alone
++        first = next((o for o in nxt if isinstance(o, (list, tuple)) and o), None)
++        protected = first[1] if first and len(first) > 2 and first[0] == "SELL" and PROTECT_FIRST else None
++        for o in nxt:
++            if isinstance(o, (list, tuple)) and len(o) > 2 and o[0] == "SELL" and o[1] in items and o[1] != protected:
++                try: want[o[1]] = want.get(o[1], 0) + max(0, int(o[2]))
++                except Exception: pass
++        if not want:
++            return market
++        shed = obs["private"]["shed"]
++        cur = [list(o) for o in (market or []) if isinstance(o, (list, tuple)) and o]
++        selling_now = {}
++        for o in cur:
++            if len(o) > 2 and o[0] == "SELL":
++                try: selling_now[o[1]] = selling_now.get(o[1], 0) + max(0, int(o[2]))
++                except Exception: pass
++        extra = []; merged = 0
++        for item, q in want.items():
++            avail = int(shed.get(item, 0)) - selling_now.get(item, 0)
++            n = min(q, avail)
++            if n < MIN_UNITS:
++                continue
++            # merge into an existing SELL of the same item (quantities are caps), else add an order
++            hit = next((o for o in cur if len(o) > 2 and o[0] == "SELL" and o[1] == item), None)
++            if hit is not None:
++                hit[2] = int(hit[2]) + n; merged += n
++            else:
++                extra.append(["SELL", item, n])
++        if len(cur) + len(extra) > max_orders:
++            # keep only what fits (order of `want` = tape order)
++            extra = extra[: max(0, max_orders - len(cur))]
++            if telemetry is not None:
++                telemetry["advance_declined_full"] = telemetry.get("advance_declined_full", 0) + 1
++        if not extra and not merged:
++            return market
++        if telemetry is not None:
++            telemetry["advance_turns"] = telemetry.get("advance_turns", 0) + 1
++            telemetry["advance_units"] = telemetry.get("advance_units", 0) + sum(e[2] for e in extra) + merged
++        return extra + cur
++    except Exception:
++        if telemetry is not None:
++            telemetry["advance_errors"] = telemetry.get("advance_errors", 0) + 1
++        return market
++
++def frontload(obs, market, params=None, telemetry=None):
++    """Return a reordered copy of `market` (list of orders) or the original list."""
++    if not isinstance(market, list) or len(market) < 2: return market
++    orders = [list(o) for o in market if isinstance(o, (list, tuple)) and o]
++    if len(orders) != len(market): return market
++    # groups: A = SELL that is not the sell leg of a same-item buy->sell wash;
++    #         B = BUY_PRODUCT and wash SELLs (original relative order);
++    #         C = everything else (original relative order)
++    A, B, C = [], [], []
++    for j, o in enumerate(orders):
++        op = o[0]
++        if op == "SELL":
++            wash = any(p[0] == "BUY_PRODUCT" and len(p) > 1 and len(o) > 1 and p[1] == o[1] for p in orders[:j])
++            (B if wash else A).append(o)
++        elif op == "BUY_PRODUCT":
++            B.append(o)
++        else:
++            C.append(o)
++    new = A + B + C
++    if new == orders: return market
++    try:
++        me = int(obs["player"]); farm = obs["farms"][me]; private = obs["private"]
++        money = float(farm["money"]); shed_total = sum(int(v) for v in private["shed"].values())
++        inv = {k: int(v) for k, v in obs["market"]["inventory"].items()}
++        hires_today = int(farm.get("hires_today", 0)); n_land_extra = max(0, len(farm.get("unlocked_quadrants", ["NW"])) - 1)
++        params = params or _MARKET_PARAMS
++        for pressure in (0, 1):
++            ok_old, _ = _simulate(orders, money, shed_total, inv, hires_today, n_land_extra, params, pressure)
++            ok_new, _ = _simulate(new, money, shed_total, inv, hires_today, n_land_extra, params, pressure)
++            if not ok_old or not ok_new:
++                if telemetry is not None: telemetry["frontload_declined"] = telemetry.get("frontload_declined", 0) + 1
++                return market
++    except Exception:
++        return market
++    if telemetry is not None:
++        telemetry["frontload_turns"] = telemetry.get("frontload_turns", 0) + 1
++    return new
++
++def _future_market(obs, offset=1):
++    """The parent's plan (tape) market list for step+offset, or None before its route is chosen."""
++    try:
++        step = int(obs["step"]) + offset
++        if step >= 719:
++            return None
++        impl = _IMPL
++        players = impl.chassis.players
++        native = players.get(int(obs["player"])) if isinstance(players, dict) else None
++        route = 2 if step >= 648 else (native or {}).get("route")
++        if route is None:
++            return None
++        return impl.chassis.routes[route][step].get("market")
++    except Exception:
++        return None
++
++def _simulate(orders, money, shed_total, inv, hires_today, n_land_extra, params, opp_pressure=0):
++    """Solo execution of one market list under the interpreter's per-unit rules.
++    opp_pressure>0 makes buys/sells pessimistic (inventory moves an extra unit per unit
++    executed, as it would against a lockstep opponent doing the same).
++    Returns (all_executed, money_after)."""
++    inv = dict(inv); money = float(money); shed = int(shed_total)
++    for o in orders:
++        if not isinstance(o, (list, tuple)) or not o: return False, money
++        op = o[0]
++        if op == "HIRE":
++            c = _fib(hires_today)
++            if money < c: return False, money
++            money -= c; hires_today += 1; continue
++        if op == "BUY_LAND":
++            if n_land_extra >= len(_LAND_PRICES): return False, money
++            c = _LAND_PRICES[n_land_extra]
++            if money < c: return False, money
++            money -= c; n_land_extra += 1; continue
++        if len(o) < 3: return False, money
++        try: n = int(o[2])
++        except Exception: return False, money
++        if n <= 0: return False, money
++        item = o[1]
++        if op == "SELL":
++            if item not in params: return False, money
++            for _ in range(n):
++                p = _price(item, inv[item], params)
++                money += p
++                if p > 1: inv[item] += 1 + opp_pressure
++                shed -= 1
++        elif op == "BUY_PRODUCT":
++            if item not in ("WHEAT", "FERTILIZER"): return False, money
++            for _ in range(n):
++                p = _price(item, inv[item] - 1, params)
++                if money < p or shed >= 100: return False, money
++                money -= p; inv[item] -= 1 + opp_pressure; shed += 1
++        elif op == "BUY_SEED":
++            if item not in _SEED_COST: return False, money
++            c = _SEED_COST[item] * n
++            if money < c: return False, money
++            money -= c
++        elif op == "BUY_ANIMAL":
++            if item not in _ANIMAL_COST: return False, money
++            for _ in range(n):
++                c = _ANIMAL_COST[item]
++                if money < c or shed >= 100: return False, money
++                money -= c; shed += 1
++        else:
++            return False, money
++    return True, money
++
++def _price(item, inventory, params):
++    p = params[item]; base = p["base"]; I0 = p["I0"]; T = p["T"]
++    if inventory < I0:
++        amp = p["below_target"] * base / _shape(p["below_func"], T, T)
++        v = base + amp * _shape(p["below_func"], I0 - inventory, T)
++    else:
++        amp = p["above_target"] * base / _shape(p["above_func"], T, T)
++        v = base - amp * _shape(p["above_func"], inventory - I0, T)
++    return max(_PRICE_FLOOR, int(round(v)))
++
++def _shape(func, x, T=None):
++    x = max(0.0, x)
++    if func == "linear": return x
++    if func == "sq": return x * x
++    if func == "sqrt": return math.sqrt(x)
++    if func == "log": return math.log(1.0 + x)
++    if func == "log10": return math.log10(1.0 + x)
++    if func == "hinge":
++        if not T or T <= 0: return x
++        u = x / T
++        return u + _HINGE_GAIN * max(0.0, u - 1.0) ** 2
++    return x
++
++def _fib(n):
++    a, b = 1, 1
++    for _ in range(n): a, b = b, a + b
++    return a
++
++def _standard(configuration):
++    if configuration is None: return True
++    try:
++        for k, v in (("boardSize", 10), ("turnsPerDay", 24), ("shedCapacity", 100), ("maxMarketOrdersPerTurn", 10), ("farmHandCostMult", 1)):
++            if configuration.get(k, v) != v: return False
++        if configuration.get("marketParams", None): return False
++    except Exception:
++        return False
++    return True
++
++# --- module 2 ---
++_R60_ANIMAL_COST = {'GOOSE': 300, 'COW': 400, 'SHEEP': 500}
++_R60_ANIMAL_INTERVAL = {'GOOSE': 1, 'COW': 2, 'SHEEP': 3}
++_R60_ANIMAL_PRODUCT = {'GOOSE': 'EGG', 'COW': 'MILK', 'SHEEP': 'WOOL'}
++_R60_SURVIVAL_REPORT = {"opening_changed_turns": 0, "opening_seed_units_suppressed": 0}
++_V7_R60_STATES = {}
++
++def _r60_survival_guard(obs,action,state):
++    """Use the last two actions only when an observed animal would escape tonight."""
++    pending=state.pop('pending_feeds',[])
++    if pending:
++        farm=obs['farms'][obs['player']]
++        for x,y in pending:
++            tile=farm['tiles'][y][x]
++            if not isinstance(tile,dict) or tile.get('fed_today'):_R60_SURVIVAL_REPORT['rescue_confirmed']+=1
++            else:_R60_SURVIVAL_REPORT['rescue_failed']+=1
++    day=int(obs['step'])//24;hour=int(obs['step'])%24
++    # Survival after the season has no terminal value, and hour 22 is the final
++    # actionable observation on the standard 719-action horizon.
++    if day>=29 or hour<22:return action
++    risks=_r60_risks(obs)
++    if not risks:return action
++    _R60_SURVIVAL_REPORT['endangered_observations']+=1
++    farm=obs['farms'][obs['player']];private=obs['private']
++    positions=[tuple(farm['farmer'])]+[tuple(p) for p in farm['hands']]
++    commands=_r60_commands(action,len(positions));targets={xy for _,xy,_ in risks}
++    protected=_r60_parent_feeds(obs,commands,targets);assigned=set();requested=[];changed=False
++    for _,target,_ in risks:
++        if target in protected:continue
++        remaining_moves=23-hour
++        options=[]
++        for actor,(pos,inv) in enumerate(zip(positions,private['inventories'])):
++            if actor in assigned or int(inv.get('WHEAT',0))<=0:continue
++            distance=abs(pos[0]-target[0])+abs(pos[1]-target[1])
++            if distance>remaining_moves:continue
++            command=commands[actor];op=command[0] if command else 'PASS'
++            # Prefer a clean carrier and an otherwise idle command. A carried animal
++            # is especially expensive to strand, so it receives the largest penalty.
++            animal_cargo=sum(max(0,int(inv.get(a,0))) for a in _R60_ANIMAL_PRODUCT)
++            other_cargo=sum(max(0,int(v)) for k,v in inv.items() if k!='WHEAT')
++            importance={'PASS':0,'CARE':1,'COLLECT_FERTILIZER':1,'WATER':2,
++                        'HARVEST':3,'PLACE':4,'PLANT':4,'FEED':5}.get(op,2)
++            options.append((bool(animal_cargo),bool(other_cargo),distance,importance,actor,pos))
++        if not options:continue
++        *_,actor,pos=min(options);command=_r60_step_toward(pos,target)
++        if commands[actor]!=command:
++            commands[actor]=command;changed=True
++            if command[0]=='FEED':
++                requested.append(target);_R60_SURVIVAL_REPORT['rescue_feed_requests']+=1
++            else:_R60_SURVIVAL_REPORT['rescue_moves']+=1
++        assigned.add(actor)
++    if not changed:return action
++    guarded=copy.deepcopy(action);guarded['farmer']=commands[0];guarded['hands']=commands[1:]
++    if requested:state['pending_feeds']=requested
++    _R60_SURVIVAL_REPORT['rescue_changed_turns']+=1
++    return guarded
++
++def _r60_commands(action,count):
++    commands=[copy.deepcopy(action.get('farmer') or ['PASS'])]
++    commands.extend(copy.deepcopy(action.get('hands') or []))
++    commands.extend([['PASS'] for _ in range(max(0,count-len(commands)))])
++    return commands[:count]
++
++def _r60_parent_feeds(obs,commands,targets):
++    farm=obs['farms'][obs['player']];private=obs['private']
++    positions=[tuple(farm['farmer'])]+[tuple(p) for p in farm['hands']]
++    safe=set()
++    for actor,(pos,command) in enumerate(zip(positions,commands)):
++        inv=private['inventories'][actor] if actor<len(private['inventories']) else {}
++        if command and command[0]=='FEED' and inv.get('WHEAT',0)>0 and pos in targets:safe.add(pos)
++    return safe
++
++def _r60_risks(obs):
++    day=int(obs['step'])//24;prices=obs['market']['prices'];farm=obs['farms'][obs['player']]
++    risks=[]
++    for y,row in enumerate(farm['tiles']):
++        for x,tile in enumerate(row):
++            if not isinstance(tile,dict) or not tile.get('animal'):continue
++            if tile.get('fed_today') or int(tile.get('consecutive_unfed',0))<1:continue
++            animal=tile['animal'];product=_R60_ANIMAL_PRODUCT[animal]
++            remaining=max(0,29-day);future=(remaining+_R60_ANIMAL_INTERVAL[animal]-1)//_R60_ANIMAL_INTERVAL[animal]
++            loss=_R60_ANIMAL_COST[animal]+future*max(1,int(prices.get(product,1)))
++            risks.append((loss,(x,y),animal))
++    return sorted(risks,reverse=True)
++
++def _r60_step_toward(start,target):
++    x,y=start;tx,ty=target
++    if x<tx:return ['EAST']
++    if x>tx:return ['WEST']
++    if y<ty:return ['SOUTH']
++    if y>ty:return ['NORTH']
++    return ['FEED']
++_V7_M1_ON = True
++_V7_M2_ON = False
++
++
++def v7_m2_apply(observation, action):
++    if not _V7_M2_ON:
++        return action
++    try:
++        return _r60_survival_guard(observation, action, _V7_R60_STATES)
++    except Exception:
++        return action
++
++
++def v7_m1_apply(observation, action):
++    if not _V7_M1_ON:
++        return action
++    try:
++        market = list(action.get("market") or [])
++        advanced = advance_sales(observation, market, _future_market, {})
++        fronted = frontload(observation, advanced, None, {})
++        out = dict(action)
++        out["market"] = fronted
++        return out
++    except Exception:
++        return action
++
++
++_V7_PARENT_AGENT = agent
++
++
++def agent(observation, configuration=None):
++    act = _V7_PARENT_AGENT(observation, configuration)
++    act = v7_m2_apply(observation, act)
++    act = v7_m1_apply(observation, act)
++    return act

@@ -1,0 +1,201 @@
+{
+  "kind": "recruitment_panel",
+  "card_id": "CARD-RELEASED-BAND-500-RECRUITMENT-20260923",
+  "preregistration": "src/agent/experiments/prereg/released_band_500_recruitment_20260923.json",
+  "gate": "identity",
+  "captured_at": "2026-09-23T09:30:20.576322+00:00",
+  "engine_pin": "kaggle-environments 1.32.7, seed via configuration",
+  "both_sides_isolated": true,
+  "examiners": {
+    "oss-countering-big3": "tests/fixtures/opponents/oss-countering-big3/main.py"
+  },
+  "clusters_designed": 8,
+  "clusters_requested": [
+    2400400,
+    2400401,
+    2400402,
+    2400403,
+    2400404,
+    2400405,
+    2400406,
+    2400407
+  ],
+  "arms": {
+    "parent_pipe18": ".panel/reference/main.py",
+    "identity_replica": ".panel/identity/main.py"
+  },
+  "rows_in_ledger": 104,
+  "per_examiner": {
+    "oss-countering-big3": {
+      "control_arm": "parent_pipe18",
+      "target_per_cluster": 0.0,
+      "arms": {
+        "identity_replica": {
+          "clusters": 8,
+          "mean_paired_delta": 0.0,
+          "paired_delta_standard_deviation": 0.0,
+          "one_sided_95_percent_lower_bound": 0.0,
+          "clusters_better_than_control": 0,
+          "clusters_worse_than_control": 0,
+          "mean_cluster_score_delta": 0.0,
+          "clusters_needed_for_target": 1,
+          "resolution_floor_at_measured_clusters": 0.0,
+          "positive_clusters": 0,
+          "negative_clusters": 0,
+          "per_cluster": [
+            {
+              "cluster": 2400400,
+              "control_mean_margin": 2668.0,
+              "candidate_mean_margin": 2668.0,
+              "paired_margin_delta": 0.0,
+              "control_cluster_score": 1.0,
+              "candidate_cluster_score": 1.0,
+              "control_statuses": [
+                "DONE",
+                "DONE"
+              ],
+              "candidate_statuses": [
+                "DONE",
+                "DONE"
+              ]
+            },
+            {
+              "cluster": 2400401,
+              "control_mean_margin": 821.0,
+              "candidate_mean_margin": 821.0,
+              "paired_margin_delta": 0.0,
+              "control_cluster_score": 1.0,
+              "candidate_cluster_score": 1.0,
+              "control_statuses": [
+                "DONE",
+                "DONE"
+              ],
+              "candidate_statuses": [
+                "DONE",
+                "DONE"
+              ]
+            },
+            {
+              "cluster": 2400402,
+              "control_mean_margin": 774.0,
+              "candidate_mean_margin": 774.0,
+              "paired_margin_delta": 0.0,
+              "control_cluster_score": 1.0,
+              "candidate_cluster_score": 1.0,
+              "control_statuses": [
+                "DONE",
+                "DONE"
+              ],
+              "candidate_statuses": [
+                "DONE",
+                "DONE"
+              ]
+            },
+            {
+              "cluster": 2400403,
+              "control_mean_margin": 2030.0,
+              "candidate_mean_margin": 2030.0,
+              "paired_margin_delta": 0.0,
+              "control_cluster_score": 1.0,
+              "candidate_cluster_score": 1.0,
+              "control_statuses": [
+                "DONE",
+                "DONE"
+              ],
+              "candidate_statuses": [
+                "DONE",
+                "DONE"
+              ]
+            },
+            {
+              "cluster": 2400404,
+              "control_mean_margin": 2624.0,
+              "candidate_mean_margin": 2624.0,
+              "paired_margin_delta": 0.0,
+              "control_cluster_score": 1.0,
+              "candidate_cluster_score": 1.0,
+              "control_statuses": [
+                "DONE",
+                "DONE"
+              ],
+              "candidate_statuses": [
+                "DONE",
+                "DONE"
+              ]
+            },
+            {
+              "cluster": 2400405,
+              "control_mean_margin": 2478.0,
+              "candidate_mean_margin": 2478.0,
+              "paired_margin_delta": 0.0,
+              "control_cluster_score": 1.0,
+              "candidate_cluster_score": 1.0,
+              "control_statuses": [
+                "DONE",
+                "DONE"
+              ],
+              "candidate_statuses": [
+                "DONE",
+                "DONE"
+              ]
+            },
+            {
+              "cluster": 2400406,
+              "control_mean_margin": 496.0,
+              "candidate_mean_margin": 496.0,
+              "paired_margin_delta": 0.0,
+              "control_cluster_score": 1.0,
+              "candidate_cluster_score": 1.0,
+              "control_statuses": [
+                "DONE",
+                "DONE"
+              ],
+              "candidate_statuses": [
+                "DONE",
+                "DONE"
+              ]
+            },
+            {
+              "cluster": 2400407,
+              "control_mean_margin": 2359.0,
+              "candidate_mean_margin": 2359.0,
+              "paired_margin_delta": 0.0,
+              "control_cluster_score": 1.0,
+              "candidate_cluster_score": 1.0,
+              "control_statuses": [
+                "DONE",
+                "DONE"
+              ],
+              "candidate_statuses": [
+                "DONE",
+                "DONE"
+              ]
+            }
+          ],
+          "clusters_recorded": 8,
+          "error_rows": 0,
+          "crashed_statuses": [],
+          "complete": true,
+          "win_rate_difference": 0.0,
+          "win_rate_difference_standard_deviation": 0.0,
+          "win_rate_one_sided_95_lower_bound": 0.0
+        }
+      }
+    }
+  },
+  "batches_this_run": 1,
+  "batches_total": 2,
+  "games_at_full_design": 32,
+  "ledger": "src/agent/experiments/results/released_band_500_recruitment_20260923/g2a_ledger.jsonl",
+  "reference_bytes": {
+    "archive_sha256": "c4058314674046d76bd519e3e70bc89270cbe5fc57d9fdd4c03950e445ce6210",
+    "member_main_py_sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+    "control_arm_sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7"
+  },
+  "intake": "src/agent/experiments/results/released_band_500_recruitment_20260923/g0_intake.json",
+  "identity_gate": {
+    "clusters": 8,
+    "all_deltas_exactly_zero": true,
+    "non_zero_deltas": []
+  }
+}

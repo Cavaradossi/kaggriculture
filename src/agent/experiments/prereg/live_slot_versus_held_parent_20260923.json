@@ -1,0 +1,60 @@
+{
+ "card_id": "CARD-LIVE-SLOT-VERSUS-HELD-PARENT-20260923",
+ "topic": "live-slot-versus-held-parent",
+ "branch": "exp/win/live-slot-versus-held-parent",
+ "lane": "oss",
+ "class": "DIAGNOSTIC",
+ "submission_capable": false,
+ "distance_to_upload": "无：本卡不产包、不授权任何上传或槽位动作。它只回答一个操作者已经点名要回答的问题——我们手上能恢复的包里到底哪个更强，好让槽位决定建立在配对对打而不是跨时间读数相减上。",
+ "status": "DECIDED_IN_SLOT_PACKAGE_NOT_WEAKER_THAN_HELD_PARENT",
+ "classification_version": 1,
+ "registered_at": "2026-09-23T18:08:00Z",
+ "question": "此刻占着我们线上最好槽位的整包 oss-v15-market-stack（56480046），在钉死引擎的配对对打里，比已经出槽但字节可逐位恢复的 pipe18（56445007）更强还是更弱？",
+ "why_this_is_the_next_question": "操作者给定的顺序是：先用开源件整合，整合失败则提交本地天梯赛最强模型。第45卡已把整合这条路判负收口，所以顺序落到了「提交本地最强」这一格。但本索引 27 行现在写的是「在槽两包都比出槽的 pipe18 低约 220-250 分」，那是**不同时刻、不同对手池**的公开读数相减：一个停止攒局的包读数会自己往下走（pipe18 从 2647.4 掉到 2533.1 就是在槽期间发生的），所以这个差额不能当成「换回 pipe18 能赚 220 分」的证据。要判这一格，必须有一个无混淆的同池比较，本卡就是它。",
+ "portfolio_authorization": "本卡不占 §4 的 PLAN_READY 槽。授权来源是操作者的顺序句「如果整合失败，则提交本地天梯赛最强模型」里那个「最强」尚未被无混淆地量出来，以及本轮约束里明确允许的「在实验分支上运行钉死引擎的配对对打」。同时记明：这是连续第三张非生产卡，按 AGENTS.md 下一张只能是 PRODUCTION_CANDIDATE、STOP_AND_REPORT，或操作者显式的组合批准。",
+ "method_family": [
+  "GAME_THEORY"
+ ],
+ "decision_scope": "FULL_POLICY",
+ "deployment_form": "HYBRID_FALLBACK",
+ "classification_note": "本卡不部署任何模块；deployment_form 取 HYBRID_FALLBACK 只为沿用第45卡同类筛查卡的既有写法。",
+ "method_specification": {
+  "players": "两个整包：候选 = oss-v15-market-stack 的上传包，参照 = pipe18 的上传包。两侧都是完整策略，不做任何叠加或修补。",
+  "information_structure": "引擎公开观测，双方同拍可见；没有隐藏信息被引入。",
+  "move_order": "引擎既有顺序，不改。",
+  "payoff": "终局现金差（同一 seed 两个座位取均值作为一个簇的观测）。",
+  "opponent_assumptions": "不假设对手池分布；本卡唯一对手就是另一个我们自己握着的包，因此不涉及活榜池。",
+  "solution_concept": "实证配对差：8 个种子簇的双座位均值差，加单侧 95% 下界。不求 Nash，不求排名。",
+  "deployment_output": "无。输出是一份判定文件，供操作者做槽位决定。"
+ },
+ "base_policy": "不修改任何基线策略；两侧都是已上传包的原样字节。",
+ "unique_change": "唯一变化是「把跨时间读数相减换成同池配对对打」，被比较的两个对象本身一个字节都不改。",
+ "fallback": "如果任何一局没有跑到 DONE，本卡就地停止并按「可运行性失败」记录，不产出强弱结论。",
+ "inputs": "两个已上传 tar.gz（dist/oss-v15-market-stack-20260923.tar.gz、dist/oss-refresh-20260922/pipe18.tar.gz），解包后逐成员记录 sha256。",
+ "outputs": "src/agent/experiments/results/live_slot_versus_held_parent_20260923/paired.json：一局一行的座位差额、每簇均值、汇总读数与判定。",
+ "frozen_reference": "pipe18 56445007；其成员 sha256 与提交内登记已在 17:16Z 那条记录里逐位核过。",
+ "data_split": "种子带 6296-6303，共 8 簇。这些是仓库已登记走查用的种子，**不作任何未见数据声称**；本卡不读封存带。",
+ "metrics_and_gates": {
+  "g1_paired_head_to_head": "8 簇 × 2 座位 = 16 局。判据只看符号与功效：单侧 95% 下界 > 0 记 CANDIDATE_STRONGER；下界 < 0 且落后簇数多于领先簇数记 REFERENCE_STRONGER；否则记 NOT_RESOLVED_AT_THIS_MANY_CLUSTERS。不设金钱阈值，因为本卡不产出候选，也不套用 +2000/簇 资助线。"
+ },
+ "resource_budget": {
+  "engine_games": 16,
+  "workers": 1,
+  "wall_clock_seconds_max": 900,
+  "note": "两侧都是纯解释型整包，按既往每局 2-5 秒估计；不并行，避免与其它长批抢内存。"
+ },
+ "stop_conditions": [
+  "任一局 status 非 DONE ⇒ 记可运行性失败并停。",
+  "两侧 main.py 的 sha256 相同 ⇒ 停，这不是比较而是同一件东西。"
+ ],
+ "deliverables": [
+  "tools/live_slot_versus_held_parent.py",
+  "src/agent/experiments/results/live_slot_versus_held_parent_20260923/paired.json"
+ ],
+ "known_risks": [
+  "同源谱系：两个包可能属于同一行为家族，配对差可能落在引擎几乎不区分的区间里；那时结论只能是 NOT_RESOLVED，不能读成非劣。",
+  "16 局不是活对手闭环，任何一侧都不能据此晋级。"
+ ],
+ "decided_at": "2026-09-23T18:12:46.700291+00:00",
+ "decision_artifact": "src/agent/experiments/results/live_slot_versus_held_parent_20260923/decision.json"
+}

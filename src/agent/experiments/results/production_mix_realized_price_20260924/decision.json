@@ -1,0 +1,328 @@
+{
+ "band": [
+  1900140,
+  1900147
+ ],
+ "card": "CARD-PRODUCTION-MIX-REALIZED-PRICE-20260924",
+ "closest_to_the_bar": {
+  "G2_nearest_miss": {
+   "bar": 0.5,
+   "floor_unit_share": 0.4935,
+   "note": "half a percentage point below the registered floor bar, with the second highest floor share at strawberry 12.3 percent",
+   "product": "WOOL"
+  },
+  "allocation_sensitive_line": {
+   "break_even_wheat_pool_share": 0.3699,
+   "margin_if_whole_wheat_pool_charged": -104754.0,
+   "margin_lenient": 61502.0,
+   "note": "egg is the only line that turns negative once it is charged the whole shared wheat buy-back pool; it clears by 37 percent of that pool. The registered rule is the lenient allocation, so this is reported as sensitivity, not as a losing line, and it is the first thing to re-read if anyone later claims a line is unprofitable",
+   "product": "EGG"
+  }
+ },
+ "decided_at_utc": "2026-09-24T10:56:13.030890+00:00",
+ "decision": "DECIDED_NO_FLOOR_CONCENTRATION",
+ "evidence": {
+  "attribution": "src/agent/experiments/results/production_mix_realized_price_20260924/attribution.json",
+  "instrument": "tools/production_mix_attribution.py",
+  "per_run": "src/agent/experiments/results/production_mix_realized_price_20260924/per_run.jsonl",
+  "preregistration": "src/agent/experiments/prereg/production_mix_realized_price_20260924.json"
+ },
+ "examiners": [
+  "oss-countering-big3",
+  "oss-v53-opening-signature"
+ ],
+ "frozen_parent": {
+  "commit": "e627776",
+  "main_py_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5"
+ },
+ "gates": {
+  "G1_exactness": {
+   "broken_runs": 0,
+   "passed": true,
+   "runs": 32
+  },
+  "G2_floor_concentration": {
+   "bar": "a product sells >= 50% of its committed units at the 1-coin floor",
+   "highest_floor_share": [
+    0.4935,
+    "WOOL"
+   ],
+   "products_at_or_over_bar": []
+  },
+  "G3_losing_line": {
+   "bar": "season revenue below the line's own purchases, on both examiners",
+   "products_below_bar": [],
+   "smallest_lenient_margin": [
+    61502.0,
+    "EGG"
+   ]
+  }
+ },
+ "next_question_left_open": "with nothing to cut and no displacement-free way to grow, the remaining shape of this question is which product a *new* recording should be built around, and its price side is now measured: melon and strawberry clear their seed by 14x and 9x per unit of cash committed, wheat by 6x including its own buy-back, wool by 3x. That is an input to plan generation, not a card this branch may open.",
+ "per_product": {
+  "CARROT": {
+   "coins": 162204.0,
+   "committed_units": 2652,
+   "direct_line_spend": 19600.0,
+   "floor_unit_share": 0.0,
+   "margin_lenient": 142604.0,
+   "margin_with_whole_feed_pool": null,
+   "per_examiner": {
+    "oss-countering-big3": {
+     "coins": 84742.0,
+     "direct_spend": 9800.0,
+     "floor_units": 0,
+     "margin_lenient": 74942.0,
+     "units": 1326
+    },
+    "oss-v53-opening-signature": {
+     "coins": 77462.0,
+     "direct_spend": 9800.0,
+     "floor_units": 0,
+     "margin_lenient": 67662.0,
+     "units": 1326
+    }
+   },
+   "realised_mean_price": 61.163,
+   "refused_sell_orders": 620
+  },
+  "EGG": {
+   "coins": 79502.0,
+   "committed_units": 1560,
+   "direct_line_spend": 18000.0,
+   "floor_unit_share": 0.0,
+   "margin_if_whole_wheat_pool_charged": -104754.0,
+   "margin_lenient": 61502.0,
+   "margin_with_whole_feed_pool": -104754.0,
+   "per_examiner": {
+    "oss-countering-big3": {
+     "coins": 39782.0,
+     "direct_spend": 9000.0,
+     "floor_units": 0,
+     "margin_lenient": 30782.0,
+     "units": 780
+    },
+    "oss-v53-opening-signature": {
+     "coins": 39720.0,
+     "direct_spend": 9000.0,
+     "floor_units": 0,
+     "margin_lenient": 30720.0,
+     "units": 780
+    }
+   },
+   "realised_mean_price": 50.963,
+   "refused_sell_orders": 464
+  },
+  "FERTILIZER": {
+   "coins": 464576.0,
+   "committed_units": 10812,
+   "direct_line_spend": 0,
+   "floor_unit_share": 0.0499,
+   "margin_lenient": 464576.0,
+   "margin_net_of_fertilizer_bought": 415720.0,
+   "margin_with_whole_feed_pool": null,
+   "per_examiner": {
+    "oss-countering-big3": {
+     "coins": 231846.0,
+     "direct_spend": 0.0,
+     "floor_units": 268,
+     "margin_lenient": 231846.0,
+     "units": 5406
+    },
+    "oss-v53-opening-signature": {
+     "coins": 232730.0,
+     "direct_spend": 0.0,
+     "floor_units": 272,
+     "margin_lenient": 232730.0,
+     "units": 5406
+    }
+   },
+   "realised_mean_price": 42.969,
+   "refused_sell_orders": 708
+  },
+  "MELON": {
+   "coins": 457264.0,
+   "committed_units": 2304,
+   "direct_line_spend": 30720.0,
+   "floor_unit_share": 0.0,
+   "margin_lenient": 426544.0,
+   "margin_with_whole_feed_pool": null,
+   "per_examiner": {
+    "oss-countering-big3": {
+     "coins": 228632.0,
+     "direct_spend": 15360.0,
+     "floor_units": 0,
+     "margin_lenient": 213272.0,
+     "units": 1152
+    },
+    "oss-v53-opening-signature": {
+     "coins": 228632.0,
+     "direct_spend": 15360.0,
+     "floor_units": 0,
+     "margin_lenient": 213272.0,
+     "units": 1152
+    }
+   },
+   "realised_mean_price": 198.465,
+   "refused_sell_orders": 200
+  },
+  "MILK": {
+   "coins": 871674.0,
+   "committed_units": 7192,
+   "direct_line_spend": 92800.0,
+   "floor_unit_share": 0.1518,
+   "margin_if_whole_wheat_pool_charged": 612618.0,
+   "margin_lenient": 778874.0,
+   "margin_with_whole_feed_pool": 612618.0,
+   "per_examiner": {
+    "oss-countering-big3": {
+     "coins": 435714.0,
+     "direct_spend": 46400.0,
+     "floor_units": 552,
+     "margin_lenient": 389314.0,
+     "units": 3596
+    },
+    "oss-v53-opening-signature": {
+     "coins": 435960.0,
+     "direct_spend": 46400.0,
+     "floor_units": 540,
+     "margin_lenient": 389560.0,
+     "units": 3596
+    }
+   },
+   "realised_mean_price": 121.201,
+   "refused_sell_orders": 688
+  },
+  "STRAWBERRY": {
+   "coins": 1035850.0,
+   "committed_units": 7924,
+   "direct_line_spend": 105600.0,
+   "floor_unit_share": 0.1234,
+   "margin_lenient": 930250.0,
+   "margin_with_whole_feed_pool": null,
+   "per_examiner": {
+    "oss-countering-big3": {
+     "coins": 516950.0,
+     "direct_spend": 52800.0,
+     "floor_units": 484,
+     "margin_lenient": 464150.0,
+     "units": 3962
+    },
+    "oss-v53-opening-signature": {
+     "coins": 518900.0,
+     "direct_spend": 52800.0,
+     "floor_units": 494,
+     "margin_lenient": 466100.0,
+     "units": 3962
+    }
+   },
+   "realised_mean_price": 130.723,
+   "refused_sell_orders": 448
+  },
+  "WHEAT": {
+   "coins": 382942.0,
+   "committed_units": 9576,
+   "direct_line_spend": 52240.0,
+   "floor_unit_share": 0.0,
+   "margin_lenient": 330702.0,
+   "margin_net_of_wheat_bought_back": 164446.0,
+   "margin_with_whole_feed_pool": null,
+   "per_examiner": {
+    "oss-countering-big3": {
+     "coins": 191040.0,
+     "direct_spend": 26120.0,
+     "floor_units": 0,
+     "margin_lenient": 164920.0,
+     "units": 4796
+    },
+    "oss-v53-opening-signature": {
+     "coins": 191902.0,
+     "direct_spend": 26120.0,
+     "floor_units": 0,
+     "margin_lenient": 165782.0,
+     "units": 4780
+    }
+   },
+   "realised_mean_price": 39.99,
+   "refused_sell_orders": 724
+  },
+  "WOOL": {
+   "coins": 491106.0,
+   "committed_units": 6508,
+   "direct_line_spend": 126000.0,
+   "floor_unit_share": 0.4935,
+   "margin_if_whole_wheat_pool_charged": 198850.0,
+   "margin_lenient": 365106.0,
+   "margin_with_whole_feed_pool": 198850.0,
+   "per_examiner": {
+    "oss-countering-big3": {
+     "coins": 245494.0,
+     "direct_spend": 63000.0,
+     "floor_units": 1608,
+     "margin_lenient": 182494.0,
+     "units": 3254
+    },
+    "oss-v53-opening-signature": {
+     "coins": 245612.0,
+     "direct_spend": 63000.0,
+     "floor_units": 1604,
+     "margin_lenient": 182612.0,
+     "units": 3254
+    }
+   },
+   "realised_mean_price": 75.462,
+   "refused_sell_orders": 784
+  }
+ },
+ "runs": 32,
+ "seat_and_pool_robustness": {
+  "note": "committed units are the same against both examiner pools, so the spread in margin between examiners is a price effect only, and it is under two percent of each line's margin",
+  "units_identical_across_examiners": {
+   "CARROT": [
+    1326,
+    1326
+   ],
+   "EGG": [
+    780,
+    780
+   ],
+   "FERTILIZER": [
+    5406,
+    5406
+   ],
+   "MELON": [
+    1152,
+    1152
+   ],
+   "MILK": [
+    3596,
+    3596
+   ],
+   "STRAWBERRY": [
+    3962,
+    3962
+   ],
+   "WHEAT": [
+    4796,
+    4780
+   ],
+   "WOOL": [
+    3254,
+    3254
+   ]
+  }
+ },
+ "shared_pools_over_32_runs": {
+  "fertilizer_bought": 48856.0,
+  "hire": 131648.0,
+  "land": 96000.0,
+  "wheat_bought_back": 166256.0
+ },
+ "what_this_closes": "the production mix has no line that spends more than it earns, so there is nothing to cut on this entry. The census's leftover question - is the loss in what we grow rather than when we sell it - is answered in the negative for the kill direction.",
+ "what_this_does_not_refute": [
+  "it does not price growth. Every margin here is a contribution margin against that line's own purchases; land, hire and movement are shared pools and are not charged to any line",
+  "shifting capacity toward the high-price lines (melon 198.5, strawberry 130.7 per unit) is a displacement question, and displacement is measured negative elsewhere: crew displacement -11 to -13 percent, and no recording leaves a single unlocked tile idle across 39 tape-games",
+  "it does not reopen sell timing, which is closed in both directions on measured grounds",
+  "a 16-seed band on two examiner pools is not a claim about the live field"
+ ]
+}

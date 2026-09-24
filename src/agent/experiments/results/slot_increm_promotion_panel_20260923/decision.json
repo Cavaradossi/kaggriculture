@@ -1,0 +1,36 @@
+{
+  "card_id": "CARD-SLOT-INCREMENT-PROMOTION-PANEL-20260923",
+  "decided_at": "2026-09-23T04:10:00+00:00",
+  "verdict": "DECIDED_PORT_NOT_CONFIRMED_ON_FRESH_PANEL",
+  "question": "Does the ported market layer beat its own frozen parent on a fresh heterogeneous examiner panel, at a sample size derived from measured noise?",
+  "answer": "No. Neither registered clause is met, and this time the panel had the power to say so.",
+  "registered_acceptance": {
+    "clause_a": "one-sided lower bound strictly above zero against every examiner",
+    "clause_b": "mean paired margin of at least plus 2000 coins per cluster on at least one examiner",
+    "result": "clause_a fails on oss-v53-opening-signature where the bound is minus 201; clause_b fails everywhere, the largest observed mean is plus 281"
+  },
+  "readings": {
+    "oss_v53_opening_signature": {"clusters": 32, "mean_paired_delta": 13, "standard_deviation": 735, "one_sided_lower_bound": -201, "clusters_better": 9, "clusters_worse": 23},
+    "oss_two_coins_lb_2650": {"clusters": 32, "mean_paired_delta": 147, "standard_deviation": 285, "one_sided_lower_bound": 64, "clusters_better": 22, "clusters_worse": 10, "mean_cluster_score_delta": 0.0},
+    "oss_countering_big3": {"clusters": 32, "mean_paired_delta": 281, "standard_deviation": 947, "one_sided_lower_bound": 6, "clusters_better": 18, "clusters_worse": 14}
+  },
+  "what_this_overturns": "The screen recorded at upload time reported 13/0/3 seed clusters, paired 0.8125 and a Wilson lower bound of 0.570 against this same parent, and was written up as a passed gate with only the magnitude in doubt. Against 32 fresh clusters per examiner the margin effect is plus 13 to plus 281 coins per cluster. On the two-coins examiner the average cluster win-draw-loss score moved by exactly zero while 22 of 32 clusters gained cash, so the layer shifts money inside games that were already decided rather than changing outcomes.",
+  "what_this_does_not_say": [
+    "It does not say the layer is harmful. Two of three examiners have a small positive bound and none has a negative mean.",
+    "It does not measure the public leaderboard. Online results for this package were 3 wins and 5 losses in eight audited games at 2026-09-22T21:04Z, which is an observation window, not this comparison.",
+    "It does not close the market-timing family in general; it prices this ported segment on this chassis."
+  ],
+  "useful_method_result_for_the_portfolio": "Pairing both arms against the same examiner at the same seed gives a paired standard deviation of 285 to 947 coins per cluster, and 32 clusters therefore resolve roughly 82 to 273 coins. The 24980 figure used to disqualify earlier channels is the noise of absolute paired cash between two interacting programs, a different design. Small effects on a frozen chassis are measurable in this repository at about one third of the engine cost previously assumed, so a future card may be rejected on effect size only after being measured with this design.",
+  "production_state": "Unchanged. Root main.py remains the shop-router-0909 tape player and this card added no code to any hot path.",
+  "upload_state": "No upload, no tag, no merge, no push, no slot change. Thresholds were not lowered after seeing numbers.",
+  "governance_blockers_found_while_running_this_card": [
+    "The uploaded bytes of the package that currently occupies a tracked slot were recoverable only as an untracked file on one machine. They are committed on this card branch so the comparison is reproducible, but the ledger still names a source commit whose main.py is the production entry rather than the uploaded member, and the submission tag is not pushed.",
+    "The artifact registry on the integration branch has no row for that package or for the package uploaded at 2026-09-23T02:30:14Z, which is the submission guard's duplicate memory.",
+    "The shipped candidate carries a header comment stating both ported modules are off while the executed flag has module one on."
+  ],
+  "seeds_consumed": "2300000-2300007 for gate G1 and 2300008-2300039 for gate G2, including 166 games of the voided first G2 attempt recorded in g2_first_attempt_voided.json. 2300040-2300255 and the release band 2300256-2300319 remain unopened.",
+  "engine_games_total": 550,
+  "next_action": "Report and stop. This card reached its decision on its own branch and does not open another card; the upload line has no qualifying candidate and the remaining decisions belong to the operator.",
+  "branch": "exp/win/slot-strength-panel",
+  "base_commit": "d866488"
+}

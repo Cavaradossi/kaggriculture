@@ -1,0 +1,9 @@
+{
+  "kind": "report_instrument_defect_record",
+  "card_id": "CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923",
+  "found_at": "2026-09-23T05:14:00+00:00",
+  "what": "The first run of tools/ranking_panel_report.py compared artifact ids against ledger arm names, so the tracked pair matched no arm. Every pair verdict therefore came back with an empty examiner set and the flag a_pair_beats_the_tracked_pair read false.",
+  "why_it_matters": "That false is an instrument failure, not a measurement. No engine game was wasted: 960 games were already banked in the ledgers and the corrected report reuses them.",
+  "what_changed": "tracked_arms_from derives the pair from the registration and refuses to continue when the arms do not reproduce it; pair_verdicts now records skipped examiners; load_ledgers takes explicit LABEL=PATH because the panel labels every examiner as main.py.",
+  "voided_artifact": "ranking_summary_first_run_voided.json"
+}

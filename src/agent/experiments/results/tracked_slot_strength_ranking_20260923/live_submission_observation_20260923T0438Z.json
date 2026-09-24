@@ -1,0 +1,31 @@
+{
+  "kind": "kaggle_cli_submission_list",
+  "captured_at": "2026-09-23T04:38:43.238+00:00",
+  "source": "tools.kaggle_cli.run_kaggle(\"competitions\", \"submissions\", \"kaggriculture\", \"--csv\")",
+  "underlying_command": "kaggle competitions submissions kaggriculture --csv",
+  "submission_limits": {
+    "captured_at": "2026-09-23T04:38:43+00:00",
+    "source": "kaggle competitions submission-limits kaggriculture --json",
+    "numToday": 1,
+    "numTotal": 66,
+    "numAllowedNow": 4
+  },
+  "rows": [
+    {"ref": "56480046", "file": "oss-v15-market-stack-20260923.tar.gz", "date": "2026-09-23 02:30:14.830000", "status": "COMPLETE", "publicScore": 2165.0, "in_tracked_pair": true},
+    {"ref": "56470272", "file": "sub-v7m1-onto-pipe18-isolated.tar.gz", "date": "2026-09-22 17:11:14.837000", "status": "COMPLETE", "publicScore": 2321.3, "in_tracked_pair": true},
+    {"ref": "56445007", "file": "pipe18.tar.gz", "date": "2026-09-21 22:54:56.927000", "status": "COMPLETE", "publicScore": 2533.1, "in_tracked_pair": false},
+    {"ref": "56445003", "file": "farmer-wheat.tar.gz", "date": "2026-09-21 22:54:28.387000", "status": "COMPLETE", "publicScore": 2369.0, "in_tracked_pair": false},
+    {"ref": "56426863", "file": "oss-yummers-20260921.tar.gz", "date": "2026-09-21 11:07:13.233000", "status": "COMPLETE", "publicScore": 2483.4, "in_tracked_pair": false, "note": "bytes unrecoverable, so excluded from the ranking"},
+    {"ref": "56426854", "file": "oss-farmer-john-idle-seller-20260921.tar.gz", "date": "2026-09-21 11:06:56.610000", "status": "COMPLETE", "publicScore": 2535.0, "in_tracked_pair": false, "note": "bytes unrecoverable, so excluded from the ranking"}
+  ],
+  "movement_against_the_previous_reading_at_0419Z": {
+    "56480046": "2081.4 -> 2165.0, still climbing with accumulating games 2.1 hours after upload",
+    "56470272": "2321.3 -> 2321.3, unchanged",
+    "56445007": "2533.1 -> 2533.1, unchanged and out of the pair"
+  },
+  "limits_of_this_observation": [
+    "publicScore is a dynamic Bradley-Terry reading against whatever the system paired each submission with; packages observed at different times cannot be ranked by it.",
+    "Two of the six rows above are packages this repository cannot recover, which is why the ranking runs on five.",
+    "No win-draw-loss count, self-play exclusion or convergence statement is derived from this list."
+  ]
+}

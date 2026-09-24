@@ -1,0 +1,142 @@
+{
+ "kind": "live_slot_versus_held_parent",
+ "card_id": "CARD-LIVE-SLOT-VERSUS-HELD-PARENT-20260923",
+ "prereg": "src\\agent\\experiments\\prereg\\live_slot_versus_held_parent_20260923.json",
+ "started_at": "2026-09-23T18:12:19.336012+00:00",
+ "engine_pin": "kaggle_environments 1.32.7 through tools/winrate_gate",
+ "candidate_package": {
+  "archive": "D:\\project\\kaggriculture\\dist\\oss-v15-market-stack-20260923.tar.gz",
+  "archive_sha256": "61cf92fc00921f7610dce665beca64957e0f46eb8cc98cdcbbcd286edaa7a950",
+  "members": [
+   "LICENSE.txt",
+   "NOTICE.txt",
+   "main.py"
+  ],
+  "entry_main_sha256": "d6565929be5283a5decf00c986359542ee1c106d7819815f8c69ccab35e363dd",
+  "entry_path": "D:\\project\\Kaggriculture.live-slot-pair\\.research\\live-slot-versus-held-parent\\oss-v15-market-stack-20260923.tar\\main.py"
+ },
+ "reference_package": {
+  "archive": "D:\\project\\kaggriculture\\dist\\oss-refresh-20260922\\pipe18.tar.gz",
+  "archive_sha256": "c4058314674046d76bd519e3e70bc89270cbe5fc57d9fdd4c03950e445ce6210",
+  "members": [
+   "main.py"
+  ],
+  "entry_main_sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+  "entry_path": "D:\\project\\Kaggriculture.live-slot-pair\\.research\\live-slot-versus-held-parent\\pipe18.tar\\main.py"
+ },
+ "seed_band": "6296-6303",
+ "seats_per_cluster": 2,
+ "clusters": [
+  {
+   "seed": 6296,
+   "candidate_margin_by_seat": [
+    7.0,
+    7.0
+   ],
+   "mean_margin": 7.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6297,
+   "candidate_margin_by_seat": [
+    3605.0,
+    3605.0
+   ],
+   "mean_margin": 3605.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6298,
+   "candidate_margin_by_seat": [
+    166.0,
+    166.0
+   ],
+   "mean_margin": 166.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6299,
+   "candidate_margin_by_seat": [
+    262.0,
+    262.0
+   ],
+   "mean_margin": 262.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6300,
+   "candidate_margin_by_seat": [
+    802.0,
+    802.0
+   ],
+   "mean_margin": 802.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6301,
+   "candidate_margin_by_seat": [
+    -1240.0,
+    -1240.0
+   ],
+   "mean_margin": -1240.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6302,
+   "candidate_margin_by_seat": [
+    536.0,
+    536.0
+   ],
+   "mean_margin": 536.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6303,
+   "candidate_margin_by_seat": [
+    1463.0,
+    -1518.0
+   ],
+   "mean_margin": -27.5,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  }
+ ],
+ "reading": {
+  "clusters": 8,
+  "games": 16,
+  "mean_paired_margin_for_candidate": 513.8,
+  "paired_standard_deviation": 1386.1,
+  "one_sided_95_lower_bound": -414.9,
+  "resolution_floor_at_this_many_clusters": 928.7,
+  "clusters_ahead": 6,
+  "clusters_behind": 2,
+  "clusters_tied": 0,
+  "cluster_win_rate_for_candidate": 0.75,
+  "cluster_win_rate_difference": 0.5
+ },
+ "verdict": "NOT_RESOLVED_AT_THIS_MANY_CLUSTERS",
+ "what_this_is_not": "Not promotion evidence and not a leaderboard reading. This is one paired head-to-head between two packages we already hold; it says nothing about how either scores against the live pool."
+}

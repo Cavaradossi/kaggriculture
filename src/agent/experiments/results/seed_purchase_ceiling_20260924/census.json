@@ -1,0 +1,645 @@
+{
+  "kind": "shipped_tape_seed_surplus_census",
+  "source": "actions.json read statically; no engine games and no seed band consumed",
+  "engine_facts": [
+    "BUY_SEED is quoted at the CROPS[crop]['seed'] table constant, not a market curve",
+    "one PLANT consumes one seed unit from the private seed ledger",
+    "seeds never pass through the shed, so leftover seed cannot be sold",
+    "a turn whose PLANT demand exceeds holdings drops every PLANT for that crop"
+  ],
+  "crops": {
+    "WHEAT": {
+      "recordings": 13,
+      "seed_price_coins": 10,
+      "units_bought": 2129,
+      "plantings_performed": 2047,
+      "surplus_units_held_at_season_end": 90,
+      "surplus_share_of_units_bought": 0.0423,
+      "surplus_cash_coins": 900,
+      "surplus_cash_per_recording": 69.2,
+      "units_bought_after_the_crop_last_planting": 1,
+      "recordings_with_a_starved_planting_step": 2,
+      "per_recording": [
+        {
+          "units_bought": 163,
+          "plantings": 152,
+          "surplus_held_at_season_end": 11,
+          "surplus_cash_at_table_price": 110,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 0
+        },
+        {
+          "units_bought": 163,
+          "plantings": 158,
+          "surplus_held_at_season_end": 5,
+          "surplus_cash_at_table_price": 50,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 659,
+          "units_bought_after_last_planting": 1,
+          "recording": 1
+        },
+        {
+          "units_bought": 163,
+          "plantings": 152,
+          "surplus_held_at_season_end": 11,
+          "surplus_cash_at_table_price": 110,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 2
+        },
+        {
+          "units_bought": 163,
+          "plantings": 158,
+          "surplus_held_at_season_end": 5,
+          "surplus_cash_at_table_price": 50,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 3
+        },
+        {
+          "units_bought": 163,
+          "plantings": 160,
+          "surplus_held_at_season_end": 3,
+          "surplus_cash_at_table_price": 30,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 4
+        },
+        {
+          "units_bought": 163,
+          "plantings": 158,
+          "surplus_held_at_season_end": 5,
+          "surplus_cash_at_table_price": 50,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 5
+        },
+        {
+          "units_bought": 163,
+          "plantings": 158,
+          "surplus_held_at_season_end": 5,
+          "surplus_cash_at_table_price": 50,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 6
+        },
+        {
+          "units_bought": 163,
+          "plantings": 159,
+          "surplus_held_at_season_end": 4,
+          "surplus_cash_at_table_price": 40,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 7
+        },
+        {
+          "units_bought": 163,
+          "plantings": 159,
+          "surplus_held_at_season_end": 4,
+          "surplus_cash_at_table_price": 40,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 8
+        },
+        {
+          "units_bought": 165,
+          "plantings": 157,
+          "surplus_held_at_season_end": 8,
+          "surplus_cash_at_table_price": 80,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 9
+        },
+        {
+          "units_bought": 161,
+          "plantings": 160,
+          "surplus_held_at_season_end": 4,
+          "surplus_cash_at_table_price": 40,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 1,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 10
+        },
+        {
+          "units_bought": 167,
+          "plantings": 158,
+          "surplus_held_at_season_end": 9,
+          "surplus_cash_at_table_price": 90,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 11
+        },
+        {
+          "units_bought": 169,
+          "plantings": 158,
+          "surplus_held_at_season_end": 16,
+          "surplus_cash_at_table_price": 160,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 3,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 12
+        }
+      ]
+    },
+    "CARROT": {
+      "recordings": 13,
+      "seed_price_coins": 20,
+      "units_bought": 393,
+      "plantings_performed": 380,
+      "surplus_units_held_at_season_end": 16,
+      "surplus_share_of_units_bought": 0.0407,
+      "surplus_cash_coins": 320,
+      "surplus_cash_per_recording": 24.6,
+      "units_bought_after_the_crop_last_planting": 0,
+      "recordings_with_a_starved_planting_step": 1,
+      "per_recording": [
+        {
+          "units_bought": 31,
+          "plantings": 28,
+          "surplus_held_at_season_end": 3,
+          "surplus_cash_at_table_price": 60,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 0
+        },
+        {
+          "units_bought": 31,
+          "plantings": 30,
+          "surplus_held_at_season_end": 1,
+          "surplus_cash_at_table_price": 20,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 663,
+          "units_bought_after_last_planting": 0,
+          "recording": 1
+        },
+        {
+          "units_bought": 31,
+          "plantings": 28,
+          "surplus_held_at_season_end": 3,
+          "surplus_cash_at_table_price": 60,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 2
+        },
+        {
+          "units_bought": 31,
+          "plantings": 30,
+          "surplus_held_at_season_end": 1,
+          "surplus_cash_at_table_price": 20,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 3
+        },
+        {
+          "units_bought": 31,
+          "plantings": 30,
+          "surplus_held_at_season_end": 1,
+          "surplus_cash_at_table_price": 20,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 4
+        },
+        {
+          "units_bought": 31,
+          "plantings": 30,
+          "surplus_held_at_season_end": 1,
+          "surplus_cash_at_table_price": 20,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 5
+        },
+        {
+          "units_bought": 31,
+          "plantings": 30,
+          "surplus_held_at_season_end": 1,
+          "surplus_cash_at_table_price": 20,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 6
+        },
+        {
+          "units_bought": 31,
+          "plantings": 30,
+          "surplus_held_at_season_end": 1,
+          "surplus_cash_at_table_price": 20,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 7
+        },
+        {
+          "units_bought": 31,
+          "plantings": 30,
+          "surplus_held_at_season_end": 1,
+          "surplus_cash_at_table_price": 20,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 8
+        },
+        {
+          "units_bought": 28,
+          "plantings": 27,
+          "surplus_held_at_season_end": 1,
+          "surplus_cash_at_table_price": 20,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 9
+        },
+        {
+          "units_bought": 31,
+          "plantings": 30,
+          "surplus_held_at_season_end": 1,
+          "surplus_cash_at_table_price": 20,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 10
+        },
+        {
+          "units_bought": 31,
+          "plantings": 30,
+          "surplus_held_at_season_end": 1,
+          "surplus_cash_at_table_price": 20,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 11
+        },
+        {
+          "units_bought": 24,
+          "plantings": 27,
+          "surplus_held_at_season_end": 0,
+          "surplus_cash_at_table_price": 0,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 1,
+          "last_planting_step": 670,
+          "units_bought_after_last_planting": 0,
+          "recording": 12
+        }
+      ]
+    },
+    "MELON": {
+      "recordings": 13,
+      "seed_price_coins": 80,
+      "units_bought": 157,
+      "plantings_performed": 130,
+      "surplus_units_held_at_season_end": 27,
+      "surplus_share_of_units_bought": 0.172,
+      "surplus_cash_coins": 2160,
+      "surplus_cash_per_recording": 166.2,
+      "units_bought_after_the_crop_last_planting": 1,
+      "recordings_with_a_starved_planting_step": 0,
+      "per_recording": [
+        {
+          "units_bought": 12,
+          "plantings": 10,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 160,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 18,
+          "units_bought_after_last_planting": 0,
+          "recording": 0
+        },
+        {
+          "units_bought": 12,
+          "plantings": 10,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 160,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 18,
+          "units_bought_after_last_planting": 0,
+          "recording": 1
+        },
+        {
+          "units_bought": 12,
+          "plantings": 10,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 160,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 18,
+          "units_bought_after_last_planting": 0,
+          "recording": 2
+        },
+        {
+          "units_bought": 12,
+          "plantings": 10,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 160,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 18,
+          "units_bought_after_last_planting": 0,
+          "recording": 3
+        },
+        {
+          "units_bought": 12,
+          "plantings": 10,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 160,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 18,
+          "units_bought_after_last_planting": 0,
+          "recording": 4
+        },
+        {
+          "units_bought": 12,
+          "plantings": 10,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 160,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 18,
+          "units_bought_after_last_planting": 0,
+          "recording": 5
+        },
+        {
+          "units_bought": 12,
+          "plantings": 10,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 160,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 18,
+          "units_bought_after_last_planting": 0,
+          "recording": 6
+        },
+        {
+          "units_bought": 12,
+          "plantings": 10,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 160,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 18,
+          "units_bought_after_last_planting": 0,
+          "recording": 7
+        },
+        {
+          "units_bought": 12,
+          "plantings": 10,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 160,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 18,
+          "units_bought_after_last_planting": 0,
+          "recording": 8
+        },
+        {
+          "units_bought": 12,
+          "plantings": 10,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 160,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 18,
+          "units_bought_after_last_planting": 0,
+          "recording": 9
+        },
+        {
+          "units_bought": 12,
+          "plantings": 10,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 160,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 18,
+          "units_bought_after_last_planting": 0,
+          "recording": 10
+        },
+        {
+          "units_bought": 12,
+          "plantings": 10,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 160,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 18,
+          "units_bought_after_last_planting": 0,
+          "recording": 11
+        },
+        {
+          "units_bought": 13,
+          "plantings": 10,
+          "surplus_held_at_season_end": 3,
+          "surplus_cash_at_table_price": 240,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 18,
+          "units_bought_after_last_planting": 1,
+          "recording": 12
+        }
+      ]
+    },
+    "STRAWBERRY": {
+      "recordings": 13,
+      "seed_price_coins": 100,
+      "units_bought": 441,
+      "plantings_performed": 402,
+      "surplus_units_held_at_season_end": 39,
+      "surplus_share_of_units_bought": 0.0884,
+      "surplus_cash_coins": 3900,
+      "surplus_cash_per_recording": 300.0,
+      "units_bought_after_the_crop_last_planting": 0,
+      "recordings_with_a_starved_planting_step": 0,
+      "per_recording": [
+        {
+          "units_bought": 33,
+          "plantings": 29,
+          "surplus_held_at_season_end": 4,
+          "surplus_cash_at_table_price": 400,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 280,
+          "units_bought_after_last_planting": 0,
+          "recording": 0
+        },
+        {
+          "units_bought": 33,
+          "plantings": 31,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 200,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 280,
+          "units_bought_after_last_planting": 0,
+          "recording": 1
+        },
+        {
+          "units_bought": 33,
+          "plantings": 29,
+          "surplus_held_at_season_end": 4,
+          "surplus_cash_at_table_price": 400,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 280,
+          "units_bought_after_last_planting": 0,
+          "recording": 2
+        },
+        {
+          "units_bought": 33,
+          "plantings": 31,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 200,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 280,
+          "units_bought_after_last_planting": 0,
+          "recording": 3
+        },
+        {
+          "units_bought": 33,
+          "plantings": 31,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 200,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 280,
+          "units_bought_after_last_planting": 0,
+          "recording": 4
+        },
+        {
+          "units_bought": 33,
+          "plantings": 31,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 200,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 280,
+          "units_bought_after_last_planting": 0,
+          "recording": 5
+        },
+        {
+          "units_bought": 33,
+          "plantings": 31,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 200,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 280,
+          "units_bought_after_last_planting": 0,
+          "recording": 6
+        },
+        {
+          "units_bought": 33,
+          "plantings": 31,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 200,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 280,
+          "units_bought_after_last_planting": 0,
+          "recording": 7
+        },
+        {
+          "units_bought": 33,
+          "plantings": 31,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 200,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 280,
+          "units_bought_after_last_planting": 0,
+          "recording": 8
+        },
+        {
+          "units_bought": 33,
+          "plantings": 32,
+          "surplus_held_at_season_end": 1,
+          "surplus_cash_at_table_price": 100,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 285,
+          "units_bought_after_last_planting": 0,
+          "recording": 9
+        },
+        {
+          "units_bought": 34,
+          "plantings": 31,
+          "surplus_held_at_season_end": 3,
+          "surplus_cash_at_table_price": 300,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 280,
+          "units_bought_after_last_planting": 0,
+          "recording": 10
+        },
+        {
+          "units_bought": 33,
+          "plantings": 31,
+          "surplus_held_at_season_end": 2,
+          "surplus_cash_at_table_price": 200,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 280,
+          "units_bought_after_last_planting": 0,
+          "recording": 11
+        },
+        {
+          "units_bought": 44,
+          "plantings": 33,
+          "surplus_held_at_season_end": 11,
+          "surplus_cash_at_table_price": 1100,
+          "min_holding_seen": 0,
+          "steps_where_planting_demand_exceeded_holding": 0,
+          "last_planting_step": 285,
+          "units_bought_after_last_planting": 0,
+          "recording": 12
+        }
+      ]
+    }
+  },
+  "totals": {
+    "surplus_cash_coins": 7280,
+    "recordings": 13,
+    "surplus_cash_per_recording": 560.0
+  }
+}

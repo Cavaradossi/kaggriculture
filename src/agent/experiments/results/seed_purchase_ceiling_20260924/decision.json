@@ -1,0 +1,51 @@
+{
+  "kind": "research_card_decision",
+  "card_id": "CARD-SEED-PURCHASE-CEILING-20260924",
+  "decided_at_utc": "2026-09-24T06:02:00Z",
+  "decision": "DECIDED_NO_SEED_PURCHASE_HEADROOM",
+  "engine_games_bought_by_this_card": 0,
+  "question_answered": "Does the shipped recording hold seed it paid for and never plants, and can a purchase ceiling turn that into final cash without losing units?",
+  "answer": "Yes to the first half, and no on the registered bar: the whole leftover is worth 560 coins per game, a ceiling that provably cannot starve the recording's own plantings releases 165, and both are below the +2,000 coin per cluster funding line, so no trim of this family can pass the gate this card registered.",
+  "measurements": {
+    "leftover_seed_at_table_price": {
+      "WHEAT": "2,129 units bought against 2,047 plantings, 90 left = 900 coins",
+      "CARROT": "393 against 380, 16 left = 320 coins",
+      "MELON": "157 against 130, 27 left = 2,160 coins",
+      "STRAWBERRY": "441 against 402, 39 left = 3,900 coins",
+      "total_over_13_recordings": "7,280 coins = 560 per recording"
+    },
+    "safe_release_by_buffer": {
+      "buffer_2": "2,150 coins over 13 recordings = 165 per recording, no new starvation turn",
+      "buffer_5": "900 = 69 per recording",
+      "buffer_10": "180 = 14 per recording",
+      "buffer_20": "0",
+      "reading": "most of the end-of-season leftover is not free cash, it is the working buffer the plan's own timing needs: purchases must lead plantings by one step, so the tightest prefix constraint, not the season total, bounds what can be declined"
+    },
+    "win_rate_conversion_of_the_same_coins": {
+      "source": "the 803 public margins already committed at results/live_slot_readout_20260924/, converted with the rule registered on 2026-09-24",
+      "plus_165": "+12.4 points at a per-game spread of 15 coins, +11.1 at 115, -2.9 at 3,895",
+      "plus_560": "+22.9 points at 15, +22.7 at 115, +0.5 at 3,895",
+      "plus_2000_funding_line": "+36.1 points at 15, +12.4 at the spread actually measured for whole-tape substitutions",
+      "conflict_this_exposes": "a reliable 165 coins moves the leaderboard metric as much as 2,000 coins moved the way the funding line silently assumes. The coin bar and the metric do not rank mechanisms the same way. This card does not resolve that: it reports it to the operator, because resolving it means either funding a candidate below the registered bar or restating the bar, and neither is this card's authority.",
+      "what_would_make_it_empirical": "the conversion treats the shift as landing on every game independently. A trim also changes which later purchases the engine can afford, so the realised terminal-cash effect needs the paired reading this card registered - and that reading is what the coin bound rules out, not the instrument."
+    }
+  },
+  "corrections_made_during_the_card": [
+    "the first census counted BUY_PRODUCT orders as seed purchases. Only BUY_SEED writes the private seed ledger (kaggriculture.py:673-677), so wheat's apparent 3,960 bought against 2,047 planted was mostly wheat grain, not wheat seed. Corrected: 2,129 seed units bought, surplus 90, and the coin figure drops from 1,962 to 560 per recording.",
+    "the first holding walk credited a step's purchases to that same step's plantings. The engine applies unit actions at kaggriculture.py:922-939 before the market phase at :941, so seed bought at step S is plantable from S+1. Corrected, and the ceiling rebuilt: an uncleared bug of the same kind had made the first ceiling decline purchases it should have kept, which its own safety check caught by reporting new starvation turns."
+  ],
+  "side_finding_for_the_next_portfolio_selection": "under the corrected ordering the parent recording starves its own wheat plantings on turns in 2 of 13 recordings, and carrot on 1 more. Since BUY_SEED is quoted at a table constant rather than a demand curve, moving a purchase a few steps earlier costs the same coins, so an unblocked planting is a unit gain, not a price bet. Whether the parent is late by choice or because early cash will not stretch is the question that decides it, and it is a different question from this card's - one card, one question.",
+  "blocked_engine_attempt": "four confirmation episodes on bands 1900100-1900103 were attempted at 05:59Z and never started: the machine was out of memory (OpenBLAS 'allocation still failed after 10 retries' during agent startup, 88% load, 1.77 GiB free with another session's batch running). Zero episodes completed, so the band is not consumed and nothing was measured by it. The verdict above does not rest on it: the coin bound that closes the lane is static.",
+  "stop_condition_fired": "stop condition 1 in the preregistration: no arm reaches the registered cash magnitude, so gate G2 was never opened and no paired engine game was bought.",
+  "what_would_reopen_this": [
+    "an operator decision to state the funding rule in win-rate points instead of coins, which would make the +560 upper bound a live candidate rather than a closed one",
+    "evidence that the trimmed cash changes later commits enough to matter, which only a paired reading can give and which the coin bound currently makes unnecessary",
+    "the earlier-purchase object named above, which is a unit-gain question and needs its own card"
+  ],
+  "consequences_for_the_portfolio": [
+    "this is the second registered card in a row decided with zero engine games, both times because a static bound decided it; the bound is now the cheap first question for any purchase-side candidate",
+    "no production candidate passes the funding line yet, so the objective's 'model exportable and independently closed-loop verified' clauses stay unevidenced, and the in-slot packages remain the only live readings",
+    "the operator's three-way choice is unchanged, plus one new question this card surfaces: whether the funding bar stays in coins"
+  ],
+  "branch_disposition": "this branch stops here. The card is decided; a successor object needs a new branch and a fresh portfolio selection."
+}

@@ -1,0 +1,119 @@
+{
+ "card_id": "CARD-SELL-ORDER-LOT-SHAPE-20260923",
+ "class": "PRODUCTION_CANDIDATE",
+ "status": "DECIDED_LOT_SHAPE_BOUND_BELOW_FUNDING_LINE",
+ "decided_at": "2026-09-23T14:06Z",
+ "amendments": {
+  "A1_bound_definition": "Gate G0 was implemented with a first ceiling that credited a displaced unit with the price its own block opened at. That is an estimate, not an upper bound, because the town drains shared inventory between turns; corrected in place to definition version 2, which credits the best price that product demonstrably fetched later in the same game from either seat. The two games recorded under version 1 were deleted, not merged into the reading. Six t0 contract tests now pin the arithmetic. No threshold, band or arm ladder moved.",
+  "A2_arms_that_cannot_fire": "The registered ladder {12, 25, 50, 100} included caps that cannot fire on this parent: the widest settled block across the 32 G0 games was 32 units, so the 50 and 100 arms emit the parent's rows unchanged. They are reported as non-working rather than as tested-and-negative, and the closure is stated for the caps that did fire (12 gives 628.3, 25 gives 41.3 coins per cluster)."
+ },
+ "classification_version": 1,
+ "submission_capable": true,
+ "distance_to_upload": "one_zero_game_ceiling_bound_then_one_identity_gate_then_a_paired_cash_screen_on_the_frozen_parent; release verification only after a screen winner exists",
+ "registered_at": "2026-09-23T13:33Z",
+ "registered_at_local_wall_clock": "2026-09-23T21:33+08:00",
+ "branch": "exp/win/sell-order-lot-shape",
+ "lane": "market",
+ "problem_ids": ["MARKET-01", "ECON-01", "TAPE-01", "EVAL-01", "POLICY-01"],
+
+ "question": "At the same products, the same days and the same committed unit totals, does limiting how many units one SELL row may commit in one turn raise the shipped entry's realized cash by at least the registered funding line?",
+
+ "hypothesis": {
+  "observation": "Three facts read out of the pinned engine source, not inferred. First, an order is settled one unit at a time and every unit is quoted at the live market inventory (kaggle_environments/envs/kaggriculture/kaggriculture.py:597 for the quote, :652-662 for the commit), and each committed unit at a price above the floor adds one unit back to that inventory, so the deeper a block runs within its own turn the lower each further unit is paid. Second, prices are only refreshed and the town only consumes at the end of the turn (:628-629, :728), so the curve a block walks down inside one turn does not recover inside that turn. Third, the shipped library's sell rows are blocks, not lots: across the 13 played tapes x 719 rows the entry issues 5,483 SELL orders asking for 1,370,589 units, and 1,245 of those orders ask for the saturated quantity 1000 (WHEAT 282, CARROT 213, FERTILIZER 168, STRAWBERRY 126, WOOL 105, MILK 96, EGG 93, MELON 81, TOMATO 81), with a mean WHEAT order of 337 units against a shed capacity of 100.",
+  "assumption": "CARD-SELL-PRICE-PATH-CALIBRATION-20260920 wrote down the income identity - revenue is min(units confirmed in the shed at the sell step, the town's remaining drink at that moment) times the mean price along the block's own dump curve - and stated the resulting rule as small orders, high frequency, and never issuing a schedule the goods cannot cover. That rule has no consumer anywhere in this repository: no card has changed the units-per-turn shape of a sell row while holding product, day and committed total fixed. Card 37 moved sales to earlier days, card 36 moved an order between the ten slots of one row, card 23 layered order lists, and the terminal-exit work clamped over-issued orders to visible stock, which reduces units and lost 837 per cluster by giving up pre-booking. None of them re-lotted.",
+  "prediction": "The money the within-turn walk gives away is measurable from the parent's own settled units at zero candidate cost: the recorder already captures one row per committed unit with its coins, so the loss per block is (first unit's price - mean unit price) x units in that block, summed over blocks and games. If that model-free bound is below +2,000 coins per season-cluster the lever has no surface and this card stops at G0 without playing a single candidate game. If it clears the line, at least one capped-lot arm on the played tapes raises paired cash against the frozen parent by more than the resolution floor of its own design."
+ },
+
+ "unique_change": "The maximum number of units one SELL row of one product may carry, and therefore how many turns the same product's emission spans. Everything else is inherited digit for digit: the entry, the router table, the tape rows for every other verb, planting, hiring, buying, land, feeding, the day each unit is produced and the total units of each product the season emits.",
+ "contradiction_target": "That the shipped emission schedule is already at its own optimum in the market layer, which cards 23/36/37 priced for placement and timing but never for block size.",
+
+ "method_specification": {
+  "candidate_generation": "Take the parent tape's own sell rows. For a cap L, replace each row's SELL of quantity Q for an item by the row's L units and push the remainder onto the next rows of the same item that the parent already emits, or if the parent emits none nearby, onto the following turns inside the same day, preserving order and the day's total.",
+  "scoring_or_priority": "No scoring. Arms are the frozen ladder of caps, not a search: L in {12, 25, 50, 100} applied to every sell row of every played tape, plus one control arm at L equal to the parent's own row value (which must reproduce the parent exactly).",
+  "trigger_condition": "A row carrying a SELL whose quantity exceeds the arm's cap. No state estimation, no price forecast, no opponent model.",
+  "applicability_domain": "The 13 played tapes of actions.json as the shipped router selects them, in the pinned 1.32.7 environment, against the frozen examiners named below.",
+  "safety_condition": "The arm must not create a shed overflow the parent did not have, must not lengthen any market row beyond the engine's own per-turn order cap, must not emit an order the engine's _parse_order rejects, and must leave the emitted (product, day) committed totals equal to the parent's. A cap that cannot satisfy these on a given row leaves that row untouched rather than dropping units.",
+  "fallback": "The arm is a tape edit compiled offline: the deployed artifact stays a fixed tape the entry already reads. If the identity check fails, if the recorder is unavailable, or if any emitted row is rejected by the engine, the entry plays the parent rows unchanged. No online search, fitting or inference is introduced."
+ },
+
+ "method_family": "HEURISTIC",
+ "decision_scope": "FULL_POLICY",
+ "deployment_form": "FIXED_TAPE",
+ "base_policy": "root main.py shop-router-0909 entry, frozen byte identity below",
+ "fallback": "A precompiled tape edit only: the entry keeps reading the same 13 x 719 action library, and any row the cap cannot rewrite while holding the emitted (product, day) committed totals is left at the parent's own row. If the identity control fails or an emitted row is rejected by the engine, production plays the parent tape unchanged; no online search, fitting or model inference is introduced.",
+ "tape_or_action_artifact": "src/agent/experiments/results/sell_order_lot_shape_20260923/candidate_tapes/ - one file per cap, in the same 13 x 719 slot layout the entry reads, each carrying the committed blob hash of the actions.json it was derived from",
+ "replay_equivalence": "G1 requires the L-equal-to-parent control arm to reproduce the parent's 719-step action stream and terminal cash digit for digit on its own band seeds, and every cap arm must replay to its own emitted rows before any cash delta is read. A tape whose replay differs from its emitted rows is an emitter defect, not a candidate.",
+
+ "inputs": {
+  "at_decision_time": "Only what the entry itself reads: own tiles, positions, private shed, seeds and inventories, public market prices and inventory, town unlocked shops. The arm is a precompiled tape edit and consults nothing at run time.",
+  "for_the_bound": "The parent's own per-unit settlement stream from tools/market_cash_recorder.py, and the block-dump curve from tools/sell_price_calibration.py's realised_sale(), which imports the pinned engine's own market_price."
+ },
+ "outputs": {
+  "g0": "A per-game, per-product, model-free within-turn walk loss with its recorded per-unit prices, and the bound stated per season-cluster.",
+  "g1": "The identity certificate plus the per-arm no-side-effect checks.",
+  "g2": "Paired cash deltas per seed cluster against the frozen parent, with mean, spread and one-sided lower bound."
+ },
+ "metrics": {
+  "task_metric": "Realized season-end cash of the same entry against the same examiner in the same world, paired by (seed, examiner, seat), averaged over the two seats into one cluster value.",
+  "bound_metric": "Sum over blocks of (first committed unit's price - mean committed unit's price) x committed units, per game and product.",
+  "funding_line": "+2,000 coins per season-cluster on the paired screen, the repository's standing cash funding line, with at least 11 of 16 clusters positive.",
+  "resolution": "Each arm measures its own cluster spread in stage 0 of its gate; a mean inside its own resolution floor is reported as indistinguishable, not as non-inferior."
+ },
+ "data": {
+  "bands": {
+   "g0_bound": {"lo": 2410000, "hi": 2410031, "use": "parent only, 32 seeds, one examiner; produces the ceiling, no candidate is played"},
+   "g1_identity": {"lo": 2410032, "hi": 2410047, "use": "identity control and per-arm runnability, 16 seeds"},
+   "g2_screen": {"lo": 2410048, "hi": 2410111, "use": "paired cash screen, 16 clusters x 2 examiners x 2 seats per arm"},
+   "sealed": {"lo": 2410112, "hi": 2410127, "use": "unread; only a G2 winner may be scored here in a later card"}
+  },
+  "disjointness": "The four ranges do not overlap and none of them appears in do_not_reuse or closed_blocks. Band cleanliness is asserted by a file walk over this repository before registration and re-asserted by the walk tool afterwards; the walk tool on main still cannot read {lo,hi} band dicts (patch fix/win/seed-ledger-backfill@6d30988 unmerged), so the registry row is provenance, not a gate.",
+  "holdout": "The sealed range is not read at any point in this card."
+ },
+ "frozen_parent": {
+  "entry_main_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+  "actions_json_committed_blob_sha256": "17d503f2fd20d59f9c0f14024d1e74a8add8bb9b5561d4d908b45deecb5495ef",
+  "engine_package": "kaggle-environments==1.32.7",
+  "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+  "note": "The tape hash is the committed blob, not a working copy: this repository holds both CRLF and LF copies of actions.json depending on the checkout platform, so only the blob form is reproducible from a fresh clone."
+ },
+ "frozen_examiners": {
+  "set": ["the tracked fixture used by the sold-unit and construction cards for the market layer", "one heterogeneous executable family from replay_catalog/references/oss-families.json"],
+  "rule": "Both examiners are named by committed file and hash in the G0 artifact before any candidate is played, and neither may be swapped mid-card. A seat that earns nothing against both examiners is reported as an unusable examiner, not as a tie."
+ },
+
+ "compute_budget": {
+  "g0": "32 engine games of the parent only, about 80 seconds single core at the measured 2.5 s per game, plus curve arithmetic with no games.",
+  "g1": "16 engine games for identity and runnability.",
+  "g2": "Only if G0 clears +2,000 per season-cluster: 4 cap arms x 16 clusters x 2 examiners x 2 seats = 256 games.",
+  "ceiling": "304 engine games total, run in segments by counted units rather than by wall clock, with the ledger written per row so an interrupted run resumes at the same bit state."
+ },
+ "stop_conditions": [
+  "G0: if the model-free within-turn walk bound is below +2,000 coins per season-cluster, stop and report DECIDED_LOT_SHAPE_BOUND_BELOW_FUNDING_LINE with zero candidate games played.",
+  "G1: if the control arm does not reproduce the parent digit for digit, or any cap arm changes an emitted (product, day) committed total, stop and report an emitter defect; do not proceed to any cash reading.",
+  "G2: if no cap arm clears +2,000 mean and 11/16 positive clusters, stop and report no headroom on this vocabulary; production defaults stay unchanged and the OFF path is proved no-op.",
+  "Any stage: if a reading lands inside its own resolution floor, report indistinguishable. Do not lower a threshold to authorise the next stage, and do not read a non-significant result as non-inferior."
+ ],
+ "deliverables": [
+  "src/agent/experiments/results/sell_order_lot_shape_20260923/g0_walk_bound.json",
+  "src/agent/experiments/results/sell_order_lot_shape_20260923/g1_identity.json",
+  "src/agent/experiments/results/sell_order_lot_shape_20260923/g2_screen.json and its resumable ledger",
+  "src/agent/experiments/results/sell_order_lot_shape_20260923/decision.json",
+  "tools/sell_order_lot_shape.py with its own t0 contract tests, including the ceiling arithmetic and the committed-total invariant"
+ ],
+ "what_this_card_does_not_say": [
+  "It does not say the bound is achievable: spreading a block across turns also lets the opponent's own orders and the town's consumption move the inventory between lots, so the recoverable share is unknown until G2.",
+  "It does not re-open the sell-timing family. The day a unit is sold is held fixed by construction; only how many units one turn may commit changes.",
+  "It does not price a market model or a predictor. Neither exists in the arm and none is permitted online.",
+  "It does not claim anything about the live opponent mix: both examiners are fixed replays in the pinned engine, and a paired win there is mechanism evidence, not promotion evidence.",
+  "It does not touch the local strongest base pipe18. If a cap wins on this parent, moving it onto that base is a separate card with a fresh selection."
+ ],
+ "progress": {
+  "stage": "CLOSED_AT_G0",
+  "games_spent": 32,
+  "candidate_games_spent": 0,
+  "readings": {"g0_walk_loss_mean": 5308.3, "g0_ceiling_mean_per_cluster": {"cap_12": 628.3, "cap_25": 41.3, "cap_50": 0.0, "cap_100": 0.0}, "funding_line_per_cluster": 2000.0, "widest_settled_block_observed": 32},
+  "band_left_unread": "2410032-2410127",
+  "decision": "src/agent/experiments/results/sell_order_lot_shape_20260923/decision.json",
+  "updated_at": "2026-09-23T14:06Z"
+ }
+}

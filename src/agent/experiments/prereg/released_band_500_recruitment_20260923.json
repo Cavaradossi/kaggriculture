@@ -1,0 +1,131 @@
+{
+ "card_id": "CARD-RELEASED-BAND-500-RECRUITMENT-20260923",
+ "topic": "released-band-500-recruitment",
+ "status": "DECIDED_BAND_500_OFFERS_NOTHING_ABOVE_REFERENCE",
+ "classification_version": 1,
+ "registered_at": "2026-09-23T07:52:00+00:00",
+ "lane": "oss",
+ "branch": "exp/win/released-band-500-recruitment",
+ "results_dir": "src/agent/experiments/results/released_band_500_recruitment_20260923",
+ "class": "DIAGNOSTIC",
+ "submission_capable": false,
+ "distance_to_upload": "无：本卡不产包、不授权任何上传或槽位动作。它的唯一输出是一份带作者的公开池筛查结论，供操作者决定要不要把某个可运行整包放进跟踪槽。",
+ "portfolio_authorization": "AGENTS.md 规定连续两张非生产卡判完（04:16Z 与 06:04Z 两张）之后，下一步只能是 PRODUCTION_CANDIDATE、STOP_AND_REPORT 或明确的组合审批。这里走的是最后一条：操作者在 2026-09-23T07:45Z 明确指令「先扩带重筛公开池……当公开池不能带来显著收益后转向自研」。本卡即该指令的落地；它的诊断类身份不是自我豁免，而是被点名授权。",
+ "question": "把筛查带从「作者命中榜单前五十」下移到「作者命中榜单 rank ≤ 500」之后，公开池里是否存在一个我们没有握着、且能在上一张卡冻结的那组考官面前赢过 pipe18 的可运行整包？",
+ "why_this_is_the_next_question": "第45卡的普查读的是截断列表：`kaggle kernels list` 单次只给约 100 行且支持翻页，而它每个排序只取了 60 行一页，于是把 252 位公开发布者当成 58 位。修正后（`g0_census_band_500_20260923.json`，同一个 zip、同一套分页代码）rank ≤500 有 24 位发布者可定位，其中 20 位名下共 63 个 kernel 在按名字的粗比对里都不是我们已有的，榜分 2536.5-2723.9，全部高于我们最强可恢复包 2533.1 的现读值；rank 23 那支队 6 个 kernel 里也有 2 个从未进屏。内部排序那条路已被量闭（可恢复集合内部差 ≤0.031 簇胜率，32 簇地板 0.051），所以在剩余窗口里，唯一还有量级空间的外部入口就是这条被漏掉的带。",
+ "single_change": "相对 CARD-TOP-TIER-PUBLIC-RECRUITMENT-20260923，唯一变化是候选准入的**名次带**（前五十 → rank ≤500）与随之上提的**候选上限**（5 → 8）。参照包、考官组、统计量、簇口径、双座位取平均的算法全部继承，两张卡的读数因此可以并排看。",
+ "method_family": "OR",
+ "decision_scope": "PARAMETER_SELECTOR",
+ "deployment_form": "HYBRID_FALLBACK",
+ "classification_note": "The three vocabulary fields inherit card 45's readings: the choice is over a discrete set of complete published agents (OR over a candidate set), the decision variable is which whole package is selected, and each candidate ships its own safety path so the deployment form stays HYBRID_FALLBACK. Nothing is fitted or learned here.",
+ "base_policy": "No base policy is modified. The reference arm is the strongest package we can already recover, pipe18 56445007, and candidates are complete published agents compared against it.",
+ "unique_change": "每个候选相对 pipe18 的唯一变化是「整包换人」：不叠加、不修补、不做参数移植；任何混合形态都不在本卡问题上",
+ "fallback": "如果 8 个候选在两个反应式考官上都不优于参照，本卡收口为外部带判负，并且**关闭公开池这条入口**（同带重开必须指出新增了什么状态），研究侧回到自研主线",
+ "decision_point": "G2a 屏之后：任一候选在两反应式考官上都给出正的 95% 单侧下界 ⇒ 扩到 G2 判定；否则当场收口",
+ "trigger_condition": "操作者指令 2026-09-23T07:45Z；且修正后的普查证明存在一个此前未被任何卡看过的候选带（rank ≤500、20 位发布者、63 个 kernel）",
+ "method_specification": {
+  "decision_variables": "候选集合 S（|S| ≤ 8，按队伍榜位从高到低取）× 两反应式考官 × 8 个 seed 簇；每个簇双座位取平均成一个观测",
+  "objective": "对每个候选 c：估计 c 对参照 pipe18 的簇胜率差与配对终局现金差，并给出单侧 95% 下界；判定是否存在 c 显著为正",
+  "hard_constraints": "只用钉死环境（kaggle-environments 1.32.7，引擎源哈希 bc8a5487…）；只用注册带内的 seed；每候选必须先在 G0 证明它能跑完一局且字节可钉；许可字段缺失要如实记为未捕获（不默认有许可）",
+  "feasibility": "候选来自 Kaggle 公开 kernel，经 `kernels pull -m` 取回；`tools/oss_reproduce.py` 解出载荷，`tools/isolated_file_agent.py` 装载。若某候选解不出可运行载荷，记为工具性排除并继续下一个，不缩减带定义",
+  "solver_or_heuristic": "无求解器；这是配对测量",
+  "optimality_gap": "不适用（本卡不优化，只测）；判定用的是统计下界，不是最优性间隙",
+  "budget": "先跑 stage-0：用前 8 簇量出「本卡这个比较」的簇间 sd，报出由此得到的最小可分辨效应，再决定是否加簇。总配额 ≤400 局（=200 簇×2 座位，注册带 2400400-2400599）；G2a 每臂每考官 8 簇",
+  "fallback": "见顶层 fallback：带判负即关闭公开池入口；任何臂在两个考官上都不输也不赢（饱和）一律记 SATURATED_NO_RESOLUTION，不据此排名"
+ },
+ "candidate_selection_rule": {
+  "step_one": "用 `tools/top_tier_kernel_census.py`（已改为分页到底、任一带不完就拒绝出数）对**当日新取**的榜单快照与穷尽 kernel 列表做普查；旧快照（09-23 06:00Z / 07:31Z）只作对照不作依据",
+  "step_two": "取作者命中榜单 rank ≤ 500 的所有 kernel；每名作者记录 Kaggle 用户名、最好名次、该名次读数、名下 kernel 数",
+  "step_three": "按**载荷哈希**排除已持有的（fixture、`dist/` 归档、`oss-captures-*.json`、`replay_catalog/references/oss-lineage-dag.json` 的节点哈希），按名字的粗比对只用于排序，不得作为排除依据",
+  "step_four": "只留真能跑完一局的（分析型 notebook、首步即崩的、解不出载荷的，一律记原因后拒），按队伍榜位从高到低最多取 8 个",
+  "step_five": "每一个准入候选都要落 `author`、`kernel_ref`、`team_rank_at_capture`、`team_score_at_capture`、`license_field_captured` 五个字段——操作者点名要求作品可归档到作者；DAG 本身的作者字段补齐在另一条 `fix(evidence)` 支上做，本卡的行必须先带作者"
+ },
+ "provenance_requirements": [
+  "外部读数一律带 captured_at + 产生它的完整命令 + kind；缺字段不得引用",
+  "榜分只用于选测与归档，不参与任何强度判定（AGENTS.md：公开榜是动态外部观测，不是机制证明）",
+  "本卡所有台账行落盘，失败行与成功行同样落盘；报告端必须给出簇数等于设计数的 complete 标志"
+ ],
+ "frozen_reference": {
+  "artifact_id": "ART-OSS-PIPE18-20260922",
+  "submission_id": "56445007",
+  "canonical_sha256_v3": "dca85cb116aa4cb7d7093e2a5cb9d19e3043f08b56053cb972abb764300fd478",
+  "payload_path": "dist/oss-refresh-20260922/pipe18.tar.gz"
+ },
+ "examiners": {
+  "rule": "与第44/45卡**完全同一批已提交 fixture、同一哈希**，在任何结果读出之前冻结，三张卡的读数因此可以并排看。",
+  "reading_examiners": [
+   "tests/fixtures/opponents/oss-countering-big3",
+   "tests/fixtures/opponents/oss-two-coins-lb-2650"
+  ],
+  "regression_probe": "tests/fixtures/opponents/king-buy30-sell25，已知饱和：第44卡量到我们所有包在它上 32/32 全胜，因此不承载任何排序信息，只用来抓\"连普通对手都活不下来\"的候选。"
+ },
+ "inputs": "8 个（或少于 8，因排除而减少）外部整包 + 参照包，在两个反应式考官上、注册带内每簇双座位各打一局；外加参照包字节相同副本的身份对照",
+ "outputs": "逐簇台账（含错误行）、身份对照台账、每候选的簇胜率与配对现金差及其单侧 95% 下界、stage-0 的 sd 与由此算出的最小可分辨效应、带作者的候选登记表、decision.json",
+ "data_split": {
+  "seed_band_request": "2400400-2400463",
+  "band_discipline": "tools/mission_chain_seed_walk.py ran for 2400400-2400463 (64 seeds) before registration and reported band_clean=true. After appending the allocation it still reports band_clean=true on this base: the walker on main does not read dict-shaped {lo,hi} bands, and the patch that makes it do so is unmerged (fix/win/seed-ledger-backfill@6d30988). So the ledger row is provenance, not a gate. Until that patch merges, choosing a band must additionally ask whether this session's own cards already burned it - the two predecessor bands here (2400000-2400127, 2400200-2400327) were checked that way, by branch.",
+  "screen_clusters": 8,
+  "confirmation_clusters": 32,
+  "reuse_rule": "The previous two cards consumed 2400000-2400127 and 2400200-2400327; neither band is re-read here, and no cluster from this band is presented as unseen elsewhere."
+ },
+ "metrics_and_gates": {
+  "g0_census_and_intake": "穷尽普查（分页证明 + 总体计数写入产物）+ 候选表（带五个作者字段）+ 每候选一局证明它是 agent + 字节钉死；零竞赛局",
+  "g1_identity": "参照包的字节相同副本对参照包必须逐簇给出恰好 0.0 的配对差；做不到即为工具缺陷，当场作废并停",
+  "g2a_screen": "每候选 × 两反应式考官 × 8 簇（16 局/候选）。**这不是非劣性检验**，只是扩样门；判据：在某考官上配对胜率差下界 > 0",
+  "g2_full": "过屏的候选扩到 32 簇 × 两考官，判定：两考官上配对现金差的单侧 95% 下界都为正 ⇒ DECIDED_RELEASED_PACKAGE_ABOVE_REFERENCE；否则 DECIDED_BAND_500_OFFERS_NOTHING_ABOVE_REFERENCE",
+  "saturation_rule": "若所有候选对所有考官都无败局 ⇒ 记 SATURATED_NO_RESOLUTION，不排名、不晋级、不外推"
+ },
+ "resource_budget": "≤560 局（两座位都计入）。屏：8 簇 × 9 臂（参照 + 最多 8 候选）× 2 反应式考官 × 2 座位 = 288 局；过屏者最多 2 臂进判定：32 簇 × 2 臂 × 2 考官 × 2 座位 = 256 局。身份对照另计 ≤16 局。单局约 5.6 秒引擎时间，IsolatedFileAgent 每局另有进程开销；并发 workers 依空闲内存现量决定（历史实测 12-16 近线性、24 并发会打崩内存池），失败行照落盘。",
+ "stop_conditions": [
+  "G0 任一带不完/解不出载荷且已用满 8 个准入名额 ⇒ TOOLING 停，不猜",
+  "G1 身份对照非零 ⇒ 工具缺陷停，作废读数，不进判定",
+  "8 个候选全部未过 G2a ⇒ 当场收口为带判负，并关闭公开池入口",
+  "预算触顶（400 局）或注册带用尽 ⇒ 按已落盘簇数如实报，不事后加带",
+  "任何时候要动线上槽位、tag、上传、registry 行：停，交操作者"
+ ],
+ "deliverables": [
+  "src/agent/experiments/results/released_band_500_recruitment_20260923/{census,intake,g1_identity,screen,decision}.json 与逐簇台账",
+  "带作者与榜位读数的候选登记表（五个字段齐全，许可字段缺失记未捕获）",
+  "docs/RESEARCH.md 的本卡块与判定；若判负，写明公开池入口关闭条件与重开所需新增状态"
+ ],
+ "known_risks": [
+  "队分高不等于它公开的 kernel 强：第45卡屏的三个候选全部 0/8 簇、配对胜率差恰好 -1.000，本卡 8 个候选可能同一形状",
+  "按名字排除会漏：真正的已持有判定必须比载荷哈希，否则会把自家 lineage 的换名件当新货（本仓已三次量到换名件）",
+  "一个队可能由多位发布者组成：普查里同名队出现两行属于正常，不得合并成一行",
+  "采纳公开整包不产生自研能力；本卡的成果上限是「不把终评槽浪费在更弱的东西上」＋一份带作者的归档底账"
+ ],
+ "progress": {
+  "g0_census": "done 2026-09-23T08:05Z: board downloaded fresh (.research/board/kaggriculture.zip, 9,887 scored rows), kernel listing paged to exhaustion (7 pages of 100, reached_end=true, 618 kernels / 252 authors), bands {1-50:1, 51-250:6, 251-500:18, 501-1000:24, 1001+:186, unplaced:17}. Artifact g0_census_band_500.json. 22 authors inside rank<=500 carry kernels the name-level hint does not match to anything we hold; the hash-level exclusion happens at intake.",
+  "machine_state_at_g0": "GlobalMemoryStatusEx read 1.71 GiB available of 15.69 GiB at 89% load, which is why tests/t0_contract/test_competition_observer.py::test_child_timeout_and_output_budget is red on this box (its child needs >=2 GiB). Correction to the prereg commit body, which quoted 1.4 GiB at 88%: that reading came from a malformed MEMORYSTATUSEX probe (missing the page-file fields), the call had failed, and the numbers were not real.",
+  "next": "card closed; the branch stops. The external entrance is shut until new state exists, and the next portfolio action must be a PRODUCTION_CANDIDATE, STOP_AND_REPORT, or explicit operator approval - this was the third consecutive non-production decision",
+  "g0_intake_final": "5 arms admitted, each with author, kernel_ref, team rank and score and the licence field in g0_candidate_register.json; zero competition games spent",
+  "g1_identity": "PASS at 09:3xZ: a byte-identical replica of the reference gives exactly 0.0 on all 8 screen clusters; control arm bytes equal the archive member sha256 a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+  "g2a_screen": "DECIDED_NEGATIVE at 09:34Z: 0 of 5 arms clear the gate. Three lose every cluster on both examiners (-1.000); the two nearest tie the reference at 16/16 wins, so their win-rate difference is a saturated 0.000, and their paired cash differences are -343.5 / -336.9 and -92.5 / +95.4 with one-sided lower bounds -651.3 / -602.6 and -668.6 / -243.4",
+  "g2_full": "NOT_TRIGGERED: nothing passed the screen, so the 32-cluster confirmation band 2400408-2400439 and the reserve 2400440-2400463 were never read"
+ },
+ "amendments": [
+  {
+   "at": "2026-09-23T08:59:19Z",
+   "kind": "instrument_correction_before_any_outcome_bearing_run",
+   "items": [
+    "载荷读取器补上 kernel 的第二种形态：脚本型 kernel 的 code_file 是 <slug>.py，之前只会找 <slug>.ipynb，于是 wzhengbiao/kaggriculture-hybu-submit（861,405 字节脚本）被报成\"拉取成功但没有文件\"。修法落在 tools/oss_reproduce.payloads_in_file（notebook 与脚本共用同一个读者），intake 改为按 metadata 的 code_file 定位文件，并要求 metadata 的 id 等于请求的 ref。",
+    "排除用的哈希账本补上 replay_catalog/references/oss-lineage-dag.json —— 预注册 step_three 一直要求它，第一版实现漏了。补上之后账本从 243 条涨到 382 条，并立刻排掉一个候选：foysalemonshanto/last-day-lb-2727-2 的载荷 151061d50b3cfdf8cb6a3926e54396873e0bebfeda79f422a9034ae8d2fc9772 与 DAG 节点 payload:151061d50b3c（kind payload、role reproduced_agent、notebooks 含 kaggriculture-v39-ready-before-the-rush）逐字节相同，是 V39 血统的件，不是新件。",
+    "准入集合因此定为 5 臂：merkiraz/counter-cyclical-orchard、biohack44/kaggriculture、hosen42/kaggriculture-m4a-metav4-sr18-2690-1、koushikrudra/kaggriculture-preempt-h6、wzhengbiao/kaggriculture-hybu-submit（8 个名额没用满）。被拒 6 个：5 个解不出载荷（分析型），1 个已按哈希持有。",
+    "intake 与登记表上的 card_id 之前是从上一张卡抄来的写死常量，现改为从本卡预注册文件读取；第一版读数留在 g0_intake_superseded_first_pass.json，其后两次重跑（补脚本形态、补 DAG 哈希账）都写进 g0_intake.json，这份是最终版。",
+    "屏后判定名额的取法（本条写在任何竞赛局开出之前）：若过 G2a 的臂多于 2 个，只把两个反应式考官上屏读数的平均配对现金差最高的 2 臂送进 32 簇判定，其余臂只报屏读数、不进判定。选择只看筛选带 2400400-2400407；确认带 2400408-2400439 与预留带 2400440-2400463 在这一步之前不受影响。",
+    "登记时把 classification_version 写成了日期串，而 tools/validate_research_card.py 认的是整数 1（或 status 以 PLAN_READY 开头）。登记当天 status 还是 PLAN_READY，所以校验器走了严格分支并给出 VALID；状态改成 RUNNING 之后同一条卡就被判成 LEGACY_UNCLASSIFIED，即校验强度会随状态悄悄降级。现按校验器的口径把该字段改回 1，本卡继续按严格分支校验。"
+   ]
+  },
+  {
+   "at": "2026-09-23T09:38:10Z",
+   "kind": "instrument_correction_before_the_decision_was_read",
+   "items": [
+    "G0 的准入加上'跑得完一局'：判据原文是'每候选一局证明它是 agent'，第一版只证明到'能 import'。现按 tools/run_episode.py 的口径补上 tools/top_tier_recruit_intake.plays_one_episode —— 对 pass 流打满 720 步、要求双座位 DONE 且零非法动作。五个准入臂全部通过（终款 133,054–204,414）。",
+    "面板的报告端把统计目标写成了 0，而 slot_increment_panel.clusters_needed() 要除以它 ⇒ 首个完整报告直接 ZeroDivisionError（台账未受损，那 8 行是有效读数）。改为 --power-target，默认 2,000 金币/簇，并在产物里说明它只是'这块面板有多粗'的读数，卡的判据本身用的是下界是否越过 0。",
+    "两条读数边界写进判定：最接近参照的两个臂（hosen42、wzhengbiao）与参照在两个考官上都 16/16 打赢，所以**簇胜率差恰好 0.000 是天花板处的饱和，不是平局**；能区分它们的只有配对现金，而那两项下界都是负的。"
+   ]
+  }
+ ],
+ "decided_at": "2026-09-23T09:38:10Z",
+ "decision_artifact": "src/agent/experiments/results/released_band_500_recruitment_20260923/decision.json"
+}

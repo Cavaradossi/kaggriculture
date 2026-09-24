@@ -1,0 +1,181 @@
+{
+ "arm": "se_land_only",
+ "arm_final_seat0": 69369,
+ "candidate_stream_sha256": "dafef55d3b55bdd5171b620e73a622213c465a4fb9d5c7caddb186fb726dd509",
+ "captured_at_utc": "2026-09-22T18:10:59Z",
+ "card": "CARD-PRODUCTION-VOLUME-CONSTRUCTION-20260923",
+ "census": {
+  "belief_money_final": 71555,
+  "changed_steps": 1,
+  "directives": {
+   "built": 19,
+   "dug": 35,
+   "harvest_miss": 30,
+   "harvested": 446,
+   "planted": 239,
+   "water_miss": 13,
+   "weed_over": 2
+  },
+  "hires_submitted_by_plan": 0,
+  "incremental_harvest": {},
+  "incremental_quoted": {},
+  "plan_spend": 0
+ },
+ "command": "PYTHONHASHSEED=0 tools/production_volume_ceiling.py --ceiling",
+ "diff": {
+  "arm_verb_mix_on_changed_steps": {
+   "CARE": 1,
+   "COLLECT_FERTILIZER": 2,
+   "EAST": 2,
+   "NORTH": 2,
+   "PLANT": 1,
+   "WATER": 1,
+   "WEST": 1
+  },
+  "changed_step_list": [
+   300
+  ],
+  "first_changes": [
+   [
+    300,
+    {
+     "farmer": [
+      "WEST",
+      "WHEAT",
+      1
+     ],
+     "hands": [
+      [
+       "CARE",
+       "WHEAT",
+       1
+      ],
+      [
+       "COLLECT_FERTILIZER",
+       "WHEAT",
+       1
+      ],
+      [
+       "EAST",
+       "WHEAT",
+       1
+      ],
+      [
+       "PLANT",
+       "WHEAT",
+       1
+      ],
+      [
+       "COLLECT_FERTILIZER",
+       "WHEAT",
+       1
+      ],
+      [
+       "NORTH",
+       "WHEAT",
+       1
+      ],
+      [
+       "EAST",
+       "WHEAT",
+       1
+      ],
+      [
+       "NORTH",
+       "WHEAT",
+       1
+      ],
+      [
+       "WATER",
+       "WHEAT",
+       1
+      ]
+     ],
+     "market": [
+      [
+       "BUY_SEED",
+       "WHEAT",
+       1
+      ]
+     ]
+    },
+    {
+     "farmer": [
+      "WEST",
+      "WHEAT",
+      1
+     ],
+     "hands": [
+      [
+       "CARE",
+       "WHEAT",
+       1
+      ],
+      [
+       "COLLECT_FERTILIZER",
+       "WHEAT",
+       1
+      ],
+      [
+       "EAST",
+       "WHEAT",
+       1
+      ],
+      [
+       "PLANT",
+       "WHEAT",
+       1
+      ],
+      [
+       "COLLECT_FERTILIZER",
+       "WHEAT",
+       1
+      ],
+      [
+       "NORTH",
+       "WHEAT",
+       1
+      ],
+      [
+       "EAST",
+       "WHEAT",
+       1
+      ],
+      [
+       "NORTH",
+       "WHEAT",
+       1
+      ],
+      [
+       "WATER",
+       "WHEAT",
+       1
+      ]
+     ],
+     "market": [
+      [
+       "BUY_SEED",
+       "WHEAT",
+       1
+      ],
+      [
+       "BUY_LAND"
+      ]
+     ]
+    }
+   ]
+  ],
+  "n_changed_steps": 1
+ },
+ "engine": "kaggle_environments 1.32.7 source sha256 bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+ "evaluator": "tools/fastsim/rollout.exe (vendored C++ port, tools/fastsim/NOTICE.md); no Python-engine episode was run for this row",
+ "gate": "G2_ceiling",
+ "one_cluster": true,
+ "paired_gain_seat0": -2824,
+ "parent_final_seat0": 72193,
+ "recorded_seat1_final": 59945,
+ "reference_trace_sha256": "6cc00996602f98f48be9dfb4274d01c6b5c087b8bdb16fdcd8e01902c3f6b3f5",
+ "rollout_seat1_final": 61729,
+ "seed": 1900003,
+ "truth_section": "carried through from the recorded trace, unmodified"
+}

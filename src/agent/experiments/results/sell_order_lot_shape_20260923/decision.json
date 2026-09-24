@@ -1,0 +1,63 @@
+{
+ "schema_version": 1,
+ "kind": "research_decision",
+ "card": "CARD-SELL-ORDER-LOT-SHAPE-20260923",
+ "class": "PRODUCTION_CANDIDATE",
+ "decided_at": "2026-09-23T14:06Z",
+ "branch": "exp/win/sell-order-lot-shape",
+ "decision": "DECIDED_LOT_SHAPE_BOUND_BELOW_FUNDING_LINE",
+ "registered_rule_that_fired": "stop condition 1: the model-free ceiling is below +2,000 coins per season-cluster, so the card closes at G0 without playing a single candidate game. Measured at the four registered caps: 12 units gives 628.3, 25 gives 41.3, 50 gives 0.0, 100 gives 0.0 coins per cluster, against a funding line of 2,000.",
+ "question_asked": "At the same products, the same days and the same committed unit totals, does limiting how many units one SELL row may commit in one turn raise the shipped entry's realized cash by at least the registered funding line?",
+ "answer": "No, for every cap this card registered, and the reason is a scale fact rather than a pricing fact. Across 32 games of the parent against the frozen examiner the widest settled block of any product was 32 units (WHEAT 32, CARROT 31, STRAWBERRY 27, MELON 24, WOOL 22, FERTILIZER 19, MILK 18, EGG 8), so a cap of 50 or 100 could not fire at all and the shipped 1,245 saturated 1000-unit sell requests are already cut down to size by the shed capacity of 100 before they reach the market. The money still given away to within-turn depth is real - 5,308 coins per game out of 100,533 realized, sd 1,323, range 2,735 to 10,303 - but the part of it a cap could move to a better moment collapses from 628 at 12 units to 41 at 25 units, because after the tenth unit of a block the best price that product fetched later in the same game is usually no better than the one it got.",
+ "measurements": {
+  "gate_g0_bound": {
+   "clusters": 32, "seeds": "2410000-2410031 of the registered band 2410000-2410127; 96 band seeds stay unread",
+   "games": "32 parent games, one examiner, parent in seat 0; every game DONE and every day's coin ledger reconciled against observed cash",
+   "examiner": "tests/fixtures/opponents/king-buy30-sell25/main.py, sha256 recorded in g0_walk_bound.json",
+   "parent_reward_mean": 100532.6,
+   "walk_loss_mean_per_game": 5308.3,
+   "walk_loss_sd": 1322.6,
+   "ceiling_mean_per_cluster": {"cap_1": 11911.0, "cap_5": 5236.1, "cap_10": 1139.0, "cap_12": 628.3, "cap_25": 41.3, "cap_50": 0.0, "cap_100": 0.0},
+   "per_product_walk_loss_pooled_coins": {"STRAWBERRY": 46490, "WOOL": 41960, "MILK": 40299, "MELON": 25151, "WHEAT": 2706, "CARROT": 2680, "FERTILIZER": 10257, "EGG": 324}
+  },
+  "budget_actually_spent": "32 engine games, zero candidate games, against a registered ceiling of 32 for G0 and 304 total. The measured cost was about 10 s per game rather than the 2.5 s assumed in the preregistration, because this tool starts a fresh isolated interpreter per side for each game instead of reusing agents across a batch; that is a tool cost, not an engine fact, and it is recorded so a later card does not plan on the wrong number."
+ },
+ "arms_that_did_no_work": [
+  "cap 50 and cap 100 are byte-identical to the parent by construction: no settled block in any of the 32 games reached 50 units, so an arm capped there emits the parent's rows unchanged. They were registered as if the shipped 1000-unit requests were the thing being capped; the requests are capped by the shed long before the market sees them.",
+  "cap 25 fires on a handful of blocks and moves 41 coins, which is inside its own noise. Reporting the family as tested at 25 would be reporting one arm that barely fired."
+ ],
+ "not_refuted": [
+  "The direction below 10 units per turn is NOT closed by this card. At cap 5 the ceiling is 5,236 coins per cluster and at cap 1 it is 11,911, both above the funding line, and this card never registered a cap that tight. Reopening it needs a new card whose ladder is fixed before any reading, not one picked after seeing 5,236.",
+  "A tighter cap has a hard precondition this bound assumes away: units that cannot be sold this turn stay in a shed capped at 100, so the sparser the emission the more likely the entry overflows and drops goods the parent would have sold. Any future arm must prove it creates no shed overflow the parent did not have, or it is measuring a different change.",
+  "MARKET-01 as a problem contract stays open. Its own boundary clause forbids closing it on sub-dump-scale readings, and the widest block measured here is 32 units, far under the hundreds-scale dump the clause names. This card decides one arm family on one parent, not the shared-market price-path question.",
+  "The sealed band 2410112-2410127 was never read, and no G1 or G2 band seed (2410032-2410111) was touched."
+ ],
+ "defects_found_while_running_this_gate": [
+  "The first version of the ceiling credited a displaced unit with the price its own block opened at. That is an estimate, not an upper bound: the town drains shared inventory between turns, so a later lot can fetch more than the opening. Fixed in place as definition version 2, which credits the best price that product demonstrably fetched later in the same game from either seat; the two games recorded under version 1 were deleted rather than kept beside the final 32. Six t0 contract tests now pin the arithmetic, including the case where the later price is worse and the ceiling must be zero rather than negative.",
+  "The preregistration's cost estimate came from a per-game figure measured by a tool that reuses interpreters across a batch; this tool does not, so the wall-clock plan was off by roughly 4x. Recorded rather than quietly corrected."
+ ],
+ "instrument_provenance": {
+  "bound_artifact": "src/agent/experiments/results/sell_order_lot_shape_20260923/g0_walk_bound.json",
+  "per_game_ledger": "src/agent/experiments/results/sell_order_lot_shape_20260923/g0_ledger.jsonl",
+  "tool": "tools/sell_order_lot_shape.py",
+  "tests": "tests/t0_contract/test_sell_order_lot_shape.py",
+  "instruments_reused_unchanged": "tools/market_cash_recorder.py for the per-unit settlement stream, tools/sell_price_calibration.py for the engine's own price function, tools/isolated_file_agent.py for both seats",
+  "frozen_parent": {"entry_main_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5", "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e"}
+ },
+ "consequence_for_the_portfolio": "One un-consumed rule from CARD-SELL-PRICE-PATH-CALIBRATION-20260920 is now priced instead of assumed, and it closes cheaply: the entry's market emission is already shed-limited, so the price-path money on this chassis is not sitting in block shape. The only live self-research entrances left are the two named in docs/RESEARCH.md section 1 - a constructor that can actually express tile-verb layout, and a student given a decision-layer-split parameter budget - plus the operator's slot decision, which is the one action with a measured four-figure payoff.",
+ "production_defaults_changed": false,
+ "promotion_or_upload": "none. No candidate was played, so there is nothing to promote, no package, no tag, no slot action.",
+ "what_would_change_the_reading": [
+  "A future card that preregisters a cap ladder below 10 units and proves the no-overflow precondition before reading any cash.",
+  "A parent whose shed throughput is not the binding constraint, which is the constructor question rather than the market question.",
+  "Evidence that the ceiling is too generous rather than too tight: every number here is an upper bound, so a tighter bound could only strengthen the closure."
+ ],
+ "portfolio_state_after_this_card": "No PLAN_READY card. This was a PRODUCTION_CANDIDATE and it closed at its own cheapest gate without a promotable candidate, so the lane is at STOP_AND_REPORT: the operator's slot decision is the remaining measured gain, and the two open self-research entrances are exchange-the-object questions that need new representations, not new search budgets.",
+ "sync_command_for_operator": "git push origin exp/win/sell-order-lot-shape",
+ "evidence_paths": [
+  "src/agent/experiments/prereg/sell_order_lot_shape_20260923.json",
+  "src/agent/experiments/results/sell_order_lot_shape_20260923/g0_walk_bound.json",
+  "src/agent/experiments/results/sell_order_lot_shape_20260923/g0_ledger.jsonl",
+  "src/agent/experiments/results/sell_order_lot_shape_20260923/decision.json"
+ ]
+}

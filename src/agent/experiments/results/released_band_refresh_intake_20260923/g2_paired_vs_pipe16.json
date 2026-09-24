@@ -1,0 +1,68 @@
+{
+ "kind": "paired reproduction screen, today's admitted arms",
+ "captured_at": "2026-09-24T01:02:35.849885+00:00",
+ "source": "tools/oss_reproduce_paired.py paired <5 payload shas> --workers 2 --out paired_refresh.json",
+ "examiner": "pipe16 (.research/community_chassis_20260921/pipe16/main.py), the pipeline's standing reference",
+ "design": "8 seed clusters (1650100-1650107) x both seats per arm = 16 games each; a seed's two seats are one cluster, not two samples",
+ "arms": {
+  "aurax7-kaggriculture-reactive-router": {
+   "clusters": 8,
+   "mean_margin": -11734,
+   "positive": 0,
+   "errors": [],
+   "illegal_games": 0,
+   "payload": "a8e28686169f"
+  },
+  "statma-kaggriculture-herd-safe-sale-window-race-ca25": {
+   "clusters": 8,
+   "mean_margin": 48,
+   "positive": 5,
+   "errors": [],
+   "illegal_games": 0,
+   "payload": "9df31105ca64"
+  },
+  "statma-kaggriculture-tetsutani-demand-preserving": {
+   "clusters": 8,
+   "mean_margin": -259,
+   "positive": 3,
+   "errors": [],
+   "illegal_games": 0,
+   "payload": "0184d364ada8"
+  },
+  "wzhengbiao-kaggriculture-hybu-submit": {
+   "clusters": 8,
+   "mean_margin": 362,
+   "positive": 7,
+   "errors": [],
+   "illegal_games": 0,
+   "payload": "db764865ec3a"
+  },
+  "yasutakababa-kaggriculture-late-purchase-v16-submit": {
+   "clusters": 8,
+   "mean_margin": 231,
+   "positive": 6,
+   "errors": [],
+   "illegal_games": 0,
+   "payload": "2287d5e9a352"
+  }
+ },
+ "funding_line_check": {
+  "line": "+2,000 coins per cluster against the reference, at least 11 of 16 positive clusters",
+  "best_arm": "wzhengbiao-kaggriculture-hybu-submit",
+  "best_mean_margin": 362,
+  "best_positive_clusters": "7/8",
+  "resolution_note": "the paired-cluster sd measured for a comparable head-to-head today was about 1,386, so the smallest effect 8 clusters can resolve is roughly +/-930 coins per cluster; every margin here is inside that band",
+  "verdict": "NO_ARM_CLEARS_THE_FUNDING_LINE - and with 8 clusters several arms are not distinguishable from the reference at all, which must be reported as unresolved rather than as non-inferior"
+ },
+ "integrity": {
+  "errors": 0,
+  "illegal_games": 0,
+  "payloads_screened": 5,
+  "payloads_admitted": 5
+ },
+ "what_this_does_not_do": [
+  "does not rank anything for promotion and does not authorise an upload",
+  "does not touch the two submissions the operator uploaded at 00:20Z; their public readings are 41 minutes old at this capture, inside the window where rotation and judgement are both forbidden",
+  "does not lower any threshold; the funding line is quoted from the existing gate unchanged"
+ ]
+}

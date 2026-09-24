@@ -1,0 +1,151 @@
+{
+  "card_id": "CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923",
+  "decided_at": "2026-09-23T05:17:00+00:00",
+  "verdict": "DECIDED_PANEL_CANNOT_SEPARATE_THE_RECOVERABLE_TOP_FOUR",
+  "question_answered": "Which of the recoverable packages wins the largest share of games, and is the current tracked pair one of them.",
+  "gates": {
+    "g0_bytes": "PASS. Five packages pinned by archive sha256 and member main.py sha256; all five program and three examiner main.py hashes distinct; 0 engine games. Independent crosscheck: canonical v3 of the v15 archive is a143cc171e069399 and of the v7m1 archive 2c84e108beb2901f, which are the prefixes each submission's own description names, so the bytes being ranked are the bytes that were uploaded.",
+    "g1_identity": "PASS exactly. A byte-identical duplicate of pipe18 paired to 0.0 on one cluster against king-buy30-sell25, both seats DONE.",
+    "g2_ranking": "RAN as registered: 5 packages x 3 examiners x 32 clusters x 2 seats = 960 games, 0 error rows, 0 unfinished episodes, every arm completing 32 clusters."
+  },
+  "ranking_per_examiner": {
+    "king-buy30-sell25": [
+      "parent_pipe18",
+      "ported",
+      "v15market",
+      "farmerwheat",
+      "v53"
+    ],
+    "oss-countering-big3": [
+      "parent_pipe18",
+      "ported",
+      "farmerwheat",
+      "v15market",
+      "v53"
+    ],
+    "oss-two-coins-lb-2650": [
+      "parent_pipe18",
+      "ported",
+      "v15market",
+      "farmerwheat",
+      "v53"
+    ]
+  },
+  "mean_cluster_win_share": {
+    "king-buy30-sell25": {
+      "parent_pipe18": 1.0,
+      "ported": 1.0,
+      "v15market": 1.0,
+      "farmerwheat": 1.0,
+      "v53": 1.0
+    },
+    "oss-countering-big3": {
+      "parent_pipe18": 0.9688,
+      "ported": 0.9688,
+      "v15market": 0.9375,
+      "farmerwheat": 0.9688,
+      "v53": 0.5312
+    },
+    "oss-two-coins-lb-2650": {
+      "parent_pipe18": 0.9688,
+      "ported": 0.9688,
+      "v15market": 0.9688,
+      "farmerwheat": 0.9688,
+      "v53": 0.9688
+    }
+  },
+  "mean_cluster_margin": {
+    "king-buy30-sell25": {
+      "parent_pipe18": 36698,
+      "ported": 36605,
+      "v15market": 36585,
+      "farmerwheat": 36767,
+      "v53": 15965
+    },
+    "oss-countering-big3": {
+      "parent_pipe18": 1655,
+      "ported": 1859,
+      "v15market": 1943,
+      "farmerwheat": 1349,
+      "v53": 135
+    },
+    "oss-two-coins-lb-2650": {
+      "parent_pipe18": 7620,
+      "ported": 7681,
+      "v15market": 7690,
+      "farmerwheat": 7404,
+      "v53": 7354
+    }
+  },
+  "what_the_panel_does_show": {
+    "king_buy30_sell25": "SATURATED_NO_RESOLUTION, as registered: all five packages take every cluster, so this examiner carries no ranking.",
+    "v53_is_separated_downward": "oss-v53-opening-signature takes 0.531 of the clusters against oss-countering-big3 where the other four take 0.938 to 0.969. It is the only difference on this panel large enough to see.",
+    "top_four_are_tied": "pipe18, v7m1, the v15 market stack and farmer-wheat differ by at most 0.031 of cluster win share; against oss-two-coins-lb-2650 all four sit at 0.969 and every pairwise difference is exactly zero."
+  },
+  "resolution_measured": {
+    "paired_win_share_standard_deviation": 0.1768,
+    "observed_gap": 0.0312,
+    "resolution_floor_at_32_clusters": 0.0514,
+    "clusters_needed_to_resolve_the_observed_gap_at_80_percent_power": 198,
+    "games_that_would_take_on_one_examiner": 792,
+    "games_that_would_take_on_both_reactive_examiners": 1584,
+    "comment": "The card spent 964 games in total, so separating the top four would cost about 65 percent more games than were used, measured still against fixtures rather than the live pool."
+  },
+  "why_no_further_clusters_should_be_bought": {
+    "the_direction_flips_by_statistic": "Against oss-countering-big3 the v15 package holds the largest mean cash margin of all five (+1,943) while holding the lowest cluster win share of the top four (0.938). A reading that changes sign when the registered statistic changes is not a strength ordering.",
+    "public_scores_do_not_reproduce_locally": "The live readings put 56480046 at 2165.0 and 56445007 at 2533.1, a 368 point gap, while this panel puts them within 0.031 of cluster win share and slightly ahead of 56480046 in cash. Either the public gap is matchmaking and window noise or this fixture set does not track it, and this panel cannot tell which. That is its honest limit.",
+    "the_repository_rule_already_covers_it": "A local fixture panel is not closed-loop promotion evidence, so even a resolved ordering here would not license an upload."
+  },
+  "answer_to_the_slot_question": {
+    "tracked_pair_arms": [
+      "ported",
+      "v15market"
+    ],
+    "tracked_pair_artifact_ids": [
+      "ART-V7-M1-ONTO-PIPE18-20260923",
+      "ART-OSS-V15-MARKET-STACK-20260923"
+    ],
+    "declared_sub_optimal": false,
+    "why": "The registered rule was to declare the tracked pair sub-optimal only if another pair is above it with a positive one-sided lower bound on both reactive examiners. None clears it. The best alternative, pipe18 plus v7m1, gains 0.016 of cluster win share on one reactive examiner with lower bound -0.010 and exactly nothing on the other.",
+    "for_the_operator": "What this card removes is the reason to spend an upload on the question. If a slot changes before the deadline, the evidence for the change has to come from somewhere other than this panel."
+  },
+  "budget": {
+    "engine_games_cap": 1000,
+    "games_used": 964,
+    "games_per_arm_cluster": 2,
+    "voided_runs": "The first gate G1 attempt consumed 0 games: the panel was handed examiner and arm directories while tools/isolated_file_agent.py loads a file, so both arms failed at import. Rows kept in g1_loader_path_error_record.jsonl."
+  },
+  "authorization": {
+    "upload_authorized": false,
+    "class": "DIAGNOSTIC",
+    "submission_capable": false,
+    "next_card_plan_ready_left_by_this_branch": null,
+    "why_no_card_is_ready": "The bottleneck is no longer measurement resolution inside the recoverable set: this panel bounds the spread of that set at 0.031 of cluster win share, below what any remaining local instrument can turn into a release decision. The remaining levers are the ones this card may not pull: naming an incumbent, the registry rows for the two in-slot artifacts, and the final slot choice, all operator-owned."
+  },
+  "evidence": [
+    "g0_program_bytes.json",
+    "g0_upload_identity_crosscheck.json",
+    "g1_identity_ledger.jsonl",
+    "g1_loader_path_error_record.jsonl",
+    "pre_read_protocol.json",
+    "panel_ledger_examiner_one.jsonl",
+    "panel_ledger_examiner_two.jsonl",
+    "panel_ledger_examiner_three.jsonl",
+    "ranking_summary.json",
+    "ranking_summary_first_run_voided.json",
+    "report_instrument_defect_record.json",
+    "live_submission_observation_20260923T0438Z.json"
+  ],
+  "instrument_defects_fixed_in_place": [
+    "tools/slot_increment_panel.py: resolution_floor divided by sqrt(0) when no cluster was usable, so a run whose arms all crashed died with ZeroDivisionError instead of showing the crash rows that explained it.",
+    "tests/t0_contract/test_slot_increment_panel.py: loaded the previous card's prereg at import time, which broke collection on any branch reusing the instrument.",
+    "tools/ranking_panel_report.py: the first version compared artifact ids against ledger arm names and silently reported that no pair wins. tracked_arms_from now derives the pair from the registration and refuses to continue when it does not reproduce it.",
+    "tools/ranking_panel_report.py load_ledgers now takes explicit LABEL=PATH, because the panel records an examiner as the file name it was handed and every arm loads from main.py."
+  ],
+  "seed_band": {
+    "requested": "2400000-2400127",
+    "consumed": "2400000-2400031",
+    "reserved_unopened": "2400032-2400127",
+    "registry": "appended to do_not_reuse as a union. The walk before registration showed 128 hits all from this card's own prereg text and none from a registered band; the walk after shows the band attributed to seed_registry.json (do_not_reuse)."
+  }
+}

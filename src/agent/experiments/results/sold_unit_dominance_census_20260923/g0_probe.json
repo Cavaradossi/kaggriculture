@@ -1,0 +1,199 @@
+{
+ "schema_version": 1,
+ "kind": "delivered_units_recorder_acceptance",
+ "card": "CARD-SOLD-UNIT-DOMINANCE-CENSUS-20260923",
+ "captured_at": "2026-09-22T19:19:42Z",
+ "source": "python tools/delivered_units_recorder.py --opponent tests/fixtures/opponents/king-buy30-sell25/main.py --seeds 2000000 --repeat 2",
+ "games": 2,
+ "repeats_are_identical": true,
+ "reconciliation_gaps": {
+  "2000000": {
+   "0": 0.0,
+   "1": 0.0
+  }
+ },
+ "all_gaps_zero": true,
+ "produced_units": "not instrumented here, see the module docstring",
+ "runs": [
+  {
+   "seed": 2000000,
+   "entry": "D:\\project\\Kaggriculture.sold-unit-dominance-census\\main.py",
+   "opponent": "tests/fixtures/opponents/king-buy30-sell25/main.py",
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "sell_rows": 3305,
+   "committed_sell_rows": 3001,
+   "seats": {
+    "0": {
+     "delivered": {
+      "CARROT": {
+       "units": 84,
+       "revenue": 5371.0
+      },
+      "FERTILIZER": {
+       "units": 343,
+       "revenue": 14902.0
+      },
+      "MELON": {
+       "units": 72,
+       "revenue": 14267.0
+      },
+      "MILK": {
+       "units": 191,
+       "revenue": 4942.0
+      },
+      "STRAWBERRY": {
+       "units": 249,
+       "revenue": 5041.0
+      },
+      "WHEAT": {
+       "units": 297,
+       "revenue": 9087.0
+      },
+      "WOOL": {
+       "units": 271,
+       "revenue": 66912.0
+      }
+     },
+     "reconciliation": {
+      "counted_coins": 91146.0,
+      "observed_money_change": 91146.0,
+      "gap": 0.0
+     },
+     "terminal_cash": 94146.0
+    },
+    "1": {
+     "delivered": {
+      "CARROT": {
+       "units": 18,
+       "revenue": 1143.0
+      },
+      "FERTILIZER": {
+       "units": 331,
+       "revenue": 13613.0
+      },
+      "MELON": {
+       "units": 72,
+       "revenue": 14267.0
+      },
+      "MILK": {
+       "units": 159,
+       "revenue": 4246.0
+      },
+      "STRAWBERRY": {
+       "units": 249,
+       "revenue": 5316.0
+      },
+      "WHEAT": {
+       "units": 384,
+       "revenue": 11084.0
+      },
+      "WOOL": {
+       "units": 281,
+       "revenue": 69260.0
+      }
+     },
+     "reconciliation": {
+      "counted_coins": 89064.0,
+      "observed_money_change": 89064.0,
+      "gap": 0.0
+     },
+     "terminal_cash": 92064.0
+    }
+   },
+   "action_stream_sha256": "632d13120d8e03cc7dcce4a6d43681461449556bede4b43b7e36796337303843"
+  },
+  {
+   "seed": 2000000,
+   "entry": "D:\\project\\Kaggriculture.sold-unit-dominance-census\\main.py",
+   "opponent": "tests/fixtures/opponents/king-buy30-sell25/main.py",
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "sell_rows": 3305,
+   "committed_sell_rows": 3001,
+   "seats": {
+    "0": {
+     "delivered": {
+      "CARROT": {
+       "units": 84,
+       "revenue": 5371.0
+      },
+      "FERTILIZER": {
+       "units": 343,
+       "revenue": 14902.0
+      },
+      "MELON": {
+       "units": 72,
+       "revenue": 14267.0
+      },
+      "MILK": {
+       "units": 191,
+       "revenue": 4942.0
+      },
+      "STRAWBERRY": {
+       "units": 249,
+       "revenue": 5041.0
+      },
+      "WHEAT": {
+       "units": 297,
+       "revenue": 9087.0
+      },
+      "WOOL": {
+       "units": 271,
+       "revenue": 66912.0
+      }
+     },
+     "reconciliation": {
+      "counted_coins": 91146.0,
+      "observed_money_change": 91146.0,
+      "gap": 0.0
+     },
+     "terminal_cash": 94146.0
+    },
+    "1": {
+     "delivered": {
+      "CARROT": {
+       "units": 18,
+       "revenue": 1143.0
+      },
+      "FERTILIZER": {
+       "units": 331,
+       "revenue": 13613.0
+      },
+      "MELON": {
+       "units": 72,
+       "revenue": 14267.0
+      },
+      "MILK": {
+       "units": 159,
+       "revenue": 4246.0
+      },
+      "STRAWBERRY": {
+       "units": 249,
+       "revenue": 5316.0
+      },
+      "WHEAT": {
+       "units": 384,
+       "revenue": 11084.0
+      },
+      "WOOL": {
+       "units": 281,
+       "revenue": 69260.0
+      }
+     },
+     "reconciliation": {
+      "counted_coins": 89064.0,
+      "observed_money_change": 89064.0,
+      "gap": 0.0
+     },
+     "terminal_cash": 92064.0
+    }
+   },
+   "action_stream_sha256": "632d13120d8e03cc7dcce4a6d43681461449556bede4b43b7e36796337303843"
+  }
+ ]
+}

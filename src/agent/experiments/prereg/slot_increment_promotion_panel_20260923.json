@@ -1,0 +1,148 @@
+{
+ "card_id": "CARD-SLOT-INCREMENT-PROMOTION-PANEL-20260923",
+ "topic": "slot-increment-promotion-panel",
+ "status": "DECIDED_PORT_NOT_CONFIRMED_ON_FRESH_PANEL",
+ "status_note": "Registered PLAN_READY at 02:55Z, RUNNING after gate G0 at 03:04Z, decided at 04:10Z. Gate G0 verdict BLOCKED_ON_GOVERNANCE on the uploaded bytes of the candidate arm. Gate G1 measured paired noise of 1084 coins per cluster on one examiner with an exact zero identity control. Gate G2 on 32 fresh clusters and three examiners returned mean paired margins of plus 13, plus 147 and plus 281 coins per cluster with one-sided lower bounds of minus 201, plus 64 and plus 6, so neither registered clause is met. No threshold was lowered, no upload was made, production defaults are unchanged.",
+ "classification_version": 1,
+ "registered_at": "2026-09-23T02:55:00+00:00",
+ "lane": "market",
+ "branch": "exp/win/slot-strength-panel",
+ "results_dir": "src/agent/experiments/results/slot_increm_promotion_panel_20260923",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "distance_to_upload": "One paired promotion gate plus the repository release set. As of 2026-09-23T03:00Z the final submission deadline is 2026-09-30T23:59Z, and the last window that still leaves a usable public observation period closes around 2026-09-27; this card must reach its decision inside that window or report instead of upload.",
+ "method_family": "OR",
+ "decision_scope": "PARAMETER_SELECTOR",
+ "deployment_form": "HYBRID_FALLBACK",
+ "base_policy": "ART-OSS-PIPE18-20260922 - the frozen pipe18 chassis whose committed archive is dist/oss-refresh-20260922/pipe18.tar.gz",
+ "unique_change": "The ported market layer: the one-turn-early sale advancement path taken from the reactive-router lineage, which is the entire difference between the parent program and ART-V7-M1-ONTO-PIPE18-20260923.",
+ "fallback": "Both arms keep the shipped online pass fallback of their own package. The card adds no code to either hot path, so it creates no new fallback surface; the card's own procedure falls back to reporting, never to uploading.",
+ "decision_point": "Adjudication happens between two complete frozen programs before release, not inside a turn. The single turn-level decision object under test is the market-order list the entry emits on the steps where the ported layer fires.",
+ "question": "Does the one self-research increment this repository has ever shipped into a live slot - the market layer ported onto the pipe18 chassis, registry artifact ART-V7-M1-ONTO-PIPE18-20260923, Kaggle submission 56470272 - beat its own frozen parent (ART-OSS-PIPE18-20260922, submission 56445007) on a fresh heterogeneous examiner set, at a sample size derived from a measured paired standard deviation before any outcome is read?",
+ "single_change_restatement": "The card compares exactly two programs that differ only by that ported layer. No tape editing, no routing change, no additional module, no parameter retuning.",
+ "why_this_is_not_a_repeat": [
+  "The prior screen for the same increment reported 13/0/3 seed clusters, paired 0.8125, Wilson lower bound 0.570 against the parent. A lower bound of 0.570 does not separate 0.570 from 0.500, so that run is an unresolved reading, not a passed promotion gate.",
+  "In the same block the parent arm scored 16/0/0, which saturates the panel; by the repository's own resolution rule a saturated block cannot rank its members, so the earlier ordering cannot be read from it.",
+  "The examiners in that run were the then-in-slot controls, captured 2026-09-21 and 2026-09-22. The evidence-freshness window is now one day, so those pools are expired and the contract to be satisfied is different, not merely bigger.",
+  "What changes is the contract, not the threshold: the parent runs inside the same block as a zero-mutation identity arm to prove resolution, the examiner set must be freshly captured and heterogeneous by payload and behavior family, and the cluster count is derived from a measured standard deviation before outcomes are read."
+ ],
+ "method_specification": {
+  "decision_variables": "Which of the two arms is stronger under the frozen panel; downstream for the operator, which program should occupy a tracked slot.",
+  "objective": "Maximise expected win-share against a heterogeneous live-strength examiner set, subject to zero illegal actions and the runtime budget.",
+  "hard_constraints": [
+   "Both arms must be byte-recoverable from version control before any outcome run.",
+   "Every examiner capture must carry captured_at, source and kind, and be inside the one-day freshness window in force for the remainder of this competition.",
+   "The parent lineage license caveat is UNVERIFIED_NO_LICENSE_CAPTURED and stays recorded; it does not block measurement, only any claim of independent licensing.",
+   "Runtime: one second actTimeout per turn and 60 seconds total overage per episode, measured rather than assumed.",
+   "No network, file write, credential read, search, fitting or model inference on the online path."
+  ],
+  "feasibility": "A pair is feasible only if the two arms differ solely in the declared layer, shown by a per-arm source digest and by a probe that reports whether the layer is on the executed path. The parallel composition work in this repository produced five named arms that collapsed into two distinct behaviors, which is exactly the failure this gate exists to catch.",
+  "solver_or_heuristic": "Exhaustive paired round-robin: both arms against each examiner, both seat orders, identical seed per arm and examiner.",
+  "optimality_gap": "None within the candidate set, because the set has two members and both run against every examiner. The gap to the public leader pool is out of scope and is reported as unknown.",
+  "budget": "1200 engine games, about 49 worker-minutes at the measured 2.5 seconds per game per worker; see resource_budget.",
+  "fallback_rule": "If the panel cannot resolve the difference inside budget, the card closes as undecided at owned power and does not lower the threshold."
+ },
+ "problem_map_contracts": [
+  "EVAL-01 closed-loop promotion gate and panel freezing",
+  "OPP-01 opponent distribution and examiner identity",
+  "MARKET-01 price-path and shared-market boundary",
+  "TAPE-01 tape identity and stateless replay equality",
+  "POLICY-01 runtime budget and module admission"
+ ],
+ "frozen_parent": {
+  "artifact_id": "ART-OSS-PIPE18-20260922",
+  "submission_id": "56445007",
+  "archive_in_version_control": "dist/oss-refresh-20260922/pipe18.tar.gz",
+  "package_sha256": "c4058314674046d76bd519e3e70bc89270cbe5fc57d9fdd4c03950e445ce6210",
+  "source_sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+  "hash_provenance": "recomputed 2026-09-23T03:12Z from the committed archive member; equals the registry value",
+  "canonical_sha256_v3": "dca85cb116aa4cb7d7093e2a5cb9d19e3043f08b56053cb972abb764300fd478",
+  "note": "The integration-branch registry carries these values. Gate G0 re-derives them from the committed bytes and refuses to trust the registry string if the two disagree."
+ },
+ "frozen_candidate": {
+  "artifact_id": "ART-V7-M1-ONTO-PIPE18-20260923",
+  "submission_id": "56470272",
+  "archive_on_disk_only": "dist/sub-v7m1-onto-pipe18-isolated.tar.gz",
+  "package_sha256": "2491348465b26d978f946accb0f3e8c35fe6913bc516dfcdfcafab90d6bae4fb",
+  "source_sha256": "60b1a32efd706084e902a39f2c1d3d1cd81c08068264f454d2e3db50330e3114",
+  "hash_provenance": "recomputed 2026-09-23T03:12Z from the archive committed on this card branch at ea59efd; equals the registry value recorded on the release branch",
+  "recoverable_from": "dist/sub-v7m1-onto-pipe18-isolated.tar.gz committed on this branch",
+  "canonical_sha256_v3": "2c84e108beb2901fb51b28ffa0be80f490a79a856171063622252de2d3f60935",
+  "source_commit": "f016851c5296899003d35fd563eaf6c7983a1e32",
+  "recoverability_defect": "The uploaded archive for this arm is not in version control, so a fresh clone cannot rebuild it. Gate G0 must either commit the archive or record a rebuild recipe that reproduces the registered package hash byte for byte; until then the arm is not eligible for upload consideration.",
+  "fingerprint_grammar_defect": "The registry stores this arm's behavior fingerprint as a probe_seed0 digest, which the current fail-closed submission guard rejects as challenger grammar. Gate G0 recomputes it under fingerprint_v1 for both packages."
+ },
+ "control_roles": {
+  "why_this_block_exists": "A live re-read at 2026-09-23T02:54:47Z shows the tracked pair is now 56480046 and 56470272; the parent 56445007 was pushed out of the tracked pair by that upload. A package that is no longer in the tracked pair cannot be used as a promotion control, so the two roles have to be named separately.",
+  "mechanism_control": "ART-OSS-PIPE18-20260922, the frozen parent. It answers only 'what does the ported layer do', never 'should this occupy a slot'.",
+  "promotion_control": "A recoverable package named from the tracked pair at the moment the panel is frozen, re-read from the Kaggle CLI with captured_at, source and kind recorded. If the tracked pair cannot be told apart, both are frozen as required promotion controls rather than one being guessed as weaker.",
+  "regression_controls": "PASS, the frozen king-buy30-sell25 fixture and the tschinkel fixture, used only to prove the entry and the layer still behave, never to claim current competitive strength.",
+  "consequence_for_the_upload_question": "Because the candidate arm already holds a tracked slot while its mechanism control does not, passing G2 licenses only the statement 'the layer is confirmed positive against its own parent'. Whether the slot should keep this package is a separate promotion comparison against the promotion control named above, and this card must report the two verdicts separately."
+ },
+ "examiners": {
+  "selection_rule": "Exactly three examiners, fixed before any outcome run, each from a different behavior family and a different decoded payload hash, each executable from a committed fixture, each with a seed-0-versus-PASS digest that differs from the other two and from both arms.",
+  "freshness": "The examiner pool is re-observed inside the one-day window. If no set of three committed, heterogeneous, fresh examiners exists at gate G0, the card reports BLOCKED_EXAMINER_STALENESS instead of relaxing the rule.",
+  "candidates_known_at_registration": [
+   "tests/fixtures/opponents/king-buy30-sell25 - frozen mechanism regression, not a promotion control",
+   "tschinkel-router fixture - frozen lineage regression",
+   "pipe16 family fixture - the strongest locally verified public line, promotion relevant",
+   "whatever occupies the tracked pair when the panel is frozen, re-read from the Kaggle CLI and recorded with captured_at, source and kind"
+  ],
+  "forbidden": "Root production may not stand in for a tracked slot, and a public buy-wheat grouping label does not make two fixtures different families."
+ },
+ "inputs": {
+  "observation": "Standard public observation only: farms, market inventory and prices, town unlocked shops, own private block, step, day, hour, remainingOverageTime. No hidden seed and no opponent private state.",
+  "engine": "kaggle-environments==1.32.7, kaggriculture.py SHA-256 bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e, loaded through the pinned project virtual environment.",
+  "loading": "Both arms and every examiner run through tools/isolated_file_agent.py in separate interpreters; in-process import of two same-named packages is prohibited."
+ },
+ "outputs": {
+  "per_cluster": "For each arm, examiner and seed: both seats' final cash, win-draw-loss, margin, illegal-action count, crash count, and the arm's action-stream digest per seat.",
+  "aggregate": "Seed-cluster mean of 1, 0.5, 0 per game; Wilson lower bound with n equal to the number of seeds, never with n equal to the number of games; paired difference against the parent; mean margin per game reported but excluded from the acceptance statistic.",
+  "artifacts": [
+   "g0_identity_and_recoverability.json",
+   "g1_power_measurement.json",
+   "g2_panel.jsonl",
+   "g2_summary.json",
+   "decision.json"
+  ]
+ },
+ "data_split": {
+  "seed_band_request": "2300000-2300255 for the panel, 2300256-2300319 reserved for the release confirmation run",
+  "band_discipline": "Allocation is provisional until tools/mission_chain_seed_walk.py proves the band clean, both before registration and after it. On a collision the band is re-allocated by walking forward, never by reusing a consumed seed.",
+  "disjointness": "Gate G1 consumes the first eight clusters of the band and those clusters are used nowhere else; gate G2 reads the remainder. Bands already listed in src/agent/experiments/prereg/seed_registry.json are excluded, and this card's band is appended to that registry as a union, never as a replacement.",
+  "holdout": "The card opens no sealed holdout. Any later use of a holdout needs a separate card."
+ },
+ "metrics_and_gates": {
+  "g0_identity": "Zero engine games. Prove: the committed parent archive unpacks to bytes matching the registered package and canonical hashes; the candidate archive is either committed or rebuildable to the registered hash; the two programs differ only in the declared layer region, shown by a diff digest and by a probe reporting whether the layer is on the executed path; an identical-bytes control arm is included. Failure on any of these closes the card without an outcome run.",
+  "g1_power": "Eight clusters, both arms, one examiner, both seats. Measure the paired per-cluster standard deviation of the difference and compute the clusters needed for a one-sided 95 percent lower bound above zero at an effect of plus 2000 coins per cluster, then state the resolution floor of the design. If the required count exceeds 96 clusters the card stops as DECIDED_PANEL_CANNOT_RESOLVE_AT_BUDGET and reports that floor, because the floor is itself the lane-relevant result.",
+  "g2_promotion": "The preregistered number of clusters, both arms against all three examiners, both seats. Accept only if the one-sided Wilson lower bound on the seed-cluster paired score is strictly above zero against every examiner and the mean paired margin reaches plus 2000 coins per cluster on at least one examiner. A block in which an arm loses to no examiner is labelled SATURATED_NO_RESOLUTION, its raw summaries are kept for diagnosis, and it may not rank the two arms.",
+  "g3_release": "Only if G2 accepts: the full repository release set, boundary scan, 720-step smoke, build identifier, package audit, and the fail-closed submission guard run with the canonical hash and a fingerprint_v1 behavior fingerprint, plus a live re-read of slot limits and the tracked pair. Passing G3 still does not upload by itself; upload is an operator action and this card states the command rather than running it."
+ },
+ "resource_budget": {
+  "engine_games_cap": 1200,
+  "estimated": "G1 is 8 clusters times 2 arms times 1 examiner times 2 seats, 32 games. G2 at 96 clusters is 96 times 2 times 3 times 2, 1152 games. At the measured 2.5 seconds per game per worker that is about 49 worker-minutes.",
+  "workers": "Started at 2 workers and raised only after reading available physical memory, which measured 4.07 of 15.69 gibibytes free at 2026-09-23T02:45Z under 74 percent load. The cap keeps the sum of live worker resident sets under two gibibytes, because the repository's own child-process guard refuses to start below that.",
+  "segmentation": "Long batches are segmented by completed clusters, never by wall clock, and every attempted cluster is written to the ledger whether it succeeds or fails.",
+  "disk": "No raw replay download is required; the card reads only engine output. The repository disk measured 30.5 gibibytes free and a full episode catalog for one tracked submission costs about 3.3 gibibytes, which this card deliberately does not spend.",
+  "time": "Registration plus G0 plus G1 inside one working day; G2 only after G1 reports a reachable cluster count."
+ },
+ "stop_conditions": [
+  "G0 fails on identity, recoverability, or the layer-not-on-path probe.",
+  "G1 shows the required cluster count exceeds 96.",
+  "Any crash, illegal action, timeout, or episode that does not finish on both seats.",
+  "The examiner set cannot be made fresh and heterogeneous at panel-freeze time.",
+  "G2 rejects: the card closes, production defaults stay unchanged, and no threshold is lowered after seeing numbers."
+ ],
+ "deliverables": [
+  "This preregistration, committed before any implementation or outcome-bearing run.",
+  "tools/slot_increment_panel.py with contract tests under tests/t0_contract, including an explicit test that two byte-identical arms must report exactly zero per cluster, which is the class of defect this card exists to prevent.",
+  "The gate artifacts listed under outputs.artifacts.",
+  "A decision row in docs/RESEARCH.md naming the band consumed, the measured resolution floor, and the verdict.",
+  "If G2 accepts: the release-set evidence and the exact operator command for guard, tag and upload, without this card executing any of them."
+ ],
+ "known_risks": [
+  "Winning a local panel is not evidence about the public leaderboard, and the tracked pair is re-read before any online action.",
+  "Both arms descend from a capture with no verified license, so the attribution is a self-research port on an unlicensed chassis, not independently licensed work.",
+  "The effect this card adjudicates is plausibly far smaller than the roughly 500 rating points between our best tracked package and the current board leader. A promotion verdict here does not close that gap and must not be written as if it did."
+ ]
+}

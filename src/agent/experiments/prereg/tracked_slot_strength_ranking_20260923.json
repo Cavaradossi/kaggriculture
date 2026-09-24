@@ -1,0 +1,156 @@
+{
+  "card_id": "CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923",
+  "topic": "tracked-slot-strength-ranking",
+  "status": "DECIDED_PANEL_CANNOT_SEPARATE_THE_RECOVERABLE_TOP_FOUR",
+  "classification_version": 1,
+  "registered_at": "2026-09-23T04:22:00+00:00",
+  "lane": "selector",
+  "branch": "exp/win/tracked-slot-strength-ranking",
+  "results_dir": "src/agent/experiments/results/tracked_slot_strength_ranking_20260923",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "distance_to_upload": "None. This card produces no package and authorizes no upload. Its only release-relevant output is a powered ranking that the operator may use to choose which two recoverable packages occupy the final tracked pair before 2026-09-30T23:59Z.",
+  "question": "Among the packages this repository can actually recover and run, which ones win the largest share of games against a fresh heterogeneous examiner set, and is the pair currently occupying the two tracked slots one of them?",
+  "why_this_is_the_next_question": [
+    "At 2026-09-23T04:19Z the tracked pair is 56480046 reading 2081.4 and 56470272 reading 2321.3, while 56445007, the parent of the second of those, sits outside the pair reading 2533.1.",
+    "The card decided at 04:16Z on branch exp/win/slot-strength-panel showed 56470272 is not better than 56445007 on fresh panels, so one tracked slot is currently held by a package with no demonstrated advantage over a recoverable alternative.",
+    "56480046 was uploaded at 02:30Z and rose from 902.2 to 2081.4 in under two hours, which is a young rating climbing with accumulating games, not a settled strength measurement.",
+    "Public scores of packages observed at different times and against different matchmaking pools cannot be ranked against each other, and this repository's own rules forbid rotating slots on those numbers. A local paired measurement is the only comparison available inside the remaining window."
+  ],
+  "single_change": "Nothing is changed. The card only runs existing programs under one frozen protocol; it adds no code to any candidate and edits no tape.",
+  "method_family": "OR",
+  "decision_scope": "PARAMETER_SELECTOR",
+  "deployment_form": "HYBRID_FALLBACK",
+  "base_policy": "No base policy is modified. The compared objects are five complete frozen packages, listed under programs.",
+  "unique_change": "The card itself changes nothing in any program; the only new object is the ranking procedure, which reuses the paired screen validated on branch exp/win/slot-strength-panel.",
+  "fallback": "If the ranking cannot be resolved inside budget the card reports the measured resolution floor and names no winner. Programs keep their own online pass fallbacks; this card touches none of them.",
+  "decision_point": "Choice among complete frozen packages made before release, evaluated per seed cluster against each examiner.",
+  "method_specification": {
+    "decision_variables": "Which ordered pair of the five programs should hold the two tracked slots at the deadline.",
+    "objective": "Maximise expected win share against the examiner set, reported as cluster-level win-draw-loss with a one-sided lower bound.",
+    "hard_constraints": [
+      "A program may enter the ranking only if its bytes are pinned by hash and reachable from version control or a hash-matched on-disk archive.",
+      "Examiners are frozen before any outcome is read and must be three different payload lineages, none of them a program being ranked.",
+      "Win share is computed per seed cluster with both seats averaged; the number of clusters is the sample size, never the number of games.",
+      "Public leaderboard scores are recorded as dated observations and are never used as the ranking statistic."
+    ],
+    "feasibility": "Every program runs through tools/isolated_file_agent.py in its own interpreter, and one program is duplicated as a byte-identical control which must return exactly zero against every other cell; a non-zero identity control invalidates the panel rather than being reported as a small effect.",
+    "solver_or_heuristic": "Full factorial: five programs, three examiners, both seat orders, the same seed list for every cell, so all pairwise comparisons are paired by examiner and seed.",
+    "optimality_gap": "The ranking is optimal only inside the five recoverable programs. It does not cover packages whose bytes are lost, and the public leader pool is not represented, so a top ranking here is not a claim about first place.",
+    "budget": "See resource_budget.",
+    "fallback_rule": "Report, do not promote. No threshold in this card can turn a ranking into an upload authorisation."
+  },
+  "programs": [
+    {
+      "artifact_id": "ART-OSS-PIPE18-20260922",
+      "submission_id": "56445007",
+      "bytes": "dist/oss-refresh-20260922/pipe18.tar.gz committed",
+      "package_sha256_prefix": "c4058314674046d7",
+      "in_tracked_pair": false
+    },
+    {
+      "artifact_id": "ART-V7-M1-ONTO-PIPE18-20260923",
+      "submission_id": "56470272",
+      "bytes": "archive committed on exp/win/slot-strength-panel, untracked elsewhere",
+      "package_sha256_prefix": "2491348465b26d97",
+      "in_tracked_pair": true
+    },
+    {
+      "artifact_id": "ART-OSS-V15-MARKET-STACK-20260923",
+      "submission_id": "56480046",
+      "bytes": "dist/oss-v15-market-stack-20260923.tar.gz on disk, hash recomputed and compared at gate G0",
+      "package_sha256_prefix": "61cf92fc00921f76",
+      "in_tracked_pair": true
+    },
+    {
+      "artifact_id": "ART-OSS-FARMER-WHEAT-20260922",
+      "submission_id": "56445003",
+      "bytes": "dist/oss-refresh-20260922/farmer-wheat.tar.gz committed",
+      "package_sha256_prefix": "9db6046a9845c84b",
+      "in_tracked_pair": false
+    },
+    {
+      "artifact_id": "ART-OSS-V53-OPENING-SIGNATURE-20260921",
+      "submission_id": "56401279",
+      "bytes": "dist/oss-v53-opening-signature-20260921.tar.gz on disk",
+      "package_sha256_prefix": "a4ccafb698b3ce5d",
+      "in_tracked_pair": false
+    }
+  ],
+  "excluded_programs": [
+    {
+      "submission_id": "56426854",
+      "reason": "farmer-john idle-seller bytes are not in version control and not in any dist archive, so a pinned hash cannot be verified"
+    },
+    {
+      "submission_id": "56426863",
+      "reason": "yummers bytes are in the same condition"
+    },
+    {
+      "submission_id": "production root main.py",
+      "reason": "the tape player entry is three orders of magnitude weaker than these packages on earlier panels; including it wastes clusters"
+    }
+  ],
+  "examiners": {
+    "rule": "Three committed fixtures, each a different payload lineage and each with a distinct main.py hash from every ranked program, frozen before the first outcome run.",
+    "planned": [
+      "tests/fixtures/opponents/king-buy30-sell25",
+      "tests/fixtures/opponents/oss-countering-big3",
+      "tests/fixtures/opponents/oss-two-coins-lb-2650"
+    ],
+    "note": "king-buy30-sell25 is a regression probe and its absolute results are not read as strength; it is kept here because a ranking that only holds against reactive opponents is not a ranking. The two reactive examiners carry the strength reading."
+  },
+  "inputs": {
+    "observation": "Public observation only, as shipped by each program.",
+    "engine": "kaggle-environments==1.32.7, kaggriculture.py sha256 bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e.",
+    "loading": "tools/isolated_file_agent.py per program, one interpreter each."
+  },
+  "outputs": {
+    "ledger": "one jsonl line per program, examiner and cluster with per-game reward deltas, cluster score and statuses",
+    "summary": "per examiner a pairwise table of margin difference and win-share difference with one-sided lower bounds, plus the ranking of the five programs and whether the current tracked pair is in the top two",
+    "artifacts": [
+      "g0_program_bytes.json",
+      "panel_ledger_examiner_one.jsonl",
+      "panel_ledger_examiner_two.jsonl",
+      "panel_ledger_examiner_three.jsonl",
+      "ranking_summary.json",
+      "decision.json"
+    ]
+  },
+  "data_split": {
+    "seed_band_request": "2400000-2400127, 32 clusters used per examiner and the remainder kept unopened as a recheck reserve",
+    "band_discipline": "tools/mission_chain_seed_walk.py must prove the band clean before registration and the band is appended to seed_registry.json as a union afterwards; on collision the band moves forward, never onto consumed seeds.",
+    "independence_from_previous_card": "Branch exp/win/slot-strength-panel consumed 2300000-2300039 and reserved 2300040-2300255 and 2300256-2300319 unopened; this card uses neither, so no band is reused for a second look."
+  },
+  "metrics_and_gates": {
+    "g0_bytes": "Zero engine games. Record each program's archive path, package sha256 and member main.py sha256, compare against the registry values where a row exists, and refuse to rank any program whose bytes do not match a recorded hash. Record which programs are reachable only from another branch or an untracked file, because that is itself an answer to 'could this package be fielded again'.",
+    "g1_identity": "One cluster with a byte-identical duplicate of one program against one examiner; the paired difference must be exactly zero. Non-zero stops the card.",
+    "g2_ranking": "Five programs, three examiners, 32 clusters, both seats. Report for every program its mean cluster win share and mean margin per examiner, and for every pair the paired difference with a one-sided 95 percent lower bound. Declare the tracked pair sub-optimal only if some other pair is above it with a positive lower bound on both reactive examiners; otherwise report that the panel cannot separate them and state the measured resolution floor."
+  },
+  "resource_budget": {
+    "engine_games_cap": 1000,
+    "estimated": "Five programs times three examiners times 32 clusters times two seats is 960 games, plus about 20 for the gates. Measured cost on this hardware is about 5.5 seconds per game per worker, so roughly 88 worker-minutes; run as three processes, one per examiner, about 30 wall minutes.",
+    "workers": "Three concurrent processes, raised only if available physical memory stays above two gibibytes, which is the threshold this repository's child-process guard enforces. Measured free memory at 03:09Z was 3.86 of 15.69 gibibytes under 75 percent load with a parallel session also running.",
+    "segmentation": "Segments are whole clusters written to the ledger as they finish; a resumed run skips clusters already recorded and refuses duplicate seeds.",
+    "disk": "No raw replay downloads. The worktree measured 30.5 gibibytes free and this card does not touch it.",
+    "time": "Registration and gates today; ranking inside the same session; reporting immediately after."
+  },
+  "stop_conditions": [
+    "Any program's bytes fail to match a recorded hash.",
+    "The identity control is not exactly zero.",
+    "Any crash, illegal action, timeout or unfinished episode.",
+    "Fewer than 32 clusters complete before the deadline pressure makes a later report useless; then report the partial panel as inconclusive with its own noise figure."
+  ],
+  "deliverables": [
+    "This preregistration, committed before any outcome run.",
+    "The byte-pinning gate record.",
+    "The three examiner ledgers, the pairwise ranking summary and decision.json.",
+    "A row in docs/RESEARCH.md stating the ranking, the resolution floor and explicitly that no upload is authorised.",
+    "No new tool is required: the panel module is transplanted from exp/win/slot-strength-panel where its eight known-answer tests already run."
+  ],
+  "known_risks": [
+    "Win share against three fixtures is not the public matchmaking pool; the final board is decided by games against whoever the system pairs the submission with, and episodes for the young tracked package are still accumulating.",
+    "Ranking among adopted open-source packages produces no self-research result. Its only value is not wasting a final slot.",
+    "A top ranking here cannot be converted into a promise about first place, and will not be written that way."
+  ]
+}

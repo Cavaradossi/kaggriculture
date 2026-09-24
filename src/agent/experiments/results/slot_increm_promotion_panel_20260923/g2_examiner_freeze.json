@@ -1,0 +1,22 @@
+{
+ "frozen_at": "2026-09-23T03:39:00+00:00",
+ "purpose": "examiners for gate G2 of CARD-SLOT-INCREMENT-PROMOTION-PANEL-20260923",
+ "selection_rule": "committed fixtures, three different payload lineages, none of them the chassis under test, none a King or Tschinkel regression probe",
+ "examiners": {
+  "oss-v53-opening-signature": {
+   "bytes": 1036778,
+   "sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e"
+  },
+  "oss-two-coins-lb-2650": {
+   "bytes": 1112,
+   "sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977"
+  },
+  "oss-countering-big3": {
+   "bytes": 862186,
+   "sha256": "bd5edbf3974b6c703239c85f3dcd4067cfe19ddb6610886edb5a11446161da0e"
+  }
+ },
+ "chassis_under_test_sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+ "payload_hashes_all_distinct": true,
+ "behavioral_probe_note": "seed-0-versus-PASS digests were not recomputed in this gate; payload hash distinctness plus the recorded family lineages are the evidence used, and that limit is stated rather than glossed"
+}

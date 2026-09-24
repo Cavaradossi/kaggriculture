@@ -1,0 +1,154 @@
+{
+ "kind": "research_card_decision",
+ "card_id": "CARD-OSS-COMPONENT-INTEGRATION-ONTO-LADDER-BASE-20260923",
+ "topic": "oss-component-integration-onto-ladder-base",
+ "class": "PRODUCTION_CANDIDATE",
+ "decided_at": "2026-09-23T12:30:18Z",
+ "question": "把一个我们已持有的机制移植到冻结基座 Pipe18 上，能不能在冻结考官面前拿到正的配对现金下界？",
+ "verdict": "DECIDED_INTEGRATION_ADDS_NOTHING",
+ "stronger_form_of_the_reading": "not a small or noisy effect: the ported arm emitted the base's own action in every one of its 128 games, so the paired cash difference is exactly 0.0 with a standard deviation of 0.0 on both examiners. The module's precondition never holds on this base, which is a statement about this port on this base, not about the module's worth in a plan that leaves a spare animal the way its donor does",
+ "gates": {
+  "g0_registry_and_inventory": {
+   "status": "PASS",
+   "engine_games": 0,
+   "pipe18_registered_as_parent": true,
+   "modules_already_in_base_by_static_audit": [
+    "terminal_dominance_certificate",
+    "overflow_shedroom",
+    "h5_sale_race",
+    "front_run_bundle",
+    "funded_opening",
+    "day11_sheep_v233x",
+    "weedlag"
+   ],
+   "probed_and_not_found": [
+    "orderpri2"
+   ],
+   "no_static_probe_registered": [
+    "anti_wheat_shock",
+    "zero_idle_wheat_microcycle",
+    "carrot2_herd2_cowswap",
+    "macro_mix",
+    "market_priority",
+    "third_land_option",
+    "yarn_selector",
+    "jitter_residual",
+    "method_suite_validator_selector",
+    "lightgbm_xgboost_selector",
+    "game_theory_order_selector",
+    "local_rl_parameter_ranker"
+   ],
+   "market_ordering_family_already_consumed_on_this_base": "ART-V7-M1-ONTO-PIPE18-20260923, submission 56470272",
+   "registry_validation": "python tools/strategy_module_assembly.py validate -> ok"
+  },
+  "g1_identity": {
+   "status": "PASS",
+   "examiner": "oss-countering-big3",
+   "clusters": 4,
+   "all_paired_deltas_exactly_zero": true,
+   "max_abs_float_error": 0.0,
+   "off_path_side_effects": "none: the identity arm is the same loader without a rule"
+  },
+  "g1_runnability": {
+   "status": "PASS",
+   "each_arm_finished_a_season_on_both_seats": true,
+   "illegal_action_shapes": {
+    "control": 0,
+    "herd_swap": 0
+   },
+   "arm_introduces_no_new_illegal_shapes": true,
+   "illegal_action_counting_is_pinned_to_the_engine": "market orders are judged by kaggle_environments' own _parse_order and the ten-order cap is read from the environment configuration, after a first version of this check falsely flagged the base's deliberate empty and zero-quantity order slots"
+  },
+  "g2a_screen": {
+   "status": "DECIDED_NEGATIVE",
+   "acceptance_rule": "16 簇 × (基座 + 臂) × 2 反应式考官 × 2 座位；判据是配对现金差单侧 95% 下界 > 0。**这不是非劣性检验**",
+   "per_examiner": {
+    "oss-countering-big3": {
+     "clusters": 16,
+     "complete": true,
+     "mean_paired_cash_delta": 0.0,
+     "paired_cash_standard_deviation": 0.0,
+     "one_sided_95_lower_bound": 0.0,
+     "resolution_floor_at_this_many_clusters": 0.0,
+     "clusters_ahead_of_control": 0,
+     "clusters_behind_control": 0,
+     "clusters_level_with_control": 16,
+     "clusters_read": 16,
+     "statuses_not_done": []
+    },
+    "oss-two-coins-lb-2650": {
+     "clusters": 16,
+     "complete": true,
+     "mean_paired_cash_delta": 0.0,
+     "paired_cash_standard_deviation": 0.0,
+     "one_sided_95_lower_bound": 0.0,
+     "resolution_floor_at_this_many_clusters": 0.0,
+     "clusters_ahead_of_control": 0,
+     "clusters_behind_control": 0,
+     "clusters_level_with_control": 16,
+     "clusters_read": 16,
+     "statuses_not_done": []
+    }
+   },
+   "clusters_level_with_control_on_both_examiners": true,
+   "seeds_consumed": "2400600-2400615, the registered screen slice only"
+  },
+  "g2_full_confirmation": {
+   "status": "NOT_TRIGGERED",
+   "reason": "the screen admits nothing: an arm that changes no action cannot be carried into a 32-cluster confirmation, and band 2400616-2400663 stays unread"
+  },
+  "g3_ablation": {
+   "status": "NOT_REACHED"
+  },
+  "g4_release_path": {
+   "status": "NOT_REACHED",
+   "upload": "none proposed; nothing here is a challenger"
+  }
+ },
+ "why_nothing_was_transposable": [
+  "seven of the twenty registered modules are already in the base, and the static audit that found them matches module-specific identifiers rather than vocabulary words",
+  "the market-ordering family was already ported to this base once and read +0.73% of parent cash, under the 1.0% magnitude floor (submission 56470272)",
+  "the wheat-shock arm's trigger fired on none of 719 steps in six episodes: wheat peaked at 47 against a median of 39-40, so 1.3x its own median is never reached",
+  "the zero-idle arm reads the donor's own tape and command tables, which do not exist at the emission boundary of a compiled base",
+  "the livestock substitution needs a spare unplaced cow at the moment a worker fetches sheep. The handle census counted 41 sheep pickups and the guard probe counted 48 in the same six worlds - the two instruments disagree slightly, and both readings are recorded rather than smoothed - while 47 cow purchases were asked for and every one confirmed. At none of those moments was a cow still unplaced in the shed, so the redirect fired once in six diagnostic episodes and zero times in the 16 screen clusters."
+ ],
+ "saturation_rule_check": {
+  "label_applied": false,
+  "why_not": "SATURATED_NO_RESOLUTION is for candidates that win some clusters and lose none; here nothing differs from the control at all, which is an inertness reading, not a ceiling the panel cannot resolve"
+ },
+ "budget": {
+  "engine_games_budget": 560,
+  "games_spent": 148,
+  "breakdown": "128 screen (16 clusters x 2 examiners x 2 seats x 2 arms), 32 identity, 4 runnability episodes; the 6 handle-census episodes used seeds 7100-7105 outside the band and are not band games",
+  "band_left_unread": "2400616-2400663"
+ },
+ "what_this_card_did_not_see": [
+  "the 32-cluster confirmation band and the reserve band were never read",
+  "no module was tested in combination: the composition and reverse-ablation gates need a winner and there is none",
+  "the four self-research selectors and the four offline method assets were never built as patches; they need a new decision layer, which is the next lane in the operator's order"
+ ],
+ "portfolio_consequence": {
+  "operator_order_step_one": "OSS component integration onto the local strongest model: closed negative on this base",
+  "operator_order_step_two": "submit the local ladder's strongest package - that is an upload, and upload, tag, registry incumbent and slot handling stay with the operator; nothing on this card produced a challenger, and the strongest recoverable package is the frozen base itself (ART-OSS-PIPE18-20260922, submission 56445007)",
+  "operator_order_step_three": "self-research: the next card must be a PRODUCTION_CANDIDATE in that lane, chosen on main, not a continuation of this branch",
+  "branch_action": "stops here; one branch executes exactly one card"
+ },
+ "instrument_corrections_landed_here": [
+  "the handle census refused to read a seat that earned nothing: an examiner passed as a directory played as a silent no-op and every number still looked plausible",
+  "the illegal-action check now asks the pinned engine to parse each market order instead of matching a hand-written verb list, which had flagged the base's deliberate zero-quantity slots as illegal",
+  "registry edits are splices verified by deleting exactly the inserted lines and re-deriving the previous file, because no JSON serializer reproduces that file byte for byte"
+ ],
+ "artifacts": {
+  "gate_g0": "g0_inventory.json, g0_source_audit_pipe18.json",
+  "gate_g1": "g1_handle_census.json, g1_handle_census_vs_pass.json, g1_identity.json, g1_runnability.json",
+  "gate_g2a": "g2a_screen.json, g2a_ledger.jsonl",
+  "code": "src/agent/experiments/oss_component_overlay/, tools/oss_component_screen.py, tools/oss_component_handle_census.py"
+ },
+ "instruments_that_disagree": {
+  "sheep_pickups_in_the_same_six_worlds": {
+   "handle_census": 41,
+   "guard_probe": 48
+  },
+  "handling": "both numbers are published; neither is used to size an effect, only to show the substitution precondition never holds, and a 7-count gap cannot change that"
+ }
+}

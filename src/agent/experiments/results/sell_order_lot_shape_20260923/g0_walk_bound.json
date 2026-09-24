@@ -1,0 +1,447 @@
+{
+ "kind": "sell order lot shape stage G0 bound",
+ "card": "CARD-SELL-ORDER-LOT-SHAPE-20260923",
+ "bound_definition_version": 2,
+ "amendment_A1": "version one credited a displaced unit with the price its own block opened at, which is an estimate and not an upper bound: the town drains shared inventory between turns, so a later lot can fetch more than the opening. Version two credits it with the best price that product demonstrably fetched later in the same game, from either seat. The two games recorded under version one were deleted rather than kept next to these.",
+ "captured_at": "2026-09-23T14:06:25.253607+00:00",
+ "command": "python.exe tools/sell_order_lot_shape.py",
+ "frozen_parent": {
+  "main_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+  "actions_json_working_copy_sha256": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+  "engine_source_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+  "examiner": "tests\\fixtures\\opponents\\king-buy30-sell25\\main.py",
+  "examiner_sha256": "708a5f03b54bc6ecc5414f502b2ff0b56cdc83ac3c900448a7286d82fbb47f48",
+  "second_examiner_named_for_later_gates": "tests/fixtures/opponents/oss-peak-farm/main.py"
+ },
+ "band": {
+  "lo": 2410000,
+  "hi": 2410031,
+  "use": "parent only, 32 seeds, one examiner; produces the ceiling, no candidate is played"
+ },
+ "games_recorded": 32,
+ "clusters_complete": 32,
+ "cash_reconciles_everywhere": true,
+ "statuses_all_done": true,
+ "per_cluster_mean": {
+  "parent_reward": 100532.59375,
+  "walk_loss": 5308.34375,
+  "ceiling_at_1": 11910.96875,
+  "ceiling_at_5": 5236.09375,
+  "ceiling_at_10": 1139.03125,
+  "ceiling_at_12": 628.34375,
+  "ceiling_at_25": 41.34375,
+  "ceiling_at_50": 0.0,
+  "ceiling_at_100": 0.0
+ },
+ "cluster_spread_of_walk_loss": {
+  "sd": 1322.6364440336345,
+  "min": 2735.0,
+  "max": 10303.0
+ },
+ "per_product_pooled": {
+  "CARROT": {
+   "units": 2661,
+   "blocks": 255,
+   "walk_loss": 2680.0,
+   "widest_block": 31
+  },
+  "EGG": {
+   "units": 1794,
+   "blocks": 437,
+   "walk_loss": 324.0,
+   "widest_block": 8
+  },
+  "FERTILIZER": {
+   "units": 10811,
+   "blocks": 2637,
+   "walk_loss": 10257.0,
+   "widest_block": 19
+  },
+  "MELON": {
+   "units": 2304,
+   "blocks": 226,
+   "walk_loss": 25151.0,
+   "widest_block": 24
+  },
+  "MILK": {
+   "units": 7277,
+   "blocks": 1353,
+   "walk_loss": 40299.0,
+   "widest_block": 18
+  },
+  "STRAWBERRY": {
+   "units": 7926,
+   "blocks": 1101,
+   "walk_loss": 46490.0,
+   "widest_block": 27
+  },
+  "WHEAT": {
+   "units": 9743,
+   "blocks": 1647,
+   "walk_loss": 2706.0,
+   "widest_block": 32
+  },
+  "WOOL": {
+   "units": 6074,
+   "blocks": 1019,
+   "walk_loss": 41960.0,
+   "widest_block": 22
+  }
+ },
+ "funding_line": "+2,000 coins per season-cluster on the paired screen, the repository's standing cash funding line, with at least 11 of 16 clusters positive.",
+ "clusters_used_for_the_reading": 32,
+ "per_cluster": {
+  "2410000": {
+   "parent_reward": 90610.0,
+   "walk_loss": 5263.0,
+   "ceiling_at_1": 13812.0,
+   "ceiling_at_5": 5628.0,
+   "ceiling_at_10": 813.0,
+   "ceiling_at_12": 405.0,
+   "ceiling_at_25": 27.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410001": {
+   "parent_reward": 104629.0,
+   "walk_loss": 5773.0,
+   "ceiling_at_1": 14990.0,
+   "ceiling_at_5": 5872.0,
+   "ceiling_at_10": 925.0,
+   "ceiling_at_12": 324.0,
+   "ceiling_at_25": 0.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410002": {
+   "parent_reward": 89857.0,
+   "walk_loss": 4486.0,
+   "ceiling_at_1": 7741.0,
+   "ceiling_at_5": 3708.0,
+   "ceiling_at_10": 958.0,
+   "ceiling_at_12": 575.0,
+   "ceiling_at_25": 50.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410003": {
+   "parent_reward": 117670.0,
+   "walk_loss": 6500.0,
+   "ceiling_at_1": 21228.0,
+   "ceiling_at_5": 8147.0,
+   "ceiling_at_10": 1056.0,
+   "ceiling_at_12": 330.0,
+   "ceiling_at_25": 0.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410004": {
+   "parent_reward": 94589.0,
+   "walk_loss": 4414.0,
+   "ceiling_at_1": 12813.0,
+   "ceiling_at_5": 5466.0,
+   "ceiling_at_10": 904.0,
+   "ceiling_at_12": 501.0,
+   "ceiling_at_25": 48.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410005": {
+   "parent_reward": 87654.0,
+   "walk_loss": 6127.0,
+   "ceiling_at_1": 11028.0,
+   "ceiling_at_5": 5287.0,
+   "ceiling_at_10": 1423.0,
+   "ceiling_at_12": 861.0,
+   "ceiling_at_25": 63.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410006": {
+   "parent_reward": 72111.0,
+   "walk_loss": 5879.0,
+   "ceiling_at_1": 11283.0,
+   "ceiling_at_5": 5226.0,
+   "ceiling_at_10": 1292.0,
+   "ceiling_at_12": 723.0,
+   "ceiling_at_25": 42.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410007": {
+   "parent_reward": 94685.0,
+   "walk_loss": 5341.0,
+   "ceiling_at_1": 20296.0,
+   "ceiling_at_5": 7893.0,
+   "ceiling_at_10": 1552.0,
+   "ceiling_at_12": 897.0,
+   "ceiling_at_25": 76.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410008": {
+   "parent_reward": 83960.0,
+   "walk_loss": 5282.0,
+   "ceiling_at_1": 17860.0,
+   "ceiling_at_5": 7063.0,
+   "ceiling_at_10": 986.0,
+   "ceiling_at_12": 581.0,
+   "ceiling_at_25": 56.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410009": {
+   "parent_reward": 111140.0,
+   "walk_loss": 6033.0,
+   "ceiling_at_1": 14605.0,
+   "ceiling_at_5": 6768.0,
+   "ceiling_at_10": 1718.0,
+   "ceiling_at_12": 972.0,
+   "ceiling_at_25": 78.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410010": {
+   "parent_reward": 145109.0,
+   "walk_loss": 4149.0,
+   "ceiling_at_1": 9030.0,
+   "ceiling_at_5": 3822.0,
+   "ceiling_at_10": 663.0,
+   "ceiling_at_12": 283.0,
+   "ceiling_at_25": 16.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410011": {
+   "parent_reward": 92674.0,
+   "walk_loss": 6138.0,
+   "ceiling_at_1": 9527.0,
+   "ceiling_at_5": 4653.0,
+   "ceiling_at_10": 1257.0,
+   "ceiling_at_12": 803.0,
+   "ceiling_at_25": 77.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410012": {
+   "parent_reward": 100372.0,
+   "walk_loss": 3927.0,
+   "ceiling_at_1": 7542.0,
+   "ceiling_at_5": 3510.0,
+   "ceiling_at_10": 684.0,
+   "ceiling_at_12": 358.0,
+   "ceiling_at_25": 28.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410013": {
+   "parent_reward": 115733.0,
+   "walk_loss": 5752.0,
+   "ceiling_at_1": 8647.0,
+   "ceiling_at_5": 3675.0,
+   "ceiling_at_10": 640.0,
+   "ceiling_at_12": 330.0,
+   "ceiling_at_25": 45.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410014": {
+   "parent_reward": 69965.0,
+   "walk_loss": 5248.0,
+   "ceiling_at_1": 8528.0,
+   "ceiling_at_5": 4036.0,
+   "ceiling_at_10": 1118.0,
+   "ceiling_at_12": 834.0,
+   "ceiling_at_25": 119.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410015": {
+   "parent_reward": 113536.0,
+   "walk_loss": 5675.0,
+   "ceiling_at_1": 23471.0,
+   "ceiling_at_5": 9093.0,
+   "ceiling_at_10": 1533.0,
+   "ceiling_at_12": 406.0,
+   "ceiling_at_25": 17.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410016": {
+   "parent_reward": 100068.0,
+   "walk_loss": 4573.0,
+   "ceiling_at_1": 8266.0,
+   "ceiling_at_5": 3641.0,
+   "ceiling_at_10": 708.0,
+   "ceiling_at_12": 477.0,
+   "ceiling_at_25": 64.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410017": {
+   "parent_reward": 98647.0,
+   "walk_loss": 3679.0,
+   "ceiling_at_1": 3325.0,
+   "ceiling_at_5": 1621.0,
+   "ceiling_at_10": 323.0,
+   "ceiling_at_12": 151.0,
+   "ceiling_at_25": 0.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410018": {
+   "parent_reward": 74222.0,
+   "walk_loss": 7313.0,
+   "ceiling_at_1": 16406.0,
+   "ceiling_at_5": 6903.0,
+   "ceiling_at_10": 1596.0,
+   "ceiling_at_12": 806.0,
+   "ceiling_at_25": 36.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410019": {
+   "parent_reward": 92313.0,
+   "walk_loss": 4226.0,
+   "ceiling_at_1": 8138.0,
+   "ceiling_at_5": 3884.0,
+   "ceiling_at_10": 1120.0,
+   "ceiling_at_12": 697.0,
+   "ceiling_at_25": 50.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410020": {
+   "parent_reward": 82695.0,
+   "walk_loss": 3928.0,
+   "ceiling_at_1": 6827.0,
+   "ceiling_at_5": 2423.0,
+   "ceiling_at_10": 346.0,
+   "ceiling_at_12": 199.0,
+   "ceiling_at_25": 32.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410021": {
+   "parent_reward": 115437.0,
+   "walk_loss": 4499.0,
+   "ceiling_at_1": 4242.0,
+   "ceiling_at_5": 2063.0,
+   "ceiling_at_10": 519.0,
+   "ceiling_at_12": 273.0,
+   "ceiling_at_25": 28.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410022": {
+   "parent_reward": 152730.0,
+   "walk_loss": 3914.0,
+   "ceiling_at_1": 9196.0,
+   "ceiling_at_5": 3926.0,
+   "ceiling_at_10": 524.0,
+   "ceiling_at_12": 239.0,
+   "ceiling_at_25": 24.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410023": {
+   "parent_reward": 81952.0,
+   "walk_loss": 5825.0,
+   "ceiling_at_1": 7951.0,
+   "ceiling_at_5": 3961.0,
+   "ceiling_at_10": 965.0,
+   "ceiling_at_12": 559.0,
+   "ceiling_at_25": 64.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410024": {
+   "parent_reward": 105478.0,
+   "walk_loss": 10303.0,
+   "ceiling_at_1": 24624.0,
+   "ceiling_at_5": 14241.0,
+   "ceiling_at_10": 5796.0,
+   "ceiling_at_12": 3691.0,
+   "ceiling_at_25": 2.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410025": {
+   "parent_reward": 134961.0,
+   "walk_loss": 5044.0,
+   "ceiling_at_1": 24010.0,
+   "ceiling_at_5": 9207.0,
+   "ceiling_at_10": 1376.0,
+   "ceiling_at_12": 644.0,
+   "ceiling_at_25": 17.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410026": {
+   "parent_reward": 113061.0,
+   "walk_loss": 5436.0,
+   "ceiling_at_1": 8206.0,
+   "ceiling_at_5": 3842.0,
+   "ceiling_at_10": 707.0,
+   "ceiling_at_12": 425.0,
+   "ceiling_at_25": 58.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410027": {
+   "parent_reward": 143949.0,
+   "walk_loss": 2735.0,
+   "ceiling_at_1": 7760.0,
+   "ceiling_at_5": 3468.0,
+   "ceiling_at_10": 710.0,
+   "ceiling_at_12": 378.0,
+   "ceiling_at_25": 26.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410028": {
+   "parent_reward": 76937.0,
+   "walk_loss": 5097.0,
+   "ceiling_at_1": 7019.0,
+   "ceiling_at_5": 3377.0,
+   "ceiling_at_10": 698.0,
+   "ceiling_at_12": 375.0,
+   "ceiling_at_25": 26.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410029": {
+   "parent_reward": 109106.0,
+   "walk_loss": 5332.0,
+   "ceiling_at_1": 8233.0,
+   "ceiling_at_5": 3765.0,
+   "ceiling_at_10": 577.0,
+   "ceiling_at_12": 285.0,
+   "ceiling_at_25": 28.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410030": {
+   "parent_reward": 64430.0,
+   "walk_loss": 6790.0,
+   "ceiling_at_1": 16670.0,
+   "ceiling_at_5": 7416.0,
+   "ceiling_at_10": 1824.0,
+   "ceiling_at_12": 1019.0,
+   "ceiling_at_25": 54.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  },
+  "2410031": {
+   "parent_reward": 86763.0,
+   "walk_loss": 5186.0,
+   "ceiling_at_1": 7877.0,
+   "ceiling_at_5": 3970.0,
+   "ceiling_at_10": 1138.0,
+   "ceiling_at_12": 706.0,
+   "ceiling_at_25": 72.0,
+   "ceiling_at_50": 0.0,
+   "ceiling_at_100": 0.0
+  }
+ }
+}

@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "D:\project\Kaggriculture.top-tier-public-recruitment\tools\ranking_panel_report.py", line 335, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\project\Kaggriculture.top-tier-public-recruitment\tools\ranking_panel_report.py", line 249, in main
+    parser.add_argument("--prereg", required=True)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86185\AppData\Local\Programs\Python\Python313\Lib\argparse.py", line 1517, in add_argument
+    return self._add_action(action)
+           ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\86185\AppData\Local\Programs\Python\Python313\Lib\argparse.py", line 1906, in _add_action
+    self._optionals._add_action(action)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\86185\AppData\Local\Programs\Python\Python313\Lib\argparse.py", line 1724, in _add_action
+    action = super(_ArgumentGroup, self)._add_action(action)
+  File "C:\Users\86185\AppData\Local\Programs\Python\Python313\Lib\argparse.py", line 1531, in _add_action
+    self._check_conflict(action)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\86185\AppData\Local\Programs\Python\Python313\Lib\argparse.py", line 1673, in _check_conflict
+    conflict_handler(action, confl_optionals)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\86185\AppData\Local\Programs\Python\Python313\Lib\argparse.py", line 1682, in _handle_conflict_error
+    raise ArgumentError(action, message % conflict_string)
+argparse.ArgumentError: argument --prereg: conflicting option string: --prereg

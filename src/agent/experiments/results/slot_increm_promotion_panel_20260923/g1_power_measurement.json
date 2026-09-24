@@ -1,0 +1,50 @@
+{
+  "card_id": "CARD-SLOT-INCREMENT-PROMOTION-PANEL-20260923",
+  "gate": "G1_power_measurement",
+  "measured_at": "2026-09-23T03:35:00+00:00",
+  "engine_games_used": 48,
+  "design": "Two arms, plus a byte-identical copy of the control arm as an identity control, each run against the same examiner at the same seed in both seat orders. Eight clusters, seeds 2300000-2300007, examiner tests/fixtures/opponents/oss-v53-opening-signature/main.py.",
+  "cluster_unit": "one seed; its two seats are averaged, never counted as two samples",
+  "examiner_choice_evidence": {
+    "fixtures_are_pin_scoped": "Committed fixtures carry no leaderboard freshness obligation; REPLAY_GOVERNANCE treats engine-pinned facts as non-expiring. The freshness rule was applied to the selection evidence instead.",
+    "selection_evidence_captured_at": "2026-09-23T02:54:47Z and 2026-09-22T21:04Z",
+    "selection_reason": "A different payload lineage from the chassis under test, and still competitive on the current board.",
+    "license_caveat": "Every OSS-derived examiner and both arms come from captures with no verified license file; this is measurement, not a licensing claim."
+  },
+  "identity_control": {
+    "arm_pair": "parent versus a byte-identical copy of parent, run independently through the engine",
+    "per_cluster_delta": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    "mean_paired_delta": 0.0,
+    "paired_delta_standard_deviation": 0.0,
+    "verdict": "PASS",
+    "reading": "Nothing in the harness leaks a difference between two copies of the same program, so any non-zero number at gate G2 is behavior and not loader or seating noise. This is the control the parallel composition run lacked when five named arms collapsed into two behaviors.",
+    "statuses_all_done": true
+  },
+  "measured_noise": {
+    "paired_delta_standard_deviation_coins_per_cluster": 1083.5310991647368,
+    "resolution_floor_at_8_clusters_one_sided_95_coins_per_cluster": 630.12,
+    "clusters_needed_to_resolve_plus_2000_one_sided_95_at_80_percent_power": 2,
+    "why_this_noise_is_two_orders_below_the_24980_figure_in_the_repository_notes": "That figure is the spread of absolute paired terminal cash between two programs facing each other, where the opponent's own world variance survives. Here both arms face the same examiner at the same seed, so the world cancels and only the layer's own residual survives. Effect size divided by adjudication cost for this comparison is therefore favourable, unlike the scheduling channels closed earlier."
+  },
+  "observed_on_this_examiner": {
+    "clusters": 8,
+    "positive_clusters": 3,
+    "negative_clusters": 5,
+    "mean_paired_delta_coins_per_cluster": 577.25,
+    "standard_error": 383.05,
+    "one_sided_95_percent_upper_bound": 1207.3,
+    "per_cluster_delta": [-120.0, -533.0, 1247.0, -62.0, -137.0, 2217.0, 2023.0, -17.0],
+    "reading": "The point estimate is positive but small, and the one-sided upper bound of 1207 coins per cluster already sits below the plus 2000 funding line this card must clear. That is an arithmetic consequence of a low-noise design, not an inconclusive reading.",
+    "warning": "Eight clusters on one examiner are not the promotion gate. This gate exists to measure noise; the decision belongs to G2 on three examiners."
+  },
+  "seed_band": {
+    "consumed": "2300000-2300007",
+    "walk_before_registration": "band 2300000-2300255 reported zero collisions with any file other than this card's own preregistration",
+    "reserved_for_G2": "2300008-2300039",
+    "reserved_for_release_confirmation": "2300256-2300319",
+    "sealed": "2300040-2300255 untouched"
+  },
+  "cost_observed": "22 seconds per arm-cluster of two games, about 11 seconds per game, which is slower than the 2.5 second tape player because both arms and the examiner are one-megabyte single-file programs parsed per interpreter",
+  "next_gate": "G2 on three examiners over 32 clusters, as preregistered, reading seeds 2300008-2300039 only",
+  "thresholds_unchanged": true
+}

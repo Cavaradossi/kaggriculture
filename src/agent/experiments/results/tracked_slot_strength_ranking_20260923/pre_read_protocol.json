@@ -1,0 +1,15 @@
+{
+  "kind": "ranking_pre_read_protocol",
+  "card_id": "CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923",
+  "written_at": "2026-09-23T04:34:00+00:00",
+  "why": "These rules are written before any cluster of the ranking is read, so no threshold can be chosen after seeing the numbers.",
+  "rules": [
+    "The ranking statistic is the cluster win share against each examiner, where a cluster is one seed with both seats averaged. The number of clusters, not the number of games, is the sample size.",
+    "Pairwise comparisons are paired by examiner and seed, and reported with a one-sided 95 percent lower bound computed from the paired standard deviation.",
+    "Gate G1 is pass/fail on an exact zero. A duplicate of one program that is byte identical must produce a paired difference of exactly 0.0. Anything else stops the card; it is never reported as a small effect.",
+    "Before reading the ranking, look at the pack of per-program mean margins for each examiner. If one program's margins differ from the others by more than an order of magnitude, stop and prove the isolated loader picked the intended callable rather than the last unrelated function in the module, because that failure mode looks like a very weak or very strong program, not like a crash.",
+    "A program that never won a cluster against any examiner is reported as out of contention, and a program that lost no cluster to any examiner is reported as SATURATED_NO_RESOLUTION for that comparison rather than ranked.",
+    "The tracked pair is declared sub-optimal only if some other pair beats it on both reactive examiners with a positive lower bound. Otherwise the report says the panel cannot separate them and states the measured resolution floor.",
+    "Public leaderboard readings are excluded from every rule above. They appear in the report only as dated observations."
+  ]
+}

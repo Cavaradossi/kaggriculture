@@ -1,0 +1,284 @@
+{
+ "kind": "research_card_decision",
+ "card_id": "CARD-RELEASED-BAND-500-RECRUITMENT-20260923",
+ "topic": "released-band-500-recruitment",
+ "class": "DIAGNOSTIC",
+ "decided_at": "2026-09-23T09:36:14Z",
+ "question": "把筛查带从「作者命中榜单前五十」下移到「作者命中榜单 rank ≤ 500」之后，公开池里是否存在一个我们没有握着、且能在上一张卡冻结的那组考官面前赢过 pipe18 的可运行整包？",
+ "verdict": "DECIDED_BAND_500_OFFERS_NOTHING_ABOVE_REFERENCE",
+ "gates": {
+  "g0_census_and_intake": {
+   "status": "PASS",
+   "exhaustive_listing_every_sort_reached_end": true,
+   "kernels_in_universe": 618,
+   "publishing_authors_in_universe": 252,
+   "board_size_at_capture": 9887,
+   "publishing_authors_inside_band": 25,
+   "requested": 11,
+   "admitted": [
+    "biohack-kaggriculture",
+    "hosen-metav4",
+    "koushik-preempt",
+    "merkiraz-counter-cyclical",
+    "wzhengbiao-hybu"
+   ],
+   "refused_for_having_no_agent_payload": [
+    "alperen-market-rhythm",
+    "az0519-orders-to-trades",
+    "uninhibited-beyond48",
+    "yamakawanin-king-v4e",
+    "fierus-xray"
+   ],
+   "refused_for_already_holding_the_bytes": [
+    "foys-last-day"
+   ],
+   "held_hash_tokens": 382,
+   "every_admitted_arm_finished_a_season": true,
+   "register": "g0_candidate_register.json"
+  },
+  "g1_identity": {
+   "status": "PASS",
+   "clusters": 8,
+   "all_paired_deltas_exactly_zero": true,
+   "control_arm_matches_registered_package_bytes": true
+  },
+  "g2a_screen": {
+   "status": "DECIDED_NEGATIVE",
+   "acceptance_rule": "每候选 × 两反应式考官 × 8 簇（16 局/候选）。**这不是非劣性检验**，只是扩样门；判据：在某考官上配对胜率差下界 > 0",
+   "arms_passing": [],
+   "note": "no arm's cluster win-rate difference has a one-sided 95% lower bound above zero on either examiner. The two closest arms sit at exactly 0.000 because they and the reference each win all 16 seat-games against these two examiners - that statistic is saturated at the ceiling for them and cannot rank them, so the discriminating number is the paired cash difference, which is negative for every arm"
+  },
+  "g2_full_confirmation": {
+   "status": "NOT_TRIGGERED",
+   "reason": "the screen admits nothing, so the 32-cluster confirmation band was never read; 2400408-2400439 and the 2400440-2400463 reserve are untouched"
+  }
+ },
+ "reference_position": {
+  "artifact": "ART-OSS-PIPE18-20260922",
+  "mean_margin_over_each_examiner": {
+   "oss-countering-big3": 1781.2,
+   "oss-two-coins-lb-2650": 8421.8
+  },
+  "meaning": "the reference already takes ~1.8k a cluster from countering-big3 and ~8.4k from two-coins; the arms below are measured against that, not against zero"
+ },
+ "arms": {
+  "biohack-kaggriculture": {
+   "author": "biohack44",
+   "kernel_ref": "biohack44/kaggriculture",
+   "team_rank_at_capture": 154,
+   "per_examiner": {
+    "oss-countering-big3": {
+     "clusters": 8,
+     "complete": true,
+     "mean_paired_cash_delta": -79849.8,
+     "paired_cash_standard_deviation": 4405.3,
+     "one_sided_95_lower_bound": -82411.7,
+     "resolution_floor_at_8_clusters": 2561.9,
+     "clusters_ahead_of_reference": 0,
+     "clusters_behind_reference": 8,
+     "cluster_win_rate_difference": -1.0,
+     "cluster_win_rate_one_sided_95_lower_bound": -1.0,
+     "crashed_statuses": [],
+     "saturated_tie_at_the_ceiling": false
+    },
+    "oss-two-coins-lb-2650": {
+     "clusters": 8,
+     "complete": true,
+     "mean_paired_cash_delta": -86333.6,
+     "paired_cash_standard_deviation": 8659.4,
+     "one_sided_95_lower_bound": -91369.5,
+     "resolution_floor_at_8_clusters": 5035.8,
+     "clusters_ahead_of_reference": 0,
+     "clusters_behind_reference": 8,
+     "cluster_win_rate_difference": -1.0,
+     "cluster_win_rate_one_sided_95_lower_bound": -1.0,
+     "crashed_statuses": [],
+     "saturated_tie_at_the_ceiling": false
+    }
+   }
+  },
+  "hosen-metav4": {
+   "author": "hosen42",
+   "kernel_ref": "hosen42/kaggriculture-m4a-metav4-sr18-2690-1",
+   "team_rank_at_capture": 261,
+   "per_examiner": {
+    "oss-countering-big3": {
+     "clusters": 8,
+     "complete": true,
+     "mean_paired_cash_delta": -343.5,
+     "paired_cash_standard_deviation": 529.3,
+     "one_sided_95_lower_bound": -651.3,
+     "resolution_floor_at_8_clusters": 307.8,
+     "clusters_ahead_of_reference": 1,
+     "clusters_behind_reference": 7,
+     "cluster_win_rate_difference": 0.0,
+     "cluster_win_rate_one_sided_95_lower_bound": 0.0,
+     "crashed_statuses": [],
+     "saturated_tie_at_the_ceiling": true
+    },
+    "oss-two-coins-lb-2650": {
+     "clusters": 8,
+     "complete": true,
+     "mean_paired_cash_delta": -336.9,
+     "paired_cash_standard_deviation": 456.9,
+     "one_sided_95_lower_bound": -602.6,
+     "resolution_floor_at_8_clusters": 265.7,
+     "clusters_ahead_of_reference": 2,
+     "clusters_behind_reference": 6,
+     "cluster_win_rate_difference": 0.0,
+     "cluster_win_rate_one_sided_95_lower_bound": 0.0,
+     "crashed_statuses": [],
+     "saturated_tie_at_the_ceiling": true
+    }
+   }
+  },
+  "koushik-preempt": {
+   "author": "koushikrudra",
+   "kernel_ref": "koushikrudra/kaggriculture-preempt-h6",
+   "team_rank_at_capture": 277,
+   "per_examiner": {
+    "oss-countering-big3": {
+     "clusters": 8,
+     "complete": true,
+     "mean_paired_cash_delta": -48647.4,
+     "paired_cash_standard_deviation": 8762.3,
+     "one_sided_95_lower_bound": -53743.1,
+     "resolution_floor_at_8_clusters": 5095.7,
+     "clusters_ahead_of_reference": 0,
+     "clusters_behind_reference": 8,
+     "cluster_win_rate_difference": -1.0,
+     "cluster_win_rate_one_sided_95_lower_bound": -1.0,
+     "crashed_statuses": [],
+     "saturated_tie_at_the_ceiling": false
+    },
+    "oss-two-coins-lb-2650": {
+     "clusters": 8,
+     "complete": true,
+     "mean_paired_cash_delta": -49710.1,
+     "paired_cash_standard_deviation": 10013.6,
+     "one_sided_95_lower_bound": -55533.4,
+     "resolution_floor_at_8_clusters": 5823.3,
+     "clusters_ahead_of_reference": 0,
+     "clusters_behind_reference": 8,
+     "cluster_win_rate_difference": -1.0,
+     "cluster_win_rate_one_sided_95_lower_bound": -1.0,
+     "crashed_statuses": [],
+     "saturated_tie_at_the_ceiling": false
+    }
+   }
+  },
+  "merkiraz-counter-cyclical": {
+   "author": "merkiraz",
+   "kernel_ref": "merkiraz/counter-cyclical-orchard",
+   "team_rank_at_capture": 154,
+   "per_examiner": {
+    "oss-countering-big3": {
+     "clusters": 8,
+     "complete": true,
+     "mean_paired_cash_delta": -84250.2,
+     "paired_cash_standard_deviation": 13163.9,
+     "one_sided_95_lower_bound": -91905.6,
+     "resolution_floor_at_8_clusters": 7655.4,
+     "clusters_ahead_of_reference": 0,
+     "clusters_behind_reference": 8,
+     "cluster_win_rate_difference": -1.0,
+     "cluster_win_rate_one_sided_95_lower_bound": -1.0,
+     "crashed_statuses": [],
+     "saturated_tie_at_the_ceiling": false
+    },
+    "oss-two-coins-lb-2650": {
+     "clusters": 8,
+     "complete": true,
+     "mean_paired_cash_delta": -80697.7,
+     "paired_cash_standard_deviation": 13893.8,
+     "one_sided_95_lower_bound": -88777.5,
+     "resolution_floor_at_8_clusters": 8079.8,
+     "clusters_ahead_of_reference": 0,
+     "clusters_behind_reference": 8,
+     "cluster_win_rate_difference": -1.0,
+     "cluster_win_rate_one_sided_95_lower_bound": -1.0,
+     "crashed_statuses": [],
+     "saturated_tie_at_the_ceiling": false
+    }
+   }
+  },
+  "wzhengbiao-hybu": {
+   "author": "wzhengbiao",
+   "kernel_ref": "wzhengbiao/kaggriculture-hybu-submit",
+   "team_rank_at_capture": 370,
+   "per_examiner": {
+    "oss-countering-big3": {
+     "clusters": 8,
+     "complete": true,
+     "mean_paired_cash_delta": -92.5,
+     "paired_cash_standard_deviation": 990.6,
+     "one_sided_95_lower_bound": -668.6,
+     "resolution_floor_at_8_clusters": 576.1,
+     "clusters_ahead_of_reference": 3,
+     "clusters_behind_reference": 5,
+     "cluster_win_rate_difference": 0.0,
+     "cluster_win_rate_one_sided_95_lower_bound": 0.0,
+     "crashed_statuses": [],
+     "saturated_tie_at_the_ceiling": true
+    },
+    "oss-two-coins-lb-2650": {
+     "clusters": 8,
+     "complete": true,
+     "mean_paired_cash_delta": 95.4,
+     "paired_cash_standard_deviation": 582.5,
+     "one_sided_95_lower_bound": -243.4,
+     "resolution_floor_at_8_clusters": 338.8,
+     "clusters_ahead_of_reference": 4,
+     "clusters_behind_reference": 4,
+     "cluster_win_rate_difference": 0.0,
+     "cluster_win_rate_one_sided_95_lower_bound": 0.0,
+     "crashed_statuses": [],
+     "saturated_tie_at_the_ceiling": true
+    }
+   }
+  }
+ },
+ "saturation_check": {
+  "label_applied": false,
+  "why_not": "the win-rate gate is saturated for the two strongest arms (they win 16/16 seat-games just like the reference, so the statistic reads exactly 0.000 and cannot rank them), but the panel as a whole is not: three arms lose every cluster (win-rate difference -1.000), and the paired cash difference separates all five arms. Where the registered gate cannot see, the cash reading is what decides, and it says below, not above",
+  "what_would_have_made_it_rank": "an examiner that beats the strong arms, so winning stops being automatic; that is the known limit of these two reading fixtures and is why the card's acceptance rule also reports the money"
+ },
+ "budget": {
+  "engine_games_budget": 560,
+  "games_spent": 208,
+  "screen_rows": 96,
+  "identity_rows": 8,
+  "confirmation_games_not_spent": 256,
+  "seeds_consumed": "2400400-2400407 (screen band only)"
+ },
+ "what_this_card_did_not_see": [
+  "the 32-cluster confirmation band and the reserve band were never read; no claim is made about effects smaller than ~266-582 coins per cluster on the two closest arms",
+  "the rank 1-50 pool: card 45 screened it and found one publishing author (aurax7, rank 31) whose three unheld versions lose every cluster to the reference",
+  "private kernels: this join can only see what is published, and a team that publishes nothing is invisible to it",
+  "no licence field exists in what `kernels pull -m` writes, so license_field_captured is null for every candidate; that is a capture failure, not a permission"
+ ],
+ "external_entrance_status": {
+  "state": "CLOSED at the widest readable band",
+  "conditions_that_would_reopen_it": [
+   "a new board snapshot showing a publishing author inside rank <= 500 whose kernel payload hash is not in the held book (dist + fixtures + oss-captures + lineage DAG)",
+   "a published kernel that reads the *tile-verb layout* space this repo's tape lineage cannot express - a structurally different agent, not another router over the same compiled plan",
+   "an operator-supplied private source or partnership whose licence is captured"
+  ]
+ },
+ "instrument_corrections_landed_here": [
+  "tools/oss_reproduce.payloads_in_file: one reader for both kernel forms (notebook cells and a standalone script file); the intake used to report a script pull as 'no file'",
+  "tools/top_tier_recruit_intake: code_file-driven source resolution, metadata id check, hash-addressed arm writing, the lineage DAG inside the already-held book, a one-episode runnability gate, and the card_id read from the preregistration instead of hard-coded",
+  "tools/released_band_panel: a driver over tools/winrate_gate (both sides isolated) and tools/slot_increment_panel statistics, with examiner labels taken from the fixture directory rather than the file name, batch segmentation by units, and a power target"
+ ],
+ "handoff": {
+  "branch": "exp/win/released-band-500-recruitment",
+  "branch_action": "stops here; one branch executes one card",
+  "operator_own": [
+   "push and merge order",
+   "submission tags",
+   "registry rows and slots",
+   "the unlabelled author field on replay_catalog/references/oss-lineage-dag.json (left alone here because integration/win/gates-plus-restores is growing the same file)"
+  ],
+  "upload": "none proposed; nothing on this card is a challenger"
+ }
+}

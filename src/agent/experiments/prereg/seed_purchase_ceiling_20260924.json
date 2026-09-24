@@ -1,0 +1,118 @@
+{
+  "kind": "research_card_preregistration",
+  "card_id": "CARD-SEED-PURCHASE-CEILING-20260924",
+  "topic": "seed-purchase-ceiling",
+  "branch": "exp/win/seed-purchase-ceiling",
+  "lane": "market",
+  "classification_version": 1,
+  "class": "PRODUCTION_CANDIDATE",
+  "submission_capable": true,
+  "distance_to_upload": "two gates away: G1 must find a trim that keeps every unit and releases cash, then G2 must clear the unchanged +2,000-per-cluster funding line on the pinned engine against two examiners before packaging and the submission guard are in scope",
+  "registered_at_utc": "2026-09-24T05:45:00Z",
+  "status": "DECIDED_NO_SEED_PURCHASE_HEADROOM",
+  "authorized_by": "portfolio synthesis at the end of the 2026-09-24 morning readings; AGENTS.md requires the action after two decided non-production cards to be a PRODUCTION_CANDIDATE, STOP_AND_REPORT or explicit operator approval, and this card is that PRODUCTION_CANDIDATE",
+  "problem_contracts": {
+    "primary": "ECON-01 capital and production commitments (its input list already names cash reserve and its judgement names the financing chain in the real engine)",
+    "dependencies": [
+      "MECH-01 for the seed ledger and the batch-atomic PLANT rule",
+      "LEDGER-FEAS for the purchase accounting",
+      "EVAL-01 for the closed-loop gate",
+      "POLICY-01 for module assembly and the online control contract"
+    ]
+  },
+  "question": "The shipped recording ends every season holding seed it paid for and never planted. Does a per-crop purchase ceiling, computed from that same recording, release that cash without giving up a single unit produced or sold?",
+  "hypothesis": {
+    "statement": "A ceiling that never lets a crop's seed holdings exceed the plantings that crop still has left in its own recording, plus a buffer, converts dead inventory into final cash at zero cost in units, and because the spend channel is nearly noise-free the released cash moves the leaderboard metric far more than its coin size suggests.",
+    "why_the_cash_is_real": "BUY_SEED is quoted at the CROPS[crop]['seed'] table constant (WHEAT 10, CARROT 20, TOMATO 50, STRAWBERRY 100, MELON 80), not off a demand curve, so a cut purchase is a known coin amount. Seeds live in the private ledger and never pass through the shed, so leftover seed cannot be sold: it is unrecoverable by any other mechanism.",
+    "why_the_metric_move_is_bigger_than_the_coins": "The 2026-09-24 conversion (results/live_slot_readout_20260924/mechanism_effect_to_win_rate.json) measured that plan-reshuffling edits carry a per-game paired spread of 13,000-47,000 coins while purchase-quantity edits carry 14-115 coins. 33.1% of our public games are decided by 250 coins or less, so a reliably applied few hundred coins is worth more win rate than a noisy thousand."
+  },
+  "grounding_measurements_zero_engine_games": {
+    "census": "results/seed_purchase_ceiling_20260924/census.json, produced by tools/seed_surplus_census.py reading actions.json statically",
+    "surplus_by_crop": {
+      "WHEAT": "3,960 units bought against 2,047 plantings, 1,913 left over = 19,130 coins = 1,472 per recording",
+      "CARROT": "393 bought against 380 plantings, 16 left over = 320 coins = 25 per recording",
+      "MELON": "157 bought against 130 plantings, 27 left over = 2,160 coins = 166 per recording",
+      "STRAWBERRY": "441 bought against 402 plantings, 39 left over = 3,900 coins = 300 per recording"
+    },
+    "total": "25,510 coins of seed bought and never planted over 13 recordings = 1,962 coins per recording",
+    "shape_of_the_surplus": "only 2 units in the whole corpus are bought after that crop's final planting, so the surplus accrues during the season; this is a level ceiling problem, not a tail-cut problem",
+    "starvation_check": "the census walks holdings step by step: wheat, melon and strawberry never have a turn whose planting demand exceeds holdings, one carrot recording has a single such turn, so carrot is the least safe crop to trim and buffer size is the registered knob",
+    "instrument_cross_check": "the closed card's committed fastsim arm buy_carrot_seed_x2_whole_season measured a spend delta of +616 coins; the census says a recording buys 31 carrot units at the 20-coin table price, so doubling should add 620. The static price model and the engine-measured spend channel agree to within 0.6%, which is what licenses converting units to coins in this census"
+  },
+  "why_this_is_not_the_closed_channels": [
+    "CARD-QUADRANT-PLAN-REGENERATION-20260921 did carry scale_buy atoms with a 0.5 factor, so the action is inside that search's vocabulary. What it did not carry is an acceptance criterion for a cash-release mechanism: its G2 demanded that per-item produced and sold counts change, and it killed its own winner (+1,135 per game) precisely because the counts were bit-identical. For a purchase ceiling, unchanged counts are the requirement, not the disqualification, so that lane could not have accepted this candidate.",
+    "The sell-side timing family is closed by CARD-MARKET-PRICE-READINGS (quotes are the visible inventory put through the curve, no forecasting gain) and the order-lot-shape card is closed at its zero-game bound; neither touches what we pay for inputs.",
+    "Hiring, land and whole-tape substitution were all measured with the plan-reshuffling spread that this card's own conversion says cannot be a precise lever; a purchase ceiling is the one edit shape whose variance lives in the spend channel."
+  ],
+  "candidate_form": {
+    "method_family": "offline procurement rule (deterministic ceiling), no learning and no online search",
+    "decision_scope": "the quantity field of BUY_SEED orders only",
+    "deployment_form": "the ceiling is computed from the shipped recording before packaging and applied to the recording's own purchase rows; the entry still plays a tape, so per-turn cost is a table lookup that already has to happen",
+    "base_policy": "production entry, root main.py plus actions.json, unmodified in every other respect",
+    "unique_change": "one cap: for each crop at each step, allow purchases only up to (plantings still remaining for that crop in this recording + buffer) minus current holdings, with buffer registered as 2, 5 and 10",
+    "fallback": "if the ceiling cannot be computed - missing rows, unknown crop, no remaining plantings recorded - the order is emitted exactly as the parent emits it, so the failure mode is the parent",
+    "model_exportability": "the object is a 5-crop ceiling table plus the buffer constant; both are checked in and shipped, so the deployed artifact is inspectable byte for byte rather than a learned weight blob"
+  },
+  "frozen_parent": {
+    "commit": "2fe0b5c",
+    "main_py_sha256_work_copy_and_commit_blob": "118f1ca60b4d1fdd... identical in both",
+    "actions_json_commit_blob_sha256": "17d503f2fd20d59f... (5,099,830 bytes)",
+    "actions_json_work_copy_sha256": "978925b8f2e14963... (5,485,443 bytes)",
+    "line_ending_note": "on main the tape is LF in the object store and CRLF in a working copy, so this card pins the commit blob as the identity and reports the working-copy hash next to it; the packaging-side fix belongs to fix/win/package-bytes-from-commit and is not touched here",
+    "census_input": "the census reads the working copy; JSON content is identical under both line endings, and the carrot cross-check above is what shows the read is the one the engine agrees with"
+  },
+  "frozen_examiners": [
+    "tests/fixtures/opponents/oss-countering-big3 (measured to win some and lose some against our packages, so its win rate column is readable)",
+    "tests/fixtures/opponents/oss-v53-opening-signature (the promotion control named by card 32)"
+  ],
+  "examiner_rejected_up_front": "tests/fixtures/opponents/king-buy30-sell25 is saturated for us - five of our packages all score 1.000 cluster win rate on it - so it cannot register a change of this size and is not used for the gate",
+  "data_splits": {
+    "screening_band_fastsim": "1900100-1900115 (16 seeds), declared here before any run",
+    "gate_band_engine": "1900116-1900131 (16 seed clusters per arm and examiner), mirrored seating used only as the seat-independence check, never as a second sample",
+    "walk": "tools/mission_chain_seed_walk.py 1900100 1900140 on this checkout reported band_clean true over 1,858 scanned files at 05:42Z; the registry line is added when a band is actually opened"
+  },
+  "metrics_primary": [
+    "per seed: produced units and sold units against the same-seed parent. Both must be >= parent for the arm to be alive; a single seed losing units fails the arm and is reported, not averaged away",
+    "per arm: mean AND standard deviation of the per-game paired own-cash delta, plus that mean converted to win-rate points at its own spread, per the reading rule added to MODELING.md on 2026-09-24",
+    "purchase attempts and committed units per crop, so an arm that never fires is reported as inert rather than as a tie"
+  ],
+  "gates": {
+    "G0_static_census_already_run": "zero engine games. tools/seed_surplus_census.py reproduces 25,510 coins of unplanted seed across 13 recordings and the step-walked holdings show where a trim could starve a planting. This gate only establishes that the object exists; it authorises nothing about value.",
+    "G1_mechanism_gate_fastsim": "16 seeds per arm, arms = {wheat, carrot, melon, strawberry, all-four} x buffer {2, 5, 10}, plus the unedited parent as the identity control which must read exactly 0.0. An arm survives only if every seed has produced >= parent and sold >= parent AND the arm's mean cash delta is positive; the identity control must be bit-exact or the run is TOOLING failure, not a verdict. Cost: 16 reference exports (one engine game each, about 4.7 s) plus about 130 fastsim games at 0.04 s.",
+    "G2_value_gate_engine": "only if G1 leaves an arm alive. Paired run through tools/winrate_gate.py against the two frozen examiners, 16 clusters per arm and examiner, promotion bar unchanged: the repository's +2,000 coins per seed cluster, zero illegal or crashed actions, and the gate's own verdict. The self-match identity check from tests/t0_contract/test_winrate_gate_seat_identity.py must be green before any candidate reading is trusted.",
+    "G3_release_path": "only if G2 clears: package audit, canonical hash, fixed-probe behaviour fingerprint, submission guard, and the operator's own decision to upload. Nothing in this card authorises an upload by itself."
+  },
+  "budgets": {
+    "engine_games_G1": "16 (reference exports only)",
+    "engine_games_G2": "128 worst case (candidate and parent x two examiners x 16 clusters x two seats), serial pool of at most 6 workers because the machine is shared with another session",
+    "fastsim_games": "about 130",
+    "wall_clock_expectation": "G1 about two minutes, G2 about twelve minutes",
+    "memory": "workers sized to the ambient free RAM read at start, not to a fixed count"
+  },
+  "stop_conditions": [
+    "every arm either loses units on at least one seed or fails to raise cash: decision DECIDED_NO_SEED_PURCHASE_HEADROOM, lane closes here with zero G2 games bought",
+    "the identity control is not bit-exact: TOOLING failure, fix the oracle wiring and rerun; no verdict may be recorded from that run",
+    "G1 alive but G2 inside noise: DECIDED_SCREEN_PASSES_GATE_DOES_NOT, and the arm is not promoted on the fastsim reading",
+    "the panel shows no loss against any examiner: SATURATED_NO_RESOLUTION, retain the raw summaries for diagnosis and rank nothing"
+  ],
+  "non_goals": [
+    "no change to any funding line, threshold or gate, including the +2,000 coin bar, to make this candidate fit",
+    "no plan generation, no tile layout work, no sell-timing change, no crew or land change",
+    "no online search, model fitting or inference",
+    "no upload: this card can reach the release path, it cannot authorise one"
+  ],
+  "deliverables": [
+    "tools/seed_surplus_census.py and its committed census output (done at registration time, zero engine games)",
+    "results/seed_purchase_ceiling_20260924/arms.json: per-arm per-seed produced, sold, cash delta, and arm-level mean, spread and win-rate conversion",
+    "a decision written on this card naming what closed and what remains",
+    "if G2 clears: the ceiling builder as a build step, the trimmed tape, the package audit, and one ledger row per actual upload - upload itself still needing the operator"
+  ],
+  "handoff_note": "one card, one question. After its decision this branch stops; the next card needs a fresh portfolio selection.",
+  "decided_at_utc": "2026-09-24T06:02:00Z",
+  "decision_artifact": "src/agent/experiments/results/seed_purchase_ceiling_20260924/decision.json",
+  "amendments": [
+    "2026-09-24 06:02Z the registered grounding figure moved: the first census counted BUY_PRODUCT as seed. Only BUY_SEED writes the private seed ledger, so wheat buys 2,129 seed units against 2,047 plantings and the leftover for the whole corpus is 560 coins per recording, not the 1,962 first reported.",
+    "2026-09-24 06:02Z the step ordering was wrong in the first walk: unit actions run at kaggriculture.py:922-939 and the market phase at :941, so a step's purchase is plantable only from the next step. Rebuilt with that ordering, a ceiling that provably starves no planting turn releases 165 coins per recording at buffer 2.",
+    "2026-09-24 06:02Z stop condition 1 fired on the static bound and gate G2 was never opened; the four engine episodes attempted for confirmation at 05:59Z never started (machine out of memory) so band 1900100-1900103 is not consumed and nothing was measured by it."
+  ]
+}

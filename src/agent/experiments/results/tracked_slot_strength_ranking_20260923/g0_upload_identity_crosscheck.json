@@ -1,0 +1,42 @@
+{
+  "kind": "upload_identity_crosscheck",
+  "card_id": "CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923",
+  "captured_at": "2026-09-23T04:40:00+00:00",
+  "why": "Gate G0 pinned each archive against this card's own declared prefix, which is self-referential. The submission description written at upload time names a canonical hash, so recomputing it here is an independent witness that the bytes being ranked are the bytes that were uploaded.",
+  "command": "python -c 'from tools.package import canonical_content_sha256_v1, canonical_content_sha256_v2, canonical_content_sha256_v3; ...'  with the repository as working directory",
+  "canonical_function": "canonical_content_sha256_v3 in tools/package.py, the version that ignores mode bits",
+  "checks": [
+    {
+      "submission_id": "56480046",
+      "archive_on_disk": "D:/project/kaggriculture/dist/oss-v15-market-stack-20260923.tar.gz",
+      "canonical_v3_computed": "a143cc171e069399...",
+      "canonical_v3_named_in_submission_description": "a143cc17",
+      "match": true,
+      "package_sha256": "61cf92fc00921f76...",
+      "verdict": "the untracked archive on disk is the package that was uploaded"
+    },
+    {
+      "submission_id": "56470272",
+      "archive_on_disk": ".panel/arms/sub-v7m1-onto-pipe18-isolated.tar.gz, extracted from the commit on exp/win/slot-strength-panel",
+      "canonical_v3_computed": "2c84e108beb2901f...",
+      "canonical_v3_named_in_submission_description": "2c84e108",
+      "match": true,
+      "package_sha256": "2491348465b26d97...",
+      "verdict": "the archive committed on that branch is the package that was uploaded"
+    },
+    {
+      "submission_id": "56445007",
+      "archive_on_disk": "dist/oss-refresh-20260922/pipe18.tar.gz",
+      "canonical_v3_computed": "dca85cb116aa4cb7...",
+      "canonical_v1_computed": "4c905a06f2dc16a5...",
+      "canonical_v2_computed": "f5b6d7771671de29...",
+      "package_sha256": "c4058314674046d7...",
+      "match": null,
+      "verdict": "no canonical hash is named in this submission's description, so only the package hash pins it; recorded for reference"
+    }
+  ],
+  "governance_gap_this_exposes": [
+    "Both confirmed artifacts have no row in replay_catalog/submission_artifacts.json on this branch, so the submission guard holds no dedup memory for them and no behavior fingerprint to compare a future upload against. The hashes needed to close that gap are in this file.",
+    "Closing it means editing a governance registry, which belongs to the operator; this card records the readings and does not write the rows."
+  ]
+}

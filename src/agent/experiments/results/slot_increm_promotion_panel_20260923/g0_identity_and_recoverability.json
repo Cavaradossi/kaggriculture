@@ -1,0 +1,63 @@
+{
+  "card_id": "CARD-SLOT-INCREMENT-PROMOTION-PANEL-20260923",
+  "gate": "G0_identity_and_recoverability",
+  "engine_games_used": 0,
+  "measured_at": "2026-09-23T03:04:00+00:00",
+  "measured_by": "read-only byte inspection of two archives, run in the branch worktree",
+  "verdict": "BLOCKED_ON_GOVERNANCE",
+  "single_change_claim": {
+    "result": "HOLDS",
+    "parent_main_py": {"bytes": 1022762, "sha256_prefix": "a4a563c66ea84746", "matches_registry_source_sha256": true},
+    "candidate_main_py": {"bytes": 1047685, "sha256_prefix": "60b1a32efd706084e902a39f", "matches_registry_source_sha256": true},
+    "diff": "plus 358 lines, minus 0 lines, one contiguous appended region plus a 14-line attribution header",
+    "parent_lines_touched": 0,
+    "reading": "The parent program is not edited at all; the candidate is the parent with the ported region and a rebinding wrapper appended, so the comparison satisfies the one-change requirement structurally."
+  },
+  "executed_path_probe": {
+    "result": "LAYER_IS_ON_PATH",
+    "final_agent_binding": "def agent(observation, configuration=None) at line 7232, the last module-level binding, so the loader-selected callable is the wrapper rather than the parent agent",
+    "wrapper_calls": ["_V7_PARENT_AGENT", "v7_m2_apply", "v7_m1_apply"],
+    "flags": {"_V7_M1_ON": true, "_V7_M2_ON": false},
+    "fallback": "Both wrappers return the parent action unchanged on any exception, and v7_m2_apply returns immediately because module two is off.",
+    "active_module": "module one only: advance_sales then frontload applied over the parent market order list, with lookahead 2 and PREMIUM item set"
+  },
+  "defects_found": [
+    {
+      "id": "shipped_header_contradicts_flags",
+      "severity": "high",
+      "fact": "The candidate's own appended header comment reads 'PORTED from aurax7 reactive-v7: module 1 + module 2 (both OFF)', while the flags at lines 7202-7203 are M1 = True and M2 = False.",
+      "consequence": "Anyone reviewing the shipped package by reading its header concludes the upload is a behavioral no-op and would be wrong. Comments in a shipped artifact must not be the evidence for what is on.",
+      "owner": "the session that produced the port"
+    },
+    {
+      "id": "submission_tag_does_not_contain_the_uploaded_bytes",
+      "severity": "blocking",
+      "fact": "git show f016851:main.py is 10,482 bytes with sha256 prefix 118f1ca6, which is the root production entry, not the uploaded candidate whose member hash prefix is 60b1a32e. The tag sub/2026-09-22-v7m1-onto-pipe18-56470272 points at that same commit and is not pushed to origin.",
+      "consequence": "The uploaded archive exists only as an untracked file under dist/ on one machine. A fresh clone cannot rebuild the package that currently occupies one of the two slots used for final evaluation, so the repository's frozen-recoverable-incumbent requirement is not met for it.",
+      "remedy_for_operator": "Commit the archive exactly as the pipe18 archive was committed, correct the submission tag to the commit that contains main.py with sha256 60b1a32e, and amend the ledger sentence that names f016851 as the candidate source commit."
+    },
+    {
+      "id": "guard_dedup_memory_missing_live_uploads",
+      "severity": "high",
+      "fact": "replay_catalog/submission_artifacts.json on this line holds 27 artifact rows and no row for 56470272 or for 56480046, both of which are in the tracked pair.",
+      "consequence": "Because that file is the submission guard's duplicate memory, a guard run on this line answers allowed true for a package that is already uploaded and scoring.",
+      "owner": "the release-governance branch that already added the 56470272 row; this card does not duplicate another lane's governance data"
+    },
+    {
+      "id": "two_pre_existing_red_contract_tests_on_the_base_commit",
+      "severity": "known",
+      "fact": "pytest -q in a fresh worktree of the base commit d866488 gives 1169 passed, 2 failed, 4 skipped, 94 deselected. Both failures are the hash pins that pin working-copy CRLF bytes: test_h5_sale_race_release_prereg and test_pipe7_r95_r97_event_attribution.",
+      "consequence": "The release set cannot be read as green on this line until the audited fix on fix/win/gates-and-defects is merged or transplanted.",
+      "owner": "that fix branch"
+    }
+  ],
+  "parent_recoverability": {
+    "result": "PASS",
+    "archive_in_version_control": "dist/oss-refresh-20260922/pipe18.tar.gz",
+    "computed_package_sha256_prefix": "c4058314674046d7",
+    "registered_package_sha256_prefix": "c4058314674046d7",
+    "equal": true
+  },
+  "next_gate_allowed": false,
+  "reason": "The preregistration states that an arm which cannot be rebuilt from version control is not eligible for upload consideration. Gate G1 may still run for the lane's own resolution measurement, but no promotion claim is admissible for the candidate arm until its bytes are recoverable and its behavior fingerprint is recomputed under fingerprint_v1 grammar, which the current submission guard requires."
+}

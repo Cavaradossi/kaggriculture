@@ -1,0 +1,1248 @@
+{
+  "kind": "tracked_slot_ranking",
+  "card_id": "CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923",
+  "ledger_files": [
+    "king-buy30-sell25=src/agent/experiments/results/tracked_slot_strength_ranking_20260923/panel_ledger_examiner_one.jsonl",
+    "oss-countering-big3=src/agent/experiments/results/tracked_slot_strength_ranking_20260923/panel_ledger_examiner_two.jsonl",
+    "oss-two-coins-lb-2650=src/agent/experiments/results/tracked_slot_strength_ranking_20260923/panel_ledger_examiner_three.jsonl"
+  ],
+  "tracked_pair_artifact_ids": [
+    "ART-V7-M1-ONTO-PIPE18-20260923",
+    "ART-OSS-V15-MARKET-STACK-20260923"
+  ],
+  "tracked_pair_submission_ids": [
+    "56470272",
+    "56480046"
+  ],
+  "submission_id_to_artifact_id": {
+    "56445007": "ART-OSS-PIPE18-20260922",
+    "56470272": "ART-V7-M1-ONTO-PIPE18-20260923",
+    "56480046": "ART-OSS-V15-MARKET-STACK-20260923",
+    "56445003": "ART-OSS-FARMER-WHEAT-20260922",
+    "56401279": "ART-OSS-V53-OPENING-SIGNATURE-20260921"
+  },
+  "examiners": {
+    "king-buy30-sell25": {
+      "program_order_by_mean_win_share": [
+        "parent_pipe18",
+        "ported",
+        "v15market",
+        "farmerwheat",
+        "v53"
+      ],
+      "per_program": {
+        "parent_pipe18": {
+          "clusters": 32,
+          "mean_cluster_win_share": 1.0,
+          "mean_cluster_margin": 36698.109375,
+          "clusters_won": 32,
+          "clusters_lost": 0,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "ported": {
+          "clusters": 32,
+          "mean_cluster_win_share": 1.0,
+          "mean_cluster_margin": 36604.953125,
+          "clusters_won": 32,
+          "clusters_lost": 0,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "v15market": {
+          "clusters": 32,
+          "mean_cluster_win_share": 1.0,
+          "mean_cluster_margin": 36585.421875,
+          "clusters_won": 32,
+          "clusters_lost": 0,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "farmerwheat": {
+          "clusters": 32,
+          "mean_cluster_win_share": 1.0,
+          "mean_cluster_margin": 36767.109375,
+          "clusters_won": 32,
+          "clusters_lost": 0,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "v53": {
+          "clusters": 32,
+          "mean_cluster_win_share": 1.0,
+          "mean_cluster_margin": 15964.703125,
+          "clusters_won": 32,
+          "clusters_lost": 0,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        }
+      },
+      "pairwise": {
+        "farmerwheat": {
+          "parent_pipe18": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 69.0,
+            "margin_difference_standard_deviation": 10105.829186582718,
+            "one_sided_95_percent_lower_bound_margin": -2869.4900260412865,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "ported": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 162.15625,
+            "margin_difference_standard_deviation": 10112.12177444724,
+            "one_sided_95_percent_lower_bound_margin": -2778.1634830684384,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v15market": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 181.6875,
+            "margin_difference_standard_deviation": 664.4181877596417,
+            "one_sided_95_percent_lower_bound_margin": -11.506564713093837,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v53": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 20802.40625,
+            "margin_difference_standard_deviation": 22753.879718256027,
+            "one_sided_95_percent_lower_bound_margin": 14186.219950848052,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          }
+        },
+        "parent_pipe18": {
+          "farmerwheat": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -69.0,
+            "margin_difference_standard_deviation": 10105.829186582718,
+            "one_sided_95_percent_lower_bound_margin": -3007.4900260412865,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "ported": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 93.15625,
+            "margin_difference_standard_deviation": 142.26375082355693,
+            "one_sided_95_percent_lower_bound_margin": 51.78996474581541,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v15market": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 112.6875,
+            "margin_difference_standard_deviation": 10068.638134477995,
+            "one_sided_95_percent_lower_bound_margin": -2814.9884173076057,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v53": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 20733.40625,
+            "margin_difference_standard_deviation": 21573.490240764168,
+            "one_sided_95_percent_lower_bound_margin": 14460.443910249527,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          }
+        },
+        "ported": {
+          "farmerwheat": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -162.15625,
+            "margin_difference_standard_deviation": 10112.12177444724,
+            "one_sided_95_percent_lower_bound_margin": -3102.4759830684384,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "parent_pipe18": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -93.15625,
+            "margin_difference_standard_deviation": 142.26375082355693,
+            "one_sided_95_percent_lower_bound_margin": -134.5225352541846,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v15market": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 19.53125,
+            "margin_difference_standard_deviation": 10074.317438607473,
+            "one_sided_95_percent_lower_bound_margin": -2909.7960487263103,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v53": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 20640.25,
+            "margin_difference_standard_deviation": 21543.975561253104,
+            "one_sided_95_percent_lower_bound_margin": 14375.869696395577,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          }
+        },
+        "v15market": {
+          "farmerwheat": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -181.6875,
+            "margin_difference_standard_deviation": 664.4181877596417,
+            "one_sided_95_percent_lower_bound_margin": -374.88156471309384,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "parent_pipe18": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -112.6875,
+            "margin_difference_standard_deviation": 10068.638134477995,
+            "one_sided_95_percent_lower_bound_margin": -3040.3634173076057,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "ported": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -19.53125,
+            "margin_difference_standard_deviation": 10074.317438607473,
+            "one_sided_95_percent_lower_bound_margin": -2948.8585487263103,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v53": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 20620.71875,
+            "margin_difference_standard_deviation": 22754.54746501678,
+            "one_sided_95_percent_lower_bound_margin": 14004.338288928215,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          }
+        },
+        "v53": {
+          "farmerwheat": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -20802.40625,
+            "margin_difference_standard_deviation": 22753.879718256027,
+            "one_sided_95_percent_lower_bound_margin": -27418.59254915195,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "parent_pipe18": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -20733.40625,
+            "margin_difference_standard_deviation": 21573.490240764168,
+            "one_sided_95_percent_lower_bound_margin": -27006.368589750473,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "ported": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -20640.25,
+            "margin_difference_standard_deviation": 21543.975561253104,
+            "one_sided_95_percent_lower_bound_margin": -26904.630303604423,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v15market": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -20620.71875,
+            "margin_difference_standard_deviation": 22754.54746501678,
+            "one_sided_95_percent_lower_bound_margin": -27237.099211071785,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          }
+        }
+      },
+      "clusters_per_arm": {
+        "parent_pipe18": 32,
+        "ported": 32,
+        "v15market": 32,
+        "farmerwheat": 32,
+        "v53": 32
+      }
+    },
+    "oss-countering-big3": {
+      "program_order_by_mean_win_share": [
+        "parent_pipe18",
+        "ported",
+        "farmerwheat",
+        "v15market",
+        "v53"
+      ],
+      "per_program": {
+        "parent_pipe18": {
+          "clusters": 32,
+          "mean_cluster_win_share": 0.96875,
+          "mean_cluster_margin": 1655.09375,
+          "clusters_won": 31,
+          "clusters_lost": 1,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "ported": {
+          "clusters": 32,
+          "mean_cluster_win_share": 0.96875,
+          "mean_cluster_margin": 1859.3125,
+          "clusters_won": 31,
+          "clusters_lost": 1,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "v15market": {
+          "clusters": 32,
+          "mean_cluster_win_share": 0.9375,
+          "mean_cluster_margin": 1943.21875,
+          "clusters_won": 30,
+          "clusters_lost": 2,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "farmerwheat": {
+          "clusters": 32,
+          "mean_cluster_win_share": 0.96875,
+          "mean_cluster_margin": 1348.6875,
+          "clusters_won": 31,
+          "clusters_lost": 1,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "v53": {
+          "clusters": 32,
+          "mean_cluster_win_share": 0.53125,
+          "mean_cluster_margin": 135.03125,
+          "clusters_won": 17,
+          "clusters_lost": 15,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        }
+      },
+      "pairwise": {
+        "farmerwheat": {
+          "parent_pipe18": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -306.40625,
+            "margin_difference_standard_deviation": 293.3276115567931,
+            "one_sided_95_percent_lower_bound_margin": -391.6976442050919,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "ported": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -510.625,
+            "margin_difference_standard_deviation": 649.8525763338497,
+            "one_sided_95_percent_lower_bound_margin": -699.5837958293976,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v15market": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.03125,
+            "win_share_difference_standard_deviation": 0.1767766952966369,
+            "one_sided_95_percent_lower_bound_win_share": -0.020151675842233506,
+            "clusters_first_better": 1,
+            "clusters_second_better": 0,
+            "clusters_tied": 31,
+            "mean_margin_difference": -594.53125,
+            "margin_difference_standard_deviation": 1526.5808724998024,
+            "one_sided_95_percent_lower_bound_margin": -1038.417900463262,
+            "resolution_floor_win_share": 0.051401675842233506,
+            "clusters_needed_for_share_gain_of_one_tenth": 20
+          },
+          "v53": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.4375,
+            "win_share_difference_standard_deviation": 0.5040161287741853,
+            "one_sided_95_percent_lower_bound_win_share": 0.2909463288442242,
+            "clusters_first_better": 14,
+            "clusters_second_better": 0,
+            "clusters_tied": 18,
+            "mean_margin_difference": 1213.65625,
+            "margin_difference_standard_deviation": 1367.4256153473448,
+            "one_sided_95_percent_lower_bound_margin": 816.0474582952706,
+            "resolution_floor_win_share": 0.14655367115577575,
+            "clusters_needed_for_share_gain_of_one_tenth": 158
+          }
+        },
+        "parent_pipe18": {
+          "farmerwheat": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 306.40625,
+            "margin_difference_standard_deviation": 293.3276115567931,
+            "one_sided_95_percent_lower_bound_margin": 221.11485579490812,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "ported": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -204.21875,
+            "margin_difference_standard_deviation": 611.3608160317705,
+            "one_sided_95_percent_lower_bound_margin": -381.98522784696013,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v15market": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.03125,
+            "win_share_difference_standard_deviation": 0.1767766952966369,
+            "one_sided_95_percent_lower_bound_win_share": -0.020151675842233506,
+            "clusters_first_better": 1,
+            "clusters_second_better": 0,
+            "clusters_tied": 31,
+            "mean_margin_difference": -288.125,
+            "margin_difference_standard_deviation": 1558.1723940814186,
+            "one_sided_95_percent_lower_bound_margin": -741.1975736924313,
+            "resolution_floor_win_share": 0.051401675842233506,
+            "clusters_needed_for_share_gain_of_one_tenth": 20
+          },
+          "v53": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.4375,
+            "win_share_difference_standard_deviation": 0.5040161287741853,
+            "one_sided_95_percent_lower_bound_win_share": 0.2909463288442242,
+            "clusters_first_better": 14,
+            "clusters_second_better": 0,
+            "clusters_tied": 18,
+            "mean_margin_difference": 1520.0625,
+            "margin_difference_standard_deviation": 1337.8190228514566,
+            "one_sided_95_percent_lower_bound_margin": 1131.0624701442975,
+            "resolution_floor_win_share": 0.14655367115577575,
+            "clusters_needed_for_share_gain_of_one_tenth": 158
+          }
+        },
+        "ported": {
+          "farmerwheat": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 510.625,
+            "margin_difference_standard_deviation": 649.8525763338497,
+            "one_sided_95_percent_lower_bound_margin": 321.6662041706024,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "parent_pipe18": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 204.21875,
+            "margin_difference_standard_deviation": 611.3608160317705,
+            "one_sided_95_percent_lower_bound_margin": 26.4522721530399,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v15market": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.03125,
+            "win_share_difference_standard_deviation": 0.1767766952966369,
+            "one_sided_95_percent_lower_bound_win_share": -0.020151675842233506,
+            "clusters_first_better": 1,
+            "clusters_second_better": 0,
+            "clusters_tied": 31,
+            "mean_margin_difference": -83.90625,
+            "margin_difference_standard_deviation": 1715.8495001183676,
+            "one_sided_95_percent_lower_bound_margin": -582.8268778075538,
+            "resolution_floor_win_share": 0.051401675842233506,
+            "clusters_needed_for_share_gain_of_one_tenth": 20
+          },
+          "v53": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.4375,
+            "win_share_difference_standard_deviation": 0.5040161287741853,
+            "one_sided_95_percent_lower_bound_win_share": 0.2909463288442242,
+            "clusters_first_better": 14,
+            "clusters_second_better": 0,
+            "clusters_tied": 18,
+            "mean_margin_difference": 1724.28125,
+            "margin_difference_standard_deviation": 1345.2824438870246,
+            "one_sided_95_percent_lower_bound_margin": 1333.1110678620603,
+            "resolution_floor_win_share": 0.14655367115577575,
+            "clusters_needed_for_share_gain_of_one_tenth": 158
+          }
+        },
+        "v15market": {
+          "farmerwheat": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": -0.03125,
+            "win_share_difference_standard_deviation": 0.1767766952966369,
+            "one_sided_95_percent_lower_bound_win_share": -0.08265167584223351,
+            "clusters_first_better": 0,
+            "clusters_second_better": 1,
+            "clusters_tied": 31,
+            "mean_margin_difference": 594.53125,
+            "margin_difference_standard_deviation": 1526.5808724998024,
+            "one_sided_95_percent_lower_bound_margin": 150.64459953673799,
+            "resolution_floor_win_share": 0.051401675842233506,
+            "clusters_needed_for_share_gain_of_one_tenth": 20
+          },
+          "parent_pipe18": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": -0.03125,
+            "win_share_difference_standard_deviation": 0.1767766952966369,
+            "one_sided_95_percent_lower_bound_win_share": -0.08265167584223351,
+            "clusters_first_better": 0,
+            "clusters_second_better": 1,
+            "clusters_tied": 31,
+            "mean_margin_difference": 288.125,
+            "margin_difference_standard_deviation": 1558.1723940814186,
+            "one_sided_95_percent_lower_bound_margin": -164.94757369243132,
+            "resolution_floor_win_share": 0.051401675842233506,
+            "clusters_needed_for_share_gain_of_one_tenth": 20
+          },
+          "ported": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": -0.03125,
+            "win_share_difference_standard_deviation": 0.1767766952966369,
+            "one_sided_95_percent_lower_bound_win_share": -0.08265167584223351,
+            "clusters_first_better": 0,
+            "clusters_second_better": 1,
+            "clusters_tied": 31,
+            "mean_margin_difference": 83.90625,
+            "margin_difference_standard_deviation": 1715.8495001183676,
+            "one_sided_95_percent_lower_bound_margin": -415.01437780755384,
+            "resolution_floor_win_share": 0.051401675842233506,
+            "clusters_needed_for_share_gain_of_one_tenth": 20
+          },
+          "v53": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.40625,
+            "win_share_difference_standard_deviation": 0.5599179087296003,
+            "one_sided_95_percent_lower_bound_win_share": 0.2434416683107734,
+            "clusters_first_better": 14,
+            "clusters_second_better": 1,
+            "clusters_tied": 17,
+            "mean_margin_difference": 1808.1875,
+            "margin_difference_standard_deviation": 1992.5049631621514,
+            "one_sided_95_percent_lower_bound_margin": 1228.823268427272,
+            "resolution_floor_win_share": 0.1628083316892266,
+            "clusters_needed_for_share_gain_of_one_tenth": 194
+          }
+        },
+        "v53": {
+          "farmerwheat": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": -0.4375,
+            "win_share_difference_standard_deviation": 0.5040161287741853,
+            "one_sided_95_percent_lower_bound_win_share": -0.5840536711557758,
+            "clusters_first_better": 0,
+            "clusters_second_better": 14,
+            "clusters_tied": 18,
+            "mean_margin_difference": -1213.65625,
+            "margin_difference_standard_deviation": 1367.4256153473448,
+            "one_sided_95_percent_lower_bound_margin": -1611.2650417047294,
+            "resolution_floor_win_share": 0.14655367115577575,
+            "clusters_needed_for_share_gain_of_one_tenth": 158
+          },
+          "parent_pipe18": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": -0.4375,
+            "win_share_difference_standard_deviation": 0.5040161287741853,
+            "one_sided_95_percent_lower_bound_win_share": -0.5840536711557758,
+            "clusters_first_better": 0,
+            "clusters_second_better": 14,
+            "clusters_tied": 18,
+            "mean_margin_difference": -1520.0625,
+            "margin_difference_standard_deviation": 1337.8190228514566,
+            "one_sided_95_percent_lower_bound_margin": -1909.0625298557025,
+            "resolution_floor_win_share": 0.14655367115577575,
+            "clusters_needed_for_share_gain_of_one_tenth": 158
+          },
+          "ported": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": -0.4375,
+            "win_share_difference_standard_deviation": 0.5040161287741853,
+            "one_sided_95_percent_lower_bound_win_share": -0.5840536711557758,
+            "clusters_first_better": 0,
+            "clusters_second_better": 14,
+            "clusters_tied": 18,
+            "mean_margin_difference": -1724.28125,
+            "margin_difference_standard_deviation": 1345.2824438870246,
+            "one_sided_95_percent_lower_bound_margin": -2115.4514321379397,
+            "resolution_floor_win_share": 0.14655367115577575,
+            "clusters_needed_for_share_gain_of_one_tenth": 158
+          },
+          "v15market": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": -0.40625,
+            "win_share_difference_standard_deviation": 0.5599179087296003,
+            "one_sided_95_percent_lower_bound_win_share": -0.5690583316892266,
+            "clusters_first_better": 1,
+            "clusters_second_better": 14,
+            "clusters_tied": 17,
+            "mean_margin_difference": -1808.1875,
+            "margin_difference_standard_deviation": 1992.5049631621514,
+            "one_sided_95_percent_lower_bound_margin": -2387.551731572728,
+            "resolution_floor_win_share": 0.1628083316892266,
+            "clusters_needed_for_share_gain_of_one_tenth": 194
+          }
+        }
+      },
+      "clusters_per_arm": {
+        "parent_pipe18": 32,
+        "ported": 32,
+        "v15market": 32,
+        "farmerwheat": 32,
+        "v53": 32
+      }
+    },
+    "oss-two-coins-lb-2650": {
+      "program_order_by_mean_win_share": [
+        "parent_pipe18",
+        "ported",
+        "v15market",
+        "farmerwheat",
+        "v53"
+      ],
+      "per_program": {
+        "parent_pipe18": {
+          "clusters": 32,
+          "mean_cluster_win_share": 0.96875,
+          "mean_cluster_margin": 7619.59375,
+          "clusters_won": 31,
+          "clusters_lost": 1,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "ported": {
+          "clusters": 32,
+          "mean_cluster_win_share": 0.96875,
+          "mean_cluster_margin": 7681.0625,
+          "clusters_won": 31,
+          "clusters_lost": 1,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "v15market": {
+          "clusters": 32,
+          "mean_cluster_win_share": 0.96875,
+          "mean_cluster_margin": 7689.6875,
+          "clusters_won": 31,
+          "clusters_lost": 1,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "farmerwheat": {
+          "clusters": 32,
+          "mean_cluster_win_share": 0.96875,
+          "mean_cluster_margin": 7404.15625,
+          "clusters_won": 31,
+          "clusters_lost": 1,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        },
+        "v53": {
+          "clusters": 32,
+          "mean_cluster_win_share": 0.96875,
+          "mean_cluster_margin": 7353.5,
+          "clusters_won": 31,
+          "clusters_lost": 1,
+          "clusters_tied": 0,
+          "statuses_seen": [
+            "DONE"
+          ],
+          "unfinished_games": 0
+        }
+      },
+      "pairwise": {
+        "farmerwheat": {
+          "parent_pipe18": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -215.4375,
+            "margin_difference_standard_deviation": 143.02874457322747,
+            "one_sided_95_percent_lower_bound_margin": -257.02622385490577,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "ported": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -276.90625,
+            "margin_difference_standard_deviation": 390.80779529444294,
+            "one_sided_95_percent_lower_bound_margin": -390.54213156591743,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v15market": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -285.53125,
+            "margin_difference_standard_deviation": 1332.072747804544,
+            "one_sided_95_percent_lower_bound_margin": -672.8604251835632,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v53": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 50.65625,
+            "margin_difference_standard_deviation": 1487.5163671503997,
+            "one_sided_95_percent_lower_bound_margin": -381.871544379106,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          }
+        },
+        "parent_pipe18": {
+          "farmerwheat": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 215.4375,
+            "margin_difference_standard_deviation": 143.02874457322747,
+            "one_sided_95_percent_lower_bound_margin": 173.84877614509423,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "ported": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -61.46875,
+            "margin_difference_standard_deviation": 370.66026392101975,
+            "one_sided_95_percent_lower_bound_margin": -169.2462978362359,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v15market": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -70.09375,
+            "margin_difference_standard_deviation": 1319.2498445016934,
+            "one_sided_95_percent_lower_bound_margin": -453.6943866574672,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v53": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 266.09375,
+            "margin_difference_standard_deviation": 1430.8048797200286,
+            "one_sided_95_percent_lower_bound_margin": -149.9439437550659,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          }
+        },
+        "ported": {
+          "farmerwheat": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 276.90625,
+            "margin_difference_standard_deviation": 390.80779529444294,
+            "one_sided_95_percent_lower_bound_margin": 163.27036843408257,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "parent_pipe18": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 61.46875,
+            "margin_difference_standard_deviation": 370.66026392101975,
+            "one_sided_95_percent_lower_bound_margin": -46.30879783623588,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v15market": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -8.625,
+            "margin_difference_standard_deviation": 1288.23960278884,
+            "one_sided_95_percent_lower_bound_margin": -383.20873321531013,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v53": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 327.5625,
+            "margin_difference_standard_deviation": 1432.2686254060657,
+            "one_sided_95_percent_lower_bound_margin": -88.9008097059857,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          }
+        },
+        "v15market": {
+          "farmerwheat": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 285.53125,
+            "margin_difference_standard_deviation": 1332.072747804544,
+            "one_sided_95_percent_lower_bound_margin": -101.79792518356311,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "parent_pipe18": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 70.09375,
+            "margin_difference_standard_deviation": 1319.2498445016934,
+            "one_sided_95_percent_lower_bound_margin": -313.5068866574672,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "ported": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 8.625,
+            "margin_difference_standard_deviation": 1288.23960278884,
+            "one_sided_95_percent_lower_bound_margin": -365.95873321531013,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v53": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": 336.1875,
+            "margin_difference_standard_deviation": 1956.3884837101114,
+            "one_sided_95_percent_lower_bound_margin": -232.67507825105417,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          }
+        },
+        "v53": {
+          "farmerwheat": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -50.65625,
+            "margin_difference_standard_deviation": 1487.5163671503997,
+            "one_sided_95_percent_lower_bound_margin": -483.184044379106,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "parent_pipe18": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -266.09375,
+            "margin_difference_standard_deviation": 1430.8048797200286,
+            "one_sided_95_percent_lower_bound_margin": -682.1314437550659,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "ported": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -327.5625,
+            "margin_difference_standard_deviation": 1432.2686254060657,
+            "one_sided_95_percent_lower_bound_margin": -744.0258097059857,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          },
+          "v15market": {
+            "clusters": 32,
+            "resolvable": true,
+            "mean_win_share_difference": 0.0,
+            "win_share_difference_standard_deviation": 0.0,
+            "one_sided_95_percent_lower_bound_win_share": 0.0,
+            "clusters_first_better": 0,
+            "clusters_second_better": 0,
+            "clusters_tied": 32,
+            "mean_margin_difference": -336.1875,
+            "margin_difference_standard_deviation": 1956.3884837101114,
+            "one_sided_95_percent_lower_bound_margin": -905.0500782510542,
+            "resolution_floor_win_share": 0.0,
+            "clusters_needed_for_share_gain_of_one_tenth": 1
+          }
+        }
+      },
+      "clusters_per_arm": {
+        "parent_pipe18": 32,
+        "ported": 32,
+        "v15market": 32,
+        "farmerwheat": 32,
+        "v53": 32
+      }
+    }
+  },
+  "reactive_examiners": [
+    "oss-countering-big3",
+    "oss-two-coins-lb-2650"
+  ],
+  "alternative_pairs_vs_tracked_pair": {
+    "farmerwheat+parent_pipe18": {
+      "on_reactive_examiners": {},
+      "beats_tracked_pair_on_all": false
+    },
+    "farmerwheat+ported": {
+      "on_reactive_examiners": {},
+      "beats_tracked_pair_on_all": false
+    },
+    "farmerwheat+v15market": {
+      "on_reactive_examiners": {},
+      "beats_tracked_pair_on_all": false
+    },
+    "farmerwheat+v53": {
+      "on_reactive_examiners": {},
+      "beats_tracked_pair_on_all": false
+    },
+    "parent_pipe18+ported": {
+      "on_reactive_examiners": {},
+      "beats_tracked_pair_on_all": false
+    },
+    "parent_pipe18+v15market": {
+      "on_reactive_examiners": {},
+      "beats_tracked_pair_on_all": false
+    },
+    "parent_pipe18+v53": {
+      "on_reactive_examiners": {},
+      "beats_tracked_pair_on_all": false
+    },
+    "ported+v15market": {
+      "on_reactive_examiners": {},
+      "beats_tracked_pair_on_all": false
+    },
+    "ported+v53": {
+      "on_reactive_examiners": {},
+      "beats_tracked_pair_on_all": false
+    },
+    "v15market+v53": {
+      "on_reactive_examiners": {},
+      "beats_tracked_pair_on_all": false
+    }
+  },
+  "any_pair_beats_tracked_pair_on_every_reactive_examiner": false,
+  "tracked_pair_is_top_two_by_mean_win_share_per_examiner": {
+    "king-buy30-sell25": false,
+    "oss-countering-big3": false,
+    "oss-two-coins-lb-2650": false
+  }
+}

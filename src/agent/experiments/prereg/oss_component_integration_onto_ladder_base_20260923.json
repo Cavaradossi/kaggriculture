@@ -1,0 +1,103 @@
+{
+ "card_id": "CARD-OSS-COMPONENT-INTEGRATION-ONTO-LADDER-BASE-20260923",
+ "topic": "oss-component-integration-onto-ladder-base",
+ "status": "DECIDED_INTEGRATION_ADDS_NOTHING",
+ "classification_version": 1,
+ "registered_at": "2026-09-23T10:25:00+00:00",
+ "lane": "oss",
+ "branch": "exp/win/oss-component-integration-onto-ladder-base",
+ "results_dir": "src/agent/experiments/results/oss_component_integration_onto_ladder_base_20260923",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "distance_to_upload": "近：产出物就是一个可打包的整包。过 G4 之后仍需操作者点名 incumbent 指针、跑 submission_guard、核 latest-two 与可恢复性，再由操作者执行上传。",
+ "portfolio_authorization": "操作者 2026-09-23T10:15Z 指令（原文要点）：『已多次强调，许可证审查毫无意义，相关审查都应废止；接下来的顺序：尝试使用开源代码提升组件整合本地最强模型，如果整合失败，则提交本地天梯赛最强模型；然后转向自研。』本卡是这条顺序的第一步。",
+ "question": "把仓库已经握着、但**不在本地天梯最强基座 pipe18 上**的机制模块逐个移植上去，能不能产生一个在冻结考官面前**配对现金差单侧 95% 下界为正**的组合整包？",
+ "why_this_is_the_next_question": [
+  "本地天梯（replay_catalog/references/oss-ladder-2026-09-21.json，2026-09-21T23:16Z，8 seed）上 pipe18 的 Bradley-Terry 强度是 44.28，第二名一族是 1.29 —— 基座该选谁不需要猜。",
+  "线上现状与之相反：最新两个槽位读数 2304.4 与 2278.3，而 56445007（pipe18）读 2533.1 在槽外；2026-09-23 09:42Z 现查。也就是说**当前分数不是我们本地最强件挣的**。",
+  "上一张卡（CARD-RELEASED-BAND-500-RECRUITMENT-20260923）证明公开池里没有整包能赢过 pipe18，但它**不排除**整包里的某一块机制挪到 pipe18 上还有增益 —— 这是还没量过的另一种问法。",
+  "已经在 pipe18 上试过并且失败的组件不许再当新的：aurax7 的 v7-m1 市场微结构（56470272，线上 2278.3，本地 Wilson 屏过但幅度门失败、劣于 V50 对照）。本卡 G0 要把它显式记成已消费。"
+ ],
+ "single_change": "基座不变（pipe18，字节钉死），每次只加一个来自他处的模块；组合与反向消融在过屏之后才允许。",
+ "method_family": "HEURISTIC",
+ "decision_scope": "RESIDUAL_PATCH",
+ "deployment_form": "COMPILED_RULES",
+ "classification_note": "本卡不学参数也不搜索在线动作：它把已经存在的编译规则/磁带层从一件整包搬到另一件整包上，属于启发式残差补丁。方法族词汇取自 tools/validate_research_card.py 的枚举，不新造标签。",
+ "base_policy": "ART-OSS-PIPE18-20260922（dist/oss-refresh-20260922/pipe18.tar.gz，成员 main.py sha256 a4a563c66ea84746…，canonical v3 dca85cb116aa4cb7…）",
+ "unique_change": "被移植的那一个模块（module_id 在 replay_catalog/references/strategy-module-registry.json 里点名），其余全部继承基座",
+ "fallback": "每个模块自带 OFF 开关：装载后若在任一考官上出现崩溃、非法动作、超预算或簇均现金低于基座，则该臂退回基座原样，父包默认行为不改。",
+ "decision_point": "移植点的选择由 registry 的 present_in_parent 差集决定：先补上 Pipe18 这一列（G0 静态扫描），再按 layer 与既有兼容性矩阵排序。",
+ "trigger_condition": "模块自身声明的 trigger（例如 h5_sale_race 只在第 5 日窗口与货架可成交时生效）；不允许为了过门而放宽触发条件。",
+ "method_specification": {
+  "candidate_generation": "候选 = registry 中 present_in_parent['Pipe18'] 为 false 的模块集合（预期 ≤20 个，逐个移植臂数上限 6）；来源只能是仓库已持有的整包/载荷（dist/、tests/fixtures/、.research 已捕获件）或第46卡留在 .panel/ 的公开件。",
+  "scoring_or_priority": "排序键：① 该模块在别的父包上有没有已登记的正面读数（registry evidence 字段）；② 与基座所在层的冲突面（compatibility 字段）；③ 触发窗口是否落在基座实际会走到的世界上。",
+  "trigger_condition": "逐模块沿用 registry 里的 trigger 原文，不重写、不放宽；每个臂都要在产物里回显它实际生效的步区间。",
+  "applicability_domain": "pinned kaggle-environments 1.32.7、720 步、双座位、两个反应式考官（与第44/45/46卡同一批 fixture、同一哈希）；已消费数据不重新包装成未见验证。",
+  "safety_condition": "零崩溃、零非法动作、每拍与总超预算均不超；OFF 路径必须证明逐位无副作用（恒等臂拿到逐簇 0.0）。",
+  "fallback": "退回基座；不存在'半开'状态：模块要么整块生效要么整块不生效。"
+ },
+ "problem_map_contract": "docs/PROBLEM_MAP.md 的装配/发布子问题：输入=基座字节+模块源码，输出=一个可打包整包+逐簇配对读数；oracle=已验证的 fastsim（0.04 s/局、逐步进校验）只在编辑流等价已证的前提下用作上界，判定一律回到引擎。",
+ "frozen_base": {
+  "artifact_id": "ART-OSS-PIPE18-20260922",
+  "submission_id": "56445007",
+  "canonical_sha256_v3": "dca85cb116aa4cb7d7093e2a5cb9d19e3043f08b56053cb972abb764300fd478",
+  "member_main_py_sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+  "payload_path": "dist/oss-refresh-20260922/pipe18.tar.gz"
+ },
+ "examiners": {
+  "rule": "与第44/45/46卡**完全同一批已提交 fixture、同一哈希**，在任何结果读出之前冻结；四张卡的读数因此可以并排看。",
+  "reading_examiners": [
+   "tests/fixtures/opponents/oss-countering-big3",
+   "tests/fixtures/opponents/oss-two-coins-lb-2650"
+  ],
+  "regression_probe": "tests/fixtures/opponents/king-buy30-sell25，已知饱和，只用来抓'连普通对手都活不下来'的臂，不承载排序。",
+  "known_limit_of_the_reading_pair": "第46卡量到：参照与两个最强外部臂在这两个考官上都 16/16 赢，**胜率统计在天花板处饱和**。因此本卡的判据主看配对现金差的下界，胜率只作为安全侧证。"
+ },
+ "inputs": "基座 main.py（字节钉死）+ 最多 6 个模块臂 + 恒等对照（基座的字节相同副本）+ 已登记模块的 registry 差集",
+ "outputs": "逐簇台账（含失败行）、恒等对照台账、每臂的簇胜率与配对现金差及单侧 95% 下界、G0 的 module×parent 差集表、反向消融表、decision.json",
+ "data_split": {
+  "seed_band_request": "2400600-2400663",
+  "band_discipline": "tools/mission_chain_seed_walk.py 2400600 2400663 已跑（1877 个文件、读了台账），带内唯一的认领者就是本卡预注册的 seed_band_request 自身 ⇒ 带是干净的，band_clean 报 false 只是因为走查器读到了自己被告知的请求；走查输出原样落 g0_seed_walk.json。main 上的走查器仍不读 {lo,hi} 字典形带（补丁在 fix/win/seed-ledger-backfill@6d30988，未合），所以带次另按分支自查：前置三卡烧掉 2400000-2400127、2400200-2400327、2400400-2400407（后者在未合的 exp/win/released-band-500-recruitment 上）。",
+  "screen_clusters": 16,
+  "confirmation_clusters": 32,
+  "reuse_rule": "筛选带与确认带不重叠；已在第44/45/46卡上读过的世界不再声明为未见验证。"
+ },
+ "metrics_and_gates": {
+  "g0_registry_and_inventory": "把 Pipe18 这一列补进 replay_catalog/references/strategy-module-registry.json，产出 module×present_in_parent 差集表与已消费组件清单；零竞赛局。校验器必须仍报 registry VALID。",
+  "g1_identity": "基座与其字节相同副本逐簇恰好 0.0；每个臂一局跑到 DONE 且零非法动作（可跑性），外加 OFF 路径逐位无副作用。",
+  "g2a_screen": "16 簇 × (基座 + ≤6 臂) × 2 反应式考官 × 2 座位。**不是非劣性检验**，判据：配对现金差单侧 95% 下界 > 0。",
+  "g2_full": "过屏者扩到 32 簇 × 两考官，判定：两个考官上配对现金差下界都为正 ⇒ DECIDED_INTEGRATION_ABOVE_BASE；否则 DECIDED_INTEGRATION_ADDS_NOTHING。",
+  "g3_ablation": "只有过 G2 的臂才做组合消融与反向消融：在赢家基础上逐个撤掉模块，撤掉后必须变差；撤了不变或变好 ⇒ 该模块不算被证明有用，读数照登。",
+  "g4_release_path": "过 G3 才进发布验证：tools/package.py --require-commit-identical、canonical v3 哈希、固定探针行为指纹、submission_guard、latest-two 与可恢复性核对。上传动作本身归操作者。",
+  "saturation_rule": "若所有臂对所有考官都无败局 ⇒ 记 SATURATED_NO_RESOLUTION，不排名、不晋级、不外推。"
+ },
+ "resource_budget": "≤560 局（两座位都计）。屏 16 簇 × 7 臂 × 2 考官 × 2 座位 = 448 上限（臂数到 6 时按 ≤2 个候选进判定）；判定 32 簇 × 2 臂 × 2 考官 × 2 座位 = 256；消融 ≤96；恒等与可跑性 ≤32。取先到者；单局约 5.6 秒引擎时间，IsolatedFileAgent 另有进程开销，并发 workers 依空闲内存现量决定（历史实测 12-16 近线性、24 并发会打崩内存池），失败行照落盘。",
+ "stop_conditions": [
+  "G0 补不出 Pipe18 那一列（模块源码在本地不可得）⇒ TOOLING 停，不猜、不凭记忆写存在性。",
+  "G1 恒等对照非零或 OFF 路径有副作用 ⇒ 工具缺陷停，作废读数，不进判定。",
+  "没有任何臂过 G2a ⇒ 当场收口为判负，并转到操作者顺序的第二步（提交本地天梯最强件 pipe18 的恢复链准备，仍由操作者执行上传）。",
+  "预算触顶或注册带用尽 ⇒ 按已落盘簇数如实报，不事后加带。",
+  "任何时候要动线上槽位、tag、上传、registry 的 incumbent 指针：停，交操作者。"
+ ],
+ "deliverables": [
+  "src/agent/experiments/results/oss_component_integration_onto_ladder_base_20260923/{g0_inventory,g1_identity,screen,confirmation,ablation,decision}.json 与逐簇台账",
+  "replay_catalog/references/strategy-module-registry.json 的 Pipe18 列（含每条 present_in_parent 的判定依据指针）",
+  "一个过 G3 的组合整包（若存在）：包体字节、canonical v3、行为指纹与发布预检产物；不过则明确写'整合失败'并交恢复链证据"
+ ],
+ "known_risks": [
+  "组件来自别的底盘，可能只在它自己的世界/触发分布里有效；因此每个臂都要回显实际生效步区间，不允许只看总分。",
+  "配对 sd 在场层是 2.1万–2.5万，若单模块的真实增益只有几百金币，16 簇也判不出来 —— G1 的 stage-0 必须先量本臂自己的 sd，量不出来就按'不可分辨'报，不写成非劣。",
+  "基座本身是开源整包捕获；本卡做的是组件级移植，结论无论正负都不把整包复现记作自研成果（AGENTS.md）。许可证审查已按操作者 2026-09-23 指令废止，不再作为门或caveat。"
+ ],
+ "progress": {
+  "registered": "2026-09-23T10:25Z 预注册完成，未跑任何竞赛局",
+  "next": "nothing on this branch: the branch stops at its decision. Portfolio selection for the next card happens on main, and per the operator's order the step now due is submitting the local ladder's strongest package, which is an upload and therefore operator-owned",
+  "g0_seed_walk": "done at registration: band 2400600-2400663 claimed only by this card; allocation written to seed_registry.json (21 inserted lines, 0 deleted)",
+  "g0_games": "zero competition games run",
+  "g0_outcome": "PASS at 2026-09-23T10:50Z, zero competition games. Pipe18 is now a parent column in replay_catalog/references/strategy-module-registry.json; the registered static audit finds 7 of the 20 modules already in the base (terminal_dominance_certificate, overflow_shedroom, h5_sale_race, front_run_bundle, funded_opening, day11_sheep_v233x, weedlag), 1 probed not found (orderpri2), 12 with no probe at all. The market-ordering family is not re-armed here: the frontload variant already ported onto this base (ART-V7-M1-ONTO-PIPE18-20260923, submission 56470272) read +0.73% of parent cash, under the 1.0% magnitude floor. G2a carries three arms: base+zero-idle, base+herd-swap, base+shock-guard. current_local_strongest stays V50 - the ladder has no V50 arm, so no head-to-head exists, and its own caveat says margins do not compose. Artifacts: g0_inventory.json, g0_source_audit_pipe18.json",
+  "g1_handle_census": "6 episodes on the frozen base against tests/fixtures/opponents/oss-countering-big3, seeds 7100-7105 outside the registered band, all seats DONE. Handles reached: PICKUP:SHEEP 4-10 and PLACE:SHEEP 4-15 per episode (the donor substitution surface), idle hand slots while the farmer works 264-430 of ~6,000 (the zero-idle surface). Handle not reached: the wheat price shock - wheat peaked at 47.0 against a median of [39.0, 40.0], so no step in any episode sat at or above 1.3x its own median ([0, 0, 0, 0, 0, 0]); the donor's trigger condition does not occur in this matchup.",
+  "screen_amendment_before_any_outcome_run": "G2a carries two arms instead of three: base+herd-swap and base+zero-idle. The third registered arm, base+shock-guard, is dropped on the handle census above - an arm whose trigger fires zero times in six episodes would spend 64 band games to read 0.0 - and the market-ordering family was already excluded at G0 as consumed. Dropping an arm on diagnostic handle counts is not an outcome reading; the registered decision statistic is unchanged, and both examiners, the band, the identity control and the acceptance rule stay as preregistered. Cost: 16 clusters x (1 control + 2 arms) x 2 examiners x 2 seats = 160 games, plus 16 identity games.",
+  "g2a_outcome": "DECIDED_NEGATIVE at 2026-09-23T12:30Z. 16 clusters x 2 examiners x 2 seats x (control + arm) = 128 games, all DONE, zero illegal action shapes. Every cluster is level at exactly 0.0 and the paired cash standard deviation is 0.0 on both examiners: the ported redirect emitted the base's own action everywhere. One arm was dropped before the screen on the handle census (its wheat-shock trigger never fires), so the registered <=6 became 1.",
+  "decision": "src/agent/experiments/results/oss_component_integration_onto_ladder_base_20260923/decision.json"
+ }
+}

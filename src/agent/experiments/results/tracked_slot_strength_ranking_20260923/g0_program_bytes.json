@@ -1,0 +1,138 @@
+{
+  "kind": "ranking_program_bytes_gate",
+  "card_id": "CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923",
+  "prereg": "src/agent/experiments/prereg/tracked_slot_strength_ranking_20260923.json",
+  "engine": "kaggle-environments==1.32.7",
+  "engine_games_run": 0,
+  "programs": {
+    "parent_pipe18": {
+      "form": "tar.gz",
+      "archive_sha256": "c4058314674046d76bd519e3e70bc89270cbe5fc57d9fdd4c03950e445ce6210",
+      "archive_bytes": 626315,
+      "member_names": [
+        "main.py"
+      ],
+      "member_main_py_sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+      "submission_id": "56445007",
+      "path": "dist/oss-refresh-20260922/pipe18.tar.gz",
+      "source": {
+        "reachable": "tracked on the current branch",
+        "git_path": "dist/oss-refresh-20260922/pipe18.tar.gz"
+      },
+      "declared_artifact_id": "ART-OSS-PIPE18-20260922",
+      "declared_package_sha256_prefix": "c4058314674046d7",
+      "hash_matches_prereg": true,
+      "in_tracked_pair": false
+    },
+    "ported": {
+      "form": "tar.gz",
+      "archive_sha256": "2491348465b26d978f946accb0f3e8c35fe6913bc516dfcdfcafab90d6bae4fb",
+      "archive_bytes": 631533,
+      "member_names": [
+        "main.py"
+      ],
+      "member_main_py_sha256": "60b1a32efd706084e902a39f2c1d3d1cd81c08068264f454d2e3db50330e3114",
+      "submission_id": "56470272",
+      "path": ".panel/arms/sub-v7m1-onto-pipe18-isolated.tar.gz",
+      "source": {
+        "reachable": "on disk only, never committed",
+        "git_path": ".panel/arms/sub-v7m1-onto-pipe18-isolated.tar.gz",
+        "file_sha256": "2491348465b26d978f946accb0f3e8c35fe6913bc516dfcdfcafab90d6bae4fb"
+      },
+      "declared_artifact_id": "ART-V7-M1-ONTO-PIPE18-20260923",
+      "declared_package_sha256_prefix": "2491348465b26d97",
+      "hash_matches_prereg": true,
+      "in_tracked_pair": true,
+      "provenance_note": "extracted with git show exp/win/slot-strength-panel:dist/sub-v7m1-onto-pipe18-isolated.tar.gz"
+    },
+    "v15market": {
+      "form": "tar.gz",
+      "archive_sha256": "61cf92fc00921f7610dce665beca64957e0f46eb8cc98cdcbbcd286edaa7a950",
+      "archive_bytes": 637808,
+      "member_names": [
+        "LICENSE.txt",
+        "NOTICE.txt",
+        "main.py"
+      ],
+      "member_main_py_sha256": "d6565929be5283a5decf00c986359542ee1c106d7819815f8c69ccab35e363dd",
+      "submission_id": "56480046",
+      "path": "D:/project/kaggriculture/dist/oss-v15-market-stack-20260923.tar.gz",
+      "source": {
+        "reachable": "outside this worktree, so not verifiable from Git here",
+        "git_path": "D:\\project\\kaggriculture\\dist\\oss-v15-market-stack-20260923.tar.gz",
+        "file_sha256": "61cf92fc00921f7610dce665beca64957e0f46eb8cc98cdcbbcd286edaa7a950"
+      },
+      "declared_artifact_id": "ART-OSS-V15-MARKET-STACK-20260923",
+      "declared_package_sha256_prefix": "61cf92fc00921f76",
+      "hash_matches_prereg": true,
+      "in_tracked_pair": true,
+      "provenance_note": "untracked archive left in the main worktree by the upload that made 56480046"
+    },
+    "farmerwheat": {
+      "form": "tar.gz",
+      "archive_sha256": "9db6046a9845c84b76ff346fed9ca8e8b279d8e358d04c5b354d4f64f7a03bb2",
+      "archive_bytes": 625718,
+      "member_names": [
+        "main.py"
+      ],
+      "member_main_py_sha256": "3abd40ee238911772bfc496d61283e119707f81a19797fe2f0b47aa3039ceb5e",
+      "submission_id": "56445003",
+      "path": "dist/oss-refresh-20260922/farmer-wheat.tar.gz",
+      "source": {
+        "reachable": "tracked on the current branch",
+        "git_path": "dist/oss-refresh-20260922/farmer-wheat.tar.gz"
+      },
+      "declared_artifact_id": "ART-OSS-FARMER-WHEAT-20260922",
+      "declared_package_sha256_prefix": "9db6046a9845c84b",
+      "hash_matches_prereg": true,
+      "in_tracked_pair": false
+    },
+    "v53": {
+      "form": "tar.gz",
+      "archive_sha256": "a4ccafb698b3ce5dff747881d0b54b0cb9b13fd519d2825f53ff1bd8c473c399",
+      "archive_bytes": 632870,
+      "member_names": [
+        "main.py"
+      ],
+      "member_main_py_sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+      "submission_id": "56401279",
+      "path": "D:/project/kaggriculture/dist/oss-v53-opening-signature-20260921.tar.gz",
+      "source": {
+        "reachable": "outside this worktree, so not verifiable from Git here",
+        "git_path": "D:\\project\\kaggriculture\\dist\\oss-v53-opening-signature-20260921.tar.gz",
+        "file_sha256": "a4ccafb698b3ce5dff747881d0b54b0cb9b13fd519d2825f53ff1bd8c473c399"
+      },
+      "declared_artifact_id": "ART-OSS-V53-OPENING-SIGNATURE-20260921",
+      "declared_package_sha256_prefix": "a4ccafb698b3ce5d",
+      "hash_matches_prereg": true,
+      "in_tracked_pair": false,
+      "provenance_note": "untracked archive in the main worktree; registry row exists on main"
+    }
+  },
+  "examiners": {
+    "king": {
+      "path": "tests/fixtures/opponents/king-buy30-sell25",
+      "form": "directory",
+      "member_main_py_sha256": "708a5f03b54bc6ecc5414f502b2ff0b56cdc83ac3c900448a7286d82fbb47f48",
+      "member_main_py_bytes": 515664
+    },
+    "counteringbig3": {
+      "path": "tests/fixtures/opponents/oss-countering-big3",
+      "form": "directory",
+      "member_main_py_sha256": "bd5edbf3974b6c703239c85f3dcd4067cfe19ddb6610886edb5a11446161da0e",
+      "member_main_py_bytes": 862186
+    },
+    "twocoins": {
+      "path": "tests/fixtures/opponents/oss-two-coins-lb-2650",
+      "form": "directory",
+      "member_main_py_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977",
+      "member_main_py_bytes": 1112
+    }
+  },
+  "registry_rows_for_these_submissions": {},
+  "distinct_main_py_hashes": 8,
+  "cells_expected": 15,
+  "g0_pass": true,
+  "failures": [],
+  "programs_failing_declared_hash": []
+}

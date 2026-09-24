@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "kind": "strategy_module_source_audit",
+  "captured_at": "2026-09-23T10:43:50.881809+00:00",
+  "source": "python tools/strategy_module_assembly.py audit-source --parent Pipe18 --source .panel/pipe18/main.py",
+  "parent_id": "Pipe18",
+  "source_path": ".panel/pipe18/main.py",
+  "boundary": "Static source audit can mark a module as already present in a parent. It cannot prove independent causal value or promotion readiness.",
+  "modules": [
+    {
+      "module_id": "terminal_dominance_certificate",
+      "display_name": "terminal rescue / dominance certificate",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [
+        {
+          "pattern": "def\\s+plan_terminal\\s*\\(",
+          "matched": true
+        },
+        {
+          "pattern": "def\\s+dominates\\s*\\(",
+          "matched": true
+        },
+        {
+          "pattern": "No claim to simulate shared prices",
+          "matched": true
+        }
+      ],
+      "present_by_static_audit": true,
+      "recommended_status": "PRESENT_IN_PARENT"
+    },
+    {
+      "module_id": "overflow_shedroom",
+      "display_name": "OVERFLOW / SHEDROOM safety layer",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [
+        {
+          "pattern": "_PRE_ROOM_AGENT",
+          "matched": true
+        },
+        {
+          "pattern": "_ROOM_STATS",
+          "matched": true
+        },
+        {
+          "pattern": "needed\\s*=\\s*sum\\(view\\.shed\\.values\\(\\)\\)\\s*\\+\\s*carried\\s*-\\s*99",
+          "matched": true
+        }
+      ],
+      "present_by_static_audit": true,
+      "recommended_status": "PRESENT_IN_PARENT"
+    },
+    {
+      "module_id": "h5_sale_race",
+      "display_name": "h5 sale race",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [
+        {
+          "pattern": "EXP283 adaptive arm",
+          "matched": true
+        },
+        {
+          "pattern": "_RACE_PARENT",
+          "matched": true
+        },
+        {
+          "pattern": "race_lost_races",
+          "matched": true
+        }
+      ],
+      "present_by_static_audit": true,
+      "recommended_status": "PRESENT_IN_PARENT"
+    },
+    {
+      "module_id": "orderpri2",
+      "display_name": "ORDERPRI2 sale order priority",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [
+        {
+          "pattern": "def\\s+_adv_frontload\\s*\\(",
+          "matched": false
+        },
+        {
+          "pattern": "sales first, then product purchases",
+          "matched": false
+        },
+        {
+          "pattern": "_ADV_FRONT",
+          "matched": false
+        }
+      ],
+      "present_by_static_audit": false,
+      "recommended_status": "NOT_TESTED"
+    },
+    {
+      "module_id": "front_run_bundle",
+      "display_name": "RACE / RACEPX / RACEGATE and wool front-run",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [
+        {
+          "pattern": "def\\s+_front_run\\s*\\(",
+          "matched": true
+        },
+        {
+          "pattern": "FRONT_RUN_ITEMS",
+          "matched": true
+        },
+        {
+          "pattern": "_RACE_HORIZON",
+          "matched": true
+        }
+      ],
+      "present_by_static_audit": true,
+      "recommended_status": "PRESENT_IN_PARENT"
+    },
+    {
+      "module_id": "anti_wheat_shock",
+      "display_name": "anti 22-wheat shock",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [],
+      "present_by_static_audit": false,
+      "recommended_status": "NOT_TESTED"
+    },
+    {
+      "module_id": "funded_opening",
+      "display_name": "funded atomic opening",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [
+        {
+          "pattern": "_R42_OPENING",
+          "matched": true
+        },
+        {
+          "pattern": "\\['BUY_PRODUCT',\\s*'WHEAT'",
+          "matched": true
+        },
+        {
+          "pattern": "\\['SELL',\\s*'WHEAT'",
+          "matched": true
+        }
+      ],
+      "present_by_static_audit": true,
+      "recommended_status": "PRESENT_IN_PARENT"
+    },
+    {
+      "module_id": "zero_idle_wheat_microcycle",
+      "display_name": "zero-idle opening wheat micro-cycle",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [],
+      "present_by_static_audit": false,
+      "recommended_status": "NOT_TESTED"
+    },
+    {
+      "module_id": "day11_sheep_v233x",
+      "display_name": "day-11 sheep / v233x yarn commitment",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [
+        {
+          "pattern": "YARN_STORE",
+          "matched": true
+        },
+        {
+          "pattern": "BUY_ANIMAL','SHEEP'",
+          "matched": true
+        },
+        {
+          "pattern": "_R46_SHEEP_AGENT",
+          "matched": true
+        }
+      ],
+      "present_by_static_audit": true,
+      "recommended_status": "PRESENT_IN_PARENT"
+    },
+    {
+      "module_id": "weedlag",
+      "display_name": "weed-blocked replay lag recovery",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [
+        {
+          "pattern": "weed",
+          "matched": true
+        },
+        {
+          "pattern": "DIG",
+          "matched": true
+        },
+        {
+          "pattern": "blocked",
+          "matched": true
+        }
+      ],
+      "present_by_static_audit": true,
+      "recommended_status": "PRESENT_IN_PARENT"
+    },
+    {
+      "module_id": "carrot2_herd2_cowswap",
+      "display_name": "CARROT2 / HERD2 / COWSWAP production commitment bundle",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [],
+      "present_by_static_audit": false,
+      "recommended_status": "NOT_TESTED"
+    },
+    {
+      "module_id": "macro_mix",
+      "display_name": "macro_mix",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [],
+      "present_by_static_audit": false,
+      "recommended_status": "NOT_TESTED"
+    },
+    {
+      "module_id": "market_priority",
+      "display_name": "market_priority",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [],
+      "present_by_static_audit": false,
+      "recommended_status": "NOT_TESTED"
+    },
+    {
+      "module_id": "third_land_option",
+      "display_name": "third_land_option",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [],
+      "present_by_static_audit": false,
+      "recommended_status": "NOT_TESTED"
+    },
+    {
+      "module_id": "yarn_selector",
+      "display_name": "yarn selector",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [],
+      "present_by_static_audit": false,
+      "recommended_status": "NOT_TESTED"
+    },
+    {
+      "module_id": "jitter_residual",
+      "display_name": "jitter residual",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [],
+      "present_by_static_audit": false,
+      "recommended_status": "NOT_TESTED"
+    },
+    {
+      "module_id": "method_suite_validator_selector",
+      "display_name": "method-suite validator / selector form",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [],
+      "present_by_static_audit": false,
+      "recommended_status": "NOT_TESTED"
+    },
+    {
+      "module_id": "lightgbm_xgboost_selector",
+      "display_name": "LightGBM/XGBoost branch selector",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [],
+      "present_by_static_audit": false,
+      "recommended_status": "NOT_TESTED"
+    },
+    {
+      "module_id": "game_theory_order_selector",
+      "display_name": "game-theory order selector",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [],
+      "present_by_static_audit": false,
+      "recommended_status": "NOT_TESTED"
+    },
+    {
+      "module_id": "local_rl_parameter_ranker",
+      "display_name": "local RL / learner parameter ranker",
+      "current_status": "NOT_TESTED",
+      "source_patterns": [],
+      "present_by_static_audit": false,
+      "recommended_status": "NOT_TESTED"
+    }
+  ]
+}

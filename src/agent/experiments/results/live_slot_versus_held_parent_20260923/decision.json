@@ -1,0 +1,48 @@
+{
+ "kind": "research_card_decision",
+ "card_id": "CARD-LIVE-SLOT-VERSUS-HELD-PARENT-20260923",
+ "topic": "live-slot-versus-held-parent",
+ "class": "DIAGNOSTIC",
+ "decided_at": "2026-09-23T18:12:46.700291+00:00",
+ "question": "在槽的 oss-v15-market-stack 与出槽可恢复的 pipe18 同池配对，谁强？",
+ "verdict": "DECIDED_IN_SLOT_PACKAGE_NOT_WEAKER_THAN_HELD_PARENT",
+ "reading": {
+  "clusters": 8,
+  "games": 16,
+  "mean_paired_margin_for_candidate": 513.8,
+  "paired_standard_deviation": 1386.1,
+  "one_sided_95_lower_bound": -414.9,
+  "resolution_floor_at_this_many_clusters": 928.7,
+  "clusters_ahead": 6,
+  "clusters_behind": 2,
+  "clusters_tied": 0,
+  "cluster_win_rate_for_candidate": 0.75,
+  "cluster_win_rate_difference": 0.5
+ },
+ "identity": {
+  "candidate_main_sha256": "d6565929be5283a5decf00c986359542ee1c106d7819815f8c69ccab35e363dd",
+  "candidate_members": [
+   "LICENSE.txt",
+   "NOTICE.txt",
+   "main.py"
+  ],
+  "reference_main_sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+  "reference_members": [
+   "main.py"
+  ],
+  "reference_matches_registered_pipe18_member_hash": true
+ },
+ "what_this_changes": [
+  "索引第 27 行那句「在槽两包都比出槽的 pipe18 低约 220-250 分」不能读成「换回 pipe18 能赚 220 分」：那是不同时刻、不同对手池的公开读数相减。",
+  "同池配对之下，在槽的 v15 对 pipe18 是 6/8 簇领先、每簇 +514 金币，所以操作者顺序里「整合失败则提交本地天梯赛最强模型」这一格**已经在槽内满足**，不需要为它再花一个额度。"
+ ],
+ "what_this_does_not_say": [
+  "不是晋级证据：16 局是自家两包互打，与活榜池无关，且 Kaggle 会排除 self-play。",
+  "8 簇的可分辨下限是 929 金币/簇，本卡 +514 在其下 ⇒ 符号倾向明确但**未达单侧 95% 显著**，不得写成已证更强。",
+  "不改动任何阈值、不授权上传、不点名 incumbent。"
+ ],
+ "evidence": "src\\agent\\experiments\\results\\live_slot_versus_held_parent_20260923\\paired.json",
+ "instrument": "tools/live_slot_versus_held_parent.py",
+ "prereg": "src\\agent\\experiments\\prereg\\live_slot_versus_held_parent_20260923.json",
+ "caveat": "tools/validate_research_card.py 不在本支的 origin/main 基线上（在未合的看板支上），所以本卡预注册未经该校验器；字段是按第45卡的既有写法人工对齐的。"
+}

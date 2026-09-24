@@ -1,0 +1,122 @@
+{
+  "card_id": "CARD-TOP-TIER-PUBLIC-RECRUITMENT-20260923",
+  "topic": "top-tier-public-recruitment",
+  "status": "DECIDED_RELEASED_POOL_OFFERS_NOTHING_ABOVE_OUR_REFERENCE",
+  "classification_version": 1,
+  "registered_at": "2026-09-23T05:31:00+00:00",
+  "lane": "oss",
+  "branch": "exp/win/top-tier-public-recruitment",
+  "results_dir": "src/agent/experiments/results/top_tier_public_recruitment_20260923",
+  "class": "DIAGNOSTIC",
+  "submission_capable": false,
+  "distance_to_upload": "None directly. This card can only widen the set of packages this repository is able to field. If it finds a released agent that beats everything we hold, the follow-up that fields it is a separate PRODUCTION_CANDIDATE card, and reproducing somebody else's package is never reported as a self-research result.",
+  "question": "Among the agents other teams have published on this competition's Code page, is there any we can recover and run that beats the strongest package we already hold, measured on the panel frozen by the previous two cards?",
+  "why_this_is_the_next_question": [
+    "The card closed at 05:17Z bounded every recoverable package we hold inside 0.031 of cluster win share, so no local ordering of that set can move us. The only remaining lever of the size the objective needs is a package that is not in the set.",
+    "Our strongest recovered agent reads 2533.1 publicScore at 2026-09-23T04:38:43Z. The distance to the top of the board quoted in the planning notes came from a leaderboard snapshot taken 2026-09-21 and is outside its validity window, so this card does not repeat it as a fact: taking a fresh dated snapshot is the first act of gate G0, and until that snapshot exists no gap-versus-leader number from this card may be quoted.",
+    "The Code page has moved since our last capture on 2026-09-22: in the 24 hours to 05:28Z there were new submissions of a demand-preserving sale-timing agent, a fourth version of a master engine, harvest-ledger and soil-remediation agents, and kernels whose titles name a 2944 and a 2945 score tier. Our own captures already hold references to the 2944 and 2945 names, but not a recovered and runnable agent from that tier.",
+    "This is the question the panel is now built to answer cheaply. At 32 clusters it resolves a 0.051 win-share difference, which is far below what a 400 point tier gap should look like if it is real, so a negative answer here is informative rather than merely inconclusive."
+  ],
+  "single_change": "Nothing in any of our programs changes. The card adds candidate programs from outside and measures them; the only in-repository code it touches is the transplanted measurement tooling, which is already audited with its own tests.",
+  "method_family": "OR",
+  "decision_scope": "PARAMETER_SELECTOR",
+  "deployment_form": "HYBRID_FALLBACK",
+  "base_policy": "No base policy is modified. The reference arm is the strongest package we can already recover, pipe18 56445007, and candidates are complete published agents compared against it.",
+  "unique_change": "The candidate set. Every other element of the protocol is inherited unchanged from CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923 so the numbers stay comparable across cards: same three examiners, same 32 clusters, same statistic.",
+  "fallback": "If no candidate passes the byte and runnability gate the card reports an empty recruitment and nothing is measured. Each candidate agent keeps whatever fallback its author shipped; this card does not repair or wrap a candidate, because a repaired candidate would no longer be the thing the public score was earned by.",
+  "decision_point": "Whether to admit an externally published agent into the set of packages this repository may field.",
+  "trigger_condition": "Runs when the recovered package set is bounded and no internal ordering can move it, which is the state recorded at 05:17Z.",
+  "method_specification": {
+    "decision_variables": "One binary per published candidate: admit it into the set of packages this repository can field, or not. No other variable is chosen.",
+    "objective": "Maximise cluster win share against the reading examiners, reported as the paired difference against the reference package with a one-sided lower bound.",
+    "hard_constraints": [
+      "A candidate enters the measurement only if its bytes are pinned, its license state is recorded, and one episode completes in the pinned environment.",
+      "The reference arm, the examiners, the statistic and the cluster count are inherited unchanged from the previous card, so the two panels can be read side by side.",
+      "Win share is computed per seed cluster with both seats averaged; the sample size is the number of clusters and never the number of games.",
+      "A leaderboard position or a score written in a kernel title selects what to measure and is never the measurement."
+    ],
+    "feasibility": "Each candidate is a whole published agent, so there is no partial assignment to repair. The identity control and the runnability episode are both checked before any comparison is read, and a candidate that fails either is refused rather than fixed.",
+    "solver_or_heuristic": "No optimisation is performed. The procedure is a full paired comparison of at most five admitted candidates against one frozen reference on two reading examiners, with a cheap screen deciding which candidates are worth the expensive cluster count.",
+    "optimality_gap": "The comparison is complete inside the admitted set, but the set itself is whatever other teams chose to publish. A stronger unpublished agent or a team that never released code stays invisible, so an empty result bounds only the released pool.",
+    "budget": "At most 700 engine games, two reading examiners, screen at 8 clusters and full comparison at 32 clusters, two processes started one after the other if free memory is the binding constraint. Detailed arithmetic and the measured seconds per game sit in resource_budget.",
+    "fallback_rule": "Report, do not promote. Nothing in this card can authorise an upload, and a candidate with no stated licence is marked cannot-be-fielded even when it wins."
+  },
+  "candidate_selection_rule": {
+    "step_one": "Take a fresh dated public leaderboard snapshot with the Kaggle CLI through tools/kaggle_cli.py, recording captured_at, the exact command and kind. Never reuse the 2026-09-21 snapshot, which is outside its validity window.",
+    "step_two": "Take the current Code page listing for the competition, at least by dateRun and by voteCount, and keep kernels whose author matches a team inside the top fifty of that fresh snapshot.",
+    "step_three": "Drop anything already held in recoverable form, judged by comparing the pulled source bytes and the action payload bytes against our fixtures, the archives in dist, and the hashes in replay_catalog/references/oss-captures-*.json.",
+    "step_four": "Keep only kernels that actually define an agent callable which completes an episode in the pinned environment. An analysis notebook, a leaderboard post or a kernel that crashes on the first step is not a candidate, and being unable to run it is recorded as a finding rather than worked around.",
+    "cap": "At most five candidates, chosen in descending order of the leaderboard position of the team that published them, so the budget cannot be spent on the tail of the list."
+  },
+  "provenance_requirements": [
+    "Every admitted candidate is recorded with owner, slug and version id, the pull command, captured_at, license state and the sha256 of both the source and the action payload, in the form REPLAY_GOVERNANCE.md already requires.",
+    "A candidate with no stated license is still measured, because measuring is research, but is marked cannot-be-fielded and may not be carried into any follow-up card.",
+    "replay_catalog/external-evidence.json does not exist on this base; it is added by fix/win/gates-and-defects. Any evidence file this card writes under replay_catalog/references/ must therefore get a row from that gate's own builder when the two lines meet, and the card records that obligation instead of inventing the list here."
+  ],
+  "frozen_reference": {
+    "artifact_id": "ART-OSS-PIPE18-20260922",
+    "submission_id": "56445007",
+    "bytes": "dist/oss-refresh-20260922/pipe18.tar.gz, committed",
+    "package_sha256_prefix": "c4058314674046d7",
+    "why": "It is tied at the top of the recovered set by the previous card and is the strongest of that set by public score, so beating it is the same as beating everything we currently hold."
+  },
+  "examiners": {
+    "rule": "The same three committed fixtures as the previous card, frozen before any outcome is read, so the two panels can be read side by side.",
+    "regression_probe": "tests/fixtures/opponents/king-buy30-sell25, known to saturate: every package we hold won all 32 clusters there, so it carries no ordering and is kept only to detect a candidate that cannot survive an ordinary opponent.",
+    "reading_examiners": [
+      "tests/fixtures/opponents/oss-countering-big3",
+      "tests/fixtures/opponents/oss-two-coins-lb-2650"
+    ]
+  },
+  "inputs": {
+    "observation": "Public observation only, as shipped by each program.",
+    "engine": "kaggle-environments==1.32.7, kaggriculture.py sha256 bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e.",
+    "loading": "tools/isolated_file_agent.py, one interpreter per program. It loads a file, so each arm is pointed at its own extracted main.py."
+  },
+  "outputs": {
+    "leaderboard_snapshot": "replay_catalog/references/leaderboard-2026-09-23.json, dated, never overwriting the 2026-09-21 file",
+    "candidate_table": "g0_candidates.json, one row per admitted or refused candidate with owner, slug, version, capture time, source hash, payload hash, license state and reason for refusal",
+    "ledgers": "one jsonl per examiner, one row per program, cluster with per-game deltas, cluster score and statuses, failures recorded as rows",
+    "summary": "paired cluster win share and coin margin of every candidate against the reference on each reading examiner, with one-sided lower bounds, plus the resolution floor actually measured"
+  },
+  "data_split": {
+    "seed_band_request": "2400200-2400327",
+    "band_discipline": "tools/mission_chain_seed_walk.py must be run for the band before the registration commit and again after it is appended to seed_registry.json as a union. Both readings are recorded. A clean reading is expected to report the band as used only by this card's own preregistration text, because the walker scans the request itself.",
+    "disjointness": "Disjoint from 2300000-2300039 and 2300040-2300319 used or reserved by CARD-SLOT-INCREMENT-PROMOTION-PANEL-20260923 and from 2400000-2400127 used by the previous card, so no band is looked at twice."
+  },
+  "metrics_and_gates": {
+    "g0_provenance_and_runnability": "Zero competitive games. Fresh leaderboard snapshot, candidate table, one completed episode per admitted candidate to prove it is an agent and not a notebook, byte pins for reference and candidates. A candidate that cannot be pinned or cannot finish an episode is refused here and the reason is recorded.",
+    "g1_identity": "One cluster of the reference against a byte-identical copy of itself. The paired difference must be exactly zero or the panel is invalid, not mildly noisy.",
+    "g2a_screen": "Each candidate plays the reference on the two reading examiners for 8 clusters, 32 games per candidate per examiner. This decides only whether more games are spent, and is explicitly not a non-inferiority claim: an insignificant difference is not a fair difference.",
+    "g2_full": "Candidates that clear g2a with a paired cluster win share difference whose one-sided lower bound is at least minus the floor this card measures are expanded to 32 clusters against both reading examiners, with the reference run again on the same seeds. The claim of beating what we hold requires a positive lower bound on both reading examiners.",
+    "reported_always": "Measured paired standard deviation, resolution floor at the number of clusters actually run, count of clusters, and the win-draw-loss profile per candidate, because a candidate could win more cash while losing more games and that would have to be visible."
+  },
+  "resource_budget": {
+    "engine_games_cap": 700,
+    "estimated": "Screening five candidates at 32 games each per examiner is 320 games over two examiners. Two or three survivors expanded to 32 clusters against the reference on two examiners is 256 to 384 more. Reference and identity gates cost about 20. Worst case therefore sits just above the cap, so the cap binds and the card stops at five candidates rather than lowering a threshold.",
+    "measured_cost": "About 5.5 seconds per game per worker on this hardware, and 960 games ran in roughly 36 wall minutes as three processes in the previous card.",
+    "workers": "One process per reading examiner, two at a time, only while available physical memory stays above two gibibytes, which is the threshold this repository's child-process guard enforces. Free memory was 2.83 of 15.69 gibibytes at 04:49Z while another session was running, so the second process starts only after the first finishes if memory is the constraint.",
+    "segmentation": "Whole clusters only, written as they finish, resume skipping recorded clusters and refusing duplicate seeds.",
+    "network_and_disk": "Read-only Kaggle pulls of at most five kernels into the disposable cache, no raw replay committed, and no download over the observer's bound."
+  },
+  "stop_conditions": [
+    "The fresh leaderboard snapshot cannot be taken or cannot be attributed to a command and time, because then nothing in this card may be quoted.",
+    "No candidate survives g0. The card then reports an empty recruitment, which is the answer to the question as stated.",
+    "The identity gate is not exactly zero.",
+    "Any crash, illegal action, timeout or unfinished episode in a measured cell.",
+    "The game cap is reached before the full panel completes: report the screen with its own noise figure and name the candidates left unexpanded."
+  ],
+  "deliverables": [
+    "This preregistration, committed before any outcome-bearing run.",
+    "The dated leaderboard snapshot and the candidate table with provenance for every row.",
+    "Screen and full ledgers, the paired summary and decision.json.",
+    "A row in docs/RESEARCH.md stating either the admitted candidates with their measured margin over our reference, or the empty result, and stating explicitly that no upload is authorised by this card.",
+    "The obligation, not the work: any follow-up that fields an adopted package must be a PRODUCTION_CANDIDATE card, and this card is the second consecutive non-production decision, so after it the next action must be that production card or a stop and report."
+  ],
+  "known_risks": [
+    "Three fixtures are not the public matchmaking pool. A candidate that wins here can still be paired differently out there, and a package we cannot run at all tells us nothing about its public result.",
+    "Titles that name a score, like a 2944 or a 2945 tier, are self reports from a dynamic board. They select what to measure and are never used as the measurement.",
+    "Adopting a whole published package produces no self-research capability. Its value is only that a final slot need not be spent on something weaker.",
+    "Publication activity is not the same as pool strength: a kernel may have been run by somebody else long ago and never scored, which is why step four requires an episode in the pinned environment before anything is measured."
+  ]
+}

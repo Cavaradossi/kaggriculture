@@ -1,0 +1,289 @@
+{
+  "card_id": "CARD-TOP-TIER-PUBLIC-RECRUITMENT-20260923",
+  "decided_at": "2026-09-23T06:04:00+00:00",
+  "verdict": "DECIDED_RELEASED_POOL_OFFERS_NOTHING_ABOVE_OUR_REFERENCE",
+  "question_answered": "Among the agents other teams have published, is there one we do not already hold that beats pipe18, our strongest recoverable package, on the panel the previous two cards froze. Answer: no, and the released pool has no candidate worth the expansion budget.",
+  "gates": {
+    "g0_census": "Fresh dated leaderboard snapshot taken at 2026-09-23T05:42:20.358689+00:00 over 9882 scored teams. 58 kernel authors were listed; exactly 1 of them is inside the top fifty of the board.",
+    "g0_intake": "Three kernels pulled, payloads decoded with the repository's own reader, written as arms, imported in the isolated loader and pinned. 243 hashes of ours were checked against, and none of the three matched, so all three were genuinely new to us.",
+    "g1_identity": "Byte-identical copy of the reference paired to exactly 0.0 on one cluster, both seats DONE.",
+    "g2a_screen": "Four arms (reference plus three recruits) on the two reading examiners, 8 clusters each, 128 games, zero error rows and zero unfinished episodes."
+  },
+  "released_pool_ceiling": {
+    "our_row": {
+      "rank": 1059,
+      "score": 2323.2,
+      "board_size": 9882,
+      "teams_above_us": 1058
+    },
+    "score_at_rank": {
+      "10": 2976.2,
+      "25": 2891.8,
+      "50": 2818.0,
+      "100": 2746.0,
+      "250": 2652.1,
+      "500": 2539.4
+    },
+    "only_top_fifty_releaser": [
+      {
+        "best_rank": 26,
+        "score": 2887.8,
+        "team_name": "摆烂小分队 🏆",
+        "kernel_count": 3,
+        "kernels": [
+          "aurax7/kaggriculture-reactive-router",
+          "aurax7/kaggriculture-shop-router-reactive-v5",
+          "aurax7/kaggriculture-shop-router-reactive-v7"
+        ]
+      }
+    ],
+    "next_best_publishing_authors": [
+      {
+        "best_rank": 107,
+        "score": 2738.5,
+        "team_name": "Alperen Aydın",
+        "kernel_count": 1,
+        "kernels": [
+          "alperen5252525/kaggriculture-market-rhythm-sale-policy"
+        ]
+      },
+      {
+        "best_rank": 136,
+        "score": 2717.1,
+        "team_name": "goodpjw2008",
+        "kernel_count": 1,
+        "kernels": [
+          "goodpjw2008/kaggriculture-melon-threshold-squeeze-2749"
+        ]
+      },
+      {
+        "best_rank": 339,
+        "score": 2600.1,
+        "team_name": "WUZB",
+        "kernel_count": 3,
+        "kernels": [
+          "wzhengbiao/kaggriculture-hybu-submit",
+          "wzhengbiao/kaggriculture-v15stack-nb",
+          "wzhengbiao/kaggriculture-v15stack-submit"
+        ]
+      },
+      {
+        "best_rank": 466,
+        "score": 2556.3,
+        "team_name": "Arsgorynich",
+        "kernel_count": 4,
+        "kernels": [
+          "arsgorynich/herd-safe-v3-experimental-risk-aware-feed",
+          "arsgorynich/kaggriculture-v40-challenger",
+          "arsgorynich/kaggriculture-v43-local-confirmed",
+          "arsgorynich/order-book-v3-response-improvement"
+        ]
+      }
+    ],
+    "reading": "The teams that beat us by several hundred points do not publish code we can run. The one top-fifty team that does, and whose three kernels we do not hold, is the sole recruitment lead, and the strongest published author after it sits at rank 107 which is at or below the level our own recovered packages already reach."
+  },
+  "screen_readings": {
+    "oss-countering-big3": {
+      "mean_cluster_win_share": {
+        "parent_pipe18": 1.0,
+        "recruit_reactive_router": 0.0,
+        "recruit_router_v5": 0.0,
+        "recruit_router_v7": 0.25
+      },
+      "mean_cluster_margin": {
+        "parent_pipe18": 2499,
+        "recruit_reactive_router": -15721,
+        "recruit_router_v5": -5936,
+        "recruit_router_v7": -2729
+      },
+      "clusters_won_lost": {
+        "parent_pipe18": [
+          8,
+          0
+        ],
+        "recruit_reactive_router": [
+          0,
+          8
+        ],
+        "recruit_router_v5": [
+          0,
+          8
+        ],
+        "recruit_router_v7": [
+          2,
+          6
+        ]
+      },
+      "versus_reference": {
+        "recruit_reactive_router": {
+          "win_share_difference": -1.0,
+          "one_sided_95_percent_lower_bound": -1.0,
+          "paired_standard_deviation": 0.0,
+          "resolution_floor_at_run_clusters": 0.0,
+          "margin_difference": -18220,
+          "clusters": 8
+        },
+        "recruit_router_v5": {
+          "win_share_difference": -1.0,
+          "one_sided_95_percent_lower_bound": -1.0,
+          "paired_standard_deviation": 0.0,
+          "resolution_floor_at_run_clusters": 0.0,
+          "margin_difference": -8434,
+          "clusters": 8
+        },
+        "recruit_router_v7": {
+          "win_share_difference": -0.75,
+          "one_sided_95_percent_lower_bound": -1.0192,
+          "paired_standard_deviation": 0.4629,
+          "resolution_floor_at_run_clusters": 0.2692,
+          "margin_difference": -5228,
+          "clusters": 8
+        }
+      }
+    },
+    "oss-two-coins-lb-2650": {
+      "mean_cluster_win_share": {
+        "parent_pipe18": 1.0,
+        "recruit_reactive_router": 0.0,
+        "recruit_router_v5": 1.0,
+        "recruit_router_v7": 1.0
+      },
+      "mean_cluster_margin": {
+        "parent_pipe18": 8904,
+        "recruit_reactive_router": -8963,
+        "recruit_router_v5": 6256,
+        "recruit_router_v7": 6188
+      },
+      "clusters_won_lost": {
+        "parent_pipe18": [
+          8,
+          0
+        ],
+        "recruit_reactive_router": [
+          0,
+          8
+        ],
+        "recruit_router_v5": [
+          8,
+          0
+        ],
+        "recruit_router_v7": [
+          8,
+          0
+        ]
+      },
+      "versus_reference": {
+        "recruit_reactive_router": {
+          "win_share_difference": -1.0,
+          "one_sided_95_percent_lower_bound": -1.0,
+          "paired_standard_deviation": 0.0,
+          "resolution_floor_at_run_clusters": 0.0,
+          "margin_difference": -17867,
+          "clusters": 8
+        },
+        "recruit_router_v5": {
+          "win_share_difference": 0.0,
+          "one_sided_95_percent_lower_bound": 0.0,
+          "paired_standard_deviation": 0.0,
+          "resolution_floor_at_run_clusters": 0.0,
+          "margin_difference": -2648,
+          "clusters": 8
+        },
+        "recruit_router_v7": {
+          "win_share_difference": 0.0,
+          "one_sided_95_percent_lower_bound": 0.0,
+          "paired_standard_deviation": 0.0,
+          "resolution_floor_at_run_clusters": 0.0,
+          "margin_difference": -2716,
+          "clusters": 8
+        }
+      }
+    }
+  },
+  "what_the_screen_found": {
+    "no_candidate_beat_the_reference": "The admission rule was a positive one-sided lower bound on both reading examiners. No candidate clears it on either examiner, so nothing was expanded and no package is admitted.",
+    "two_are_decisively_worse": "Against oss-countering-big3 the reactive router and the v5 router lose all eight clusters, with a paired win-share difference of exactly minus one and a standard deviation of zero, which is as certain a negative as this instrument produces. The v7 router wins two of eight there.",
+    "the_tie_is_only_against_one_opponent": "Against oss-two-coins-lb-2650 all of v5, v7 and the reference take every cluster, and both recruits still carry less cash per cluster than the reference by 2,648 and 2,716 coins.",
+    "why_that_is_not_a_ranking_of_their_authors": "These are three published snapshots, last run in early to mid September, while the team that owns them is currently ranked 26 on a score of 2,887.8. Their current agent is very likely a newer version they have not released. The finding is about the released artifacts, not about that team."
+  },
+  "budget": {
+    "engine_games_cap": 700,
+    "games_used": 132,
+    "breakdown": "4 for the identity gate and 128 for the screen. The expansion to 32 clusters was not spent because no candidate reached its condition, which is the case the screen exists to detect cheaply."
+  },
+  "authorization": {
+    "upload_authorized": false,
+    "class": "DIAGNOSTIC",
+    "submission_capable": false,
+    "nothing_admitted": "No external package is added to the fieldable set by this card.",
+    "next_card_plan_ready_left_by_this_branch": null,
+    "why_no_card_is_ready": "The recruitment question is answered for the released pool, and the internal ordering question was bounded by the previous card. What is left is operator-owned: naming an incumbent, writing the registry rows for the two in-slot artifacts, and choosing the final pair. A third consecutive non-production card may not be registered automatically, and the next action must be a PRODUCTION_CANDIDATE card or a stop and report."
+  },
+  "governance_note": {
+    "license_state": "The pull with metadata returned no license field for any of the three kernels, so under the rule written before the run these artifacts are measurable research inputs and may not be fielded.",
+    "provenance_obligation": "The snapshot and the intake rows carry captured_at, source and kind. replay_catalog/external-evidence.json does not exist on this base, arriving with fix/win/gates-and-defects, so those files need a row from that gate's builder when the lines meet."
+  },
+  "defects_found_and_fixed_in_place": [
+    "tools/oss_reproduce.py classify crashed for any caller outside its own main because it forced notebook.relative_to(ROOT); it now records a path given from outside the repository instead of failing.",
+    "tools/top_tier_recruit_intake.py first diffed the pull directory to find what arrived, so a re-run over an already-pulled directory found nothing and crashed on a None path. It now locates the notebook and metadata by slug, which makes the gate idempotent.",
+    "The census parser first filtered the leaderboard on a capitalised Score column that does not exist and produced a snapshot of zero rows; the row-count guard below the tool refused it, which is the only reason the mistake was caught before being reported.",
+    "kaggle competitions leaderboard --show returns only the top twenty, so the census uses --download, which returns all 9,882 rows."
+  ],
+  "evidence": [
+    "g0_leaderboard_kernel_census.json",
+    "g0_recruit_intake.json",
+    "g1_identity_ledger.jsonl",
+    "g2a_ledger_countering.jsonl",
+    "g2a_ledger_twocoins.jsonl",
+    "g2a_screen_summary.json",
+    "planning_kernels_listing_20260923T0528Z.json",
+    "replay_catalog/references/leaderboard-2026-09-23.json"
+  ],
+  "amendments": [
+    {
+      "amended_at": "2026-09-23T07:26:00+00:00",
+      "what_changed": "The G0 census read one page per sort of the kernel listing, which served 58 authors. The listing actually holds 618 kernels by 252 authors and the CLI serves ~100 rows a page, so paging was required; tools/top_tier_kernel_census.py now pages every sort to exhaustion and raises if a sort will not end.",
+      "verdict_effect": "None inside the preregistered band. candidate_selection_rule step_two cuts at the top fifty of the board, and over the exhaustive listing exactly one publishing author is inside it (best rank 23, publicScore 2908.7 at capture), the same aurax7 team the card screened.",
+      "corrected_census_numbers": {
+        "board_rows": 9884,
+        "publishing_authors": 252,
+        "publishing_authors_by_best_rank_band": {
+          "1-50": 1,
+          "51-250": 5,
+          "251-500": 18,
+          "501-1000": 25,
+          "1001+": 186,
+          "unplaced": 17
+        },
+        "listing_coverage": {
+          "dateRun": {
+            "pages": 7,
+            "rows": 618,
+            "reached_end": true
+          },
+          "scoreDescending": {
+            "pages": 7,
+            "rows": 618,
+            "reached_end": true
+          },
+          "voteCount": {
+            "pages": 7,
+            "rows": 618,
+            "reached_end": true
+          }
+        },
+        "score_at_rank": {
+          "10": 2966.5,
+          "25": 2894.4,
+          "50": 2817.1,
+          "100": 2747.4,
+          "250": 2650.0,
+          "500": 2533.9
+        },
+        "census_artifact": "src\\agent\\experiments\\results\\top_tier_public_recruitment_20260923\\g0_leaderboard_kernel_census_exhaustive_20260923.json"
+      },
+      "what_this_card_never_saw": "23 publishing authors sit between rank 51 and rank 500 (5 in 51-250, 18 in 251-500), a band that contains the board level of our strongest recoverable package. Screening them is a different question than the one preregistered here and needs its own card with an explicit band change. Two of the top-50 author's six kernels (reactive-router-v2 and -v6) were also never pulled, because the intake capped candidates at five.",
+      "self_play_note": "Nothing in this amendment used an engine game: the correction is a selection-evidence re-run over a committed board export and a live listing."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+ "kind": "experiment_preregistration",
+ "card_id": "CARD-EXPORTABLE-TAPE-EXECUTOR-DELIVERY-20260924",
+ "topic": "exportable-tape-executor-delivery",
+ "branch": "exp/win/exportable-tape-executor-delivery",
+ "lane": "learning",
+ "classification_version": "2026-09-20-class-fields",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "distance_to_upload": "this card closes the delivery contract on one already-trained student and puts it through the independent closed loop; an upload would still additionally require the unchanged +2,000-per-cluster funding line, the fail-closed submission guard, and the operator's slot decision. Nothing here authorises an upload.",
+ "registered_at_utc": "2026-09-24T08:05:00+00:00",
+ "status": "DECIDED_DELIVERY_VERIFIED_WEAKER_THAN_PARENT",
+ "authorized_by": "operator instruction 2026-09-24: 'do it', following the recorded finding that docs/RESEARCH.md has never carried evidence for the clauses 'model exportable' and 'independent closed-loop verification'",
+ "problem_contracts": ["POLICY-01", "EVAL-01", "MECH-01", "LEDGER-FEAS", "TAPE-01"],
+ "question": "The trained executor already exists as exportable weights and a compiler that burns them into a copy of the shipped entry, and it has already lost a paired gate on strength. Has it ever been through the delivery contract - export round-trip, package audit, per-turn budget, fallback under fault, independent closed loop on a band nobody has touched - and what does each of those actually read?",
+ "hypothesis": "Every clause except strength is already satisfiable at low cost, because the object exists; the reason the clauses are still unevidenced is that cards 24-26 spent their budget on training and paired margins and never produced a package-level artefact. Expect: budget and fallback to pass, and the unseen-band gate to reproduce the known result that this student is weaker than the tape it replaces.",
+ "why_this_is_not_the_closed_channels": "The closed learning results are about learnability: distillation died on label availability (0.53/0.60 against a 0.75 floor), atomic cloning died because the observation carries no route (worker verb 0.299 against a 0.165 floor), and the trained students lost their funding gates. None of those touched the delivery contract, and docs/RESEARCH.md still carries 'model exportable' as an open clause. This card asks a different question: not can it learn, but can what was learned be shipped and verified. It also cannot be folded into the release-safety work, which is about restoring our own tape artifacts, not about carrying learned weights.",
+ "candidate_form": {
+  "compiler": "tools/tape_executor_trainer.py student_package(name, exported), which exists on origin/main and refuses to patch when an entry marker is not unique",
+  "change": "worker-layer actions (farmer and hands) are chosen greedily by the burned StudentNetwork; market orders, the shipped repairs and the end-of-season liquidation keep running untouched. Declared single change.",
+  "weights": "W1, b1, W2, b2, embeddings, key_bias, v, bv inlined as a Python literal in the generated main.py; the forward pass is pure Python over lists, so the trainer and the package run identical arithmetic",
+  "parameter_set": "the BC student parameters already tracked in src/agent/experiments/results/bc_ppo_tape_executor_20260921/student_parameters.json; no retraining in this card"
+ },
+ "frozen_parent": "the shipped entry on this branch: root main.py plus actions.json at the recorded base commit. Parent and candidate identity are taken as git blob hashes captured by the build itself and written into the artefact; no hash is quoted here from memory.",
+ "frozen_examiners": ["tests/fixtures/opponents/oss-countering-big3", "tests/fixtures/opponents/oss-v53-opening-signature"],
+ "examiner_rejected_up_front": "king-buy30-sell25 is excluded before any run: all five of our own packages score cluster win rate 1.000 on it, so it cannot resolve a change of this size.",
+ "data_splits": {
+  "train_validation": "unchanged and already spent: cards 24-26 trained and selected on their own registered bands; this card reuses no training data and selects nothing",
+  "unseen_band_for_this_card": "seed clusters 1900300-1900363. tools/mission_chain_seed_walk.py reported band_clean true for 1900300-1900363 and separately for 1900200-1900263 (1,858 files scanned each) before registration. Known blind spot recorded rather than hidden: the walk sees tracked prereg/results and replay_catalog only, so a band consumed by an untracked panel in another worktree would not show.",
+  "disjointness": "the band is disjoint from every band registered by cards 24-26 and from the 1400000-1400119 trace bank"
+ },
+ "metrics_primary": "per clause: (1) export round-trip - StudentNetwork(parameters=X).parameters() equals X byte-for-byte and the forward over a fixed observation is identical between the trainer-side object and the compiled package; (2) package audit - no absolute path, no file or network access, no credential, no dev import in the built package; (3) per-turn decision cost on the built package measured by tools/decision_budget_measure.py against the allowance read from the repository's own budget configuration at run time; (4) fallback - a malformed observation must yield a schema-valid safe action, and fault injected inside the student path must fall back to the tape action rather than crash; (5) closed loop - paired terminal cash per seed cluster and cluster win rate on both examiners. Strength is reported, and is not this card's pass condition.",
+ "gates": {
+  "G1_delivery_contract_zero_engine_games": "build the package, then: byte-exact export round-trip; forward equality trainer vs compiled package on a fixed observation; package audit clean; fallback and fault-injection tests green; the unmodified default entry proven unaffected (OFF path no-op). Any failure here is reported as the blocked condition named in stop_conditions and buys zero gate games.",
+  "G1b_budget_measurement": "the only engine play before the gate: measure per-turn cost of the built package on at most 16 episodes. The allowance is read from the repository configuration and printed with the reading; no threshold is invented in this card.",
+  "G2_independent_closed_loop_unseen_band": "16 seed clusters x 2 seats x 2 frozen examiners = 64 games, paired against the parent, run serially with worker count chosen from free memory. Mirrored seats are a seat-independence check, not two samples. The identity control - candidate compiled from unmodified weights against itself - must read exactly 0.0 per cluster or the run is TOOLING failure and is not a verdict. Report mean paired cash with its per-cluster sd, one-sided bound, positive-cluster count, and cluster win rate with its interval."
+ },
+ "budgets": "G1 zero engine games. G1b at most 16 episodes. G2 exactly 64 episodes. Total at most 80 real-engine episodes at about 4.7 s each, run serially or with at most 6 workers according to available memory. No retraining, no search, no hyperparameter change, no new examiner, no second candidate.",
+ "stop_conditions": {
+  "build_blocked": "the compiler's marker check fails, or the built package does not import - DECIDED_DELIVERY_BLOCKED_BUILD, no gate games bought",
+  "audit_blocked": "package audit finds a prohibited access or path - DECIDED_DELIVERY_BLOCKED_AUDIT, and the offending line is quoted",
+  "over_budget": "measured per-turn p95 exceeds the allowance the repository itself declares - DECIDED_DELIVERY_OVER_BUDGET, with the number reported as measured",
+  "no_round_trip": "export or forward equality is not bit-exact - recorded as TOOLING failure, not as a result about the student",
+  "weaker_than_parent": "the unseen-band gate does not clear the funding line. This is expected under this card's own hypothesis and does not invalidate the delivery evidence; it is recorded as DECIDED_DELIVERY_VERIFIED_WEAKER_THAN_PARENT and explicitly buys no upload."
+ },
+ "non_goals": ["no retraining or fine-tuning", "no threshold, funding line or gate is lowered, and failing the funding line here is reported without changing what it means for promotion", "no upload and no slot decision", "no claim of self-research strength from any open-source reproduction - the weights are ours, trained on our own recordings by cards 24-26", "no new architecture: if the existing student cannot be delivered, the finding is the finding"],
+ "deliverables": [
+  "src/agent/experiments/prereg/exportable_tape_executor_delivery_20260924.json (this file)",
+  "the built candidate package under src/agent/experiments/results/exportable_tape_executor_delivery_20260924/package/ with main.py, actions.json, and the git blob hashes of parent and candidate",
+  "delivery.json in the same directory: round-trip hashes, audit result, budget reading against the declared allowance, fallback and fault-injection outcomes, OFF-path proof",
+  "gate.json: per-examiner cluster table, mean paired cash with sd and one-sided bound, positive-cluster count, cluster win rate with interval, identity-control reading",
+  "tests/t0_contract/test_exportable_tape_executor_delivery.py: the round-trip, forward-equality, fallback and fault-injection assertions, each with a discriminator that must go red when the tested part is replaced by an identity stub",
+  "a decision row in docs/RESEARCH.md naming which of the six clauses moved from unevidenced to evidenced"
+ ],
+ "decided_at_utc": "2026-09-24T09:05:00+00:00",
+ "decision_artifact": "src/agent/experiments/results/exportable_tape_executor_delivery_20260924/gate.json",
+ "decision_reading": "G1 passed every delivery clause and the identity control read exactly 0.0 per cluster, so the G2 result is the student's own: mean paired gain -167,379.6 per cluster against oss-countering-big3 (sd 23,970.5, one-sided 95% bound -177,237.5, 0/16 positive) and -161,843.8 against oss-v53-opening-signature (sd 18,250.1, bound -169,349.2, 0/16), over 128 games with zero illegal-status games. Candidate terminal money 0-3,030 (median 53) against the parent's 57,998-147,306 (median 92,795). Per the registered stop condition this is a delivery verification that succeeded and a learner that failed; it authorises no upload and changed no threshold.",
+ "amendments": [
+  "2026-09-24T08:35Z G2 game count corrected from 64 to 128 before any gate game was played. The registered arithmetic counted only the candidate arm; a paired candidate-versus-parent design has to play the parent arm against the same examiner, seed and seat as well, so the honest count is 16 clusters x 2 seats x 2 examiners x 2 arms. No cluster, examiner, band or threshold changed.",
+  "2026-09-24T08:35Z a defect in the reused compiler was fixed in place on this branch: tools/tape_executor_trainer.py stripped top-level imports by line prefix, so the wrapped import in tools/tape_executor_policy.py left an orphan continuation and the generated entry failed to compile. The compiler had no check that its own output parses. Fixed by removing whole statements by AST line range and compiling before writing; contract tests test_inlined_module_text_drops_a_wrapped_import_whole and test_the_old_line_prefix_filter_would_have_failed_that_case pin it. This is why 'model exportable' had no evidence: the path that was supposed to produce a package had silently stopped producing one.",
+  "2026-09-24T08:40Z the G1 forward-equality check is folded into the malformed-observation and fault-injection runs against the built package rather than a separate hand-written observation, so the entry is exercised as shipped. Still zero outcome-bearing games before the gate.",
+  "2026-09-24T09:05Z first gate pass lost 5 candidate-arm games to FileNotFoundError because I deleted the gitignored built package mid-run to prove the tests could rebuild it - self-inflicted, not a candidate behaviour. The 5 rows were removed and replayed; the reported table is the 128/128 zero-error run. Lesson recorded: never rebuild a generated artefact another process is reading."
+ ],
+ "handoff_note": "Strength was never this card's open question; the open question is whether anything we have learned can be shipped and verified at all. If the contract passes and the gate shows the student weaker than the tape, the portfolio conclusion is that the delivery path is real and the next expensive thing must be a better learner, decided by the operator."
+}

@@ -1,0 +1,59 @@
+{
+ "card": "CARD-EXPORTABLE-TAPE-EXECUTOR-DELIVERY-20260924",
+ "gate": "G1 delivery contract",
+ "built_at_utc": "2026-09-24T09:26:44.195891+00:00",
+ "package": "src\\agent\\experiments\\results\\bc_ppo_tape_executor_20260921\\packages\\learned_executor_candidate",
+ "parent_entry_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+ "parent_tape_sha256": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+ "candidate_entry_sha256": "82231201b5d1e7749a6ef1126a0cb2a042246154f7001f9c486d764c51877682",
+ "candidate_tape_sha256": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+ "export_round_trip": {
+  "weights_file_sha256": "852178155b07f600f35f3bb1d7ef855eef9d1159f4f3b0af9fde5e3e4ea58cbb",
+  "network_parameters_sha256": "852178155b07f600f35f3bb1d7ef855eef9d1159f4f3b0af9fde5e3e4ea58cbb",
+  "second_round_trip_sha256": "852178155b07f600f35f3bb1d7ef855eef9d1159f4f3b0af9fde5e3e4ea58cbb",
+  "exact": true
+ },
+ "static_audit": {
+  "forbidden_constructs_found": [],
+  "absolute_path_literals": [],
+  "carries_tape_beside_entry": true,
+  "entry_bytes": 211261,
+  "weights_are_inline_literal": true
+ },
+ "malformed_observations": {
+  "empty_observation": {
+   "raised": false,
+   "schema_valid": true,
+   "action_farmer": [
+    "PASS"
+   ]
+  },
+  "no_farms": {
+   "raised": false,
+   "schema_valid": true,
+   "action_farmer": [
+    "PASS"
+   ]
+  },
+  "short_hands": {
+   "raised": false,
+   "schema_valid": true,
+   "action_farmer": [
+    "PASS"
+   ]
+  },
+  "negative_step": {
+   "raised": false,
+   "schema_valid": true,
+   "action_farmer": [
+    "PASS"
+   ]
+  }
+ },
+ "shipped_entry": {
+  "main_py_blob_at_head": "11838616c81d2272ae7ff229c985f15f0fc3eb74",
+  "actions_json_blob_at_head": "42393cb9eadd3a03d45f5d1c9858784a8e36c2c7",
+  "note": "the compiler writes only under src/agent/experiments/results, so the default entry is unchanged by construction; the blobs are recorded so a later merge can prove it"
+ },
+ "g1_verdict": "PASS"
+}
