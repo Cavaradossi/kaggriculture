@@ -124,7 +124,10 @@ def read_cards(reader, lines):
                                           "statuses": set(), "branch": ""})
         if in_prereg and not entry["prereg"]:
             entry["prereg"] = path
-        if topic and not entry["results"]:
+        # The directory a decision was actually found in wins over the registration filename: one card
+        # registers as slot_increment_promotion_panel and writes results/slot_increm_promotion_panel,
+        # and trusting the filename reports a present card as missing.
+        if topic and (is_decision or not entry["results"]):
             entry["results"] = "%s/%s" % (RESULTS_DIR, topic)
         if status:
             entry["statuses"].add(status)
