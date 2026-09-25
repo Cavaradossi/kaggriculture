@@ -1,0 +1,63 @@
+{
+ "card_id": "CARD-OSS-MELON-V53-MECHANISM-20260925",
+ "title": "Why does v53 beat melon: read the packages' own telemetry and the engine's own coin ledger instead of guessing from module boundaries",
+ "branch": "exp/win/oss-mechanism-telemetry",
+ "preregistered_at_utc": "2026-09-25T14:32:38Z",
+ "class": "DIAGNOSTIC",
+ "submission_capable": false,
+ "distance_to_upload": "not a candidate; it may only name a mechanism and the intervention that would test it. Any candidate that comes out of it needs its own PRODUCTION_CANDIDATE card with the 500-coin floor and the paired release gate.",
+ "status": "RUNNING",
+ "problem_map_reference": "docs/PROBLEM_MAP.md MARKET-01 (shared market inventory and selling) with OPP-01 (opponent hidden supply and phase estimation) and VALUE-01 (short horizon and terminal value)",
+ "portfolio_selection": "Named by the operator on 2026-09-25 after CARD-MELON-COUNTER-STACK-20260925 closed the transplant route: 'V53 究竟为什么能压制 melon，这需要从更深层次的因果关系里找出改进方法'. The immediately previous card in this lane was a PRODUCTION_CANDIDATE, so the two-consecutive-diagnostic rule does not bind here.",
+ "measured_before_registering": {
+  "panel_48_clusters": "melon beats population +10,274 (48W0L) and pipe18 +10,390 (46W2L) while losing to v53 -3,378 (0W48L) and shepherds-ledger -3,762 (0W48L); v53 in turn loses to population +766, 2965 +926, ahmed v57 +734, pipe18 +706, clone-race +674",
+  "local_versus_online_contradiction": "shepherds-ledger (our live upload 56506970) beats v53 locally by +881 at 39W9L across three generations, yet on the public board it reads 2057.0 against v53's frozen 2306.6 and v50's 2292.2, and it has fallen from 2109.6 earlier today. Two live explanations and neither is excluded: the panel examiner pool is not the pool the board pairs us against, or a slotted package's score is set by its early easy games and decays (both measured separately on this branch's earlier cards).",
+  "transplant_route_is_closed": "83 of the 89 top-level objects v53 and melon share are byte-identical, no single layer carries the melon edge (removing the strongest mover still leaves v53 +2,694 ahead), and the six layers that do carry it are load-bearing against melon's other victims too (-2,762 population, -2,416 pipe18).",
+  "telemetry_exists": "every layer assigns agent.telemetry, chained upward as a ChainMap, and the counter names are self-describing: _RACE_REPORT(race_clone_turns, race_horizon_turns, race_lost_races, race_escalations, race_mirror, race_errors), _OPEN_REPORT(open_turns, open_attack, open_errors), _ADV_REPORT(adv_turns, adv_units, adv_errors), _E363_REPORT(classified, mirror_like, market_drop, errors), _V92_P_REPORT(pred_units, pred_fires, pred_errors), plus _R85/_R95/_R97/_R124/_R127/_R128/_R148/_SL/_HD2/_CS/_SR/_OR2/_CA/_CH/_V9_* families"
+ },
+ "assumption": "A package's win margin is produced by observable in-game quantities - which side committed how many units at what realized price, how often each mechanism layer fired, and when - and reading them is enough to name the cause without transplanting code.",
+ "falsifiable_prediction": "In melon-versus-v53 games, melon's realized revenue or its layer fire-counts differ from the same melon build against population or pipe18 by an amount that accounts for most of the 13,600-coin gap between winning those pairs by +10,300 and losing this one by 3,378. If instead melon's ledger and fire-counts are statistically the same in both regimes and only the final cash differs, the loss is not in melon's accounting at all and the mechanism must be sought in the shared price book, which is a different intervention.",
+ "unique_change": "No gameplay change in G0/G1: these are measurements on byte-identical packages. The only edits are the two G2 interventions named after the mechanism is identified, each a single-step change on melon's side.",
+ "controls_and_examiners": {
+  "examiners": "melon 3a6f9948ab10 (content a46d3f67db60) against v53 20fe549dd457 (the pair that loses), population 98df1455ad92 and pipe18 (the two it wins by about +10,300), plus v53 against population as a cross-check that a difference is melon-specific and not a v53 side effect",
+  "control": "the same melon build's own ledger in its winning regime, and the identity check that the harness reproduces the panel's cached margins on the same seeds",
+  "note": "PASS and inert opponents are banned: an earlier round read _RACE/_V9_RACE/_OR2 as zero-trigger because the examiner never competed"
+ },
+ "data": {
+  "bands": {"G1_observation": "7264-7279", "G2_intervention": "7280-7295"},
+  "band_verification": "tools/check_seed_band_free.py reported FREE for 7264-7279 and 7280-7295 against 270 registry copies read from every ref and every worktree working copy, with 0 ladder-cache rows",
+  "sealed": "6480-6487 untouched and unread; no holdout read; bands 7216-7263 are already consumed by the previous card and are used here only as prior evidence, never as fresh verification"
+ },
+ "metrics": {
+  "primary": "per-cluster median cash margin, floor 500 coins, read from the same cluster set as the panel so the two are comparable",
+  "mechanism": "engine-committed revenue, spend and unit counts per seat per day from tools/market_cash_recorder.recording() (attempts and commits counted separately), and each side's telemetry counters per game",
+  "precision": "sd and SE per comparison, and the band-to-band scatter of the same matchup (measured at 754 coins for one 16-cluster band on this pair), so no claim is made below what one band can carry"
+ },
+ "gates": {
+  "G0_instrument": "run one melon-versus-v53 game in-process; require both agents' telemetry readable, the recorder's own identity check (coins logged per farm per day equals observed cash change) to pass, and per-step error and record counts collected from both seats. An agent that raises is turned by the engine into an idle DONE player, so an empty ledger must be reported as an instrument failure, not as a zero behaviour result.",
+  "G1_observation": "8 clusters x 2 seats x 4 pairings. Report, per pairing and per seat: revenue/spend/units by class, the top telemetry counters by fire rate, and the realized unit prices for the items melon actually sells. The output is a difference table between melon's winning and losing regimes; no causal claim is permitted before G2.",
+  "G2_intervention": "take the single largest difference G1 names and change one thing on melon's side (one step, one order slot, one threshold - not a transplanted layer). The mechanism is confirmed only if that edit moves the melon-versus-v53 margin by at least 1,500 coins (two standard errors of one band) without costing more than 500 coins against population, on band 7280-7295.",
+  "stop": "if no melon-side quantity differs between its winning and losing regimes beyond one band scatter, record NOT_IDENTIFIED and stop: the gap is then a property of the shared price book and cannot be fixed by editing melon."
+ },
+ "budgets": {
+  "engine_games": "G0 1 game; G1 8x2x4 = 64 games; G2 up to 4 arms x 8 clusters x 2 seats = 128 games; total <= 193 games (about 5 minutes at 12 workers)",
+  "memory": "G1 and G2 run alone, never nested with another pool; the recorder patches engine globals and restores them in a finally block",
+  "online": "none - this card produces no deployable artifact and its instruments read engine-private bookkeeping, which is never a legal online input"
+ },
+ "stop_conditions": [
+  "G0 identity check fails on either seat: fix or report the instrument, do not proceed to G1",
+  "no G1 difference exceeds one band scatter: NOT_IDENTIFIED, card closes with that verdict",
+  "G2 edit moves the v53 margin but costs more than 500 coins against population: the mechanism is real and self-defeating, record it and stop without proposing a candidate"
+ ],
+ "deliverables": [
+  "tools/oss_mechanism_telemetry.py plus its contract tests (telemetry readable, recorder identity proven, error and record counts per step, an empty ledger refused)",
+  "src/agent/experiments/results/oss_melon_v53_mechanism_20260925/{G0_instrument.json,G1_observation.json,G2_intervention.json,decision.json}",
+  "a decision recorded in docs/RESEARCH.md naming either the mechanism and the intervention that tested it, or NOT_IDENTIFIED"
+ ],
+ "known_limitations": [
+  "telemetry counters are what the package chose to report about itself; they are not independent of its own logic, so every claim must land in the engine's committed-cash ledger as well",
+  "melons margin against v53 is -3,378 with one-band scatter 754, so mechanism differences below roughly 1,500 coins are unresolvable at the cluster counts this card can afford",
+  "the local-versus-online contradiction about shepherds is registered here as a premise to be settled, not as something this card resolves",
+  "the opponent pool turns over fast; these are 2026-09-25 captures"
+ ]
+}

@@ -1,0 +1,34 @@
+
+=== melon vs pipe18   clusters 8   median margin +14538
+  melon       cash   113868  sell_revenue=144235 units_sold=1694 units_bought=863 s_total=-33367 s_hire=-4412 s_seed=-6515 s_animal=-7225 orders_refused=196
+     revenue by item: STRAWBERRY=35355 MILK=32776 WHEAT=18428 WOOL=17779 FERTILIZER=17464 MELON=14270
+     fired: {'advance_declined_full': 5.9, 'advance_turns': 15.8, 'advance_units': 43.0, 'frontload_turns': 18.2}
+  pipe18      cash    99309  sell_revenue=125266 units_sold=1448 units_bought=761 s_total=-28957 s_hire=-4367 s_seed=-6402 s_animal=-6050 orders_refused=88
+     revenue by item: STRAWBERRY=30686 MILK=25019 WHEAT=18582 WOOL=16782 MELON=14258 FERTILIZER=12860
+     fired: {'queue_changed_turns': 17.0, 'zeroed_orders': 17.0}
+
+=== melon vs population   clusters 8   median margin +15104
+  melon       cash   121172  sell_revenue=154735 units_sold=1727 units_bought=886 s_total=-36563 s_hire=-5711 s_seed=-6578 s_animal=-7600 orders_refused=196
+     revenue by item: STRAWBERRY=39569 MILK=35101 WOOL=21438 WHEAT=18231 FERTILIZER=17247 MELON=14270
+     fired: {'advance_declined_full': 6.0, 'advance_turns': 15.8, 'advance_units': 45.4, 'frontload_turns': 21.5}
+  population  cash   106991  sell_revenue=134680 units_sold=1486 units_bought=776 s_total=-30689 s_hire=-4854 s_seed=-6279 s_animal=-6462 orders_refused=103
+     revenue by item: STRAWBERRY=33818 MILK=27889 WOOL=19961 WHEAT=18924 MELON=14258 FERTILIZER=12995
+     fired: {'budget_hits': 1.6, 'evaluations': 4010.0, 'gain': 258.4, 'search_turns': 7.6}
+
+=== melon vs v53   clusters 8   median margin -1743
+  melon       cash   104458  sell_revenue=136074 units_sold=1724 units_bought=885 s_total=-34615 s_hire=-5152 s_seed=-6578 s_animal=-7275 orders_refused=198
+     revenue by item: STRAWBERRY=39289 MILK=24714 WHEAT=20102 FERTILIZER=15349 MELON=14270 WOOL=13870
+     fired: {'advance_declined_full': 6.0, 'advance_turns': 17.1, 'advance_units': 42.8, 'frontload_declined': 1.0, 'frontload_turns': 19.8}
+  v53         cash   106467  sell_revenue=136105 units_sold=1665 units_bought=828 s_total=-32638 s_hire=-5092 s_seed=-6642 s_animal=-7275 orders_refused=52
+     revenue by item: STRAWBERRY=39560 MILK=24922 WHEAT=17953 WOOL=15043 FERTILIZER=14842 MELON=14258
+     fired: {'ca_carrot_seed_saved': 22.5, 'ca_harvested': 45.5, 'ca_min_wheat': 3.5, 'ca_rescues': 1.0, 'ca_seed_bought': 46.5, 'ca_sold': 25.5, 'ca_swaps': 16.0, 'ca_wheat_seed_saved': 12.0, 'ch_care_swaps': 1.0, 'ch_collect_swaps': 3.2, 'ch_saved': 6.5, 'ch_shed_block': 2.2, 'ch_sold': 5.7, 'courier_trips': 4.0, 'courier_units': 24.1, 'fert_applied': 7.0, 'or2_changed_vs_v39': 13.1, 'or2_reordered': 24.9, 'or2_rival_harvest': 1443.2, 'or2_rival_sold': 1239.2, 'or2_slot_swaps': 2.2, 'sr_turns': 8.0, 'sr_units': 49.9}
+     self-report: {'cs_decision': 'shoprule@150', 'cs_ev': 'COW:-379,GOOSE:1354', 'hd2_decision': 'keep@241'}
+
+=== v53 vs population   clusters 8   median margin -702
+  v53         cash   119451  sell_revenue=164333 units_sold=2019 units_bought=1181 s_total=-47882 s_hire=-4880 s_seed=-6718 s_animal=-7188 orders_refused=53
+     revenue by item: STRAWBERRY=46726 MILK=33119 WHEAT=32822 TOMATO=15321 FERTILIZER=15117 MELON=14267
+     fired: {'ca_carrot_seed_saved': 31.0, 'ca_harvested': 57.3, 'ca_min_wheat': 2.9, 'ca_rescues': 1.0, 'ca_seed_bought': 59.0, 'ca_sold': 35.0, 'ca_swaps': 20.0, 'ca_wheat_seed_saved': 16.0, 'ch_care_swaps': 1.0, 'ch_collect_swaps': 2.5, 'ch_saved': 5.3, 'ch_shed_block': 2.2, 'ch_sold': 4.7, 'courier_trips': 3.5, 'courier_units': 22.5, 'fert_applied': 6.4, 'herd_rewrites': 8.0, 'or2_changed_vs_v39': 13.8, 'or2_reordered': 23.6, 'or2_rival_harvest': 1447.6, 'or2_rival_sold': 1618.8, 'or2_slot_swaps': 1.8, 'sr_turns': 5.5, 'sr_units': 34.8}
+     self-report: {'cs_decision': 'shoprule@150', 'cs_ev': 'COW:-379,GOOSE:1588', 'hd2_decision': 'keep@241'}
+  population  cash   119399  sell_revenue=162964 units_sold=2006 units_bought=1159 s_total=-46564 s_hire=-4467 s_seed=-6570 s_animal=-7188 orders_refused=54
+     revenue by item: STRAWBERRY=47166 MILK=33175 WHEAT=33083 FERTILIZER=15290 MELON=14267 WOOL=10935
+     fired: {'budget_hits': 2.0, 'evaluations': 4476.2, 'gain': 266.1, 'search_turns': 7.9}

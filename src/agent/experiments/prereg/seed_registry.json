@@ -53,7 +53,9 @@
   "6252-6295",
   "6296-6327",
   "6340-6343",
-  "6600-6615"
+  "6600-6615",
+  "7264-7279",
+  "7280-7295"
  ],
  "historical_reuse_audit": {
   "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -730,6 +732,19 @@
    "band_verification": "ladder cache held 0 rows for 6600-6615 and 0 rows anywhere in 6480-6700 before allocation",
    "sealed": "6480-6487 left untouched and unread",
    "report_rule": "strength is claimed only where the per-pair MEDIAN clears the 500-coin floor; below that, tie"
+  },
+  "oss_melon_v53_mechanism_20260925": {
+   "card": "CARD-OSS-MELON-V53-MECHANISM-20260925",
+   "branch": "exp/win/oss-mechanism-telemetry",
+   "purpose": "Read why v53 beats melon out of the packages' own telemetry and the engine's own coin ledger, after CARD-MELON-COUNTER-STACK-20260925 closed the module-transplant route. Also prices the standing local-versus-online contradiction: shepherds-ledger beats v53 locally by +881 (39W9L, three generations) yet reads 2057.0 on the board against v53's frozen 2306.6.",
+   "bands": [
+    {"lo": 7264, "hi": 7279, "seats": 2, "use": "G1 observation, 4 pairings, no gameplay edit"},
+    {"lo": 7280, "hi": 7295, "seats": 2, "use": "G2 intervention, read only if G1 names a difference above one band scatter"}
+   ],
+   "band_verification": "tools/check_seed_band_free.py reported FREE for both bands against 270 registry copies read from every ref and every worktree working copy, with 0 ladder-cache rows",
+   "precision": "the same matchup carries a band-to-band scatter of 754 coins on 16-cluster bands, so this card claims nothing below 1,500 coins",
+   "sealed": "6480-6487 untouched and unread; 7216-7263 already consumed by the previous card and used only as prior evidence",
+   "not_authorizing": "no upload, no slot or incumbent change, no candidate. A DIAGNOSTIC card may only name a mechanism and the intervention that would test it."
   }
  },
  "reserved_future_blocks": {
