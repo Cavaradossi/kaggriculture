@@ -1,0 +1,24 @@
+{
+ "card_id": "CARD-OPPONENT-WEAKNESS-CENSUS-20260925",
+ "class": "DIAGNOSTIC",
+ "lane": "selector",
+ "status": "PLAN_READY",
+ "registered_at": "2026-09-25T07:45:00+00:00",
+ "authorized_by": "operator 2026-09-25: 先测弱项普查，完成后无论如何转 RL 空间-记忆表示",
+ "submission_capable": false,
+ "distance_to_upload": "far; a go/no-go on whether opponent-conditioned selection (self-research family B) has headroom worth a PRODUCTION_CANDIDATE card.",
+ "question": "在候选池上，一个'按对手选择哪个包'的条件选择器，相对'固定用最好的单个包'，oracle 上界增益是多少？若上界 < +2,000/簇，(B) 关闭；若有稳定且够大的按对手发散，才值得开选择器卡。",
+ "why": "非传递循环存在(reactive-v7 > pipe18 > V50 > reactive-v7, EXPERIMENT_HISTORY:246)，说明按对手确实可能发散；但选择器的价值上限必须量化，且无条件随机混合不超过最佳纯策略(RESEARCH:147)——只有可辨识的按对手稳定发散才给选择器上界。(B) 的自研部分是'选择/路由逻辑+验证'，包归原作者。",
+ "method": {
+  "G0_zero_game": "从已提交的 all-bands 折叠榜(replay_catalog/.../oss-ladder-2026-09-25-collapsed-all-bands.json)读每对 mean_margin(左-右)与 resolvable 标志；构造'每个对手 O 上，候选池里最大 margin(C vs O) 减去 最佳单包对 O 的 margin'的 oracle 选择增益上界(只用过 500 地板的可分辨对，跨带取均值)。不新跑引擎局。",
+  "G1_fresh_only_if_sparse": "若候选-对手公共对有<2个可分辨、G0 判 UNQUANTIFIED，才登记一个小配对带(<=8 seeds x2 seats)真对手普查；本卡默认先跑 G0。",
+  "G2_decision": "oracle 选择增益 >= +2,000/簇 -> 开条件选择器 PRODUCTION_CANDIDATE；否则 DECIDED_SELECTOR_NO_HEADROOM 关闭 (B)。"
+ },
+ "candidate_pool_note": "候选池=我们可出货的可恢复包族(公开复现件为主，选择逻辑才是自研)。镜像座位不双计；簇=一个 seed 两座位均值。",
+ "budget": "G0 zero engine games; G1 only if needed, <=32 games serial.",
+ "metrics": ["oracle_selection_gain_per_round", "per_opponent_divergence_sign_stability", "resolvable_pair_share", "clears_2000_bar"],
+ "stop_conditions": ["board too sparse to identify per-opponent divergence -> UNQUANTIFIED, defer to (C)", "oracle gain below the bar -> close (B)"],
+ "forbidden": ["用 publicScore 当每局金币", "把不显著当不劣", "引用折叠榜序数作强度", "从候选全为开源就判选择器无价值(选择逻辑是自研)"],
+ "deliverables": ["results/selector_gain.json", "verdict line", "RESEARCH note; regardless of result the next card is the (C) RL spatial-memory repr"],
+ "decision": {"status": "OPEN"}
+}
