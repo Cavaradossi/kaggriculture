@@ -53,7 +53,9 @@
   "6252-6295",
   "6296-6327",
   "6340-6343",
-  "6600-6615"
+  "6600-6615",
+  "6616-6631",
+  "6632-6647"
  ],
  "historical_reuse_audit": {
   "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -730,6 +732,32 @@
    "band_verification": "ladder cache held 0 rows for 6600-6615 and 0 rows anywhere in 6480-6700 before allocation",
    "sealed": "6480-6487 left untouched and unread",
    "report_rule": "strength is claimed only where the per-pair MEDIAN clears the 500-coin floor; below that, tie"
+  },
+  "oss_strength_ranking_top_tier_multigen_20260925": {
+   "card": "CARD-OSS-STRENGTH-RANKING-20260925",
+   "branch": "exp/win/oss-mechanism-inventory",
+   "purpose": "Second and third seed generations for the top tier only. At generation 1 (6600-6615, 16 clusters) 27 of the 66 pairs inside the top 12 sat under the 500-coin floor, including shepherds-ledger versus pipe18 at +268 and clone-race versus pipe18 at +302, so the upper order was undecidable while the 3-cycles through ahmed v53 were already resolvable.",
+   "players": "the 12 content hashes that finished generations 1 above ahmed v45: a46d3f67db60 melon, 98df1455ad92 population, d6565929be52 v15-stack, 80b97ae30c0f shepherds-ledger, 60b1a32efd70 clone-race, 2ee689fdc58f ahmed v57, a4a563c66ea8 pipe18, 20fe549dd457 ahmed v53, 661d35ff8512 2965-hybrid, adba6a9fc121, 8873c4bc1229, d07e96b5f1ef",
+   "bands": [
+    {
+     "lo": 6616,
+     "hi": 6631,
+     "seats": 2,
+     "games": 2112
+    },
+    {
+     "lo": 6632,
+     "hi": 6647,
+     "seats": 2,
+     "games": 2112
+    }
+   ],
+   "band_verification": "ladder cache held 0 rows for any seed in 6616-6647 before allocation (verified by listing every cache row with 6480 <= seed <= 6700: only 6600-6615 present, 272 rows each)",
+   "claim_rule": "unchanged from generation 1: an edge is citable only where the per-cluster median margin is >= 500 coins pooled over the generations played. The floor is not lowered because more clusters are available.",
+   "precision_report": "the pooled per-cluster standard deviation and its standard error are reported per pair next to the median, so what the extra generations bought is visible instead of asserted. No second threshold is introduced.",
+   "stopping_rule": "if after 48 clusters a pair still has median < 500 or its sign is not stable against the mean, it stays a tie and the cycle answer is reported as-is.",
+   "sealed": "6480-6487 still untouched and unread; generation 1 rows are reused, not re-played",
+   "not_authorizing": "no upload, no slot or incumbent change, no promotion evidence. This band measures an order among other people's code."
   }
  },
  "reserved_future_blocks": {
