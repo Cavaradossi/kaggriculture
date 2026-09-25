@@ -1,0 +1,53 @@
+{
+ "card_id": "CARD-TOP-TEAM-FARM-STRUCTURE-DIFF-20260925",
+ "gate": "G2_funding_bar",
+ "captured_at": "2026-09-25T11:46:58+00:00",
+ "source": "tools/_g2_coop_cadence_pairing.py --phase all, three hook variants (validation band 6864-6869, 2 examiners, both seats averaged per cluster)",
+ "decision": "DECIDED_COOP_CADENCE_NO_GAIN",
+ "production_change": "none. The hook stays COOP_CADENCE_ENABLED=False; Phase A proves the patched file with the flag off is step-for-step and coin-for-coin identical to origin/main's entry (8/8 triples).",
+ "variants_measured": {
+  "v1_replace_in_place": {
+   "mean_delta_coins_per_cluster": -76524.8,
+   "sd": 23252.6,
+   "clusters_ahead": 0,
+   "clusters_behind": 12,
+   "why": "the hook took MOVE and work verbs away from walking workers (~160 fires per seat-season), consuming a tape step each time"
+  },
+  "v2_defer_through_queue": {
+   "mean_delta_coins_per_cluster": -72490.6,
+   "sd": 21782.5,
+   "clusters_ahead": 0,
+   "clusters_behind": 12,
+   "why": "deferring the displaced verb still stopped the worker one step early, which re-anchors every later tile verb of the tape -- the card 31 failure mode, now with a price tag"
+  },
+  "v3_idle_workers_only": {
+   "mean_delta_coins_per_cluster": 1.5,
+   "sd": 1344.3,
+   "clusters_ahead": 7,
+   "clusters_behind": 5,
+   "per_examiner": {
+    "2536d41ed5a0": 516.3,
+    "80b97ae30c0f": -513.3
+   },
+   "hook_fires_per_cluster": [
+    10,
+    12,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38
+   ]
+  }
+ },
+ "reading": "The egg gap is not untended coops that a safety net can pick up. With only PASS verbs eligible to be redirected, the rule fires 10-38 times per cluster (5-19 per seat-season) and the paired mean is +1.5 coins per cluster against a 2,000 bar; with sd 1,344 over 12 clusters the standard error is 388, so a real +2,000 effect would have shown up. The parent already tends the animals it has; the difference versus the field's top is how many animals and how much land their season plan commits to, which is a plan-level difference and not reachable by swapping verbs on top of a fixed tape.",
+ "reusable_measurement": "Two variants quantify how expensive verb surgery is on this family of agents: taking or delaying one tape verb ~160 times a season costs 72,000-76,500 coins per cluster, i.e. roughly 450 coins per displaced step. Any future mechanism that edits the tape's per-step verbs must pay that price and is unlikely to be worth it; mechanisms must either ride idle steps or change the plan upstream.",
+ "gates_not_run": "the sealed promotion block 6880-6895 was never read; the bar was not lowered and no variant was promoted",
+ "next_action_owner": "operator",
+ "state_of_the_lane": "third production-shaped candidate measured today (distillation frame, clone from top-team data, coop cadence safety net). The farm-structure reading that survives is that the top of the field commits more land and more animals than our plan does -- which is the plan-generation and construction lane, both of which have their own decided records."
+}

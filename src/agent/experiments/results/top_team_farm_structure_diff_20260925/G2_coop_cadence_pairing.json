@@ -1,0 +1,241 @@
+{
+ "captured_at": "2026-09-25T11:43:36+00:00",
+ "kind": "g2_coop_cadence_pairing",
+ "card_id": "CARD-TOP-TEAM-FARM-STRUCTURE-DIFF-20260925",
+ "band": {
+  "name": "build_validation",
+  "lo": 6864,
+  "hi": 6869
+ },
+ "unique_change": "coop_cadence post-processor, off by default; FEED when the animal is unfed and this worker holds wheat, else CARE when uncared, else HARVEST when the structure has yield",
+ "phase_A": [
+  {
+   "seed": 6864,
+   "examiner": "2536d41ed5a0",
+   "seat": 0,
+   "pristine_stream": "6511ae2232fec12e",
+   "off_stream": "6511ae2232fec12e",
+   "pristine_reward": 52918.0,
+   "off_reward": 52918.0,
+   "identical": true
+  },
+  {
+   "seed": 6864,
+   "examiner": "2536d41ed5a0",
+   "seat": 1,
+   "pristine_stream": "6511ae2232fec12e",
+   "off_stream": "6511ae2232fec12e",
+   "pristine_reward": 52918.0,
+   "off_reward": 52918.0,
+   "identical": true
+  },
+  {
+   "seed": 6864,
+   "examiner": "80b97ae30c0f",
+   "seat": 0,
+   "pristine_stream": "fcd75c012f39142d",
+   "off_stream": "fcd75c012f39142d",
+   "pristine_reward": 92675.0,
+   "off_reward": 92675.0,
+   "identical": true
+  },
+  {
+   "seed": 6864,
+   "examiner": "80b97ae30c0f",
+   "seat": 1,
+   "pristine_stream": "fcd75c012f39142d",
+   "off_stream": "fcd75c012f39142d",
+   "pristine_reward": 92675.0,
+   "off_reward": 92675.0,
+   "identical": true
+  },
+  {
+   "seed": 6865,
+   "examiner": "2536d41ed5a0",
+   "seat": 0,
+   "pristine_stream": "c70717184cff5d1e",
+   "off_stream": "c70717184cff5d1e",
+   "pristine_reward": 107226.0,
+   "off_reward": 107226.0,
+   "identical": true
+  },
+  {
+   "seed": 6865,
+   "examiner": "2536d41ed5a0",
+   "seat": 1,
+   "pristine_stream": "c70717184cff5d1e",
+   "off_stream": "c70717184cff5d1e",
+   "pristine_reward": 107226.0,
+   "off_reward": 107226.0,
+   "identical": true
+  },
+  {
+   "seed": 6865,
+   "examiner": "80b97ae30c0f",
+   "seat": 0,
+   "pristine_stream": "143ff1706358f67b",
+   "off_stream": "143ff1706358f67b",
+   "pristine_reward": 107345.0,
+   "off_reward": 107345.0,
+   "identical": true
+  },
+  {
+   "seed": 6865,
+   "examiner": "80b97ae30c0f",
+   "seat": 1,
+   "pristine_stream": "143ff1706358f67b",
+   "off_stream": "143ff1706358f67b",
+   "pristine_reward": 107345.0,
+   "off_reward": 107345.0,
+   "identical": true
+  }
+ ],
+ "phase_A_verdict": "PASS",
+ "clusters": [
+  {
+   "seed": 6864,
+   "examiner": "2536d41ed5a0",
+   "off_cluster": 52918.0,
+   "on_cluster": 52995.0,
+   "delta": 77.0,
+   "all_done": true,
+   "hook_fires_total": 38,
+   "harvest_verb_off": 952,
+   "harvest_verb_on": 954
+  },
+  {
+   "seed": 6864,
+   "examiner": "80b97ae30c0f",
+   "off_cluster": 92675.0,
+   "on_cluster": 91731.0,
+   "delta": -944.0,
+   "all_done": true,
+   "hook_fires_total": 38,
+   "harvest_verb_off": 952,
+   "harvest_verb_on": 954
+  },
+  {
+   "seed": 6865,
+   "examiner": "2536d41ed5a0",
+   "off_cluster": 107226.0,
+   "on_cluster": 108846.0,
+   "delta": 1620.0,
+   "all_done": true,
+   "hook_fires_total": 38,
+   "harvest_verb_off": 952,
+   "harvest_verb_on": 954
+  },
+  {
+   "seed": 6865,
+   "examiner": "80b97ae30c0f",
+   "off_cluster": 107345.0,
+   "on_cluster": 107450.0,
+   "delta": 105.0,
+   "all_done": true,
+   "hook_fires_total": 12,
+   "harvest_verb_off": 950,
+   "harvest_verb_on": 952
+  },
+  {
+   "seed": 6866,
+   "examiner": "2536d41ed5a0",
+   "off_cluster": 116537.0,
+   "on_cluster": 116031.0,
+   "delta": -506.0,
+   "all_done": true,
+   "hook_fires_total": 38,
+   "harvest_verb_off": 952,
+   "harvest_verb_on": 954
+  },
+  {
+   "seed": 6866,
+   "examiner": "80b97ae30c0f",
+   "off_cluster": 100762.0,
+   "on_cluster": 98011.0,
+   "delta": -2751.0,
+   "all_done": true,
+   "hook_fires_total": 38,
+   "harvest_verb_off": 952,
+   "harvest_verb_on": 954
+  },
+  {
+   "seed": 6867,
+   "examiner": "2536d41ed5a0",
+   "off_cluster": 49119.0,
+   "on_cluster": 48948.0,
+   "delta": -171.0,
+   "all_done": true,
+   "hook_fires_total": 38,
+   "harvest_verb_off": 952,
+   "harvest_verb_on": 954
+  },
+  {
+   "seed": 6867,
+   "examiner": "80b97ae30c0f",
+   "off_cluster": 59107.0,
+   "on_cluster": 59220.0,
+   "delta": 113.0,
+   "all_done": true,
+   "hook_fires_total": 38,
+   "harvest_verb_off": 952,
+   "harvest_verb_on": 954
+  },
+  {
+   "seed": 6868,
+   "examiner": "2536d41ed5a0",
+   "off_cluster": 120290.0,
+   "on_cluster": 120554.0,
+   "delta": 264.0,
+   "all_done": true,
+   "hook_fires_total": 10,
+   "harvest_verb_off": 928,
+   "harvest_verb_on": 930
+  },
+  {
+   "seed": 6868,
+   "examiner": "80b97ae30c0f",
+   "off_cluster": 95204.0,
+   "on_cluster": 93552.0,
+   "delta": -1652.0,
+   "all_done": true,
+   "hook_fires_total": 38,
+   "harvest_verb_off": 952,
+   "harvest_verb_on": 954
+  },
+  {
+   "seed": 6869,
+   "examiner": "2536d41ed5a0",
+   "off_cluster": 77158.0,
+   "on_cluster": 78972.0,
+   "delta": 1814.0,
+   "all_done": true,
+   "hook_fires_total": 38,
+   "harvest_verb_off": 952,
+   "harvest_verb_on": 954
+  },
+  {
+   "seed": 6869,
+   "examiner": "80b97ae30c0f",
+   "off_cluster": 69569.0,
+   "on_cluster": 71618.0,
+   "delta": 2049.0,
+   "all_done": true,
+   "hook_fires_total": 38,
+   "harvest_verb_off": 952,
+   "harvest_verb_on": 954
+  }
+ ],
+ "summary_phase_B": {
+  "clusters": 12,
+  "mean_delta": 1.5,
+  "sd_delta": 1344.3,
+  "clusters_ahead": 7,
+  "clusters_behind": 5,
+  "resolution_floor_coins": 500,
+  "funding_bar_coins": 2000,
+  "per_examiner": {
+   "2536d41ed5a0": 516.3,
+   "80b97ae30c0f": -513.3
+  }
+ }
+}

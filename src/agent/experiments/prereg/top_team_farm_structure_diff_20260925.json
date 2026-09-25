@@ -2,7 +2,7 @@
  "card_id": "CARD-TOP-TEAM-FARM-STRUCTURE-DIFF-20260925",
  "class": "PRODUCTION_CANDIDATE",
  "lane": "planning",
- "status": "PLAN_READY",
+ "status": "DECIDED",
  "registered_at": "2026-09-25T10:26:00+00:00",
  "authorized_by": "portfolio synthesis after two PRODUCTION_CANDIDATE cards decided today by measurement: CARD-SPATIAL-MEMORY-RL-20260925 (G1_FAIL_ON_CASH_FIDELITY) and CARD-TOP-TEAM-ORDER-SCHEDULE-GAP-20260925 (NO_ORDER_SCHEDULE_GAP). This card spends the remaining unique capability of the new asset.",
  "submission_capable": true,
@@ -89,6 +89,21 @@
  ],
  "first_step": "G0: sample both sides' tile arrays at days 5/10/15/20/25/29 into the same table shape, join with the published order volumes, and report the largest structure difference that carries money.",
  "decision": {
-  "status": "OPEN"
+  "status": "DECIDED_COOP_CADENCE_NO_GAIN",
+  "decided_at": "2026-09-25T11:46:58+00:00",
+  "evidence": "src/agent/experiments/results/top_team_farm_structure_diff_20260925/G2_decision.json, G2_coop_cadence_pairing.json, G1_parent_crop_trigger_census.json, G1_product_mass_balance.json, G0_farm_structure_diff.json",
+  "readings": "G0 positive (four structure quantities pass the money-linked test); G1 mass balance (five of nine lines at parity or ahead, tomato absent but only ~1,302 coins/season, egg 23.6 vs 59.4 with a 2,258 link); G2 negative (idle-only coop hook: +1.5 coins/cluster, sd 1,344, 7 ahead 5 behind, fires 10-38 per cluster; the two earlier variants that touched move verbs cost -72,490 and -76,525 per cluster)",
+  "production_defaults": "unchanged; the hook is off and proven inert against origin/main",
+  "bands": "6848-6863 and 6864-6879 consumed; 6880-6895 never read, closed with the card",
+  "next_action_owner": "operator"
+ },
+ "assembly": {
+  "method_family": "deterministic post-processor over the tape action, observation-only",
+  "decision_scope": "single tile-verb slot per worker per step, idle steps only",
+  "deployment_form": "in entry main.py behind COOP_CADENCE_ENABLED, no new file, no model, no search",
+  "base_policy": "production shop-router-0909 entry at origin/main b9b62c5",
+  "unique_change": "PASS -> FEED/CARE/HARVEST when the worker stands on an animal structure that is unfed with wheat in hand, uncared, or holding yield",
+  "fallback": "flag off returns the tape action untouched; the entry's existing schema-valid PASS fallback still guards any exception",
+  "compatibility_matrix": "not run -- the mechanism failed its paired gate before combination testing, so no ablation ladder was built"
  }
 }

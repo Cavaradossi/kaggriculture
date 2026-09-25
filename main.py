@@ -79,6 +79,7 @@ class DayState:
         self.queues = {}
         self.sale_due_step = -1
         self.advanced_sales = {}
+        self.coop_overrides = 0
 
 
 def repair_weeds(action, view, state, step):
@@ -97,6 +98,46 @@ def repair_weeds(action, view, state, step):
         blocked = (queue[0][0] in WEED_BLOCKED_WORK
                    and isinstance(tile, dict) and tile.get("kind") == "WEED")
         workers[worker] = ["DIG"] if blocked else queue.popleft()
+    action["farmer"], action["hands"] = workers[0], workers[1:]
+
+
+COOP_CADENCE_ENABLED = False
+COOP_IDLE_WORK = ("PASS",)
+
+
+def coop_cadence(action, view, state, step):
+    """Feed, then care, then harvest whatever structure a worker is standing on.
+
+    Inert unless COOP_CADENCE_ENABLED is set, so the shipped tape behaviour is unchanged. The
+    wheat check mirrors the engine: FEED takes one wheat out of that worker's own inventory and
+    silently does nothing without it, which would waste the turn.
+
+    Only a worker whose tape verb is PASS may be redirected. Two earlier drafts let it take a
+    move or any work verb and deferred the displaced verb through the queue; both lost about
+    72,000-76,500 coins per cluster over 12 clusters because stopping a walking worker re-anchors
+    the whole tape plan, which is the failure recorded for the parent in card 31.
+    """
+    if not COOP_CADENCE_ENABLED:
+        return
+    workers = [action.get("farmer") or ["PASS"], *(action.get("hands") or [])]
+    for worker in range(min(len(workers), len(view.positions))):
+        current = workers[worker]
+        if not current or current[0] not in COOP_IDLE_WORK:
+            continue                      # a worker on its way somewhere stays on its way
+        x, y = view.positions[worker]
+        tile = view.tiles[y][x]
+        if not (isinstance(tile, dict) and tile.get("animal")):
+            continue
+        if not tile.get("fed_today") and view.inventory(worker).get("WHEAT", 0) >= 1:
+            wanted = "FEED"
+        elif not tile.get("cared_today"):
+            wanted = "CARE"
+        elif int(tile.get("yield_units") or 0) > 0:
+            wanted = "HARVEST"
+        else:
+            continue
+        workers[worker] = [wanted]
+        state.coop_overrides += 1
     action["farmer"], action["hands"] = workers[0], workers[1:]
 
 
@@ -215,6 +256,7 @@ class Policy:
         tape = self.tapes[state.plan]
         action = copy.deepcopy(tape[step])
         repair_weeds(action, view, state, step)
+        coop_cadence(action, view, state, step)
         subtract_advanced_sales(action, state, step)
         advance_sales(action, view, state, tape, step)
         action["market"] = action["market"][:MAX_ORDERS]

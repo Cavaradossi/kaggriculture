@@ -1493,20 +1493,21 @@
    "our_structure_read_band": {
     "lo": 6848,
     "hi": 6863,
-    "consumed": false
+    "consumed": true
    },
    "build_validation": {
     "lo": 6864,
     "hi": 6879,
-    "consumed": false
+    "consumed": true
    },
    "promotion_h2h": {
     "lo": 6880,
     "hi": 6895,
     "consumed": false,
-    "sealed_unread": true
+    "sealed_unread": true,
+    "closed": true
    },
-   "status": "PLAN_READY",
+   "status": "DECIDED_COOP_CADENCE_NO_GAIN",
    "note": "Reserved 2026-09-25 before implementation. Disjoint from consumed bands (max 6815) and from sealed 6480-6487 / 6732-6739."
   }
  },
