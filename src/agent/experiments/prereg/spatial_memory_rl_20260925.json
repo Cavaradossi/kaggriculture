@@ -1,0 +1,39 @@
+{
+ "card_id": "CARD-SPATIAL-MEMORY-RL-20260925",
+ "class": "PRODUCTION_CANDIDATE",
+ "lane": "learning",
+ "status": "PLAN_READY",
+ "registered_at": "2026-09-25T08:00:00+00:00",
+ "authorized_by": "operator 2026-09-25: 弱项普查后无论如何转 (C) RL 空间-记忆表示; 本地 venv 有 torch, 显卡 4060 8GB, Kaggle 云稍大显存勉强可用",
+ "submission_capable": true,
+ "distance_to_upload": "far. First a longitudinal slice (encode->BC warm start->real-interaction PPO->export), then the standard release set. A passing RL student still needs the EVAL-01 closed loop before any upload.",
+ "problem_ids": ["LEARN-01", "POLICY-01", "EVAL-01"],
+ "hypothesis": "A shared spatial/unit encoder over the tile grid + per-unit embeddings, a recurrent memory of the episode, and a legal-action mask -- BC-initialised then improved by real interaction -- represents the 29-step plant-water-harvest-sell + multi-day regrowth loop that the flat 80-dim last-position StudentNetwork of cards 24-27 could not, and yields >= +2,000 coins/cluster over the frozen examiners.",
+ "differentiator_vs_cards_24_27": "cards 24-27 (ppo-executor, shaped-ppo) used a FLAT 80-dim vector with 'last work position', 41-key vocab, no spatial grid and no recurrent memory; both failed the registration gate (terminal-only credit, low-activity fixed point). This card changes the REPRESENTATION OBJECT (grid + unit embeddings + GRU memory + legality mask), not just the reward shape -- RESEARCH:154 requires this be treated as untested, not a rename of the old failure.",
+ "representation": {
+  "state_encoder": "per-tile features on the board grid (kind/crop/age/watered/yield_units, animal/fed/cared, LOCKED vs owned) + farmer & each hand: position one-hot-ish + inventory vector + carried item; concatenated as a tensor, not a flattened last-position scalar",
+  "memory": "GRU over the step sequence (episode-local)",
+  "action_head": "factorised: per-unit tile verb + market order list; legal-action mask built from observation only",
+  "information_boundary": "actor/agent at deployment reads ONLY the legal observation; critic may use full state during training; at export it is pure-Python forward + greedy argmax (reuse the exportable-executor delivery pipeline, do not rebuild export)",
+  "no_online_heavy": "no MCTS/search/large-model inference online; per-turn forward stays within the 1s/60s budget (measure on the export path)"
+ },
+ "splits": {
+  "train_pool": {"lo": 6600, "hi": 6699, "purpose": "BC + PPO collection episodes"},
+  "validation": {"lo": 6700, "hi": 6715, "purpose": "model selection / early stop", "unread_until_train_pass": false},
+  "holdout_eval_band": {"lo": 6716, "hi": 6731, "purpose": "final paired vs frozen examiners", "unread_until_g1_pass": true},
+  "sealed": "6480-6487 and 6732-6739 stay sealed this card",
+  "disjoint_note": "all train/val/holdout ranges are above every consumed band (max consumed 6487) and mutually disjoint"
+ },
+ "examiners": "frozen: pipe18 (a4a563c66ea8), Ahmed V45 (2536d41e), shepherds-ledger (80b97ae30c0f), production entry (118f1ca60b4d) -- played as opponents, pinned by content hash",
+ "gates": {
+  "G0_harness_parity_and_encoder": "known-answer arm first: (a) encoder+mask self-test on a real env reset observation -- shapes correct, mask never allows an illegal verb, deterministic; (b) BC on the OLD flat repr reproduces the documented 0.7436 to prove the new harness is not silently worse; (c) zero-mutation export path byte-reproduces an existing executor episode. G0 runs no outcome claim.",
+  "G1_repr_beats_flat": "BC warm-start on the NEW spatial-memory repr must beat the flat repr on validation by both action-match AND terminal cash, else the representation is not richer -> stop (NEGATE_REPR).",
+  "G2_real_interaction_funding_bar": "PPO from the BC init, on real interaction against frozen examiners, must clear +2,000/cluster one-sided on the holdout_eval_band. Reward = real terminal cash/WDL, not BC accuracy or self-play self-improvement (RESEARCH:157)."
+ },
+ "budget": "RTX 4060 8GiB: cap encoder/student params to fit; collection serial or low worker count, lower workers under memory pressure and NEVER lower the 2 GiB guard to pass; episode ~5.3 s; hard caps collection episodes 12,000 and wall 4 h with a checkpointed rng-state resume (position-identical). Overruns disclosed in decision.json.",
+ "stop_conditions": ["G0 harness parity fails -> instrument defect, fix before any RL claim", "G1 new repr not better than flat -> close as NEGATE_REPR", "closed-loop collapses / PPO no real-interaction gain by budget end -> negate this repr+sampling protocol, report"],
+ "forbidden": ["counting BC accuracy, reward-curve rise, or self-play self-ranking as success", "inspecting the sealed bands or the holdout to tune thresholds", "treating an OSS whole-package as the student/teacher credit", "uploading without EVAL-01 closed loop + operator authorization"],
+ "deliverables": ["encoder+mask module with self-test", "BC/PPO training harness on the new repr (reusing export pipeline)", "longitudinal slice artifact + decision.json naming gates", "RESEARCH entry; upload only if G2 passes and the operator names it"],
+ "first_step": "G0(a): implement the observation->tensor encoder + legal-action mask and prove it on a real env reset obs (shapes, mask validity, determinism) before any training.",
+ "decision": {"status": "OPEN"}
+}
