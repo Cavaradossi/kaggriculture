@@ -7,6 +7,10 @@
 
 先按路线定位，再用卡 ID、submission ID、commit 或工具名搜索分卷，不必通读全部档案。
 原文中的“当前”、`PLAN_READY`、关闭路线或下一步指令是历史事实，不是现行授权。
+
+历史卡的方法族、决策范围和部署形态索引见
+`replay_catalog/references/research-method-classification.json`。该索引只做
+可追溯归类，不改变原卡结论；无法从证据确认的字段保留为未知，不按卡名猜测。
 部分记录缺合格外部来源或含过时排行榜，只能定位待核实材料，不能直接引用数字。
 引擎机制按 pin 保持有效，对手池和榜单按 [REPLAY_GOVERNANCE](REPLAY_GOVERNANCE.md) 判断时效。
 
@@ -71,6 +75,41 @@
 
 <a id="route-oss"></a>
 ### 开源复现与机制血缘
+
+#### 2026-09-23 OSS-Direct / OSS-Compose 双路线制度化与 V7-M1 组合负例
+
+开源 intake 现固定拆成两个独立产物：`direct_candidate` 负责完整包的恢复、
+去重、整包筛选和发布；`module_harvest` 负责模块边界、接口、fallback、冲突
+和迁移测试。两者共享血缘与证据，但一个失败不覆盖另一个，具体制度见
+`docs/STRATEGY.md §5`、`docs/BLUEPRINT.md §OSS intake and semantic dedup contract`
+和 `docs/OPEN_SOURCE_COMPARISON.md`。
+
+对 Pipe18 叠加 reactive-v7 市场层的既有候选
+`ART-V7-M1-ONTO-PIPE18-20260923` 做了组合归档：本地相对 Pipe18 为
+`13/0/3` seed clusters、Wilson lower `0.570`，但相对 V50 为 `14W/0D/2L`，
+而 Pipe18 parent 同块为 `16W/0D/0L`；线上 submission `56470272` 在
+`2026-09-22T17:20:24.7720555Z` 观察为 `COMPLETE`、publicScore `600.0`。
+结论是条件性收益，未形成稳健组合，不能晋级或上传替换。
+
+2026-09-23 重新运行策略模块注册表后，V50 的 `combo-pool` 大小为 `0`：
+安全层、订单层、funded opening 和 day-11 sheep 已在 V50，anti-wheat-shock
+接口阻塞，其余候选尚未完成 V50 单模块迁移或仍属
+`INCONCLUSIVE_LOW_POWER`。因此本轮没有合法的 V50 组合可继续装配；下一步
+必须先为一个未测试模块建立新的、单独预注册的 V50 迁移卡。证据见
+`src/agent/experiments/results/oss_compose_v7m1_20260923/decision.json`。
+
+随后按操作者纠正，将目标切换为同一 `0909/V45` 家族，而非要求跨血统。
+该家族的共同 `family_id` 为
+`tape-shoprouter-first2shops144-plan648-13`，从 `0909 -> V39 -> V42 ->
+V43 -> V44 -> V45 -> V46 -> V49`。以 V39 为共同父包，从已审计的 V41
+边界提取器重新生成 5 个候选，包含 funded opening、grain priority 和
+service credit 的单模块及组合版本。
+
+在源锁定 V45、seed `7000,7001`、双座位快速筛选中，5 个候选均为
+`0W/0D/4L`、零 crash；A/C/D 在该面板行为相同，B/E 形成另一组由 opening
+模块造成的行为分层。结论是“同族组合已真正执行，但本批没有 survivor”，
+不是“同族没有可组合模块”。完整结果见
+`src/agent/experiments/results/oss_compose_0909_v45_family_20260923/decision.json`。
 
 [完整原记录](history/oss.md)。V44/V45 因果表述、确认口径和 tag 恢复限制已在历史记录中更正；
 V53 上传备注保留在 [原 OSS refresh](history/oss.md#rs-074)，上传瞬间状态不当作当前值。

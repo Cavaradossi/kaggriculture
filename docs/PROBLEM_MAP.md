@@ -134,6 +134,22 @@ EVAL-01 ─ task checks, closed-loop comparison, promotion ───────
 - **指标**：按输出选择 sequence return、task completion、legal coverage、action distribution、policy/value error、OOD/fallback、p99/overage；BC fidelity、PPO loss 和训练回报仅诊断。独立闭环 W/D/L、现金效应和尾部风险由 `EVAL-01` 判定。
 - **部署与依赖**：依赖 `MECH-01`、`EVAL-01`，可消费 `VALUE-01`、`OPP-01`、`SCHED-01`；模型需固定 hash、无在线训练，导出前后动作/logits/memory 一致，符合 `POLICY-01`。BC 可作为初始化，不要求 teacher 已有 oracle gap；独立宣称蒸馏带来价值改进时须满足 `DISTILL-01`。
 
+### 3.11 方法族最小形式化字段
+
+研究卡的三层分类与方法族要素由 `tools/validate_research_card.py` 校验。以下字段只约束“声称采用该方法”的卡，不把路线名称当作证明：
+
+| 方法族 | 最小可核验要素 |
+|---|---|
+| `RL` | agent、environment、observation/state、action、reward、return、discount factor、policy、value function 或 `not_used`、transition、exploration、learning algorithm、hyperparameters、termination、evaluation |
+| `DP` | state definition、transition equation、optimal substructure、boundary conditions、recurrence/order、complexity、oracle or optimality gap |
+| `SUPERVISED_ML` | label source、feature boundary、target/loss、data split、calibration、OOD protocol、deployment consumer |
+| `OR` | decision variables、objective、hard constraints、feasibility、solver/heuristic、optimality gap、budget、fallback |
+| `HEURISTIC` | candidate generation、scoring/priority、trigger condition、applicability domain、safety condition/certificate、fallback |
+| `SEARCH` | search space、mutation/operator、evaluator、budget、acceptance rule、deduplication、compiled output |
+| `GAME_THEORY` | players、information structure、move order、payoff、opponent assumptions、solution concept、deployment output |
+
+`HYBRID` 卡必须填写 `method_components`，并为每个组件声明其最小要素；三层分类仍然必须填写。`deployment_form` 描述线上真实消费者，不描述训练过程：离线 BC/PPO 后烧录的权重是固定模型推理，不能写成线上训练。`FULL_POLICY`、`CRITICAL_NODE`、`MACRO_ACTION`、`ORDER_SELECTOR`、`PARAMETER_SELECTOR`、`RESIDUAL_PATCH` 必须反映实际改动位置。旧卡缺字段时仅标为历史未分类，不追认不存在的预注册信息。
+
 ### DISTILL-01 Oracle 压缩
 
 - **问题**：把已经证明具有独立 oracle gap 的慢策略压缩为线上 lookup、规则树或小模型。

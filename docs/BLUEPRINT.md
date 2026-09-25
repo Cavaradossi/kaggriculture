@@ -77,6 +77,24 @@ obvious regressions, but an `INCONCLUSIVE_LOW_POWER` row must not be rewritten a
 present in the selected parent is a parent capability and must not be re-applied
 by the composer.
 
+### Research method classification index
+
+`replay_catalog/references/research-method-classification.json` owns the
+retrofit classification of completed research cards. It is an index, not a
+second research-state source and not promotion evidence. Each row points to
+the preregistration and, when present, result evidence; it records the three
+orthogonal method fields, the frozen base policy, the unique change, fallback,
+classification basis and confidence. Historical verdicts are immutable.
+
+`tools/validate_research_card.py` owns schema validation for new cards. It
+accepts legacy cards without the new fields and reports them as
+`LEGACY_UNCLASSIFIED`; it fails a new or `PLAN_READY` card that lacks required
+classification or method-family elements. The tool must remain backward
+compatible with existing preregistration JSON and must not rewrite cards.
+The index is updated when a completed card is archived or its implementation
+classification is corrected. It may be retired only when its owner is moved
+to a successor index with an explicit migration note.
+
 The pipeline updates when a new OSS method is harvested, a self-developed
 module reaches a stable interface, a compatibility/safety screen changes a
 status, or the current productization parent changes.  It retires only if module
@@ -91,6 +109,36 @@ behavior-equivalent artifacts are suppressed; related behavior families remain
 separate candidates until the paired screen establishes that they can be
 collapsed.  A score gap between two uploads is a reason to reopen an
 equivalence claim, not a mechanism attribution.
+
+Every capture now produces two linked records:
+
+- `direct_candidate`: the complete recoverable package, its exact/behavior
+  dedup decision, executable screen, release readiness, and (if actually
+  uploaded) submission tag and online observation.
+- `module_harvest`: the mechanism inventory for reusable pieces, including
+  parent lineage, state/action interface, trigger, fallback, ordering
+  constraints, conflict risks, evidence level, and the first falsifiable
+  migration test.
+
+The records share source identity and DAG edges but have independent decisions.
+`direct_candidate` may be rejected while `module_harvest` remains valuable.
+`module_harvest` may not authorize upload and does not convert a whole-package
+screen into causal module evidence.
+
+The two reusable workflows are named **OSS-Direct** and **OSS-Compose**:
+
+1. **OSS-Direct** captures, restores, deduplicates, screens, audits, guards,
+   uploads, tags, and observes the strongest complete package.
+2. **OSS-Compose** harvests modules, tests them one at a time on a frozen
+   parent, admits only `RUNTIME_SAFE` or `NONREGRESSION` modules into the combo
+   pool, assembles them in explicit order, runs backward ablation, and compares
+   the result against the parent, strong OSS controls, and holdout.
+
+The composer must not copy a module already marked `PRESENT_IN_PARENT`, must
+not bypass an interface or license block, and must never treat a low-power
+screen as proof of non-regression. A failed composition is archived with its
+module ordering and conflict diagnostics so a later OSS refresh can reuse the
+negative result.
 
 The short operational path is:
 

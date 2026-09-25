@@ -554,6 +554,74 @@
     "status": "PENDING",
     "latest_two": false
    }
+  },
+  {
+   "artifact_id": "ART-V7-M1-ONTO-PIPE18-20260923",
+   "submission_ids": [
+    "56470272"
+   ],
+   "canonical_sha256": "2c84e108beb2901fb51b28ffa0be80f490a79a856171063622252de2d3f60935",
+   "canonical_sha256_v1": "d353edc0a1e0f7db95a83128a3e72ed911db617648d67536ebadee5a29eeff6a",
+   "canonical_sha256_v2": "071dff1c7f00287e6d2aa64e4a74b33c78668eb0f60913651104afa40abdb55c",
+   "canonical_sha256_v3": "2c84e108beb2901fb51b28ffa0be80f490a79a856171063622252de2d3f60935",
+   "package_sha256": "2491348465b26d978f946accb0f3e8c35fe6913bc516dfcdfcafab90d6bae4fb",
+   "source_sha256": "60b1a32efd706084e902a39f2c1d3d1cd81c08068264f454d2e3db50330e3114",
+   "source": "dist/sub-v7m1-onto-pipe18-isolated.tar.gz",
+   "behavior_fingerprint": "probe_seed0:2a9f8dba06a47adb0dc353da511dd07e5cc755e4dcb867efba2b6826ae4d87a4",
+   "source_tag": "sub/2026-09-22-v7m1-onto-pipe18-56470272",
+   "status": "COMPLETE_OBSERVED_NOT_PROMOTED",
+   "restore_eligible": false,
+   "evidence": "src/agent/experiments/results/v7_m1_onto_pipe18/decision.json",
+   "note": "Ported aurax7 reactive-v7 market microstructure onto Pipe18. Local Wilson screen passed but magnitude floor failed and the candidate underperformed its V50 control panel. Online observation was COMPLETE at 600.0 on 2026-09-22T17:20:24.7720555Z; not an incumbent replacement.",
+   "lineage": {
+    "primary_parent": "ART-OSS-PIPE18-20260922",
+    "ported_source": "aurax7/kaggriculture-shop-router-reactive-v7",
+    "behavior_family": "pipe18-plus-reactive-v7-market-layer",
+    "license_status": "OPERATOR_WAIVED_AS_WORKFLOW_GATE",
+    "dedup_status": "new canonical package; semantic family remains derivative of Pipe18 and reactive-v7"
+   },
+   "latest_public_observation": {
+    "captured_at": "2026-09-22T17:20:24.7720555Z",
+    "source": "kaggle competitions submissions -c kaggriculture --csv",
+    "kind": "submission_status_observation",
+    "submission_id": "56470272",
+    "status": "COMPLETE",
+    "public_score": 600.0,
+    "latest_two": false
+   }
+  },
+  {
+   "artifact_id": "ART-OSS-V15-MARKET-STACK-20260923",
+   "submission_ids": [
+    "56480046"
+   ],
+   "canonical_sha256": "a143cc171e06939974a52b897e2d961d9fd1ced52aaf44002170001b06e7c634",
+   "canonical_sha256_v1": "1b460c62b11895c14339e01d2ec7669548a04c912f6f9f7bc7e6fd8148790648",
+   "canonical_sha256_v2": "41341aa60f01bdeb528bb33b291bdfeea271062e41e825f0a59ceab86e7fc917",
+   "canonical_sha256_v3": "a143cc171e06939974a52b897e2d961d9fd1ced52aaf44002170001b06e7c634",
+   "source_sha256": "d6565929be5283a5decf00c986359542ee1c106d7819815f8c69ccab35e363dd",
+   "package_sha256": "61cf92fc00921f7610dce665beca64957e0f46eb8cc98cdcbbcd286edaa7a950",
+   "source": "dist/oss-v15-market-stack-20260923.tar.gz",
+   "behavior_fingerprint": "fingerprint_v1:95cbf82a6cde4065:75381939293fbd35",
+   "source_tag": "sub/2026-09-23-v15-market-stack-56480046",
+   "status": "UPLOADED_WAITING_PUBLIC",
+   "restore_eligible": false,
+   "evidence": "src/agent/experiments/results/oss_refresh_20260922_v15_vs_pipe18.json; src/agent/experiments/results/oss_refresh_20260922_v15_vs_farmer.json",
+   "note": "Operator-authorized OSS-Direct observation challenger from harveyel/kaggriculture-v15-market-stack. Archive and fixed-probe checks passed, but heterogeneous protection evidence was not complete; this is not a strict promotion claim or incumbent replacement.",
+   "lineage": {
+    "source": "harveyel/kaggriculture-v15-market-stack",
+    "behavior_family": "v15-market-stack",
+    "license_status": "LICENSE_AND_NOTICE_CAPTURED",
+    "dedup_status": "new canonical package and fixed-probe fingerprint"
+   },
+   "latest_public_observation": {
+    "captured_at": "2026-09-23T02:30:14.830000+00:00",
+    "source": "kaggle competitions submissions -c kaggriculture --csv",
+    "kind": "submission_status_observation",
+    "submission_id": "56480046",
+    "status": "PENDING",
+    "latest_two": true
+   }
   }
  ],
  "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",

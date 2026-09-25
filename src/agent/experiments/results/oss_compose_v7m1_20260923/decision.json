@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "kind": "oss_compose_result",
+  "card_id": "CARD-OSS-COMPOSE-V7M1-20260923",
+  "captured_at": "2026-09-23T01:33:55Z",
+  "source": "Existing preregistration and audited result for CARD-V7-M1-ONTO-PIPE18-20260923; strategy-module registry queue and combo-pool rerun on 2026-09-23.",
+  "routes": {
+    "direct_candidate": {
+      "artifact": "ART-V7-M1-ONTO-PIPE18-20260923",
+      "submission_id": "56470272",
+      "status": "COMPLETE_OBSERVED_NOT_PROMOTED",
+      "online_public_score": 600.0,
+      "online_observed_at": "2026-09-22T17:20:24.7720555Z"
+    },
+    "module_harvest": {
+      "modules": [
+        {
+          "module_id": "reactive_v7_market_layer",
+          "source": "aurax7/kaggriculture-shop-router-reactive-v7",
+          "parent_used": "Pipe18",
+          "unique_change": "advance_sales -> frontload market layer with trailing gated wrapper",
+          "fallback": "Pipe18 parent continuation",
+          "local_status": "RUNTIME_SAFE_BUT_NOT_PROMOTION_READY"
+        },
+        {
+          "module_id": "reactive_v7_r60_guard",
+          "source": "aurax7/kaggriculture-shop-router-reactive-v7",
+          "parent_used": "Pipe18",
+          "unique_change": "ported survival guard",
+          "fallback": "Pipe18 parent continuation",
+          "local_status": "RUNTIME_SAFE_INERT"
+        }
+      ]
+    }
+  },
+  "compose_attempt": {
+    "parent": "Pipe18",
+    "composition": [
+      "Pipe18",
+      "reactive_v7_market_layer",
+      "reactive_v7_r60_guard"
+    ],
+    "local_vs_pipe18": {
+      "seed_clusters": "13/0/3",
+      "paired_score": 0.8125,
+      "wilson_lower": 0.570,
+      "mean_margin": 657,
+      "crashes": 0
+    },
+    "local_vs_v50": {
+      "candidate_games": "14W/0D/2L",
+      "pipe18_parent_games": "16W/0D/0L",
+      "decision": "COMPOSITION_REGRESSED_RELATIVE_TO_PARENT_CONTROL"
+    },
+    "local_vs_v53": {
+      "candidate_games": "16W/0D/0L",
+      "pipe18_parent_games": "12W/0D/4L",
+      "decision": "CONDITIONAL_GAIN_ONLY"
+    },
+    "online": {
+      "submission_id": "56470272",
+      "status": "COMPLETE",
+      "public_score": 600.0,
+      "decision": "NOT_STABLE_ONLINE_ADVANTAGE"
+    }
+  },
+  "registry_rerun": {
+    "parent": "V50",
+    "combo_pool_size": 0,
+    "queueable_single_module_count": 7,
+    "blocked_or_present_count": 11,
+    "decision": "NO_LEGAL_V50_COMPOSITION_READY",
+    "reason": "All currently eligible-looking additions are either already present, interface-blocked, not tested on V50, or INCONCLUSIVE_LOW_POWER. No module reached RUNTIME_SAFE or NONREGRESSION as a new V50 capability."
+  },
+  "conclusion": "The composition idea remains valid, but this composition failed because local gains were conditional and the modules were not independently composable across the Pipe18/V50/V53 family. Retain the module insights, reject this stack as a product candidate, and require a new preregistered V50 single-module migration before assembling another stack."
+}

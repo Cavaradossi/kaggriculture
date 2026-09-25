@@ -1,5 +1,18 @@
 # 开源方案与本地实现比较
 
+## 双路线 intake
+
+每次开源入库都必须同时形成两个相互关联、结论独立的产物：
+
+- `direct_candidate`：完整开源包的恢复、去重、可运行性、统一考官筛选和发布状态；
+- `module_harvest`：从该包提取的机制模块、父包血缘、状态/动作接口、触发条件、
+  fallback、组合冲突和最小迁移测试。
+
+前者回答“现在直接提交谁”，后者回答“哪些机制值得移植和组合”。完整包
+`WORSE`、`CRASH` 或 `DUPLICATE_PAYLOAD` 不会自动抹掉方法洞见；静态方法洞见
+也不能替代整包闭环或上传门禁。模块组合必须经过单模块迁移、组合消融和未见
+考官检查，不能把多个整包直接拼接当成组合证据。
+
 本文记录公开实现的结构级审计和本地代码卫生边界。公开分数只作为带时间的外部观察，不作为机制证明或生产授权。
 
 > **Owner**：开源证据维护者。本文维护来源比较、方法证据边界和历史审计导航；当前候选、优先级、线上槽位与缺口由 [RESEARCH.md](RESEARCH.md) 唯一维护。新来源/版本进入时更新结构化账本；只有新增稳定区别或更正误判才扩充正文。完成实验进入 [开源路线历史](EXPERIMENT_HISTORY.md#route-oss)，不在本文再追加第二套实验流水账。终评后冻结。
@@ -75,6 +88,32 @@ V53 新捕获与本地冻结源码相同，已包含 V219/V233、CARROT2、PREDI
   不能写作“没有新代码”。
 - 补抓后仍须分开记录 promotion screen 和 method harvest：整包弱、重复、分析本或暂时不可提取，
   都不能自动关闭方法价值。
+- 每次 refresh manifest 完成后，必须运行 `tools/build_oss_lineage_dag.py` 并在 manifest
+  的 `lineage_tracking.status` 记录 `RECORDED_IN_DAG`；来源节点、上传节点和
+  `derived_from` 边缺一不可。没有这一步，refresh 只能算临时结果，不能算完成入库。
+
+### 2026-09-22 新一轮目录捕获与保护筛选
+
+本轮目录捕获索引为
+`replay_catalog/references/oss-captures-2026-09-22-new.json`，覆盖本次返回的
+29 个条目：6 个可提取并通过 seed-0 身份冒烟，21 个 `no_agent_extracted`，
+2 个拉取失败。它是带时间范围的目录快照，不是“全站无遗漏”的证明；失败和暂时
+不可提取的来源仍保留为方法收割对象。结果汇总见
+`replay_catalog/references/oss-refresh-2026-09-22-new.json`，并已写入
+`oss-lineage-dag.json` 的 29 个 source 节点。
+
+六个可运行来源中，`aurax7/kaggriculture-shop-router-reactive-v7` 是唯一同时
+通过两个当时 latest-two promotion controls 的候选：对 farmer-wheat 为
+16 个 seed clusters 中 15 胜 1 负，对 pipe18 为 16 胜 0 负，均无 crash。
+但在异构保护集上对 V53、V50、Peak Farm、Countering 以及 Peak holdout 均明显
+退化；因此它是 matchup-specific observation，不是当前最强候选，也没有上传。
+`harveyel/kaggriculture-v15-market-stack` 在 8-seed 初筛中表现较好，但没有进入
+16-seed/保护集发布门。其余新可运行来源在当前 latest-two 初筛中未形成严格优胜。
+
+本轮的可复用方法信号包括 reactive market horizon、same-turn sale race、
+front-loading、survival guard 和低 spread attack 的组合，但整包优势不能归因到
+其中任何一个模块。无可提取来源不写成“无 insight”；它们继续进入方法注册和后续
+人工/资产补抓队列。无候选满足发布门，`upload` 保持为 `null`。
 
 ### 机制账本（2026-09-15）
 
@@ -457,4 +496,3 @@ Solution -> controlled result -> Conclusion`：静态结构只生成待测候选
 天梯、不做机制拼接。机器可读机制行、血缘节点和证据路径见
 `replay_catalog/references/oss-mechanism-inventory.json`；人类可读的
 解释不替代该账本的 provenance 字段。
-

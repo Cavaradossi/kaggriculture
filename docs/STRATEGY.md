@@ -84,14 +84,72 @@
 
 线上遵守 AGENTS.md：离线训练后只部署验证过的固定消费者，不引入在线搜索、拟合或网络依赖。具体发布检查由 [TESTING.md](TESTING.md) 和 [SUBMIT_CHECKLIST.md](SUBMIT_CHECKLIST.md) 维护。
 
+### 4.1 方法分类制度
+
+研究路线不再用互斥的“RL / 非 RL”二分法。每张新研究卡必须同时登记三层正交分类：
+
+| 字段 | 允许值 | 含义 |
+|---|---|---|
+| `method_family` | `RL`、`DP`、`SUPERVISED_ML`、`OR`、`HEURISTIC`、`SEARCH`、`GAME_THEORY`、`HYBRID` | 产生决策或候选的主要方法；混合路线还必须列出 `method_components` |
+| `decision_scope` | `FULL_POLICY`、`CRITICAL_NODE`、`MACRO_ACTION`、`ORDER_SELECTOR`、`PARAMETER_SELECTOR`、`RESIDUAL_PATCH` | 方法实际改变哪一层决策，不从算法名称推断 |
+| `deployment_form` | `ONLINE_MODEL`、`LOOKUP_TABLE`、`COMPILED_RULES`、`FIXED_TAPE`、`HYBRID_FALLBACK` | 线上真正执行的形态；离线训练后烧录权重仍是固定模型推理，不是线上训练 |
+
+同时必须填写 `base_policy`、`unique_change` 和 `fallback`。局部 RL 不能登记为整局 RL；“PPO 训练网络、线上执行导出权重”应登记为 `RL` + 对应决策范围 + `ONLINE_MODEL`。一个方法可以有多个组件，但必须标明主组件和辅助组件。
+
+旧卡不补造历史信息。能从预注册、实现或结果确认的字段才回填，并注明 `classification_status=RETROFIT_CONFIRMED`、依据和置信度；否则使用 `UNKNOWN` 或 `NOT_RECORDED`。旧结论保持不变。方法分类是索引，不是晋级证据，也不授权上传。
+
+### 4.2 路线要素检查
+
+方法名不能替代问题形式化。研究卡按主方法补齐对应的第一性要素：
+
+- `RL`：agent、environment、observation/state、action、reward、return、discount factor、policy、value function 或 `not_used`、transition、exploration、learning algorithm、hyperparameters、termination、evaluation、deployment constraint。
+- `DP`：状态充分性、状态转移方程、最优子结构、边界条件、递推顺序、复杂度和 oracle/gap。
+- `SUPERVISED_ML`：标签来源及信息边界、特征、目标/loss、训练验证留出划分、校准、OOD 与部署消费者。
+- `OR`：决策变量、目标函数、硬约束、可行性判定、求解器/启发式、optimality gap、预算和 fallback。
+- `HEURISTIC`：候选生成、评分或优先级、触发条件、适用域、证书/安全条件和 fallback。
+- `SEARCH`：搜索空间、变异算子、评估器、预算、接受准则、去重和最终编译输出。
+- `GAME_THEORY`：玩家、信息结构、行动顺序、收益、对手假设、解概念和部署化结果。
+
+这些是研究卡的可执行字段，不是要求每张卡实现一套算法百科。缺字段的旧卡只进入历史索引；新卡或 `PLAN_READY` 卡不得绕过校验。
+
 ## 5. 开源采集与考官刷新
 
-开源 intake 同时记录两类结果：
+开源 intake 现在固定产生两条并行但不混淆的路线产物。
+
+### 5.1 整包直取（OSS-Direct）
+
+`OSS-Direct` 回答“当前直接拿哪个完整开源包最强”。每个新来源必须依次完成：
+
+1. 完整抓取并恢复 notebook、Dataset、sidecar 和入口依赖；
+2. 登记 source/package hash、固定探针行为指纹、许可证 caveat 和血缘 DAG；
+3. 做精确去重、行为去重和共享载荷/行为家族标记；
+4. 在统一、冻结的 promotion control 与异构考官池中运行可执行整包筛选；
+5. 对可运行且身份唯一的最强包执行 release audit、submission guard、上传、tag 和线上观察。
+
+整包强度只归属于该完整 artifact。整包较弱不关闭其中的方法价值；整包较强也不证明其中每个模块有独立因果贡献。
+
+### 5.2 模块组合（OSS-Compose）
+
+`OSS-Compose` 回答“哪些机制可以跨血统组合，形成比单个 OSS 整包更稳的方案”。每个来源同时进入方法采集，并按以下顺序处理：
+
+1. 识别父包、模块边界、触发条件、动作表面、状态依赖和 parent continuation fallback；
+2. 将模块登记进 `strategy-module-registry.json`，并标注 `PRESENT_IN_PARENT`、接口阻塞、低功效未定和许可证边界；
+3. 在一个冻结父包上逐模块迁移，检查非触发等价、触发率、动作差异、illegal/crash、运行时和局部闭环；
+4. 只有单模块达到 `RUNTIME_SAFE` 或 `NONREGRESSION` 才进入组合池；`INCONCLUSIVE_LOW_POWER` 只能保留为待测，不能直接装配；
+5. 按显式 `before/after` 和层级顺序做贪心装配，记录每个模块的冲突、覆盖和 fallback；
+6. 对组合包执行完整组合、逐模块关闭的反向消融，并与父包、当前最强整包和未参与选择的 holdout 比较；
+7. 只有组合结果通过严格 paired gate、保护集、package audit 和 submission guard，才允许进入发布路线。
+
+`OSS-Direct` 和 `OSS-Compose` 共享捕获、去重、DAG、replay catalog、artifact registry 和上传纪律，但成功标准不同。任何一条路线的结果都不能替代另一条路线的证据。
+
+每次 intake 至少留下以下两个可追溯对象：
 
 | 输出 | 回答的问题 |
 |---|---|
-| 整包筛选 | 此冻结包是否可运行、可恢复，是否相对 promotion control 有独立收益 |
-| 方法采集 | 哪种输入/输出、标签、执行器、搜索或学习形态可复用，证据等级和最小可证伪测试是什么 |
+| `direct_candidate` | 此冻结完整包是否可运行、可恢复，是否相对 promotion control 有独立收益，以及是否值得走上传流程 |
+| `module_harvest` | 哪种机制、输入/输出、状态依赖、执行器、搜索或学习形态可复用，接口、冲突风险、证据等级和最小可证伪测试是什么 |
+
+`direct_candidate` 的失败不得删除或覆盖 `module_harvest`；`module_harvest` 的静态洞见不得冒充 `direct_candidate` 的胜率证据。
 
 `WORSE`、`INCONCLUSIVE`、`CRASH`、`DUPLICATE_PAYLOAD` 或 notebook 未提取到 agent 不自动否定方法价值。附属 Dataset 可能包含真实资产；共享载荷不等于行为完全相同，单 seed 指纹相同也不能证明克隆。目录、代码血缘与行为家族规则见 [OPEN_SOURCE_COMPARISON.md](OPEN_SOURCE_COMPARISON.md)。
 
