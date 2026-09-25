@@ -1,0 +1,54 @@
+{
+ "card_id": "CARD-TOP-TEAM-ORDER-SCHEDULE-GAP-20260925",
+ "class": "PRODUCTION_CANDIDATE",
+ "lane": "market",
+ "status": "PLAN_READY",
+ "registered_at": "2026-09-25T09:47:00+00:00",
+ "authorized_by": "portfolio synthesis after CARD-SPATIAL-MEMORY-RL-20260925 G1 (decision G1_FAIL_ON_CASH_FIDELITY, commit 8763a60). The new asset measured there -- 47 third-party replays whose per-seat actions are genuine and engine-reproducible -- has not been spent; reading it is the next bottleneck, not another clone variant.",
+ "submission_capable": true,
+ "distance_to_upload": "staged. G0 reads data plus our own recorded/played episodes and changes no code; only a mechanism that survives G0 may be built in G1 and priced in G2. Release set and EVAL-01 sit behind that, and upload remains the operator's decision.",
+ "problem_ids": ["MARKET-01", "ECON-01", "OPP-01", "POLICY-01", "EVAL-01"],
+
+ "hypothesis": "The teams above us in the field's own recorded games run an order schedule that our production entry never issues -- a specific (verb, item, day-band) behaviour carrying material coin volume -- and adding exactly that one behaviour to the entry gains >= +2,000 coins/cluster against the frozen examiners. If no such behaviour exists, the gap between 126,180 (our best recorded season) and 132k-146k (their recorded seasons, different pools) is not an order-schedule gap and this lane closes at zero production change.",
+ "why_now": "Until 2026-09-25 we could not read a stronger team's decisions at all: the repo belief was that a downloaded episode carries only our own mirrored actions. CARD-SPATIAL-MEMORY-RL-20260925 G0b disproved that for third-party-vs-third-party episodes (46/47 with inter-seat action agreement below 0.10; 12/12 seats reproducing the recorded terminal cash exactly), so an order-level comparison against teams above us became executable for the first time.",
+ "single_question": "Which order behaviours do the top teams issue that our entry does not, at what coin volume, and does reproducing the single largest such behaviour beat our own base? Everything else (learning, layout, chassis) is out of scope for this card.",
+
+ "parent": "root main.py of origin/main at b9b62c5 (the shipping production entry), pinned by content hash in the run manifest; the paired control is that same entry run unchanged",
+ "examiners": "frozen, played live: Ahmed V45 payload 2536d41ed5a0, public-layer leader 80b97ae30c0f, production entry 118f1ca60b4d, plus the base itself as paired control",
+ "unique_change": "one behaviour class chosen by G0 (a single verb+item+day-band rule with its own trigger census), applied through the existing market-order interface; no other knob moves",
+ "fallback": "if the behaviour cannot be expressed within the per-turn order cap or the observation cannot decide it, the entry plays its current action unchanged",
+
+ "inputs": {"their_side": "47 pinned third-party episodes: per-step recorded actions (farmer/hands/market slots), per-step money per seat, market prices and shared inventory, town shops, info.seed", "our_side": "live episodes of the frozen entry on the registered band, recording the same columns", "provenance": "episode id + raw sha256 + team pair + recorded rewards, written into the run manifest"},
+ "outputs": ["a per-team, per-day order table (verb, item, quantity, issued vs engine-rejected) for their side and ours", "a gap list ranked by coin volume with the top entry named", "a trigger census of that entry inside our own parent's episodes", "if built: the patch plus the paired reading"],
+
+ "splits": {
+  "read_only_data": "the 47 third-party episodes are analysis input, not an evaluation band; no candidate plays in them",
+  "our_measurement_band": {"lo": 6800, "hi": 6815, "purpose": "our entry's own order schedule and trigger census"},
+  "build_validation": {"lo": 6816, "hi": 6831, "purpose": "paired tuning-free comparison of base vs candidate while building"},
+  "promotion_h2h": {"lo": 6832, "hi": 6847, "purpose": "the registered funding-bar pairing", "unread_until_g1_pass": true},
+  "sealed": "6480-6487 and 6732-6739 stay sealed; 6600-6731 belong to the decided RL card",
+  "disjoint_note": "all four blocks are above every previously consumed band (max 6731 reserved by the RL card) and mutually disjoint"
+ },
+
+ "metrics": {
+  "gap_volume": "coins per season passing through the behaviour in their games (realised cash deltas attributed to the orders of that class), reported per team and per day-band",
+  "our_presence": "count of the same class issued by our entry per season, and how often it is engine-rejected",
+  "trigger_census_in_parent": "how many of our own episodes would satisfy the rule at all -- card 31's lesson: a threshold registered before this census is worthless",
+  "paired_gain": "coins per cluster, candidate minus base, on one seed cluster (both seats averaged, mirrored seats are not two samples)",
+  "resolution_floor": "+/-500 coins per cluster for a single paired comparison; anything smaller is reported as unresolved, not as a win"
+ },
+
+ "gates": {
+  "G0_order_schedule_diff": "zero training, no code change. Build both tables and rank the gaps. Accept to continue requires: a behaviour class whose coin volume in their games is >= +2,000 per season AND which our entry issues zero or near-zero times (or issues and gets rejected). Otherwise close as NO_ORDER_SCHEDULE_GAP and report.",
+  "G1_trigger_census_and_build": "register the chosen class's trigger counts inside our own episodes FIRST (per-episode occurrences, the observable that decides it, the state it depends on), and only then set any threshold. A class whose trigger count is zero in our parent's real path is dropped -- no threshold is registered for a handle that never fires. Then implement the single change behind an OFF-by-default hook and prove the zero-mutation equivalence (hook off = action-identical to the parent).",
+  "G2_funding_bar": "paired candidate vs base on the promotion band, >= 8 clusters, one-sided 95%, gain >= +2,000 coins/cluster, with this arm's own stage-0 paired sd measured and reported. No candidate may lose to any frozen examiner beyond the +/-500 floor; a panel with no losing observation is SATURATED_NO_RESOLUTION and yields no ranking.",
+  "G3_release_and_closed_loop": "boundary scan, smoke720, package audit, per-turn budget, fail-closed submission guard with canonical hash and fixed-probe fingerprint, then EVAL-01. Upload only on the operator's instruction."
+ },
+
+ "budget": "G0 reads 47 stored episodes serially (peak a few hundred MB per file; never parallel with another parse) plus 16 live episodes of our entry at ~5.3 s each. G1 adds the trigger census on the same 16 episodes. G2 <= 32 paired games. No GPU, no training, no search; nothing that could touch the online budget.",
+ "attribution_limits_stated": ["recorded prices move within a step, so revenue is never recomputed from a recorded price -- only recorded per-step money deltas and issued orders are used", "the engine's own INVALID/NOOP/IGNORED order tags are used for issued-vs-accepted, not our guess", "their recorded terminal cash comes from their opponent pools, so it is a scale reference and never a paired comparison against ours", "winning against a re-simulated recorded trajectory is not beating that team; strength is only ever read from live frozen examiners (docs/PROBLEM_MAP.md:156)"],
+ "stop_conditions": ["G0 finds no class at >= +2,000/season coin volume that we lack -> NO_ORDER_SCHEDULE_GAP, zero code change", "G1 trigger census is zero inside our parent's real path -> drop the class, do not register a threshold for it", "G2 gain below the bar or unresolved -> production defaults unchanged, report", "any candidate behaviour that only shows up against a passive opponent -> not a mechanism, discard"],
+ "deliverables": ["tools/top_team_order_schedule_diff.py (both tables + ranked gap list) and its JSON artifact", "the trigger census artifact for the chosen class", "if built: the OFF-by-default patch, zero-mutation proof, paired result, decision.json", "RESEARCH.md entry; docs/EXPERIMENT_HISTORY.md line on archive"],
+ "first_step": "G0: extend the recoverability tool to emit, per team and per day, the issued order table with engine tags for the 47 third-party episodes; run our frozen entry on seeds 6800-6815 (both seats) through the same recorder; publish the ranked gap list.",
+ "decision": {"status": "OPEN"}
+}
