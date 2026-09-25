@@ -1,0 +1,73 @@
+{
+ "card_id": "CARD-OSS-LADDER-BEHAVIOUR-COLLAPSE-20260925",
+ "class": "DIAGNOSTIC",
+ "status": "PLAN_READY",
+ "registered_at": "2026-09-25T09:40:00+00:00",
+ "submission_capable": false,
+ "distance_to_upload": "none. This card changes a measurement instrument and re-reads a panel. It produces no candidate, and nothing here may be cited as promotion evidence; a board position is an open-loop screen under AGENTS.md.",
+ "authorized_by": "operator message 2026-09-25: correct the record, collapse by behaviour equivalence and re-issue the board, separate #1/#2/#4, apply the three instrument fixes, and close defects A-H from the implementation review",
+ "problem_ids": ["OSS-01 (public-method comparison)", "EVAL-01 boundary: this card stays on the screen side of the closed-loop gate"],
+ "parent_branch": "origin/main@45060be",
+ "question": "Is the open-source ladder's reported first place a property of the agents, or a property of the instrument? Re-measure the same games under an instrument that collapses identical behaviours, counts independent measurements rather than games, gates per-node coverage, refuses an unnamed seed band, and states its own resolution floor; then test the surviving order on a band nobody has seen.",
+ "hypothesis": "The board's arithmetic is sound (measured: 2456 of 2468 pairs reproduce under an independent recomputation, and 4 cached games replay to identical cash), but the reading is not: (a) 43 of 118 nodes are behaviour-identical to another node, and reported #2 and #3 are the same behaviour, so the head of the board double-weights one method; (b) the top-of-board edges are all below the instrument's measured resolution floor of about 500 coins, so 'first' is not separated from 'second' or 'fourth'; (c) a node that played 43 of 117 opponents is not comparable to one that played 117, and Bradley-Terry does not penalise the gap.",
+ "expected_if_false": "If the collapsed board still ranks the same node first with the same resolvable margins, and the unseen band reproduces the top order within the floor, then the ladder's head is a measurement of the agents and only the prose needs correcting. A failure of the collapse to move anything would also mean the dedupe is decorative, which would be a finding against this card's own premise.",
+ "frozen_parent": "tools/oss_ladder.py at origin/main@45060be, plus the existing game cache .research/oss_reproduce_20260921/ladder (16,159 rows) which is read, never rewritten, by gates G0 and G1",
+ "frozen_examiners": "the panel nodes themselves. No new opponent is introduced except production main.py, staged as a node by content hash 118f1ca60b4d.",
+ "unique_change": "the report stage of tools/oss_ladder.py: node identity collapses onto behaviour equivalence classes derived from the cache, measurements are counted independently of seat duplication, coverage and the resolution floor become part of the emitted verdict, and the seed-band selector fails closed.",
+ "inputs": {
+  "game_cache": ".research/oss_reproduce_20260921/ladder/*.json, rows of (left, right, seed, seat, cash, bad, error)",
+  "payloads": ".research/oss_reproduce_20260921/payloads, identity by sha256[:12]",
+  "config": ".workbuddy/ladder_config.json (anchors, retired, excluded, anchor_core)",
+  "seed_registry": "src/agent/experiments/prereg/seed_registry.json"
+ },
+ "outputs": {
+  "board": "replay_catalog/references/oss-ladder-<date>-collapsed.json with captured_at, source, kind",
+  "instrument": "tools/oss_ladder.py",
+  "tests": "tests/t0_contract/test_oss_ladder_behaviour_collapse.py",
+  "decision": "src/agent/experiments/results/oss_ladder_behaviour_collapse_20260925/decision.json"
+ },
+ "method": {
+  "behaviour_equivalence": "two nodes are the same behaviour if every game between them ties at exactly zero cash difference and at least four games exist. Chosen because it is observable in the cache with no budget: an exact zero in both mirrored seats of two seeds is not a tie of degree, it is the same play. Transitively closed.",
+  "independent_measurements": "for each (pair, seed), the two mirrored seats count as one measurement when their margins are equal, two when they differ. Measured on the cache: 6,607 of 7,488 seat-paired seed groups are identical, so games currently overstates the sample by close to two.",
+  "resolution_floor": "the cache carries two mutually independent seed bands (the campaign band 6408-6409 and the tool's historical 1650400+). For every pair present in both, compare the sign of each band's mean margin; the floor is the smallest |mean margin| bucket whose cross-band agreement reaches 95 percent. Measured 2026-09-25 with 827 such pairs: agreement is 100 percent at and above 500 coins (753 pairs), 53 percent in 250-500, 62 percent below 250. The floor is emitted per report, not hard-coded.",
+  "collapse_then_refit": "collapse nodes to behaviour representatives first, then fit Bradley-Terry on the collapsed graph, then drop edges below the floor and refit. Three boards, one file, so a reader can see which step moved what.",
+  "unseen_band_round_robin": "on registered band 6456-6463, play every collapsed top-tier behaviour against every other, both seats, mirrored: 10 pairs x 8 seeds x 2 seats = 160 games per tier of five."
+ },
+ "data_splits": {
+  "open": "registered band 6456-6463 (8 seeds), used once, for G2",
+  "sealed": "registered band 6464-6471 (8 seeds), not read in this card; it exists so a later confirmation pass has a genuinely unseen band",
+  "already_seen": "6408-6409 and 1650400-1650415 are historical and stay labelled as such; the tool's own docstring already forbids calling the second band unseen",
+  "disjointness": "verified against do_not_reuse before registration: 6456-6471 is free"
+ },
+ "metrics": {
+  "primary": "the ordered list of collapsed behaviours by Bradley-Terry skill, and, for each edge at the head of that list, whether its margin clears the emitted resolution floor",
+  "secondary": "independent_measurements per node, opponents_faced per node out of nodes-1, count of nodes inside a behaviour equivalence class, count of anchor_core members inside the same class",
+  "not_a_metric": "raw game count; mean margin summed across different opponents (margins do not compose in this game)"
+ },
+ "gates": {
+  "G0_instrument": "the five fixes exist and each is covered by a contract test that was seen to fail first. No games. Pass: tests green, and the existing ladder tests still pass.",
+  "G1_reissue": "report over the existing cache, 0 new games. Records: does the collapsed board keep the same node first; which edges at the head are resolvable; what coverage gate now flags. Pass: the board is emitted with the floor and the coverage columns. G1 cannot claim the first place is real; it can only say whether it survives re-description.",
+  "G2_unseen": "160 games on 6456-6463 among the collapsed top five plus production. Pass: a head-to-head comparison whose cluster count is high enough that the point estimate sits outside the resolution floor. If every top pair stays inside the floor, the verdict is NOT SEPARABLE ON THE REGISTERED BAND and the board's ordinal stops being quoted.",
+  "stop_conditions": "G0 failing twice stops the card (the instrument cannot be fixed inside its own file). G2 is capped at 192 games; if the run loses more than 10 percent of rows to errors the band is reported as poisoned and not refitted. Any OOM or worker collapse stops the batch and is recorded, not retried silently."
+ },
+ "budgets": {
+  "games": "160 planned for G2, hard cap 192. G0 and G1 cost zero.",
+  "wall": "about 6 s per game at 5 workers, so roughly 4 minutes of pool time; run in a background batch with a self-imposed segment limit",
+  "memory": "5 workers, sized to free RAM; the ladder's own history records 24 workers collapsing the machine at 1.8 GB free, so 5 is the ceiling here",
+  "disk": "160 cache rows, about 40 KB"
+ },
+ "deliverables": [
+  "tools/oss_ladder.py with the five fixes and its docstring corrected",
+  "tests/t0_contract/test_oss_ladder_behaviour_collapse.py",
+  "the collapsed board as a dated reference file with provenance fields",
+  "decision.json naming every one of defects A-H and stating which are closed, which are measured-and-kept, and which survive",
+  "a corrected sentence in docs/OPEN_SOURCE_COMPARISON.md and a dated entry in docs/RESEARCH.md"
+ ],
+ "not_authorised_by_this_card": [
+  "any upload, restore or slot change",
+  "reading the sealed band 6464-6471",
+  "citing the ladder board as evidence that a public package beats our own production",
+  "treating a board position as a promotion argument"
+ ],
+ "decision": {"status": "OPEN"}
+}
