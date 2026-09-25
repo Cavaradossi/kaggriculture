@@ -1,0 +1,53 @@
+{
+ "card_id": "CARD-PIPE18-BASE-WITH-OWN-MODULES-20260925",
+ "class": "PRODUCTION_CANDIDATE",
+ "status": "PLAN_READY",
+ "registered_at": "2026-09-25T04:05:00+00:00",
+ "authorized_by": "operator 2026-09-25: 以 pipe18 为基座，接上判正的提前卖货模块与自研计划器，跑一次配对对照",
+ "submission_capable": true,
+ "distance_to_upload": "one paired comparison, then the standard release set (package, guard, latest-two). An accepted arm still needs the EVAL-01 closed loop before any upload.",
+ "problem_ids": [
+  "PLAN-01",
+  "MARKET-01",
+  "EVAL-01"
+ ],
+ "question": "把出货入口从当前的查表+磁带那条线（每轮落后公开层前四 12,059~14,323 金币）换到我们自己的 pipe18 底盘上，再往上接我们手上判正的两个自研件，能不能把差距补回来并过 2,000 金币的门槛。",
+ "why_this_object": "本会话量到两件事：老线离公开层约 1.3 万/轮，pipe18 离公开层第一名只有 982/轮。所以缺口的大头在入口选择，不在模块。先修大头。",
+ "frozen_parent": "pipe18 chassis, .research/pipe18/pipe18_main.py, sha256[:12] a4a563c66ea8. Its bytes are pinned and it is already a ladder node, so the comparison is on the same object.",
+ "arms": {
+  "control": "pipe18 alone",
+  "sell_forward": "pipe18 + the advance-sell module (the arm that read +83.50 / +52.88 per round against two pools, +3.73 win-rate points pooled)",
+  "planner": "pipe18 + our own plan generator (season-plan generation, exp/win/season-plan-generation)",
+  "both": "pipe18 + advance-sell + planner",
+  "reference": "haideptry/the-shepherds-ledger-herd-safe-sovereign (public layer leader) and the current production entry, both played as opponents, not as bases"
+ },
+ "unique_change": "each arm differs from the control by exactly one assembled module; modules already inside the pipe18 chassis are not re-assembled",
+ "pipeline_required": "every arm must declare method_family, decision_scope, deployment_form, base_policy, unique_change and fallback, then pass the compatibility matrix, single-module transfer and safety screen before the paired run",
+ "splits": {
+  "open_band": "6472-6479 registered for this card, first use now",
+  "sealed_band": "6480-6487, not to be read until the arms are frozen",
+  "already_seen": "6408-6409, 1650400+, 6456-6463 are consumed and stay labelled as seen"
+ },
+ "metrics_primary": "per seed cluster (one seed, both seats averaged) coin margin versus the same opponent, pooled over examiners; a cluster is the unit, mirrored seats are not two samples",
+ "gates": {
+  "G0_assembly": "four arms build and run 720 steps to DONE with zero illegal actions, and the no-op control arm reproduces the frozen chassis exactly",
+  "G1_paired": "8 seeds x 2 seats x 4 arms x 2 examiners = 128 games. An arm is positive only if its one-sided 95% lower bound clears 500 coins per cluster - the resolution limit measured for this engine - not merely its mean.",
+  "G2_funding_bar": "an arm that is positive at G1 must reach +2,000 per cluster to be proposed for the closed loop. Threshold unchanged; it is not lowered to admit an arm.",
+  "stop": "if no arm clears 500 coins the card closes as DECIDED_BASE_SWAP_NO_GAIN and the public layer stays the only known path; if the sell module alone is positive but 'both' is worse, the planner is the defect and the card stops rather than adding a fourth module"
+ },
+ "budget": "128 games, ~6 s each, <=4 workers, serial with anything else heavy on this machine",
+ "deliverables": [
+  "four assembled arms under src/agent/experiments/, each with its module declaration",
+  "results dir with per-cluster margins and a decision.json naming the gates",
+  "RESEARCH.md entry; upload only if the operator names it after G2"
+ ],
+ "forbidden": [
+  "reading the sealed band",
+  "quoting the collapsed ladder ordinal as a strength claim",
+  "treating a positive open-band arm as promotion evidence",
+  "any slot or incumbent change"
+ ],
+ "decision": {
+  "status": "OPEN"
+ }
+}
