@@ -84,6 +84,16 @@ def test_the_report_counters_survive_a_guard_that_raises():
     assert namespace["_E346_REPORT"]["errors"] >= 1
 
 
+def test_a_graft_that_defines_the_guard_but_never_calls_it_is_refused():
+    appended_only = MINI_PARENT.rstrip("\n") + "\n\n" + graft.INSERTED_GUARD.lstrip("\n")
+    with pytest.raises(ValueError, match="never called"):
+        graft.assert_reachable(appended_only)
+
+
+def test_reachability_counts_calls_and_not_the_definition_line():
+    assert graft.assert_reachable(grafted()) == 1
+
+
 def test_the_pinned_parent_measured_by_the_presence_matrix_grafts_and_compiles():
     """The graft is built against the same bytes the eligibility step looked at, not a remembered path."""
     matrix = Path(__file__).resolve().parents[2] / ("src/agent/experiments/results/"

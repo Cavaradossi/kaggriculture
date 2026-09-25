@@ -17,6 +17,7 @@ Run:  python tools/oss_layer_graft.py --parent <v53 main.py> --out <grafted main
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import re
@@ -82,6 +83,27 @@ def defined_names(text: str) -> set:
 ANCHOR_DEFINITION = "def _adv_apply("
 
 
+def assert_reachable(text: str, name: str = "_e346_funded") -> int:
+    """A grafted helper nobody calls plays a whole season and looks exactly like the parent.
+
+    That is how a transplant was once mistaken for a result, so reachability is asserted here rather
+    than trusted. Calls are counted from the syntax tree, not from text: a comment that mentions the
+    name is not a call, and counting lines made this check pass on a file that only appended the
+    guard without wiring it in.
+    """
+    tree = ast.parse(text)
+    defined = any(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == name
+                  for node in ast.walk(tree))
+    calls = sum(1 for node in ast.walk(tree)
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id == name)
+    if not defined:
+        raise ValueError("the grafted %s is not defined" % name)
+    if calls < 1:
+        raise ValueError("the grafted %s is never called; this would measure nothing" % name)
+    return calls
+
+
 def build_graft(parent_text: str) -> str:
     """The parent's bytes plus exactly the guard, or a refusal that says which check failed.
 
@@ -102,6 +124,7 @@ def build_graft(parent_text: str) -> str:
     grafted = parent_text.replace(ANCHOR_DEFINITION,
                                   INSERTED_GUARD.lstrip("\n") + ANCHOR_DEFINITION, 1)
     grafted = grafted.replace(ANCHOR_ENTRY_AFTER, ANCHOR_ENTRY_AFTER + INSERTED_DECISION, 1)
+    assert_reachable(grafted)
     return grafted
 
 
