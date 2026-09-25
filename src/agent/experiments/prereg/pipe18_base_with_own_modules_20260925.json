@@ -34,7 +34,12 @@
   "G1_paired": "8 seeds x 2 seats x 4 arms x 2 examiners = 128 games. An arm is positive only if its one-sided 95% lower bound clears 500 coins per cluster - the resolution limit measured for this engine - not merely its mean.",
   "G2_funding_bar": "an arm that is positive at G1 must reach +2,000 per cluster to be proposed for the closed loop. Threshold unchanged; it is not lowered to admit an arm.",
   "stop": "if no arm clears 500 coins the card closes as DECIDED_BASE_SWAP_NO_GAIN and the public layer stays the only known path; if the sell module alone is positive but 'both' is worse, the planner is the defect and the card stops rather than adding a fourth module",
-  "G_minus_1_entry_switch": "production versus pipe18 head to head on the registered band. The switch is worth taking only if pipe18's one-sided lower bound beats production by more than the 500-coin resolution limit, and it goes ahead of the module arms if that margin also exceeds the 2,000 funding bar."
+  "G_minus_1_entry_switch": {
+   "rule": "production versus pipe18 head to head on the registered band. The switch is worth taking only if pipe18's one-sided lower bound beats production by more than the 500-coin resolution limit, and it goes ahead of the module arms if that margin also exceeds the 2,000 funding bar.",
+   "status": "DECIDED_ENTRY_SWITCH_WORTH_TAKING",
+   "result": "band 6472-6479, 48 games, 0 bad/0 error: pipe18 beats the shipping entry 8/8 at +7,315 per round (lower bound +5,170, above the funding bar); pipe18 versus the public-layer leader is -333, inside the 500-coin resolution limit; the shipping entry loses 8/8 to both. Switch the entry first, modules second.",
+   "evidence": "src/agent/experiments/results/pipe18_base_with_own_modules_20260925/entry_switch_band6472.json"
+  }
  },
  "budget": "128 games, ~6 s each, <=4 workers, serial with anything else heavy on this machine",
  "deliverables": [
