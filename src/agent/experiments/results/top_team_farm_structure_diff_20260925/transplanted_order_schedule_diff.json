@@ -1,0 +1,1278 @@
+{
+ "captured_at": "2026-09-25T10:19:12+00:00",
+ "kind": "g0_order_schedule_diff",
+ "source": "python tools/top_team_order_schedule_diff.py",
+ "card_id": "CARD-TOP-TEAM-ORDER-SCHEDULE-GAP-20260925",
+ "provenance": {
+  "audit_transplanted_from": "exp/win/spatial-memory-rl commit 9025dbc",
+  "episodes_read": 47,
+  "our_entry": "D:\\project\\Kaggriculture.top-team-order-schedule-gap\\main.py",
+  "our_seeds": [
+   6800,
+   6815
+  ],
+  "examiners": [
+   "2536d41ed5a0",
+   "80b97ae30c0f"
+  ]
+ },
+ "coin_model": "quoted price times quantity is a relative weight only; attributed coins are normalised so SELL classes sum to the recorded inflow of the season and purchase classes to its recorded outflow. HIRE uses the engine Fibonacci price in hires_today, BUY_LAND the 1k/2k/4k ladder.",
+ "caveats": [
+  "class coins are a bounded distribution of recorded money, not a per-order settlement price (prices move inside a step)",
+  "their seasons were played in their own opponent pools: behaviour comparison, not strength comparison",
+  "engine INVALID/NOOP/IGNORED tags exist only in online replays, so issued-versus-accepted is readable on their side and not on ours"
+ ],
+ "theirs": {
+  "seasons": 94,
+  "coins_per_season_by_class": {
+   "SELL:STRAWBERRY:day20": 14959.5,
+   "SELL:MELON:day10": 14105.2,
+   "SELL:STRAWBERRY:day10": 11947.9,
+   "SELL:MILK:day10": 9326.4,
+   "SELL:WHEAT:day20": 8856.7,
+   "SELL:WOOL:day20": 6660.7,
+   "SELL:MILK:day20": 6266.3,
+   "SELL:TOMATO:day20": 5917.9,
+   "SELL:CARROT:day20": 5165.0,
+   "SELL:WHEAT:day10": 5101.0,
+   "SELL:FERTILIZER:day10": 5000.9,
+   "SELL:WOOL:day10": 4900.8,
+   "SELL:FERTILIZER:day0": 4254.1,
+   "SELL:EGG:day20": 4065.2,
+   "SELL:WOOL:day0": 3530.1,
+   "SELL:MELON:day20": 3193.2,
+   "SELL:EGG:day10": 2374.3,
+   "BUY_SEED:STRAWBERRY:day0": 2289.7,
+   "BUY_SEED:MELON:day0": 2179.2,
+   "BUY_PRODUCT:WHEAT:day10": 2039.0,
+   "BUY_LAND:-:day0": 1925.4,
+   "SELL:MILK:day0": 1836.1,
+   "SELL:FERTILIZER:day20": 1670.8,
+   "BUY_PRODUCT:WHEAT:day0": 1631.6,
+   "BUY_SEED:WHEAT:day10": 1149.9,
+   "BUY_LAND:-:day10": 1148.3,
+   "SELL:WHEAT:day0": 1121.6,
+   "BUY_SEED:WHEAT:day20": 962.7,
+   "BUY_SEED:STRAWBERRY:day10": 869.9,
+   "BUY_SEED:CARROT:day20": 722.6,
+   "BUY_PRODUCT:WHEAT:day20": 699.4,
+   "SELL:CARROT:day10": 690.9,
+   "BUY_SEED:WHEAT:day0": 588.0,
+   "HIRE:-:day10": 545.6,
+   "HIRE:-:day20": 480.7,
+   "BUY_SEED:TOMATO:day10": 348.2,
+   "BUY_SEED:CARROT:day10": 304.0,
+   "BUY_PRODUCT:FERTILIZER:day10": 261.5,
+   "SELL:TOMATO:day10": 218.0,
+   "SELL:MELON:day0": 176.0
+  },
+  "orders_per_season_by_class": {
+   "HIRE:-:day10": 113.16,
+   "HIRE:-:day20": 110.09,
+   "SELL:WHEAT:day20": 77.99,
+   "HIRE:-:day0": 74.13,
+   "SELL:FERTILIZER:day0": 54.12,
+   "SELL:FERTILIZER:day10": 52.5,
+   "BUY_SEED:WHEAT:day10": 51.79,
+   "SELL:FERTILIZER:day20": 50.21,
+   "BUY_PRODUCT:WHEAT:day0": 48.14,
+   "SELL:WHEAT:day10": 47.61,
+   "SELL:STRAWBERRY:day20": 40.36,
+   "BUY_SEED:WHEAT:day20": 39.97,
+   "SELL:MILK:day20": 38.05,
+   "SELL:WHEAT:day0": 35.64,
+   "SELL:CARROT:day20": 29.79,
+   "SELL:MILK:day10": 29.69,
+   "SELL:EGG:day20": 29.17,
+   "BUY_SEED:STRAWBERRY:day0": 28.48,
+   "BUY_SEED:WHEAT:day0": 28.19,
+   "SELL:WOOL:day20": 27.67,
+   "SELL:EGG:day10": 22.35,
+   "BUY_PRODUCT:WHEAT:day10": 22.21,
+   "SELL:STRAWBERRY:day10": 21.28,
+   "BUY_PRODUCT:WHEAT:day20": 15.56,
+   "SELL:WOOL:day10": 14.67,
+   "SELL:TOMATO:day20": 14.57,
+   "SELL:MELON:day10": 13.71,
+   "BUY_PRODUCT:FERTILIZER:day20": 11.7,
+   "BUY_ANIMAL:COW:day0": 11.0,
+   "BUY_SEED:MELON:day0": 10.77,
+   "BUY_PRODUCT:FERTILIZER:day10": 10.09,
+   "SELL:CARROT:day10": 8.3,
+   "SELL:WOOL:day0": 8.29,
+   "BUY_SEED:CARROT:day20": 8.18,
+   "BUY_SEED:STRAWBERRY:day10": 8.1,
+   "BUY_SEED:TOMATO:day10": 7.32,
+   "SELL:EGG:day0": 6.24,
+   "BUY_PRODUCT:FERTILIZER:day0": 6.03,
+   "SELL:MILK:day0": 5.31,
+   "BUY_ANIMAL:SHEEP:day0": 4.63
+  },
+  "units_per_season_by_class": {
+   "SELL:WHEAT:day20": 1720.1,
+   "SELL:CARROT:day20": 1393.2,
+   "SELL:FERTILIZER:day20": 1383.2,
+   "SELL:STRAWBERRY:day20": 1326.5,
+   "SELL:MILK:day20": 1316.8,
+   "SELL:EGG:day20": 1316.4,
+   "SELL:TOMATO:day20": 1283.5,
+   "SELL:WOOL:day20": 1253.1,
+   "SELL:MELON:day20": 1196.9,
+   "SELL:MELON:day10": 1196.6,
+   "SELL:WHEAT:day10": 328.4,
+   "SELL:FERTILIZER:day10": 251.7,
+   "BUY_PRODUCT:WHEAT:day0": 179.9,
+   "BUY_PRODUCT:WHEAT:day10": 179.8,
+   "SELL:WHEAT:day0": 130.2,
+   "SELL:MILK:day10": 114.1,
+   "HIRE:-:day10": 113.2,
+   "HIRE:-:day20": 110.1,
+   "SELL:FERTILIZER:day0": 104.0,
+   "SELL:EGG:day10": 101.1,
+   "SELL:STRAWBERRY:day10": 100.2,
+   "BUY_PRODUCT:WHEAT:day20": 78.9,
+   "HIRE:-:day0": 74.1,
+   "BUY_SEED:WHEAT:day10": 67.1,
+   "BUY_SEED:WHEAT:day20": 59.3,
+   "SELL:WOOL:day10": 52.6,
+   "BUY_SEED:WHEAT:day0": 42.2,
+   "SELL:CARROT:day10": 40.5,
+   "BUY_SEED:CARROT:day20": 37.4,
+   "SELL:WOOL:day0": 35.8,
+   "BUY_ANIMAL:COW:day0": 34.9,
+   "BUY_SEED:STRAWBERRY:day0": 34.9,
+   "BUY_PRODUCT:FERTILIZER:day20": 27.9,
+   "BUY_PRODUCT:FERTILIZER:day10": 27.5,
+   "SELL:MILK:day0": 23.0,
+   "BUY_SEED:MELON:day0": 19.2,
+   "SELL:EGG:day0": 16.6,
+   "BUY_ANIMAL:GOOSE:day0": 16.5,
+   "BUY_SEED:CARROT:day10": 16.2,
+   "SELL:TOMATO:day10": 11.9
+  },
+  "gain_per_season": 121622.8,
+  "spend_per_season": 19312.8,
+  "engine_order_tags": {
+   "IGNORED": 43,
+   "NOOP": 3090,
+   "INVALID": 3957
+  },
+  "tagged_examples": [
+   "[\"IGNORED\"]",
+   "[\"IGNORED\"]",
+   "[\"IGNORED\"]",
+   "[\"IGNORED\"]",
+   "[\"IGNORED\"]",
+   "[\"IGNORED\"]"
+  ]
+ },
+ "ours": {
+  "seasons": 64,
+  "coins_per_season_by_class": {
+   "SELL:CARROT:day20": 19014.8,
+   "SELL:MELON:day20": 15358.5,
+   "SELL:MILK:day20": 14492.2,
+   "SELL:TOMATO:day20": 14235.5,
+   "SELL:WHEAT:day20": 12687.3,
+   "SELL:STRAWBERRY:day20": 11552.0,
+   "SELL:EGG:day20": 8923.2,
+   "SELL:WOOL:day20": 4002.1,
+   "SELL:STRAWBERRY:day10": 2749.4,
+   "BUY_SEED:STRAWBERRY:day0": 1932.4,
+   "BUY_SEED:MELON:day0": 1828.4,
+   "BUY_SEED:WHEAT:day10": 1809.2,
+   "BUY_PRODUCT:WHEAT:day0": 1690.6,
+   "BUY_SEED:STRAWBERRY:day10": 1463.7,
+   "BUY_SEED:WHEAT:day20": 1402.9,
+   "SELL:WOOL:day10": 1394.1,
+   "BUY_PRODUCT:WHEAT:day10": 1324.4,
+   "BUY_LAND:-:day10": 1190.4,
+   "BUY_SEED:CARROT:day20": 1019.7,
+   "SELL:FERTILIZER:day10": 759.1,
+   "BUY_LAND:-:day0": 595.2,
+   "BUY_SEED:WHEAT:day0": 573.8,
+   "BUY_PRODUCT:FERTILIZER:day10": 569.1,
+   "SELL:WHEAT:day10": 561.4,
+   "HIRE:-:day20": 500.6,
+   "SELL:MILK:day10": 487.2,
+   "SELL:MELON:day10": 480.2,
+   "HIRE:-:day10": 458.3,
+   "SELL:FERTILIZER:day20": 325.5,
+   "BUY_PRODUCT:FERTILIZER:day0": 243.0,
+   "BUY_PRODUCT:FERTILIZER:day20": 218.6,
+   "SELL:TOMATO:day10": 123.7,
+   "SELL:FERTILIZER:day0": 117.9,
+   "SELL:EGG:day10": 116.2,
+   "SELL:WOOL:day0": 112.2,
+   "SELL:CARROT:day10": 72.6,
+   "SELL:MILK:day0": 50.5,
+   "HIRE:-:day0": 49.2,
+   "BUY_PRODUCT:WHEAT:day20": 42.7,
+   "SELL:WHEAT:day0": 29.8
+  },
+  "orders_per_season_by_class": {
+   "HIRE:-:day20": 104.94,
+   "HIRE:-:day10": 102.06,
+   "BUY_SEED:WHEAT:day10": 60.88,
+   "HIRE:-:day0": 55.44,
+   "SELL:FERTILIZER:day20": 48.81,
+   "SELL:MILK:day20": 48.0,
+   "SELL:STRAWBERRY:day20": 43.31,
+   "BUY_SEED:WHEAT:day20": 43.03,
+   "SELL:WHEAT:day20": 40.75,
+   "SELL:FERTILIZER:day0": 37.47,
+   "SELL:WOOL:day20": 30.78,
+   "BUY_PRODUCT:WHEAT:day0": 30.75,
+   "BUY_SEED:WHEAT:day0": 27.97,
+   "BUY_SEED:CARROT:day20": 24.91,
+   "SELL:MILK:day10": 23.34,
+   "SELL:CARROT:day20": 23.0,
+   "SELL:FERTILIZER:day10": 20.31,
+   "SELL:EGG:day20": 19.66,
+   "SELL:WOOL:day10": 15.44,
+   "BUY_SEED:STRAWBERRY:day0": 15.0,
+   "SELL:STRAWBERRY:day10": 13.75,
+   "BUY_PRODUCT:WHEAT:day10": 13.16,
+   "SELL:WHEAT:day10": 11.47,
+   "SELL:WHEAT:day0": 11.0,
+   "BUY_SEED:STRAWBERRY:day10": 10.09,
+   "BUY_PRODUCT:FERTILIZER:day20": 7.84,
+   "SELL:MELON:day10": 7.16,
+   "BUY_SEED:MELON:day0": 7.0,
+   "BUY_PRODUCT:FERTILIZER:day10": 6.47,
+   "SELL:TOMATO:day20": 6.0,
+   "SELL:MELON:day20": 6.0,
+   "BUY_ANIMAL:COW:day0": 5.72,
+   "SELL:EGG:day10": 4.84,
+   "BUY_PRODUCT:FERTILIZER:day0": 4.75,
+   "SELL:WOOL:day0": 4.25,
+   "BUY_ANIMAL:SHEEP:day0": 4.22,
+   "BUY_ANIMAL:GOOSE:day10": 1.69,
+   "BUY_LAND:-:day0": 1.0,
+   "SELL:MILK:day0": 1.0,
+   "BUY_LAND:-:day10": 1.0
+  },
+  "units_per_season_by_class": {
+   "SELL:WHEAT:day20": 17156.7,
+   "SELL:CARROT:day20": 17048.0,
+   "SELL:FERTILIZER:day20": 10155.5,
+   "SELL:MILK:day20": 8135.4,
+   "SELL:EGG:day20": 8055.4,
+   "SELL:WOOL:day20": 6372.2,
+   "SELL:STRAWBERRY:day20": 6172.6,
+   "SELL:TOMATO:day20": 6000.0,
+   "SELL:MELON:day20": 6000.0,
+   "SELL:FERTILIZER:day10": 1132.9,
+   "SELL:STRAWBERRY:day10": 956.8,
+   "SELL:WHEAT:day10": 948.0,
+   "SELL:WOOL:day10": 476.6,
+   "SELL:MILK:day10": 241.6,
+   "SELL:MELON:day10": 197.0,
+   "SELL:EGG:day10": 143.9,
+   "SELL:CARROT:day10": 125.0,
+   "SELL:TOMATO:day10": 125.0,
+   "HIRE:-:day20": 104.9,
+   "HIRE:-:day10": 102.1,
+   "BUY_PRODUCT:WHEAT:day0": 93.3,
+   "BUY_SEED:WHEAT:day10": 75.0,
+   "SELL:FERTILIZER:day0": 65.7,
+   "BUY_PRODUCT:WHEAT:day10": 57.5,
+   "BUY_SEED:WHEAT:day20": 57.1,
+   "HIRE:-:day0": 55.4,
+   "SELL:WHEAT:day0": 50.1,
+   "BUY_SEED:WHEAT:day0": 31.1,
+   "BUY_SEED:CARROT:day20": 30.9,
+   "SELL:WOOL:day0": 29.6,
+   "BUY_PRODUCT:FERTILIZER:day20": 23.7,
+   "BUY_SEED:STRAWBERRY:day0": 20.0,
+   "BUY_PRODUCT:FERTILIZER:day10": 15.6,
+   "BUY_SEED:STRAWBERRY:day10": 13.0,
+   "BUY_SEED:MELON:day0": 12.0,
+   "SELL:MILK:day0": 12.0,
+   "BUY_ANIMAL:COW:day0": 7.7,
+   "BUY_ANIMAL:SHEEP:day0": 6.2,
+   "BUY_PRODUCT:FERTILIZER:day0": 4.8,
+   "BUY_ANIMAL:GOOSE:day10": 2.5
+  },
+  "gain_per_season": 107645.6,
+  "spend_per_season": 16912.1,
+  "engine_order_tags": {},
+  "tagged_examples": []
+ },
+ "their_per_team_coins_per_season": {
+  "DSM": {
+   "SELL:STRAWBERRY:day20": 17309.1,
+   "SELL:STRAWBERRY:day10": 16424.9,
+   "SELL:MILK:day10": 12258.2,
+   "SELL:MELON:day10": 11446.0,
+   "SELL:WHEAT:day20": 8445.7,
+   "SELL:WOOL:day20": 6099.9
+  },
+  "Unknown Mother-Goose": {
+   "SELL:STRAWBERRY:day20": 14396.3,
+   "SELL:STRAWBERRY:day10": 13912.7,
+   "SELL:MELON:day10": 11744.5,
+   "SELL:WHEAT:day20": 9314.4,
+   "SELL:MILK:day10": 8892.7,
+   "SELL:WOOL:day10": 8791.6
+  },
+  "Vadim Vasilenko": {
+   "SELL:MELON:day10": 32896.2,
+   "SELL:STRAWBERRY:day20": 20845.3,
+   "SELL:MELON:day20": 18267.4,
+   "SELL:WOOL:day20": 14206.9,
+   "SELL:TOMATO:day20": 12772.3,
+   "SELL:EGG:day20": 7082.0
+  },
+  "Majkel1337": {
+   "SELL:STRAWBERRY:day20": 15301.8,
+   "SELL:STRAWBERRY:day10": 13279.6,
+   "SELL:MELON:day10": 12531.3,
+   "SELL:MILK:day20": 10344.8,
+   "SELL:MILK:day10": 10277.8,
+   "SELL:WHEAT:day20": 9114.5
+  },
+  "Boey": {
+   "SELL:WHEAT:day20": 19117.4,
+   "SELL:WHEAT:day10": 18951.2,
+   "SELL:FERTILIZER:day10": 16804.1,
+   "SELL:MILK:day10": 12319.7,
+   "SELL:MELON:day10": 12000.4,
+   "BUY_PRODUCT:WHEAT:day10": 9163.0
+  },
+  "M & M & P & Q": {
+   "SELL:STRAWBERRY:day10": 18743.6,
+   "SELL:STRAWBERRY:day20": 15477.7,
+   "SELL:MILK:day10": 13983.3,
+   "SELL:WOOL:day20": 11628.1,
+   "SELL:MELON:day10": 11004.8,
+   "SELL:WOOL:day10": 10420.6
+  },
+  "mtmr_s1": {
+   "SELL:STRAWBERRY:day20": 17272.8,
+   "SELL:STRAWBERRY:day10": 13834.8,
+   "SELL:MELON:day10": 12550.8,
+   "SELL:MILK:day10": 11946.0,
+   "SELL:WOOL:day20": 9647.2,
+   "SELL:MILK:day20": 8766.2
+  },
+  "DECEM": {
+   "SELL:STRAWBERRY:day10": 15792.8,
+   "SELL:STRAWBERRY:day20": 14427.1,
+   "SELL:MELON:day10": 11994.2,
+   "SELL:MILK:day10": 8784.9,
+   "SELL:WHEAT:day20": 7691.9,
+   "SELL:CARROT:day20": 7477.0
+  },
+  "THIRD FARM CLUB": {
+   "SELL:MILK:day20": 18199.8,
+   "SELL:STRAWBERRY:day20": 16946.6,
+   "SELL:STRAWBERRY:day10": 11521.4,
+   "SELL:WHEAT:day20": 10396.4,
+   "SELL:MILK:day10": 9860.7,
+   "SELL:MELON:day10": 9132.7
+  },
+  "SpaTaro": {
+   "SELL:STRAWBERRY:day10": 15386.9,
+   "SELL:MELON:day10": 13851.3,
+   "SELL:WOOL:day20": 11508.7,
+   "SELL:WHEAT:day20": 11078.8,
+   "SELL:MILK:day10": 9882.8,
+   "SELL:WOOL:day10": 8181.3
+  }
+ },
+ "gap_table": [
+  {
+   "class": "SELL:MELON:day10",
+   "their_coins_per_season": 14105.2,
+   "our_coins_per_season": 480.2,
+   "gap": 13625.0,
+   "their_orders_per_season": 13.71,
+   "our_orders_per_season": 7.16
+  },
+  {
+   "class": "SELL:STRAWBERRY:day10",
+   "their_coins_per_season": 11947.9,
+   "our_coins_per_season": 2749.4,
+   "gap": 9198.5,
+   "their_orders_per_season": 21.28,
+   "our_orders_per_season": 13.75
+  },
+  {
+   "class": "SELL:MILK:day10",
+   "their_coins_per_season": 9326.4,
+   "our_coins_per_season": 487.2,
+   "gap": 8839.2,
+   "their_orders_per_season": 29.69,
+   "our_orders_per_season": 23.34
+  },
+  {
+   "class": "SELL:WHEAT:day10",
+   "their_coins_per_season": 5101.0,
+   "our_coins_per_season": 561.4,
+   "gap": 4539.6,
+   "their_orders_per_season": 47.61,
+   "our_orders_per_season": 11.47
+  },
+  {
+   "class": "SELL:FERTILIZER:day10",
+   "their_coins_per_season": 5000.9,
+   "our_coins_per_season": 759.1,
+   "gap": 4241.7,
+   "their_orders_per_season": 52.5,
+   "our_orders_per_season": 20.31
+  },
+  {
+   "class": "SELL:FERTILIZER:day0",
+   "their_coins_per_season": 4254.1,
+   "our_coins_per_season": 117.9,
+   "gap": 4136.2,
+   "their_orders_per_season": 54.12,
+   "our_orders_per_season": 37.47
+  },
+  {
+   "class": "SELL:WOOL:day10",
+   "their_coins_per_season": 4900.8,
+   "our_coins_per_season": 1394.1,
+   "gap": 3506.7,
+   "their_orders_per_season": 14.67,
+   "our_orders_per_season": 15.44
+  },
+  {
+   "class": "SELL:WOOL:day0",
+   "their_coins_per_season": 3530.1,
+   "our_coins_per_season": 112.2,
+   "gap": 3418.0,
+   "their_orders_per_season": 8.29,
+   "our_orders_per_season": 4.25
+  },
+  {
+   "class": "SELL:STRAWBERRY:day20",
+   "their_coins_per_season": 14959.5,
+   "our_coins_per_season": 11552.0,
+   "gap": 3407.5,
+   "their_orders_per_season": 40.36,
+   "our_orders_per_season": 43.31
+  },
+  {
+   "class": "SELL:WOOL:day20",
+   "their_coins_per_season": 6660.7,
+   "our_coins_per_season": 4002.1,
+   "gap": 2658.6,
+   "their_orders_per_season": 27.67,
+   "our_orders_per_season": 30.78
+  },
+  {
+   "class": "SELL:EGG:day10",
+   "their_coins_per_season": 2374.3,
+   "our_coins_per_season": 116.2,
+   "gap": 2258.1,
+   "their_orders_per_season": 22.35,
+   "our_orders_per_season": 4.84
+  },
+  {
+   "class": "SELL:MILK:day0",
+   "their_coins_per_season": 1836.1,
+   "our_coins_per_season": 50.5,
+   "gap": 1785.5,
+   "their_orders_per_season": 5.31,
+   "our_orders_per_season": 1.0
+  },
+  {
+   "class": "SELL:FERTILIZER:day20",
+   "their_coins_per_season": 1670.8,
+   "our_coins_per_season": 325.5,
+   "gap": 1345.3,
+   "their_orders_per_season": 50.21,
+   "our_orders_per_season": 48.81
+  },
+  {
+   "class": "BUY_LAND:-:day0",
+   "their_coins_per_season": 1925.4,
+   "our_coins_per_season": 595.2,
+   "gap": 1330.2,
+   "their_orders_per_season": 2.77,
+   "our_orders_per_season": 1.0
+  },
+  {
+   "class": "SELL:WHEAT:day0",
+   "their_coins_per_season": 1121.6,
+   "our_coins_per_season": 29.8,
+   "gap": 1091.8,
+   "their_orders_per_season": 35.64,
+   "our_orders_per_season": 11.0
+  },
+  {
+   "class": "BUY_PRODUCT:WHEAT:day10",
+   "their_coins_per_season": 2039.0,
+   "our_coins_per_season": 1324.4,
+   "gap": 714.6,
+   "their_orders_per_season": 22.21,
+   "our_orders_per_season": 13.16
+  },
+  {
+   "class": "BUY_PRODUCT:WHEAT:day20",
+   "their_coins_per_season": 699.4,
+   "our_coins_per_season": 42.7,
+   "gap": 656.6,
+   "their_orders_per_season": 15.56,
+   "our_orders_per_season": 0.12
+  },
+  {
+   "class": "SELL:CARROT:day10",
+   "their_coins_per_season": 690.9,
+   "our_coins_per_season": 72.6,
+   "gap": 618.3,
+   "their_orders_per_season": 8.3,
+   "our_orders_per_season": 0.12
+  },
+  {
+   "class": "BUY_SEED:STRAWBERRY:day0",
+   "their_coins_per_season": 2289.7,
+   "our_coins_per_season": 1932.4,
+   "gap": 357.3,
+   "their_orders_per_season": 28.48,
+   "our_orders_per_season": 15.0
+  },
+  {
+   "class": "BUY_SEED:MELON:day0",
+   "their_coins_per_season": 2179.2,
+   "our_coins_per_season": 1828.4,
+   "gap": 350.9,
+   "their_orders_per_season": 10.77,
+   "our_orders_per_season": 7.0
+  },
+  {
+   "class": "BUY_SEED:TOMATO:day10",
+   "their_coins_per_season": 348.2,
+   "our_coins_per_season": 0.0,
+   "gap": 348.2,
+   "their_orders_per_season": 7.32,
+   "our_orders_per_season": 0.0
+  },
+  {
+   "class": "BUY_SEED:CARROT:day10",
+   "their_coins_per_season": 304.0,
+   "our_coins_per_season": 0.0,
+   "gap": 304.0,
+   "their_orders_per_season": 4.07,
+   "our_orders_per_season": 0.0
+  },
+  {
+   "class": "SELL:MELON:day0",
+   "their_coins_per_season": 176.0,
+   "our_coins_per_season": 0.0,
+   "gap": 176.0,
+   "their_orders_per_season": 2.55,
+   "our_orders_per_season": 0.0
+  },
+  {
+   "class": "SELL:EGG:day0",
+   "their_coins_per_season": 136.6,
+   "our_coins_per_season": 0.0,
+   "gap": 136.6,
+   "their_orders_per_season": 6.24,
+   "our_orders_per_season": 0.0
+  },
+  {
+   "class": "BUY_SEED:MELON:day10",
+   "their_coins_per_season": 116.2,
+   "our_coins_per_season": 0.0,
+   "gap": 116.2,
+   "their_orders_per_season": 0.59,
+   "our_orders_per_season": 0.0
+  },
+  {
+   "class": "SELL:TOMATO:day10",
+   "their_coins_per_season": 218.0,
+   "our_coins_per_season": 123.7,
+   "gap": 94.3,
+   "their_orders_per_season": 3.51,
+   "our_orders_per_season": 0.12
+  },
+  {
+   "class": "HIRE:-:day10",
+   "their_coins_per_season": 545.6,
+   "our_coins_per_season": 458.3,
+   "gap": 87.3,
+   "their_orders_per_season": 113.16,
+   "our_orders_per_season": 102.06
+  },
+  {
+   "class": "SELL:STRAWBERRY:day0",
+   "their_coins_per_season": 79.1,
+   "our_coins_per_season": 0.0,
+   "gap": 79.1,
+   "their_orders_per_season": 2.55,
+   "our_orders_per_season": 0.0
+  },
+  {
+   "class": "BUY_PRODUCT:MELON:day0",
+   "their_coins_per_season": 73.9,
+   "our_coins_per_season": 0.0,
+   "gap": 73.9,
+   "their_orders_per_season": 0.49,
+   "our_orders_per_season": 0.0
+  },
+  {
+   "class": "HIRE:-:day0",
+   "their_coins_per_season": 118.9,
+   "our_coins_per_season": 49.2,
+   "gap": 69.7,
+   "their_orders_per_season": 74.13,
+   "our_orders_per_season": 55.44
+  }
+ ],
+ "qualifying_gaps": [],
+ "verdict": "NO_ORDER_SCHEDULE_GAP",
+ "top_gap": {
+  "class": "SELL:MELON:day10",
+  "their_coins_per_season": 14105.2,
+  "our_coins_per_season": 480.2,
+  "gap": 13625.0,
+  "their_orders_per_season": 13.71,
+  "our_orders_per_season": 7.16
+ },
+ "our_runs": [
+  {
+   "seed": 6800,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 87232.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6800,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 87232.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6800,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 75122.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6800,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 75122.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6801,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 67714.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6801,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 67714.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6801,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 97302.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6801,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 97302.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6802,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 55856.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6802,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 55856.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6802,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 62741.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6802,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 62741.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6803,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 95498.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6803,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 95498.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6803,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 148417.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6803,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 148417.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6804,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 109598.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6804,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 109598.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6804,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 108608.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6804,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 108608.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6805,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 101263.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6805,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 101263.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6805,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 95882.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6805,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 95882.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6806,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 101370.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6806,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 101370.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6806,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 76386.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6806,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 76386.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6807,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 69130.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6807,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 69130.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6807,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 70714.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6807,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 70714.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6808,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 149376.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6808,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 149376.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6808,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 149146.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6808,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 149146.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6809,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 73178.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6809,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 73178.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6809,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 118782.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6809,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 118782.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6810,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 94771.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6810,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 94771.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6810,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 102494.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6810,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 102494.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6811,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 71131.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6811,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 71131.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6811,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 69920.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6811,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 69920.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6812,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 133498.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6812,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 133498.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6812,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 99142.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6812,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 99142.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6813,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 77186.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6813,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 77186.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6813,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 101514.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6813,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 108028.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6814,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 56840.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6814,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 56840.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6814,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 98371.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6814,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 98371.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6815,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 0,
+   "reward": 69792.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6815,
+   "examiner": "2536d41ed5a0",
+   "our_seat": 1,
+   "reward": 69792.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6815,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 0,
+   "reward": 118413.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6815,
+   "examiner": "80b97ae30c0f",
+   "our_seat": 1,
+   "reward": 118413.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  }
+ ]
+}

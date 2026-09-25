@@ -7,49 +7,88 @@
  "authorized_by": "portfolio synthesis after two PRODUCTION_CANDIDATE cards decided today by measurement: CARD-SPATIAL-MEMORY-RL-20260925 (G1_FAIL_ON_CASH_FIDELITY) and CARD-TOP-TEAM-ORDER-SCHEDULE-GAP-20260925 (NO_ORDER_SCHEDULE_GAP). This card spends the remaining unique capability of the new asset.",
  "submission_capable": true,
  "distance_to_upload": "staged. G0 reads structure only, no code change; only a structure difference tied to recorded money may be built in G1 and priced in G2; the release set and EVAL-01 sit behind that. Upload remains the operator's decision.",
- "problem_ids": ["MECH-01", "SCHED-01", "ECON-01", "POLICY-01", "EVAL-01"],
-
+ "problem_ids": [
+  "MECH-01",
+  "SCHED-01",
+  "ECON-01",
+  "POLICY-01",
+  "EVAL-01"
+ ],
  "hypothesis": "The mid-season income difference between the field's top recorded seasons and our own entry is explained by what stands on their tiles during days 10-19 -- crop mix, tile use, watering coverage, hands and structures -- and reproducing the single largest such structural difference inside our entry gains >= +2,000 coins/cluster against the frozen examiners.",
  "predecessor_reading_that_motivates_this": "CARD-TOP-TEAM-ORDER-SCHEDULE-GAP-20260925 G0 found no missing order class (the largest volume where we are silent is 699 coins/season, under a third of the funding bar), but the five largest absolute gaps are all sales we already make at 1/10th to 1/30th of their volume, concentrated in days 10-19: SELL MELON 14,105 versus 480, STRAWBERRY 11,948 versus 2,749, MILK 9,326 versus 487 coins per season. Unsold volume means the product was not there, so the question moved from the order interface to the farm itself.",
  "not_a_rename_of_a_closed_lane": "The 2026-09-24 mix census (docs/RESEARCH.md section on production structure) tested marginal knob changes inside our own tape on our own distribution -- add or drop a crop, plant by unlocked shops -- and closed those. This card reads a stronger team's realised farm geometry from public per-step tile state, which was unreadable before 2026-09-25 because the mirror defect hid every other team's decisions. If their structure turns out to be ours at a different scale, this card closes at G0 and does not re-open the knob lane.",
-
  "single_question": "What is on their tiles in the mid-season that is not on ours, does it account for the recorded money difference, and does building that one structure into our entry beat our own base?",
  "unique_change": "one structural rule chosen by G0 (a single crop/land/watering/hands quantity at a named day sample), applied through the existing plan assembly; no other knob moves",
  "fallback": "if the rule cannot be satisfied by the land, seeds and cash our entry actually has at that step, the entry plays its current plan unchanged; the hook is OFF by default and must prove zero-mutation equivalence when OFF",
-
  "parent": "root main.py of origin/main at b9b62c5 (shipping production entry), pinned by content hash in the run manifest; the paired control is that same entry unchanged",
  "examiners": "frozen and live: Ahmed V45 payload 2536d41ed5a0, public-layer leader 80b97ae30c0f, production entry 118f1ca60b4d",
-
  "inputs": {
   "their_side": "47 pinned third-party episodes; per sample day the public farms[seat].tiles (plant dicts with crop, planted_day, watered_today, yield_units; coop/pasture dicts with animal), hands positions, unlocked_quadrants, money",
   "our_side": "live seasons of the frozen entry on the registered read band, recorded through the same sampler",
-  "provenance": "episode id + raw sha256 + team pair + recorded rewards in the manifest; our runs carry (seed, examiner, seat)"},
- "outputs": ["per-side structure table at day samples 5/10/15/20/25/29 (tiles by crop, empty, locked, weeds, watered coverage, structures with and without animals, hands, quadrants, money)", "a diff list joined to the order-volume gaps already published, ranked by coins at stake", "the one named structure rule and its trigger census inside our own parent", "if built: the patch plus the paired reading"],
-
+  "provenance": "episode id + raw sha256 + team pair + recorded rewards in the manifest; our runs carry (seed, examiner, seat)"
+ },
+ "outputs": [
+  "per-side structure table at day samples 5/10/15/20/25/29 (tiles by crop, empty, locked, weeds, watered coverage, structures with and without animals, hands, quadrants, money)",
+  "a diff list joined to the order-volume gaps already published, ranked by coins at stake",
+  "the one named structure rule and its trigger census inside our own parent",
+  "if built: the patch plus the paired reading"
+ ],
  "splits": {
-  "our_structure_read_band": {"lo": 6848, "hi": 6863, "purpose": "our entry's own farm geometry; no candidate involved"},
-  "build_validation": {"lo": 6864, "hi": 6879, "purpose": "behaviour check while building, never used for a claim"},
-  "promotion_h2h": {"lo": 6880, "hi": 6895, "purpose": "the registered funding-bar pairing", "unread_until_g1_pass": true},
+  "our_structure_read_band": {
+   "lo": 6848,
+   "hi": 6863,
+   "purpose": "our entry's own farm geometry; no candidate involved"
+  },
+  "build_validation": {
+   "lo": 6864,
+   "hi": 6879,
+   "purpose": "behaviour check while building, never used for a claim"
+  },
+  "promotion_h2h": {
+   "lo": 6880,
+   "hi": 6895,
+   "purpose": "the registered funding-bar pairing",
+   "unread_until_g1_pass": true
+  },
   "sealed": "6480-6487 and 6732-6739 stay sealed; 6800-6815 were consumed by the decided order-schedule card; 6600-6731 belong to the decided RL card",
-  "disjoint_note": "all blocks above every consumed band (max 6815) and mutually disjoint"},
-
+  "disjoint_note": "all blocks above every consumed band (max 6815) and mutually disjoint"
+ },
  "metrics": {
   "structure_quantity_per_farm": "count of tiles in each state at a named day sample, averaged over seat-seasons",
   "money_linkage": "the G0 coin volume of the product that structure produces, per season",
   "acceptance_test_for_continuing": "their quantity is at least 2x ours at a mid-season sample AND the matching product's sale volume gap is at least +2,000 coins/season -- a cosmetic difference must not open a build",
   "paired_gain": "coins per cluster, candidate minus base, one seed cluster = one seed with both seats averaged",
-  "resolution_floor": "+/-500 coins per cluster; smaller readings are unresolved, not wins"},
-
+  "resolution_floor": "+/-500 coins per cluster; smaller readings are unresolved, not wins"
+ },
  "gates": {
-  "G0_structure_diff": "zero training, zero code change. Build both tables and join them to the published order volumes. Accept to continue requires the money-linkage test above; otherwise close as NO_FARM_STRUCTURE_GAP and report.",
-  "G1_trigger_census_and_build": "register, inside our own parent's real episodes, how often the chosen structure could actually be built at that day (land unlocked, seeds held, cash free, hands available) BEFORE setting any threshold -- card 31's lesson is that a threshold for a handle that never fires is wasted. Then implement behind an OFF-by-default hook and prove zero-mutation equivalence with the hook off.",
+  "G0_structure_diff": "DONE 2026-09-25T10:38Z: STRUCTURE_GAP_WORTH_BUILDING. Four quantities pass the registered test (day15 plant_MELON 1.33 vs 0.00 with a 13,625 melon sale gap; day10 plant_WHEAT 19.26 vs 5.00 with 4,540; day29 plant_STRAWBERRY 4.95 vs 0.00 with 3,408; day10 animal_GOOSE 3.34 vs 0.00 with 2,258). Two instrument defects recorded in the artifact: day-boundary sampling blinds hands and watering, and intra-day replant cycles are invisible.",
+  "G1_trigger_census_and_build": "AMENDED BY MEASUREMENT BEFORE ANY BUILD: the melon difference is not a planting rule (we hold more melon tiles than they do at day 10 and zero by day 15), so G1 is a mass balance of melon -- harvested, sold, sitting in the shed, discarded at the end -- on both sides, plus the same for goose/egg. Only a broken link that our own path could act on becomes a build rule in G2.",
   "G2_funding_bar": "paired candidate versus base on the promotion band, >= 8 clusters, one-sided 95%, gain >= +2,000 coins/cluster, with this arm's own stage-0 paired sd measured and reported. No candidate may lose to any frozen examiner beyond +/-500; a panel with no losing observation is SATURATED_NO_RESOLUTION and ranks nothing.",
-  "G3_release_and_closed_loop": "boundary scan, smoke720, package audit, per-turn budget, fail-closed submission guard with canonical hash and fixed-probe fingerprint, then EVAL-01. Upload only on operator instruction."},
-
+  "G3_release_and_closed_loop": "boundary scan, smoke720, package audit, per-turn budget, fail-closed submission guard with canonical hash and fixed-probe fingerprint, then EVAL-01. Upload only on operator instruction."
+ },
  "budget": "G0 reads 47 stored episodes serially (a 31 MB parse at a time, never alongside another parse) plus 16 live seasons of our entry at ~5.3 s. G1 reuses the same recordings for the trigger census. G2 <= 32 paired games. No GPU, no training, nothing that could touch the online budget.",
- "stop_conditions": ["G0 finds no structure quantity meeting the money-linkage test -> NO_FARM_STRUCTURE_GAP, zero code change", "G1 trigger census near zero inside our own parent -> drop the rule, do not register a threshold for a handle that never fires", "G2 below the bar or unresolved -> production defaults unchanged, report", "any gain that appears only against a passive opponent -> not a mechanism, discard"],
- "forbidden": ["re-opening the 2026-09-24 marginal mix knob lane under this name -- this card reads another team's realised structure, and if it reduces to a knob change it must be reported as closed instead", "treating their recorded terminal cash as comparable to ours across different opponent pools", "counting a structure difference as a mechanism before it is linked to recorded money", "inspecting the sealed bands or the promotion block to set thresholds", "claiming an OSS base behaviour as our contribution", "uploading without EVAL-01 and operator authorization"],
- "deliverables": ["tools/top_team_farm_structure_diff.py and its G0 JSON artifact", "the trigger census artifact for the chosen rule", "if built: the OFF-by-default patch, the zero-mutation proof, the paired result, decision.json", "RESEARCH.md entry; EXPERIMENT_HISTORY line on archive"],
+ "stop_conditions": [
+  "G0 finds no structure quantity meeting the money-linkage test -> NO_FARM_STRUCTURE_GAP, zero code change",
+  "G1 trigger census near zero inside our own parent -> drop the rule, do not register a threshold for a handle that never fires",
+  "G2 below the bar or unresolved -> production defaults unchanged, report",
+  "any gain that appears only against a passive opponent -> not a mechanism, discard"
+ ],
+ "forbidden": [
+  "re-opening the 2026-09-24 marginal mix knob lane under this name -- this card reads another team's realised structure, and if it reduces to a knob change it must be reported as closed instead",
+  "treating their recorded terminal cash as comparable to ours across different opponent pools",
+  "counting a structure difference as a mechanism before it is linked to recorded money",
+  "inspecting the sealed bands or the promotion block to set thresholds",
+  "claiming an OSS base behaviour as our contribution",
+  "uploading without EVAL-01 and operator authorization"
+ ],
+ "deliverables": [
+  "tools/top_team_farm_structure_diff.py and its G0 JSON artifact",
+  "the trigger census artifact for the chosen rule",
+  "if built: the OFF-by-default patch, the zero-mutation proof, the paired result, decision.json",
+  "RESEARCH.md entry; EXPERIMENT_HISTORY line on archive"
+ ],
  "first_step": "G0: sample both sides' tile arrays at days 5/10/15/20/25/29 into the same table shape, join with the published order volumes, and report the largest structure difference that carries money.",
- "decision": {"status": "OPEN"}
+ "decision": {
+  "status": "OPEN"
+ }
 }
