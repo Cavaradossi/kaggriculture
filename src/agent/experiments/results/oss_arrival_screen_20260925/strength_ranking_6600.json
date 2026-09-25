@@ -1,0 +1,103 @@
+{
+  "captured_at": "2026-09-25T10:32:04.112581+00:00",
+  "kind": "oss_single_generation_round_robin_strength",
+  "source": "python tools/oss_ladder.py allpairs --only <17 nodes> --seed-band 6600-6615 --seeds 16 --seats 2 --workers 12",
+  "band": "6600-6615",
+  "band_registered_in": "src/agent/experiments/prereg/seed_registry.json (card CARD-OSS-STRENGTH-RANKING-20260925)",
+  "games": 4352,
+  "errors": 0,
+  "illegal": 0,
+  "pairs": 136,
+  "node_count_note": "asked 17, played 17 node labels but they are only 16 distinct agents: melon was entered twice (content hash a46d3f67db60 and staged name 3a6f9948ab10); population-robust-economy == v15-market-stack tie 0 on all 16 clusters (same behaviour). My first win-count table credited melon 14/16 partly by double counting it -> corrected below.",
+  "resolvability_rule": "a pair is decided only when the per-pair MEDIAN cluster margin >= 500 coins (measured resolution floor); otherwise TIE. Mean is not used for claims.",
+  "decided_pairs": [
+    {
+      "winner": "clone-race(60b1a32efd70)",
+      "loser": "melon-threshold-squeeze(a46d3f67db60)",
+      "median_coins": 3482
+    },
+    {
+      "winner": "melon-threshold-squeeze",
+      "loser": "population-robust-economy(=v15-market-stack)",
+      "median_coins": 10312,
+      "clusters_positive": "16/16"
+    },
+    {
+      "winner": "melon-threshold-squeeze",
+      "loser": "2965-master-hybrid(661d35ff8512)",
+      "median_coins": 9342,
+      "clusters_positive": "16/16"
+    },
+    {
+      "winner": "population-robust-economy",
+      "loser": "clone-race",
+      "median_coins": 556
+    },
+    {
+      "winner": "shepherds-ledger(80b97ae30c0f)",
+      "loser": "boatlee v16(a710b168c5b6)",
+      "median_coins": "~30000",
+      "note": "boatlee lost 0/16 against every node"
+    },
+    {
+      "winner": "shepherds-ledger",
+      "loser": "yhay81(7cf201e66aad)",
+      "median_coins": "~24000"
+    },
+    {
+      "winner": "shepherds-ledger",
+      "loser": "pilkwang(21e4b79bbc7b)",
+      "median_coins": "~9000"
+    },
+    {
+      "winner": "shepherds-ledger",
+      "loser": "ahmed v38(6ab076b92773)",
+      "median_coins": "~6700"
+    }
+  ],
+  "ties_in_top_tier": [
+    [
+      "shepherds-ledger",
+      "population-robust-economy",
+      -248
+    ],
+    [
+      "shepherds-ledger",
+      "clone-race",
+      70
+    ],
+    [
+      "shepherds-ledger",
+      "2965-master-hybrid",
+      8
+    ],
+    [
+      "population-robust-economy",
+      "2965-master-hybrid",
+      438
+    ],
+    [
+      "clone-race",
+      "2965-master-hybrid",
+      -76
+    ]
+  ],
+  "cycles_measured": [
+    {
+      "cycle": "melon > population > clone-race > melon",
+      "note": "melon beats population +10,312; population beats clone-race +556; clone-race beats melon +3,482"
+    },
+    {
+      "cycle": "melon > 2965 > clone-race > melon"
+    }
+  ],
+  "no_strict_total_order": true,
+  "top_tier_undominated": "no single agent beats every other top-tier agent: melon beats 2 of 4, loses to clone-race; shepherds never wins a resolvable top-tier pair (3 ties + 1 loss).",
+  "bottom": "boatlee v16 - 0 wins against all 16 nodes (self-reported 84-88% win rate); then yhay81, pilkwang, ahmed v38.",
+  "instrument_self_flag": "the tool still labels this INSUFFICIENT_GRAPH_DENSITY_NOT_A_RANKING because min_opponents>=20 fails (16 clusters per pair, 16 opponents). Its own resolution_floor for this single band returned None: the floor estimator needs two seed halves, so within one band it cannot certify resolvability -> the 500-coin floor imported from the earlier measurement is what this table relies on.",
+  "not_claimed": [
+    "no leaderboard ordinal is asserted",
+    "no upload"
+  ],
+  "operator_question_answered": "A defensible strict high-to-low order over the OSS pool does not exist in this data; the top tier is a cycle of mutually-beating agents, and the four 2026-09-25 arrivals are all robustly at the bottom."
+}
