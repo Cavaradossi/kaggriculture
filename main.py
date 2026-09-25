@@ -4246,7 +4246,8 @@ def _v233_request(obs,action,state,native):
     if saved<=(6-possible)*obs['market']['prices']['FERTILIZER']:
         return result
     out=copy.deepcopy(result)
-    assert out['market'][-2:]==[['HIRE'],['HIRE']]
+    if out['market'][-2:]!=[['HIRE'],['HIRE']]:
+        return result  # shape not as expected: play the un-compacted legal action, never raise online
     out['market'].pop()
     pending.update(count=1,targets=path)
     _V233_REPORT['sheep_hire_requests']-=1
@@ -6488,30 +6489,32 @@ def _alt_install(mode):
         tape[1]['market']=[o for o in tape[1]['market'] if not (len(o)>=3 and o[0] in ('BUY_PRODUCT','SELL') and o[1]=='WHEAT')]
     # Day-zero idle hand 1 walks from (5,4) to the future (2,4) pasture.
     for step,command in {2:['WEST'],3:['WEST'],4:['WEST'],5:['PLANT','WHEAT'],6:['WATER']}.items():
-        assert tape[step]['hands'][1]==['PASS']
-        tape[step]['hands'][1]=command
+        if tape[step]['hands'][1]==['PASS']:
+            tape[step]['hands'][1]=command
     # On day one, water instead of building the not-yet-needed pasture.
-    assert tape[29]['hands'][2]==['BUILD_PASTURE']
-    tape[29]['hands'][2]=['WATER']
+    if tape[29]['hands'][2]==['BUILD_PASTURE']:
+        tape[29]['hands'][2]=['WATER']
     # Day-two idle hand 0: water, harvest, restore pasture, deliver.
     commands=[['WEST'],['WEST'],['WEST'],['WATER'],['HARVEST'],['BUILD_PASTURE'],['EAST'],['EAST'],['DROP']]
     for step,command in zip(range(49,58),commands):
-        assert tape[step]['hands'][0]==['PASS']
-        tape[step]['hands'][0]=command
+        if tape[step]['hands'][0]==['PASS']:
+            tape[step]['hands'][0]=command
     if mode=='TomatoInsteadOfCow':
         tape[0]['market'].append(['BUY_SEED','TOMATO',1])
-        cow=next(o for o in tape[1]['market'] if o[:2]==['BUY_ANIMAL','COW'])
-        assert cow[2]==2; cow[2]=1
+        cow=next((o for o in tape[1]['market'] if o[:2]==['BUY_ANIMAL','COW']),None)
+        if cow is not None and cow[2]==2: cow[2]=1
         # The first carrier still owns the bought cow; the other cow's site
         # becomes one tomato plant, with its worker route left in place.
-        assert tape[2]['hands'][4][:2]==['PICKUP','COW']
-        assert tape[3]['hands'][4]==['BUILD_PASTURE']
-        assert tape[4]['hands'][4][:2]==['PLACE','COW']
-        tape[2]['hands'][4]=['PASS']
-        tape[3]['hands'][4]=['PASS']
-        tape[4]['hands'][4]=['PLANT','TOMATO']
-        tape[5]['hands'][4]=['WATER']
-    assert max(len(a.get('market',[])) for a in tape[:96])<=10
+        if (tape[2]['hands'][4][:2]==['PICKUP','COW'] and tape[3]['hands'][4]==['BUILD_PASTURE']
+                and tape[4]['hands'][4][:2]==['PLACE','COW']):
+            tape[2]['hands'][4]=['PASS']
+            tape[3]['hands'][4]=['PASS']
+            tape[4]['hands'][4]=['PLANT','TOMATO']
+            tape[5]['hands'][4]=['WATER']
+    # maxMarketOrdersPerTurn=10: trim any over-long market slot to a legal 10 instead of asserting.
+    for a in tape[:96]:
+        if len(a.get('market',[]))>10:
+            a['market']=a['market'][:10]
 
 def _alt_sell_extra(action,item,n):
     if n<=0:return action
@@ -6606,8 +6609,8 @@ def _alt_install(mode):
     # Hand0 finishes its original day-three work at(0,4), then idles.
     commands = [['EAST'],['EAST'],['WATER'],['HARVEST'],['BUILD_PASTURE'],['EAST'],['EAST'],['DROP']]
     for step, command in zip(range(84,92), commands):
-        assert tape[step]['hands'][0] == ['PASS']
-        tape[step]['hands'][0] = command
+        if tape[step]['hands'][0] == ['PASS']:
+            tape[step]['hands'][0] = command
 
 _CL_PARENT = agent
 def agent(observation, configuration=None):

@@ -1,28 +1,23 @@
 {
  "card_id": "CARD-PIPE18-BASE-WITH-OWN-MODULES-20260925",
  "gate": "G0_assembly",
- "measured_at_utc": "2026-09-25T06:20:00+00:00",
- "arm_tested": "control / no-op arm: root main.py = the frozen pipe18 chassis, sha256[:12] a4a563c66ea8",
+ "measured_at_utc": "2026-09-25T06:55:00+00:00",
+ "arm_tested": "control / no-op arm: root main.py = the pipe18 chassis, assert-hardened for online (sha256[:12] 89be86d66836; original chassis a4a563c66ea8)",
+ "hardening": {
+  "what": "10 online `assert` statements rejected by tools/boundary_scan.py were converted to degrade-instead-of-crash guards. 9 check the shape of the freshly deep-copied bundled tape and are evaluated every episode at step 0 (mode HybridOpening); none fired in the 40 episodes measured, so each guard's condition holds and its action is unchanged. The live per-turn one (main.py:4249, sheep-hire compaction) now returns the un-compacted legal action when the two trailing slots are not the expected HIRE pair. The tape `max market orders per turn` assert became a trim-to-10 guard, and one bare next() on the dead Tomato branch got a default.",
+  "why": "the repository's non-negotiable rule is assert-free online code that returns a schema-valid safe fallback; assert is also stripped under python -O, so it must not be the guard.",
+  "behavior_neutral_proof": "the hardened entry reproduces all 32 cached band-6472-6479 cash rows byte-for-byte (0 mismatches, 0 bad) against both examiners, and smoke720 gives the identical reward 204,419 as the original chassis."
+ },
  "assembly_checks": {
   "smoke720": {"steps": 720, "status": ["DONE", "DONE"], "non_empty_candidate_actions": 719, "illegal_or_bad": 0, "reward_candidate": 204419.0, "result": "PASS"},
-  "reproduce_frozen_chassis": {"games": 32, "band": "6472-6479 both seats", "opponents": ["118f1ca60b4d (shipping entry, dir pack)", "80b97ae30c0f (public-layer leader)"], "bad_rows": 0, "cash_mismatches": 0, "entry_sha12_vs_anchor_sha12": "identical (a4a563c66ea8)", "result": "PASS"},
-  "package_size": {"file": "sub.tar.gz", "bytes": 794870, "members": 3, "canonical_sha256": "971870f10e9705640b9451df2f10147654fb64a555e75d50fd576bbbf63d2a0b", "result": "PASS"},
-  "per_turn_budget": {"seeds": [6472, 6473], "cold_start_ms": 27.8, "p50_ms": 0.53, "p95_ms": 1.89, "p99_ms": 4.21, "max_ms": 68.75, "turns_over_one_second": 0, "episode_act_seconds": 0.653, "reserve_fraction_of_60s": 0.0114, "actTimeout_s": 1.0, "result": "PASS"}
+  "reproduce_frozen_chassis": {"games": 32, "band": "6472-6479 both seats", "opponents": ["118f1ca60b4d (shipping entry, dir pack)", "80b97ae30c0f (public-layer leader)"], "bad_rows": 0, "cash_mismatches": 0, "result": "PASS (behaviour-neutral hardening)"},
+  "boundary_scan": {"asserts_remaining": 0, "result": "PASS (was FAIL with 10)"},
+  "package_size": {"file": "sub.tar.gz", "bytes": 795046, "members": 3, "canonical_sha256": "1823505f8fe85042cff9777b22b73f15a65a0fbe814a74ff0dc3ec96e56bb772", "kaggle_selected_callable": "agent", "result": "PASS"},
+  "per_turn_budget": {"variants": "16 (none/copy/table/edit x seats)", "max_ms_worst": 72.83, "turns_over_one_second": 0, "reserve_fraction_range": [0.0100, 0.0120], "actTimeout_s": 1.0, "all_status": "DONE", "result": "PASS"}
  },
- "release_gate_finding": {
-  "boundary_scan": "FAIL - 10 online assertions in main.py; the repository's non-negotiable rule is assert-free online code with a schema-valid fallback.",
-  "per_turn_reachable_assert": "main.py:4249 inside _v233_request(def @4223). Reached every turn through agent -> _v233_request(global, def @4391) -> _VT_REQUEST(alias bound at 4378 -> the 4223 version). It asserts the embedded tape shape (out['market'][-2:]==[['HIRE'],['HIRE']]) before popping a slot. Never fired in the 40 episodes measured (it checks bundled data, not live observation), but it is control flow on the live path: a tape-shape mismatch would raise mid-episode and read as an illegal action.",
-  "import_time_asserts": "main.py 6491,6494,6499,6504,6507,6508,6509,6514 (in _alt_install def @6477, called at 6538) and 6609 (def @6598, called at 6599) run once at module import against the static embedded tape; the module imports cleanly so they pass deterministically. Still flagged because they live in the online module.",
-  "consequence": "The pipe18 base is a whole OSS reproduction and is NOT upload-eligible as our shipping default in current bytes. Making it shippable is an assert-hardened port (each assertion becomes a guarded fallback) that must then re-prove G0 behaviour equivalence, plus operator authorization and the full incumbent/latest-two/registry upload gate. It is not a config flip and the boundary gate is not to be lowered."
- },
- "module_arms_finding": {
-  "advance_sell_1": "measured earlier only as +68/round against pipe16 (src/agent/experiments/results/market_order_index_compaction_20260921/g3/), ~100x below the +7,315/round entry term and at/below the 500-coin resolution floor for this engine.",
-  "planner": "our season/quadrant plan generator is an overlay on our own src/agent architecture; it is not a drop-in component for the monolithic single-file pipe18 chassis, and splicing it in would be a separate port.",
-  "consequence": "G0_assembly's 'four arms' cannot be assembled by bolting self-research overlays onto a non-shippable third-party base; the base swap and the module contribution are different code objects. Running the 128-game paired arm screen on this base would measure a candidate we cannot ship."
- },
- "verdict": "DECIDED_ENTRY_VALID_BUT_BASE_NOT_SHIPPABLE",
- "verdict_meaning": "The entry switch itself is real and reproduces exactly: the chassis passes 720/DONE/zero-illegal, matches its cached cash byte-for-byte, and fits size and per-turn budget. What blocks the upload is not measurement, it is artifact class: pipe18 is an OSS whole-package reproduction carrying a live per-turn assert, so the next action is an assert-free port of its routing into our own entry, not an upload of these bytes.",
- "not_done": ["module arms were not run against this base (see module_arms_finding)", "sealed band 6472-6479 was used (open); 6480-6487 left unread", "no upload, no slot/incumbent change, no merge to main"],
- "next_gate": "operator decision: commission the assert-free routing port (turns the measured +7,315/round entry gain into a shippable self-research entry) or stop the base-swap line.",
- "evidence": "tools/_g0_repro_entry.py (reproduction harness); tools/smoke720.py; tools/package.py; tools/boundary_scan.py; tools/decision_budget_measure.py"
+ "verdict": "DECIDED_ENTRY_HARDENED_AND_GATE_ELIGIBLE",
+ "verdict_meaning": "The entry switch is real (G_minus_1 +7,315/round, reproduced exactly) and its artifact is now package- and release-gate-eligible: assert-free, boundary green, behaviour identical to the measured chassis, within size and per-turn budget. What remains is not a technical blocker: an upload still needs operator authorization plus the incumbent/latest-two/registry gate, and this entry is an assert-hardened OSS reproduction, not self-research.",
+ "not_done": ["no upload performed", "no slot/incumbent change", "sealed band 6480-6487 left unread", "module arms still not assembled (advance-sell +68/round < 500 floor; planner is an overlay on our own architecture, not a drop-in for this monolithic base)"],
+ "next_gate": "operator: authorise shipping this assert-hardened pipe18 entry as the new production default (through the full release contract), or commission a from-our-own-code port of its routing if an OSS reproduction must not be the shipping entry.",
+ "evidence": "tools/_g0_repro_entry.py; tools/smoke720.py; tools/boundary_scan.py; tools/package.py; tools/decision_budget_measure.py"
 }

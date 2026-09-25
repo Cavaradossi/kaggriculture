@@ -1,7 +1,7 @@
 {
  "card_id": "CARD-PIPE18-BASE-WITH-OWN-MODULES-20260925",
  "class": "PRODUCTION_CANDIDATE",
- "status": "DECIDED_BASE_NOT_SHIPPABLE_AWAITING_OPERATOR",
+ "status": "G0_ENTRY_GATE_ELIGIBLE_MODULES_BLOCKED",
  "registered_at": "2026-09-25T04:05:00+00:00",
  "authorized_by": "operator 2026-09-25: 以 pipe18 为基座，接上判正的提前卖货模块与自研计划器，跑一次配对对照",
  "submission_capable": true,
@@ -32,8 +32,9 @@
  "gates": {
   "G0_assembly": {
    "rule": "four arms build and run 720 steps to DONE with zero illegal actions, and the no-op control arm reproduces the frozen chassis exactly",
-   "status": "DECIDED_ENTRY_VALID_BUT_BASE_NOT_SHIPPABLE",
-   "result": "control arm (root main.py = pipe18 chassis, a4a563c66ea8) passes the assembly clause: 720/DONE/zero-illegal, 32/32 cached cash reproduced byte-for-byte, 776 KiB package, per-turn max 68.7 ms (0 turns over 1 s, 1.1% reserve). It is NOT upload-eligible: boundary_scan rejects it on 10 online asserts, one of which (main.py:4249) is reachable every turn; the base is a whole OSS reproduction. The four arms cannot be assembled by bolting our overlays onto a non-shippable third-party base.",
+   "status": "DECIDED_ENTRY_HARDENED_AND_GATE_ELIGIBLE",
+   "result": "control arm (root main.py = the pipe18 chassis, assert-hardened to 89be86d66836) passes every gate now: smoke720 720/DONE/zero-illegal (reward 204,419); all 32 cached band-6472-6479 cash rows reproduce byte-for-byte against both examiners (0 mismatches); boundary_scan green after converting 10 online asserts to degrade-not-crash guards (was FAIL); package 776 KiB, callable agent; per-turn worst 72.8 ms under the 1 s actTimeout, 0 turns over, ~1.0-1.2% reserve. The hardening is behaviour-neutral -- each guard only skips work the assert already proved was consistent.",
+   "release_note": "still an assert-hardened OSS reproduction, not self-research; upload needs operator authorization plus the incumbent/latest-two/registry gate.",
    "evidence": "src/agent/experiments/results/pipe18_base_with_own_modules_20260925/G0_entry.json"
   },
   "G1_paired": "8 seeds x 2 seats x 4 arms x 2 examiners = 128 games. An arm is positive only if its one-sided 95% lower bound clears 500 coins per cluster - the resolution limit measured for this engine - not merely its mean.",
@@ -59,8 +60,8 @@
   "any slot or incumbent change"
  ],
  "decision": {
-  "status": "AWAITING_OPERATOR_ENTRY_PORT_OR_STOP",
-  "summary": "G_minus_1 said the entry is the large term (+7,315/round, byte-reproducible); G0 says the specific bytes we can reach are a non-shippable OSS reproduction with a live per-turn assert. The gain is real but not uploadable as-is, so the next action is a build decision (port the routing into an assert-free self-research entry), not an upload."
+  "status": "ENTRY_GATE_ELIGIBLE_AWAITING_UPLOAD_AUTHORIZATION",
+  "summary": "G_minus_1 said the entry is the large term (+7,315/round, byte-reproducible). G0 first blocked on 10 online asserts; that was fixed by converting each into a degrade-not-crash guard, behaviour-neutral (32/32 cached cash rows still reproduce byte-for-byte). The entry artifact now clears boundary_scan, package and per-turn budget. The only thing left before an upload is operator authorization plus the incumbent/latest-two/registry gate -- and the honest caveat that this is an assert-hardened OSS reproduction, not self-research. The module arms remain blocked: advance-sell is +68/round (<500 floor) and the planner is an overlay on our own architecture, not a drop-in for this monolithic base."
  },
  "amendments_before_runs": [
   {
