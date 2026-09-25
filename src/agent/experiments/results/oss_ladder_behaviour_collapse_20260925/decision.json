@@ -1,0 +1,65 @@
+{
+ "card_id": "CARD-OSS-LADDER-BEHAVIOUR-COLLAPSE-20260925",
+ "class": "DIAGNOSTIC",
+ "submission_capable": false,
+ "decided_at": "2026-09-25T03:20:00+00:00",
+ "verdict": "DECIDED_BOARD_ORDINAL_NOT_REPRODUCIBLE_ON_SEEN_BAND",
+ "parent": "origin/main@45060be (the 209-line ancestor) + the imported working-copy instrument",
+ "gates": {
+  "G0_instrument": {
+   "status": "PASS",
+   "tests": "26 ladder contract tests pass; t0_contract 831 passed, 2 pre-existing reds unrelated (frozen-candidate byte hash, pipe7 builder)",
+   "note": "the instrument was on no ref at all: tools/oss_ladder.py and both of its guard tests were uncommitted working-copy files in the main tree. Importing them is the first fix."
+  },
+  "G1_reissue": {
+   "status": "PASS",
+   "board": "replay_catalog/references/oss-ladder-2026-09-25-collapsed-all-bands.json",
+   "panel_before_nodes": 118,
+   "panel_after_nodes": 89,
+   "classes_found": 14,
+   "merged": 14,
+   "disputed": 0,
+   "resolution_floor_coins_measured": 500,
+   "head_change": "reported #2 and #3 were one behaviour, so the seat behind #1 is no longer #2 but the haideptry sibling 661d35ff8512; 98df1455ad92 fell to #3",
+   "champion": "80b97ae30c0f still #1 (13.761 collapsed; 13.019 on resolvable edges only, 32W/0L above the floor)",
+   "gate_after": "INSUFFICIENT_GRAPH_DENSITY_NOT_A_RANKING once coverage is checked per node: 6 nodes face fewer than 20% of the panel and min_opponents is 16"
+  },
+  "G2_unseen_band": {
+   "status": "RUN_COMPLETE_ORDINAL_NOT_REPRODUCED",
+   "band": "6456-6463 registered before first use; 6464-6471 left sealed and unread",
+   "games": 160,
+   "independent_measurements": 81,
+   "board": "replay_catalog/references/oss-ladder-2026-09-25-band6456.json",
+   "head_to_head": {
+    "shepherds(#1) vs population(#2 collapsed)": "3W/5L, -937/cluster",
+    "shepherds(#1) vs 2965-hybrid(#4)": "8W/0L by sign, +13 coins",
+    "population vs melon-squeeze": "melon +14,103",
+    "melon vs shepherds": "shepherds +5,188"
+   },
+   "reading": "the published order #1 > #2 does not survive a band nobody has seen: on 8 unseen seeds the reported #1 trails the collapsed #2 by 937 coins per cluster and wins 3 of 8 clusters. 937 is above the 500-coin floor, so this is a direction, not noise; the +13 against #4 is under the floor, so #1 and #4 remain one level. Margins do not compose across opponents, which the melon result shows again: melon loses to #1 by 5,188 and beats #2 by 14,103."
+  },
+  "production_on_the_board": {
+   "status": "MEASURED",
+   "node": "118f1ca60b4d (root main.py + actions.json)",
+   "vs_four_public_behaviours": "0W/8L in every pair, -12,059 to -14,323 coins per cluster",
+   "meaning": "this is the first time the shipping entry point has been on the same board as the public field. The gap is roughly seven times the +2,000 funding bar and twenty-eight times the panel's own resolution floor, so it is not a measurement artefact."
+  }
+ },
+ "defects": {
+  "A_record_misattributed": "CLOSED. docs/OPEN_SOURCE_COMPARISON.md corrected in place; 56W/2D/0L/+5,064 belongs to 98df1455ad92, the champion's own figures are 53W/5L/+4,663 on that view.",
+  "B_no_resolution_floor": "CLOSED. resolution_floor_coins is emitted per report and measured from the cache's own two bands; local per-bucket agreement replaced the tail rule that reported 100.",
+  "C_no_behaviour_dedupe": "CLOSED. 14 classes merged, panel 118 -> 89, 0 disputed after the third-party grade.",
+  "D_seats_counted_twice": "CLOSED. independent_measurements added to pair_stats and the report; 15,454 game rows are 5,989 measurements at seat_mirror_rate 0.86.",
+  "E_coverage_not_gated": "CLOSED in the instrument (coverage_flags + two new gate terms). OPEN in the data: the collapsed panel now fails its own gate, which is the honest state, not a fixed board.",
+  "F_unregistered_band": "CLOSED for the tool (select_seed_band refuses an unnamed band) and for this run (6456-6463 registered before use, 6464-6471 sealed). Residual: a single-band report has no internal second half, so the floor reads None there; carrying a registered floor forward is the next gap.",
+  "G_production_absent": "CLOSED, and it was a real blind spot: production could not enter because build_registry walked only *.py, so no multi-file pack was selectable.",
+  "H_provenance_labels": "PARTIAL. owner resolution for the unresolved/<sha> nodes is untouched; what changed is that the label is now visible next to a coverage flag instead of reading as a ranking."
+ },
+ "not_authorised_by_this_card": [
+  "any upload or slot change",
+  "reading 6464-6471",
+  "promoting any public package on this board",
+  "quoting 'ladder first' as an ordinal"
+ ],
+ "next_question_for_the_operator": "production is measured at -12,059 to -14,323 per cluster against four public behaviours on a band nobody had seen. The ladder question is now closed; this is the open one."
+}

@@ -1,0 +1,507 @@
+{
+ "captured_at": "2026-09-25T02:54:25.972470+00:00",
+ "source": "python tools/oss_ladder.py a / b / report",
+ "kind": "pairwise strength ladder over reproduced agents, nodes keyed by content hash",
+ "evidence_scope": {
+  "rows_read": 16319,
+  "report_seed_filter": "6456-6463",
+  "seeds_present": {
+   "6456": 20,
+   "6457": 20,
+   "6458": 20,
+   "6459": 20,
+   "6460": 20,
+   "6461": 20,
+   "6462": 20,
+   "6463": 20
+  },
+  "pairs_attempted": 10,
+  "pairs_in_report": 10,
+  "pairs_dropped_every_game_failed": {
+   "count": 0,
+   "names": []
+  },
+  "error_rows": 171,
+  "rows_with_a_bad_status": 58,
+  "illegal_rows_counted_as_outcomes": false,
+  "excluded_nodes": {
+   "a1b420143cf7": "not an agent: 9 KB stub whose every game ends at cash 84 (staged once as payloads/ba323a3bc886.py). It handed 19 opponents a free 2-cluster win and produced the panel's largest margin (+183k), so it is dropped from the report rather than merely retired from new runs."
+  }
+ },
+ "panel_epoch": 1,
+ "anchor_core": [
+  "20fe549dd457",
+  "2536d41ed5a0",
+  "60b1a32efd70",
+  "a4a563c66ea8",
+  "d6565929be52",
+  "98df1455ad92",
+  "80b97ae30c0f",
+  "661d35ff8512",
+  "a46d3f67db60",
+  "adba6a9fc121",
+  "2ee689fdc58f",
+  "8873c4bc1229",
+  "d07e96b5f1ef"
+ ],
+ "drift_from_previous": null,
+ "ranking_gate": {
+  "density>=0.25": true,
+  "median_opponents>=5": false,
+  "min_opponents>=20": false,
+  "no_under_covered_node": true,
+  "no_disputed_behaviour_merge": true
+ },
+ "independent_measurements": 81,
+ "games_row_count": 160,
+ "seat_mirror_rate": 0.9875,
+ "mutual_tie_pairs": {
+  "count": 0,
+  "nodes": 0,
+  "why_it_matters": "both agents finish every game with the same cash, so the edge ranks nobody and its games are spent for nothing. This is NOT evidence of behavioural identity: the largest such pair agreed exactly with itself against only 75.7% of 37 common third parties (worst divergence 49,392), so never merge or drop one of a mutual-tie pair on this evidence alone."
+ },
+ "resolution_floor_coins": {
+  "pairs_tested": 0,
+  "flipping_pairs": [],
+  "floor_coins": null,
+  "agreement_at_floor": null,
+  "band_agreement": [
+   {
+    "coins": 100,
+    "upper": 250,
+    "pairs": 0,
+    "agreement": null
+   },
+   {
+    "coins": 250,
+    "upper": 500,
+    "pairs": 0,
+    "agreement": null
+   },
+   {
+    "coins": 500,
+    "upper": 1000,
+    "pairs": 0,
+    "agreement": null
+   },
+   {
+    "coins": 1000,
+    "upper": 2000,
+    "pairs": 0,
+    "agreement": null
+   },
+   {
+    "coins": 2000,
+    "upper": 5000,
+    "pairs": 0,
+    "agreement": null
+   },
+   {
+    "coins": 5000,
+    "upper": 10000,
+    "pairs": 0,
+    "agreement": null
+   },
+   {
+    "coins": 10000,
+    "upper": null,
+    "pairs": 0,
+    "agreement": null
+   }
+  ],
+  "flipped_share": null,
+  "meaning": "the smallest |mean margin| whose winner is the same in both seed halves at 95% or better. A head-to-head under this number ranks nobody, whatever is fitted on top of it. None when the report reads one band, because then there is no second half to compare against."
+ },
+ "behaviour_classes": {
+  "classes_found": 0,
+  "merged": 0,
+  "disputed": [],
+  "certified": [],
+  "why_it_matters": "the content hash identifies a file, not a strategy. Two nodes that tie every game and beat the same rivals the same way are one method, and leaving them apart lets one method hold two seats on the board and take two shares of the fit's weight."
+ },
+ "coverage_flags": [],
+ "graph": {
+  "nodes": 5,
+  "edges": 10,
+  "density": 1.0,
+  "median_opponents": 4,
+  "min_opponents": 4,
+  "max_opponents": 4
+ },
+ "graph_degree_top_and_bottom": {
+  "most_connected": [
+   [
+    "118f1ca60b4d",
+    4
+   ],
+   [
+    "661d35ff8512",
+    4
+   ],
+   [
+    "80b97ae30c0f",
+    4
+   ],
+   [
+    "98df1455ad92",
+    4
+   ],
+   [
+    "a46d3f67db60",
+    4
+   ]
+  ],
+  "least_connected": [
+   [
+    "118f1ca60b4d",
+    4
+   ],
+   [
+    "661d35ff8512",
+    4
+   ],
+   [
+    "80b97ae30c0f",
+    4
+   ],
+   [
+    "98df1455ad92",
+    4
+   ],
+   [
+    "a46d3f67db60",
+    4
+   ]
+  ]
+ },
+ "pairs": [
+  {
+   "vs": [
+    "unresolved/118f1ca60b4d@118f1ca60b4d",
+    "goodpjw2008/kaggriculture-melon-threshold-squeeze-2749@a46d3f67db60"
+   ],
+   "vs_sha12": [
+    "118f1ca60b4d",
+    "a46d3f67db60"
+   ],
+   "clusters": 8,
+   "seeds": [
+    6456,
+    6457,
+    6458,
+    6459,
+    6460,
+    6461,
+    6462,
+    6463
+   ],
+   "games": 16,
+   "positive": 0,
+   "negative": 8,
+   "ties": 0,
+   "mean_margin_left_minus_right": -12059,
+   "independent_measurements": 8,
+   "resolvable_by_this_panel": null,
+   "illegal": 0,
+   "errors": 0
+  },
+  {
+   "vs": [
+    "unresolved/118f1ca60b4d@118f1ca60b4d",
+    "haideptry/the-2965-master-hybrid-engine@661d35ff8512"
+   ],
+   "vs_sha12": [
+    "118f1ca60b4d",
+    "661d35ff8512"
+   ],
+   "clusters": 8,
+   "seeds": [
+    6456,
+    6457,
+    6458,
+    6459,
+    6460,
+    6461,
+    6462,
+    6463
+   ],
+   "games": 16,
+   "positive": 0,
+   "negative": 8,
+   "ties": 0,
+   "mean_margin_left_minus_right": -14292,
+   "independent_measurements": 8,
+   "resolvable_by_this_panel": null,
+   "illegal": 0,
+   "errors": 0
+  },
+  {
+   "vs": [
+    "unresolved/118f1ca60b4d@118f1ca60b4d",
+    "haideptry/the-shepherds-ledger-herd-safe-sovereign@80b97ae30c0f"
+   ],
+   "vs_sha12": [
+    "118f1ca60b4d",
+    "80b97ae30c0f"
+   ],
+   "clusters": 8,
+   "seeds": [
+    6456,
+    6457,
+    6458,
+    6459,
+    6460,
+    6461,
+    6462,
+    6463
+   ],
+   "games": 16,
+   "positive": 0,
+   "negative": 8,
+   "ties": 0,
+   "mean_margin_left_minus_right": -14323,
+   "independent_measurements": 8,
+   "resolvable_by_this_panel": null,
+   "illegal": 0,
+   "errors": 0
+  },
+  {
+   "vs": [
+    "unresolved/118f1ca60b4d@118f1ca60b4d",
+    "nihilisticneuralnet/kaggriculture-population-robust-economy@98df1455ad92"
+   ],
+   "vs_sha12": [
+    "118f1ca60b4d",
+    "98df1455ad92"
+   ],
+   "clusters": 8,
+   "seeds": [
+    6456,
+    6457,
+    6458,
+    6459,
+    6460,
+    6461,
+    6462,
+    6463
+   ],
+   "games": 16,
+   "positive": 0,
+   "negative": 8,
+   "ties": 0,
+   "mean_margin_left_minus_right": -13975,
+   "independent_measurements": 8,
+   "resolvable_by_this_panel": null,
+   "illegal": 0,
+   "errors": 0
+  },
+  {
+   "vs": [
+    "haideptry/the-2965-master-hybrid-engine@661d35ff8512",
+    "goodpjw2008/kaggriculture-melon-threshold-squeeze-2749@a46d3f67db60"
+   ],
+   "vs_sha12": [
+    "661d35ff8512",
+    "a46d3f67db60"
+   ],
+   "clusters": 8,
+   "seeds": [
+    6456,
+    6457,
+    6458,
+    6459,
+    6460,
+    6461,
+    6462,
+    6463
+   ],
+   "games": 16,
+   "positive": 0,
+   "negative": 8,
+   "ties": 0,
+   "mean_margin_left_minus_right": -13293,
+   "independent_measurements": 8,
+   "resolvable_by_this_panel": null,
+   "illegal": 0,
+   "errors": 0
+  },
+  {
+   "vs": [
+    "haideptry/the-shepherds-ledger-herd-safe-sovereign@80b97ae30c0f",
+    "goodpjw2008/kaggriculture-melon-threshold-squeeze-2749@a46d3f67db60"
+   ],
+   "vs_sha12": [
+    "80b97ae30c0f",
+    "a46d3f67db60"
+   ],
+   "clusters": 8,
+   "seeds": [
+    6456,
+    6457,
+    6458,
+    6459,
+    6460,
+    6461,
+    6462,
+    6463
+   ],
+   "games": 16,
+   "positive": 8,
+   "negative": 0,
+   "ties": 0,
+   "mean_margin_left_minus_right": 5188,
+   "independent_measurements": 8,
+   "resolvable_by_this_panel": null,
+   "illegal": 0,
+   "errors": 0
+  },
+  {
+   "vs": [
+    "nihilisticneuralnet/kaggriculture-population-robust-economy@98df1455ad92",
+    "goodpjw2008/kaggriculture-melon-threshold-squeeze-2749@a46d3f67db60"
+   ],
+   "vs_sha12": [
+    "98df1455ad92",
+    "a46d3f67db60"
+   ],
+   "clusters": 8,
+   "seeds": [
+    6456,
+    6457,
+    6458,
+    6459,
+    6460,
+    6461,
+    6462,
+    6463
+   ],
+   "games": 16,
+   "positive": 0,
+   "negative": 8,
+   "ties": 0,
+   "mean_margin_left_minus_right": -14103,
+   "independent_measurements": 9,
+   "resolvable_by_this_panel": null,
+   "illegal": 0,
+   "errors": 0
+  },
+  {
+   "vs": [
+    "haideptry/the-2965-master-hybrid-engine@661d35ff8512",
+    "haideptry/the-shepherds-ledger-herd-safe-sovereign@80b97ae30c0f"
+   ],
+   "vs_sha12": [
+    "661d35ff8512",
+    "80b97ae30c0f"
+   ],
+   "clusters": 8,
+   "seeds": [
+    6456,
+    6457,
+    6458,
+    6459,
+    6460,
+    6461,
+    6462,
+    6463
+   ],
+   "games": 16,
+   "positive": 0,
+   "negative": 8,
+   "ties": 0,
+   "mean_margin_left_minus_right": -13,
+   "independent_measurements": 8,
+   "resolvable_by_this_panel": null,
+   "illegal": 0,
+   "errors": 0
+  },
+  {
+   "vs": [
+    "haideptry/the-2965-master-hybrid-engine@661d35ff8512",
+    "nihilisticneuralnet/kaggriculture-population-robust-economy@98df1455ad92"
+   ],
+   "vs_sha12": [
+    "661d35ff8512",
+    "98df1455ad92"
+   ],
+   "clusters": 8,
+   "seeds": [
+    6456,
+    6457,
+    6458,
+    6459,
+    6460,
+    6461,
+    6462,
+    6463
+   ],
+   "games": 16,
+   "positive": 3,
+   "negative": 5,
+   "ties": 0,
+   "mean_margin_left_minus_right": -946,
+   "independent_measurements": 8,
+   "resolvable_by_this_panel": null,
+   "illegal": 0,
+   "errors": 0
+  },
+  {
+   "vs": [
+    "haideptry/the-shepherds-ledger-herd-safe-sovereign@80b97ae30c0f",
+    "nihilisticneuralnet/kaggriculture-population-robust-economy@98df1455ad92"
+   ],
+   "vs_sha12": [
+    "80b97ae30c0f",
+    "98df1455ad92"
+   ],
+   "clusters": 8,
+   "seeds": [
+    6456,
+    6457,
+    6458,
+    6459,
+    6460,
+    6461,
+    6462,
+    6463
+   ],
+   "games": 16,
+   "positive": 3,
+   "negative": 5,
+   "ties": 0,
+   "mean_margin_left_minus_right": -937,
+   "independent_measurements": 8,
+   "resolvable_by_this_panel": null,
+   "illegal": 0,
+   "errors": 0
+  }
+ ],
+ "bradley_terry_resolvable_edges_only": null,
+ "bradley_terry_status": "INSUFFICIENT_GRAPH_DENSITY_NOT_A_RANKING",
+ "bradley_terry_prior": 0.5,
+ "bradley_terry_input": "cluster_wins",
+ "spearman_cluster_wins_vs_cluster_win_rate": 1.0,
+ "bradley_terry_by_cluster_win_rate": {
+  "haideptry/the-shepherds-ledger-herd-safe-sovereign@80b97ae30c0f": 1.8387,
+  "goodpjw2008/kaggriculture-melon-threshold-squeeze-2749@a46d3f67db60": 1.5528,
+  "nihilisticneuralnet/kaggriculture-population-robust-economy@98df1455ad92": 1.1209,
+  "haideptry/the-2965-master-hybrid-engine@661d35ff8512": 0.7691,
+  "unresolved/118f1ca60b4d@118f1ca60b4d": 0.4063
+ },
+ "players_with_only_wins_or_only_losses": {
+  "count": 1,
+  "of": 5,
+  "names": [
+   "unresolved/118f1ca60b4d@118f1ca60b4d"
+  ],
+  "why_it_matters": "these players have no finite maximum likelihood estimate, so their skill is set by the prior and not by the games; read their rank as 'undefeated in a small panel', not as measured strength"
+ },
+ "bradley_terry": {
+  "haideptry/the-shepherds-ledger-herd-safe-sovereign@80b97ae30c0f": 4.545,
+  "goodpjw2008/kaggriculture-melon-threshold-squeeze-2749@a46d3f67db60": 3.05,
+  "nihilisticneuralnet/kaggriculture-population-robust-economy@98df1455ad92": 1.4565,
+  "haideptry/the-2965-master-hybrid-engine@661d35ff8512": 0.5933,
+  "unresolved/118f1ca60b4d@118f1ca60b4d": 0.0835
+ },
+ "caveat": "The pair list is the evidence; the skill column is a summary and is labelled NOT_A_RANKING whenever the compared graph is too sparse for a fit to be identified. Margins do not compose across opponents in this game (measured: two V45-line packs at +12.8k over pipe16 sit at -3.1k/-5.6k against V53), so do not rank by a margin column either. The skill column carries a 0.5 pseudo-win prior because undefeated players are otherwise unbounded; check players_with_only_wins_or_only_losses before quoting a rank. Read evidence_scope before quoting any pair: it states which seeds are in the file, how many pairs were attempted, and what was dropped. Compare two nodes only when their margin exceeds resolution_floor_coins, and read independent_measurements rather than games_row_count: the two seats are near mirrors, so about half of every game count is a repeat of the other seat's measurement."
+}
