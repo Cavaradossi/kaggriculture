@@ -54,26 +54,59 @@
     {
       "ref": "yhay81/three-day-shop-router",
       "sha12": "7cf201e66aad",
-      "games": 48,
-      "bad_status_rows": 48,
-      "valid_measurements": 0,
-      "verdict": "ILLEGAL/CRASH in every game against all three anchors -> unusable as-is, not a strength result"
+      "verdict": "reproduced after build+dir-pack; RESOLVABLY WORSE than every anchor",
+      "vs_v45": {
+        "clusters": 8,
+        "mean_margin_per_round": -22280,
+        "clusters_positive": 0
+      },
+      "vs_v53": {
+        "clusters": 8,
+        "mean_margin_per_round": -23340,
+        "clusters_positive": 0
+      },
+      "vs_pipe18": {
+        "clusters": 9,
+        "mean_margin_per_round": -23496,
+        "clusters_positive": 0
+      }
     },
     {
       "ref": "pilkwang/kaggriculture-structured-economic-policy",
       "sha12": "21e4b79bbc7b",
-      "error": "ModuleNotFoundError sheep_admission",
-      "verdict": "multi-file pack, not loadable as a single payload; unmeasured"
+      "verdict": "reproduced as dir-pack; RESOLVABLY WORSE than every anchor",
+      "vs_v45": {
+        "clusters": 8,
+        "mean_margin_per_round": -11512,
+        "clusters_positive": 0
+      },
+      "vs_v53": {
+        "clusters": 8,
+        "mean_margin_per_round": -9303,
+        "clusters_positive": 0
+      },
+      "vs_pipe18": {
+        "clusters": 9,
+        "mean_margin_per_round": -8490,
+        "clusters_positive": 0
+      }
     }
   ],
   "answer_to_strongest_question": {
-    "conclusion": "No 2026-09-25 arrival beats our strongest tier.",
+    "conclusion": "All 4 arrivals measured (none unmeasured after the reproduction fix); none beats v45/v53/pipe18.",
     "strongest_still_held": "v45 / v53 / pipe18 remain the top tier and are mutually within ~1k (below/around the 500-coin floor, so treat as one tier, not an order).",
     "caveat": "Ladder ordinals are NOT citable (docs/RESEARCH.md section 4.3); this table is per-pair mirrored-seat cluster margins, not a ranking.",
     "ranking_prohibited": true
   },
   "note_not_done": [
-    "pilkwang multi-file pack not loaded as a directory",
-    "yhay81 illegal rows not diagnosed (which step raises the bad status)"
-  ]
+    "yhay81 agent.so is built for this host (win32 g++); on Kaggle the notebook rebuilds agent.so for Linux, so the native artifact is environment-specific (behavior verified only locally)"
+  ],
+  "reproduction_fix": {
+    "cause_yhay81": "ctypes native policy: main.py CDLL-loads agent.so compiled from submission_bridge.cpp+policy.cpp(+tape.inc, six_day_budget_guard.hpp). Single-file staging had no agent.so -> every turn raised ERROR, cash frozen at 3000. Fixed by building agent.so with g++ (TDM-GCC) and staging the whole directory as a payload pack.",
+    "cause_pilkwang": "multi-file Python pack (main.py imports sheep_admission/market_primitives/upstream + reads candidate_config.json). Single-file staging -> ModuleNotFoundError on every load.",
+    "poisoned_cache_quarantined": 96,
+    "quarantine_dir": ".research/oss_reproduce_20260921/ladder_quarantine_stagingfix_20260925",
+    "reverified": "ladder one() loads both dir-packs in the spawn pool: cash present, 0 bad; full a-run 96 games, 0 error, 0 illegal."
+  },
+  "captured_at_revised": "2026-09-25T08:54:02.620508+00:00"
 }
