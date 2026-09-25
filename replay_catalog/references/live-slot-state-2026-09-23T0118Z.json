@@ -1,0 +1,37 @@
+{
+ "captured_at": "2026-09-23T01:18:40Z",
+ "source": "python tools/kaggle_cli.py competitions submissions kaggriculture --csv ; underlying command: kaggle competitions submissions kaggriculture --csv",
+ "kind": "kaggle_cli_submission_list",
+ "second_source": "python tools/sync_submission_replays.py 56470272 --list-only ; underlying command: kaggle competitions episodes 56470272 -v",
+ "third_source": "python tools/kaggle_cli.py competitions submission-limits kaggriculture --json",
+ "why": "docs/SUBMIT_CHECKLIST.md's post-upload step needs public episode counts and convergence state after the observation window. This is that re-read, 7.9 h after the 17:11:14Z upload of 56470272 and 2.7 h after live-slot-state-2026-09-22T2234Z.json.",
+ "latest_two": {
+  "56470272": {"public_score": 2325.2, "status": "COMPLETE",
+               "readings": {"2026-09-22T21:02:34Z": 2349.5, "2026-09-22T21:45:19Z": 2365.1,
+                             "2026-09-22T22:34:27Z": 2348.7, "this": 2325.2},
+               "episodes": {"public": 96, "validation": 1, "window_hours": 7.91,
+                             "public_episodes_per_hour": 12.14,
+                             "first_episode_end_utc": "2026-09-22T17:16:23.018Z",
+                             "last_episode_end_utc": "2026-09-23T01:11:08.604Z",
+                             "states": {"COMPLETED": 97}}},
+  "56445007": {"public_score": 2552.7, "status": "COMPLETE",
+               "readings": {"2026-09-22T21:02:34Z": 2576.7, "2026-09-22T21:45:19Z": 2582.2,
+                             "2026-09-22T22:34:27Z": 2583.8, "this": 2552.7}}
+ },
+ "out_of_window": {
+  "56445003": {"public_score": 2369.0,
+               "readings": {"2026-09-22T21:45:19Z": 2369.0, "2026-09-22T22:34:27Z": 2369.0,
+                             "this": 2369.0},
+               "last_episode_end_utc": "2026-09-22T16:59:28Z", "hours_without_episodes": 8.3},
+  "56426863": {"public_score": 2483.4, "readings": {"2026-09-22T21:45:19Z": 2483.4, "this": 2483.4}},
+  "56426854": {"public_score": 2535.0, "readings": {"2026-09-22T21:45:19Z": 2535.0, "this": 2535.0}},
+  "56401279": {"public_score": 2306.6,
+               "readings": {"2026-09-22T15:13:51Z": 2306.6, "2026-09-22T21:45:19Z": 2306.6,
+                             "2026-09-22T22:34:27Z": 2306.6, "this": 2306.6}}
+ },
+ "finding": "Four lineages out of the scored window hold to the coin across every pair of reads spanning up to 10 hours, while both in-window lineages moved in this one interval (port -23.5, parent -31.1). The stability of a displaced publicScore is now repeated on four lineages rather than two.",
+ "limit_of_this_finding": "Repeated point readings still cannot separate 'Bradley-Terry is re-estimated only as new episodes land' from 'a displaced submission stops contributing episodes'; both predict exactly this pattern. Self-play exclusion remains unanswered: the episodes endpoint names no teams, so no claim about it is made here.",
+ "consequence_for_the_port": "The increment sits 227.5 below its own parent lineage on the public board, and has fallen in three consecutive intervals while still accumulating games at ~12 an hour. That is a public observation over a drifting opponent pool, not counterfactual value: the paired local gate that authorised the upload measured a different quantity against frozen opponents. Nothing in this file authorises rotation, and the 5-slot budget is not the constraint - recoverability is.",
+ "unexplained": "submission-limits reported numTotal 65 with numAllowedNow 5, where the 21:02Z read was numTotal 64 with numAllowedNow 5, and the submissions list still shows 56470272 (17:11:14Z) as the newest row. No new upload is visible in the list, so the counter's meaning is not established here; re-check the limit immediately before any upload rather than reusing this reading.",
+ "gap_to_deadline_days": 7
+}

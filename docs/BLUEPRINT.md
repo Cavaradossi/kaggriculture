@@ -210,7 +210,7 @@ Other behavioral changes still require a separate gate.
 | 载体 | Owner / 单一职责 | 更新触发与生命周期 | 与现有来源的关系 / 退役条件 |
 |---|---|---|---|
 | `EXPERIMENT_HISTORY.md` | 研究记录维护者；路线、时间与旧章节号的检索入口 | 卡片决定或原记录迁移时更新索引；记录追加，解释可纠正 | 不维护当前状态；指向下面的完整原文；停止支持历史复现后才可整体冻结 |
-| `docs/history/{planning,selector,learning,market,oss,foundation}.md` | 同一维护者；按方法路线保存完整历史记录 | 决定后追加，不覆盖旧决定；每条保留来源、稳定锚点和证据路径 | 是 `EXPERIMENT_HISTORY.md` 的分卷，不是新的研究授权源；旧文中的“当前”、排名、`PLAN_READY` 和指令只适用于原记录时点；不再保留对应证据时先登记退役原因 |
+| `docs/history/{planning,selector,learning,market,oss,foundation}.md`（只有这六卷；`submissions` 与 `tools` 两个 lane 有意不设卷，它们的真源分别是 `SUBMISSIONS.md` 每上传一行与本页 §4 的工具合同，见 `EXPERIMENT_HISTORY.md` 路线索引里的理由） | 同一维护者；按方法路线保存完整历史记录 | 决定后追加，不覆盖旧决定；每条保留来源、稳定锚点和证据路径 | 是 `EXPERIMENT_HISTORY.md` 的分卷，不是新的研究授权源；旧文中的“当前”、排名、`PLAN_READY` 和指令只适用于原记录时点；不再保留对应证据时先登记退役原因 |
 | `docs/history/migration-manifest.json` | 文档维护者；证明本次原文迁移无损 | 仅记录迁移时两份源文档及逐段的内容哈希、顺序、目标锚点；该批次封存 | 内部文档完整性清单，不是外部观察或实验结果；未来迁移使用新批次，不重写此批次 |
 | `replay_catalog/references/insight-*.json` 与 `v53-weedlag-replay-diagnostic-20260921.json` | 证据维护者；保存本轮方法采集与描述性回放诊断的来源、哈希、适用域和反证 | 每批观察单独冻结；更正标明原因，不把登记时间当原始捕获时间 | 分开保存 OSS、论坛、top-tier、自身提交证据；当前判断仅在 `RESEARCH.md`。不是预注册实验、发布 catalog 或新研究授权；原始证据失效时停止引用，后续正式研究引用合格的冻结数据集 |
 
@@ -546,7 +546,7 @@ King 保持原提交打印行为，不增加在线编号计算。
 
 - 根目录 `AGENTS.md`（≤200 行稳定 bootstrap）：仓库地图、接管读取顺序、文档 ownership、不可违反条款、六命令和记录规则；不得写入任何时点状态。当前事实只从代码、`RESEARCH.md`、`SUBMISSIONS.md` 和经审计 catalog 获取。
 - `SUBMISSIONS.md` 台账：date / kaggle id / tag / git+config+caps+env / pool hash / 摘要 / 本地指标 / **已知回归** / 线上状态。
-- tag 约定：实际上传使用 `sub/YYYY-MM-DD-<slug>-<submission-id>`，冻结基线使用 `baseline/<name>`。challenger 的规范包哈希和固定 probe 行为指纹必须均不同于既有 artifact。`incumbent_restore` 仅当操作者在**同一请求**中点名 registry `current_incumbent_artifact_id`、latest-two 已不含该 lineage、包哈希匹配、artifact 非 `RETIRED_LEGACY`、且 `submission_guard --confirm-restore` 通过。台账 `role=incumbent restore` 是历史事实，不是上传指令。`submission_guard` `allowed: true` 不是 `kaggle submit`。禁止按每日槽位轮换重提旧 tag。`champion-lineage.json` 不是 restore 身份。
+- tag 约定：实际上传使用 `sub/YYYY-MM-DD-<slug>-<submission-id>`，冻结基线使用 `baseline/<name>`。challenger 的规范包哈希和固定 probe 行为指纹必须均不同于既有 artifact。**行为可比性只认 `fingerprint_v1` 语法**：`tools/submission_guard.py` 读 `behavior_fingerprint_v1`（没有则读 `behavior_fingerprint`，且要求同一语法），两个字段都无可比值的行会作为盲区报出；早于 `tools/fingerprint_v1.py` 的 probe 字符串永远不能充当"行为不同"的证据。存量行可由 `tools/register_fingerprint_v1_backfill.py` 从留存包字节重算补进新字段（不改写原字段），包字节已不存在的行是**永久盲区**。`incumbent_restore` 仅当操作者在**同一请求**中点名 registry `current_incumbent_artifact_id`、latest-two 已不含该 lineage、包哈希匹配、artifact 非 `RETIRED_LEGACY`、且 `submission_guard --confirm-restore` 通过。台账 `role=incumbent restore` 是历史事实，不是上传指令。`submission_guard` `allowed: true` 不是 `kaggle submit`。禁止按每日槽位轮换重提旧 tag。`champion-lineage.json` 不是 restore 身份。
 - `SUBMIT_CHECKLIST`：BUILD_ID 打印 / `TESTING.md` 提交强制集通过 / 边界扫描通过 / 720 满 / 0 Error / 终局可清算 / 已知回归已记录。
 - 不可变竞赛事实仅一行备注（Join 09-23 前 / Submit 09-30）；**不写开发排期**。
 

@@ -885,7 +885,7 @@ replay 的里程碑、阶段与长前缀可提出 option 假设，不能证明�
 
 Pipe-7 是历史设计参考，相关来源保存在 [partial capture index](../replay_catalog/references/oss-captures-2026-09-16-late.json)；索引时间 `2026-09-16T14:12:37.8106750Z`。该行只有 mtime、缺独立 `captured_at/source`，外部捕获证据同样**不可引用**；作者的代际搜索/训练自述也不由静态源码自动验证。代码血缘和已修复版本见[开源路线](EXPERIMENT_HISTORY.md#route-oss)，本节不据它推定主流方法或当前强度。
 
-<a id="城镇饮量界一个世界一季的可兑现已测数量2026-09-20收入线标定的推论"></a>
+<a id="town-consumption-vs-revenue-ceiling"></a>
 ## 城镇消费与收入上界的区别
 
 保留历史锚点供旧链接定位；本节只维护边界，不保留未归档临时探针的数值结论。累计 town 消费刻画某条市场轨迹上的需求，不等于某一玩家可兑现收入上界：初始库存、逐件价格、双方供给、玩家购买、地板价出售、产能、维护、物流与资金共同决定现金。

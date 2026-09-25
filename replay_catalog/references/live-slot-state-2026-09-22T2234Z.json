@@ -1,0 +1,45 @@
+{
+ "captured_at": "2026-09-22T22:34:27Z",
+ "source": "python -c \"from tools.kaggle_cli import run_kaggle; run_kaggle('competitions','submissions','kaggriculture','--csv')\" ; underlying command: kaggle competitions submissions kaggriculture --csv",
+ "kind": "kaggle_cli_submission_list",
+ "second_source": "python tools/sync_submission_replays.py 56470272 --list-only ; underlying command: kaggle competitions episodes 56470272 -v",
+ "second_kind_captured_at": "2026-09-22T22:33:43Z",
+ "why": "docs/SUBMISSIONS.md recorded at 22:23Z that one more publicScore read was needed before a displaced submission could be called frozen. This is that read, taken across four submissions so the in-slot and out-of-slot cases can be compared in one pass.",
+ "readings": {
+  "56470272": {
+   "role": "self-developed market-microstructure port, in the scored window",
+   "public_score": 2348.7,
+   "prior": {"2026-09-22T21:02:34Z": 2349.5, "2026-09-22T21:45:19Z": 2365.1},
+   "delta_since_last_read": -16.4,
+   "episodes": {"public": 84, "validation": 1, "window_hours": 5.12,
+                 "public_episodes_per_hour": 16.41, "states": {"COMPLETED": 85}}
+  },
+  "56445007": {
+   "role": "pipe18 parent lineage, in the scored window",
+   "public_score": 2583.8,
+   "prior": {"2026-09-22T12:40Z": 2662.0, "2026-09-22T15:13:51Z": 2647.4,
+             "2026-09-22T21:02:34Z": 2576.7, "2026-09-22T21:45:19Z": 2582.2},
+   "delta_since_last_read": 1.6,
+   "episodes": {"note": "not re-listed this pass; the 22:23Z read had 160 public in 23.32 h"}
+  },
+  "56445003": {
+   "role": "farmer-wheat, displaced from the window by the 17:11:14Z upload",
+   "public_score": 2369.0,
+   "prior": {"2026-09-22T12:40Z": 2409.6, "2026-09-22T15:13:51Z": 2390.7,
+             "2026-09-22T21:45:19Z": 2369.0},
+   "delta_since_last_read": 0.0,
+   "last_episode_end_utc": "2026-09-22T16:59:28Z",
+   "hours_without_episodes": 5.6
+  },
+  "56401279": {
+   "role": "OSS V53 opening signature, out of the window since 2026-09-21",
+   "public_score": 2306.6,
+   "prior": {"2026-09-22T15:13:51Z": 2306.6, "2026-09-22T21:45:19Z": 2306.6},
+   "delta_since_last_read": 0.0
+  }
+ },
+ "finding": "The two submissions still generating episodes both moved (port -16.4, parent +1.6); the two that have generated none since displacement held exactly (farmer-wheat 2369.0 twice across 49 min, V53 2306.6 across three reads over 7 h). The 22:23Z open question is therefore answered in the direction of stability: an out-of-slot publicScore does not keep drifting the way an in-slot one does.",
+ "limit_of_this_finding": "This is repeated point readings on two lineages, not a mechanism proof. It cannot separate 'Bradley-Terry is re-estimated only as new episodes land' from 'a displaced submission stops contributing episodes and so stops moving', because both predict exactly these numbers. What it does settle is the operational claim docs/RESEARCH.md had to mark as an assumption: a displaced score is stable across reads, so its last value is a usable safety-slot record. The move 2390.7 -> 2369.0 for farmer-wheat happened before its 16:59:28Z last episode and so remains attributable to its own games, not to re-fitting.",
+ "self_play_exclusion": "Still open. The episodes endpoint returns no team names; the two-seat fields exist only in raw replays, about 22-32 MB per episode.",
+ "consequence": "No rotation is authorised by this file. The port's score is 235 points below the parent lineage occupying the other slot, and it is still accumulating episodes at ~16 an hour, so its publicScore is mid-drift; docs/REPLAY_GOVERNANCE.md's observation window and the two-hour rule both still apply."
+}

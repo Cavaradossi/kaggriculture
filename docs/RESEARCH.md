@@ -7,6 +7,13 @@
 
 **组合状态（2026-09-25 更新）**：第39卡（开源天梯仪器复核）已判定收口，见 §4.3；它不改判任何策略轴，但把"天梯第一"这个序数从可引用清单里划掉了，并第一次量出 production 与公开层的差距。本支没有 `PLAN_READY`。此前状态：**组合状态**：操作者批准的四批计划已跑到最后一批——天梯收尾、订单索引干扰（第36卡判负）、长视界卖单前拉（第37卡判负）、城镇抽取与价格路径普查（第38卡，见 §4.2）都已收口；"逐回合时限实测与离线 torch 能力"与"分析件洞见摘要"两项在登记这批计划时未开工，其当前状态以 §3 索引里那条 current-state 分支为准（本支不把它读作 main 能力）。第36–38卡连续三张非生产判定，按 `AGENTS.md` 的组合规则，**下一步是 STOP_AND_REPORT 加一次组合批准**，不再自动登记第四张诊断卡。第38卡把卖时点这条通道钉得更死：场上确有带幅，但**带幅属于不卖的人**——薄商品里我们自己就是砸价的一方，所以推迟与前移两个方向都已实测判负；剩下的问题变成产量结构，而它需要那台还没合线的逐金币记账器，优先级归操作者。
 此前状态为 `STOP_AND_REPORT`。
+**组合状态**：`STOP_AND_REPORT`。2026-09-21 操作者批准的四批计划已结题：其中最后一条待执行项"订单索引落位"
+就是第36卡，`2026-09-21T14:38Z` 判 `DECIDED_ORDER_INDEX_PLACEMENT_BELOW_FUNDING_LINE`，证据与决定已随
+`ea43db9` 合入 main（`src/agent/experiments/results/market_order_index_compaction_20260921/decision.json`）。
+本节此前把它写成"下一张可执行卡"，等于把一张已判负的卡留在当前态索引里；这里只更正索引，不改该卡结论。
+四批计划里唯一没有下落的是"城镇抽取速率普查"：`git grep` 在 docs、预注册和结果台账里都找不到它的卡或决定，
+只有本机一个未被任何提交引用的 `src/agent/experiments/results/town_drain_price_path_20260921/`。
+下一张卡要由操作者从 §2 的路线结论里重新选；连续否定之后不自动登记第三张非生产卡。
 目标仍是最终官方第一名；现有证据没有证明近期自研候选取得可稳定晋级的收益。
 近期线上主力来自开源整包复现，但“历史所有提交都是开源”不准确：自研 h5 `56277621` 曾实际上传，
 见 [上传台账](SUBMISSIONS.md)。上传、局部现金增益和最终竞争优势是不同事实。
@@ -19,29 +26,58 @@
 | 对象 | 已核实状态 | 真源 / 限制 |
 |---|---|---|
 | Git production | 根 `main.py` 仍是 shop-router-0909；默认包依赖 `actions.json`、Apache `LICENSE.txt` | `src/agent/params/strategy.json` 只控制 legacy；线上 V53 不等于根入口已更新 |
-| latest-two | V53 `56401279` 与 V50 `56383801`，均 COMPLETE | 下述 CLI 观察；不能从历史 publicScore 推断当前值或最强包 |
-| incumbent | registry 的 `current_incumbent_artifact_id` 为 `null` | `replay_catalog/submission_artifacts.json` 的 anchor 仍是 V50/Countering 旧观察，不能当当前槽位或 restore 指令 |
-| V53 恢复与登记 | 本机 `dist/oss-v53-opening-signature-20260921.tar.gz` 实存；canonical v3 `690e61d5...c3f5f` | 尚缺 registry 行、submission tag、可由 fresh clone 独立重建的冻结源码 |
+| latest-two | pipe18 `56445007` 读 2552.7、自研移植 `56470272` 读 2325.2，均 COMPLETE；捕获 `2026-09-23T01:18:40Z`。**本表在 21:45Z 之前一版写 `{56445007, 56445003}`，那是 15:13Z 的读数，已被 17:11Z 的上传挤掉** | 两包都还在漂且方向不稳定：56470272 2349.5(21:02Z)→2365.1(21:45Z)→2348.7(22:34Z)→2325.2(01:18Z)、pipe18 2576.7→2582.2→2583.8→2552.7，后三段同向下跌 ⇒ 瞬时读数不是收敛值，一次回落也不锁死（操作者观察：先输后赢仍可抬回 Bradley-Terry）。22:23Z 现读对局窗口：`56470272` 公开 83 局/4.9 h（≈16.8 局/时）、`56445007` 公开 160 局/23.3 h（≈6.9 局/时），全部 COMPLETED ⇒ 两包都远未收敛；被挤出的 `56445003` 最后一局结束于 16:59:28Z（出槽后不再配局）。证据 `replay_catalog/references/episode-window-2026-09-22T2223Z.json`。出槽读数 farmer-wheat `56445003` 2369.0、yummers 2483.4、farmer-john 2535.0、V53 2306.6。V53 在 15:13Z 与 21:45Z 两次读数完全相同，与"出槽即冻结"一致；但 farmer-wheat 2390.7→2369.0 落在它出槽前后无法用这两点分辨 ⇒ 上一版"已出槽不再变动"是假设，不是已证事实。22:34Z 的第三次读数把这条改成观测：出槽的 farmer-wheat 在 21:45Z 与 22:34Z 都是 2369.0（它自 16:59:28Z 起 5.6 小时没有新局），出槽的 V53 在 15:13Z/21:45Z/22:34Z 三次都是 2306.6，而同一分钟窗内在槽两包各自移动 −16.4 与 +1.6；01:18Z 再量一次，在槽两包又动了 −23.5 与 −31.1，而出槽侧 farmer-wheat 第三次 2369.0、V53 第四次 2306.6、yummers/farmer-john 仍 2483.4/2535.0 ⇒ 出槽稳定已在四条线位上重复， 出槽读数确实稳定，安全槽记录可用；但"BT 只在有新局时重估"仍是推断，两条线各两次点读分辨不了它和"出槽后不再贡献新局"。farmer-wheat 那次 2390.7→2369.0 发生在 16:59:28Z 之前，归它自己的局。证据 `replay_catalog/references/live-slot-state-2026-09-22T2234Z.json`；对局窗口三次读：22:23Z 公开 83 局/4.9 h、22:33Z 84 局/5.12 h（≈16.4 局/时）、01:18Z 96 局/7.91 h（≈12.1 局/时，最近一局 01:11:08Z）；仪器已固化成 `python tools/sync_submission_replays.py <submission-id> --list-only`。额度 01:18Z 现读 `numTotal=65`、`numAllowedNow=5`（21:02Z 读的是 64），而列表里最新行仍是 17:11:14Z 那笔 ⇒ 计数含义未证，上传前必须现查、不得复用本读数。本轮全部读数见 `replay_catalog/references/live-slot-state-2026-09-23T0118Z.json` |
+| incumbent | registry `current_incumbent_artifact_id` 仍为 `null`；`anchor_submission_ids` 本轮已改指当前在槽两包 | 政策未变：没有命名 incumbent ⇒ `submission_guard` 拒绝一切 restore；anchor 是观测，不是上传指令。56426854/56426863 两包无处登记已记在 `unregistered_uploads` |
+| V53 恢复与登记 | 本机 `dist/oss-v53-opening-signature-20260921.tar.gz` 实存；canonical v3 `690e61d5...c3f5f`；registry 行与 `sub/2026-09-20-oss-v53-opening-signature-56401279` 现在都在 | 只缺"能从 fresh clone 独立重建"的冻结源码。本节此前写"尚缺 registry 行、submission tag"，`git tag -l` 与 registry 现查（2026-09-22）都推翻它 |
 | 代码/载荷血缘 | V53 正确来源 `ahmedberatozer/kaggriculture-v53-opening-signature`，kernel `135112273`；新抓取解码源码与本地及上传包内 `main.py` 相同 | 捕获 `2026-09-21T09:59:56+08:00`，SHA `20fe549d...e0a9d0e`；详见 §2.3 OSS 清单。旧索引的 `no_agent_extracted` 已过时 |
-| main 与分支 | main 已有至第22卡的证据；第23–28卡在已决定的独立分支 | 下表只索引分支证据，不把未合入工具写成 main 能力 |
+| main 与分支 | 第23–28、32、36–38卡的证据都已在 `origin/main`；只有第39卡（`8a3b544`）和第40卡（`a6989f5`→`f9c1f76` 及其两条更正提交）未合 | 逐支 `git merge-base --is-ancestor <sha> origin/main` 核过（2026-09-22）；本节此前写"main 已有至第22卡、第23–28卡在独立分支"不成立。下表仍只索引分支证据，不把未合入工具写成 main 能力 |
 
-**线上观察**：`captured_at=2026-09-21T09:43:10.084693+08:00`，`kind=kaggle_cli_submission_list`；
-调用 `tools.kaggle_cli.run_kaggle("competitions", "submissions", "kaggriculture", "--csv")`，
-底层命令 `kaggle competitions submissions kaggriculture --csv`。V53 上传时间为
-`2026-09-20T16:33:42.113000+00:00`，V50 为 `2026-09-20T06:46:54.087000+00:00`。
-此处只记录身份和状态，不据列表推导 W/D/L 或收敛。下一次在线动作前必须重新查询。
+**线上观察**：最近一次读取 `captured_at=2026-09-23T01:18:40Z`，之前依次 `22:34:27Z`、`21:45:19Z`、`15:13:51Z`，
+`kind=kaggle_cli_submission_list`；调用 `tools.kaggle_cli.run_kaggle("competitions", "submissions", "kaggriculture", "--csv")`，
+底层命令 `kaggle competitions submissions kaggriculture --csv`。当前在槽两包分别上传于
+`2026-09-21T22:54:56.927000+00:00`（pipe18 `56445007`）与 `2026-09-22T17:11:14.837000+00:00`
+（自研市场微观结构移植 `56470272`，它把 farmer-wheat 挤出计分窗）；额度 01:18Z 现读 `numTotal=65`、
+`numAllowedNow=5`（`competitions submission-limits kaggriculture --json`），而 15:13Z 同一命令读的是 64——
+列表里最新行仍是 17:11:14Z 那笔，没有新上传能解释这个 +1，所以它记为"未证的计数变化"，
+下一次在线动作前额度仍必须现查、不得复用本次读数。
+本表此前两小时把在槽两包写成 `{56445007, 56445003}`：**占分槽的是一次自研上传，而注册表与台账都没有它的行**，
+这就是同一小时内把它补上的原因（行的补记滞后四小时，事实与证据路径见 `docs/SUBMISSIONS.md` 的 21:02Z 一节）。
+此处只记录身份和状态，不据列表推导 W/D/L 或收敛。下一次在线动作前必须重新查询——09-23 01:18Z 现读距 09-30 截止还剩 7 天，
+快照有效窗口已是 1 天（`REPLAY_GOVERNANCE.md`）。
 本轮仅审计 V53 的近期有限样本（§2.3），没有发布 V50/V53 的全量公开胜率或收敛结论。
 最新 CLI 行与时间来源保存在 [自身证据](../replay_catalog/references/insight-own-replays-2026-09-21.json)；observer 累计缓存计数不是完整 submission 统计。
+
+**发布验证跑（合并态 `cebbd3b`，09-23 01:42Z）**：`SUBMIT_CHECKLIST.md` 的六条发布命令在 `integration/win/gates-plus-restores`
+（= `fix/win/gates-and-defects` ＋ 本支 ＋ `exp/win/chassis-slack-census` 三支合一，零冲突）上全绿，用时一并量出：
+默认快集 1225 过 / 4 skip（2 m 50 s）、release 标记集 68 过（1 m 04 s）、`boundary_scan.py` OK、
+`smoke720.py` 双方 DONE、719 步非空动作、2.55 s 一局、`print_build_id.py` 给 `oss0909+cebbd3b.sha256:118f1ca6…`
+（前缀与 0909 入口一致）、`package.py` PACKAGE OK 且包 canonical `f63d529e…`、无逃逸成员、无 pycache、空目录 smoke 通过。
+同时合并态全量 t0 892 过 / 4 skip / 0 红。⇒ **发布管线本身不是当前卡点**；卡点是还没有可发布的自研候选，
+而下一张卡由操作者从 §2 路线结论里选（本文件第 14 行）。这些数不是晋级证据，只说明"能安全发布"这件事今天可复现。
+
+**自身分布读数（`56470272` 整个当前窗口，09-23 01:56Z）**：把这支包的公开录像全量拉下来建目——命令
+`python tools/sync_submission_replays.py 56470272`，99 局 / 3.26 GB / 约 12 分钟，产物
+`replay_catalog/submissions/56470272.json`（逐局带 sha256、两队、奖励、状态，捕获时间与命令行在其
+`submission_snapshot` 里）。**self-play 这一半不再是问号**：两席都落在我方别名下的只有 **1 局**，而它的 API
+类型正是 `EPISODE_TYPE_VALIDATION`，即 Kaggle 每个包固定跑的那局自打，建目时已按定义排除在计分局之外。
+剩下 **98** 局计分明细是 **58 胜 / 4 平 / 36 负**，胜率 0.5918，95% 区间 **[0.495, 0.689]** ⇒ 按区间下界它
+还没和五五开分开；奖励差中位 **+105**、p10 −1,339、p90 +7,266、最差 −8,354、最好 +83,253 ⇒ 胜局多为窄胜、
+右尾很长。这只回答我们自己的分布长什么样，不是对手池对照、也不是晋级证据。父包 `56445007` 没有拉
+（再 160 局约 4 GB，本机只剩 31 GB 空闲），所以它的 self-play 仍未排除——这一句必须跟着数字一起引用。
 
 参赛身份只读 `replay_catalog/references/operator-identity.json`。display name 不用于 `TeamNames` 匹配。
 原 V53 未提交备注已[逐字保留](history/oss.md#rs-074)，包括上传瞬间的 PENDING 状态和包来源；
 上传台账原记录也保留。瞬时状态不覆盖本节的较新观察。
 
-本轮 Git 交接核查：已 fetch，`main` 为 `39e6268`，相对 `origin/main` 超前 13、落后 0；
-没有替操作者同步这些既有提交。当前主目录改动为文档维护与引用证据。
-共 45 个 worktree，其中另有 9 个包含未提交/未跟踪项；存在 worktree 不等于任务仍在运行。
-尤其 `onpolicy-distillation/ppo-executor/shaped-ppo` 有已跟踪修改，`v46-mix-diff` 为无提交 HEAD 且大量 staged 新增；
-本轮均未触碰，不自动清理、切换或把它们作为 main 已合入能力。历史迁移清单保留原文哈希，不重写旧决定。
+本轮 Git 交接核查（`2026-09-22T16:05Z`；命令 `git rev-parse --short main`、`git rev-parse --short origin/main`、
+`git worktree list | wc -l`，读者复跑这三条即知本段是否已过期）：修复链 P0+P1 已合入本地 `main`（合并提交
+`7abe833`），`origin/main` 仍是 `fa19efc` 等操作者推送；共 67 个 worktree。主检出停在 `exp/win/clone-plan-identity`，
+有 1 个跟踪改动（`replay_catalog/references/oss-ladder-2026-09-21.json`，是操作者在飞的刷新，
+按"别人在飞的未提交项不删不代提交"处理）与约 200 个未跟踪项（含 160 MB 决策语料）。
+`.gitignore` 的语料与二进制规则已在 main 上，但主检出所在分支尚未含该规则，所以在主目录里这些项仍然可见——
+该计数随并行会话浮动，不作为任何判据。
+`v46-mix-diff` 仍是无提交 HEAD 且大量暂存新增。以上均未触碰，不自动清理、不切换，也不当作 main 已合入能力。
+历史迁移清单保留原文哈希，不重写旧决定。
 
 ## 2. 当前组合判断
 
@@ -73,7 +109,10 @@
 
 后续新卡采用 [PROBLEM_MAP 的 EVAL-01](PROBLEM_MAP.md) 与 [TESTING](TESTING.md) 的四类对照：
 冻结父包用于机制归因，当前在槽包用于晋级，异构可执行家族用于保护，旧包用于回归。
-V50/V53 都列为 promotion control 待冻结对象；没有证据选出唯一最强时，两包都要覆盖。
+promotion control 已由第32卡定为 V53（`src/agent/experiments/results/currentgen_pairwise_matrix_20260921/decision.json`，
+`2026-09-21T07:25Z`）：对 V50 在 16 个 seed 簇中 14 簇占优（注册线 ≥12）、平均边距 +509。本节此前仍写"两包都要覆盖"，
+是那条决定没有回填到这里。两条边界要一起记：该读数是本地配对矩阵，不能当作"当前在槽最强"的证明；而且 latest-two 现在
+已是 pipe18 与 farmer-wheat，V50/V53 都已出槽，所以任何新的晋级门必须先现查 latest-two 再选控制包。
 Peak Farm 等来源只能作异构考官待核候选，先核来源、载荷/行为家族、环境与可运行性。
 King/Tschinkel/0909 可作旧机制回归，单独打赢它们不足以支持当前上传。
 
@@ -87,10 +126,15 @@ King/Tschinkel/0909 可作旧机制回归，单独打赢它们不足以支持当
 
 | 证据类别 | 捕获时间 / 范围 | 可保留结论与限制 |
 |---|---|---|
-| [开源方法](../replay_catalog/references/insight-oss-2026-09-21.json) | 09-21 01:41–02:00 UTC；dateRun 前 3 页 300 行，静态读取 13 本及 EcoBot 数据集 | 有真实任务束执行器及分阶段 RL 训练源码；不是全目录普查，未执行外部代码，也没有其独立强度证明 |
-| [论坛](../replay_catalog/references/insight-forum-2026-09-21.json) | 09-21 01:41–01:45 UTC；recent 前 2 页、active 第 1 页，深入 9 主题 | Snorlax 明确自述 BC warm-up、宏层 PPO、后加终局胜负奖励；新负例披露任务链和训练对手污染问题。作者自述不是复现或 TOP 方法占比 |
-| [top-tier 回放](../replay_catalog/references/insight-top-replays-2026-09-21.json) | 09-21 01:49–01:51 UTC；当时前 5 队各 2 个 seat 样本，9 个唯一 episode | 10 个 seat 均在结果行 198–222 达到第三块地；day10 午间有 24–37 格草莓。动态身份、submission、模块、原始哈希与审计分别留存；不是配对因果比较 |
-| [自身回放](../replay_catalog/references/insight-own-replays-2026-09-21.json) | 09-21 01:43–01:45 UTC；V53 最近 16 局，结束时间 09-20 21:48 至 09-21 01:32 UTC | 审计 PASS，12W/4L；4 次败差 239/955/306/1820。覆盖 15 种有序前两商店，但不是独立随机抽样；所有第三块地均结果行 266，day10 午间草莓均 20 格 |
+| [开源方法](../replay_catalog/references/insight-oss-2026-09-21.json) | STALE:1d；09-21 01:41–02:00 UTC；dateRun 前 3 页 300 行，静态读取 13 本及 EcoBot 数据集 | 有真实任务束执行器及分阶段 RL 训练源码；不是全目录普查，未执行外部代码，也没有其独立强度证明 |
+| [论坛](../replay_catalog/references/insight-forum-2026-09-21.json) | STALE:1d；09-21 01:41–01:45 UTC；recent 前 2 页、active 第 1 页，深入 9 主题 | Snorlax 明确自述 BC warm-up、宏层 PPO、后加终局胜负奖励；新负例披露任务链和训练对手污染问题。作者自述不是复现或 TOP 方法占比 |
+| [top-tier 回放](../replay_catalog/references/insight-top-replays-2026-09-21.json) | STALE:1d；09-21 01:49–01:51 UTC；当时前 5 队各 2 个 seat 样本，9 个唯一 episode | 10 个 seat 均在结果行 198–222 达到第三块地；day10 午间有 24–37 格草莓。动态身份、submission、模块、原始哈希与审计分别留存；不是配对因果比较 |
+| [自身回放](../replay_catalog/references/insight-own-replays-2026-09-21.json) | STALE:1d；09-21 01:43–01:45 UTC；V53 最近 16 局，结束时间 09-20 21:48 至 09-21 01:32 UTC | 审计 PASS，12W/4L；4 次败差 239/955/306/1820。覆盖 15 种有序前两商店，但不是独立随机抽样；所有第三块地均结果行 266，day10 午间草莓均 20 格 |
+
+上表的 `STALE:<n>d` 是 AGENTS.md 要求的过期标注：`n` 为"距 `captured_at` 的整天数"（向下取整），
+有效窗口由 `REPLAY_GOVERNANCE.md` 决定——距最终截止不足 14 天时收敛到 **1 天**（本轮现查为 09-22，截止 09-30）。
+标注只是声明"这份比较集已过期"，不取消其中已记录的事实；每行结论里凡依赖该快照的部分，都已在同一格写明其不依赖
+快照也成立到什么程度。引擎与代码事实不受窗口影响，不按这里标注。
 
 上述回放均 `module_version=1.32.7`、DONE/DONE；V53 样本另核逐步未见 ERROR/INVALID/TIMEOUT，不能排除内部捕获的异常。
 raw 留在 ignored observer 缓存，引用 episode ID 已受保护，但尚非独立永久档案；正式研究须冻结数据与恢复链。
@@ -179,6 +223,8 @@ Staged Frozen RL 的估计净资产胜负奖不可照搬；EcoBot 的不确认�
 ### 2.4 跳出旧路线的候选比较
 本节依据 [静态可行性证据](../replay_catalog/references/insight-route-feasibility-2026-09-21.json)：
 保存代码/旧 decision 的哈希、原 OSS/论坛/回放捕获时间和独立来源、硬件清单及限制。
+**2.4 一节所依据的 [静态可行性证据](../replay_catalog/references/insight-route-feasibility-2026-09-21.json)
+现标 `STALE:1d`**（标注含义与窗口见 §2.3 表前说明）。该文件保存代码/旧 decision 的哈希、原 OSS/论坛/回放捕获时间和独立来源、硬件清单及限制。
 以下均为 **DRAFT 方向，没有收益证明、预注册阈值或执行授权**；不是把旧失败改名，也不声称找到必胜方法。
 本轮组合变更：将 §2.3 的早扩地从优先假说降为 A 的一个提案族，原因是其证据仅为有限回放相关性，
 且本轮源码复核发现了其他尚未被旧实验覆盖的程序/表示空间。原捕获文件和旧实验决定保持不变；
@@ -298,7 +344,8 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 - **同一考官、同 seed 各自独立跑**（king-buy30-sell25 坐 1 号位，读 `farms[0]` 逐日现金）：符号**翻转**——seed 6296 我方 **多** 10,018（103,417 对 93,399）、6297 少 19,573、6298 少 4,726。
 - **两把尺子合起来读**：把每日差额排出来，seed 6296 全天最大差额只有 **−532 金币**（第 6 天），第 0–7 天差额都在几百以内；而 6297/6298 的差额**只在第 25–29 天打开**（−16k 至 −23k）。⇒ 两支部队在前 25 天几乎做同一件事（这与其源码自述同源谱系一致），差值不是产能差，**而是收尾几天在同一市场里的互相挤压**：同局对打时我方被 V53 的收尾出货打到价格上，独立跑时方向随世界而变。
 - **因此不能把这条差额当成"V53 有我们没有的机制"**：verb 逐日计数没有给出稳定指纹（6297 第 26 天他们多买 3 件产品、多卖 10 单；第 28 天我方 37 单他们 24 单；第 29 天我方 78 单他们 30 单——同一天里双方谁卖得多并不固定）。而"收尾少卖一点"这个方向已被两条旧测量压住：**终局出口卡**把超量卖单钳到可见库存 ⇒ 8 簇 0/8 为正、均值 −837/簇（丢预订权），**第37卡**长视界卖单前拉 ⇒ 为负。
-- **留下的可查问题**（不自动开工）：如果还要在收尾上找收益，未测过的**只剩"把最后一天的量往前挪到第 25–28 天的低谷时段"**这一个形状。**它的首次零局上界作废并记因**：按提交动作里 `market` 的 SELL 报价量累加，得到"最后两天 78,189 件、值 412 万–538 万金币"，而同一局终局现金只有 10.0–10.6 万 ⇒ 磁带里的卖出数量是**请求**、绝大多数没成交（仓里没有、市场吸收不动），三 seed 数字完全相同正是因为入口播同一条带、请求量本就与 seed 无关（**跨 seed 一模一样的读数是仪器在读磁带回声**）。要做这个上界必须逐件数成交，也就是 `exp/win/production-chain-generation` 上那台尚未合线的 `tools/market_cash_recorder.py`；顺序因此明确：**先由操作者定合线，再算这个反事实门**，达不到千金币级就不开卡。
+- **留下的可查问题**（不自动开工）：如果还要在收尾上找收益，未测过的**只剩"把最后一天的量往前挪到第 25–28 天的低谷时段"**这一个形状。**它的首次零局上界作废并记因**：按提交动作里 `market` 的 SELL 报价量累加，得到"最后两天 78,189 件、值 412 万–538 万金币"，而同一局终局现金只有 10.0–10.6 万 ⇒ 磁带里的卖出数量是**请求**、绝大多数没成交（仓里没有、市场吸收不动），三 seed 数字完全相同正是因为入口播同一条带、请求量本就与 seed 无关（**跨 seed 一模一样的读数是仪器在读磁带回声**）。要做这个上界必须逐件数成交，工具是 `tools/market_cash_recorder.py`——它已合入 main（本节此前写"尚未合线"不成立）。
+合线这一步因此不再挡路，次序判断本身不变：**先算这个反事实门，达不到千金币级就不开卡**。
 
 
 **2026-09-21 20:10Z 两条"也许还能自研"的入口也被量掉了（诊断，非卡，无仪器留存，命令可复现）**：

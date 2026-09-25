@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import collections
 import csv
 import datetime as dt
 import io
@@ -119,6 +120,40 @@ def episode_listing(submission_id):
     return sorted(rows, key=lambda row: int(row["id"]))
 
 
+def _parse_episode_time(value):
+    if not value:
+        return None
+    return dt.datetime.strptime(value, "%Y-%m-%d %H:%M:%S.%f")
+
+
+def episode_window_summary(submission_id, listing):
+    """Count the API's current episode window without pulling a byte of replay.
+
+    Upload discipline asks for public episode counts, and the cheapest honest answer is
+    this listing. It cannot answer self-play exclusion: the endpoint names no teams, and
+    the two-seat team fields only exist inside the raw replays.
+    """
+    types = collections.Counter(row.get("type", "") for row in listing)
+    states = collections.Counter(row.get("state", "") for row in listing)
+    ends = sorted(stamp for row in listing if (stamp := _parse_episode_time(row.get("endTime"))))
+    hours = round((ends[-1] - ends[0]).total_seconds() / 3600, 2) if len(ends) > 1 else 0.0
+    public = types.get("EpisodeType.EPISODE_TYPE_PUBLIC", 0)
+    return {
+        "submission_id": int(submission_id),
+        "kind": "kaggle_episode_window_listing",
+        "episodes_in_window": len(listing),
+        "types": {key.split(".")[-1]: count for key, count in sorted(types.items())},
+        "states": {key.split(".")[-1]: count for key, count in sorted(states.items())},
+        "first_episode_end_utc": ends[0].isoformat() + "Z" if ends else None,
+        "last_episode_end_utc": ends[-1].isoformat() + "Z" if ends else None,
+        "window_hours": hours,
+        "public_episodes_per_hour": round(public / hours, 2) if hours > 0 else None,
+        "self_play_excluded": None,
+        "self_play_note": "the episodes endpoint returns no team names; this listing "
+                          "cannot say whether any episode paired two of our own submissions",
+    }
+
+
 def require_listing_coverage(document, listing):
     """Require coverage of the API's current window, not lifecycle equality.
 
@@ -160,6 +195,10 @@ def main():
     parser.add_argument("--build-id")
     parser.add_argument("--package-sha256")
     parser.add_argument("--no-download", action="store_true")
+    parser.add_argument("--list-only", action="store_true",
+                        help="print the API episode window summary - counts, states, "
+                             "rate - and stop. Downloads nothing, writes nothing, and "
+                             "cannot answer self-play exclusion.")
     parser.add_argument("--budget-gb", type=float, default=8.0,
                         help="Refuse the sync if replay/ would exceed this "
                              "quota after the incoming episodes (review pt 4). "
@@ -176,6 +215,12 @@ def main():
     # argparse leaves a non-string default untouched, so --team must be resolved
     # here rather than relying on its ``type`` callback.
     args.team = team_spec(args.team)
+
+    if args.list_only:
+        print(json.dumps(episode_window_summary(
+            args.submission_id, episode_listing(args.submission_id)),
+            indent=1, ensure_ascii=False))
+        return 0
 
     destination = os.path.join(
         args.replay_root, "submissions", str(args.submission_id), "episodes"
@@ -197,7 +242,7 @@ def main():
         episode_id = int(row["id"])
         if episode_raw_present(destination, episode_id) or args.no_download:
             continue
-        print(f"download episode {episode_id}")
+        print(f"download episode {episode_id}", flush=True)
         run_cli("competitions", "replay", episode_id, "-p", destination)
 
     snapshot = submission_snapshot(args.submission_id)

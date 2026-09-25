@@ -24,6 +24,8 @@
 | [市场与修补](#route-market) | h5、R95/R97、sale race、cashflow、market-order | 同包优势不等于某模块因果收益 |
 | [开源复现](#route-oss) | King、0909、V39–V53、OSS inventory | 血缘、行为、训练方法和线上强度分别建证 |
 | [基础与审计](#route-foundation) | engine、replay、evaluator、power、组合评审 | 工具与结论分开；基础门通过不授权上传 |
+| [上传台账](#route-submissions) | 实际上传、包恢复链、latest-two 观测 | 不设独立历史卷：逐上传事实只在 [SUBMISSIONS](SUBMISSIONS.md) 记一次 |
+| [评测与审计工具](#route-tools) | 仪器接线、门禁、仓库卫生、登记脚本 | 不设独立历史卷：工具合同与在册状态见 [BLUEPRINT](BLUEPRINT.md) §4 |
 
 <a id="route-planning"></a>
 ### 规划与执行
@@ -123,6 +125,25 @@ V53 上传备注保留在 [原 OSS refresh](history/oss.md#rs-074)，上传瞬�
 [完整原记录](history/foundation.md)，含旧 §15–§25、早期研究索引、评测失效与组合判断。
 可复用：pin 环境、差分/恒等验证、provenance、seed 分组、协议偏离披露和数据消费记录。
 重开须回答当前生产问题；连续基础卡完成不自动授权再开基础卡。
+
+<a id="route-submissions"></a>
+### 上传台账
+
+本 lane 不设 `docs/history/submissions.md`：一次上传的不可变事实（ID、UTC 时间、包哈希、观测窗口、角色）
+已由 [SUBMISSIONS](SUBMISSIONS.md) 每上传记一次，再开第二套真源必然与它分叉。此处只登记判读规矩：
+台账行是历史事实，不是上传指令——`role=incumbent restore` 尤其不意味着"应该再传一次"；
+`publicScore` 只在带 `captured_at` 的那一行内成立，出槽之后不得再当当前值引用；
+latest-two 属于动态观测，任何用到它的判读都要现查（窗口见 `REPLAY_GOVERNANCE.md`）。
+
+<a id="route-tools"></a>
+### 评测与审计工具
+
+本 lane 不设 `docs/history/tools.md`：工具的存在性、依赖与合同归 [BLUEPRINT](BLUEPRINT.md) §4，
+证据产物归 `src/agent/experiments/results/`；第三份清单就是第三个真源。此处只登记判读规矩：
+**一把仪器的结论只适用于它实际跑过的那份字节和那条通道**——"字段登记了"不等于"该字段进了判据"，
+"计数显示 0 crashes"不等于"动作合法"；新增或改动门禁必须同时给出**它会失败**的证据
+（照 `tests/t0_contract/test_boundary_scan.py` 的双向判据加触发反证写）；
+未被任何提交引用的仪器要么登记要么归档，不长期悬空，因为悬空状态既不能复用也不能删。
 
 ## 记录与维护
 

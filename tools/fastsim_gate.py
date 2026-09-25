@@ -19,12 +19,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
+# HERE as well as ROOT: sibling tools import this module by path from tests, and a bare
+# `python tools/fastsim_gate.py` run only finds fastsim_search.py through sys.path[0].
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "fastsim"))
 
 import export_trace  # vendored encoder; we need its inverse
 import fastsim_search as fs
 
 ITEMS = export_trace.ITEMS
+VALIDATE = os.path.join(HERE, "fastsim", "validate.exe")
 OPS = ["PASS", "NORTH", "SOUTH", "EAST", "WEST", "PICKUP", "DROP", "PLACE",
        "PLANT", "WATER", "HARVEST", "FERTILIZE", "DIG",
        "BUILD_COOP", "BUILD_PASTURE", "FEED", "COLLECT_FERTILIZER", "CARE"]
@@ -89,11 +94,43 @@ def replay_on_engine(stream0, stream1, seed):
     return money, inv, statuses
 
 
+def missing_inputs(seeds):
+    """What this gate needs but a fresh clone does not carry, each with its own remedy.
+
+    Two bootstrap dependencies, both by design: the C++ binaries are gitignored build products
+    (tools/fastsim/NOTICE.md) and `refs/ref_<seed>.txt` are regenerable screening substrate whose
+    audited sha256 is pinned in tools/fastsim/refs/refs_manifest.json. Naming them up front beats a
+    FileNotFoundError from inside the per-seed loop after the engine replay was already paid for.
+    """
+    problems = []
+    for path in [fs.ROLLOUT, VALIDATE]:
+        if not os.path.isfile(path):
+            source = "rollout.cpp" if path.endswith("rollout.exe") else "validate.cpp"
+            problems.append("%s is missing  ->  g++ -O2 -std=c++17 %s -o %s"
+                            % (path, source, os.path.basename(path)))
+    absent = [str(seed) for seed in seeds
+              if not os.path.isfile(os.path.join(fs.REFS, "ref_%d.txt" % seed))]
+    if absent:
+        problems.append("reference trace %s missing  ->  PYTHONHASHSEED=0 python "
+                        "tools/fastsim_record_refs.py --band %s %s"
+                        % (", ".join(absent), absent[0], absent[-1]))
+    return problems
+
+
+def require_inputs(seeds):
+    problems = missing_inputs(seeds)
+    if problems:
+        raise SystemExit("fastsim gate cannot run:\n  " + "\n  ".join(problems)
+                         + "\nBuild and recording steps: tools/fastsim/NOTICE.md")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cand", required=True, help="candidate_*_edits.json")
     parser.add_argument("--seeds", type=int, nargs="+", required=True)
     args = parser.parse_args()
+    # After parsing (so --help still works), before any engine work is paid for.
+    require_inputs(args.seeds)
     edits = json.load(open(args.cand, encoding="utf-8"))["edits"]
     results = []
     for seed in args.seeds:
@@ -128,7 +165,7 @@ def main():
             lines.append(" ".join([str(money[i][0]), str(money[i][1])] +
                                   [str(v) for v in inv[i]]))
         open(cand_with_truth, "w", encoding="utf-8", newline="\n").write("\n".join(lines) + "\n")
-        val = subprocess.run([os.path.join(fs.HERE, "fastsim", "validate.exe"), cand_with_truth],
+        val = subprocess.run([VALIDATE, cand_with_truth],
                              capture_output=True, text=True)
         stepwise_ok = val.returncode == 0 and "exact" in val.stdout
         os.remove(cand_with_truth)
