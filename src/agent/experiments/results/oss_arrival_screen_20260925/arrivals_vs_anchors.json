@@ -1,0 +1,79 @@
+{
+  "captured_at": "2026-09-25T08:43:15.723404+00:00",
+  "kind": "oss_arrival_anchor_screen",
+  "source": "python tools/oss_ladder.py a --reps a710b168c5b6,6ab076b92773,7cf201e66aad,21e4b79bbc7b --seeds 8 --workers 6",
+  "band": "seed 8 clusters x 2 seats vs configured anchors v45(2536d41ed5a0)/v53(20fe549dd457)/pipe18(a4a563c66ea8)",
+  "method_self_check": {
+    "reference": "118f1ca60b4d (current shipping entry) vs pipe18",
+    "value_this_script": -7315,
+    "prior_preregistration": -7315,
+    "agrees": true
+  },
+  "arrivals": [
+    {
+      "ref": "boatlee/v16-rc5-high-score-8c-4s-premium-market-lead",
+      "sha12": "a710b168c5b6",
+      "author_claim": "self-described high-score 84-88% premium market lead",
+      "vs_v45": {
+        "clusters": 8,
+        "mean_margin_per_round": -31304,
+        "clusters_positive": 0
+      },
+      "vs_v53": {
+        "clusters": 8,
+        "mean_margin_per_round": -28103,
+        "clusters_positive": 0
+      },
+      "vs_pipe18": {
+        "clusters": 8,
+        "mean_margin_per_round": -30062,
+        "clusters_positive": 0
+      },
+      "verdict": "RESOLVABLY WORSE than every anchor, 0/8 clusters positive"
+    },
+    {
+      "ref": "ahmedberatozer/kaggriculture-v38-smarter-feed-stronger-margins",
+      "sha12": "6ab076b92773",
+      "vs_v45": {
+        "clusters": 8,
+        "mean_margin_per_round": -8187,
+        "clusters_positive": 0
+      },
+      "vs_v53": {
+        "clusters": 8,
+        "mean_margin_per_round": -6710,
+        "clusters_positive": 0
+      },
+      "vs_pipe18": {
+        "clusters": 8,
+        "mean_margin_per_round": -6664,
+        "clusters_positive": 0
+      },
+      "verdict": "RESOLVABLY WORSE than every anchor"
+    },
+    {
+      "ref": "yhay81/three-day-shop-router",
+      "sha12": "7cf201e66aad",
+      "games": 48,
+      "bad_status_rows": 48,
+      "valid_measurements": 0,
+      "verdict": "ILLEGAL/CRASH in every game against all three anchors -> unusable as-is, not a strength result"
+    },
+    {
+      "ref": "pilkwang/kaggriculture-structured-economic-policy",
+      "sha12": "21e4b79bbc7b",
+      "error": "ModuleNotFoundError sheep_admission",
+      "verdict": "multi-file pack, not loadable as a single payload; unmeasured"
+    }
+  ],
+  "answer_to_strongest_question": {
+    "conclusion": "No 2026-09-25 arrival beats our strongest tier.",
+    "strongest_still_held": "v45 / v53 / pipe18 remain the top tier and are mutually within ~1k (below/around the 500-coin floor, so treat as one tier, not an order).",
+    "caveat": "Ladder ordinals are NOT citable (docs/RESEARCH.md section 4.3); this table is per-pair mirrored-seat cluster margins, not a ranking.",
+    "ranking_prohibited": true
+  },
+  "note_not_done": [
+    "pilkwang multi-file pack not loaded as a directory",
+    "yhay81 illegal rows not diagnosed (which step raises the bad status)"
+  ]
+}
