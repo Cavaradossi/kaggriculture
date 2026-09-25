@@ -6,7 +6,7 @@
  "class": "DIAGNOSTIC",
  "submission_capable": false,
  "distance_to_upload": "not a candidate; it may only name a mechanism and the intervention that would test it. Any candidate that comes out of it needs its own PRODUCTION_CANDIDATE card with the 500-coin floor and the paired release gate.",
- "status": "RUNNING_G2_NOT_CLEARED",
+ "status": "DECIDED_NOT_IDENTIFIED_MECHANISM_IS_NOT_LOCALISED",
  "problem_map_reference": "docs/PROBLEM_MAP.md MARKET-01 (shared market inventory and selling) with OPP-01 (opponent hidden supply and phase estimation) and VALUE-01 (short horizon and terminal value)",
  "portfolio_selection": "Named by the operator on 2026-09-25 after CARD-MELON-COUNTER-STACK-20260925 closed the transplant route: 'V53 究竟为什么能压制 melon，这需要从更深层次的因果关系里找出改进方法'. The immediately previous card in this lane was a PRODUCTION_CANDIDATE, so the two-consecutive-diagnostic rule does not bind here.",
  "measured_before_registering": {
@@ -80,5 +80,17 @@
   "reading": "The squeeze never fires in melon's winning regime and its removal neither helps nor hurts resolvably in the losing one (SE ~1,092 against a 1,500-coin bar), so G2 does not clear: the day-0 wheat squeeze is not the mechanism. The zero against population is itself the finding - melon's squeeze is triggered by the shape of the rival's day-0 wheat book, so it fires against v53 and not against population.",
   "retraction": "the +2,066 'improvement' reported on CARD-MELON-COUNTER-STACK-20260925 for this same ablation came from comparing two unpaired band medians. Under a same-seed paired design it is -260 with sd 3,089. Unpaired band medians must not be used for arm effects, and that figure is withdrawn."
  },
- "next_question": "G1 located the gap in two realized prices with volume held constant (MILK 35,101 -> 24,714, WOOL 21,438 -> 13,870). The squeeze is wheat, so it was the wrong knob. The next G2 arm is the animal-product release timing in the shared trunk (_Y_ITEMS/_Y_HOURS: which items are sold early and on which hours), tested under the same paired design on at least three bands so SE drops below 600."
+ "next_question": "G1 located the gap in two realized prices with volume held constant (MILK 35,101 -> 24,714, WOOL 21,438 -> 13,870). The squeeze is wheat, so it was the wrong knob. The next G2 arm is the animal-product release timing in the shared trunk (_Y_ITEMS/_Y_HOURS: which items are sold early and on which hours), tested under the same paired design on at least three bands so SE drops below 600.",
+ "g3_paired_16clusters": {
+  "design": "melon and melon_squeeze_off against v53 and against population, 16 paired clusters x 2 seats, band 7280-7295, 128 games, 0 errors, 0 silent",
+  "paired_difference_vs_v53": "median -249, mean -123, sd 2,715, SE 679, 5/16 positive",
+  "paired_difference_vs_population": "exactly 0 in 16/16 clusters, sd 0",
+  "reading": "the squeeze is cash-neutral to within 2 SE (+/-1,360), so it neither costs melon the pairing nor wins it; its zero against population confirms it never fires there",
+  "closed_out": "the three localisation attempts this card made - the opponent-model classifier layers, the shed blockage, and the day-1 wheat squeeze - are all measured to within 2 SE of no effect, so no quantity inside melon's own code explains the melon-versus-v53 gap"
+ },
+ "answer_to_the_operators_question": {
+  "question": "V53 究竟为什么能压制 melon",
+  "measured_answer": "It does not suppress melon in any localisable sense. In this pairing both sides earn the same revenue (melon 136,074 against v53 136,105) and both take the same ~22% cut in milk and wool realized price relative to melon's other pairings (melon 141.8 to 110.9, v53's own 112.1, population's own 142.6). The whole ~2,000 coin difference is on the purchase side (melon s_product -12,111 against v53 -10,128, 885 units against 828), and the only large day-1 purchase we could point at, the wheat squeeze, is cash-neutral within 2 SE. So v53 is a marginally more frugal buyer inside a book that both of them depress, not a counter to melon.",
+  "implication": "the lever for our own build is purchase discipline while one's own output book is soft, not finding an anti-melon module. Neither of the two candidate knobs in this family has yet moved a paired margin by more than its own noise, so the stacking programme stays closed."
+ }
 }
