@@ -1,0 +1,14 @@
+{
+ "card_id": "CARD-SPATIAL-MEMORY-RL-20260925",
+ "gate": "G0a_encoder_and_mask",
+ "captured_at": "2026-09-25T08:15:00+00:00",
+ "source": "live run: pipe18 vs pass on train_pool seeds 6600/6650/6699, 720 steps each, encode+self_test every step",
+ "env": "torch 2.14.0+cu126 CUDA live on RTX 4060 Laptop 8GiB (verified); episode played on pinned engine 1.32.7",
+ "observations_checked": 2160,
+ "invariants": {"determinism": "pass", "grid_rectangular": "pass (15-wide after fix)", "pass_always_legal": "pass", "no_offboard_move_marked_legal": "pass"},
+ "legal_farm_verbs_per_step": {"min": 5, "median": 8, "max": 9},
+ "bugs_caught_by_the_self_test": ["market key is 'inventory' not 'supply' (KeyError)", "tile feature rows were ragged (empty/locked 10 vs dict 15) -> not a valid tensor"],
+ "status": "G0a_PASS",
+ "next": "G0b harness parity: BC on the OLD flat 80-dim repr must reproduce the documented 0.7436 to prove this new harness is not silently worse, before any claim about the spatial-memory repr. Then torch student + BC collection on the new repr.",
+ "caveats": ["mask mirrors engine legality by predicate but a full mask-vs-engine differential replay is a pending check", "shed verbs DROP/PICKUP/PLACE conservatively disabled this slice"]
+}
