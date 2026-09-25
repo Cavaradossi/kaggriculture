@@ -1,0 +1,16 @@
+{
+ "kind": "oss_layer_graft",
+ "card": "CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926",
+ "parent_path": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v53-opening-signature\\main.py",
+ "parent_sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+ "grafted_sha256": "1b53ca4184d34a55c91ddf021c1dd7e3bf459f387383dd967df39a3c466e1652",
+ "grafted_lines": 6538,
+ "parent_lines": 6502,
+ "inserted_block_lines": 36,
+ "anchors_required_once": [
+  "protected=first[1] if _ADV_PROTECT and first is not None and first[0]=='SELL' else None",
+  "plan=[(t,item,q) for t,item,q in plan if item!=protected]"
+ ],
+ "compiles": true,
+ "not_verified_here": "whether the inserted test ever returns True during a real season; that is the G1 trigger count, not this tool"
+}
