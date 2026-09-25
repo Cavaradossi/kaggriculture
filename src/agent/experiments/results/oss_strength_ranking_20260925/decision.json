@@ -1,0 +1,511 @@
+{
+ "card": "CARD-OSS-STRENGTH-RANKING-20260925",
+ "branch": "exp/win/oss-mechanism-inventory",
+ "captured_at": "2026-09-25T12:05:00Z",
+ "source": "python .research/topband_report.py --generation 6600-6615 --generation 6616-6631 --generation 7200-7215 --players <the 12 top-tier sha12>; games played with python tools/oss_ladder.py allpairs --only <same 12> --seed-band <band> --seeds 16 --seats 2 --workers 12",
+ "kind": "paired mirrored-seat round robin over three registered seed generations",
+ "panel": {
+  "players": 12,
+  "generations": [
+   "6600-6615",
+   "6616-6631",
+   "7200-7215"
+  ],
+  "clusters": 48,
+  "games": 6336,
+  "games_new_this_round": 4224,
+  "errors": 0,
+  "illegal": 0,
+  "bands": "6600-6615 (generation 1, already reported), 6616-6631, 7200-7215"
+ },
+ "verdict": "DECIDED_NO_UNIQUE_STRONGEST_CONFIRMED_INTRANSITIVE",
+ "structure_found": {
+  "melon_beats": [
+   [
+    "clone-race",
+    12022,
+    46,
+    2
+   ],
+   [
+    "2965-hybrid",
+    11741,
+    46,
+    2
+   ],
+   [
+    "unresolved-d07e",
+    10802,
+    47,
+    1
+   ],
+   [
+    "unresolved-adba",
+    10782,
+    47,
+    1
+   ],
+   [
+    "unresolved-8873",
+    10569,
+    46,
+    2
+   ],
+   [
+    "pipe18",
+    10390,
+    46,
+    2
+   ],
+   [
+    "ahmed_v57",
+    10366,
+    46,
+    2
+   ],
+   [
+    "population",
+    10274,
+    48,
+    0
+   ],
+   [
+    "v15-stack",
+    10274,
+    48,
+    0
+   ]
+  ],
+  "melon_loses_to": [
+   [
+    "shepherds-ledger",
+    3762,
+    48,
+    0
+   ],
+   [
+    "ahmed_v53",
+    3378,
+    48,
+    0
+   ]
+  ],
+  "shepherds_ledger_vs_ahmed_v53": [
+   881,
+   39,
+   9
+  ],
+  "cycles": [
+   [
+    "melon",
+    "population",
+    "ahmed_v53"
+   ],
+   [
+    "melon",
+    "v15-stack",
+    "ahmed_v53"
+   ],
+   [
+    "melon",
+    "clone-race",
+    "ahmed_v53"
+   ],
+   [
+    "melon",
+    "ahmed_v57",
+    "ahmed_v53"
+   ],
+   [
+    "melon",
+    "pipe18",
+    "ahmed_v53"
+   ],
+   [
+    "melon",
+    "2965-hybrid",
+    "ahmed_v53"
+   ]
+  ]
+ },
+ "answer_by_criterion": {
+  "largest_and_most_reproducible_dominance": "melon (a46d3f67db60): 9 direct wins at 10,274-12,022 per round, 46-48 of 48 clusters, and the only package whose win count survives every generation unchanged",
+  "no_resolvable_loss": [
+   "shepherds-ledger"
+  ],
+  "beats_that_package_directly": [
+   "shepherds-ledger",
+   "ahmed_v53"
+  ],
+  "single_strongest_if_forced": "shepherds-ledger (80b97ae30c0f) under 'never lost a resolvable edge and directly beats the highest-margin package'; melon (a46d3f67db60) under 'most and largest direct wins'. The two answers cannot be merged into one order, because shepherds-ledger > melon > population/v15/... > ahmed_v53 > melon.",
+  "caveat_on_the_shepherds_answer": "9 of its 11 edges sit under the 500-coin floor, so 'unbeaten' is mostly the floor rather than dominance; it is also one of OUR two live uploads (submission 56506970, public score read 2109.6), which points the other way.",
+  "ranking_criterion_that_is_vacuous": "transitive closure over resolvable edges reaches all eleven others for 9 of the 12 packages, because the top is cyclic — it cannot separate anyone"
+ },
+ "power_accounting": {
+  "citable_edges": [
+   {
+    "16 clusters (6600-6615)": 39
+   },
+   {
+    "32 clusters (6600-6615+6616-6631)": 35
+   },
+   {
+    "48 clusters (6600-6615+6616-6631+7200-7215)": 31
+   }
+  ],
+  "gained_from_more_clusters": [],
+  "revoked_by_more_clusters": [
+   {
+    "pair": [
+     "population",
+     "ahmed_v57"
+    ],
+    "median_early": 504.0,
+    "median_late": 390.0,
+    "after": "32 clusters (6600-6615+6616-6631)"
+   },
+   {
+    "pair": [
+     "population",
+     "pipe18"
+    ],
+    "median_early": 540.5,
+    "median_late": 491.0,
+    "after": "32 clusters (6600-6615+6616-6631)"
+   },
+   {
+    "pair": [
+     "v15-stack",
+     "ahmed_v57"
+    ],
+    "median_early": 504.0,
+    "median_late": 390.0,
+    "after": "32 clusters (6600-6615+6616-6631)"
+   },
+   {
+    "pair": [
+     "v15-stack",
+     "pipe18"
+    ],
+    "median_early": 540.5,
+    "median_late": 491.0,
+    "after": "32 clusters (6600-6615+6616-6631)"
+   },
+   {
+    "pair": [
+     "shepherds-ledger",
+     "unresolved-adba"
+    ],
+    "median_early": 541.0,
+    "median_late": 477.75,
+    "after": "48 clusters (6600-6615+6616-6631+7200-7215)"
+   },
+   {
+    "pair": [
+     "shepherds-ledger",
+     "unresolved-8873"
+    ],
+    "median_early": 532.5,
+    "median_late": 447.75,
+    "after": "48 clusters (6600-6615+6616-6631+7200-7215)"
+   },
+   {
+    "pair": [
+     "shepherds-ledger",
+     "unresolved-d07e"
+    ],
+    "median_early": 561.0,
+    "median_late": 477.75,
+    "after": "48 clusters (6600-6615+6616-6631+7200-7215)"
+   },
+   {
+    "pair": [
+     "2965-hybrid",
+     "unresolved-8873"
+    ],
+    "median_early": 524.5,
+    "median_late": 481.75,
+    "after": "48 clusters (6600-6615+6616-6631+7200-7215)"
+   }
+  ],
+  "reading": "Tripling the clusters did not make the thin edges decidable: citable edges fell monotonically 39 -> 35 -> 31 and none was gained. The eight edges the single band had called resolvable were medians just above 500 that converged below it, i.e. generation 1 contained false positives. The top of this pool is flatter than the first band suggested.",
+  "sub_floor_but_consistent": "9 pairs are below the floor yet at least 2 SE from zero with at most 2 losing clusters (ahmed_v57 over the three unresolved packages: +330..+356, 48W0L, se 41). Ordered, but by less than the preregistered 500-coin practical bar, which was not lowered."
+ },
+ "behaviour_identical_pairs": [
+  [
+   "population",
+   "v15-stack"
+  ]
+ ],
+ "dedupe_gap": "population-robust and v15-market-stack return margin sd exactly 0 over all 48 clusters (1,056 seat-paired games of 2,112 rows) yet sit in no group of replay_catalog/references/oss-behaviour-dedupe-2026-09-21.json, whose own seeds/examiner never compared them.",
+ "citable_edge_list": [
+  [
+   "melon",
+   "clone-race",
+   12022,
+   46,
+   2
+  ],
+  [
+   "melon",
+   "2965-hybrid",
+   11741,
+   46,
+   2
+  ],
+  [
+   "melon",
+   "unresolved-d07e",
+   10802,
+   47,
+   1
+  ],
+  [
+   "melon",
+   "unresolved-adba",
+   10782,
+   47,
+   1
+  ],
+  [
+   "melon",
+   "unresolved-8873",
+   10569,
+   46,
+   2
+  ],
+  [
+   "melon",
+   "pipe18",
+   10390,
+   46,
+   2
+  ],
+  [
+   "melon",
+   "ahmed_v57",
+   10366,
+   46,
+   2
+  ],
+  [
+   "melon",
+   "population",
+   10274,
+   48,
+   0
+  ],
+  [
+   "melon",
+   "v15-stack",
+   10274,
+   48,
+   0
+  ],
+  [
+   "melon",
+   "shepherds-ledger",
+   -3762,
+   0,
+   48
+  ],
+  [
+   "melon",
+   "ahmed_v53",
+   -3378,
+   0,
+   48
+  ],
+  [
+   "ahmed_v53",
+   "2965-hybrid",
+   -926,
+   8,
+   40
+  ],
+  [
+   "shepherds-ledger",
+   "ahmed_v53",
+   881,
+   39,
+   9
+  ],
+  [
+   "population",
+   "ahmed_v53",
+   766,
+   41,
+   7
+  ],
+  [
+   "v15-stack",
+   "ahmed_v53",
+   766,
+   41,
+   7
+  ],
+  [
+   "population",
+   "unresolved-d07e",
+   752,
+   38,
+   10
+  ],
+  [
+   "v15-stack",
+   "unresolved-d07e",
+   752,
+   38,
+   10
+  ],
+  [
+   "ahmed_v57",
+   "ahmed_v53",
+   734,
+   39,
+   9
+  ],
+  [
+   "population",
+   "unresolved-adba",
+   732,
+   37,
+   11
+  ],
+  [
+   "v15-stack",
+   "unresolved-adba",
+   732,
+   37,
+   11
+  ],
+  [
+   "population",
+   "unresolved-8873",
+   725,
+   37,
+   11
+  ],
+  [
+   "v15-stack",
+   "unresolved-8873",
+   725,
+   37,
+   11
+  ],
+  [
+   "pipe18",
+   "ahmed_v53",
+   706,
+   38,
+   10
+  ],
+  [
+   "clone-race",
+   "ahmed_v53",
+   674,
+   40,
+   8
+  ],
+  [
+   "clone-race",
+   "unresolved-d07e",
+   628,
+   39,
+   9
+  ],
+  [
+   "clone-race",
+   "unresolved-adba",
+   608,
+   39,
+   9
+  ],
+  [
+   "clone-race",
+   "unresolved-8873",
+   600,
+   38,
+   10
+  ],
+  [
+   "population",
+   "clone-race",
+   583,
+   37,
+   11
+  ],
+  [
+   "v15-stack",
+   "clone-race",
+   583,
+   37,
+   11
+  ],
+  [
+   "2965-hybrid",
+   "unresolved-d07e",
+   512,
+   40,
+   8
+  ],
+  [
+   "2965-hybrid",
+   "unresolved-adba",
+   505,
+   40,
+   8
+  ]
+ ],
+ "not_authorizing": "No upload, no slot or incumbent change, no promotion evidence. These are other people's packages measured against each other; a local paired margin is not a public score and does not compose across opponents.",
+ "resolvable_win_loss_table": {
+  "2965-hybrid": {
+   "direct_resolvable_wins": 3,
+   "direct_resolvable_losses": 1
+  },
+  "ahmed_v53": {
+   "direct_resolvable_wins": 1,
+   "direct_resolvable_losses": 7
+  },
+  "ahmed_v57": {
+   "direct_resolvable_wins": 1,
+   "direct_resolvable_losses": 1
+  },
+  "clone-race": {
+   "direct_resolvable_wins": 4,
+   "direct_resolvable_losses": 3
+  },
+  "melon": {
+   "direct_resolvable_wins": 9,
+   "direct_resolvable_losses": 2
+  },
+  "pipe18": {
+   "direct_resolvable_wins": 1,
+   "direct_resolvable_losses": 1
+  },
+  "population": {
+   "direct_resolvable_wins": 5,
+   "direct_resolvable_losses": 1
+  },
+  "shepherds-ledger": {
+   "direct_resolvable_wins": 2,
+   "direct_resolvable_losses": 0
+  },
+  "unresolved-8873": {
+   "direct_resolvable_wins": 0,
+   "direct_resolvable_losses": 4
+  },
+  "unresolved-adba": {
+   "direct_resolvable_wins": 0,
+   "direct_resolvable_losses": 5
+  },
+  "unresolved-d07e": {
+   "direct_resolvable_wins": 0,
+   "direct_resolvable_losses": 5
+  },
+  "v15-stack": {
+   "direct_resolvable_wins": 5,
+   "direct_resolvable_losses": 1
+  }
+ }
+}

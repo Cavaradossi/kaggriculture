@@ -1,0 +1,117 @@
+12 players | 48 seeds requested over 3 generations: 6600-6615, 6616-6631, 7200-7215
+  generation 6600-6615: 66/66 pairs complete
+  generation 6616-6631: 66/66 pairs complete
+  generation 7200-7215: 66/66 pairs complete
+
+  # player               W   L  undec   edges at |median| >= 500 coins
+  1 melon                9   2      0
+  2 population           5   1      5
+  3 v15-stack            5   1      5
+  4 clone-race           4   3      4
+  5 2965-hybrid          3   1      7
+  6 shepherds-ledger     2   0      9
+  7 ahmed_v57            1   1      9
+  8 pipe18               1   1      9
+  9 ahmed_v53            1   7      3
+ 10 unresolved-8873      0   4      7
+ 11 unresolved-adba      0   5      6
+ 12 unresolved-d07e      0   5      6
+
+resolvable edges, strongest margin first (sd/se over the pooled clusters)
+  winner             loser               median    mean      sd     se   W   L   n  per-generation medians
+  melon              clone-race           12022   11457    6543    944  46   2  48  6600:+11811 6616:+12333 7200:+10814
+  melon              2965-hybrid          11741   11635    6455    932  46   2  48  6600:+9342 6616:+12330 7200:+11948
+  melon              unresolved-d07e      10802   11358    6194    894  47   1  48  6600:+11206 6616:+11588 7200:+10802
+  melon              unresolved-adba      10782   11333    6207    896  47   1  48  6600:+11186 6616:+11548 7200:+10782
+  melon              unresolved-8873      10569   11686    6711    969  46   2  48  6600:+9676 6616:+10756 7200:+11801
+  melon              pipe18               10390   11542    6735    972  46   2  48  6600:+9529 6616:+10776 7200:+11664
+  melon              ahmed_v57            10366   11526    6733    972  46   2  48  6600:+9506 6616:+10758 7200:+11647
+  melon              population           10274   10912    6294    908  48   0  48  6600:+10312 6616:+9534 7200:+10477
+  melon              v15-stack            10274   10912    6294    908  48   0  48  6600:+10312 6616:+9534 7200:+10477
+  shepherds-ledger   melon                 3762    4901    3187    460  48   0  48  6600:-3482 6616:-3166 7200:-4938
+  ahmed_v53          melon                 3378    4810    3571    515  48   0  48  6600:-3018 6616:-3154 7200:-3378
+  2965-hybrid        ahmed_v53              926     832    1052    152  40   8  48  6600:-843 6616:-894 7200:-992
+  shepherds-ledger   ahmed_v53              881     784    1063    153  39   9  48  6600:+1044 6616:+900 7200:+694
+  population         ahmed_v53              766     766     939    136  41   7  48  6600:+885 6616:+650 7200:+488
+  v15-stack          ahmed_v53              766     766     939    136  41   7  48  6600:+885 6616:+650 7200:+488
+  population         unresolved-d07e        752     758     901    130  38  10  48  6600:+828 6616:+796 7200:+458
+  v15-stack          unresolved-d07e        752     758     901    130  38  10  48  6600:+828 6616:+796 7200:+458
+  ahmed_v57          ahmed_v53              734     696    1046    151  39   9  48  6600:+682 6616:+706 7200:+904
+  population         unresolved-adba        732     733     898    130  37  11  48  6600:+808 6616:+796 7200:+418
+  v15-stack          unresolved-adba        732     733     898    130  37  11  48  6600:+808 6616:+796 7200:+418
+  population         unresolved-8873        725     730     901    130  37  11  48  6600:+802 6616:+766 7200:+430
+  v15-stack          unresolved-8873        725     730     901    130  37  11  48  6600:+802 6616:+766 7200:+430
+  pipe18             ahmed_v53              706     679    1110    160  38  10  48  6600:+656 6616:+600 7200:+935
+  clone-race         ahmed_v53              674     716     953    138  40   8  48  6600:+648 6616:+508 7200:+995
+  clone-race         unresolved-d07e        628     676     811    117  39   9  48  6600:+732 6616:+682 7200:+294
+  clone-race         unresolved-adba        608     650     804    116  39   9  48  6600:+712 6616:+682 7200:+254
+  clone-race         unresolved-8873        600     652     808    117  38  10  48  6600:+704 6616:+652 7200:+272
+  population         clone-race             583     543     765    110  37  11  48  6600:+556 6616:+598 7200:+583
+  v15-stack          clone-race             583     543     765    110  37  11  48  6600:+556 6616:+598 7200:+583
+  2965-hybrid        unresolved-d07e        512     513     574     83  40   8  48  6600:+574 6616:+512 7200:+416
+  2965-hybrid        unresolved-adba        505     488     567     82  40   8  48  6600:+534 6616:+512 7200:+396
+
+still undecided (|pooled median| < 500): 35
+  ahmed_v53          vs unresolved-8873    med    -485 sd   1112 se   161 11W37L n=48  6600:-352 6616:-293 7200:-766
+  2965-hybrid        vs unresolved-8873    med     482 sd    590 se    85 40W8L n=48  6600:+546 6616:+482 7200:+388
+  shepherds-ledger   vs unresolved-adba    med     478 sd    609 se    88 37W11L n=48  6600:+542 6616:+520 7200:+286
+  shepherds-ledger   vs unresolved-d07e    med     478 sd    613 se    88 38W10L n=48  6600:+582 6616:+520 7200:+326
+  shepherds-ledger   vs unresolved-8873    med     448 sd    627 se    90 38W10L n=48  6600:+554 6616:+490 7200:+300
+  population         vs pipe18             med     447 sd    916 se   132 34W14L n=48  6600:+540 6616:+491 7200:+227
+  v15-stack          vs pipe18             med     447 sd    916 se   132 34W14L n=48  6600:+540 6616:+491 7200:+227
+  ahmed_v53          vs unresolved-adba    med    -428 sd   1136 se   164 11W37L n=48  6600:-356 6616:-344 7200:-719
+  ahmed_v53          vs unresolved-d07e    med    -388 sd   1140 se   164 13W35L n=48  6600:-324 6616:-271 7200:-699
+  ahmed_v57          vs unresolved-d07e    med     356 sd    285 se    41 48W0L n=48  6600:+340 6616:+390 7200:+350
+  ahmed_v57          vs unresolved-8873    med     342 sd    283 se    41 48W0L n=48  6600:+343 6616:+385 7200:+326
+  population         vs ahmed_v57          med     341 sd    896 se   129 32W16L n=48  6600:+504 6616:+390 7200:+172
+  v15-stack          vs ahmed_v57          med     341 sd    896 se   129 32W16L n=48  6600:+504 6616:+390 7200:+172
+  ahmed_v57          vs unresolved-adba    med     330 sd    285 se    41 48W0L n=48  6600:+300 6616:+361 7200:+310
+  population         vs 2965-hybrid        med     251 sd    884 se   128 29W19L n=48  6600:+438 6616:+400 7200:+74
+  v15-stack          vs 2965-hybrid        med     251 sd    884 se   128 29W19L n=48  6600:+438 6616:+400 7200:+74
+  pipe18             vs unresolved-d07e    med     227 sd    241 se    35 47W1L n=48  6600:+247 6616:+206 7200:+222
+  population         vs shepherds-ledger   med     206 sd    795 se   115 28W20L n=48  6600:+248 6616:+354 7200:+65
+  v15-stack          vs shepherds-ledger   med     206 sd    795 se   115 28W20L n=48  6600:+248 6616:+354 7200:+65
+  shepherds-ledger   vs pipe18             med     206 sd    652 se    94 36W12L n=48  6600:+268 6616:+246 7200:+108
+  clone-race         vs pipe18             med     206 sd    778 se   112 39W9L n=48  6600:+302 6616:+317 7200:+116
+  pipe18             vs unresolved-8873    med     200 sd    240 se    35 46W2L n=48  6600:+224 6616:+154 7200:+199
+  pipe18             vs 2965-hybrid        med    -198 sd    575 se    83 10W38L n=48  6600:-260 6616:-256 7200:-164
+  pipe18             vs unresolved-adba    med     187 sd    238 se    34 46W2L n=48  6600:+227 6616:+166 7200:+182
+  ahmed_v57          vs 2965-hybrid        med    -122 sd    529 se    76 15W33L n=48  6600:-142 6616:-126 7200:-82
+  shepherds-ledger   vs ahmed_v57          med     120 sd    624 se    90 31W17L n=48  6600:+150 6616:+234 7200:-5
+  ahmed_v57          vs pipe18             med     103 sd    164 se    24 48W0L n=48  6600:+70 6616:+134 7200:+110
+  clone-race         vs ahmed_v57          med      70 sd    809 se   117 29W19L n=48  6600:+177 6616:+66 7200:-38
+  unresolved-adba    vs unresolved-d07e    med      40 sd     20 se     3 30W0L n=48  6600:+40 6616:+20 7200:+40
+  unresolved-8873    vs unresolved-d07e    med      28 sd     15 se     2 47W1L n=48  6600:+28 6616:+30 7200:+27
+  shepherds-ledger   vs clone-race         med     -16 sd    823 se   119 23W25L n=48  6600:+70 6616:-154 7200:-485
+  unresolved-adba    vs unresolved-8873    med      10 sd     25 se     4 27W21L n=48  6600:+11 6616:-20 7200:+10
+  shepherds-ledger   vs 2965-hybrid        med       8 sd    310 se    45 40W8L n=48  6600:+8 6616:+8 7200:+8
+  population         vs v15-stack          med       0 sd      0 se     0 0W0L n=48  6600:+0 6616:+0 7200:+0
+  clone-race         vs 2965-hybrid        med       0 sd    760 se   110 24W24L n=48  6600:-76 6616:+131 7200:+47
+
+citability as generations are added (|median| >= 500 over the generations so far)
+  16 clusters (6600-6615): 39 citable of 66
+  32 clusters (6600-6615+6616-6631): 35 citable of 66
+  48 clusters (6600-6615+6616-6631+7200-7215): 31 citable of 66
+
+edges the added generations made citable: 0
+edges the added generations un-cited: 8
+  population vs ahmed_v57: +504 -> +390 (32 clusters (6600-6615+6616-6631))
+  population vs pipe18: +540 -> +491 (32 clusters (6600-6615+6616-6631))
+  v15-stack vs ahmed_v57: +504 -> +390 (32 clusters (6600-6615+6616-6631))
+  v15-stack vs pipe18: +540 -> +491 (32 clusters (6600-6615+6616-6631))
+  shepherds-ledger vs unresolved-adba: +541 -> +478 (48 clusters (6600-6615+6616-6631+7200-7215))
+  shepherds-ledger vs unresolved-8873: +532 -> +448 (48 clusters (6600-6615+6616-6631+7200-7215))
+  shepherds-ledger vs unresolved-d07e: +561 -> +478 (48 clusters (6600-6615+6616-6631+7200-7215))
+  2965-hybrid vs unresolved-8873: +524 -> +482 (48 clusters (6600-6615+6616-6631+7200-7215))
+
+behaviour-identical pairs (margin sd exactly 0 over every cluster): [['population', 'v15-stack']]
+
+resolved 3-cycles: 6, spanning 6 of 220 triples
+  melon > population > ahmed_v53 > melon
+  melon > v15-stack > ahmed_v53 > melon
+  melon > clone-race > ahmed_v53 > melon
+  melon > ahmed_v57 > ahmed_v53 > melon
+  melon > pipe18 > ahmed_v53 > melon
+  melon > 2965-hybrid > ahmed_v53 > melon
+
+wrote src/agent/experiments/results/oss_strength_ranking_20260925/strength_ranking_48clusters.json
