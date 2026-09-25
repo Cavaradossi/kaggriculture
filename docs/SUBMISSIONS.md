@@ -45,6 +45,7 @@
   Farmer Wheat `56445003` was `600.0`, Pipe18 `56445007` was `687.1`. These
   scores are one-public-game observations, not convergence evidence and do not
   rank either candidate against the older latest-two.
+- **Live re-sample `2026-09-25T07:13Z`** (`kaggle competitions submissions -c kaggriculture -v`, source `replay_catalog/references/live-submissions-2026-09-25.json`): Pipe18 `56445007` converged to `COMPLETE` publicScore **2533.1**; Farmer Wheat `56445003` **2369.0**. The `687.1`/`PENDING` figures above were the single first-episode reads and are superseded. **Correction of record:** our highest live publicScore is Ahmed V45 `56266203` = **2703.5**, not Pipe18 (V42 2675.4 / V43 2649.1 / V44 2618.3 also rank above it), so Pipe18 is not "the strongest in the vault". PublicScore is dynamic Bradley-Terry and time-varying; out-of-slot readings freeze and must not be subtracted from in-slot ones to infer strength. Pipe18 remains a captured OSS reproduction (`nathanjacob/kaggriculture-pipe-18-six-layers`), an observation challenger that was already uploaded — re-uploading it is not a challenger action.
 
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
