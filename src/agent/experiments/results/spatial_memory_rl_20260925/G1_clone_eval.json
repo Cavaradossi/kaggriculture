@@ -1,0 +1,141 @@
+{
+ "captured_at": "2026-09-25T09:39:24+00:00",
+ "kind": "g1_clone_eval",
+ "source": "python src/agent/experiments/spatial_memory_rl/clone_eval.py --resim N",
+ "card_id": "CARD-SPATIAL-MEMORY-RL-20260925",
+ "checkpoint": {
+  "hidden": 192,
+  "epochs": 16,
+  "train_sequences": 50,
+  "heldout_sequences": 44,
+  "held_out_match": {
+   "unit_verb": 0.4445,
+   "unit_item": 0.5836,
+   "unit_qty": 0.6659,
+   "mkt_verb": 0.7848,
+   "mkt_item": 0.4815,
+   "mkt_qty": 0.5074
+  },
+  "seed": 11,
+  "device": "cuda"
+ },
+ "baseline": {
+  "held_out_unit_verb_baseline": 0.1754,
+  "samples": 317888,
+  "held_out_market_slot_is_no_order": 0.8346,
+  "note": "an all-NONE market head scores exactly held_out_market_slot_is_no_order"
+ },
+ "held_out_match": {
+  "unit_verb": 0.4445,
+  "unit_item": 0.5836,
+  "unit_qty": 0.6659,
+  "mkt_verb": 0.7848,
+  "mkt_item": 0.4815,
+  "mkt_qty": 0.5074
+ },
+ "resimulation": [
+  {
+   "episode": 111435167,
+   "seat": 0,
+   "teams": "M & M & P & Q|Unknown Mother-Goose",
+   "recorded_reward": 120362.0,
+   "clone_reward": 2928.0,
+   "ratio": 0.0243,
+   "steps_played": 719,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "orders_issued": 2798,
+   "unit_verbs_non_pass": 889,
+   "last_step_index": 719
+  },
+  {
+   "episode": 111435167,
+   "seat": 1,
+   "teams": "M & M & P & Q|Unknown Mother-Goose",
+   "recorded_reward": 104495.0,
+   "clone_reward": 2925.0,
+   "ratio": 0.028,
+   "steps_played": 719,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "orders_issued": 2224,
+   "unit_verbs_non_pass": 889,
+   "last_step_index": 719
+  },
+  {
+   "episode": 111435192,
+   "seat": 0,
+   "teams": "DSM|SpaTaro",
+   "recorded_reward": 104154.0,
+   "clone_reward": 2898.0,
+   "ratio": 0.0278,
+   "steps_played": 719,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "orders_issued": 3404,
+   "unit_verbs_non_pass": 889,
+   "last_step_index": 719
+  },
+  {
+   "episode": 111435192,
+   "seat": 1,
+   "teams": "DSM|SpaTaro",
+   "recorded_reward": 97761.0,
+   "clone_reward": 2931.0,
+   "ratio": 0.03,
+   "steps_played": 719,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "orders_issued": 3325,
+   "unit_verbs_non_pass": 889,
+   "last_step_index": 719
+  },
+  {
+   "episode": 111440605,
+   "seat": 0,
+   "teams": "DSM|M & M & P & Q",
+   "recorded_reward": 100595.0,
+   "clone_reward": 2925.0,
+   "ratio": 0.0291,
+   "steps_played": 719,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "orders_issued": 3464,
+   "unit_verbs_non_pass": 889,
+   "last_step_index": 719
+  },
+  {
+   "episode": 111440605,
+   "seat": 1,
+   "teams": "DSM|M & M & P & Q",
+   "recorded_reward": 106923.0,
+   "clone_reward": 2930.0,
+   "ratio": 0.0274,
+   "steps_played": 719,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "orders_issued": 2224,
+   "unit_verbs_non_pass": 889,
+   "last_step_index": 719
+  }
+ ],
+ "summary": {
+  "n_resimulated": 6,
+  "cash_ratio_median": 0.0279,
+  "cash_ratio_min": 0.0243,
+  "cash_ratio_max": 0.03,
+  "all_done": true
+ }
+}

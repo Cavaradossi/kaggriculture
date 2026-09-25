@@ -1,0 +1,78 @@
+{
+ "card_id": "CARD-SPATIAL-MEMORY-RL-20260925",
+ "gate": "G1_clone_plays_a_season",
+ "captured_at": "2026-09-25T09:43:32+00:00",
+ "source": "clone_train.py --train --epochs 16 then clone_eval.py --resim 3 (pinned engine 1.32.7)",
+ "train_data": "47 audited third-party episodes, 67,586 (obs, action) pairs, episode-level split, DSM held out entirely",
+ "readings": {
+  "legality": "PASS: 6/6 resimulated seasons reach step 719 with statuses DONE/DONE and no agent error",
+  "held_out_unit_verb": 0.4445,
+  "held_out_unit_verb_majority_baseline": 0.1754,
+  "held_out_market_verb": 0.7848,
+  "all_none_market_baseline": 0.8346,
+  "cash_ratio_recorded": 0.0279,
+  "cash_ratio_range": [
+   0.0243,
+   0.03
+  ],
+  "orders_issued_by_clone": [
+   2798,
+   2224,
+   3404,
+   3325,
+   3464,
+   2224
+  ],
+  "money_trajectory_episode_111435192": [
+   [
+    1,
+    2867
+   ],
+   [
+    20,
+    2066
+   ],
+   [
+    60,
+    2869
+   ],
+   [
+    120,
+    2898
+   ],
+   [
+    240,
+    2898
+   ],
+   [
+    400,
+    2898
+   ],
+   [
+    600,
+    2898
+   ],
+   [
+    719,
+    2898
+   ]
+  ],
+  "recorded_opponent_same_seed": 81856.0
+ },
+ "decision": "G1_FAIL_ON_CASH_FIDELITY",
+ "what_the_failure_is": "The clone buys seed and turns a profit through roughly day 5, after which its money is flat to the last step: it keeps issuing market orders (2,224-3,404 per season against roughly 1,180 in the teacher data) but none of them is a purchase or a sale that the engine accepts. Teacher-forced accuracy is well above the majority baseline, so the labels are being predicted; the season still does not close. That is off-policy drift after the first deviation from the recorded trajectory, which is the same failure mode recorded for cards 24-27 (EXPERIMENT_HISTORY:54-57) now reproduced on a different data source.",
+ "what_is_not_the_cause": [
+  "illegal action output (0 illegal in 6 seasons, mask audited at 99.94% agreement with real top-team commands)",
+  "a pairing or cache defect (the same cache reproduces the recorded seasons exactly, 12/12 seats, delta 0.0)",
+  "missing labels (680,527 unit labels kept, 1,743 dropped = 0.26%)"
+ ],
+ "gate_design_note": "G1(c) was registered as 're-simulated terminal cash within 10% of recorded'. The measurement shows the criterion mixes two things: fidelity of a cloned policy and closed-loop strength after distribution shift. It is left exactly as registered -- thresholds are not lowered after seeing a result. The portfolio consequence is stated for the operator rather than acted on here.",
+ "next_action_owner": "operator",
+ "options": [
+  "negate the clone-first line and register a card whose object is real-interaction RL from the start (BC only as initialisation), since the measured defect is precisely off-distribution drift",
+  "register the declared fallback arm (fixed base + learned back-half window) as its own card",
+  "stop the learning lane and return to STOP_AND_REPORT"
+ ],
+ "no_upload": "nothing in this card is uploadable; no submission was attempted",
+ "not_pushed_beyond_branch": "commit lives on exp/win/spatial-memory-rl only"
+}

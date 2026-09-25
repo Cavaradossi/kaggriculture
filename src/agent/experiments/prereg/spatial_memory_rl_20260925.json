@@ -90,5 +90,14 @@
   "decision.json naming the gates and the measured paired sd; RESEARCH entry; upload only on operator instruction"
  ],
  "first_step": "G1: build the (observation, action) pair reader over the 47 pinned third-party episodes, split by episode with DSM fully held out, then train the clone and report held-out legality, action-match and re-simulated cash ratio.",
- "decision": {"status": "OPEN", "note": "Amended twice before any outcome-bearing run; G0a and the G0b store audit stand as instrument results."}
+ "decision": {
+  "status": "G1_FAIL_ON_CASH_FIDELITY",
+  "decided_at": "2026-09-25T09:43:00+00:00",
+  "evidence": "src/agent/experiments/results/spatial_memory_rl_20260925/G1_decision.json (plus G1_label_census.json, G1_clone_training.json, G1_clone_eval.json)",
+  "readings": "legality PASS (6/6 seasons to step 719, DONE/DONE, no agent error); held-out unit-verb match 0.4445 against a 0.1754 majority baseline; market-verb 0.7848 against an all-NONE baseline of 0.8346, i.e. that head is below its own trivial baseline and over-emits orders (2,224-3,404 per season versus roughly 1,180 in the teacher data); re-simulated terminal cash 2.8% of what the recorded season earned, with money flat from about day 5 to the last step.",
+  "gates_not_run": "G2 and G3 were not run: the registered order requires G1 to pass first, and thresholds are not adjusted after seeing a result.",
+  "what_the_failure_is": "Off-policy drift after the first deviation from the recorded trajectory -- the same failure mode recorded for cards 24-27, now reproduced on a different (top-team public replay) data source. The labels are being predicted; the season still does not close.",
+  "next_action_owner": "operator",
+  "options_recorded_not_executed": ["a card whose object is real-interaction RL from the start with cloning only as initialisation", "the declared fallback arm (fixed base + learned back-half window) as its own card", "stop the learning lane and return STOP_AND_REPORT"]
+ }
 }
