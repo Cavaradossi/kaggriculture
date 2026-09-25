@@ -53,7 +53,10 @@
   "6252-6295",
   "6296-6327",
   "6340-6343",
-  "6600-6615"
+  "6600-6615",
+  "7216-7231",
+  "7232-7247",
+  "7248-7263"
  ],
  "historical_reuse_audit": {
   "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -730,6 +733,35 @@
    "band_verification": "ladder cache held 0 rows for 6600-6615 and 0 rows anywhere in 6480-6700 before allocation",
    "sealed": "6480-6487 left untouched and unread",
    "report_rule": "strength is claimed only where the per-pair MEDIAN clears the 500-coin floor; below that, tie"
+  },
+  "melon_counter_stack_20260925": {
+   "card": "CARD-MELON-COUNTER-STACK-20260925",
+   "branch": "exp/win/melon-counter-stack",
+   "purpose": "Find which named layer of v53 carries its +3,378 win over melon, price whether that layer costs v53 anything against melon's other victims, and only then try to stack it onto the melon base. Registered after the three-generation panel measured the cycle melon > population > v53 > melon.",
+   "bands": [
+    {
+     "lo": 7216,
+     "hi": 7231,
+     "seats": 2,
+     "use": "G1 single-layer ablation arms against the other package"
+    },
+    {
+     "lo": 7232,
+     "hi": 7247,
+     "seats": 2,
+     "use": "G2 side-effect re-check of every carrier against population and pipe18"
+    },
+    {
+     "lo": 7248,
+     "hi": 7263,
+     "seats": 2,
+     "use": "G3 composition gate, read only if G1 and G2 both pass"
+    }
+   ],
+   "band_verification": "tools/check_seed_band_free.py reported FREE for all three bands against 267 registry copies read from every ref and every worktree working copy, with 0 ladder-cache rows in 7216-7263. The same sweep is what surfaced this card's predecessor's collision on 6600-6647, so it runs before registration rather than after.",
+   "sealed": "6480-6487 untouched and unread",
+   "stop_rule_from_the_operator": "if the thing that beats melon turns out to be a trade (removing it improves v53 against melon's other victims by >= 500 coins), the experiment is declared failed. No pivot to runtime opponent identification or conditional layer switching.",
+   "not_authorizing": "no upload, no slot or incumbent change; G3 acceptance would still need the repository's strict paired release gate and package audit"
   }
  },
  "reserved_future_blocks": {
