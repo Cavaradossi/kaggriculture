@@ -1,0 +1,37 @@
+{
+ "card_id": "CARD-MECHANISM-CEILING-SCREEN-20260925",
+ "gate": "G0_aggregate+G1_rank",
+ "captured_at": "2026-09-25T07:35:00+00:00",
+ "source": "zero engine games; aggregation of docs/RESEARCH.md 2.4 + decision table (lines 195-224) + existing family-branch decisions + memory; no new runs, no new seed band",
+ "method_note": "ceiling = max per-round coin swing a SELF-research mechanism of that family could produce on the base tape, from measured/estimable evidence. cost = engine games * ~6 s to resolve to the 500-coin floor / +2,000 bar.",
+ "families": [
+  {"family": "运筹学 OR (D 终局市场出口统一约束优化)",
+   "ceiling_status": "MEASURED_LOW",
+   "numeric": "相邻的 收尾羊毛/牛奶前移 上界 +11,232/局 已实测判负(共享池跨产品重定价吃掉, 见 kaggriculture-measurement-power-floor); idle-feed-capacity-census: 闲置资本不是可买输入缺口(787 尝试仅 0.75 短缺); tape-routing-coverage: 默认带不比替代差(+2,000/+5,000 线都未过)",
+   "verdict": "资金线下方, 已封顶"},
+  {"family": "博弈论 (B 去重族上最佳回应 + 条件选择器)",
+   "ceiling_status": "STRUCTURALLY_CAPPED + UNQUANTIFIED_PART",
+   "numeric": "组合族有硬上界定理: 固定对手分布下无条件随机混合不能超过成员最佳纯策略期望 (RESEARCH:147) => 组合收益上界 ~0; 条件选择器/新回应部分未量化, 前置'稳定弱项'未证 (V49 筛查 Peak 6W/2L、Countering 5W/3L 均 INCONCLUSIVE)",
+   "verdict": 'recombine 上限约 0; 新回应是开放但前置未达'},
+  {"family": "机器学习 ML (蒸馏/克隆, 旧弱表示)",
+   "ceiling_status": "MEASURED_FAIL",
+   "numeric": "标签可得率 0.53/0.60 < 0.75 自证前置失败; 同批查表 0.9997 但 4,096 参数学生 0.3054; 修对架构后同一教师 0.7436 (74,844 参数) 注册门仍判负 (kaggriculture-ml-route-disposition)",
+   "verdict": "在已试表示上判负; 但新表示见 RL/C"},
+  {"family": "强化学习 RL (C 空间表示+记忆小策略, BC 初始化后真实交互)",
+   "ceiling_status": "UNQUANTIFIED",
+   "numeric": "从未按该表示真正建过纵向切片; 此前失败都在更弱表示(局部特征/上次位置/无记忆)上. 奖品最大, 但 2GiB 内存门 + 5 天窗口 + 无强教师(蒸馏/克隆判负) => 冷启 DAgger 也缺教师; 判定成本最高",
+   "verdict": "唯一未量化上界, 也是唯一可能的 +2,000/簇 来源; 成本与失败史都最高"}
+ ],
+ "G1_ranking_by_ceiling_over_cost": [
+  "1. 博弈论-新回应(B): 若有可证的'稳定弱项'即最省(条件选择器可离线编译)——但前置未达, 当前 UNQUANTIFIED",
+  "2. RL/C: 上界最高但成本最高、失败史最长",
+  "3. OR/D 新表述: 相邻上界已判负, 需一个本质不同的出口问题才值一筛",
+  "4. ML 旧表示: 已判负, 出局"
+ ],
+ "G2_none_check": "没有任何一族有'已测量且 >= +2,000/簇'的上界。唯一的 +2,000/簇 可能来自两条都还没被量化的门: (B) 博弈论的新回应/条件选择器(先要有可证的稳定弱项), 和 (C) RL 空间-记忆表示(成本最高)。",
+ "verdict": "DECIDED_SCREEN_TWO_OPEN_DOORS",
+ "verdict_meaning": "The cheap in-program/combination self-research levers are ceiling-capped or measured-negative. Two doors remain unquantified and must be probed cheaply before any big build: (B) is the cheapest IF a stable per-opponent weakness can first be shown; (C) has the highest ceiling but the worst cost and failure history.",
+ "recommended_next": "Open a FOUNDATION zero/low-game probe for (B): run the dedup family matrix on real opponents and TEST whether any stable, cross-band weakness exists (the precondition the selector/新回应 card needs). If a stable weakness is found -> fund a PRODUCTION_CANDIDATE conditional-selector/new-response card (cheap, offline-compile). If none is found -> (B) closes and the only remaining door is the expensive (C) RL repr, which is a deliberate multi-day compute bet the operator must fund knowingly.",
+ "not_done": ["did not run engine games (screen is zero-game by design)", "did not yet run the (B) weakness probe"],
+ "forbidden_respected": ["re-ran no decided experiment", "no publicScore used as a ceiling", "no PRODUCTION_CANDIDATE opened from an UNQUANTIFIED family without the stated precondition"]
+}
