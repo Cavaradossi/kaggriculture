@@ -1,7 +1,7 @@
 {
  "card_id": "CARD-PIPE18-BASE-WITH-OWN-MODULES-20260925",
  "class": "PRODUCTION_CANDIDATE",
- "status": "PLAN_READY",
+ "status": "DECIDED_BASE_NOT_SHIPPABLE_AWAITING_OPERATOR",
  "registered_at": "2026-09-25T04:05:00+00:00",
  "authorized_by": "operator 2026-09-25: 以 pipe18 为基座，接上判正的提前卖货模块与自研计划器，跑一次配对对照",
  "submission_capable": true,
@@ -30,7 +30,12 @@
  },
  "metrics_primary": "per seed cluster (one seed, both seats averaged) coin margin versus the same opponent, pooled over examiners; a cluster is the unit, mirrored seats are not two samples",
  "gates": {
-  "G0_assembly": "four arms build and run 720 steps to DONE with zero illegal actions, and the no-op control arm reproduces the frozen chassis exactly",
+  "G0_assembly": {
+   "rule": "four arms build and run 720 steps to DONE with zero illegal actions, and the no-op control arm reproduces the frozen chassis exactly",
+   "status": "DECIDED_ENTRY_VALID_BUT_BASE_NOT_SHIPPABLE",
+   "result": "control arm (root main.py = pipe18 chassis, a4a563c66ea8) passes the assembly clause: 720/DONE/zero-illegal, 32/32 cached cash reproduced byte-for-byte, 776 KiB package, per-turn max 68.7 ms (0 turns over 1 s, 1.1% reserve). It is NOT upload-eligible: boundary_scan rejects it on 10 online asserts, one of which (main.py:4249) is reachable every turn; the base is a whole OSS reproduction. The four arms cannot be assembled by bolting our overlays onto a non-shippable third-party base.",
+   "evidence": "src/agent/experiments/results/pipe18_base_with_own_modules_20260925/G0_entry.json"
+  },
   "G1_paired": "8 seeds x 2 seats x 4 arms x 2 examiners = 128 games. An arm is positive only if its one-sided 95% lower bound clears 500 coins per cluster - the resolution limit measured for this engine - not merely its mean.",
   "G2_funding_bar": "an arm that is positive at G1 must reach +2,000 per cluster to be proposed for the closed loop. Threshold unchanged; it is not lowered to admit an arm.",
   "stop": "if no arm clears 500 coins the card closes as DECIDED_BASE_SWAP_NO_GAIN and the public layer stays the only known path; if the sell module alone is positive but 'both' is worse, the planner is the defect and the card stops rather than adding a fourth module",
@@ -54,7 +59,8 @@
   "any slot or incumbent change"
  ],
  "decision": {
-  "status": "OPEN"
+  "status": "AWAITING_OPERATOR_ENTRY_PORT_OR_STOP",
+  "summary": "G_minus_1 said the entry is the large term (+7,315/round, byte-reproducible); G0 says the specific bytes we can reach are a non-shippable OSS reproduction with a live per-turn assert. The gain is real but not uploadable as-is, so the next action is a build decision (port the routing into an assert-free self-research entry), not an upload."
  },
  "amendments_before_runs": [
   {
