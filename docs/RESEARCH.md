@@ -375,8 +375,9 @@ train/validation/holdout 按 `sha256(EpisodeId) mod 4` 划分（72/32/38 局）�
 `select_seed_band`、`independent_measurements`（镜像座位相同只算一次）、`payload_source`（目录包过去无法被选中）。
 
 **重发榜（G1，零新局）**：14 个行为等价类全部过级 ⇒ 面板 118 → **89**；公布的第一名仍是第一
-（折叠 13.761；只用可分辨边 13.019，地板以上 **32 胜 0 负**）；但**第 2 名与第 3 名是同一个行为**，
-折叠后它掉到第 3，haideptry 兄弟包 `661d35ff8512` 升到第 2。逐节点覆盖一进闸门，这张榜就自我判为
+（折叠 13.761；只用可分辨边 13.019，地板以上 **32 胜 0 负**）；但**公布榜的第 2 名与第 3 名是同一个行为**，
+折叠后头部顺序变成：shepherds-ledger、melon-threshold-squeeze、population-robust-economy（＝旧 2、3 名合并）、
+2965-master-hybrid；面板 90 个节点（含首次入库的 production）。逐节点覆盖一进闸门，这张榜就自我判为
 `INSUFFICIENT_GRAPH_DENSITY_NOT_A_RANKING`（6 个节点对手数 < 20%，最少 16 个）——这是诚实状态，不是修好的榜。
 **实测分辨率地板 500 金币**：250–500 段跨波段同意率 53%（等于猜），≥500 为 100%（753 对）。
 
