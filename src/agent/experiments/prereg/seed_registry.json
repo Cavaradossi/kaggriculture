@@ -55,7 +55,7 @@
   "6340-6343",
   "6600-6615",
   "6616-6631",
-  "6632-6647"
+  "7200-7215"
  ],
  "historical_reuse_audit": {
   "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -746,13 +746,15 @@
      "games": 2112
     },
     {
-     "lo": 6632,
-     "hi": 6647,
+     "lo": 7200,
+     "hi": 7215,
      "seats": 2,
      "games": 2112
     }
    ],
    "band_verification": "ladder cache held 0 rows for any seed in 6616-6647 before allocation (verified by listing every cache row with 6480 <= seed <= 6700: only 6600-6615 present, 272 rows each)",
+   "collision_found": "The first registration of these two bands checked only the ladder cache and this branch's own do_not_reuse list, which is not enough: reservations made on unmerged sibling branches are invisible from this file. A full sweep over 224 refs and 56 worktree working copies found claims overlapping 6600-6647 that this card had not seen: CARD-TAPE-ORDER-REPAIR-20260919 reserved 6600-6607 and 6608-6615 as sealed-unread stage blocks and 6616-6631 as its sealed-unread promotion block (card decided and stopped at its census, blocks closed unread); CARD-CHASSIS-GAP-ATTRIBUTION-20260919 consumed 6640-6643 and sealed 6644-6655; CARD-SPATIAL-MEMORY-RL-20260925 reserves 6600-6699 as a train pool, 6700-6715 validation, 6716-6731 holdout and seals 6732-6739.",
+   "disposition": "Generation 2 (6616-6631) is kept: 1,980 of its 2,112 games were already played when the collision surfaced, the overlapping blocks are sealed-unread rather than measured, so no seed carries another card's outcome, and the claimants are unmerged. Generation 3 is relocated to 7200-7215, which the same sweep shows is claimed by nobody in any ref or worktree. 6632-6647 is released unused. The operator must re-cut CARD-TAPE-ORDER-REPAIR and CARD-SPATIAL-MEMORY-RL against this band list at merge time; nothing here edits another branch.",
    "claim_rule": "unchanged from generation 1: an edge is citable only where the per-cluster median margin is >= 500 coins pooled over the generations played. The floor is not lowered because more clusters are available.",
    "precision_report": "the pooled per-cluster standard deviation and its standard error are reported per pair next to the median, so what the extra generations bought is visible instead of asserted. No second threshold is introduced.",
    "stopping_rule": "if after 48 clusters a pair still has median < 500 or its sign is not stable against the mean, it stays a tie and the cycle answer is reported as-is.",
