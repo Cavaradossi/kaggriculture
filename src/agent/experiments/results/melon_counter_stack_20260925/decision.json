@@ -1,0 +1,96 @@
+{
+ "card": "CARD-MELON-COUNTER-STACK-20260925",
+ "branch": "exp/win/melon-counter-stack",
+ "captured_at": "2026-09-25T14:10:00Z",
+ "source": "tools/oss_ladder.py allpairs through .research/melon_counter_g{1,2,3}.py on bands 7216-7231 (G1), 7232-7247 (G2), 7248-7263 (G3); variants produced by tools/oss_layer_algebra.py ablate/ablate_many",
+ "kind": "single-layer ablation, side-effect pricing and composition gate, paired mirrored seats",
+ "rows": {
+  "G1": 2496,
+  "G2": 1088,
+  "G3": 352,
+  "errors": 0,
+  "illegal": 0
+ },
+ "verdict": "DECIDED_FAIL_NO_SEPARABLE_COUNTER_AND_COMPOSITION_GATE_NOT_CLEARED",
+ "G0": "4 payloads, 186 single-layer variants, every one compiles, imports and keeps its entry callable (v53 47 layers / melon 29 / population 57 / pipe18 53)",
+ "G1": {
+  "arms": 76,
+  "movers_ge_500": 11,
+  "inert": 28,
+  "largest_single_removal_still_ahead_of_melon": 2694,
+  "control_median_v53_over_melon": 4818,
+  "reading": "no layer is the counter. Removing the strongest single mover leaves v53 still ahead of melon by the figure above; the melon edge needs at least six layers together"
+ },
+ "G2": {
+  "carrier_removals_gaining_ge_500_against_a_victim": 0,
+  "combination_removal": {
+   "vs_melon": -8896.0,
+   "vs_population": -2762.0,
+   "vs_pipe18": -2415.5,
+   "layers_removed": [
+    14,
+    18,
+    20,
+    25,
+    35,
+    40
+   ]
+  },
+  "reading": "the operator's side-effect rule did not fire, and it did not need to: the six layers that carry the melon edge are load-bearing everywhere, so removing them costs v53 2,416-2,762 against melon's own victims while flipping it 8,896 behind melon. They are v53's general competence, not a melon specialist, and melon already runs the same objects (83 of 89 shared names are byte-identical), so there is nothing to transplant"
+ },
+ "G3": {
+  "accepted_arms": [],
+  "baseline_melon": {
+   "vs_v53": -2669.0,
+   "vs_population": 12771.5,
+   "vs_pipe18": 17111.75
+  },
+  "arms": [
+   {
+    "arm": "melon_minus_L27",
+    "layers_removed": [
+     27
+    ],
+    "vs_melon": -301.0,
+    "vs_v53": -3511.5,
+    "vs_population": 12771.5,
+    "vs_pipe18": 17111.75
+   },
+   {
+    "arm": "melon_minus_L27_L28",
+    "layers_removed": [
+     27,
+     28
+    ],
+    "vs_melon": -872.25,
+    "vs_v53": -3899.75,
+    "vs_population": 12940.0,
+    "vs_pipe18": 17410.25
+   }
+  ],
+  "reading": "NONE. Both constructed arms lose to melon itself (-301 and -872) and fall further behind v53 than melon already is, so adjust > {melon, population, v53} is not reachable by removing or stacking layers in this family"
+ },
+ "precision_finding": {
+  "matchup": "melon 3a6f9948ab10 versus ahmed v53 20fe549dd457 (identical bytes in all six)",
+  "band_medians": {
+   "6600-6615": -3018,
+   "6616-6631": -3154,
+   "7200-7215": -3378,
+   "7216-7231": -4818,
+   "7232-7247": -3084,
+   "7248-7263": -2669
+  },
+  "spread": 2149,
+  "sd_of_band_medians": 754,
+  "se_of_pooled_mean": 308,
+  "reading": "one 16-cluster band resolves this matchup to about +/-750 coins, which is wider than the 500-coin floor. Six bands pool to about +/-300. Sign is stable (6/6 melon behind); magnitude is not, so any single-band shift under ~1,500 coins is one band scatter."
+ },
+ "retraction": "an earlier message in this session offered +3,482/+3,166/+4,938/+4,818 as four replications that agreed. They agree in sign only: the true spread of that same matchup over six bands is 2,148 coins with sd 753, so quoting them as consistent magnitudes was wrong and is corrected here.",
+ "consequence_for_the_stacking_program": {
+  "statement": "gain modules in this repository are sought at the 500-2,000 coins/cluster scale (the funding bar is +2,000/cluster), and a single 16-cluster band scatters by sd 753",
+  "price_to_resolve_500": "about 9 bands of 16 clusters (~144 clusters, ~4,600 games per comparison at two seats) to put a 500-coin effect at 2 sd; a 2,000-coin effect needs about 2 bands",
+  "what_this_card_did": "measured the cycle pair at 16 clusters per band, so its mover list is trustworthy in direction for the ~2,000 shifts and not for the 500-1,500 ones"
+ },
+ "not_authorizing": "no upload, no slot or incumbent change; 6480-6487 and every sealed block stay unread; 7264+ unregistered",
+ "next_question": "the panel already showed melon beats population and pipe18 by 12,771-17,112 while sitting 2,669-3,378 behind v53. If strength is not carried by transplantable layers, the remaining layer-level lever is melon's own end layers, and pricing that needs a multi-band design, not a fourth single-band card"
+}

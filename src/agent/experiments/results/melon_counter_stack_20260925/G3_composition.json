@@ -1,0 +1,92 @@
+{
+ "band": "7248-7263",
+ "rows_played": 352,
+ "flagged": 0,
+ "baseline_melon": {
+  "20fe549dd457": {
+   "median": -2669.0,
+   "clusters": 16
+  },
+  "98df1455ad92": {
+   "median": 12771.5,
+   "clusters": 16
+  },
+  "pipe18": {
+   "median": 17111.75,
+   "clusters": 16
+  }
+ },
+ "arms": [
+  {
+   "arm": "melon_minus_L27",
+   "variant": "2e2b99797ef3",
+   "layers_removed": [
+    27
+   ],
+   "targets": {
+    "3a6f9948ab10": {
+     "median": -301.0,
+     "clusters": 16,
+     "versus_melon_baseline": -301.0,
+     "citable": false
+    },
+    "20fe549dd457": {
+     "median": -3511.5,
+     "clusters": 16,
+     "versus_melon_baseline": -842.5,
+     "citable": true
+    },
+    "98df1455ad92": {
+     "median": 12771.5,
+     "clusters": 16,
+     "versus_melon_baseline": 0.0,
+     "citable": true
+    },
+    "pipe18": {
+     "median": 17111.75,
+     "clusters": 16,
+     "versus_melon_baseline": 0.0,
+     "citable": true
+    }
+   }
+  },
+  {
+   "arm": "melon_minus_L27_L28",
+   "variant": "1f73d0ef90cf",
+   "layers_removed": [
+    27,
+    28
+   ],
+   "targets": {
+    "3a6f9948ab10": {
+     "median": -872.25,
+     "clusters": 16,
+     "versus_melon_baseline": -872.25,
+     "citable": true
+    },
+    "20fe549dd457": {
+     "median": -3899.75,
+     "clusters": 16,
+     "versus_melon_baseline": -1230.75,
+     "citable": true
+    },
+    "98df1455ad92": {
+     "median": 12940.0,
+     "clusters": 16,
+     "versus_melon_baseline": 168.5,
+     "citable": true
+    },
+    "pipe18": {
+     "median": 17410.25,
+     "clusters": 16,
+     "versus_melon_baseline": 298.5,
+     "citable": true
+    }
+   }
+  }
+ ],
+ "acceptance": {
+  "rule": "an arm is accepted only if its median is >= 500 coins against melon, population and v53 together on band 7248-7263",
+  "accepted_arms": []
+ }
+}
