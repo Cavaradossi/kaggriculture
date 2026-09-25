@@ -2,20 +2,42 @@
  "card_id": "CARD-MECHANISM-CEILING-SCREEN-20260925",
  "class": "DIAGNOSTIC",
  "lane": "foundation",
- "status": "PLAN_READY",
+ "status": "DECIDED_SCREEN_TWO_OPEN_DOORS",
  "registered_at": "2026-09-25T07:30:00+00:00",
  "authorized_by": "operator 2026-09-25: 走自研道路；经选择题定为'先零局上界筛四族再投最强的'",
  "submission_capable": false,
  "distance_to_upload": "far. Produces a ranked go/no-go over four self-research families and selects at most one to promote into a PRODUCTION_CANDIDATE card. Emits no candidate and no upload.",
- "problem_ids": ["PLAN-01", "MARKET-01", "EVAL-01"],
+ "problem_ids": [
+  "PLAN-01",
+  "MARKET-01",
+  "EVAL-01"
+ ],
  "question": "在最终官方第一名(+8,347/局 胜负差, ~4x 资金线)的目标下，博弈论/机器学习/强化学习/运筹学 四族里，哪一族的机制收益上界最可能单独达到 +2,000/簇？只对上界过筛的族投引擎局。",
  "why_now": "截至 09-25 没有任何成规模自研跑赢开源线：h5/q32/sale-depth 都是开源包上的单参数微调，h5 对 V45 直接 H2H 0W/16L -2,497/局（见 docs/SUBMISSIONS.md、记忆 kaggriculture-self-research-is-oss-param-tweaks）。磁带内部抠参数已逐轴判负(记忆 portfolio-closed-axes)，单机制上限 ~+1,135/局 < 资金线。冲第一只能换机制族，但窗口只剩约 5 天、引擎局与算力有限，必须先算各族上界再花判定成本（记忆 kaggriculture-measurement-power-floor 规则4）。",
  "method": "零引擎局：对每一族，用离线 oracle/fastsim 与既有产物估'该族一个自研机制在本基座磁带上每局能撬动的最大金币差(上界)'，除以'判定它需要的引擎局数*每局秒数'，得性价比；再与 +2,000/簇 资金线、+8,374 冲顶线对齐排序。**首要动作是重读下列各族已有分支的 decision.json，聚合其已测上界/判负数字，不得重跑已判定的实验。**",
  "family_inputs": {
-  "运筹学_OR_终局出口约束优化": ["exp/win/terminal-exit-conversion", "exp/win/final-route-selector", "src/agent/experiments/prereg/season_plan_generation_20260920.json"],
-  "强化学习_RL": ["exp/win/ppo-executor-paired-gain", "exp/win/shaped-horizon-ppo", "exp/win/exportable-tape-executor-delivery", "integration/win/rl-queue-rehearsal"],
-  "机器学习_ML_蒸馏": ["exp/win/onpolicy-distillation", "exp/win/season-plan-generation", "记忆 kaggriculture-ml-route-disposition"],
-  "博弈论_对手清算价值_deny": ["exp/win/counterfactual-residual-head", "exp/win/sold-unit-dominance-census", "docs/MODELING.md:526 (deny 假设，未关)", "docs/EXPERIMENT_HISTORY.md:85 (OSS-Compose 消融族)"]
+  "运筹学_OR_终局出口约束优化": [
+   "exp/win/terminal-exit-conversion",
+   "exp/win/final-route-selector",
+   "src/agent/experiments/prereg/season_plan_generation_20260920.json"
+  ],
+  "强化学习_RL": [
+   "exp/win/ppo-executor-paired-gain",
+   "exp/win/shaped-horizon-ppo",
+   "exp/win/exportable-tape-executor-delivery",
+   "integration/win/rl-queue-rehearsal"
+  ],
+  "机器学习_ML_蒸馏": [
+   "exp/win/onpolicy-distillation",
+   "exp/win/season-plan-generation",
+   "记忆 kaggriculture-ml-route-disposition"
+  ],
+  "博弈论_对手清算价值_deny": [
+   "exp/win/counterfactual-residual-head",
+   "exp/win/sold-unit-dominance-census",
+   "docs/MODELING.md:526 (deny 假设，未关)",
+   "docs/EXPERIMENT_HISTORY.md:85 (OSS-Compose 消融族)"
+  ]
  },
  "gates": {
   "G0_aggregate": "each family gets a numeric per-round coin ceiling with its source (existing decision.json field, or an explicitly-labelled offline estimate); a family with NO measured or estimable ceiling is marked UNQUANTIFIED, not defaulted to promising.",
@@ -23,8 +45,15 @@
   "G2_none": "if no family's ceiling reaches +2,000/簇, the card closes DECIDED_SCREEN_NO_HEADROOM and the recommendation is STOP_AND_REPORT (the public layer remains the only known front; a new self-research OBJECT, not a re-arrangement, is needed)."
  },
  "budget": "zero engine games (offline aggregation + at most a few fastsim/oracle probes at ~0.04 s/局, serial); no new seed band consumed; sealed bands untouched.",
- "metrics": ["per_round_coin_ceiling", "ceiling_over_decision_cost", "shares +2,000/簇? yes/no/est"],
- "stop_conditions": ["a family already has a decided NEGATIVE ceiling below the bar -> cite it, do not re-run", "if all four are decided-closed, produce the ranked table and recommend STOP_AND_REPORT or a named new OBJECT"],
+ "metrics": [
+  "per_round_coin_ceiling",
+  "ceiling_over_decision_cost",
+  "shares +2,000/簇? yes/no/est"
+ ],
+ "stop_conditions": [
+  "a family already has a decided NEGATIVE ceiling below the bar -> cite it, do not re-run",
+  "if all four are decided-closed, produce the ranked table and recommend STOP_AND_REPORT or a named new OBJECT"
+ ],
  "forbidden": [
   "re-running experiments that already have a decision.json on an existing family branch",
   "claiming any family is promising without a cited numeric ceiling",
@@ -36,5 +65,8 @@
   "a one-line ranked verdict naming the single family to fund next, or DECIDED_SCREEN_NO_HEADROOM",
   "RESEARCH.md update; next action is either a new PRODUCTION_CANDIDATE prereg for the winning family, or STOP_AND_REPORT"
  ],
- "decision": {"status": "OPEN"}
+ "decision": {
+  "status": "TWO_UNQUANTIFIED_DOORS",
+  "summary": "cheap in-program/combination levers capped or measured-negative; only (B) game-theory new-response (needs a proven stable weakness first) and (C) RL spatial-memory repr remain unquantified. Next cheap step: probe (B) for a cross-band stable weakness before any big build."
+ }
 }
