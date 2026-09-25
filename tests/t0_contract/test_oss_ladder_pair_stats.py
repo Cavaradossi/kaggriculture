@@ -65,3 +65,28 @@ def test_excluded_non_agents_are_a_named_list_in_the_config():
     assert all(len(k) == 12 for k in ladder.EXCLUDED_NODES), "keys are sha256[:12]"
     assert all(isinstance(v, str) and len(v) > 20 for v in ladder.EXCLUDED_NODES.values()), \
         "every exclusion carries its reason"
+
+
+def test_cluster_margins_agrees_with_pair_stats_and_exposes_the_cluster_count():
+    """The one canonical seat rule.
+
+    Card drivers that re-implemented this dropped comparisons whose control margin was missing and
+    once lost 416 played games from a report, printing "no side effect" for a measurement that was
+    never taken. pair_stats publishes counts; cluster_margins publishes the per-seed values a
+    median needs, and the two must never disagree about what a cluster is worth.
+    """
+    rows = [
+        game("a", "b", 1, 0, [100, 50]),
+        game("a", "b", 1, 1, [50, 90]),          # mirrored seat: same game, roles swapped
+        game("b", "a", 2, 0, [40, 80]),          # sides given in the opposite order
+        game("a", "b", 3, 0, [10, 999], bad=[600]),
+        game("a", "b", 3, 1, [10, 999], bad=[600]),
+    ]
+    margins = ladder.cluster_margins(rows, "a", "b")
+    # seed 1: seat 0 gives 100-50=+50, the mirrored seat 1 row gives 90-50=+40 -> mean 45.
+    # seed 2 arrives with the sides swapped in the file, and must still read as +40 for a.
+    assert margins == {1: 45.0, 2: 40.0}, "each seed is one cluster, averaged over its seats"
+    stats = ladder.pair_stats(rows, "a", "b")
+    assert stats["clusters"] == len(margins) == 2
+    assert stats["mean_margin"] == round(sum(margins.values()) / len(margins))
+    assert ladder.cluster_margins(rows, "z", "y") == {}, "an unplayed pair must be empty, not zero"
