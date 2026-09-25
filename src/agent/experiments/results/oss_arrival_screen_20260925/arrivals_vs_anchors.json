@@ -93,10 +93,12 @@
     }
   ],
   "answer_to_strongest_question": {
-    "conclusion": "All 4 arrivals measured (none unmeasured after the reproduction fix); none beats v45/v53/pipe18.",
-    "strongest_still_held": "v45 / v53 / pipe18 remain the top tier and are mutually within ~1k (below/around the 500-coin floor, so treat as one tier, not an order).",
-    "caveat": "Ladder ordinals are NOT citable (docs/RESEARCH.md section 4.3); this table is per-pair mirrored-seat cluster margins, not a ranking.",
-    "ranking_prohibited": true
+    "what_this_screen_supports": "The 4 arrivals are robustly weaker than the configured examiners: single seed band 1650400-407, mean ~= median, 0 of 8 clusters positive against v45/v53/pipe18.",
+    "what_it_does_not_support": "Any answer to 'which code is strongest'. v45/v53/pipe18 are the low/mid/high EXAMINERS (measured gradient v45 -3,304 vs v53, -5,959 vs pipe18), not a strength ceiling.",
+    "retraction": "An earlier version of this artifact read 'shepherds-ledger vs pipe18 +693 over 18 clusters' as shepherds being stronger. That is a mean inflated by one +8,000 outlier cluster: median +210, below the 500-coin floor, and it falls to +263 with the outlier removed, and the 18 clusters mix three seed generations (6408/6409, 6472-6479, 1650400-407). Verdict must be TIE, not stronger.",
+    "identity_note": "shepherds-ledger (80b97ae30c0f) is our own upload 56506970, live publicScore 2109.6 while pipe18 (56445007) sits at 2533.1 -> the local +693 does not survive contact with the live board.",
+    "instrument_self_inflicted": "my reproduction smoke used seed 7000, which landed inside the registered band and made yhay81/pilkwang show 9 clusters; excluded from the corrected numbers.",
+    "how_to_answer_strongest": "Direct re-play of candidates against the top tier on one registered band, judged on the MEDIAN against the 500-coin floor; ladder ordinals remain non-citable (RESEARCH section 4.3)."
   },
   "note_not_done": [
     "yhay81 agent.so is built for this host (win32 g++); on Kaggle the notebook rebuilds agent.so for Linux, so the native artifact is environment-specific (behavior verified only locally)"
@@ -108,5 +110,6 @@
     "quarantine_dir": ".research/oss_reproduce_20260921/ladder_quarantine_stagingfix_20260925",
     "reverified": "ladder one() loads both dir-packs in the spawn pool: cash present, 0 bad; full a-run 96 games, 0 error, 0 illegal."
   },
-  "captured_at_revised": "2026-09-25T08:54:02.620508+00:00"
+  "captured_at_revised": "2026-09-25T08:54:02.620508+00:00",
+  "corrections_at": "2026-09-25T08:54:02.620508+00:00"
 }
