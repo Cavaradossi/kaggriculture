@@ -112,3 +112,20 @@ def test_the_pinned_parent_measured_by_the_presence_matrix_grafts_and_compiles()
     compile(result, "grafted_v53", "exec")
     assert result.count("def _e346_funded(") == 1
     assert len(result.splitlines()) > len(raw.decode("utf-8").splitlines())
+
+
+def test_a_comment_using_the_word_requests_is_not_a_network_use():
+    assert graft.release_scan("import json\n# Removing rejected requests unblocks the batch\n")["clean"] is True
+
+
+def test_the_scan_reports_the_things_the_submission_contract_forbids():
+    dirty = ("import socket\nimport os\n"
+             "def agent(obs):\n"
+             "    os.environ.get('X')\n"
+             "    open('out', 'w')\n"
+             "    return {'a': '/home/someone/file.json'}\n")
+    report = graft.release_scan(dirty)
+    assert report["clean"] is False
+    assert "socket" in report["findings"]["network_or_dev_imports"]
+    assert report["counts"]["environment_reads"] and report["counts"]["file_writes"]
+    assert report["counts"]["credential_or_absolute_strings"]

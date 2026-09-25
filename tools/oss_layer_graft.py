@@ -128,6 +128,45 @@ def build_graft(parent_text: str) -> str:
     return grafted
 
 
+FORBIDDEN_MODULES = ("socket", "urllib", "http", "requests", "subprocess", "torch", "numpy")
+FORBIDDEN_STRINGS = (".kaggle/", "KAGGLE_USERNAME", "KAGGLE_KEY", "C:\\", "D:\\", "/home/", "/Users/")
+
+
+def release_scan(source: str) -> dict:
+    """What a shipped entry must not do, read from the syntax tree rather than from text.
+
+    A plain grep flags the English word "requests" in a comment and calls a clean package dirty, so
+    every check here looks at imports, calls and string constants instead. The same mistake in the
+    reachability check is what caught this: count what the syntax means, not what a line contains.
+    """
+    tree = ast.parse(source)
+    findings = {"network_or_dev_imports": [], "environment_reads": [], "file_writes": [],
+                "credential_or_absolute_strings": []}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            findings["network_or_dev_imports"] += [alias.name for alias in node.names
+                                                    if alias.name.split(".")[0] in FORBIDDEN_MODULES]
+        elif isinstance(node, ast.ImportFrom) and (node.module or "").split(".")[0] in FORBIDDEN_MODULES:
+            findings["network_or_dev_imports"].append(node.module)
+        elif isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) \
+                and node.value.id == "os" and node.attr == "environ":
+            findings["environment_reads"].append("line %d: os.environ" % node.lineno)
+        elif isinstance(node, ast.Call):
+            name = getattr(node.func, "id", None) or getattr(node.func, "attr", None)
+            if name in ("system", "popen", "urlopen", "socket", "Popen") or (name == "getenv"):
+                findings["environment_reads"].append("line %d: %s()" % (node.lineno, name))
+            if name == "open" and len(node.args) >= 2 and isinstance(node.args[1], ast.Constant) \
+                    and any(mode in str(node.args[1].value) for mode in ("w", "a")):
+                findings["file_writes"].append("line %d: open(..., %r)" % (node.lineno, node.args[1].value))
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            findings["credential_or_absolute_strings"] += [
+                "line %d: %s" % (getattr(node, "lineno", 0), text) for text in FORBIDDEN_STRINGS
+                if text in node.value and len(node.value) < 80]
+    return {"counts": {key: len(set(value)) for key, value in findings.items()},
+            "findings": {key: sorted(set(value)) for key, value in findings.items()},
+            "clean": not any(set(value) for value in findings.values())}
+
+
 def adoption_scan(root: Path, pattern: str = "ahmedberatozer__kaggriculture-v5*") -> list:
     """Does any later release of this line carry the guard we are reintroducing?
 

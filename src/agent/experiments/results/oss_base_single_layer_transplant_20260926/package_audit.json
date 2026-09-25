@@ -1,0 +1,58 @@
+{
+ "kind": "oss_graft_package_audit",
+ "card": "CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926",
+ "archive": ".research\\probe\\grafted_v53_candidate.tar.gz",
+ "archive_bytes": 633331,
+ "archive_sha256": "5055a0c9c5e58f33fe472e033c8a28839a975961f529e42f6af2b9bab38bf739",
+ "submission_cap_mib": 100.0,
+ "size_mib": 0.604,
+ "members": {
+  "size": 633331,
+  "names": [
+   "main.py"
+  ],
+  "has_root_main": true,
+  "escaping": [],
+  "pycache": []
+ },
+ "canonical_sha256_v3": "8c9eafbcb6e9b78e9b5e7d657a8b39c25fa54ecc406755bfa5be84c3072ef7f2",
+ "not_run_here": [
+  "the engine smoke test",
+  "the fail-closed submission guard",
+  "any upload or registry row"
+ ],
+ "why": "the release half of the card contract needs a package whose canonical hash exists before the guard can be pointed at it; packaging is file work, so it is done while the funding measurement holds the CPU",
+ "static_forbidden_pattern_scan": {
+  "grafted_v53_candidate": {
+   "counts": {
+    "network_or_dev_imports": 0,
+    "environment_reads": 0,
+    "file_writes": 0,
+    "credential_or_absolute_strings": 0
+   },
+   "findings": {
+    "network_or_dev_imports": [],
+    "environment_reads": [],
+    "file_writes": [],
+    "credential_or_absolute_strings": []
+   },
+   "clean": true
+  },
+  "parent_v53": {
+   "counts": {
+    "network_or_dev_imports": 0,
+    "environment_reads": 0,
+    "file_writes": 0,
+    "credential_or_absolute_strings": 0
+   },
+   "findings": {
+    "network_or_dev_imports": [],
+    "environment_reads": [],
+    "file_writes": [],
+    "credential_or_absolute_strings": []
+   },
+   "clean": true
+  }
+ },
+ "static_scan_note": "read from the syntax tree; the first version greped text and called the two comments containing the English word \"requests\" a network use, so the parent looked dirty for the same false reason the candidate would have"
+}
