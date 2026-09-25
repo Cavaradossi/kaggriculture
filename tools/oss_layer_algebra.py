@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import builtins
 import hashlib
 import json
 import re
@@ -38,8 +39,9 @@ from pathlib import Path
 SAVE = re.compile(r"^(_[A-Za-z0-9_]+)\s*=\s*agent\s*$")
 DEF_AGENT = re.compile(r"^def agent\(")
 POP = "agent=globals().pop('agent')"
-BUILTINS = set(dir(__builtins__)) | {"__name__", "__file__", "__doc__"}
+BUILTINS = set(dir(builtins)) | {"__name__", "__file__", "__doc__"}
 PASS_THROUGH = "def agent(observation,configuration=None):\n    return {parent}(observation,configuration)\n"
+TELEMETRY = re.compile(r"^agent\.telemetry\s*=\s*([A-Za-z_][A-Za-z0-9_]*)\s*$")
 
 
 def layers(lines: list[str]) -> list[dict]:
@@ -78,10 +80,21 @@ def ablate(text: str, index: int) -> tuple[str, str]:
         raise SystemExit(f"no ablatable layer {index}; this payload has {len(found)} layers")
     following = next((l for l in found if l["index"] == index + 1), None)
     stop = region_end(lines, layer, following)
-    tail = [line for line in lines[layer["def_line"]:stop]
-            if line.startswith("agent.telemetry") or line.strip() == POP]
-    body = PASS_THROUGH.format(parent=layer["parent"]) + "\n".join(tail) + "\n"
+    body = PASS_THROUGH.format(parent=layer["parent"])
     kept = lines[:layer["def_line"]] + body.splitlines() + lines[stop:]
+    # Telemetry is an offline attribute, never control flow. A layer's report dict was defined
+    # in the body just removed, so carrying the assignment over would name-drop a dead global.
+    trailing = [line for line in lines[layer["def_line"]:stop]
+                if line.strip() == POP or TELEMETRY.match(line)]
+    alive = {node.name for node in ast.walk(ast.parse("\n".join(kept)))
+             if isinstance(node, (ast.FunctionDef, ast.ClassDef))}
+    alive |= {t.id for node in ast.walk(ast.parse("\n".join(kept)))
+              if isinstance(node, ast.Assign) for t in node.targets if isinstance(t, ast.Name)}
+    for line in trailing:
+        match = TELEMETRY.match(line)
+        if match and match.group(1) not in alive:
+            continue
+        kept.append(line)
     return "\n".join(kept) + "\n", layer["parent"]
 
 
@@ -99,19 +112,47 @@ def _assigned_names(tree: ast.AST) -> set[str]:
     return out
 
 
+def _bound_names(tree: ast.AST) -> set[str]:
+    """Names a block binds itself: parameters, targets, handlers, imports and walrus."""
+    out: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+            args = getattr(node, "args", None)
+            if args is not None:
+                for group in (args.posonlyargs, args.args, args.kwonlyargs):
+                    out.update(a.arg for a in group)
+                for slot in (args.vararg, args.kwarg):
+                    if slot is not None:
+                        out.add(slot.arg)
+            if not isinstance(node, ast.Lambda):
+                out.add(node.name)
+        elif isinstance(node, ast.Assign):
+            out.update(n.id for target in node.targets
+                       for n in ast.walk(target) if isinstance(n, ast.Name))
+        elif isinstance(node, (ast.AugAssign, ast.AnnAssign)):
+            out.update(n.id for n in ast.walk(node.target) if isinstance(n, ast.Name))
+        elif isinstance(node, (ast.For, ast.AsyncFor, ast.comprehension)):
+            target = node.target if hasattr(node, "target") else node
+            out.update(n.id for n in ast.walk(target) if isinstance(n, ast.Name))
+        elif isinstance(node, ast.ExceptHandler) and node.name:
+            out.add(node.name)
+        elif isinstance(node, ast.withitem) and node.optional_vars is not None:
+            out.update(n.id for n in ast.walk(node.optional_vars) if isinstance(n, ast.Name))
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            out.update((a.asname or a.name).split(".")[0] for a in node.names)
+        elif isinstance(node, ast.NamedExpr):
+            out.update(n.id for n in ast.walk(node.target) if isinstance(n, ast.Name))
+        elif isinstance(node, ast.Global):
+            out.update(node.names)
+    return out
+
+
 def unresolved(host_text: str, block_text: str) -> list[str]:
-    """Names a grafted block needs that the host does not define at module level."""
-    used: set[str] = set()
-    for node in ast.walk(ast.parse(block_text)):
-        if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
-            used.add(node.id)
-        elif isinstance(node, ast.Attribute):
-            pass
-    local = {n.name for n in ast.walk(ast.parse(block_text))
-             if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))}
-    local |= {t.id for a in ast.walk(ast.parse(block_text)) if isinstance(a, ast.Assign)
-              for t in a.targets if isinstance(t, ast.Name)}
-    have = _assigned_names(ast.parse(host_text)) | local
+    """Names a grafted block reads that the host does not define at module level."""
+    block_tree = ast.parse(block_text)
+    used = {node.id for node in ast.walk(block_tree)
+            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load)}
+    have = _assigned_names(ast.parse(host_text)) | _bound_names(block_tree)
     return sorted(n for n in used - have if not n.startswith("__"))
 
 
