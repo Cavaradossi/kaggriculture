@@ -19,7 +19,8 @@
 | 对象 | 已核实状态 | 真源 / 限制 |
 |---|---|---|
 | Git production | 根 `main.py` 仍是 shop-router-0909；默认包依赖 `actions.json`、Apache `LICENSE.txt` | `src/agent/params/strategy.json` 只控制 legacy；线上 V53 不等于根入口已更新 |
-| latest-two | V53 `56401279` 与 V50 `56383801`，均 COMPLETE | 下述 CLI 观察；不能从历史 publicScore 推断当前值或最强包 |
+| latest-two | `56506987`（nb2 2965-hybrid，上传 `2026-09-24T00:21:16Z`）读 2096.1、`56506970`（nb1 shepherds-ledger，上传 `2026-09-24T00:20:27Z`）读 2076.4；两包截至 `2026-09-25T12:02Z` 仍在打局 | 上表下面的「在槽与封存」一段；不能从历史 publicScore 推断当前值或最强包 |
+| 在槽与封存（`2026-09-25T12:02Z` 捕获） | 45 个有 ≥40 场公开局的包按「最近 40 场胜率」排序：在槽两包 **0.325 与 0.225**，即两者输多赢少、榜分仍在往下走；出槽封存包里 V53 `56401279` **0.688**（冻结读数 2306.6）、Countering `56380573` 0.575（2352.3）、v15 市场层 `56480046` 0.550（2347.6）出局时赢多输少、读数还在往上爬；pipe18 `56445007` 0.287（2533.1）出局前已输多赢少 | `replay_catalog/references/live_slot_strength_panel_2026-09-25T1202Z.json`（`tools/live_slot_strength_panel.py` 加 6 条 known-answer 契约测）。**这条量的是「当前读数离该池接受的实力还差多远」的方向，不是绝对实力排序**：各包的最近 40 场落在不同日期、不同配对带；而本地配对夹具与线上榜对不上这件事，`CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923`（未合入 main，分支 `exp/win/tracked-slot-strength-ranking`）已经量出过——那四个可恢复强包在 964 局本地面板里彼此差 ≤0.031 簇胜率，榜面却差 368 分。两套证据不能互相换算。 |
 | incumbent | registry 的 `current_incumbent_artifact_id` 为 `null` | `replay_catalog/submission_artifacts.json` 的 anchor 仍是 V50/Countering 旧观察，不能当当前槽位或 restore 指令 |
 | V53 恢复与登记 | 本机 `dist/oss-v53-opening-signature-20260921.tar.gz` 实存；canonical v3 `690e61d5...c3f5f` | 尚缺 registry 行、submission tag、可由 fresh clone 独立重建的冻结源码 |
 | 代码/载荷血缘 | V53 正确来源 `ahmedberatozer/kaggriculture-v53-opening-signature`，kernel `135112273`；新抓取解码源码与本地及上传包内 `main.py` 相同 | 捕获 `2026-09-21T09:59:56+08:00`，SHA `20fe549d...e0a9d0e`；详见 §2.3 OSS 清单。旧索引的 `no_agent_extracted` 已过时 |
