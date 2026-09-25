@@ -1493,21 +1493,24 @@
    "our_measurement_band": {
     "lo": 6800,
     "hi": 6815,
-    "consumed": false
+    "consumed": true
    },
    "build_validation": {
     "lo": 6816,
     "hi": 6831,
-    "consumed": false
+    "consumed": false,
+    "sealed_unread": true,
+    "closed": true
    },
    "promotion_h2h": {
     "lo": 6832,
     "hi": 6847,
     "consumed": false,
-    "sealed_unread": true
+    "sealed_unread": true,
+    "closed": true
    },
-   "status": "PLAN_READY",
-   "note": "Reserved 2026-09-25 before implementation; disjoint from every consumed band (max 6731 reserved by the decided RL card) and from the sealed 6480-6487 / 6732-6739."
+   "status": "G0_DECIDED_NO_ORDER_SCHEDULE_GAP",
+   "note": "6800-6815 consumed 2026-09-25 by 64 seasons of the frozen entry (tools/top_team_order_schedule_diff.py). 6816-6847 were never read and are closed with the card."
   }
  },
  "e0_calibrate": [

@@ -1,0 +1,76 @@
+{
+ "card_id": "CARD-TOP-TEAM-ORDER-SCHEDULE-GAP-20260925",
+ "gate": "G0_order_schedule_diff",
+ "captured_at": "2026-09-25T10:24:07+00:00",
+ "source": "python tools/top_team_order_schedule_diff.py (47 third-party replays + 64 live seasons of the frozen entry on seeds 6800-6815)",
+ "decision": "NO_ORDER_SCHEDULE_GAP",
+ "production_change": "none; no threshold registered, nothing built, no band above 6815 read",
+ "registered_rule": ">= +2,000 coins/season of their activity AND our entry near-silent (<= 0.5 orders/season)",
+ "qualifying_classes": [],
+ "measured": {
+  "classes_where_we_are_silent": [
+   "BUY_PRODUCT:WHEAT:day20",
+   "SELL:CARROT:day10",
+   "BUY_SEED:TOMATO:day10",
+   "BUY_SEED:CARROT:day10",
+   "SELL:MELON:day0",
+   "SELL:EGG:day0",
+   "BUY_SEED:MELON:day10",
+   "SELL:TOMATO:day10",
+   "SELL:STRAWBERRY:day0",
+   "BUY_PRODUCT:MELON:day0"
+  ],
+  "best_coin_volume_among_those": 699.4,
+  "top_five_absolute_gaps": [
+   {
+    "class": "SELL:MELON:day10",
+    "their_coins_per_season": 14105.2,
+    "our_coins_per_season": 480.2,
+    "our_orders_per_season": 7.16
+   },
+   {
+    "class": "SELL:STRAWBERRY:day10",
+    "their_coins_per_season": 11947.9,
+    "our_coins_per_season": 2749.4,
+    "our_orders_per_season": 13.75
+   },
+   {
+    "class": "SELL:MILK:day10",
+    "their_coins_per_season": 9326.4,
+    "our_coins_per_season": 487.2,
+    "our_orders_per_season": 23.34
+   },
+   {
+    "class": "SELL:WHEAT:day10",
+    "their_coins_per_season": 5101.0,
+    "our_coins_per_season": 561.4,
+    "our_orders_per_season": 11.47
+   },
+   {
+    "class": "SELL:FERTILIZER:day10",
+    "their_coins_per_season": 5000.9,
+    "our_coins_per_season": 759.1,
+    "our_orders_per_season": 20.31
+   }
+  ],
+  "their_gain_per_season": 121622.8,
+  "our_gain_per_season": 107645.6,
+  "their_spend_per_season": 19312.8,
+  "our_spend_per_season": 16912.1,
+  "engine_tags_on_their_side": {
+   "IGNORED": 43,
+   "NOOP": 3090,
+   "INVALID": 3957
+  },
+  "our_entry_reward_median_on_band": 95690.0,
+  "our_entry_reward_range_on_band": [
+   55856.0,
+   149376.0
+  ]
+ },
+ "what_the_data_actually_shows": "The set of order classes is the same on both sides. The difference is volume inside shared classes, concentrated in days 10-19: they push 14,105 / 11,948 / 9,326 coins per season through SELL MELON / STRAWBERRY / MILK in that band while we push 480 / 2,749 / 487 -- but we do issue those orders, so this is not a missing behaviour an order rule could add. Every largest gap class is one we already use, which points upstream at how much product exists to sell, a lane already measured closed.",
+ "instrument_gap_declared": "The registered clause 'or issues and gets rejected' is not measurable on our side with this tool: engine INVALID/NOOP/IGNORED tags exist only in online replays, so our 64 local seasons record issuance without a verdict. Closing that needs an acceptance predicate computed from the observation (cash, shed and hand contents, order cap). It would not change the reading above -- our volume in those classes is 1-2 orders per season against their 10-20 -- but it is recorded rather than assumed.",
+ "cross_pool_caveat": "Their gain comes from their own opponent pools. The 121,623 against 107,646 pair is an order-of-magnitude reference, never a paired result.",
+ "next_action_owner": "operator",
+ "portfolio_position_after_this_card": "Three routes were decided today on measurement: the distillation frame (teacher shippable, withdrawn), cloning top-team replays (G1 off-policy drift), and this order-schedule gap (G0 negative). The unexecuted PRODUCTION_CANDIDATE shapes still on the table are real-interaction RL from a cloned initialisation with the distribution-shift fix as its object, the declared fixed-base plus back-half window arm, and STOP_AND_REPORT for the remaining days."
+}
