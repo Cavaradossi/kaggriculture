@@ -128,20 +128,67 @@ def build_graft(parent_text: str) -> str:
     return grafted
 
 
+def adoption_scan(root: Path, pattern: str = "ahmedberatozer__kaggriculture-v5*") -> list:
+    """Does any later release of this line carry the guard we are reintroducing?
+
+    That matters for how the result is described. A change the line's own author stopped shipping is
+    a recombination of someone else's abandoned experiment, not a novel idea, and the reader deserves
+    to know which one this is before any number is attached to it.
+    """
+    rows = []
+    for package in sorted(root.glob(pattern)):
+        try:
+            path = source_of(package)
+        except FileNotFoundError:
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        definitions = len(re.findall(r"^def _e346_funded\b", text, re.M))
+        calls = len(re.findall(r"_e346_funded\(", text)) - definitions
+        rows.append({"package": package.name, "entry": str(path),
+                     "entry_sha256_12": hashlib.sha256(path.read_bytes()).hexdigest()[:12],
+                     "guard_definitions": definitions, "guard_call_sites": calls,
+                     "carries_the_guard": definitions > 0})
+    return rows
+
+
+def source_of(package: Path) -> Path:
+    plain = package / "main.py"
+    if plain.is_file():
+        return plain
+    found = sorted(package.rglob("main.py"))
+    if not found:
+        raise FileNotFoundError(package)
+    return found[0]
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--parent", required=True)
-    parser.add_argument("--out", required=True)
-    parser.add_argument("--report")
+    parser.add_argument("--parent", type=Path)
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--report", type=Path)
     parser.add_argument("--allow-bytes", default=EXPECTED_PARENT_BYTES)
+    parser.add_argument("--adoption-scan", type=Path,
+                        help="the extracted open-source package directory; prints who else ships the guard")
     args = parser.parse_args(argv)
 
-    parent = Path(args.parent)
-    raw = parent.read_bytes()
+    if args.adoption_scan:
+        if not args.adoption_scan.is_dir():
+            print("fail closed: no such capture root %s" % args.adoption_scan, file=sys.stderr)
+            return 1
+        rows = adoption_scan(args.adoption_scan)
+        print(json.dumps({"kind": "oss_guard_adoption_scan", "packages_scanned": len(rows),
+                          "any_package_carries_the_guard": any(row["carries_the_guard"] for row in rows),
+                          "packages": rows}, indent=1))
+        return 0
+    if not args.parent or not args.out:
+        print("--parent and --out are required unless --adoption-scan is given", file=sys.stderr)
+        return 2
+
+    raw = args.parent.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     if not digest.startswith(args.allow_bytes):
         print("fail closed: %s is %s, not the pinned parent %s"
-              % (parent, digest[:12], args.allow_bytes), file=sys.stderr)
+              % (args.parent, digest[:12], args.allow_bytes), file=sys.stderr)
         return 1
     try:
         grafted = build_graft(raw.decode("utf-8"))
@@ -149,12 +196,12 @@ def main(argv=None) -> int:
         print("refusing to graft: %s" % error, file=sys.stderr)
         return 1
     try:
-        compile(grafted, str(parent), "exec")
+        compile(grafted, str(args.parent), "exec")
     except SyntaxError as error:
         print("the grafted parent does not compile: %s" % error, file=sys.stderr)
         return 1
 
-    out = Path(args.out)
+    out = args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(grafted, encoding="utf-8", newline="\n")
     grafted_bytes = out.read_bytes()
@@ -162,7 +209,7 @@ def main(argv=None) -> int:
     added = [line for line in grafted.splitlines() if line not in set(lines_before)]
     report = {"kind": "oss_layer_graft",
               "card": "CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926",
-              "parent_path": str(parent), "parent_sha256": digest,
+              "parent_path": str(args.parent), "parent_sha256": digest,
               "grafted_sha256": hashlib.sha256(grafted_bytes).hexdigest(),
               "grafted_lines": grafted.count("\n") + 1,
               "parent_lines": len(lines_before),
@@ -172,8 +219,8 @@ def main(argv=None) -> int:
               "not_verified_here": "whether the inserted test ever returns True during a real season; "
                                   "that is the G1 trigger count, not this tool"}
     if args.report:
-        Path(args.report).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.report).write_text(json.dumps(report, indent=1), encoding="utf-8")
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(json.dumps(report, indent=1), encoding="utf-8")
     print("parent %s (%d lines) -> grafted %s (%d lines, %d new)"
           % (digest[:12], len(lines_before), report["grafted_sha256"][:12],
              report["grafted_lines"], len(added)))

@@ -160,7 +160,8 @@
   "status": "OPEN",
   "presence_matrix": "RUNS_WITH_ZERO_ENGINE_EPISODES_ONE_ELIGIBLE_PAIR",
   "next": "read G2, then close the card either way; no second graft may be invented on this branch",
-  "g1": "SHAPE_GATE_PASSES_WITH_NEAR_ZERO_EFFECT"
+  "g1": "SHAPE_GATE_PASSES_WITH_NEAR_ZERO_EFFECT",
+  "provenance": "GUARD_ABSENT_FROM_ALL_LATER_RELEASES_OF_THE_LINE"
  },
  "gates_run": {
   "G0a_known_answer": {
@@ -209,6 +210,14 @@
    "evidence": "src/agent/experiments/results/oss_base_single_layer_transplant_20260926/g2_funding.json",
    "status": "RUNNING",
    "design": "16 seeds 7480-7495 x 4 byte-pinned examiners (pipe18, melon, v45, v50) x 2 seats x 2 arms = 256 seasons"
+  },
+  "provenance_check_before_any_claim": {
+   "evidence": "src/agent/experiments/results/oss_base_single_layer_transplant_20260926/adoption_scan.json",
+   "command": "python tools/oss_layer_graft.py --adoption-scan <extracted packages>",
+   "packages_scanned": 12,
+   "any_package_carries_the_guard": false,
+   "reading": "no v5x release of the Ahmed line carries _e346_funded, including the three releases the author titled funding-order, so the graft reintroduces an experiment that line stopped shipping",
+   "how_this_changes_the_wording": "a positive G2 would be a successful recombination of someone else abandoned experiment, which still counts as a change on an open-source base under the operator ruling, but it must not be described as a novel mechanism, and the author dropping it is a negative prior we hold"
   }
  }
 }
