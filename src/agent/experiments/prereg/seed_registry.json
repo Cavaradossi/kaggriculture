@@ -810,6 +810,28 @@
   }
  },
  "reserved_future_blocks": {
+  "oss_base_single_layer_transplant_20260926": {
+   "card": "CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926",
+   "branch": "exp/win/oss-base-single-layer-transplant",
+   "g1_activity_screen": {
+    "lo": 7464,
+    "hi": 7479,
+    "sealed_unread": true
+   },
+   "g2_funding_bar": {
+    "lo": 7480,
+    "hi": 7495,
+    "sealed_unread": true
+   },
+   "sealed_holdout_not_read_by_this_card": {
+    "lo": 7496,
+    "hi": 7527,
+    "sealed_unread": true
+   },
+   "status": "PLAN_READY",
+   "note": "Registered before implementation on 2026-09-26. tools/check_seed_band_free.py reported 7464-7495 and 7496-7527 FREE against 276 registry copies and 65,543 structured reservations with refs and worktree working copies scanned. 7400-7463 immediately below belongs to CARD-REAL-INTERACTION-RL-20260925 on the unmerged branch exp/win/real-interaction-rl, and its 7448-7463 sealed block stays unread; the two cards do not overlap.",
+   "consumed": []
+  },
   "v46_module_attribution": {
    "card": "CARD-V46-MODULE-ATTRIBUTION",
    "branch": "exp/win/v46-module-attribution",
