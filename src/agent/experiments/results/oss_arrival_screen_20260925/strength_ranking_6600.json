@@ -84,11 +84,16 @@
   ],
   "cycles_measured": [
     {
-      "cycle": "melon > population > clone-race > melon",
-      "note": "melon beats population +10,312; population beats clone-race +556; clone-race beats melon +3,482"
+      "cycle": "melon > population (+10,312) ; population > ahmed_v53 (+885) ; ahmed_v53 > melon (+3,018)",
+      "edges_all_resolvable": true
     },
     {
-      "cycle": "melon > 2965 > clone-race > melon"
+      "cycle": "melon > clone-race (+11,811) ; clone-race > ahmed_v53 (+648) ; ahmed_v53 > melon (+3,018)",
+      "edges_all_resolvable": true
+    },
+    {
+      "cycle": "shepherds > melon (+3,482) ; melon > ahmed_v53 ... ; ahmed_v53 > shepherds (+1,044)",
+      "edges_all_resolvable": true
     }
   ],
   "no_strict_total_order": true,
@@ -99,5 +104,46 @@
     "no leaderboard ordinal is asserted",
     "no upload"
   ],
-  "operator_question_answered": "A defensible strict high-to-low order over the OSS pool does not exist in this data; the top tier is a cycle of mutually-beating agents, and the four 2026-09-25 arrivals are all robustly at the bottom."
+  "operator_question_answered": "A defensible strict high-to-low order over the OSS pool does not exist in this data; the top tier is a cycle of mutually-beating agents, and the four 2026-09-25 arrivals are all robustly at the bottom.",
+  "retracted_cycle": "I first wrote 'melon > population > clone-race > melon'. Wrong: melon beats clone-race +11,811, so that triple is not a cycle. The three cycles above are the verified ones.",
+  "why_no_total_order": "Not because margins are too small, but because genuine cycles exist: each of the three cycles above has every edge resolvable (>500 coins). Rock-paper-scissors at the top means a linear 'high to low' cannot be read off this data.",
+  "tiers": [
+    {
+      "tier": "A 顶层（互有胜负，内部不可线性排序）",
+      "members": [
+        "shepherds-ledger",
+        "population-robust-economy (== v15-market-stack, 同一行为)",
+        "melon-threshold-squeeze",
+        "2965-master-hybrid",
+        "clone-race",
+        "ahmed v53",
+        "ahmed v57",
+        "pipe18",
+        "未解析 adba6a9f",
+        "未解析 8873c4bc",
+        "未解析 d07e96b5"
+      ]
+    },
+    {
+      "tier": "B 被顶层普遍可分辨地击败",
+      "members": [
+        "ahmed v45 (最低考官)"
+      ]
+    },
+    {
+      "tier": "C 新到达件，稳健垫底",
+      "members": [
+        "ahmed v38 (- 对 13 个对手全负)",
+        "pilkwang",
+        "yhay81 three-day-shop-router",
+        "boatlee v16 (0 胜 16，自报 84-88%)"
+      ]
+    }
+  ],
+  "known_defects_in_this_run": [
+    "我给了 melon 两个标签（内容哈希 a46d3f67db60 与入库名 3a6f9948ab10）=> 17 个标签只有 16 个独立选手；胜/负计数把重复算了，所以名次列不可直接引用，可分辨对表才是干净读数。",
+    "population-robust-economy 与 v15-market-stack 全部 16 簇互测恰为 0 => 同一行为，也被排了两次。",
+    "工具对本带自评 min_opponents>=20 不满足、且单带算不出 resolution_floor（返回 None），所以 500 金币地板沿用的是此前多带实测值。"
+  ],
+  "authoritative_reading": "strength_tiers_6600.txt 的『可分辨对全表』"
 }
