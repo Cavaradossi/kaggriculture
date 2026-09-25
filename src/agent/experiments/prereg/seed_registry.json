@@ -77,20 +77,39 @@
   "interpretation": "These historical cards are not independent statistical evidence because they reused the same train/validation/holdout seeds. Preserve their artifacts, but do not treat repeated outcomes as independent confirmations."
  },
  "consumed_allocations": {
- "pipe18_base_with_own_modules_20260925": {
-  "card": "CARD-PIPE18-BASE-WITH-OWN-MODULES-20260925",
-  "branch": "exp/win/pipe18-base-with-own-modules",
-  "open_band": {"lo": 6472, "hi": 6479, "consumed": false, "purpose": "G1 paired run, four arms"},
-  "sealed_confirmation": {"lo": 6480, "hi": 6487, "sealed_unread": true},
-  "note": "registered before first use; 6456-6463 was consumed by the ladder card"
- },
- "oss_ladder_behaviour_collapse_20260925": {
-  "card": "CARD-OSS-LADDER-BEHAVIOUR-COLLAPSE-20260925",
-  "branch": "exp/win/oss-ladder-behaviour-collapse",
-  "instrumentation": {"lo": 6456, "hi": 6463, "consumed": false, "purpose": "G2 unseen-band round robin among collapsed top behaviours plus production"},
-  "sealed_confirmation": {"lo": 6464, "hi": 6471, "sealed_unread": true, "purpose": "held for a later confirmation pass; not read by this card"},
-  "note": "Registered before any game on this band. 6408-6455 and 1650400-1650415 are already consumed and stay labelled as seen; the ladder report must not pool them with this band."
- },
+  "pipe18_base_with_own_modules_20260925": {
+   "card": "CARD-PIPE18-BASE-WITH-OWN-MODULES-20260925",
+   "branch": "exp/win/pipe18-base-with-own-modules",
+   "open_band": {
+    "lo": 6472,
+    "hi": 6479,
+    "consumed": false,
+    "purpose": "G1 paired run, four arms"
+   },
+   "sealed_confirmation": {
+    "lo": 6480,
+    "hi": 6487,
+    "sealed_unread": true
+   },
+   "note": "registered before first use; 6456-6463 was consumed by the ladder card"
+  },
+  "oss_ladder_behaviour_collapse_20260925": {
+   "card": "CARD-OSS-LADDER-BEHAVIOUR-COLLAPSE-20260925",
+   "branch": "exp/win/oss-ladder-behaviour-collapse",
+   "instrumentation": {
+    "lo": 6456,
+    "hi": 6463,
+    "consumed": false,
+    "purpose": "G2 unseen-band round robin among collapsed top behaviours plus production"
+   },
+   "sealed_confirmation": {
+    "lo": 6464,
+    "hi": 6471,
+    "sealed_unread": true,
+    "purpose": "held for a later confirmation pass; not read by this card"
+   },
+   "note": "Registered before any game on this band. 6408-6455 and 1650400-1650415 are already consumed and stay labelled as seen; the ladder report must not pool them with this band."
+  },
   "pipe7_critical_path_rescue": {
    "card": "CARD-PIPE7-CRITICAL-PATH-RESCUE",
    "branch": "exp/win/pipe7-critical-path-rescue",
@@ -1467,6 +1486,28 @@
    },
    "status": "PLAN_READY",
    "note": "Fresh disjoint blocks reserved before implementation. No seed has been read."
+  },
+  "top_team_farm_structure_diff_20260925": {
+   "card": "CARD-TOP-TEAM-FARM-STRUCTURE-DIFF-20260925",
+   "branch": "exp/win/top-team-farm-structure-diff",
+   "our_structure_read_band": {
+    "lo": 6848,
+    "hi": 6863,
+    "consumed": false
+   },
+   "build_validation": {
+    "lo": 6864,
+    "hi": 6879,
+    "consumed": false
+   },
+   "promotion_h2h": {
+    "lo": 6880,
+    "hi": 6895,
+    "consumed": false,
+    "sealed_unread": true
+   },
+   "status": "PLAN_READY",
+   "note": "Reserved 2026-09-25 before implementation. Disjoint from consumed bands (max 6815) and from sealed 6480-6487 / 6732-6739."
   }
  },
  "e0_calibrate": [
