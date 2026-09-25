@@ -88,6 +88,13 @@ def cluster_rows(candidate_path, control_path, examiner_path, seeds):
                                        "%s%d_%d" % (arm[0], seed, seat)))
                 row["seconds"] = round(time.perf_counter() - started, 2)
                 rows.append(row)
+                # Say so every season: a batch that prints nothing at the end cannot be told apart
+                # from a batch that died, and the difference decides whether to keep waiting.
+                print("season %3d/%-3d %-9s seed %d seat %d  candidate %10.1f  examiner %10.1f  "
+                      "%5.2fs  errors %d" % (len(rows), 4 * len(seeds), arm, seed, seat,
+                                             row["candidate_cash"], row["examiner_cash"],
+                                             row["seconds"], row["error_turns"]),
+                      file=sys.stderr, flush=True)
     return rows
 
 
