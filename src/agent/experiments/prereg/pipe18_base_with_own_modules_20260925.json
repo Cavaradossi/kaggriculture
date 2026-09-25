@@ -33,7 +33,8 @@
   "G0_assembly": "four arms build and run 720 steps to DONE with zero illegal actions, and the no-op control arm reproduces the frozen chassis exactly",
   "G1_paired": "8 seeds x 2 seats x 4 arms x 2 examiners = 128 games. An arm is positive only if its one-sided 95% lower bound clears 500 coins per cluster - the resolution limit measured for this engine - not merely its mean.",
   "G2_funding_bar": "an arm that is positive at G1 must reach +2,000 per cluster to be proposed for the closed loop. Threshold unchanged; it is not lowered to admit an arm.",
-  "stop": "if no arm clears 500 coins the card closes as DECIDED_BASE_SWAP_NO_GAIN and the public layer stays the only known path; if the sell module alone is positive but 'both' is worse, the planner is the defect and the card stops rather than adding a fourth module"
+  "stop": "if no arm clears 500 coins the card closes as DECIDED_BASE_SWAP_NO_GAIN and the public layer stays the only known path; if the sell module alone is positive but 'both' is worse, the planner is the defect and the card stops rather than adding a fourth module",
+  "G_minus_1_entry_switch": "production versus pipe18 head to head on the registered band. The switch is worth taking only if pipe18's one-sided lower bound beats production by more than the 500-coin resolution limit, and it goes ahead of the module arms if that margin also exceeds the 2,000 funding bar."
  },
  "budget": "128 games, ~6 s each, <=4 workers, serial with anything else heavy on this machine",
  "deliverables": [
@@ -49,5 +50,13 @@
  ],
  "decision": {
   "status": "OPEN"
- }
+ },
+ "amendments_before_runs": [
+  {
+   "at": "2026-09-25T04:58:00+00:00",
+   "what": "A gate G_minus_1 is added ahead of the module arms: measure what switching the shipping entry from the current table+tape line to the pipe18 chassis is worth on its own, before any module is assembled. 48 games on the registered band 6472-6479 among three nodes (production 118f1ca60b4d, pipe18 a4a563c66ea8, public leader 80b97ae30c0f).",
+   "why": "The operator approved this ordering after a same-moment leaderboard read at 04:53Z: the two in-slot public packages read 2149.6 and 2133.9 while our frozen pipe18 reads 2533.1. If the entry switch alone is the large term, module work should sit on top of it, not in front.",
+   "caveat": "A frozen out-of-slot score and a still-accumulating in-slot score are not the same measurement, so the live 400-point gap is direction, not quantity. The paired local number from this gate is the quantity."
+  }
+ ]
 }
