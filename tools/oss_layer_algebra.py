@@ -36,40 +36,67 @@ import re
 import sys
 from pathlib import Path
 
-SAVE = re.compile(r"^(_[A-Za-z0-9_]+)\s*=\s*agent\s*$")
-DEF_AGENT = re.compile(r"^def agent\(")
-POP = "agent=globals().pop('agent')"
 BUILTINS = set(dir(builtins)) | {"__name__", "__file__", "__doc__"}
 PASS_THROUGH = "def agent(observation,configuration=None):\n    return {parent}(observation,configuration)\n"
 TELEMETRY = re.compile(r"^agent\.telemetry\s*=\s*([A-Za-z_][A-Za-z0-9_]*)\s*$")
 
 
+ENTRY_ARGS = ["observation", "configuration"]
+
+
+def _saved_callables(tree: ast.Module) -> dict[str, int]:
+    """Module-level slots that capture a callable, mapped to the line that captures them."""
+    out: dict[str, int] = {}
+    for node in tree.body:
+        if not (isinstance(node, ast.Assign) and len(node.targets) == 1
+                and isinstance(node.targets[0], ast.Name)):
+            continue
+        value = node.value
+        named = isinstance(value, ast.Name)
+        # `_PG_HOST=[v for v in list(globals().values()) if callable(v)][-1]` captures the parent
+        # without naming `agent`; missing it merges two layers and the ablation then deletes
+        # globals the next layer still assigns to its telemetry.
+        comp = value.value if isinstance(value, ast.Subscript) else value
+        last_callable = (isinstance(comp, ast.ListComp) and getattr(comp.elt, "id", None) == "v"
+                         and "globals()" in ast.unparse(comp))
+        if named or last_callable:
+            out[node.targets[0].id] = node.lineno
+    return out
+
+
 def layers(lines: list[str]) -> list[dict]:
-    """Every stacked layer: the nearest module-level `X=agent` above each `def agent`."""
-    defs = [i for i, line in enumerate(lines) if DEF_AGENT.match(line)]
+    """Every stacked wrapper, in stack order: an entry-shaped function plus the slot it calls.
+
+    Counting `def agent` is wrong on these packages. v53's live entry is `_e363_agent`,
+    population's is `v15_submission_entry`, and each outer wrapper calls the callable it saved on
+    the line above itself (`_E363_PARENT=_e361_agent`), so a `def agent`-only scan sees the inner
+    segment and calls the real top of the stack "missing". The layer's own text runs from its
+    parent-capture line through its end line; constants and helpers in between belong to it.
+    """
+    tree = ast.parse("\n".join(lines))
+    saved = _saved_callables(tree)
     out = []
-    floor = 0
-    for start in defs:
-        parent = parent_of = None
-        for probe in range(start - 1, floor - 1, -1):
-            match = SAVE.match(lines[probe])
-            if match:
-                parent, parent_of = match.group(1), probe
-                break
-        if parent is not None:
-            out.append({"index": len(out), "parent": parent, "save_line": parent_of,
-                        "def_line": start, "end_line": 0})
-            floor = parent_of + 1
-    for position, layer in enumerate(out):
-        layer["end_line"] = out[position + 1]["save_line"] if position + 1 < len(out) else len(lines)
+    for node in tree.body:
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        args = [a.arg for a in [*node.args.posonlyargs, *node.args.args]]
+        if args != ENTRY_ARGS:
+            continue
+        called = {n.func.id for n in ast.walk(node)
+                  if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}
+        slots = [slot for slot in saved if slot in called and saved[slot] < node.lineno]
+        if not slots:
+            continue
+        parent = max(slots, key=lambda slot: saved[slot])
+        out.append({"index": len(out), "name": node.name, "parent": parent,
+                    "save_line": saved[parent] - 1, "def_line": node.lineno - 1,
+                    "end_line": node.end_lineno})
     return out
 
 
 def region_end(lines: list[str], layer: dict, following: dict | None) -> int:
-    """Where this layer's own text stops: its final re-insert line, or the next layer's save."""
-    if following:
-        return following["save_line"]
-    return len(lines)
+    """Where this layer's own text stops: the next layer's parent-capture line, or end of file."""
+    return following["save_line"] if following else len(lines)
 
 
 def ablate(text: str, index: int) -> tuple[str, str]:
@@ -80,22 +107,17 @@ def ablate(text: str, index: int) -> tuple[str, str]:
         raise SystemExit(f"no ablatable layer {index}; this payload has {len(found)} layers")
     following = next((l for l in found if l["index"] == index + 1), None)
     stop = region_end(lines, layer, following)
-    body = PASS_THROUGH.format(parent=layer["parent"])
-    kept = lines[:layer["def_line"]] + body.splitlines() + lines[stop:]
-    # Telemetry is an offline attribute, never control flow. A layer's report dict was defined
-    # in the body just removed, so carrying the assignment over would name-drop a dead global.
-    trailing = [line for line in lines[layer["def_line"]:stop]
-                if line.strip() == POP or TELEMETRY.match(line)]
-    alive = {node.name for node in ast.walk(ast.parse("\n".join(kept)))
-             if isinstance(node, (ast.FunctionDef, ast.ClassDef))}
-    alive |= {t.id for node in ast.walk(ast.parse("\n".join(kept)))
-              if isinstance(node, ast.Assign) for t in node.targets if isinstance(t, ast.Name)}
-    for line in trailing:
-        match = TELEMETRY.match(line)
-        if match and match.group(1) not in alive:
-            continue
-        kept.append(line)
-    return "\n".join(kept) + "\n", layer["parent"]
+    body = (f"def {layer['name']}(observation,configuration=None):\n"
+            f"    return {layer['parent']}(observation,configuration)\n")
+    head, tail = lines[:layer["def_line"]], lines[layer["end_line"]:stop]
+    # Telemetry is an offline attribute, never control flow: a report dict defined inside the body
+    # just removed would otherwise leave a dangling assignment that kills the file at import.
+    surviving = ast.parse("\n".join(head + tail + lines[stop:]))
+    alive = _assigned_names(surviving) | _bound_names(surviving)
+    kept = head + body.splitlines() + [
+        line for line in tail
+        if not (TELEMETRY.match(line) and TELEMETRY.match(line).group(1) not in alive)]
+    return "\n".join(kept + lines[stop:]) + "\n", layer["parent"]
 
 
 def _assigned_names(tree: ast.AST) -> set[str]:

@@ -89,6 +89,37 @@ def test_graft_accepts_a_self_contained_block_and_it_changes_behaviour():
     assert module["agent"]({"player": 0, "step": 0}) == {"action": "WATER"}
 
 
+def test_a_layer_that_grabs_the_last_callable_is_still_its_own_layer():
+    # Measured in the real packages: `_PG_HOST=[v for v in list(globals().values()) if
+    # callable(v)][-1]` saves the parent without naming `agent`. Treating that layer as part of
+    # the previous one deletes globals the following layer still assigns to agent.telemetry.
+    lines = (payload("ALPHA")
+             + "_BETA_HOST=[v for v in list(globals().values()) if callable(v)][-1]\n"
+               "_BETA_REPORT = {'turns': 0}\n"
+               "def agent(observation, configuration=None):\n"
+               "    return _BETA_HOST(observation, configuration)\n"
+               "agent.telemetry=_BETA_REPORT\n"
+               "agent=globals().pop('agent')\n").splitlines()
+    found = algebra.layers(lines)
+    assert [layer["parent"] for layer in found] == ["_ALPHA_PARENT", "_BETA_HOST"]
+    ablated, parent = algebra.ablate("\n".join(lines), 0)
+    module = {"__name__": "x"}
+    exec(compile(ablated, "ablated", "exec"), module)     # noqa: S102
+    assert parent == "_ALPHA_PARENT"
+    assert module["agent"]({"player": 0, "step": 0}) == {"action": "PASS"}
+
+
+def test_ablation_never_leaves_a_dangling_telemetry_assignment():
+    text = payload("ALPHA", "BETA")
+    ablated, _ = algebra.ablate(text, 0)
+    defined = {n.id for node in ast.walk(ast.parse(ablated)) if isinstance(node, ast.Assign)
+               for n in node.targets if isinstance(n, ast.Name)}
+    for line in ablated.splitlines():
+        match = algebra.TELEMETRY.match(line)
+        if match:
+            assert match.group(1) in defined, f"{line!r} names a dropped global"
+
+
 def test_unknown_layer_index_is_refused_rather_than_silently_skipped():
     with pytest.raises(SystemExit):
         algebra.ablate(payload("ALPHA"), 7)
