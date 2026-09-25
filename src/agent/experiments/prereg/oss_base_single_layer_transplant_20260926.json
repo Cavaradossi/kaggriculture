@@ -21,19 +21,76 @@
   "if no pair survives, the card closes with zero engine episodes as DECIDED_NO_ELIGIBLE_PAIR and reports which test killed each pair."
  ],
  "eligible_layers_from_registered_evidence": [
-  {"module_id": "warehouse_close", "source_ref": "_R51_WAREHOUSE_CLOSE", "registered_in": "src/agent/experiments/results/oss_mechanism_portability_20260925/portability_matrix.json"},
-  {"module_id": "replenishment", "source_ref": "_R95_REPLENISHMENT", "registered_in": "src/agent/experiments/results/oss_mechanism_portability_20260925/portability_matrix.json"},
-  {"module_id": "terminal_dominance_certificate", "source_ref": "PIPE7_TERMINAL_DOMINANCE_CERTIFICATE", "registered_in": "replay_catalog/references/strategy-module-registry.json"},
-  {"module_id": "funded_sale_timing_and_worker", "source_ref": "_V49_FUNDED_SALE_TIMING_AND_WORKER", "registered_in": "src/agent/experiments/results/oss_mechanism_portability_20260925/portability_matrix.json"}
+  {
+   "module_id": "warehouse_close",
+   "source_ref": "_R51_WAREHOUSE_CLOSE",
+   "registered_in": "src/agent/experiments/results/oss_mechanism_portability_20260925/portability_matrix.json"
+  },
+  {
+   "module_id": "replenishment",
+   "source_ref": "_R95_REPLENISHMENT",
+   "registered_in": "src/agent/experiments/results/oss_mechanism_portability_20260925/portability_matrix.json"
+  },
+  {
+   "module_id": "terminal_dominance_certificate",
+   "source_ref": "PIPE7_TERMINAL_DOMINANCE_CERTIFICATE",
+   "registered_in": "replay_catalog/references/strategy-module-registry.json"
+  },
+  {
+   "module_id": "funded_sale_timing_and_worker",
+   "source_ref": "_V49_FUNDED_SALE_TIMING_AND_WORKER",
+   "registered_in": "src/agent/experiments/results/oss_mechanism_portability_20260925/portability_matrix.json"
+  }
  ],
  "parents_frozen_by_content_hash": {
   "candidate_parents": [
-   {"parent_id": "V53", "artifact_id": "ART-OSS-V53-OPENING-SIGNATURE-20260921", "package_sha256": "a4ccafb698b3ce5dff747881d0b54b0cb9b13fd519d2825f53ff1bd8c473c399", "on_disk": "dist/oss-v53-opening-signature-20260921.tar.gz", "why": "the strongest recoverable package that was still climbing when it stopped: score 2306.6 with a held win rate of 0.688 over its last 40 public games at the 2026-09-25T1658Z reading"},
-   {"parent_id": "PIPE18", "artifact_id": "ART-OSS-PIPE18-20260922", "package_sha256": "c4058314674046d76bd519e3e70bc89270cbe5fc57d9fdd4c03950e445ce6210", "on_disk": "dist as recorded in replay_catalog/submission_artifacts.json", "why": "highest scored of the recoverable open-source lineages at 2533.1, already used as an examiner elsewhere so its replay behaviour is pinned"},
-   {"parent_id": "V45", "artifact_id": "ART-AHMED-V45-ISOLATED", "on_disk": "dist/sub-v45-isolated.tar.gz", "why": "the strongest reading on the board at 2703.5, though it was already falling when it stopped (held 0.438)"},
-   {"parent_id": "V50", "artifact_id": "ART-OSS-V50-EARLY-YARN-20260920", "on_disk": "dist/oss-v50-early-yarn-20260920.tar.gz", "why": "the registry's default product parent, kept so this card's matrix is comparable with the 2026-09-25 portability run"}
+   {
+    "parent_id": "V53",
+    "artifact_id": "ART-OSS-V53-OPENING-SIGNATURE-20260921",
+    "package_sha256": "a4ccafb698b3ce5dff747881d0b54b0cb9b13fd519d2825f53ff1bd8c473c399",
+    "on_disk": "dist/oss-v53-opening-signature-20260921.tar.gz",
+    "why": "the strongest recoverable package that was still climbing when it stopped: score 2306.6 with a held win rate of 0.688 over its last 40 public games at the 2026-09-25T1658Z reading"
+   },
+   {
+    "parent_id": "PIPE18",
+    "artifact_id": "ART-OSS-PIPE18-20260922",
+    "package_sha256": "c4058314674046d76bd519e3e70bc89270cbe5fc57d9fdd4c03950e445ce6210",
+    "on_disk": "dist as recorded in replay_catalog/submission_artifacts.json",
+    "why": "highest scored of the recoverable open-source lineages at 2533.1, already used as an examiner elsewhere so its replay behaviour is pinned"
+   },
+   {
+    "parent_id": "V45",
+    "artifact_id": "ART-AHMED-V45-ISOLATED",
+    "on_disk": "dist/sub-v45-isolated.tar.gz",
+    "why": "the strongest reading on the board at 2703.5, though it was already falling when it stopped (held 0.438)"
+   },
+   {
+    "parent_id": "V50",
+    "artifact_id": "ART-OSS-V50-EARLY-YARN-20260920",
+    "on_disk": "dist/oss-v50-early-yarn-20260920.tar.gz",
+    "why": "the registry's default product parent, kept so this card's matrix is comparable with the 2026-09-25 portability run"
+   }
   ],
-  "chosen_parent": "decided by the presence matrix, one parent for all arms of the first pass, and written back into this file before any outcome run"
+  "chosen_parent": "v53 - decided by the presence matrix recorded 2026-09-26T17:2xZ, see presence_matrix.json. It is the strongest recoverable package that was still climbing when it stopped (2306.6 with a 0.688 held win rate at the 2026-09-25T1658Z reading) and it is the parent of the only eligible pair. v50 is the backup parent for the same layer; it carried the same three dependencies but reads 2292.2 with a 0.362 falling win rate."
+ },
+ "presence_matrix_outcome": {
+  "evidence": "src/agent/experiments/results/oss_base_single_layer_transplant_20260926/presence_matrix.json",
+  "instrument": "tools/oss_layer_presence_matrix.py with tests/t0_contract/test_oss_layer_presence_matrix.py (7 contract tests)",
+  "pairs_examined": 20,
+  "engine_episodes_used": 0,
+  "absent_pairs": 0,
+  "carried_and_called_pairs": 15,
+  "partly_carried_pairs": "5, and all five are the same missing anchor: the funded-sale guard _e346_funded is 0 mentions in v53, v45, v50, pipe18 and melon, while the two worker guards it ships beside are already carried by every one of them",
+  "dependency_reachability": "_e346_funded reads _r37_market_price, _adv_future and _v219_fib. v53 has all three (definitions 1 each, called 15, 1 and 9 times), v50 has all three, v45 and pipe18 have no _adv_future at all, so a graft there would be two layers and is not allowed by this card",
+  "arms": [
+   {
+    "arm": "funded_sale_guard_on_v53",
+    "change": "gate v53's own _ADV_PROTECT sale release on the projected cost of the intervening planned buys and hires, which is what _e346_funded answers",
+    "parent_bytes": "20fe549dd457",
+    "status": "to build"
+   }
+  ],
+  "residual_risk_this_matrix_cannot_clear": "a parent can reach the same effect under other names. The code read that motivated the arm is v53 lines 3548-3568: it protects the first planned SELL item from the plan, then releases the rest with no cash-adequacy test at all. That is why the guard is expected to have a handle, and the G1 trigger count is what decides whether it really does."
  },
  "examiners_frozen": [
   "the comparison is always candidate minus parent at the same examiner and the same seed, so the examiner is the shared opponent and the parent is the control: melon, shepherds-ledger, population and pipe18 as pinned by content hash in CARD-REAL-INTERACTION-RL-20260925",
@@ -99,5 +156,9 @@
   "a decided card row in docs/RESEARCH.md with the numbers, the band used, and what the card does not say"
  ],
  "relationship_to_the_operators_route": "this is the tape-plus-RL shape one step earlier: before a learned component is allowed to edit a strong parent, the instrument that gates any edit to that parent has to exist and be calibrated on layers whose behaviour we can already read. The RL card of 2026-09-25 built the delivery side (exported artefact, static audit, a fallback layer proven to carry a season) and lost on its operator; this card reuses that delivery shape and changes only what is being gated.",
- "decision": {"status": "OPEN", "next": "run the static presence matrix, then G0"}
+ "decision": {
+  "status": "OPEN",
+  "presence_matrix": "RUNS_WITH_ZERO_ENGINE_EPISODES_ONE_ELIGIBLE_PAIR",
+  "next": "build the funded-sale guard arm on v53, then G0 known-answer and the tampered-graft test"
+ }
 }

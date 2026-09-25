@@ -1,0 +1,451 @@
+{
+ "kind": "oss_layer_presence_matrix",
+ "card": "CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926",
+ "captured_at": "2026-09-25T17:19:20.219751+00:00",
+ "source": "python tools/oss_layer_presence_matrix.py --out <this file>",
+ "engine_episodes_used": 0,
+ "anchor_rule": "word-boundary identifier counts in each package's own main.py; a definition line and a call line are counted apart, because a parent that defines a layer and never calls it is a different opportunity from one that calls it",
+ "not_measured": "strength of any layer, whether the parent's own code already achieves the same effect under other names, and anything about the live leaderboard",
+ "sources": {
+  "extracted_agents/ahmedberatozer__kaggriculture-v43-recovering-lost-harvests": {
+   "path": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v43-recovering-lost-harvests\\main.py",
+   "sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
+   "pinned_sha256_12": null,
+   "lines": 3367
+  },
+  "extracted_agents/ahmedberatozer__kaggriculture-v49-funded-sale-timing-and-worker": {
+   "path": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v49-funded-sale-timing-and-worker\\main.py",
+   "sha256": "7d5777978465a2dd18b85fbef9d354d3cc9e008c279630e7655e5a517058b960",
+   "pinned_sha256_12": null,
+   "lines": 4138
+  },
+  "extracted_agents/nathanjacob__kaggriculture-pipe-7-wheat-microstructure": {
+   "path": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\nathanjacob__kaggriculture-pipe-7-wheat-microstructure\\main.py",
+   "sha256": "3ee672a404fb097a3d1e79596e2c14dce3813e06e6e215ad4aff9c88ec0d64a3",
+   "pinned_sha256_12": null,
+   "lines": 3497
+  },
+  "melon": {
+   "path": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\goodpjw2008__kaggriculture-melon-threshold-squeeze-2749\\main.py",
+   "sha256": "26e21e006e1d87042709a658c44fd44878f7a6415add558cbd2c71f4f8772b12",
+   "pinned_sha256_12": null,
+   "lines": 3778
+  },
+  "pipe18": {
+   "path": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_20260922_refresh\\pipe18\\capture-static\\main.py",
+   "sha256": "a4a563c66ea84746cdb5b18341e78d97677ba5a8cef67e9a157afdaf1d6207d7",
+   "pinned_sha256_12": "a4a563c66ea8",
+   "lines": 6879
+  },
+  "v45": {
+   "path": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v45-first-turn-wheat-round-trip\\main.py",
+   "sha256": "2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94",
+   "pinned_sha256_12": null,
+   "lines": 3497
+  },
+  "v50": {
+   "path": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v50-early-yarn-commit\\main.py",
+   "sha256": "044a26601be23816d397c51c22c4d86b938f8bac4b914f9bea1fbe38bac1e8a5",
+   "pinned_sha256_12": null,
+   "lines": 6043
+  },
+  "v53": {
+   "path": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v53-opening-signature\\main.py",
+   "sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+   "pinned_sha256_12": null,
+   "lines": 6503
+  }
+ },
+ "rows": [
+  {
+   "layer": "funded_sale_timing_and_worker",
+   "inventory_label": "_V49_FUNDED_SALE_TIMING_AND_WORKER",
+   "donor": "extracted_agents/ahmedberatozer__kaggriculture-v49-funded-sale-timing-and-worker",
+   "donor_anchors": {
+    "_e346_funded": {
+     "mentions": 2,
+     "definitions": 1,
+     "call_sites": 1
+    },
+    "_v219_worker": {
+     "mentions": 2,
+     "definitions": 1,
+     "call_sites": 1
+    },
+    "_v233_worker": {
+     "mentions": 2,
+     "definitions": 1,
+     "call_sites": 1
+    }
+   },
+   "donor_verdict": "CARRIED_AND_CALLED",
+   "parents": {
+    "melon": {
+     "verdict": "PARTLY_CARRIED",
+     "anchors": {
+      "_e346_funded": {
+       "mentions": 0,
+       "definitions": 0,
+       "call_sites": 0
+      },
+      "_v219_worker": {
+       "mentions": 2,
+       "definitions": 1,
+       "call_sites": 1
+      },
+      "_v233_worker": {
+       "mentions": 2,
+       "definitions": 1,
+       "call_sites": 1
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "pipe18": {
+     "verdict": "PARTLY_CARRIED",
+     "anchors": {
+      "_e346_funded": {
+       "mentions": 0,
+       "definitions": 0,
+       "call_sites": 0
+      },
+      "_v219_worker": {
+       "mentions": 2,
+       "definitions": 1,
+       "call_sites": 1
+      },
+      "_v233_worker": {
+       "mentions": 6,
+       "definitions": 3,
+       "call_sites": 3
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "v45": {
+     "verdict": "PARTLY_CARRIED",
+     "anchors": {
+      "_e346_funded": {
+       "mentions": 0,
+       "definitions": 0,
+       "call_sites": 0
+      },
+      "_v219_worker": {
+       "mentions": 2,
+       "definitions": 1,
+       "call_sites": 1
+      },
+      "_v233_worker": {
+       "mentions": 2,
+       "definitions": 1,
+       "call_sites": 1
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "v50": {
+     "verdict": "PARTLY_CARRIED",
+     "anchors": {
+      "_e346_funded": {
+       "mentions": 0,
+       "definitions": 0,
+       "call_sites": 0
+      },
+      "_v219_worker": {
+       "mentions": 2,
+       "definitions": 1,
+       "call_sites": 1
+      },
+      "_v233_worker": {
+       "mentions": 4,
+       "definitions": 1,
+       "call_sites": 3
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "v53": {
+     "verdict": "PARTLY_CARRIED",
+     "anchors": {
+      "_e346_funded": {
+       "mentions": 0,
+       "definitions": 0,
+       "call_sites": 0
+      },
+      "_v219_worker": {
+       "mentions": 2,
+       "definitions": 1,
+       "call_sites": 1
+      },
+      "_v233_worker": {
+       "mentions": 6,
+       "definitions": 2,
+       "call_sites": 4
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    }
+   }
+  },
+  {
+   "layer": "terminal_dominance_certificate",
+   "inventory_label": "PIPE7_TERMINAL_DOMINANCE_CERTIFICATE",
+   "donor": "extracted_agents/nathanjacob__kaggriculture-pipe-7-wheat-microstructure",
+   "donor_anchors": {
+    "_shadow_terminal": {
+     "mentions": 6,
+     "definitions": 3,
+     "call_sites": 3
+    }
+   },
+   "donor_verdict": "CARRIED_AND_CALLED",
+   "parents": {
+    "melon": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_shadow_terminal": {
+       "mentions": 6,
+       "definitions": 3,
+       "call_sites": 3
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "pipe18": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_shadow_terminal": {
+       "mentions": 6,
+       "definitions": 3,
+       "call_sites": 3
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "v45": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_shadow_terminal": {
+       "mentions": 6,
+       "definitions": 3,
+       "call_sites": 3
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "v50": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_shadow_terminal": {
+       "mentions": 6,
+       "definitions": 3,
+       "call_sites": 3
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "v53": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_shadow_terminal": {
+       "mentions": 6,
+       "definitions": 3,
+       "call_sites": 3
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    }
+   }
+  },
+  {
+   "layer": "warehouse_close",
+   "inventory_label": "_R51_WAREHOUSE_CLOSE",
+   "donor": "extracted_agents/ahmedberatozer__kaggriculture-v43-recovering-lost-harvests",
+   "donor_anchors": {
+    "_r51_close_warehouse": {
+     "mentions": 3,
+     "definitions": 1,
+     "call_sites": 2
+    }
+   },
+   "donor_verdict": "CARRIED_AND_CALLED",
+   "parents": {
+    "melon": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_r51_close_warehouse": {
+       "mentions": 3,
+       "definitions": 1,
+       "call_sites": 2
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "pipe18": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_r51_close_warehouse": {
+       "mentions": 3,
+       "definitions": 1,
+       "call_sites": 2
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "v45": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_r51_close_warehouse": {
+       "mentions": 3,
+       "definitions": 1,
+       "call_sites": 2
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "v50": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_r51_close_warehouse": {
+       "mentions": 3,
+       "definitions": 1,
+       "call_sites": 2
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "v53": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_r51_close_warehouse": {
+       "mentions": 3,
+       "definitions": 1,
+       "call_sites": 2
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    }
+   }
+  },
+  {
+   "layer": "wheat_replenishment",
+   "inventory_label": "_R95_REPLENISHMENT",
+   "donor": "extracted_agents/ahmedberatozer__kaggriculture-v43-recovering-lost-harvests",
+   "donor_anchors": {
+    "_r95_replenish": {
+     "mentions": 2,
+     "definitions": 1,
+     "call_sites": 1
+    },
+    "_r97_market_stock": {
+     "mentions": 10,
+     "definitions": 1,
+     "call_sites": 9
+    }
+   },
+   "donor_verdict": "CARRIED_AND_CALLED",
+   "parents": {
+    "melon": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_r95_replenish": {
+       "mentions": 2,
+       "definitions": 1,
+       "call_sites": 1
+      },
+      "_r97_market_stock": {
+       "mentions": 10,
+       "definitions": 1,
+       "call_sites": 9
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "pipe18": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_r95_replenish": {
+       "mentions": 2,
+       "definitions": 1,
+       "call_sites": 1
+      },
+      "_r97_market_stock": {
+       "mentions": 8,
+       "definitions": 1,
+       "call_sites": 7
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "v45": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_r95_replenish": {
+       "mentions": 2,
+       "definitions": 1,
+       "call_sites": 1
+      },
+      "_r97_market_stock": {
+       "mentions": 10,
+       "definitions": 1,
+       "call_sites": 9
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "v50": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_r95_replenish": {
+       "mentions": 2,
+       "definitions": 1,
+       "call_sites": 1
+      },
+      "_r97_market_stock": {
+       "mentions": 11,
+       "definitions": 1,
+       "call_sites": 10
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    },
+    "v53": {
+     "verdict": "CARRIED_AND_CALLED",
+     "anchors": {
+      "_r95_replenish": {
+       "mentions": 2,
+       "definitions": 1,
+       "call_sites": 1
+      },
+      "_r97_market_stock": {
+       "mentions": 11,
+       "definitions": 1,
+       "call_sites": 10
+      }
+     },
+     "eligible_to_transplant": false,
+     "carried_but_unwired": false
+    }
+   }
+  }
+ ]
+}
