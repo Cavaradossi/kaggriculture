@@ -1,0 +1,72 @@
+{
+ "card_id": "CARD-MELON-COUNTER-STACK-20260925",
+ "title": "Which layer of v53 beats melon, and does that layer cost v53 anything against melon's other victims?",
+ "branch": "exp/win/melon-counter-stack",
+ "preregistered_at_utc": "2026-09-25T12:57:44Z",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "distance_to_upload": "two gates: G3 must produce a package that beats melon, population and v53 at the 500-coin floor, then the repository's strict paired release gate, package audit and a frozen recoverable incumbent are still required. No upload is authorized by registering this card.",
+ "status": "PLAN_READY",
+ "problem_map_reference": "docs/PROBLEM_MAP.md POLICY-01 (module composition and online control) with EVAL-01 (experimental and external validity)",
+ "portfolio_selection": "The 2026-09-25 three-generation panel (CARD-OSS-STRENGTH-RANKING-20260925, bands 6600-6615/6616-6631/7200-7215, 6,336 games) measured that no strict order exists at the top: melon beats 9 of 11 by 10,274-12,022 per round yet loses twice at 0/48, to shepherds-ledger -3,762 and to ahmed v53 -3,378, while v53 itself loses to population, 2965, ahmed v57, pipe18 and clone-race by 674-926. The operator set the goal as building the overall strongest single package by stacking gain modules found through ablation; this card is the special case where acceptance is only adjust > {melon, population, v53}.",
+ "engine_facts_this_card_rests_on": [
+  "kaggle_environments 1.32.7 pinned, reward is end-of-season player money, 720 episode steps",
+  "the Kaggle loader takes the LAST callable in the executed namespace, which is why these packages end every layer with agent=globals().pop('agent'); any edited payload must still resolve to `agent` there",
+  "a seed is one cluster: the two mirrored seats of one seed are the same game with roles swapped and are normalised to one perspective, so they are one measurement"
+ ],
+ "structural_facts_measured_before_registering": {
+  "method": "ast.parse each staged payload, hash every top-level function and class body, intersect the name sets; tools/oss_layer_algebra.py enumerate for the layer stack",
+  "v53_vs_melon": "89 shared top-level objects, 83 byte-identical; only _fib, _race_lost, _v219_request, _v233_request, _v233_worker differ, plus 75 v53-only and 7 melon-only objects",
+  "layer_counts": {"v53": 38, "melon": 29, "population": 54},
+  "v53_unique_layers": "layers 27-37 (_adv_, _v9_carrot/_v9_herd/_v9_fert, _ca_, _or2_, _ch_, _sr_, _hd2_, _cs_, _e334/_e343/_e350) plus trunk layers 4, 12 and 25 whose bodies differ from melon's",
+  "melon_unique_layers": "layer 27 (_SQ_PARENT: _simulate, _RaceHorizons, _race_future_market, _price, _shape, frontload, advance_sales) and layer 28 (_V34_PARENT)"
+ },
+ "assumption": "A package's advantage over one specific opponent is carried by a small number of named layers, so removing one of them must move the margin against that opponent.",
+ "falsifiable_prediction": "At least one single-layer ablation of v53 cuts v53's +3,378 margin against melon by 500 coins or more, AND that same ablation does not raise v53's margin against population or pipe18 by 500 coins or more.",
+ "unique_change": "One layer replaced by a pass-through to its saved parent (G1, G2), or one donor layer block appended to the melon payload (G3). Nothing else in the file is edited.",
+ "controls_and_examiners": {
+  "control": "the unablated donor on the same band and the same opponents, so every arm is compared against its own parent rather than against a remembered number",
+  "examiners": "melon a46d3f67db60 (the head-to-head target), population 98df1455ad92 and pipe18 a4a563c66ea8 (melon's other victims, used to price side effects), v53 20fe549dd457 (the donor, and a G3 target in its own right)",
+  "note": "PASS and inert opponents are banned as screens in this card: an earlier round read _RACE, _V9_RACE and _OR2 as zero-trigger because the examiner never competed"
+ },
+ "data": {
+  "bands": {"G1_attribution": "7216-7231", "G2_side_effect": "7232-7247", "G3_composition": "7248-7263"},
+  "band_verification": "tools/check_seed_band_free.py reported FREE for 7216-7231, 7232-7247 and 7248-7263 against 267 registry copies read from every ref and every worktree working copy, with 0 rows in the ladder cache",
+  "sealed": "6480-6487 remains untouched and unread; the ranking bands 6600-6615, 6616-6631 and 7200-7215 are already consumed and are not re-used as fresh verification",
+  "train_validation_holdout": "not applicable: this card makes no learning claim. G1 is attribution, G2 is its counter-check, G3 is the confirmation split on a band no earlier gate read"
+ },
+ "metrics": {
+  "primary": "per-cluster median margin in coins against each examiner",
+  "citable_floor_coins": 500,
+  "funding_bar_coins_per_cluster": 2000,
+  "secondary": "cluster win/loss split, margin sd and standard error, per-generation sign agreement"
+ },
+ "gates": {
+  "G0_static": "every generated variant must (a) differ in bytes from its parent, (b) compile, (c) still resolve to `agent` as the namespace's last callable, and (d) change at least one emitted action against a real opponent on one cluster. A variant that changes no action is recorded as INERT and is excluded from every conclusion rather than counted as a null result.",
+  "G1_attribution": "14 v53 arms (unique layers 27-37 plus trunk layers 4, 12, 25) and 2 melon arms (its unique layers 27, 28) each ablated and played against the other package, 8 clusters x 2 seats. Carrier set = arms whose median margin moves at least 500 coins against the control.",
+  "G2_side_effect": "each carrier arm re-played against population and pipe18 on its own band, 8 clusters x 2 seats. The operator's stop rule is applied here: if removing the carrier improves v53 against melon's other victims by 500 coins or more, the carrier is a trade and not a gain, and the card is declared failed.",
+  "G3_composition": "adjust = the melon payload plus the surviving carrier layers, played against melon, population and v53, 8 clusters x 2 seats, then against the remaining 9 panel members to price anything the three-target test missed. Acceptance requires median >= 500 against all three named targets with no resolvable loss against the other nine."
+ },
+ "budgets": {
+  "engine_games": "G1 <= 272, G2 <= 240, G3 <= 480, total <= 992 games at 12 workers (about 25 minutes of machine time)",
+  "memory": "no new resident structures; the ladder pool runs alone, never nested with another pool",
+  "online_runtime_if_it_reaches_packaging": "must clear the existing per-turn budget instrument with the shipping reserve intact; nothing in this card may raise the per-turn cost of the base"
+ },
+ "stop_conditions": [
+  "DECIDED_FAIL_COUNTER_HAS_SIDE_EFFECT: a carrier exists but removing it raises v53's margin against population or pipe18 by >= 500 coins. This is the operator's stated failure of the experiment; the card stops and does not pivot into runtime opponent identification or conditional layer switching.",
+  "DECIDED_FAIL_COUNTER_NOT_SEPARABLE: no single layer and no combination of three or fewer layers moves the melon margin by >= 500 coins, so the advantage is a whole-program interaction and there is no module to stack.",
+  "DECIDED_FAIL_GRAFT_BLOCKED: a carrier cannot be appended to the melon payload without importing donor-private state (tools/oss_layer_algebra.py refuses on unresolved names), and re-authoring it changes the mechanism being claimed.",
+  "any arm whose variant is INERT under G0 is dropped and reported, not silently counted as a measurement"
+ ],
+ "deliverables": [
+  "tools/oss_layer_algebra.py plus its contract tests",
+  ".research layer maps are machine-local; the committed evidence is src/agent/experiments/results/melon_counter_stack_20260925/{layers_map.json,G0_variants.json,G1_ablation.json,G2_side_effect.json,G3_composition.json,decision.json}",
+  "a decision recorded on this card in docs/RESEARCH.md, including whatever the failure verdict turns out to be"
+ ],
+ "known_limitations": [
+  "local paired margins are not public leaderboard scores and do not compose across opponents: the panel already contains the worked example that melon beats population by 10,163 while population beats v53 and v53 beats melon",
+  "the examiner pool is a dated capture of 12 packages; turnover in this competition is fast, so a composition tuned to melon is only as durable as melon's presence in the field",
+  "ablation answers what is necessary, not what is sufficient: a layer whose removal costs 500 may still be one of several partial carriers",
+  "G3 candidates are still open-loop-strength objects; only the repository's paired release gate can support a submission claim"
+ ]
+}

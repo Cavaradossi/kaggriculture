@@ -187,6 +187,28 @@ def one(job):
     return row
 
 
+def cluster_margins(rows, left, right):
+    """{seed: margin of `left` over `right`}, one entry per cluster, same seat rule as pair_stats.
+
+    Card drivers used to re-implement this by hand and got it wrong twice on 2026-09-25: one copy
+    dropped rows whose side name differed from the requested order, and one silently skipped a
+    comparison whose control margin was missing, so 416 played games disappeared from a report and
+    the run printed "no side effect found" when it had measured nothing. Callers that need a
+    median over clusters should take it from this mapping rather than write the seat logic again.
+    """
+    clusters = {}
+    for row in rows:
+        if {row.get("left"), row.get("right")} != {left, right}:
+            continue
+        if row.get("bad") or row.get("error") or "cash" not in row:
+            continue
+        same_side = (row["seat"] == 0) == (row["left"] == left)
+        cash = row["cash"]
+        ours, theirs = (cash[0], cash[1]) if same_side else (cash[1], cash[0])
+        clusters.setdefault(row["seed"], []).append(ours - theirs)
+    return {seed: sum(values) / len(values) for seed, values in sorted(clusters.items())}
+
+
 def pair_stats(rows, left, right, include_illegal=False):
     """Cluster by seed over mirrored seats; margin is always left minus right.
 
