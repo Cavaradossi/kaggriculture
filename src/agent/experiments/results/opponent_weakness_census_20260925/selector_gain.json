@@ -1,0 +1,28 @@
+{
+ "card_id": "CARD-OPPONENT-WEAKNESS-CENSUS-20260925",
+ "gate": "G0_zero_game+G2_decision",
+ "captured_at": "2026-09-25T07:52:00+00:00",
+ "source": "zero engine games; tools/_selector_gain.py over replay_catalog all-bands collapsed ladder (resolvable pairs only, 500-coin floor)",
+ "candidate_pool_top6_by_fitted_skill": [
+  "haideptry/shepherds-ledger 16.45", "goodpjw2008/melon-threshold 8.80",
+  "nihilisticneuralnet/population-robust 8.72", "haideptry/2965-hybrid 6.96",
+  "pipe18(a4a563c66ea8) 6.79", "60b1a32efd70 6.20"
+ ],
+ "coverage": {"opponents_with_2plus_candidates": 78, "opponents_used_for_gain": 72},
+ "best_single_fixed_package": "pipe18 a4a563c66ea8 (avg margin over common opponents 22,126)",
+ "oracle_selection_mean_gain_per_round_coins": 980,
+ "largest_per_opponent_gains": [
+  {"opponent": "alperen5252525/public-state-market", "oracle": 42342, "best_single": 23255, "gain": 19087, "n_cand": 4},
+  {"opponent": "aurax7/shop-router-reactive", "oracle": 7060, "best_single": -7752, "gain": 14812, "n_cand": 6}
+ ],
+ "G2_decision": "DECIDED_SELECTOR_NO_HEADROOM",
+  "meaning": "A perfect opponent-conditioned selector that always knew which package to field would earn only ~+980 coins/round more than the fixed best package, averaged over the field, on resolvable pairs. That is below the +2,000/cluster funding bar, and it is the UPPER bound before paying for identifying the opponent from legal early observation (RESEARCH:145) - a real selector earns less. Per-opponent swings exist (up to +19,087 against one market-conditional opponent) but are not broad enough to lift the mean. Family (B) conditional selection has no measured headroom.",
+ "caveats": [
+  "candidates are OSS reproductions; only the router logic would be self-research",
+  "the all-bands panel is labelled NOT_A_RANKING (sparse); gain uses only resolvable pairs, but coverage per opponent is a few clusters",
+  "the 980 is an oracle ceiling, not attainable value",
+  "mean, not per-round worst: the large single-opponent swings are the honest upside if opponent mix concentrated there, which the field does not"
+ ],
+ "next": "Per operator: regardless of this result, open the (C) RL spatial-representation+memory small policy (BC init, real-interaction) card. Local venv now has torch; GPU RTX 4060 8GB; Kaggle cloud GPU slightly more VRAM, usable.",
+ "verdict_for_portfolio": "Both cheap self-research doors (OR recombination, B selector) are now quantified below the bar. The only unquantified, highest-ceiling door left is C, and it is a deliberate multi-day compute bet."
+}
