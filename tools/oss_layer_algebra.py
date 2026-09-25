@@ -99,6 +99,35 @@ def region_end(lines: list[str], layer: dict, following: dict | None) -> int:
     return following["save_line"] if following else len(lines)
 
 
+def ablate_many(text: str, indexes: list[int]) -> tuple[str, list[str]]:
+    """Ablate several layers at once.
+
+    Successive single-layer calls are wrong here: each edit moves every later line number, so the
+    second index would hit a different layer than the caller meant. All spans are taken from one
+    parse and replaced from the bottom up.
+    """
+    lines = text.splitlines(keepends=False)
+    found = layers(lines)
+    chosen = [layer for layer in found if layer["index"] in set(indexes)]
+    if len(chosen) != len(set(indexes)):
+        missing = sorted(set(indexes) - {layer["index"] for layer in found})
+        raise SystemExit(f"no ablatable layer(s) {missing}; this payload has {len(found)} layers")
+    for layer in sorted(chosen, key=lambda l: l["def_line"], reverse=True):
+        following = next((l for l in found if l["index"] == layer["index"] + 1), None)
+        stop = region_end(lines, layer, following)
+        body = (f"def {layer['name']}(observation,configuration=None):\n"
+                f"    return {layer['parent']}(observation,configuration)\n")
+        tail = lines[layer["end_line"]:stop]
+        surviving = ast.parse("\n".join(lines[:layer["def_line"]] + tail + lines[stop:]))
+        alive = _assigned_names(surviving) | _bound_names(surviving)
+        lines = (lines[:layer["def_line"]] + body.splitlines()
+                 + [line for line in tail
+                    if not (TELEMETRY.match(line)
+                            and TELEMETRY.match(line).group(1) not in alive)]
+                 + lines[stop:])
+    return "\n".join(lines) + "\n", [layer["parent"] for layer in chosen]
+
+
 def ablate(text: str, index: int) -> tuple[str, str]:
     lines = text.splitlines(keepends=False)
     found = layers(lines)

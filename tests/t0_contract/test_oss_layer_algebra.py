@@ -120,6 +120,20 @@ def test_ablation_never_leaves_a_dangling_telemetry_assignment():
             assert match.group(1) in defined, f"{line!r} names a dropped global"
 
 
+def test_multi_layer_ablation_keeps_layer_identity_while_later_line_numbers_shift():
+    # Calling ablate twice would renumber every layer after the first edit, so the second index
+    # would hit a different layer than the caller named. ablate_many parses once and edits bottom
+    # up; this fixture makes both layers observable so the mistake would show as a wrong action.
+    text = payload("ALPHA", "BETA", "GAMMA")
+    both, parents = algebra.ablate_many(text, [0, 2])
+    assert parents == ["_ALPHA_PARENT", "_GAMMA_PARENT"]
+    module = {"__name__": "x"}
+    exec(compile(both, "both", "exec"), module)           # noqa: S102
+    assert module["agent"]({"player": 0, "step": 0}) == {"action": "BETA"}
+    with pytest.raises(SystemExit):
+        algebra.ablate_many(text, [0, 99])
+
+
 def test_unknown_layer_index_is_refused_rather_than_silently_skipped():
     with pytest.raises(SystemExit):
         algebra.ablate(payload("ALPHA"), 7)
