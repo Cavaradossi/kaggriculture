@@ -9,6 +9,6 @@
  "legal_farm_verbs_per_step": {"min": 5, "median": 8, "max": 9},
  "bugs_caught_by_the_self_test": ["market key is 'inventory' not 'supply' (KeyError)", "tile feature rows were ragged (empty/locked 10 vs dict 15) -> not a valid tensor"],
  "status": "G0a_PASS",
- "next": "G0b harness parity: BC on the OLD flat 80-dim repr must reproduce the documented 0.7436 to prove this new harness is not silently worse, before any claim about the spatial-memory repr. Then torch student + BC collection on the new repr.",
+ "next": "SUPERSEDED POINTER (2026-09-25T08:55Z): the flat-repr 0.7436 BC parity arm is deleted by the preregistration amendment -- the teacher/distillation frame was withdrawn before any outcome-bearing run, because the nominal teacher (pipe18) is directly uploadable. Current next is G0b: hybrid-wrapper zero-mutation identity, then the in-window controllable-flow census at D in {120,240,384,480}. The encoder and mask themselves stay in use as the in-window representation.",
  "caveats": ["mask mirrors engine legality by predicate but a full mask-vs-engine differential replay is a pending check", "shed verbs DROP/PICKUP/PLACE conservatively disabled this slice"]
 }

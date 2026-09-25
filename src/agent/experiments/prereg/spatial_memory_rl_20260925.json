@@ -4,36 +4,91 @@
  "lane": "learning",
  "status": "PLAN_READY",
  "registered_at": "2026-09-25T08:00:00+00:00",
- "authorized_by": "operator 2026-09-25: 弱项普查后无论如何转 (C) RL 空间-记忆表示; 本地 venv 有 torch, 显卡 4060 8GB, Kaggle 云稍大显存勉强可用",
+ "amended_at": "2026-09-25T09:05:00+00:00",
+ "authorized_by": "operator 2026-09-25: 弱项普查后转 (C) RL; 本地 torch 实测 2.14.0+cu126 / CUDA 可用 / RTX 4060 Laptop 8GiB; 同日两次方向纠正见 amendments",
  "submission_capable": true,
- "distance_to_upload": "far. First a longitudinal slice (encode->BC warm start->real-interaction PPO->export), then the standard release set. A passing RL student still needs the EVAL-01 closed loop before any upload.",
- "problem_ids": ["LEARN-01", "POLICY-01", "EVAL-01"],
- "hypothesis": "A shared spatial/unit encoder over the tile grid + per-unit embeddings, a recurrent memory of the episode, and a legal-action mask -- BC-initialised then improved by real interaction -- represents the 29-step plant-water-harvest-sell + multi-day regrowth loop that the flat 80-dim last-position StudentNetwork of cards 24-27 could not, and yields >= +2,000 coins/cluster over the frozen examiners.",
- "differentiator_vs_cards_24_27": "cards 24-27 (ppo-executor, shaped-ppo) used a FLAT 80-dim vector with 'last work position', 41-key vocab, no spatial grid and no recurrent memory; both failed the registration gate (terminal-only credit, low-activity fixed point). This card changes the REPRESENTATION OBJECT (grid + unit embeddings + GRU memory + legality mask), not just the reward shape -- RESEARCH:154 requires this be treated as untested, not a rename of the old failure.",
+ "distance_to_upload": "far. Dataset is audited (G0b done). Next: clone fidelity on held-out episodes, then a paired no-worse-than-base check, then real-interaction RL for the funding bar, then the release set and the EVAL-01 closed loop. Upload stays the operator's call.",
+
+ "amendments": [
+  {
+   "at": "2026-09-25T08:55:00+00:00",
+   "before_any_outcome_bearing_run": true,
+   "what_changed": "Removed the teacher/behaviour-cloning frame as originally written (teacher = pipe18, student = smaller clone).",
+   "why": "Operator: pipe18 can be uploaded directly, so distilling it can only lose -- the usual motive for a student (the teacher is too big or too slow to ship) does not apply to a base that already ships. Cards 24-27 (BC, PPO from BC, shaped PPO, on-policy distillation) had already failed, EXPERIMENT_HISTORY:54-57.",
+   "what_stands": "G0a encoder + legal-action mask PASS (2,160 live observations) -- an instrument result independent of the teacher choice."
+  },
+  {
+   "at": "2026-09-25T09:05:00+00:00",
+   "before_any_outcome_bearing_run": true,
+   "what_changed": "The replacement object proposed in amendment 1 -- 'fixed base + learned back-half window takeover' -- is withdrawn as the research object and kept only as a declared fallback arm. The object is now a policy learned from the top of the field's own game data, then improved by real interaction.",
+   "why": "Operator 2026-09-25: a base-plus-window override is a shape of what gets uploaded, not a contribution, and the field's dominant method is training on the top teams' episode data. A store audit run the same minute supports the second half and is what makes the route coherent: the teacher is now code we do NOT hold, so learning from its behaviour is the only way to reach it -- the objection that killed amendment 1 does not apply.",
+   "audit_see_also": "G0b below; results/spatial_memory_rl_20260925/G0b_replay_action_recoverability.json and G0b_top_team_replay_provenance.json",
+   "honesty_note": "The two G0b scans were run while this amendment was being written, i.e. before this gate text existed. They are audits of our own data store (no candidate, no threshold to clear), so they are recorded as measured premises of the redesign rather than as a prospective registered test.",
+   "correction_of_repo_belief": "The repo note 'in a downloaded episode the opponent half is our mirror and the actions are not recoverable' is true only of episodes we are a party to. Third-party-vs-third-party episodes carry both sides' genuine action streams, and those streams reproduce the recorded terminal cash exactly under the pinned engine (6/6 episodes, both seats, delta 0.0). That note is what had made the data route look closed; it is being scoped, not deleted."
+  }
+ ],
+
+ "hypothesis": "The top of this field plays seasons that none of our shippable bases plays, and their behaviour is recoverable from public replays: 47 third-party-vs-third-party episodes in our store, both seats genuine and engine-reproducible. A small policy trained on that data (state -> action, from the observation each seat legally saw), then improved by real interaction with a terminal-cash objective, gains >= +2,000 coins/cluster over our best shippable base on a frozen paired band, where cloning our own shippable base could not.",
+ "why_this_is_not_another_param_tweak": "The contribution is the learned object and its verified increment. The training data is public game data, the model is ours, and no OSS package's source is being relabelled -- which is the failure mode recorded for h5 / q32 / sale-depth (each was one gate or parameter moved on an OSS base).",
+
+ "training_data": {
+  "store": "D:/project/kaggriculture/.research/competition-observer/objects (248 raw replays, gitignored; pinned per-file by episode id + raw_sha256 inside the capture manifest)",
+  "usable": "47 episodes where neither seat is us; 46/47 have inter-seat action agreement < 0.10 and none exceeds 0.90, so both sides are distinct real play (our own 201 episodes are the contaminated/mirror class: 16 at > 0.999 identical steps)",
+  "pairs_available": "~67,000 (observation, action) pairs at 720 steps x 2 seats x 47 episodes, each observation being exactly what that seat was allowed to see",
+  "teams_by_best_recorded_terminal_cash": "Vadim Vasilenko 145,726 / DSM 142,410 / M & M & P & Q 142,138 / mtmr_s1 139,748 / Unknown Mother-Goose 139,702 / Boey 136,906 / Majkel1337 135,559 / THIRD FARM CLUB 132,801 / DeeperNet 132,231 (their own pools; our own recorded seasons top 126,180 -- an order-of-magnitude reference across different opponent pools, explicitly not a paired comparison)",
+  "coverage_note": "DSM has 16 of the 47 episodes, which is what makes the community note about dsm-d10-rust-all (captured_at 2026-09-25, unverified) actionable: we already hold DSM's real action data.",
+  "episode_splits": {"train": "episodes hashed in by (episode_id mod 4) in {0,1,2}", "held_out_clone": "episode_id mod 4 == 3, plus DSM held out ENTIRELY as an out-of-team fidelity check", "rule": "no episode appears in both; clone fidelity is only quoted on held-out episodes"}
+ },
+ "control_base": {
+  "artifact": "pipe18 frozen payload, .research/pipe18/pipe18_main.py (nathanjacob/kaggriculture-pipe-18-six-layers capture), sha256 prefix a4a563c66ea8",
+  "role": "paired control and the schema/legality fallback, not the object of study and not a teacher",
+  "attribution": "any passing candidate is 'public game data + our learned policy + verified increment over an OSS base'"
+ },
+ "fallback_arm_declared_not_registered": "If the clone cannot produce a legal full season (the cards 24-27 failure mode), a base + learned-back-half-window arm is the obvious next shape. It is NOT part of this card; it needs its own card and the operator's portfolio choice.",
  "representation": {
-  "state_encoder": "per-tile features on the board grid (kind/crop/age/watered/yield_units, animal/fed/cared, LOCKED vs owned) + farmer & each hand: position one-hot-ish + inventory vector + carried item; concatenated as a tensor, not a flattened last-position scalar",
-  "memory": "GRU over the step sequence (episode-local)",
-  "action_head": "factorised: per-unit tile verb + market order list; legal-action mask built from observation only",
-  "information_boundary": "actor/agent at deployment reads ONLY the legal observation; critic may use full state during training; at export it is pure-Python forward + greedy argmax (reuse the exportable-executor delivery pipeline, do not rebuild export)",
-  "no_online_heavy": "no MCTS/search/large-model inference online; per-turn forward stays within the 1s/60s budget (measure on the export path)"
+  "state_encoder": "G0a module: rectangular 10x10x15 tile grid + per-unit rows + seeds/shed/prices/inventory/globals",
+  "memory": "GRU over the episode step sequence",
+  "action_head": "factorised over the verified action schema {farmer, hands, market slots}, legality from the G0a mask, market slots capped at maxMarketOrdersPerTurn=10",
+  "information_boundary": "the deployed actor reads ONLY the recorded legal observation; a critic may use full state during RL; export is pure-Python forward + greedy argmax through the existing exportable-executor pipeline",
+  "no_online_heavy": "no MCTS, search or model fitting online; per-turn forward measured on the export path against the 1 s / 60 s budget"
  },
- "splits": {
-  "train_pool": {"lo": 6600, "hi": 6699, "purpose": "BC + PPO collection episodes"},
-  "validation": {"lo": 6700, "hi": 6715, "purpose": "model selection / early stop", "unread_until_train_pass": false},
-  "holdout_eval_band": {"lo": 6716, "hi": 6731, "purpose": "final paired vs frozen examiners", "unread_until_g1_pass": true},
+ "evaluation_splits": {
+  "train_pool": {"lo": 6600, "hi": 6699, "purpose": "real-interaction collection episodes"},
+  "validation": {"lo": 6700, "hi": 6715, "purpose": "model selection / early stop / the G2 pairing", "unread_until_train_pass": false},
+  "holdout_eval_band": {"lo": 6716, "hi": 6731, "purpose": "final paired vs base and frozen examiners", "unread_until_g1_and_g2_pass": true},
   "sealed": "6480-6487 and 6732-6739 stay sealed this card",
-  "disjoint_note": "all train/val/holdout ranges are above every consumed band (max consumed 6487) and mutually disjoint"
+  "disjoint_note": "engine seed bands are used only for playing strength; the clone data split is by episode and is disjoint as defined above; all seed bands are above every consumed band (max consumed 6487)"
  },
- "examiners": "frozen: pipe18 (a4a563c66ea8), Ahmed V45 (2536d41e), shepherds-ledger (80b97ae30c0f), production entry (118f1ca60b4d) -- played as opponents, pinned by content hash",
+ "opponent_pool": "real-interaction partners are sampled loadable public agents from .research/oss_reproduce_20260921/payloads (135 hashed files) with the sampled hashes pinned in the run manifest; a second partner class is the re-simulated recorded opponent from a held-out third-party episode, which the provenance scan shows we can reproduce exactly",
+ "examiners": "paired control = the base. Frozen examiners for the no-loss check: Ahmed V45 (2536d41ed5a0), public-layer leader (80b97ae30c0f), production entry (118f1ca60b4d), each pinned by content hash.",
  "gates": {
-  "G0_harness_parity_and_encoder": "known-answer arm first: (a) encoder+mask self-test on a real env reset observation -- shapes correct, mask never allows an illegal verb, deterministic; (b) BC on the OLD flat repr reproduces the documented 0.7436 to prove the new harness is not silently worse; (c) zero-mutation export path byte-reproduces an existing executor episode. G0 runs no outcome claim.",
-  "G1_repr_beats_flat": "BC warm-start on the NEW spatial-memory repr must beat the flat repr on validation by both action-match AND terminal cash, else the representation is not richer -> stop (NEGATE_REPR).",
-  "G2_real_interaction_funding_bar": "PPO from the BC init, on real interaction against frozen examiners, must clear +2,000/cluster one-sided on the holdout_eval_band. Reward = real terminal cash/WDL, not BC accuracy or self-play self-improvement (RESEARCH:157)."
+  "G0a_encoder_and_mask": "DONE 2026-09-25T08:15Z PASS: 2,160 real steps, zero invariant failures, two real bugs caught. No outcome claim.",
+  "G0b_dataset_provenance": "DONE 2026-09-25T09:0xZ: store audit over 248 replays (47 both-third-party, agreement histograms, 0 fully identical) + known-answer reproduction of 6 episodes with both seats' recorded actions re-run on the recorded seed under engine 1.32.7 => terminal cash exact on 12/12 seats (delta 0.0). Verdict BOTH_SEATS_ENGINE_REPRODUCIBLE. No strength claim.",
+  "G1_clone_plays_a_season": "Behaviour cloning on the train episodes; accept requires, on HELD-OUT episodes only: (a) zero illegal actions and every episode reaching step 719 with status DONE, (b) action-match against the recorded actor above the flat-repr reference this repo already has (0.7436 on its own teacher) or a stated non-inferior reading, and (c) re-simulated terminal cash within 10% of the recorded terminal cash. Kill: no legal full season => report as a representation/task-closure failure, do not proceed to RL.",
+  "G2_clone_not_worse_than_base": "The frozen clone, played on the validation band against the frozen examiners, paired against the base: accept if it is not worse than the base by more than the +/-500 resolution floor. A clone of unreleased play that still loses to our own shippable base means the data does not transfer; stop and report.",
+  "G3_real_interaction_funding_bar": "Only after G1+G2: RL from the clone init, terminal-cash objective, on the train pool against the pinned opponent mix; accept = paired gain over the base >= +2,000 coins/cluster, one-sided 95%, >= 8 clusters, with the paired sd measured by this arm itself (stage-0 self-measure, never imported from another design). Then the delivery contract: exportable model through the existing pipeline, per-turn and total budget, package audit, malformed-observation fallback to the base action, zero illegal actions, and the EVAL-01 closed loop."
  },
- "budget": "RTX 4060 8GiB: cap encoder/student params to fit; collection serial or low worker count, lower workers under memory pressure and NEVER lower the 2 GiB guard to pass; episode ~5.3 s; hard caps collection episodes 12,000 and wall 4 h with a checkpointed rng-state resume (position-identical). Overruns disclosed in decision.json.",
- "stop_conditions": ["G0 harness parity fails -> instrument defect, fix before any RL claim", "G1 new repr not better than flat -> close as NEGATE_REPR", "closed-loop collapses / PPO no real-interaction gain by budget end -> negate this repr+sampling protocol, report"],
- "forbidden": ["counting BC accuracy, reward-curve rise, or self-play self-ranking as success", "inspecting the sealed bands or the holdout to tune thresholds", "treating an OSS whole-package as the student/teacher credit", "uploading without EVAL-01 closed loop + operator authorization"],
- "deliverables": ["encoder+mask module with self-test", "BC/PPO training harness on the new repr (reusing export pipeline)", "longitudinal slice artifact + decision.json naming gates", "RESEARCH entry; upload only if G2 passes and the operator names it"],
- "first_step": "G0(a): implement the observation->tensor encoder + legal-action mask and prove it on a real env reset obs (shapes, mask validity, determinism) before any training.",
- "decision": {"status": "OPEN"}
+ "budget": "RTX 4060 8GiB; clone training on ~50k pairs is minutes to an hour, RL is the expensive part; collection serial or low worker count, lower workers under memory pressure and NEVER lower the 2 GiB guard to pass; episode ~5.3 s; hard caps 12,000 collection episodes and 4 h wall per segment, segmented by units completed this round with a checkpointed rng-state resume proven position-identical. Overruns disclosed in decision.json.",
+ "stop_conditions": [
+  "G1 cannot produce a legal full season on held-out episodes -> NEGATE_CLONE_TASK_CLOSURE, and the fallback arm goes back to the operator rather than being executed here",
+  "G2 clone loses to the base beyond the resolution floor -> NEGATE_DATA_TRANSFER",
+  "G3 cannot reach the funding bar inside the registered budget -> report, do not widen the data, move a threshold, or read the sealed bands"
+ ],
+ "forbidden": [
+  "cloning a package whose code we already hold and could upload instead (that was amendment 1's defect)",
+  "counting clone action-match, reward-curve rise, or self-play self-ranking as success -- G1's (b) is a precondition, the claim is always terminal cash",
+  "comparing recorded terminal cash across different opponent pools as if it were a paired result",
+  "inspecting the sealed bands or the holdout to tune thresholds",
+  "claiming an OSS base's behaviour as our contribution",
+  "uploading without the EVAL-01 closed loop and operator authorization"
+ ],
+ "deliverables": [
+  "replay-action recoverability + provenance audit tools and their two JSON artifacts (done)",
+  "clone trainer on the episode-level split with the held-out fidelity report",
+  "hybrid/export wrapper that keeps the base as legality fallback and proves zero-mutation equivalence before any claim",
+  "RL harness with pinned opponent hashes",
+  "decision.json naming the gates and the measured paired sd; RESEARCH entry; upload only on operator instruction"
+ ],
+ "first_step": "G1: build the (observation, action) pair reader over the 47 pinned third-party episodes, split by episode with DSM fully held out, then train the clone and report held-out legality, action-match and re-simulated cash ratio.",
+ "decision": {"status": "OPEN", "note": "Amended twice before any outcome-bearing run; G0a and the G0b store audit stand as instrument results."}
 }
