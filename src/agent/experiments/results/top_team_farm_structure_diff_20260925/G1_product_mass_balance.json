@@ -1,0 +1,1178 @@
+{
+ "captured_at": "2026-09-25T10:51:58+00:00",
+ "kind": "g1_product_mass_balance",
+ "source": "python tools/top_team_product_mass_balance.py",
+ "card_id": "CARD-TOP-TEAM-FARM-STRUCTURE-DIFF-20260925",
+ "provenance": {
+  "episodes_read": 47,
+  "our_entry": "D:\\project\\Kaggriculture.top-team-farm-structure\\main.py",
+  "our_seeds": [
+   6848,
+   6855
+  ],
+  "examiners": [
+   "2536d41ed5a0",
+   "80b97ae30c0f"
+  ]
+ },
+ "definitions": {
+  "peak_on_hand": "largest simultaneous on-hand count seen in a season",
+  "harvest_events": "count of HARVEST verbs issued while standing on a plant or a producing animal",
+  "sold_units_issued": "quantity written into SELL orders (issued, not necessarily filled)",
+  "leftover_in_shed_or_hands_at_end": "on-hand count at the last observable step; unsold items score nothing"
+ },
+ "caveats": [
+  "harvest events are counted per command, not per unit yielded, so they measure how often a unit harvests, not how many units came off",
+  "sold units are issued quantities; the engine silently drops orders that cannot fill, and that verdict is only tagged in online replays (their side), not in our local runs",
+  "the shed holds 100 items and overflow is discarded, so harvested-minus-sold may be lost stock rather than held stock"
+ ],
+ "theirs": {
+  "seasons": 94,
+  "harvest_events_per_season": {
+   "WHEAT": 160.4,
+   "CARROT": 53.6,
+   "TOMATO": 33.8,
+   "STRAWBERRY": 116.3,
+   "MELON": 12.2,
+   "EGG": 59.4,
+   "MILK": 59.8,
+   "WOOL": 32.1,
+   "FERTILIZER": 0.0
+  },
+  "sold_units_issued_per_season": {
+   "WHEAT": 2178.6,
+   "CARROT": 1442.5,
+   "TOMATO": 1302.7,
+   "STRAWBERRY": 1434.4,
+   "MELON": 2401.3,
+   "EGG": 1434.1,
+   "MILK": 1453.9,
+   "WOOL": 1341.4,
+   "FERTILIZER": 1738.9
+  },
+  "leftover_in_shed_or_hands_at_end": {
+   "WHEAT": 10.2,
+   "CARROT": 5.5,
+   "TOMATO": 2.5,
+   "STRAWBERRY": 1.5,
+   "MELON": 0.4,
+   "EGG": 3.8,
+   "MILK": 1.4,
+   "WOOL": 1.2,
+   "FERTILIZER": 1.8
+  },
+  "peak_on_hand_mean_per_season": {
+   "WHEAT": 74.1,
+   "FERTILIZER": 23.8,
+   "WOOL": 20.3,
+   "MILK": 22.3,
+   "MELON": 30.6,
+   "EGG": 21.6,
+   "STRAWBERRY": 36.0,
+   "TOMATO": 21.7,
+   "CARROT": 36.8
+  },
+  "peak_on_hand_max_seen": {
+   "WHEAT": 136.0,
+   "FERTILIZER": 51.0,
+   "WOOL": 66.0,
+   "MILK": 65.0,
+   "MELON": 60.0,
+   "EGG": 47.0,
+   "STRAWBERRY": 74.0,
+   "TOMATO": 87.0,
+   "CARROT": 94.0
+  },
+  "median_first_sale_day": {
+   "WHEAT": 0,
+   "CARROT": 18,
+   "TOMATO": 20,
+   "STRAWBERRY": 13,
+   "MELON": 10,
+   "EGG": 11,
+   "MILK": 8,
+   "WOOL": 6,
+   "FERTILIZER": 1
+  },
+  "mean_terminal_money": 105310.0
+ },
+ "ours": {
+  "seasons": 16,
+  "harvest_events_per_season": {
+   "WHEAT": 162.2,
+   "CARROT": 30.8,
+   "TOMATO": 0.0,
+   "STRAWBERRY": 130.0,
+   "MELON": 12.0,
+   "EGG": 23.6,
+   "MILK": 72.0,
+   "WOOL": 43.6,
+   "FERTILIZER": 0.0
+  },
+  "sold_units_issued_per_season": {
+   "WHEAT": 17717.9,
+   "CARROT": 17110.5,
+   "TOMATO": 6062.5,
+   "STRAWBERRY": 6691.1,
+   "MELON": 6134.5,
+   "EGG": 8135.4,
+   "MILK": 8321.3,
+   "WOOL": 6540.1,
+   "FERTILIZER": 10854.1
+  },
+  "leftover_in_shed_or_hands_at_end": {
+   "WHEAT": 2.0,
+   "CARROT": 3.0,
+   "TOMATO": 0.0,
+   "STRAWBERRY": 0.0,
+   "MELON": 0.0,
+   "EGG": 0.0,
+   "MILK": 0.0,
+   "WOOL": 4.5,
+   "FERTILIZER": 0.0
+  },
+  "peak_on_hand_mean_per_season": {
+   "WHEAT": 69.6,
+   "FERTILIZER": 23.4,
+   "WOOL": 21.5,
+   "MILK": 26.1,
+   "MELON": 54.0,
+   "EGG": 14.0,
+   "STRAWBERRY": 45.8,
+   "CARROT": 34.2
+  },
+  "peak_on_hand_max_seen": {
+   "WHEAT": 72.0,
+   "FERTILIZER": 30.0,
+   "WOOL": 35.0,
+   "MILK": 27.0,
+   "MELON": 54.0,
+   "EGG": 14.0,
+   "STRAWBERRY": 47.0,
+   "CARROT": 37.0
+  },
+  "median_first_sale_day": {
+   "WHEAT": 0,
+   "CARROT": 27,
+   "TOMATO": 29,
+   "STRAWBERRY": 15,
+   "MELON": 10,
+   "EGG": 15,
+   "MILK": 8,
+   "WOOL": 6,
+   "FERTILIZER": 1
+  },
+  "mean_terminal_money": 96970.8
+ },
+ "their_harvest_minus_sold_units": {
+  "WHEAT": -2018.2,
+  "CARROT": -1388.9,
+  "TOMATO": -1268.9,
+  "STRAWBERRY": -1318.1,
+  "MELON": -2389.1,
+  "EGG": -1374.7,
+  "MILK": -1394.1,
+  "WOOL": -1309.3,
+  "FERTILIZER": -1738.9
+ },
+ "theirs_by_team": {
+  "Arda Ceylan": {
+   "seasons": 1,
+   "harvest_events_per_season": {
+    "WHEAT": 164.0,
+    "CARROT": 42.0,
+    "TOMATO": 76.0,
+    "STRAWBERRY": 82.0,
+    "MELON": 8.0,
+    "EGG": 42.0,
+    "MILK": 46.0,
+    "WOOL": 80.0,
+    "FERTILIZER": 0.0
+   },
+   "sold_units_issued_per_season": {
+    "WHEAT": 481.0,
+    "CARROT": 138.0,
+    "TOMATO": 2141.0,
+    "STRAWBERRY": 150.0,
+    "MELON": 48.0,
+    "EGG": 91.0,
+    "MILK": 1151.0,
+    "WOOL": 347.0,
+    "FERTILIZER": 264.0
+   },
+   "leftover_in_shed_or_hands_at_end": {
+    "WHEAT": 10.0,
+    "CARROT": 3.0,
+    "TOMATO": 0.0,
+    "STRAWBERRY": 0.0,
+    "MELON": 0.0,
+    "EGG": 0.0,
+    "MILK": 0.0,
+    "WOOL": 0.0,
+    "FERTILIZER": 2.0
+   },
+   "peak_on_hand_mean_per_season": {
+    "WHEAT": 74.0,
+    "FERTILIZER": 28.0,
+    "WOOL": 30.0,
+    "MILK": 15.0,
+    "MELON": 24.0,
+    "STRAWBERRY": 35.0,
+    "EGG": 14.0,
+    "CARROT": 38.0,
+    "TOMATO": 23.0
+   },
+   "peak_on_hand_max_seen": {
+    "WHEAT": 74.0,
+    "FERTILIZER": 28.0,
+    "WOOL": 30.0,
+    "MILK": 15.0,
+    "MELON": 24.0,
+    "STRAWBERRY": 35.0,
+    "EGG": 14.0,
+    "CARROT": 38.0,
+    "TOMATO": 23.0
+   },
+   "median_first_sale_day": {
+    "WHEAT": 0,
+    "CARROT": 18,
+    "TOMATO": 18,
+    "STRAWBERRY": 13,
+    "MELON": 10,
+    "EGG": 15,
+    "MILK": 8,
+    "WOOL": 6,
+    "FERTILIZER": 1
+   },
+   "mean_terminal_money": 122025.0
+  },
+  "Artem The Farmer 🍅": {
+   "seasons": 2,
+   "harvest_events_per_season": {
+    "WHEAT": 167.5,
+    "CARROT": 59.0,
+    "TOMATO": 7.5,
+    "STRAWBERRY": 108.5,
+    "MELON": 13.0,
+    "EGG": 0.0,
+    "MILK": 57.5,
+    "WOOL": 45.0,
+    "FERTILIZER": 0.0
+   },
+   "sold_units_issued_per_season": {
+    "WHEAT": 653.0,
+    "CARROT": 179.0,
+    "TOMATO": 12.5,
+    "STRAWBERRY": 207.0,
+    "MELON": 78.0,
+    "EGG": 0.0,
+    "MILK": 178.0,
+    "WOOL": 184.5,
+    "FERTILIZER": 238.0
+   },
+   "leftover_in_shed_or_hands_at_end": {
+    "WHEAT": 0.0,
+    "CARROT": 0.0,
+    "TOMATO": 0.0,
+    "STRAWBERRY": 0.0,
+    "MELON": 0.0,
+    "EGG": 0.0,
+    "MILK": 0.0,
+    "WOOL": 0.0,
+    "FERTILIZER": 0.0
+   },
+   "peak_on_hand_mean_per_season": {
+    "WHEAT": 70.0,
+    "FERTILIZER": 30.0,
+    "WOOL": 16.5,
+    "MILK": 13.5,
+    "MELON": 60.0,
+    "CARROT": 42.0,
+    "STRAWBERRY": 41.0,
+    "TOMATO": 9.0
+   },
+   "peak_on_hand_max_seen": {
+    "WHEAT": 76.0,
+    "FERTILIZER": 35.0,
+    "WOOL": 17.0,
+    "MILK": 15.0,
+    "MELON": 60.0,
+    "CARROT": 52.0,
+    "STRAWBERRY": 49.0,
+    "TOMATO": 9.0
+   },
+   "median_first_sale_day": {
+    "WHEAT": 0,
+    "CARROT": 13,
+    "TOMATO": 26,
+    "STRAWBERRY": 16,
+    "MELON": 10,
+    "EGG": null,
+    "MILK": 8,
+    "WOOL": 6,
+    "FERTILIZER": 1
+   },
+   "mean_terminal_money": 83099.0
+  },
+  "Azat Akhtyamov": {
+   "seasons": 1,
+   "harvest_events_per_season": {
+    "WHEAT": 136.0,
+    "CARROT": 146.0,
+    "TOMATO": 33.0,
+    "STRAWBERRY": 121.0,
+    "MELON": 12.0,
+    "EGG": 46.0,
+    "MILK": 41.0,
+    "WOOL": 13.0,
+    "FERTILIZER": 0.0
+   },
+   "sold_units_issued_per_season": {
+    "WHEAT": 1404.0,
+    "CARROT": 2481.0,
+    "TOMATO": 2830.0,
+    "STRAWBERRY": 2123.0,
+    "MELON": 2246.0,
+    "EGG": 2287.0,
+    "MILK": 1867.0,
+    "WOOL": 1856.0,
+    "FERTILIZER": 1160.0
+   },
+   "leftover_in_shed_or_hands_at_end": {
+    "WHEAT": 29.0,
+    "CARROT": 0.0,
+    "TOMATO": 3.0,
+    "STRAWBERRY": 6.0,
+    "MELON": 0.0,
+    "EGG": 0.0,
+    "MILK": 1.0,
+    "WOOL": 0.0,
+    "FERTILIZER": 1.0
+   },
+   "peak_on_hand_mean_per_season": {
+    "WHEAT": 68.0,
+    "FERTILIZER": 13.0,
+    "WOOL": 16.0,
+    "MILK": 12.0,
+    "MELON": 30.0,
+    "EGG": 17.0,
+    "STRAWBERRY": 43.0,
+    "CARROT": 51.0,
+    "TOMATO": 18.0
+   },
+   "peak_on_hand_max_seen": {
+    "WHEAT": 68.0,
+    "FERTILIZER": 13.0,
+    "WOOL": 16.0,
+    "MILK": 12.0,
+    "MELON": 30.0,
+    "EGG": 17.0,
+    "STRAWBERRY": 43.0,
+    "CARROT": 51.0,
+    "TOMATO": 18.0
+   },
+   "median_first_sale_day": {
+    "WHEAT": 0,
+    "CARROT": 0,
+    "TOMATO": 0,
+    "STRAWBERRY": 0,
+    "MELON": 0,
+    "EGG": 0,
+    "MILK": 0,
+    "WOOL": 0,
+    "FERTILIZER": 1
+   },
+   "mean_terminal_money": 81310.0
+  },
+  "Boey": {
+   "seasons": 6,
+   "harvest_events_per_season": {
+    "WHEAT": 176.8,
+    "CARROT": 57.3,
+    "TOMATO": 0.0,
+    "STRAWBERRY": 84.3,
+    "MELON": 12.0,
+    "EGG": 72.5,
+    "MILK": 85.2,
+    "WOOL": 39.2,
+    "FERTILIZER": 0.0
+   },
+   "sold_units_issued_per_season": {
+    "WHEAT": 7724.7,
+    "CARROT": 1243.2,
+    "TOMATO": 0.0,
+    "STRAWBERRY": 260.5,
+    "MELON": 350.0,
+    "EGG": 1296.5,
+    "MILK": 962.7,
+    "WOOL": 214.7,
+    "FERTILIZER": 4839.5
+   },
+   "leftover_in_shed_or_hands_at_end": {
+    "WHEAT": 4.8,
+    "CARROT": 1.3,
+    "TOMATO": 0.0,
+    "STRAWBERRY": 0.0,
+    "MELON": 0.0,
+    "EGG": 1.3,
+    "MILK": 0.0,
+    "WOOL": 1.7,
+    "FERTILIZER": 2.3
+   },
+   "peak_on_hand_mean_per_season": {
+    "WHEAT": 83.5,
+    "FERTILIZER": 24.3,
+    "WOOL": 19.3,
+    "EGG": 14.0,
+    "MILK": 12.7,
+    "CARROT": 32.2,
+    "MELON": 23.0,
+    "STRAWBERRY": 31.0
+   },
+   "peak_on_hand_max_seen": {
+    "WHEAT": 106.0,
+    "FERTILIZER": 28.0,
+    "WOOL": 27.0,
+    "EGG": 25.0,
+    "MILK": 16.0,
+    "CARROT": 45.0,
+    "MELON": 24.0,
+    "STRAWBERRY": 46.0
+   },
+   "median_first_sale_day": {
+    "WHEAT": 0,
+    "CARROT": 24,
+    "TOMATO": null,
+    "STRAWBERRY": 14,
+    "MELON": 10,
+    "EGG": 6,
+    "MILK": 8,
+    "WOOL": 6,
+    "FERTILIZER": 0
+   },
+   "mean_terminal_money": 108076.3
+  },
+  "DECEM": {
+   "seasons": 6,
+   "harvest_events_per_season": {
+    "WHEAT": 161.5,
+    "CARROT": 83.7,
+    "TOMATO": 50.3,
+    "STRAWBERRY": 129.3,
+    "MELON": 10.7,
+    "EGG": 77.5,
+    "MILK": 51.8,
+    "WOOL": 19.5,
+    "FERTILIZER": 0.0
+   },
+   "sold_units_issued_per_season": {
+    "WHEAT": 491.3,
+    "CARROT": 256.8,
+    "TOMATO": 103.7,
+    "STRAWBERRY": 247.5,
+    "MELON": 64.0,
+    "EGG": 187.0,
+    "MILK": 179.2,
+    "WOOL": 85.2,
+    "FERTILIZER": 195.7
+   },
+   "leftover_in_shed_or_hands_at_end": {
+    "WHEAT": 2.2,
+    "CARROT": 2.2,
+    "TOMATO": 0.8,
+    "STRAWBERRY": 0.3,
+    "MELON": 0.0,
+    "EGG": 6.3,
+    "MILK": 1.0,
+    "WOOL": 0.0,
+    "FERTILIZER": 0.2
+   },
+   "peak_on_hand_mean_per_season": {
+    "WHEAT": 62.3,
+    "FERTILIZER": 19.2,
+    "WOOL": 13.8,
+    "MILK": 17.5,
+    "MELON": 29.0,
+    "EGG": 22.8,
+    "STRAWBERRY": 30.8,
+    "TOMATO": 19.2,
+    "CARROT": 45.5
+   },
+   "peak_on_hand_max_seen": {
+    "WHEAT": 77.0,
+    "FERTILIZER": 22.0,
+    "WOOL": 18.0,
+    "MILK": 21.0,
+    "MELON": 30.0,
+    "EGG": 32.0,
+    "STRAWBERRY": 41.0,
+    "TOMATO": 25.0,
+    "CARROT": 63.0
+   },
+   "median_first_sale_day": {
+    "WHEAT": 0,
+    "CARROT": 18,
+    "TOMATO": 20,
+    "STRAWBERRY": 13,
+    "MELON": 10,
+    "EGG": 11,
+    "MILK": 8,
+    "WOOL": 6,
+    "FERTILIZER": 1
+   },
+   "mean_terminal_money": 96373.3
+  },
+  "DSM": {
+   "seasons": 16,
+   "harvest_events_per_season": {
+    "WHEAT": 158.9,
+    "CARROT": 51.4,
+    "TOMATO": 43.9,
+    "STRAWBERRY": 138.9,
+    "MELON": 10.6,
+    "EGG": 79.6,
+    "MILK": 60.6,
+    "WOOL": 27.3,
+    "FERTILIZER": 0.0
+   },
+   "sold_units_issued_per_season": {
+    "WHEAT": 522.4,
+    "CARROT": 187.8,
+    "TOMATO": 96.1,
+    "STRAWBERRY": 270.1,
+    "MELON": 63.4,
+    "EGG": 214.6,
+    "MILK": 208.9,
+    "WOOL": 124.3,
+    "FERTILIZER": 261.6
+   },
+   "leftover_in_shed_or_hands_at_end": {
+    "WHEAT": 6.1,
+    "CARROT": 8.4,
+    "TOMATO": 3.5,
+    "STRAWBERRY": 2.8,
+    "MELON": 0.0,
+    "EGG": 11.2,
+    "MILK": 0.8,
+    "WOOL": 0.9,
+    "FERTILIZER": 0.7
+   },
+   "peak_on_hand_mean_per_season": {
+    "WHEAT": 67.4,
+    "FERTILIZER": 22.6,
+    "WOOL": 16.5,
+    "MILK": 20.9,
+    "MELON": 29.2,
+    "EGG": 25.7,
+    "STRAWBERRY": 32.7,
+    "TOMATO": 20.1,
+    "CARROT": 38.2
+   },
+   "peak_on_hand_max_seen": {
+    "WHEAT": 81.0,
+    "FERTILIZER": 28.0,
+    "WOOL": 28.0,
+    "MILK": 36.0,
+    "MELON": 30.0,
+    "EGG": 41.0,
+    "STRAWBERRY": 63.0,
+    "TOMATO": 33.0,
+    "CARROT": 59.0
+   },
+   "median_first_sale_day": {
+    "WHEAT": 0,
+    "CARROT": 22,
+    "TOMATO": 20,
+    "STRAWBERRY": 13,
+    "MELON": 10,
+    "EGG": 12,
+    "MILK": 8,
+    "WOOL": 6,
+    "FERTILIZER": 1
+   },
+   "mean_terminal_money": 109661.1
+  },
+  "DeeperNet": {
+   "seasons": 1,
+   "harvest_events_per_season": {
+    "WHEAT": 136.0,
+    "CARROT": 19.0,
+    "TOMATO": 42.0,
+    "STRAWBERRY": 172.0,
+    "MELON": 13.0,
+    "EGG": 36.0,
+    "MILK": 44.0,
+    "WOOL": 25.0,
+    "FERTILIZER": 0.0
+   },
+   "sold_units_issued_per_season": {
+    "WHEAT": 339.0,
+    "CARROT": 51.0,
+    "TOMATO": 73.0,
+    "STRAWBERRY": 322.0,
+    "MELON": 78.0,
+    "EGG": 91.0,
+    "MILK": 138.0,
+    "WOOL": 99.0,
+    "FERTILIZER": 130.0
+   },
+   "leftover_in_shed_or_hands_at_end": {
+    "WHEAT": 0.0,
+    "CARROT": 0.0,
+    "TOMATO": 0.0,
+    "STRAWBERRY": 0.0,
+    "MELON": 0.0,
+    "EGG": 0.0,
+    "MILK": 0.0,
+    "WOOL": 0.0,
+    "FERTILIZER": 0.0
+   },
+   "peak_on_hand_mean_per_season": {
+    "WHEAT": 77.0,
+    "FERTILIZER": 32.0,
+    "WOOL": 12.0,
+    "MILK": 19.0,
+    "MELON": 60.0,
+    "EGG": 10.0,
+    "STRAWBERRY": 36.0,
+    "TOMATO": 14.0,
+    "CARROT": 28.0
+   },
+   "peak_on_hand_max_seen": {
+    "WHEAT": 77.0,
+    "FERTILIZER": 32.0,
+    "WOOL": 12.0,
+    "MILK": 19.0,
+    "MELON": 60.0,
+    "EGG": 10.0,
+    "STRAWBERRY": 36.0,
+    "TOMATO": 14.0,
+    "CARROT": 28.0
+   },
+   "median_first_sale_day": {
+    "WHEAT": 0,
+    "CARROT": 28,
+    "TOMATO": 23,
+    "STRAWBERRY": 15,
+    "MELON": 10,
+    "EGG": 15,
+    "MILK": 8,
+    "WOOL": 6,
+    "FERTILIZER": 1
+   },
+   "mean_terminal_money": 132231.0
+  },
+  "IsaiahP": {
+   "seasons": 1,
+   "harvest_events_per_season": {
+    "WHEAT": 100.0,
+    "CARROT": 46.0,
+    "TOMATO": 39.0,
+    "STRAWBERRY": 120.0,
+    "MELON": 16.0,
+    "EGG": 52.0,
+    "MILK": 49.0,
+    "WOOL": 60.0,
+    "FERTILIZER": 0.0
+   },
+   "sold_units_issued_per_season": {
+    "WHEAT": 318.0,
+    "CARROT": 173.0,
+    "TOMATO": 78.0,
+    "STRAWBERRY": 239.0,
+    "MELON": 96.0,
+    "EGG": 102.0,
+    "MILK": 160.0,
+    "WOOL": 236.0,
+    "FERTILIZER": 262.0
+   },
+   "leftover_in_shed_or_hands_at_end": {
+    "WHEAT": 58.0,
+    "CARROT": 8.0,
+    "TOMATO": 2.0,
+    "STRAWBERRY": 0.0,
+    "MELON": 6.0,
+    "EGG": 0.0,
+    "MILK": 3.0,
+    "WOOL": 8.0,
+    "FERTILIZER": 6.0
+   },
+   "peak_on_hand_mean_per_season": {
+    "WHEAT": 105.0,
+    "FERTILIZER": 28.0,
+    "CARROT": 40.0,
+    "EGG": 17.0,
+    "WOOL": 24.0,
+    "MILK": 18.0,
+    "STRAWBERRY": 52.0,
+    "MELON": 24.0,
+    "TOMATO": 18.0
+   },
+   "peak_on_hand_max_seen": {
+    "WHEAT": 105.0,
+    "FERTILIZER": 28.0,
+    "CARROT": 40.0,
+    "EGG": 17.0,
+    "WOOL": 24.0,
+    "MILK": 18.0,
+    "STRAWBERRY": 52.0,
+    "MELON": 24.0,
+    "TOMATO": 18.0
+   },
+   "median_first_sale_day": {
+    "WHEAT": 5,
+    "CARROT": 5,
+    "TOMATO": 19,
+    "STRAWBERRY": 16,
+    "MELON": 16,
+    "EGG": 5,
+    "MILK": 8,
+    "WOOL": 7,
+    "FERTILIZER": 1
+   },
+   "mean_terminal_money": 122498.0
+  },
+  "Kaggledew Valley 🏆": {
+   "seasons": 1,
+   "harvest_events_per_season": {
+    "WHEAT": 123.0,
+    "CARROT": 5.0,
+    "TOMATO": 2.0,
+    "STRAWBERRY": 133.0,
+    "MELON": 17.0,
+    "EGG": 36.0,
+    "MILK": 51.0,
+    "WOOL": 71.0,
+    "FERTILIZER": 0.0
+   },
+   "sold_units_issued_per_season": {
+    "WHEAT": 456.0,
+    "CARROT": 15.0,
+    "TOMATO": 8.0,
+    "STRAWBERRY": 272.0,
+    "MELON": 102.0,
+    "EGG": 103.0,
+    "MILK": 156.0,
+    "WOOL": 291.0,
+    "FERTILIZER": 303.0
+   },
+   "leftover_in_shed_or_hands_at_end": {
+    "WHEAT": 41.0,
+    "CARROT": 3.0,
+    "TOMATO": 0.0,
+    "STRAWBERRY": 0.0,
+    "MELON": 0.0,
+    "EGG": 4.0,
+    "MILK": 3.0,
+    "WOOL": 4.0,
+    "FERTILIZER": 4.0
+   },
+   "peak_on_hand_mean_per_season": {
+    "WHEAT": 131.0,
+    "FERTILIZER": 21.0,
+    "CARROT": 6.0,
+    "WOOL": 47.0,
+    "MILK": 21.0,
+    "MELON": 36.0,
+    "EGG": 12.0,
+    "STRAWBERRY": 40.0,
+    "TOMATO": 4.0
+   },
+   "peak_on_hand_max_seen": {
+    "WHEAT": 131.0,
+    "FERTILIZER": 21.0,
+    "CARROT": 6.0,
+    "WOOL": 47.0,
+    "MILK": 21.0,
+    "MELON": 36.0,
+    "EGG": 12.0,
+    "STRAWBERRY": 40.0,
+    "TOMATO": 4.0
+   },
+   "median_first_sale_day": {
+    "WHEAT": 3,
+    "CARROT": 3,
+    "TOMATO": 17,
+    "STRAWBERRY": 15,
+    "MELON": 10,
+    "EGG": 13,
+    "MILK": 8,
+    "WOOL": 6,
+    "FERTILIZER": 1
+   },
+   "mean_terminal_money": 106982.0
+  },
+  "M & M & P & Q": {
+   "seasons": 6,
+   "harvest_events_per_season": {
+    "WHEAT": 162.8,
+    "CARROT": 62.5,
+    "TOMATO": 14.7,
+    "STRAWBERRY": 119.8,
+    "MELON": 11.7,
+    "EGG": 15.0,
+    "MILK": 70.8,
+    "WOOL": 44.3,
+    "FERTILIZER": 0.0
+   },
+   "sold_units_issued_per_season": {
+    "WHEAT": 506.8,
+    "CARROT": 184.3,
+    "TOMATO": 52.0,
+    "STRAWBERRY": 251.2,
+    "MELON": 70.0,
+    "EGG": 49.2,
+    "MILK": 217.2,
+    "WOOL": 187.0,
+    "FERTILIZER": 214.2
+   },
+   "leftover_in_shed_or_hands_at_end": {
+    "WHEAT": 18.5,
+    "CARROT": 7.0,
+    "TOMATO": 2.7,
+    "STRAWBERRY": 3.8,
+    "MELON": 0.0,
+    "EGG": 0.5,
+    "MILK": 0.7,
+    "WOOL": 3.8,
+    "FERTILIZER": 0.2
+   },
+   "peak_on_hand_mean_per_season": {
+    "WHEAT": 91.2,
+    "FERTILIZER": 24.2,
+    "WOOL": 35.2,
+    "MILK": 21.7,
+    "MELON": 37.5,
+    "STRAWBERRY": 47.0,
+    "CARROT": 39.7,
+    "EGG": 20.5,
+    "TOMATO": 33.0
+   },
+   "peak_on_hand_max_seen": {
+    "WHEAT": 125.0,
+    "FERTILIZER": 32.0,
+    "WOOL": 66.0,
+    "MILK": 24.0,
+    "MELON": 45.0,
+    "STRAWBERRY": 57.0,
+    "CARROT": 48.0,
+    "EGG": 21.0,
+    "TOMATO": 43.0
+   },
+   "median_first_sale_day": {
+    "WHEAT": 0,
+    "CARROT": 20,
+    "TOMATO": 22,
+    "STRAWBERRY": 14,
+    "MELON": 10,
+    "EGG": 13,
+    "MILK": 8,
+    "WOOL": 6,
+    "FERTILIZER": 1
+   },
+   "mean_terminal_money": 115497.8
+  },
+  "Majkel1337": {
+   "seasons": 9,
+   "harvest_events_per_season": {
+    "WHEAT": 177.7,
+    "CARROT": 35.6,
+    "TOMATO": 21.1,
+    "STRAWBERRY": 113.2,
+    "MELON": 12.9,
+    "EGG": 60.8,
+    "MILK": 59.3,
+    "WOOL": 30.0,
+    "FERTILIZER": 0.0
+   },
+   "sold_units_issued_per_season": {
+    "WHEAT": 460.7,
+    "CARROT": 107.3,
+    "TOMATO": 50.8,
+    "STRAWBERRY": 217.0,
+    "MELON": 71.3,
+    "EGG": 201.7,
+    "MILK": 195.8,
+    "WOOL": 126.1,
+    "FERTILIZER": 219.1
+   },
+   "leftover_in_shed_or_hands_at_end": {
+    "WHEAT": 6.0,
+    "CARROT": 3.6,
+    "TOMATO": 2.4,
+    "STRAWBERRY": 2.8,
+    "MELON": 0.0,
+    "EGG": 0.0,
+    "MILK": 0.0,
+    "WOOL": 0.1,
+    "FERTILIZER": 1.1
+   },
+   "peak_on_hand_mean_per_season": {
+    "WHEAT": 71.1,
+    "FERTILIZER": 19.1,
+    "WOOL": 27.4,
+    "MILK": 25.9,
+    "EGG": 21.0,
+    "MELON": 28.7,
+    "STRAWBERRY": 58.7,
+    "TOMATO": 16.7,
+    "CARROT": 30.0
+   },
+   "peak_on_hand_max_seen": {
+    "WHEAT": 87.0,
+    "FERTILIZER": 25.0,
+    "WOOL": 41.0,
+    "MILK": 42.0,
+    "EGG": 30.0,
+    "MELON": 42.0,
+    "STRAWBERRY": 74.0,
+    "TOMATO": 27.0,
+    "CARROT": 40.0
+   },
+   "median_first_sale_day": {
+    "WHEAT": 3,
+    "CARROT": 27,
+    "TOMATO": 25,
+    "STRAWBERRY": 15,
+    "MELON": 10,
+    "EGG": 10,
+    "MILK": 8,
+    "WOOL": 6,
+    "FERTILIZER": 1
+   },
+   "mean_terminal_money": 105752.6
+  },
+  "Otter Vibe": {
+   "seasons": 2,
+   "harvest_events_per_season": {
+    "WHEAT": 110.5,
+    "CARROT": 44.5,
+    "TOMATO": 32.0,
+    "STRAWBERRY": 121.0,
+    "MELON": 15.0,
+    "EGG": 91.0,
+    "MILK": 80.0,
+    "WOOL": 31.0,
+    "FERTILIZER": 0.0
+   },
+   "sold_units_issued_per_season": {
+    "WHEAT": 334.5,
+    "CARROT": 148.0,
+    "TOMATO": 61.0,
+    "STRAWBERRY": 242.0,
+    "MELON": 90.0,
+    "EGG": 190.0,
+    "MILK": 220.5,
+    "WOOL": 118.5,
+    "FERTILIZER": 261.5
+   },
+   "leftover_in_shed_or_hands_at_end": {
+    "WHEAT": 34.5,
+    "CARROT": 22.0,
+    "TOMATO": 0.0,
+    "STRAWBERRY": 4.0,
+    "MELON": 0.0,
+    "EGG": 2.0,
+    "MILK": 2.0,
+    "WOOL": 2.0,
+    "FERTILIZER": 0.0
+   },
+   "peak_on_hand_mean_per_season": {
+    "WHEAT": 77.5,
+    "FERTILIZER": 28.5,
+    "CARROT": 62.0,
+    "WOOL": 14.5,
+    "EGG": 11.0,
+    "MILK": 34.0,
+    "MELON": 42.0,
+    "STRAWBERRY": 28.0,
+    "TOMATO": 9.5
+   },
+   "peak_on_hand_max_seen": {
+    "WHEAT": 109.0,
+    "FERTILIZER": 29.0,
+    "CARROT": 74.0,
+    "WOOL": 17.0,
+    "EGG": 18.0,
+    "MILK": 44.0,
+    "MELON": 42.0,
+    "STRAWBERRY": 30.0,
+    "TOMATO": 16.0
+   },
+   "median_first_sale_day": {
+    "WHEAT": 4,
+    "CARROT": 5,
+    "TOMATO": 19,
+    "STRAWBERRY": 13,
+    "MELON": 10,
+    "EGG": 6,
+    "MILK": 8,
+    "WOOL": 6,
+    "FERTILIZER": 1
+   },
+   "mean_terminal_money": 108242.5
+  }
+ },
+ "our_runs": [
+  {
+   "seed": 6848,
+   "examiner": "2536d41ed5a0",
+   "reward": 97874.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6848,
+   "examiner": "80b97ae30c0f",
+   "reward": 141544.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6849,
+   "examiner": "2536d41ed5a0",
+   "reward": 69519.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6849,
+   "examiner": "80b97ae30c0f",
+   "reward": 62306.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6850,
+   "examiner": "2536d41ed5a0",
+   "reward": 90264.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6850,
+   "examiner": "80b97ae30c0f",
+   "reward": 89818.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6851,
+   "examiner": "2536d41ed5a0",
+   "reward": 123779.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6851,
+   "examiner": "80b97ae30c0f",
+   "reward": 103500.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6852,
+   "examiner": "2536d41ed5a0",
+   "reward": 70076.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6852,
+   "examiner": "80b97ae30c0f",
+   "reward": 81399.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6853,
+   "examiner": "2536d41ed5a0",
+   "reward": 87679.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6853,
+   "examiner": "80b97ae30c0f",
+   "reward": 77700.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6854,
+   "examiner": "2536d41ed5a0",
+   "reward": 138121.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6854,
+   "examiner": "80b97ae30c0f",
+   "reward": 122708.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6855,
+   "examiner": "2536d41ed5a0",
+   "reward": 99484.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  },
+  {
+   "seed": 6855,
+   "examiner": "80b97ae30c0f",
+   "reward": 104453.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ]
+  }
+ ],
+ "reading": {
+  "parity_or_ahead_of_them": {
+   "WHEAT": "harvest 160.4 vs 162.2, peak stock 74.1 vs 69.6",
+   "STRAWBERRY": "116.3 vs 130.0 -- we harvest more",
+   "MELON": "12.2 vs 12.0 harvests, and we hold MORE melon stock (30.6 vs 54.0 in our favour)",
+   "MILK": "59.8 vs 72.0 we harvest more",
+   "WOOL": "32.1 vs 43.6 we harvest more"
+  },
+  "real_deficits": {
+   "TOMATO": "33.8 harvests and 21.7 peak stock for them against 0.0 and 0.0 for us in 16 seasons -- total absence",
+   "EGG": "59.4 vs 23.6 harvests (40%), stock 21.6 vs 14.0",
+   "CARROT": "53.6 vs 30.8 harvests (57%), stock comparable at 36.8 vs 34.2"
+  },
+  "what_this_replaces": "the day-10-versus-day-15 melon tile reading from G0: melon is not a production deficit -- we hold more melon than they do -- so the melon coin gap left by the order table is a sale-timing and fill question, not a crop question",
+  "next_step": "G1 trigger census for tomato specifically: does our entry have unlocked land, seed money and watering capacity at the day it would need to plant tomatoes, and how many candidate tiles would the rule reach -- registered before any threshold, per card 31"
+ }
+}
