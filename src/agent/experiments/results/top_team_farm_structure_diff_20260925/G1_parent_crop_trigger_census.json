@@ -1,0 +1,983 @@
+{
+ "captured_at": "2026-09-25T11:05:03+00:00",
+ "kind": "g1_parent_crop_trigger_census",
+ "source": "python tools/parent_crop_trigger_census.py",
+ "card_id": "CARD-TOP-TEAM-FARM-STRUCTURE-DIFF-20260925",
+ "provenance": {
+  "our_entry": "D:\\project\\Kaggriculture.top-team-farm-structure\\main.py",
+  "seeds": [
+   6848,
+   6863
+  ],
+  "examiners": [
+   "2536d41ed5a0",
+   "80b97ae30c0f"
+  ],
+  "episodes": 32
+ },
+ "definitions": {
+  "open_tile_and_cash": "a step where our farm had at least one unlocked empty tile AND banked at least the seed price of that crop",
+  "handle REACHABLE_NOT_USED": "the opening existed 5+ steps per season yet the crop was never planted",
+  "handle NO_OPENING": "the parent's own path never left the opening, so a planting rule has nothing to fire on"
+ },
+ "caveats": [
+  "seed and animal costs are read from the pinned engine at run time ({'WHEAT': 10.0, 'CARROT': 20.0, 'TOMATO': 50.0, 'STRAWBERRY': 100.0, 'MELON': 80.0}); a first draft of this tool guessed four of the five seed prices wrong and was corrected before any reading was taken",
+  "an open tile with cash is not yet a free tile -- watering capacity and the harvest window decide whether a planting pays"
+ ],
+ "totals_per_season": {
+  "open_tile_steps": 324.2,
+  "steps": 719.0,
+  "coop_buy_orders": 12.06,
+  "animal_places": 17.03,
+  "max_unwatered_plants_seen": 58,
+  "max_hands_seen": 12
+ },
+ "verdicts": {
+  "WHEAT": {
+   "open_tile_and_cash_steps_per_season": 323.6,
+   "seed_orders_per_season": 129.03,
+   "plant_verbs_per_season": 163.19,
+   "harvests_per_season": 162.12,
+   "handle": "USED"
+  },
+  "CARROT": {
+   "open_tile_and_cash_steps_per_season": 320.5,
+   "seed_orders_per_season": 24.25,
+   "plant_verbs_per_season": 30.72,
+   "harvests_per_season": 30.59,
+   "handle": "USED"
+  },
+  "TOMATO": {
+   "open_tile_and_cash_steps_per_season": 317.5,
+   "seed_orders_per_season": 0.0,
+   "plant_verbs_per_season": 0.0,
+   "harvests_per_season": 0.0,
+   "handle": "REACHABLE_NOT_USED"
+  },
+  "STRAWBERRY": {
+   "open_tile_and_cash_steps_per_season": 310.5,
+   "seed_orders_per_season": 25.03,
+   "plant_verbs_per_season": 33.0,
+   "harvests_per_season": 129.88,
+   "handle": "USED"
+  },
+  "MELON": {
+   "open_tile_and_cash_steps_per_season": 316.0,
+   "seed_orders_per_season": 7.03,
+   "plant_verbs_per_season": 12.0,
+   "harvests_per_season": 12.0,
+   "handle": "USED"
+  },
+  "GOOSE": {
+   "buy_orders_per_season": 12.06,
+   "places_per_season": 17.03,
+   "goose_cost": 300.0,
+   "seasons_with_money_for_a_goose_at_some_step": 32
+  }
+ },
+ "runs": [
+  {
+   "seed": 6848,
+   "examiner": "2536d41ed5a0",
+   "reward": 97874.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 315,
+    "CARROT": 315,
+    "TOMATO": 315,
+    "STRAWBERRY": 303,
+    "MELON": 314
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6848,
+   "examiner": "80b97ae30c0f",
+   "reward": 141544.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 314,
+    "CARROT": 308,
+    "TOMATO": 302,
+    "STRAWBERRY": 300,
+    "MELON": 300
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6849,
+   "examiner": "2536d41ed5a0",
+   "reward": 69519.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 315,
+    "CARROT": 315,
+    "TOMATO": 315,
+    "STRAWBERRY": 303,
+    "MELON": 314
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6849,
+   "examiner": "80b97ae30c0f",
+   "reward": 62306.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 315,
+    "CARROT": 309,
+    "TOMATO": 303,
+    "STRAWBERRY": 301,
+    "MELON": 301
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 165,
+    "STRAWBERRY": 33,
+    "CARROT": 28
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 128,
+    "STRAWBERRY": 30,
+    "CARROT": 22
+   }
+  },
+  {
+   "seed": 6850,
+   "examiner": "2536d41ed5a0",
+   "reward": 90264.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 315,
+    "CARROT": 315,
+    "TOMATO": 315,
+    "STRAWBERRY": 303,
+    "MELON": 314
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6850,
+   "examiner": "80b97ae30c0f",
+   "reward": 89818.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 314,
+    "CARROT": 308,
+    "TOMATO": 302,
+    "STRAWBERRY": 300,
+    "MELON": 300
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6851,
+   "examiner": "2536d41ed5a0",
+   "reward": 123779.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 318,
+    "CARROT": 318,
+    "TOMATO": 318,
+    "STRAWBERRY": 306,
+    "MELON": 317
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6851,
+   "examiner": "80b97ae30c0f",
+   "reward": 103500.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 314,
+    "CARROT": 308,
+    "TOMATO": 302,
+    "STRAWBERRY": 300,
+    "MELON": 300
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6852,
+   "examiner": "2536d41ed5a0",
+   "reward": 70076.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 315,
+    "CARROT": 315,
+    "TOMATO": 315,
+    "STRAWBERRY": 303,
+    "MELON": 314
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6852,
+   "examiner": "80b97ae30c0f",
+   "reward": 81399.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 314,
+    "CARROT": 308,
+    "TOMATO": 302,
+    "STRAWBERRY": 300,
+    "MELON": 300
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6853,
+   "examiner": "2536d41ed5a0",
+   "reward": 87679.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 315,
+    "CARROT": 315,
+    "TOMATO": 315,
+    "STRAWBERRY": 303,
+    "MELON": 314
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6853,
+   "examiner": "80b97ae30c0f",
+   "reward": 77700.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 314,
+    "CARROT": 308,
+    "TOMATO": 302,
+    "STRAWBERRY": 300,
+    "MELON": 300
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6854,
+   "examiner": "2536d41ed5a0",
+   "reward": 138121.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 315,
+    "CARROT": 315,
+    "TOMATO": 315,
+    "STRAWBERRY": 303,
+    "MELON": 314
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6854,
+   "examiner": "80b97ae30c0f",
+   "reward": 122708.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 314,
+    "CARROT": 308,
+    "TOMATO": 302,
+    "STRAWBERRY": 300,
+    "MELON": 300
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6855,
+   "examiner": "2536d41ed5a0",
+   "reward": 99484.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 315,
+    "CARROT": 315,
+    "TOMATO": 315,
+    "STRAWBERRY": 303,
+    "MELON": 314
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6855,
+   "examiner": "80b97ae30c0f",
+   "reward": 104453.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 314,
+    "CARROT": 308,
+    "TOMATO": 302,
+    "STRAWBERRY": 300,
+    "MELON": 300
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6856,
+   "examiner": "2536d41ed5a0",
+   "reward": 126756.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 315,
+    "CARROT": 315,
+    "TOMATO": 315,
+    "STRAWBERRY": 303,
+    "MELON": 314
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6856,
+   "examiner": "80b97ae30c0f",
+   "reward": 122237.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 318,
+    "CARROT": 312,
+    "TOMATO": 306,
+    "STRAWBERRY": 304,
+    "MELON": 304
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6857,
+   "examiner": "2536d41ed5a0",
+   "reward": 105534.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 315,
+    "CARROT": 315,
+    "TOMATO": 315,
+    "STRAWBERRY": 303,
+    "MELON": 314
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6857,
+   "examiner": "80b97ae30c0f",
+   "reward": 112061.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 314,
+    "CARROT": 308,
+    "TOMATO": 302,
+    "STRAWBERRY": 300,
+    "MELON": 300
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6858,
+   "examiner": "2536d41ed5a0",
+   "reward": 130459.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 318,
+    "CARROT": 318,
+    "TOMATO": 318,
+    "STRAWBERRY": 306,
+    "MELON": 317
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6858,
+   "examiner": "80b97ae30c0f",
+   "reward": 63558.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 314,
+    "CARROT": 308,
+    "TOMATO": 302,
+    "STRAWBERRY": 300,
+    "MELON": 300
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6859,
+   "examiner": "2536d41ed5a0",
+   "reward": 93137.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 315,
+    "CARROT": 315,
+    "TOMATO": 315,
+    "STRAWBERRY": 303,
+    "MELON": 314
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6859,
+   "examiner": "80b97ae30c0f",
+   "reward": 91642.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 314,
+    "CARROT": 308,
+    "TOMATO": 302,
+    "STRAWBERRY": 300,
+    "MELON": 300
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6860,
+   "examiner": "2536d41ed5a0",
+   "reward": 79918.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 315,
+    "CARROT": 315,
+    "TOMATO": 315,
+    "STRAWBERRY": 303,
+    "MELON": 314
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6860,
+   "examiner": "80b97ae30c0f",
+   "reward": 80011.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 314,
+    "CARROT": 308,
+    "TOMATO": 302,
+    "STRAWBERRY": 300,
+    "MELON": 300
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6861,
+   "examiner": "2536d41ed5a0",
+   "reward": 102548.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 595,
+    "CARROT": 592,
+    "TOMATO": 591,
+    "STRAWBERRY": 579,
+    "MELON": 590
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 165,
+    "STRAWBERRY": 33,
+    "CARROT": 28
+   },
+   "seed_orders": {
+    "MELON": 8,
+    "WHEAT": 45,
+    "STRAWBERRY": 16,
+    "CARROT": 7
+   }
+  },
+  {
+   "seed": 6861,
+   "examiner": "80b97ae30c0f",
+   "reward": 84585.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 314,
+    "CARROT": 308,
+    "TOMATO": 302,
+    "STRAWBERRY": 300,
+    "MELON": 300
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6862,
+   "examiner": "2536d41ed5a0",
+   "reward": 87285.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 316,
+    "CARROT": 316,
+    "TOMATO": 316,
+    "STRAWBERRY": 304,
+    "MELON": 315
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 165,
+    "STRAWBERRY": 33,
+    "CARROT": 28
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 128,
+    "STRAWBERRY": 30,
+    "CARROT": 22
+   }
+  },
+  {
+   "seed": 6862,
+   "examiner": "80b97ae30c0f",
+   "reward": 88225.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 314,
+    "CARROT": 308,
+    "TOMATO": 302,
+    "STRAWBERRY": 300,
+    "MELON": 300
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6863,
+   "examiner": "2536d41ed5a0",
+   "reward": 111460.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 315,
+    "CARROT": 315,
+    "TOMATO": 315,
+    "STRAWBERRY": 303,
+    "MELON": 314
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  },
+  {
+   "seed": 6863,
+   "examiner": "80b97ae30c0f",
+   "reward": 108673.0,
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "open_tile_and_cash": {
+    "WHEAT": 314,
+    "CARROT": 308,
+    "TOMATO": 302,
+    "STRAWBERRY": 300,
+    "MELON": 300
+   },
+   "planted": {
+    "MELON": 12,
+    "WHEAT": 163,
+    "STRAWBERRY": 33,
+    "CARROT": 31
+   },
+   "seed_orders": {
+    "MELON": 7,
+    "WHEAT": 132,
+    "STRAWBERRY": 25,
+    "CARROT": 25
+   }
+  }
+ ],
+ "reading": {
+  "the_only_absent_line_is_under_the_bar": "TOMATO is the single REACHABLE_NOT_USED line -- 317.5 of 719 steps per season leave an unlocked empty tile with at least the 50-coin seed price on hand, yet zero BUY_SEED, zero PLANT, zero HARVEST across 32 episodes. But their own tomato sales are about 1,302 coins/season, under the +2,000 funding bar, so tomato alone cannot be the build.",
+  "the_money_lines_all_have_handles_except_eggs": "WHEAT (129 seed orders, 163 plants, 162 harvests), CARROT (24/31/31), STRAWBERRY (25/33/130) and MELON (7/12/12) are all lines we already run, so the melon/wheat/strawberry gaps G0 found are scale and timing, not absence.",
+  "the_egg_line_is_a_cadence_gap": "we issue 12.1 BUY_ANIMAL orders and 17.0 PLACE actions per season and still harvest eggs 23.6 times, against their 59.4 -- the animals are bought and placed, so what is missing is the feed / care / harvest cadence on the coop, and the G0 money link for EGG is 2,258 coins/season, above the bar.",
+  "idle_land_is_not_the_binding_constraint": "open-tile-and-cash steps run 310-324 per season for every crop, i.e. about 44% of the season has a free unlocked tile and the seed money, so the tape leaving land idle is a fact but not the differentiator between the lines we run and the line we do not.",
+  "build_target_for_g2": "one behaviour: coop product throughput -- feed, care and harvest a producing structure on the steps our own observation shows it ready. Registered before any threshold; tomato is recorded as reachable but not chosen because its coin volume is under the bar."
+ }
+}
