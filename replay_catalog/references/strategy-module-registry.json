@@ -18,7 +18,8 @@
     "REGRESSED",
     "INCONCLUSIVE_LOW_POWER",
     "BLOCKED_INTERFACE",
-    "PRESENT_IN_PARENT"
+    "PRESENT_IN_PARENT",
+    "NO_MEASURED_GAIN"
   ],
   "layers": [
     "safety_recovery",
@@ -68,6 +69,14 @@
       "parent_id": "Pipe7",
       "role": "method_donor",
       "source": "nathanjacob/kaggriculture-pipe-7-wheat-microstructure"
+    },
+    {
+      "parent_id": "V53",
+      "role": "transplant_base",
+      "source": "ahmedberatozer/kaggriculture-v53-opening-signature",
+      "path": ".research/open_source/extracted_agents/ahmedberatozer__kaggriculture-v53-opening-signature/main.py",
+      "artifact_id": "ART-OSS-V53-OPENING-SIGNATURE-20260921",
+      "sha256_12": "20fe549dd457"
     }
   ],
   "modules": [
@@ -447,6 +456,98 @@
       "present_in_parent": [],
       "compatibility": {
         "V50": "BLOCKED_INTERFACE"
+      }
+    },
+    {
+      "module_id": "funded_forward_sale_release",
+      "display_name": "cash-adequacy test on the forward sale release",
+      "source_type": "oss",
+      "source_ref": "ahmedberatozer V49 _e346_funded, placed on V53's forward sale release by tools/oss_layer_graft.py",
+      "layer": "market_ordering",
+      "lineage": ["V49", "V53", "local"],
+      "trigger": "the parent's forward plan holds more sale items than the one it already protects, and the projected cost of the buys and hires before them exceeds current money",
+      "action_surface": ["SELL"],
+      "fallback": "parent_continuation",
+      "risk": [
+        "holds back sale orders the parent would have released",
+        "a same-turn round trip frees the cash in the step it spends it, so a withheld order may cost nothing"
+      ],
+      "evidence": [
+        "src/agent/experiments/prereg/oss_base_single_layer_transplant_20260926.json",
+        "src/agent/experiments/results/oss_base_single_layer_transplant_20260926/presence_matrix.json",
+        "src/agent/experiments/results/oss_base_single_layer_transplant_20260926/graft.json",
+        "src/agent/experiments/results/oss_base_single_layer_transplant_20260926/g0_known_answer.json",
+        "src/agent/experiments/results/oss_base_single_layer_transplant_20260926/g1_screen.json",
+        "src/agent/experiments/results/oss_base_single_layer_transplant_20260926/g2_funding.json",
+        "src/agent/experiments/results/oss_base_single_layer_transplant_20260926/adoption_scan.json"
+      ],
+      "low_power": false,
+      "present_in_parent": [],
+      "compatibility": {"V53": "NO_MEASURED_GAIN"},
+      "measured": {
+        "card": "CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926",
+        "parent_bytes": "20fe549dd457",
+        "candidate_bytes": "1b53ca4184d3",
+        "band": "7480-7495 funding (64 clusters by 4 examiners by both seats by both arms = 256 seasons); 7464-7467 screen; sealed 7496-7527 never read",
+        "error_turns_total": 0,
+        "turns_seen": [719],
+        "funding_bar_coins_per_cluster": 2000,
+        "funding_bar_met": false,
+        "pooled": {
+          "clusters": 64,
+          "median": 9.5,
+          "mean": 20.5,
+          "cluster_standard_deviation": 124.7,
+          "standard_error": 15.6,
+          "one_sided_95_lower_bound": -5.1,
+          "one_sided_95_upper_bound": 46.2,
+          "positive_clusters": 36,
+          "negative_clusters": 21,
+          "exactly_zero_clusters": 7
+        },
+        "paired_by_examiner": {
+          "extracted_20260922_refresh/pipe18": {
+            "median": 20.0,
+            "mean": -6.7,
+            "one_sided_95_lower_bound": -91.6,
+            "examiner_sha256_12": "a4a563c66ea8"
+          },
+          "extracted_agents/goodpjw2008__kaggriculture-melon-threshold-squeeze-2749": {
+            "median": 4.0,
+            "mean": 27.1,
+            "one_sided_95_lower_bound": -14.8,
+            "examiner_sha256_12": "26e21e006e1d"
+          },
+          "extracted_agents/ahmedberatozer__kaggriculture-v45-first-turn-wheat-round-trip": {
+            "median": 29.0,
+            "mean": 45.8,
+            "one_sided_95_lower_bound": 6.1,
+            "examiner_sha256_12": "2536d41ed5a0"
+          },
+          "extracted_agents/ahmedberatozer__kaggriculture-v50-early-yarn-commit": {"median": 3.5, "mean": 15.8, "one_sided_95_lower_bound": 0.1, "examiner_sha256_12": "044a26601be2"}
+        },
+        "se_by_examiner": {
+          "extracted_20260922_refresh/pipe18": 51.6,
+          "extracted_agents/goodpjw2008__kaggriculture-melon-threshold-squeeze-2749": 25.5,
+          "extracted_agents/ahmedberatozer__kaggriculture-v45-first-turn-wheat-round-trip": 24.1,
+          "extracted_agents/ahmedberatozer__kaggriculture-v50-early-yarn-commit": 9.6
+        },
+        "cluster_sd_by_examiner": {
+          "extracted_20260922_refresh/pipe18": 206.5,
+          "extracted_agents/goodpjw2008__kaggriculture-melon-threshold-squeeze-2749": 101.9,
+          "extracted_agents/ahmedberatozer__kaggriculture-v45-first-turn-wheat-round-trip": 96.5,
+          "extracted_agents/ahmedberatozer__kaggriculture-v50-early-yarn-commit": 38.3
+        },
+        "guard_report_per_season": {
+          "7480/0": {"released": 188, "declined": 363, "errors": 0},
+          "7480/1": {"released": 188, "declined": 363, "errors": 0},
+          "7481/0": {"released": 261, "declined": 290, "errors": 0},
+          "7481/1": {"released": 261, "declined": 290, "errors": 0},
+          "7482/0": {"released": 260, "declined": 291, "errors": 0},
+          "7482/1": {"released": 260, "declined": 291, "errors": 0}
+        },
+        "power_note": "the funding bar sits 126.9 standard errors above the measured mean, so this is a measured zero and not a low-power miss",
+        "gates": "G0 known-answer and G1 shape gate passed; G2 funding bar FAILED; G3 release not reached"
       }
     }
   ],

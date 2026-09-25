@@ -98,3 +98,36 @@ def test_static_source_audit_detects_modules_already_in_v50():
     assert by_id["overflow_shedroom"]["present_by_static_audit"] is True
     assert by_id["h5_sale_race"]["present_by_static_audit"] is True
     assert by_id["orderpri2"]["present_by_static_audit"] is True
+
+
+def test_a_measured_no_gain_module_is_not_queued_again():
+    """The queue must not re-propose a module that was already measured at the funding bar."""
+    document = load_registry()
+    assert "NO_MEASURED_GAIN" in document["statuses"]
+    module = dict(document["modules"][0])
+    module["module_id"] = "probe_measured_no_gain"
+    module["compatibility"] = {"V50": "NO_MEASURED_GAIN"}
+    module["present_in_parent"] = []
+    document["modules"] = document["modules"] + [module]
+    validate_registry(document)
+    row = {r["module_id"]: r for r in queue_for_parent(document, "V50")}["probe_measured_no_gain"]
+    assert row["queueable"] is False
+    assert row["combo_pool_eligible"] is False
+    assert row["reason"] == "measured_without_gain_at_the_bar"
+    plan = compose_plan(document, "V50", requested_modules=["probe_measured_no_gain"])
+    assert plan["ordered_steps"] == []
+
+
+def test_the_funded_sale_release_guard_is_recorded_against_its_parent():
+    document = load_registry()
+    validate_registry(document)
+    assert any(parent["parent_id"] == "V53" for parent in document["parents"])
+    guard = [m for m in document["modules"] if m["module_id"] == "funded_forward_sale_release"]
+    assert len(guard) == 1
+    assert guard[0]["compatibility"]["V53"] == "NO_MEASURED_GAIN"
+    assert guard[0]["low_power"] is False
+    measured = guard[0]["measured"]
+    assert measured["band"].startswith("7480-7495")
+    assert measured["funding_bar_coins_per_cluster"] == 2000
+    assert measured["funding_bar_met"] is False
+    assert set(measured["paired_by_examiner"]) == set(measured["se_by_examiner"])

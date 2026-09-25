@@ -44,7 +44,7 @@ REQUIRED_MODULE_FIELDS = (
     "present_in_parent",
     "compatibility",
 )
-TERMINAL_STATUSES = {"REGRESSED", "BLOCKED_INTERFACE", "PRESENT_IN_PARENT"}
+TERMINAL_STATUSES = {"REGRESSED", "BLOCKED_INTERFACE", "PRESENT_IN_PARENT", "NO_MEASURED_GAIN"}
 COMPOSE_QUEUE_STATUSES = {"STATIC_COMPATIBLE", "RUNTIME_SAFE", "NONREGRESSION", "INCONCLUSIVE_LOW_POWER", "NOT_TESTED"}
 COMBO_POOL_STATUSES = {"RUNTIME_SAFE", "NONREGRESSION"}
 MODULE_PRIORITY = {
@@ -224,6 +224,8 @@ def queue_for_parent(document: dict[str, Any], parent_id: str) -> list[dict[str,
             reason = "already_present_in_parent"
         elif status in {"BLOCKED_INTERFACE", "REGRESSED"}:
             reason = "blocked_or_regressed"
+        elif status == "NO_MEASURED_GAIN":
+            reason = "measured_without_gain_at_the_bar"
         rows.append(
             {
                 "module_id": module["module_id"],
