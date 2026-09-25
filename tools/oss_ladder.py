@@ -344,9 +344,8 @@ def build_registry():
             entry.setdefault("ref", r.get("ref"))
 
     owner_of, sha_ref = _slug_owner_map(), _sha_to_ref()
-    payload_dir = ROOT / ".research/oss_reproduce_20260921/payloads"
     registry = {}
-    for p in sorted(payload_dir.iterdir()):
+    for p in staged_payloads():
         source = payload_source(p)
         if source is None:
             continue
@@ -419,6 +418,22 @@ def node_identity(name, registry):
     return name, name
 
 
+def staged_payloads():
+    """The payloads on disk, or a named failure.
+
+    The staging directory is machine-local evidence, so a second checkout simply does not have it.
+    Listing it anyway would read as "this panel contains no arrivals", which is how an empty result
+    used to be mistaken for a finished one; and the `else []` form of that mistake is what a gate
+    cannot be built on.
+    """
+    if not PAYLOADS.is_dir():
+        raise FileNotFoundError(
+            f"no staged payload directory at {PAYLOADS}. Stage one with "
+            f"'cp <main.py> {PAYLOADS}/<sha256 of main.py, first 12>.py', or point "
+            f"KAG_OSS_LADDER_ROOT at the checkout that already holds the ladder data.")
+    return sorted(p for p in PAYLOADS.iterdir() if p.suffix == ".py" or p.is_dir())
+
+
 def display_names(registry):
     """Preferred label per content hash: a registry canonical name beats a bare label."""
     out = {}
@@ -427,10 +442,9 @@ def display_names(registry):
         current = out.get(sha)
         if current is None or ("@" in label and "/" in label and "/" not in current):
             out[sha] = label
-    for p in PAYLOADS.iterdir():
-        if p.suffix == ".py" or p.is_dir():
-            sha, label = node_identity(p.stem, registry)
-            out.setdefault(sha, label)
+    for p in staged_payloads():
+        sha, label = node_identity(p.stem, registry)
+        out.setdefault(sha, label)
     return out
 
 
@@ -786,7 +800,7 @@ def main():
         return cmd_allpairs(args)
     dedupe = json.loads(DEDUPE.read_text(encoding="utf-8"))
     same_play = dedupe["identical_play_groups"]
-    all_payloads = sorted(p.stem for p in PAYLOADS.iterdir() if p.suffix == ".py" or p.is_dir())
+    all_payloads = sorted(p.stem for p in staged_payloads())
     collapsed = {member for group in same_play for member in group}
     representatives = []
     for group in same_play:

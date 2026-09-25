@@ -1,8 +1,8 @@
-import hashlib
 import json
 from pathlib import Path
 
 from tools.h5_release_confirmation import cvar10
+from tools.pinned_source_identity import match_raw_pin
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,8 +23,12 @@ def test_h5_release_confirmation_is_frozen_and_upload_is_gated():
 
 def test_frozen_candidate_bytes_and_seed_registry_match_preregistration():
     doc = json.loads(PREREG.read_text(encoding="utf-8"))
-    candidate = ROOT / doc["sources"]["candidate"]
-    assert hashlib.sha256(candidate.read_bytes()).hexdigest() == doc["sources"]["candidate_sha256"]
+    relative = doc["sources"]["candidate"]
+    # The registered hash was read from a working copy, and Git hands a checked-out text file back with
+    # CRLF on this machine while the commit stores LF. Binding the pin to the committed bytes keeps the
+    # same guarantee and works from any checkout; a real edit to the source still fails here.
+    matched = match_raw_pin(relative, doc["sources"]["candidate_sha256"], worktree_path=ROOT / relative)
+    assert matched in ("working copy", "committed bytes", "committed bytes as their CRLF image")
     registry = json.loads(SEEDS.read_text(encoding="utf-8"))
     allocation = registry["consumed_allocations"]["h5_sale_race_release_confirmation"]
     assert allocation["status"] == "DECIDED_UPLOADED_FAILED_PROMOTION_CONTROL"

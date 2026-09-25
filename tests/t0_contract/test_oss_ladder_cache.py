@@ -6,6 +6,7 @@ editing an anchor file in place silently kept reusing games played against the o
 the same class of error as the repaired pipe payloads being mistaken for the original ones.
 """
 import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -25,6 +26,44 @@ def load_module():
 
 def sha(text):
     return hashlib.sha256(text.encode()).hexdigest()
+
+
+ANCHOR_STUBS = {
+    ".research/pipe18/pipe18_main.py": "def agent(obs, conf): return 'PASS'",
+    ".research/currentgen_matrix_pack/v53_main.py": "def agent(obs, conf): return 'WATER'",
+    ".research/h5_vs_v45/v45_main.py": "def agent(obs, conf): return 'HARVEST'",
+    ".research/community_chassis_20260921/pipe16/main.py": "def agent(obs, conf): return 'PASS'",
+}
+
+
+@pytest.fixture()
+def staged_ladder(tmp_path, monkeypatch):
+    """A ladder data root this test owns, because the real one is machine-local evidence.
+
+    The retirement and exclusion lists decide what a panel means, so the contract has to prove the
+    config drives them rather than that one checkout happens to carry an untracked file. The staging
+    directory is created here too: an absent one now fails by name instead of reading as no arrivals.
+    """
+    (tmp_path / ".workbuddy").mkdir()
+    (tmp_path / ".workbuddy/ladder_config.json").write_text(json.dumps({
+        "anchors": {"pipe18": ".research/pipe18/pipe18_main.py",
+                    "v53": ".research/currentgen_matrix_pack/v53_main.py",
+                    "v45": ".research/h5_vs_v45/v45_main.py"},
+        "retired": ["pipe16"],
+        "excluded": {"a1b420143cf7": "not an agent: a stub that only hands out wins"},
+        "legacy_anchor_baseline": {"pipe16": sha("earlier pipe16 bytes"),
+                                   "v53": sha("earlier v53 bytes")},
+    }), encoding="utf-8")
+    for relative, source in ANCHOR_STUBS.items():
+        anchor = tmp_path / relative
+        anchor.parent.mkdir(parents=True, exist_ok=True)
+        anchor.write_text(source, encoding="utf-8")
+    payloads = tmp_path / ".research/oss_reproduce_20260921/payloads"
+    payloads.mkdir(parents=True)
+    arrival = "def agent(obs, conf): return 'PASS'"
+    (payloads / f"{sha(arrival)[:12]}.py").write_text(arrival, encoding="utf-8")
+    monkeypatch.setenv("KAG_OSS_LADDER_ROOT", str(tmp_path))
+    return load_module()
 
 
 @pytest.fixture()
@@ -68,18 +107,28 @@ def test_payload_versus_payload_keeps_the_bare_name(ladder):
     ]
 
 
-def test_retired_anchor_is_excluded_from_new_runs_but_still_resolvable():
+def test_missing_payload_staging_fails_by_name_instead_of_reading_as_no_arrivals(tmp_path, monkeypatch):
+    """The opposite half of the fixture: an unprepared checkout must not look like an empty panel."""
+    (tmp_path / ".workbuddy").mkdir()
+    (tmp_path / ".workbuddy/ladder_config.json").write_text('{"anchors": {}, "retired": []}', encoding="utf-8")
+    monkeypatch.setenv("KAG_OSS_LADDER_ROOT", str(tmp_path))
     module = load_module()
+    with pytest.raises(FileNotFoundError, match="no staged payload directory"):
+        module.staged_payloads()
+
+
+def test_retired_anchor_is_excluded_from_new_runs_but_still_resolvable(staged_ladder):
+    module = staged_ladder
     assert "pipe16" in module.RETIRED_ANCHORS
     assert "pipe16" not in module.ANCHORS
     assert "pipe16" in module.ALL_ANCHORS, "history must stay reachable after retirement"
 
 
-def test_allpairs_refuses_unknown_names_instead_of_running_a_smaller_set():
+def test_allpairs_refuses_unknown_names_instead_of_running_a_smaller_set(staged_ladder):
     """Regression: the request used to be filtered through the payload registry only, which
     silently dropped every anchor name. Each batch then played a third fewer comparisons than
     asked, with no error to notice."""
-    module = load_module()
+    module = staged_ladder
 
     class Args:
         only = "no-such-method-1234567890ab"
@@ -94,8 +143,8 @@ def test_allpairs_refuses_unknown_names_instead_of_running_a_smaller_set():
     assert "unknown method names" in str(excinfo.value)
 
 
-def test_allpairs_counts_anchors_as_selectable_methods():
-    module = load_module()
+def test_allpairs_counts_anchors_as_selectable_methods(staged_ladder):
+    module = staged_ladder
 
     class Args:
         only = "pipe18,v53,v45"
