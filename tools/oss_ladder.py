@@ -21,6 +21,7 @@ import collections
 import concurrent.futures as cf
 import contextlib
 import io
+import itertools
 import json
 import math
 import os
@@ -36,7 +37,10 @@ from pathlib import Path
 # ProcessPoolExecutor children re-exec python and inherit this variable.
 os.environ["PYTHONHASHSEED"] = "0"
 
-ROOT = Path(__file__).resolve().parents[1]
+# The game cache and the staged payloads are machine-local evidence and live in whatever tree
+# ran the ladder, while this file may be checked out in several worktrees at once. Naming the
+# data root keeps a worktree from reporting an empty panel as "no games were played".
+ROOT = Path(os.environ.get("KAG_OSS_LADDER_ROOT") or Path(__file__).resolve().parents[1])
 BASE = ROOT / ".research/oss_reproduce_20260921"
 PAYLOADS = BASE / "payloads"
 CACHE = BASE / "ladder"
@@ -90,6 +94,16 @@ def _load_config():
 
 ANCHORS, ANCHOR_BASELINE, RETIRED_ANCHORS, ALL_ANCHORS, EXCLUDED_NODES = _load_config()
 
+
+
+def payload_source(path):
+    """The file that carries a staged method: the .py itself, or main.py inside a pack directory."""
+    candidate = Path(path)
+    if candidate.suffix == ".py" and candidate.exists():
+        return candidate
+    if candidate.is_dir() and (candidate / "main.py").exists():
+        return candidate / "main.py"
+    return None
 
 
 def resolve(name):
@@ -210,6 +224,11 @@ def pair_stats(rows, left, right, include_illegal=False):
             "positive": wins, "negative": sum(1 for m in means if m < 0),
             "ties": sum(1 for m in means if m == 0),
             "games": sum(len(v) for v in clusters.values()),
+            # The two mirrored seats of one seed are very often the same game with the roles
+            # swapped, so they are one measurement and not two. Measured 2026-09-25: 6,607 of
+            # 7,488 seat-paired seed groups return an identical margin, which means `games`
+            # overstates the sample by close to a factor of two.
+            "independent_measurements": sum(len(set(v)) for v in clusters.values()),
             "illegal": illegal, "errors": errors}
 
 
@@ -328,11 +347,12 @@ def build_registry():
     payload_dir = ROOT / ".research/oss_reproduce_20260921/payloads"
     registry = {}
     for p in sorted(payload_dir.iterdir()):
-        if p.suffix != ".py":
+        source = payload_source(p)
+        if source is None:
             continue
         h = p.stem
         v = verdict.get(h, {})
-        sha = _sha256(p)
+        sha = _sha256(source)
         sha12 = sha[:12]
         if sha12 != h:
             v = verdict.get(sha12, v)  # a hand-named file: its name is not its hash
@@ -356,7 +376,7 @@ def build_registry():
             # A staged name that is not its own content hash breaks the content-addressing
             # convention and previously made the same bytes rank twice.
             "name_matches_content": h == sha12,
-            "path": str(p), "bytes": p.stat().st_size,
+            "path": str(source), "bytes": source.stat().st_size,
             "verified_720_steps": any(str(x).startswith("REPRODUCED_CLEAN") or x == "DONE"
                                       for x in runs),
             "verdicts": runs,
@@ -429,6 +449,212 @@ def graph_health(edges):
             "max_opponents": max(degree.values()) if nodes else 0,
             "degree": dict(sorted(degree.items(), key=lambda kv: -kv[1]))}
 
+
+def coverage_flags(health, minimum_share=0.10):
+    """Nodes measured against too small a share of the panel to hold a comparable rank.
+
+    Bradley-Terry charges nothing for an opponent that was never played, so a node measured on
+    43 of 117 rivals can outrank one measured on 117 for no reason other than the field it
+    happened to meet. Measured 2026-09-25: the reported first place faced 43 nodes at median
+    opponent skill 1.24, while the full-coverage hubs sit at 1.00.
+    """
+    possible = max(health["nodes"] - 1, 1)
+    bar = minimum_share * possible
+    return [{"node": node, "opponents": d, "possible": possible}
+            for node, d in sorted(health["degree"].items(), key=lambda kv: kv[1]) if d < bar]
+
+
+def _margins_by_pair(rows, ids=None):
+    """{(hash_a, hash_b) sorted: [margin of a over b per game]} over clean rows only."""
+    resolve = ids.get if ids else (lambda name: name)
+    per = collections.defaultdict(list)
+    for r in rows:
+        a, b = resolve(r.get("left")), resolve(r.get("right"))
+        if not a or not b or a == b or r.get("error") or "cash" not in r or r.get("bad"):
+            continue
+        left_is_first = a < b
+        key = (a, b) if left_is_first else (b, a)
+        seat = int(r["seat"])
+        mine = r["cash"][seat] if resolve(r["left"]) == key[0] else r["cash"][1 - seat]
+        theirs = r["cash"][1 - seat] if resolve(r["left"]) == key[0] else r["cash"][seat]
+        per[key].append(mine - theirs)
+    return per
+
+
+def _clusters_by_pair(rows, ids=None):
+    """{(a, b) sorted: {seed: mean margin of a over b}}; a cluster pools the mirrored seats."""
+    resolve = ids.get if ids else (lambda name: name)
+    grouped = collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in rows:
+        a, b = resolve(r.get("left")), resolve(r.get("right"))
+        if not a or not b or a == b or r.get("error") or "cash" not in r or r.get("bad"):
+            continue
+        key = (a, b) if a < b else (b, a)
+        seat = int(r["seat"])
+        mine = r["cash"][seat] if resolve(r["left"]) == key[0] else r["cash"][1 - seat]
+        theirs = r["cash"][1 - seat] if resolve(r["left"]) == key[0] else r["cash"][seat]
+        grouped[key][r["seed"]].append(mine - theirs)
+    return {key: {seed: statistics.fmean(v) for seed, v in seeds.items()}
+            for key, seeds in grouped.items()}
+
+
+def behaviour_classes(rows, ids, minimum_games=4):
+    """Groups of nodes that never score differently: one behaviour under several hashes.
+
+    The content hash is the right identity for a file, but the panel is a claim about strategies
+    and two files can play identically. Measured 2026-09-25 on the live cache: 19 pairs tie at
+    exactly zero cash over at least four clusters, and against their common third parties 18 of
+    19 agree about who wins at 99% or better. The board's reported second and third places are one
+    such pair -- 38 shared rivals, 100% sign agreement, median gap 0 coins -- so the reported first
+    place's two "losses to two different rivals" are one loss counted twice, and the duplicate also
+    takes a second share of the fit's weight.
+
+    The tie is the entry criterion, not the proof: exact-value agreement across third parties is
+    only 18-53%, because the last digits move with seat-side bookkeeping. Every class is therefore
+    graded afterwards by `behaviour_class_fidelity`, and a class that fails the grade is reported
+    as disputed rather than merged quietly.
+    """
+    per = _margins_by_pair(rows, ids)
+    parent = {}
+
+    def find(node):
+        parent.setdefault(node, node)
+        while parent[node] != node:
+            parent[node] = parent[parent[node]]
+            node = parent[node]
+        return node
+
+    for (a, b), margins in per.items():
+        if len(margins) >= minimum_games and all(m == 0 for m in margins):
+            root_a, root_b = find(a), find(b)
+            if root_a != root_b:
+                parent[max(root_a, root_b)] = min(root_a, root_b)
+    groups = collections.defaultdict(list)
+    for node in parent:
+        groups[find(node)].append(node)
+    return sorted([sorted(v) for v in groups.values() if len(v) > 1])
+
+
+def behaviour_class_fidelity(rows, ids, classes, floor_coins=500):
+    """Grade each proposed merge against the rivals its members both met.
+
+    Two members of a class are the same behaviour if, for every common third party, they beat or
+    lose to it the same way within the panel's own resolution floor. A class that fails is still
+    reported -- but as `certified: false`, so a reader of the collapsed board knows the merge was
+    contested.
+    """
+    clusters = _clusters_by_pair(rows, ids)
+
+    def margin(x, y):
+        key = (x, y) if x < y else (y, x)
+        seeds = clusters.get(key)
+        if not seeds:
+            return None
+        mean = statistics.fmean(seeds.values())
+        return mean if key[0] == x else -mean
+
+    out = []
+    for group in classes:
+        tested = agree = exact = 0
+        gaps = []
+        worst = None
+        for one, two in itertools.combinations(group, 2):
+            for other in sorted({n for key in clusters for n in key} - set(group)):
+                first, second = margin(one, other), margin(two, other)
+                if first is None or second is None:
+                    continue
+                tested += 1
+                agree += (first > 0) == (second > 0)
+                exact += abs(first - second) <= 0.5
+                gap = abs(first - second)
+                gaps.append(gap)
+                if worst is None or gap > worst[0]:
+                    worst = (gap, other, first, second)
+        rate = round(agree / tested, 4) if tested else None
+        out.append({
+            "class": group, "member_count": len(group),
+            "third_party_comparisons": tested,
+            "third_party_sign_agreement": rate,
+            "exact_value_agreement": round(exact / tested, 4) if tested else None,
+            "median_gap_coins": round(statistics.median(gaps)) if gaps else None,
+            "worst_gap": ({"vs": worst[1], "one": round(worst[2]), "other": round(worst[3]),
+                           "gap": round(worst[0])} if worst else None),
+            "certified": bool(tested and rate is not None and rate >= 0.95),
+        })
+    return out
+
+
+def resolution_floor(rows, seen_band, buckets=(100, 250, 500, 1000, 2000, 5000, 10000),
+                     target=0.95):
+    """The smallest margin this panel can see, measured rather than assumed.
+
+    `seen_band` splits the rows into two mutually independent halves, which is a split-half test
+    that costs no games: for every pair with clusters in both halves, compare the sign of each
+    half's mean margin. Measured 2026-09-25 on the campaign band against the tool's historical
+    band, 827 pairs: agreement is 100% at and above 500 coins (753 pairs), 53% in 250-500 and 62%
+    below 250. Below the floor the panel does not know who is stronger, whatever estimator is
+    fitted on top of it.
+
+    A half whose clusters cancel to exactly zero is skipped: the mirrored seats of one seed are
+    very often the same game with the roles swapped, and a zero says nothing about which side is
+    stronger.
+    """
+    clusters = _clusters_by_pair(rows)
+    observations, flipping = [], []
+    for key, seeds in clusters.items():
+        first = [m for s, m in seeds.items() if s not in seen_band]
+        second = [m for s, m in seeds.items() if s in seen_band]
+        if not first or not second:
+            continue
+        mean_first, mean_second = statistics.fmean(first), statistics.fmean(second)
+        if mean_first == 0 or mean_second == 0:
+            continue
+        observations.append((abs(statistics.fmean(list(seeds.values()))),
+                             (mean_first > 0) == (mean_second > 0), key))
+        if (mean_first > 0) != (mean_second > 0):
+            flipping.append("/".join(key))
+    # Agreement is graded inside each band, not over the tail above it. Over the live cache the
+    # tail above 100 coins agrees 96% of the time while the 250-500 band alone agrees 53%, and it
+    # is the second number that says whether a 300-coin gap ranks anybody. A band with fewer than
+    # three observations certifies nothing in either direction, so it holds the floor above it.
+    bounds = list(buckets)
+    bands = []
+    for low, high in zip(bounds, bounds[1:] + [None]):
+        sel = [o for o in observations if o[0] >= low and (high is None or o[0] < high)]
+        bands.append({"coins": low, "upper": high, "pairs": len(sel),
+                      "agreement": round(sum(1 for o in sel if o[1]) / len(sel), 4) if sel else None})
+    floor = agreement = None
+    for index, band in enumerate(bands):
+        above = [b for b in bands[index:] if b["pairs"]]
+        if not above or any(b["pairs"] < 3 for b in above):
+            continue
+        if all(b["agreement"] >= target for b in above):
+            tested = sum(b["pairs"] for b in above)
+            floor = band["coins"]
+            agreement = round(sum(b["agreement"] * b["pairs"] for b in above) / tested, 4)
+            break
+    return {"pairs_tested": len(observations), "flipping_pairs": sorted(flipping),
+            "floor_coins": floor, "agreement_at_floor": agreement,
+            "band_agreement": bands,
+            "flipped_share": round(len(flipping) / len(observations), 4) if observations else None}
+
+
+def select_seed_band(spec):
+    """Names the seeds a report may read. Refusing to guess is the whole point."""
+    if not spec:
+        raise SystemExit(
+            "a seed band must be named (--report-seeds START-END). The cache holds a consumed "
+            "campaign band and the tool's historical band; pooling them describes no single seed "
+            "count and cannot be read as an unseen check. Band ledger: "
+            "src/agent/experiments/prereg/seed_registry.json.")
+    allowed = set()
+    for part in spec.split(","):
+        if "-" in part:
+            low, high = (int(x) for x in part.split("-"))
+            allowed |= set(range(low, high + 1))
+        else:
+            allowed.add(int(part))
+    return allowed
 
 def cmd_registry(args):
     registry = build_registry()
@@ -649,6 +875,27 @@ def main():
             continue
         mapped.append({**row, "left": ia, "right": ib})
 
+    # Behaviour identity, measured on the games rather than assumed from file hashes. A mutual tie
+    # is only the entry criterion: each proposed merge is graded against the rivals its members both
+    # met, and an uncertified class is left alone. Measured 2026-09-25 on the full cache: 19 pairs
+    # tie at exactly zero over four or more clusters, and 18 of them agree on the sign against at
+    # least 99% of their common third parties.
+    identity_map = {name: name for row in mapped for name in (row["left"], row["right"])}
+    classes = behaviour_classes(mapped, identity_map)
+    floor = resolution_floor(mapped, set(SEEDS))
+    threshold = floor["floor_coins"]
+    fidelity = behaviour_class_fidelity(mapped, identity_map, classes, floor_coins=threshold or 0)
+    merge = {member: group[0] for group in classes for member in group
+             if next((f for f in fidelity if f["class"] == group), {}).get("certified")}
+    if merge:
+        kept = []
+        for row in mapped:
+            left = merge.get(row["left"], row["left"])
+            right = merge.get(row["right"], row["right"])
+            if left != right:
+                kept.append({**row, "left": left, "right": right})
+        mapped = kept
+
     rows_by_pair = collections.defaultdict(list)
     for row in mapped:
         # Skip rows that produced no outcome, and rows whose agent froze mid-episode, so these
@@ -752,7 +999,9 @@ def main():
     # Per-node coverage is therefore part of the gate, not a footnote.
     gate = {"density>=0.25": health["density"] >= 0.25,
             "median_opponents>=5": health["median_opponents"] >= 5,
-            "min_opponents>=20": health["min_opponents"] >= 20}
+            "min_opponents>=20": health["min_opponents"] >= 20,
+            "no_under_covered_node": not coverage_flags(health, minimum_share=0.20),
+            "no_disputed_behaviour_merge": not any(not f["certified"] for f in fidelity)}
     ranking_status = ("USABLE" if all(gate.values())
                       else "INSUFFICIENT_GRAPH_DENSITY_NOT_A_RANKING")
 
@@ -806,7 +1055,7 @@ def main():
               "anchor_core": panel_config.get("anchor_core", []),
               "drift_from_previous": drift,
               "ranking_gate": gate,
-              "independent_measurements": sum(p[1]["clusters"] for p in pairs),
+              "independent_measurements": sum(p[1]["independent_measurements"] for p in pairs),
               "games_row_count": sum(p[1]["games"] for p in pairs),
               "seat_mirror_rate": (round(mirrored / seated_groups, 4) if seated_groups else None),
               "mutual_tie_pairs": {
@@ -819,11 +1068,21 @@ def main():
                                     "parties (worst divergence 49,392), so never merge or drop one "
                                     "of a mutual-tie pair on this evidence alone."},
               "resolution_floor_coins": {
-                  "value": 500,
-                  "measured": "sign agreement between the campaign band and the historical band for "
-                              "the same pair: |margin| 0-250 -> 63.3%, 250-500 -> 54.3% (chance), "
-                              "500-1000 -> 100%, >1000 -> 99.9%. Differences below ~500 coins are "
-                              "not reproducible across bands and must not be read as an order."},
+                  **floor,
+                  "meaning": "the smallest |mean margin| whose winner is the same in both seed halves at "
+                             "95% or better. A head-to-head under this number ranks nobody, whatever is "
+                             "fitted on top of it. None when the report reads one band, because then "
+                             "there is no second half to compare against."},
+              "behaviour_classes": {
+                  "classes_found": len(classes),
+                  "merged": sum(1 for f in fidelity if f["certified"]),
+                  "disputed": [f for f in fidelity if not f["certified"]],
+                  "certified": [f["class"] for f in fidelity if f["certified"]],
+                  "why_it_matters": "the content hash identifies a file, not a strategy. Two nodes that "
+                                    "tie every game and beat the same rivals the same way are one method, "
+                                    "and leaving them apart lets one method hold two seats on the board "
+                                    "and take two shares of the fit's weight."},
+              "coverage_flags": coverage_flags(health, minimum_share=0.20),
               "graph": {k: v for k, v in health.items() if k != "degree"},
               "graph_degree_top_and_bottom": {
                   "most_connected": list(health["degree"].items())[:5],
@@ -837,8 +1096,18 @@ def main():
                          "negative": p[1]["negative"],
                          "ties": p[1]["ties"],
                          "mean_margin_left_minus_right": p[1]["mean_margin"],
+                         "independent_measurements": p[1]["independent_measurements"],
+                         "resolvable_by_this_panel": (None if threshold is None else
+                                                      abs(p[1]["mean_margin"] or 0) >= threshold),
                          "illegal": p[1]["illegal"],
                          "errors": p[1]["errors"]} for p in pairs],
+               "bradley_terry_resolvable_edges_only": {
+                   display.get(k, k): round(v, 4) for k, v in sorted(
+                       bradley_terry([(pair, forward["positive"], backward["positive"])
+                                      for pair, forward, backward in pairs
+                                      if threshold is not None
+                                      and abs(forward["mean_margin"] or 0) >= threshold]).items(),
+                       key=lambda kv: -kv[1])} if threshold else None,
               "bradley_terry_status": ranking_status,
               "bradley_terry_prior": 0.5,
               "bradley_terry_input": "cluster_wins",

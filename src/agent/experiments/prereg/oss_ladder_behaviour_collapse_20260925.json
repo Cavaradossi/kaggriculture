@@ -6,7 +6,10 @@
  "submission_capable": false,
  "distance_to_upload": "none. This card changes a measurement instrument and re-reads a panel. It produces no candidate, and nothing here may be cited as promotion evidence; a board position is an open-loop screen under AGENTS.md.",
  "authorized_by": "operator message 2026-09-25: correct the record, collapse by behaviour equivalence and re-issue the board, separate #1/#2/#4, apply the three instrument fixes, and close defects A-H from the implementation review",
- "problem_ids": ["OSS-01 (public-method comparison)", "EVAL-01 boundary: this card stays on the screen side of the closed-loop gate"],
+ "problem_ids": [
+  "OSS-01 (public-method comparison)",
+  "EVAL-01 boundary: this card stays on the screen side of the closed-loop gate"
+ ],
  "parent_branch": "origin/main@45060be",
  "question": "Is the open-source ladder's reported first place a property of the agents, or a property of the instrument? Re-measure the same games under an instrument that collapses identical behaviours, counts independent measurements rather than games, gates per-node coverage, refuses an unnamed seed band, and states its own resolution floor; then test the surviving order on a band nobody has seen.",
  "hypothesis": "The board's arithmetic is sound (measured: 2456 of 2468 pairs reproduce under an independent recomputation, and 4 cached games replay to identical cash), but the reading is not: (a) 43 of 118 nodes are behaviour-identical to another node, and reported #2 and #3 are the same behaviour, so the head of the board double-weights one method; (b) the top-of-board edges are all below the instrument's measured resolution floor of about 500 coins, so 'first' is not separated from 'second' or 'fourth'; (c) a node that played 43 of 117 opponents is not comparable to one that played 117, and Bradley-Terry does not penalise the gap.",
@@ -69,5 +72,18 @@
   "citing the ladder board as evidence that a public package beats our own production",
   "treating a board position as a promotion argument"
  ],
- "decision": {"status": "OPEN"}
+ "decision": {
+  "status": "OPEN"
+ },
+ "amendments_before_runs": [
+  {
+   "at": "2026-09-25T02:55Z",
+   "what": "G2 tier is five nodes: the four collapsed behaviours 80b97ae30c0f, 661d35ff8512, 98df1455ad92 (which absorbs d6565929be52), a46d3f67db60, plus production 118f1ca60b4d. pipe18 is left out because it is already measured against all four across two bands, so the fifth seat buys the shipping entry point rather than a sixth repeat.",
+   "cost": "10 pairs x 8 seeds x 2 seats = 160 games, inside the registered cap of 192."
+  },
+  {
+   "at": "2026-09-25T02:50Z",
+   "what": "a sixth fix was needed: build_registry walked only *.py, so a multi-file pack could never be selected by allpairs. Production is one (main.py reads actions.json beside it), which is part of why the panel held no shipping entry point at all."
+  }
+ ]
 }
