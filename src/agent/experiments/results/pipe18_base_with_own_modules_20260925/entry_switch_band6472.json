@@ -1,0 +1,52 @@
+{
+ "card_id": "CARD-PIPE18-BASE-WITH-OWN-MODULES-20260925",
+ "gate": "G_minus_1_entry_switch",
+ "measured_at_utc": "2026-09-25T05:05:00+00:00",
+ "band": "6472-6479 registered before first use (src/agent/experiments/prereg/seed_registry.json); 6480-6487 left sealed and unread",
+ "games": "3 pairs x 8 seeds x 2 seats = 48, bad rows 0, error rows 0",
+ "resolution_limit_coins": 500,
+ "funding_bar_coins": 2000,
+ "pairs": [
+  {
+   "left": "pipe18 chassis (a4a563c66ea8)",
+   "right": "public-layer leader (the-shepherds-ledger)",
+   "rounds": 8,
+   "left_wins": 2,
+   "mean_margin": -333,
+   "lower_bound_95": -776,
+   "verdict": "INDISTINGUISHABLE - |mean| is under the measured resolution limit"
+  },
+  {
+   "left": "pipe18 chassis",
+   "right": "shipping entry, table+tape line (118f1ca60b4d)",
+   "rounds": 8,
+   "left_wins": 8,
+   "mean_margin": 7315,
+   "lower_bound_95": 5170,
+   "verdict": "RESOLVABLE, and above the funding bar"
+  },
+  {
+   "left": "public-layer leader",
+   "right": "shipping entry",
+   "rounds": 8,
+   "left_wins": 8,
+   "mean_margin": 7706,
+   "lower_bound_95": 5539,
+   "verdict": "RESOLVABLE, and above the funding bar"
+  }
+ ],
+ "node_identity_cleared": {
+  "bytes": "root main.py and payloads/118f1ca60b4d/main.py hash identically (118f1ca60b4d1fdd...)",
+  "data_lookup": "main.py:253 resolves actions.json from the code object's own filename, not the working directory, so the pack behaves the same from any checkout",
+  "determinism": "8 games replayed from both bands (6456 and 6472/6473) returned identical final cash in 8/8, 719 steps, statuses ACTIVE/DONE"
+ },
+ "correction_recorded": "An earlier reading of these same rows reported pipe18 losing to the shipping entry. That was an orientation error in a throwaway analysis script that sorted Chinese labels and reused the sort order as the sign. Recomputed with each row's own left/seat fields. Nothing wrong was committed; no conclusion from the earlier message is carried forward.",
+ "verdict": "DECIDED_ENTRY_SWITCH_WORTH_TAKING",
+ "decision_meaning": "The gap between us and the public layer is not a strategy gap we have to close with new modules: the pipe18 chassis already sits at the public leader's level within measurement (333 coins), while the shipping entry sits roughly 7,500 per round below both. The large term is which entry we ship.",
+ "not_done": [
+  "no module arm was assembled or run (advance-sell and planner stay as-is)",
+  "G0 assembly gate not started",
+  "no package built, no guard run, no upload, no slot or incumbent change, sealed band unread"
+ ],
+ "next_gate": "G0 - make pipe18 the shipping entry, require 720 steps to DONE with zero illegal actions and behaviour identical to the frozen chassis, then the paired run against the current entry on a registered band"
+}
