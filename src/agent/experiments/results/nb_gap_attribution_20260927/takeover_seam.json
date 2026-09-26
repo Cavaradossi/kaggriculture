@@ -1,0 +1,49 @@
+{
+ "card_id": "CARD-NB-GAP-ATTRIBUTION-20260927",
+ "gate": "G1 seam pricing",
+ "generated_at": "2026-09-26T22:07:17.425924+00:00",
+ "source": "python src/agent/experiments/results/nb_gap_attribution_20260927/price_takeover_seam.py",
+ "kind": "takeover_seam_pricing",
+ "seeds": [
+  8730,
+  8731,
+  8732,
+  8733,
+  8734,
+  8735,
+  8736,
+  8737
+ ],
+ "arms": {
+  "no_takeover_719": {
+   "seasons": 16,
+   "broken_seasons": 0,
+   "coins_vs_shipped_mean": -10.1,
+   "standard_error": 1401.4,
+   "coins_vs_shipped_median": -1907.5,
+   "positive_seasons": 4,
+   "tomato_left_in_shed_mean": 0,
+   "path": "D:\\project\\Kaggriculture.nb-gap-attribution\\src\\agent\\experiments\\results\\nb_gap_attribution_20260927\\arms\\takeover_719.py"
+  },
+  "shipped_takeover_at_480": {
+   "seasons": 16,
+   "broken_seasons": 0,
+   "coins_vs_shipped_mean": 0.0,
+   "standard_error": 0.0,
+   "coins_vs_shipped_median": 0.0,
+   "positive_seasons": 0,
+   "tomato_left_in_shed_mean": 0,
+   "path": "D:\\project\\kaggriculture\\.research\\slot_matrix_20260927\\in-slot-melon-takeover__d84bb60b0547.py"
+  },
+  "takeover_at_648": {
+   "seasons": 16,
+   "broken_seasons": 0,
+   "coins_vs_shipped_mean": -1164.6,
+   "standard_error": 464.5,
+   "coins_vs_shipped_median": -960.0,
+   "positive_seasons": 2,
+   "tomato_left_in_shed_mean": 0,
+   "path": "D:\\project\\Kaggriculture.nb-gap-attribution\\src\\agent\\experiments\\results\\nb_gap_attribution_20260927\\arms\\takeover_648.py"
+  }
+ }
+}
