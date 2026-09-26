@@ -104,7 +104,7 @@ bytes read **+140.1 coins per cluster (se 199.6, only 2 of 8 clusters positive)*
 floor is about **±400 coins per cluster**, carrying a **+120..140 bias toward whichever file loads
 first**. Anything under roughly 1,000 coins is a tendency, not a finding.
 
-| Edge (A − B, coins per cluster) | Median | SE | Same-sign clusters | Reading |
+| Edge (A − B, coins per cluster) | Mean | SE | Same-sign clusters | Reading |
 |---|---:|---:|---|---|
 | in-slot package − `v15-market-stack` | +13,804 | 1,656 | 8/8 | decided (35x the control floor) |
 | in-slot package − `nb2-2965-hybrid` | +13,220 | 2,252 | 8/8 | decided |
@@ -130,11 +130,13 @@ Two structural facts have to be said together with the table:
 - **`v15-market-stack` and `nb3-population-robust-economy` are one behaviour body.** Across 11 matched
   (opponent, seed) games their cash came out identical, although the two loadable files have different
   bytes. The seven packages are six behaviours, and the 09-21 dedup instrument did not group this pair.
-- **The cycle is real, and it lives at exactly this magnitude.** The in-slot package beats
-  `v15-market-stack` by 13,804, `v15-market-stack` and `nb1-shepherds-ledger` sit 12 coins apart, and
-  `nb1-shepherds-ledger` beats the in-slot package by 6,092. No total ordering produces 13.8k / 0.01k /
-  6.1k, which is the same shape as cards 50-51 and as the public-notebook reports of a kernel winning
-  12/12 on one opponent and losing 0/12 to another. **So this section ranks nothing and fits no
+- **The cycle is real, and it lives at exactly this magnitude.** On this band the in-slot package beats
+  `v15-market-stack` by 13,804, `nb1-shepherds-ledger` beats the in-slot package by 6,092, and
+  `nb1-shepherds-ledger` versus `v15-market-stack` reads 12 coins apart, which is inside the floor. The
+  closed triangle therefore rests on the older three-generation panel of 6,336 games (cards 50-51), which
+  measured it with a decided edge on every side; this band alone shows two decided sides and one
+  unresolved side, and the same shape appears in the public-notebook reports of a kernel winning 12/12 on
+  one opponent and losing 0/12 to another. **So this section ranks nothing and fits no
   Bradley-Terry model.**
 
 All this section can say responsibly about the slots is that among the bytes we hold, the only family
@@ -172,14 +174,44 @@ answers, and only one of them is the set the official score is computed from.
 the leaderboard score and the post-deadline tournament are both produced by the live matched pool. The
 local matrix is the right instrument for checking our own code against a named opponent and for
 attributing mechanisms; it is the wrong instrument for choosing which two packages to leave in the
-slots. The sentence immediately above ("the only family with a decided winning edge against the
+slots. The sentence earlier in this section ("the only family with a decided winning edge against the
 current in-slot package is `nb1-shepherds-ledger`") is therefore **not** an argument for putting
-`nb1-shepherds-ledger` in a slot, and it should not be read as one.
+`nb1-shepherds-ledger` in a slot, and it should not be read as one; the pooled two-band reading below
+additionally shows that sentence was wrong on its own terms.
 
 The registry forecloses the alternatives anyway, as of this reading: `current_incumbent_artifact_id` is
 `null` and every one of these rows carries `restore_eligible: false`, so no displaced package can be
 restored under `AGENTS.md`'s restore clause; changing a slot requires a fresh upload of new code, and no
 package we hold is both new and stronger than what is already in the slots.
+
+**One band is not a measurement, and a second band took two of the numbers above back (21:19Z).** The
+arrival screen registered a fresh band, `8720-8727`, and played it against four of the same held bodies,
+so the internal edges that the table above measured on `8700-8707` now have sixteen clusters instead of
+eight. The pooling script and its output are
+`src/agent/experiments/results/oss_night_arrival_screen_20260927/{pool_two_bands.py,pooled_two_band.json}`
+on branch `exp/win/oss-night-arrival-screen`; its per-band means reproduce the numbers in the table above
+to the coin, which is the check that the two files describe the same games.
+
+| Edge (A − B, coins per cluster) | 16-cluster mean | SE | Median | band 8700 | band 8720 | Reading |
+|---|---:|---:|---:|---:|---:|---|
+| in-slot package − `v15-market-stack` | +11,475 | 1,907 | +12,368 | +13,804 | +9,146 | decided |
+| in-slot package − `nb1-shepherds-ledger` | −4,506 | 1,576 | **−1,098** | −6,092 | −2,919 | decided, tail-carried |
+| in-slot package − `v53-opening-signature` | −4,427 | 1,926 | −1,594 | −6,528 | −2,327 | **decided, was not decided on one band** |
+| `nb1-shepherds-ledger` − `v15-market-stack` | −614 | 315 | −520 | −12 | −1,216 | not decided |
+
+Three consequences for how the table above may be used:
+
+1. `v53-opening-signature` also holds a decided winning edge against the bytes currently in the slot, so
+   the sentence "the only family with a decided winning edge is `nb1-shepherds-ledger`" was an artefact of
+   a single band and is withdrawn.
+2. The in-slot package's gap to `nb1-shepherds-ledger` is carried by a tail: mean −4,506 against median
+   −1,098, and the two bands differ by 3,173 coins on the same edge. Its direction is reproducible, its
+   size is not a level.
+3. This is the second time the same instrument has over-claimed from one band of eight clusters. Card 47
+   measured a byte-identical pair reading anywhere between −2,669 and −4,818 across six bands and closed
+   by demanding a multi-band design before any 500-coin edge is priced; tonight's own numbers confirm the
+   requirement rather than the earlier readings. **No single-band edge in this document should be quoted
+   as a magnitude, only as a sign.**
 
 **This section is not an upload instruction.** Re-uploading bytes we already shipped is not a
 challenger path under the gates: the restore clause in `AGENTS.md` requires the operator to name the

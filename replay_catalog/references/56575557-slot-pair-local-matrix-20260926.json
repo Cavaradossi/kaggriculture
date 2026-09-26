@@ -3,7 +3,7 @@
  "source": "python .research/slot_matrix_20260927/round_robin_slot_matrix.py <dir> --seeds 8700-8707 --workers 3 --out <rows> --summary <json>; same-bytes controls re-run with --workers 1 after a worker died to BrokenProcessPool at 4.3 GB free of 15.7 GB",
  "kind": "local_paired_edge_matrix_for_the_deadline_slot_choice",
  "why": "A slot choice has to compare artifacts we can actually upload on one body of evidence. Public scores taken at different times are not that evidence: a frozen reading and a live reading are on different scales, and this pool is cyclic.",
- "gate": "an edge is read as decided only when |median margin| exceeds 1000 coins (twice the same-bytes control's noise floor scale) and 2 x standard error; no Bradley-Terry fit",
+ "gate": "an edge is read as decided only when the mean margin over clusters, which is the field mean_margin_a_minus_b_coins, exceeds 1000 coins (twice the same-bytes control's noise floor scale) and twice its standard error; no Bradley-Terry fit. This wording corrects an earlier version of this row that said median margin while every reported number is a mean; the medians are in src/agent/experiments/results/oss_night_arrival_screen_20260927/pooled_two_band.json on branch exp/win/oss-night-arrival-screen, which also pools a second band.",
  "seed_band": {
   "band": "8700-8707",
   "free_check": "python tools/check_seed_band_free.py --band 8700-8707 --strict -> FREE, 224 registry copies, 52467 reservations, refs and worktrees scanned",
@@ -348,5 +348,5 @@
   "evidence": "11 matched (opponent, seed) games with identical cash for both packages",
   "consequence": "the held set is six behaviour bodies, not seven"
  },
- "reading": "The in-slot package d84bb60b0547 beats five of the other held bodies by 11.7k to 13.8k coins per cluster with 8/8 clusters the same sign, and loses to the nb1 shepherds-ledger family by about 6.1k (both the 09-24 bytes and the 09-26 update), while nb1 and v15 are within 12 coins of each other. That triangle cannot be produced by any ordering, so nothing here ranks the set."
+ "reading": "The in-slot package d84bb60b0547 beats five of the other held bodies by 11.7k to 13.8k coins per cluster with 8/8 clusters the same sign, and loses to the nb1 shepherds-ledger family by about 6.1k (both the 09-24 bytes and the 09-26 update), while nb1 and v15 are within 12 coins of each other. That triangle cannot be produced by any ordering, so nothing here ranks the set. | SUPERSEDED IN PART at 21:19Z: pooling band 8700-8707 with band 8720-8727 makes the in-slot package's loss to v53-opening-signature decided (mean -4,427, se 1,926), so nb1-shepherds-ledger is not the only held body with a decided edge over it, and the nb1 edge itself is tail-carried (mean -4,506 against median -1,098). Single-band magnitudes here are signs, not levels."
 }
