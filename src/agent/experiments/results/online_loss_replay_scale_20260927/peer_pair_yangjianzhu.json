@@ -1,0 +1,64 @@
+{
+ "card_id": "CARD-ONLINE-LOSS-REPLAY-SCALE-20260927",
+ "kind": "peer_pair_reading",
+ "captured_at": "2026-09-26T22:50:20+00:00",
+ "source": "python tools/submission_episode_snapshot.py --submission-id 56575557 ... then python tools/sync_submission_replays.py 56575557 --replay-root D:/project/kaggriculture/replay --catalog-root <this branch>/replay_catalog --budget-gb 14, then reading the two recordings",
+ "opponent": {
+  "team_id": 16942429,
+  "team_name": "yangjian zhu",
+  "public_kernel_found": false,
+  "search_commands": [
+   "python tools/kaggle_cli.py kernels list --competition kaggriculture -s yangjian",
+   "python tools/kaggle_cli.py kernels list --competition kaggriculture --user yangjianzhu"
+  ]
+ },
+ "ours": {
+  "submission_id": "56575557",
+  "package_source_sha256": "d84bb60b0547"
+ },
+ "episodes": [
+  {
+   "episode_id": 113700280,
+   "created_at": "2026-09-26T12:32:45.999Z",
+   "seed": 526739835,
+   "outcome": "W",
+   "our_cash": 110813.0,
+   "opponent_cash": 101648.0,
+   "margin": 9165.0,
+   "our_cash_day26": 93230.0,
+   "opponent_cash_day26": 85763.0,
+   "our_last_two_days_gain": 8897.0,
+   "opponent_last_two_days_gain": 8924.0
+  },
+  {
+   "episode_id": 113701451,
+   "created_at": "2026-09-26T12:36:46.852Z",
+   "seed": 1964969593,
+   "outcome": "L",
+   "our_cash": 95585.0,
+   "opponent_cash": 99689.0,
+   "margin": -4104.0,
+   "our_cash_day26": 74905.0,
+   "opponent_cash_day26": 70275.0,
+   "our_last_two_days_gain": 10076.0,
+   "opponent_last_two_days_gain": 13640.0
+  }
+ ],
+ "same_seed": false,
+ "reading": "The two games do not share a seed, so this is not a controlled comparison. Our daily action profile is nearly identical across them and we lead on every day up to day 26 in both. The loss happens at the end: the peer converts 13,640 coins in the last two days against our 10,076, and overtakes us at day 28. Their own score moves only 1,959 coins between the two games while ours moves 15,228, so the swing is on our side of the table. This is the shape a solid tape with no late-game adaptation produces, and it names the window the operator's small-fast-online-or-burned-into-tape rule should target.",
+ "latest_live_record_at_this_moment": {
+  "episodes": 63,
+  "wins": 52,
+  "losses": 0,
+  "self_play": 1,
+  "win_rate": 0.8387,
+  "our_reward_mean": 109408.2,
+  "opponent_reward_mean": 94352.3,
+  "our_reward_median": 107800.0,
+  "quadrants_at_end_histogram": {
+   "3": 52,
+   "4": 10
+  }
+ },
+ "not_yet_done": "the full 1,600-episode grouped contrast, whose primary quantity is now the last-two-day cash share"
+}
