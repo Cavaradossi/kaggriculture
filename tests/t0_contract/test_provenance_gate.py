@@ -101,6 +101,36 @@ def test_internal_splits_are_not_treated_as_external_evidence(catalog):
     assert gate.check() == [], "our own bands are not rule-1 external evidence"
 
 
+def test_a_capture_outside_the_prefix_list_is_still_required_to_be_declared(catalog):
+    """Naming is not a way to opt out: the file carrying the triple is the signal."""
+    references, list_path = catalog
+    _write(references, "live_slot_strength_panel_2026-09-30.json", COMPLETE)
+    _declare(list_path, [])
+    problems = gate.check()
+    assert any("live_slot_strength_panel" in p and "not declared" in p for p in problems), problems
+
+
+def test_a_reviewer_may_declare_a_complete_file_not_evidence_but_must_say_why(catalog):
+    references, list_path = catalog
+    _write(references, "operator-identity.json", COMPLETE)
+    _declare(list_path, [_row("operator-identity.json", False,
+                              not_evidence_reason="our own team identity, not an external observation")])
+    assert gate.check() == []
+    _declare(list_path, [_row("operator-identity.json", False, not_evidence_reason="   ")])
+    assert any("empty not_evidence_reason" in p for p in gate.check())
+
+
+def test_seeding_preserves_a_reviewers_not_evidence_judgement(catalog):
+    """--seed runs after adding a capture, so it must not quietly re-declare what a reviewer excluded."""
+    references, list_path = catalog
+    _write(references, "operator-identity.json", COMPLETE)
+    _declare(list_path, [_row("operator-identity.json", False,
+                              not_evidence_reason="our own identity, not an external observation")])
+    seeded = {Path(r["path"]).name: r for r in gate.build_list()["evidence"]}
+    assert seeded["operator-identity.json"]["citable"] is False
+    assert "not an external observation" in seeded["operator-identity.json"]["not_evidence_reason"]
+
+
 def test_seed_output_round_trips_through_the_gate(catalog):
     references, list_path = catalog
     _write(references, "leaderboard-2026-09-30.json", COMPLETE)

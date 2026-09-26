@@ -7,6 +7,27 @@
  "rule": "citable=true requires captured_at + source + kind in the file itself; the gate re-reads the bytes rather than trusting this row",
  "evidence": [
   {
+   "path": "replay_catalog/references/artifact-recoverability-2026-09-22T2105Z.json",
+   "citable": false,
+   "not_evidence_reason": "derived diagnostic over our own retained tarballs; no outside observation"
+  },
+  {
+   "path": "replay_catalog/references/community-intel-2026-09-15.json",
+   "citable": false,
+   "not_evidence_reason": "operator-supplied messages kept as a lead register; the file's own kind records it as unverified, so rule 1 forbids citing it"
+  },
+  {
+   "path": "replay_catalog/references/community-intel-2026-09-16-kaggle-discussion.json",
+   "citable": false,
+   "not_evidence_reason": "discussion titles and snippets only, kept as a lead register; the file's own kind records it as unverified, re-read the threads to cite"
+  },
+  {
+   "path": "replay_catalog/references/episode-window-2026-09-22T2223Z.json",
+   "citable": true,
+   "captured_at": "2026-09-22T22:23:41Z",
+   "kind": "kaggle_episode_window_listing"
+  },
+  {
    "path": "replay_catalog/references/frozen-pool.json",
    "citable": false,
    "missing_fields": [
@@ -96,6 +117,30 @@
    "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
   },
   {
+   "path": "replay_catalog/references/live-slot-state-2026-09-22T2103Z.json",
+   "citable": true,
+   "captured_at": "2026-09-22T21:02:34Z",
+   "kind": "derived_diagnostic"
+  },
+  {
+   "path": "replay_catalog/references/live-slot-state-2026-09-22T2145Z.json",
+   "citable": true,
+   "captured_at": "2026-09-22T21:45:19Z",
+   "kind": "kaggle_cli_submission_list"
+  },
+  {
+   "path": "replay_catalog/references/live-slot-state-2026-09-22T2234Z.json",
+   "citable": true,
+   "captured_at": "2026-09-22T22:34:27Z",
+   "kind": "kaggle_cli_submission_list"
+  },
+  {
+   "path": "replay_catalog/references/live-slot-state-2026-09-23T0118Z.json",
+   "citable": true,
+   "captured_at": "2026-09-23T01:18:40Z",
+   "kind": "kaggle_cli_submission_list"
+  },
+  {
    "path": "replay_catalog/references/onlyfarms-56176853-bounded-2026-09-13.json",
    "citable": true,
    "captured_at": "2026-09-13T04:57:24.719863+00:00",
@@ -160,6 +205,17 @@
    "citable": true,
    "captured_at": "2026-09-15T16:16:03.528861+00:00",
    "kind": "submission_episode_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/operator-identity.json",
+   "citable": false,
+   "not_evidence_reason": "our own Kaggle identity, read once to label episodes; it is not an observation of anything outside this repository"
+  },
+  {
+   "path": "replay_catalog/references/oss-arrivals-2026-09-26b.json",
+   "citable": true,
+   "captured_at": "2026-09-26T11:26:54.680835+00:00",
+   "kind": "oss_arrivals_panel_evidence"
   },
   {
    "path": "replay_catalog/references/oss-behaviour-dedupe-2026-09-21.json",
@@ -270,6 +326,12 @@
    "kind": "oss_notebook_capture_index"
   },
   {
+   "path": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+   "citable": true,
+   "captured_at": "2026-09-22T14:33:27.101023+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
    "path": "replay_catalog/references/oss-families.json",
    "citable": true,
    "captured_at": "2026-09-14T09:00:41.034614+00:00",
@@ -294,9 +356,21 @@
    "kind": "pairwise strength ladder over reproduced agents"
   },
   {
+   "path": "replay_catalog/references/oss-ladder-2026-09-25-band6456.json",
+   "citable": true,
+   "captured_at": "2026-09-25T02:54:25.972470+00:00",
+   "kind": "pairwise strength ladder over reproduced agents, nodes keyed by content hash"
+  },
+  {
+   "path": "replay_catalog/references/oss-ladder-2026-09-25-collapsed-all-bands.json",
+   "citable": true,
+   "captured_at": "2026-09-25T02:57:13.016409+00:00",
+   "kind": "pairwise strength ladder over reproduced agents, nodes keyed by content hash"
+  },
+  {
    "path": "replay_catalog/references/oss-lineage-dag.json",
    "citable": true,
-   "captured_at": "2026-09-22T13:53:02.029203+00:00",
+   "captured_at": "2026-09-26T11:22:30.753123+00:00",
    "kind": "oss_lineage_dag"
   },
   {
@@ -304,6 +378,18 @@
    "citable": true,
    "captured_at": "2026-09-19T01:07:14.877000+00:00",
    "kind": "oss_mechanism_inventory"
+  },
+  {
+   "path": "replay_catalog/references/oss-pool-cycle-2026-09-26.json",
+   "citable": true,
+   "captured_at": "2026-09-26T12:06:43.470736+00:00",
+   "kind": "oss_arrivals_panel_evidence"
+  },
+  {
+   "path": "replay_catalog/references/oss-refresh-2026-09-22-new.json",
+   "citable": true,
+   "captured_at": "2026-09-22T14:33:27.101023+00:00",
+   "kind": "oss_refresh_and_screen"
   },
   {
    "path": "replay_catalog/references/oss-refresh-2026-09-22.json",
@@ -322,6 +408,11 @@
    "citable": true,
    "captured_at": "2026-09-16T14:00:05.5535671+00:00",
    "kind": "own_submission_state_observation"
+  },
+  {
+   "path": "replay_catalog/references/research-method-classification.json",
+   "citable": false,
+   "not_evidence_reason": "internal index compiled from our own preregistration, implementation and result paths"
   },
   {
    "path": "replay_catalog/references/stable-top50-hq-2026-09-18.json",
@@ -370,6 +461,11 @@
    "citable": true,
    "captured_at": "2026-09-18T11:09:33.846221+00:00",
    "kind": "top_tier_loss_sample"
+  },
+  {
+   "path": "replay_catalog/references/strategy-module-registry.json",
+   "citable": false,
+   "not_evidence_reason": "hand-curated internal registry of our own modules, not an external capture"
   },
   {
    "path": "replay_catalog/references/submission-56277621-episode-snapshot-2026-09-16T1145Z.json",
@@ -484,6 +580,30 @@
    "citable": true,
    "captured_at": "2026-09-17T05:03:18.897539+00:00",
    "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/tmp-oss-method-rescan-alperen5252525__kaggriculture-before-dawn-stock-cash-sales.json",
+   "citable": true,
+   "captured_at": "2026-09-18T14:24:29.572887+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/tmp-oss-method-rescan-anhadmahajan06__kaggriculture-autonomous-ai-farming-agent.json",
+   "citable": true,
+   "captured_at": "2026-09-18T14:24:22.955148+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/tmp-oss-method-rescan-lynnsakurai__farming-score-v2-a-better-approach.json",
+   "citable": true,
+   "captured_at": "2026-09-18T14:24:16.892736+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/tmp-oss-method-rescan-sunil123kumar__kaggriculture-v8.json",
+   "citable": true,
+   "captured_at": "2026-09-18T14:24:43.066328+00:00",
+   "kind": "oss_notebook_capture_index"
   },
   {
    "path": "replay_catalog/references/top-live-2026-08-13.json",
@@ -663,6 +783,18 @@
    "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
   },
   {
+   "path": "replay_catalog/references/tschinkel-current-replays-2026-09-15.json",
+   "citable": true,
+   "captured_at": "2026-09-15T08:02:55.801193+00:00",
+   "kind": "tschinkel_current_replay_catalog"
+  },
+  {
+   "path": "replay_catalog/references/tschinkel-current-submissions-2026-09-15.json",
+   "citable": true,
+   "captured_at": "2026-09-15T08:06:24.425350+00:00",
+   "kind": "team_submission_episode_snapshot"
+  },
+  {
    "path": "replay_catalog/references/v46-pipe7-episode-snapshot-2026-09-17T0503Z.json",
    "citable": true,
    "captured_at": "2026-09-17T05:03:43.236316+00:00",
@@ -700,42 +832,6 @@
    "citable": true,
    "captured_at": "2026-09-21T01:54:34.923571+00:00",
    "kind": "v53_weedlag_static_replay_diagnostic"
-  },
-  {
-   "path": "replay_catalog/references/oss-captures-2026-09-22-new.json",
-   "citable": true,
-   "captured_at": "2026-09-22T14:33:27.101023+00:00",
-   "kind": "oss_notebook_capture_index"
-  },
-  {
-   "path": "replay_catalog/references/oss-ladder-2026-09-25-band6456.json",
-   "citable": true,
-   "captured_at": "2026-09-25T02:54:25.972470+00:00",
-   "kind": "pairwise strength ladder over reproduced agents, nodes keyed by content hash"
-  },
-  {
-   "path": "replay_catalog/references/oss-ladder-2026-09-25-collapsed-all-bands.json",
-   "citable": true,
-   "captured_at": "2026-09-25T02:57:13.016409+00:00",
-   "kind": "pairwise strength ladder over reproduced agents, nodes keyed by content hash"
-  },
-  {
-   "path": "replay_catalog/references/oss-refresh-2026-09-22-new.json",
-   "citable": true,
-   "captured_at": "2026-09-22T14:33:27.101023+00:00",
-   "kind": "oss_refresh_and_screen"
-  },
-  {
-   "path": "replay_catalog/references/oss-arrivals-2026-09-26b.json",
-   "citable": true,
-   "captured_at": "2026-09-26T11:26:54.680835+00:00",
-   "kind": "oss_arrivals_panel_evidence"
-  },
-  {
-   "path": "replay_catalog/references/oss-pool-cycle-2026-09-26.json",
-   "citable": true,
-   "captured_at": "2026-09-26T12:06:43.470736+00:00",
-   "kind": "oss_arrivals_panel_evidence"
   }
  ]
 }

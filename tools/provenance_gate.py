@@ -12,11 +12,16 @@ This tool owns a single reviewed list, `replay_catalog/external-evidence.json`, 
 file as external evidence and say whether it is citable. The gate cross-checks each row against the
 actual JSON bytes, so the list cannot quietly drift into claiming provenance the file does not have.
 Files classified as external but missing from the list are violations too, which is what stops a new
-capture from landing uncited-but-citable.
+capture from landing uncited-but-citable. A file is classified external on either of two signals: its
+name starts with a known external prefix, or the file itself carries the `captured_at` + `source` +
+`kind` triple. The name-only rule was fail-open, because a capture could simply be named something the
+prefix list does not mention.
 
 Internal readouts (our own screens and diagnostics) are out of scope for this gate: rule 1 is about
-external observations. Classifying a file as internal is a claim made in the list's `why` column, not
-something this tool can verify from bytes.
+external observations. Classifying a file as internal is now a claim a reviewer must make in the open,
+either through an internal-band suffix (`-screen`, `-census`, `-train`, ...) or through a
+`not_evidence_reason` on the row, which covers both a file that is not an observation at all and
+an external capture that is not citable as evidence. The gate refuses an empty reason.
 
 Run:  python tools/provenance_gate.py --check
       python tools/provenance_gate.py --seed   # rebuild the list from current bytes (review it)
@@ -50,16 +55,29 @@ INTERNAL_MARKER = re.compile(
     r"[-_](train|validation|val|holdout|screen|census|sweep|diagnostics?|review)$", re.IGNORECASE)
 
 
-def classify_external(names):
+def classify_external(names, payloads=None):
     """Split tracked reference filenames into external evidence and everything else.
 
     A name matching an internal split or readout (`-train`, `-screen`, `-census`, ...) is not
     external evidence even when it starts with `top-` or `oss-`: those suffixes mark a band we
     allocated ourselves, and rule 1 governs observations taken from outside this repository.
+
+    The name alone was fail-open. Captures whose file names do not start with a listed prefix
+    (`live_slot_strength_panel_...`, `56575557-slot-pair-local-matrix-...`) were classified internal,
+    so a new external observation could land with no declaration and no citation check, which is
+    exactly how a stale opponent pool leaks into a decision. A file that carries the rule-1 triple
+    itself is an external observation by definition, so that is the second signal.
     """
     stem = lambda n: n[:-5] if n.endswith(".json") else n
+
+    def is_observation(name):
+        if payloads is None:
+            return not missing_fields(read_payload(REFERENCES / name))
+        return not missing_fields(payloads.get(name))
+
     external = sorted(n for n in names
-                      if EXTERNAL_PATTERN.match(n) and not INTERNAL_MARKER.search(stem(n)))
+                      if (EXTERNAL_PATTERN.match(n) or is_observation(n))
+                      and not INTERNAL_MARKER.search(stem(n)))
     return external, sorted(n for n in names if n not in external)
 
 
@@ -78,17 +96,33 @@ def missing_fields(payload):
 
 
 def build_list():
-    """Rebuild every row from the files as they are on disk right now."""
+    """Rebuild every row from the files as they are on disk right now.
+
+    A reviewer's `not_evidence_reason` survives, refreshed against the current bytes: --seed is also
+    the command run after adding a capture, and silently dropping that judgement would turn a stated
+    decision back into an automatic `citable: true`.
+    """
+    kept = {}
+    if LIST_PATH.is_file():
+        for row in json.loads(LIST_PATH.read_text(encoding="utf-8-sig")).get("evidence", []):
+            if row.get("not_evidence_reason"):
+                kept[row["path"]] = row
     names = sorted(p.name for p in REFERENCES.glob("*.json"))
     external, _other = classify_external(names)
     rows = []
     for name in external:
+        rel = "replay_catalog/references/%s" % name
         payload = read_payload(REFERENCES / name)
         gone = missing_fields(payload)
         if payload.get("__unreadable__"):
             gone = list(REQUIRED_FIELDS)
+        if rel in kept:
+            row = dict(kept[rel])
+            row["citable"] = False
+            rows.append(row)
+            continue
         row = {
-            "path": "replay_catalog/references/%s" % name,
+            "path": rel,
             "citable": not gone,
         }
         if gone:
@@ -135,6 +169,14 @@ def check():
         path = ROOT / rel
         if not path.is_file():
             problems.append("%s is declared in %s but no longer exists" % (rel, LIST_PATH.name))
+            continue
+        if "not_evidence_reason" in row:
+            # A reviewer's claim that the file is not an observation at all (our own registry that
+            # happens to use the same key names). The gate cannot verify that from bytes, so it
+            # requires the reason to be stated and stops treating the file as citable evidence.
+            if not str(row["not_evidence_reason"] or "").strip():
+                problems.append("%s is declared not evidence but carries an empty not_evidence_reason"
+                                % rel)
             continue
         gone = missing_fields(read_payload(path))
         if row.get("citable") and gone:

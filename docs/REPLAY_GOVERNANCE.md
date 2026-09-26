@@ -162,6 +162,18 @@ plant/structure/animal 峰值。submission manifest 还记录动态分数快照�
   oracle。
 - 手工高分对局是带选择偏差的证据快照，不能据少量样本估计比赛总体分布。
 
+**出处门禁的分类信号（2026-09-26 起）**：`tools/provenance_gate.py` 判断一个 `references/` 文件是不是外部证据，
+看两个信号，任一命中即算外部：**文件名前缀**，或**文件自己带 `captured_at`＋`source`＋`kind` 三件套**。
+只看前缀是 fail-open 的——2026-09-26 实测有 **17 份**带完整三件套的外部读数（`live-slot-state-*` 四次 CLI 提交列表、
+`episode-window-*`、`tschinkel-current-*` 两份他人数据、四份 `tmp-oss-method-rescan-*` 抓取索引、以及 `community-intel-*` 等）
+因为名字不在前缀表里而**从未被门禁查过**，这正是"过期对手池混进决策"的漏口。
+判为内部现在必须在台账里留下理由：要么用内部带次后缀（`-screen`／`-census`／`-train`），要么在行上写 `not_evidence_reason`
+（本次 6 份走这条：`operator-identity` 是我们自己的身份、`research-method-classification` 与 `strategy-module-registry`
+是内部索引、`artifact-recoverability` 是对自家 tar 的派生诊断、两份 `community-intel` 文件自带的 `kind` 就写着 unverified）。
+空理由＝违规。`--seed` 会保留这些理由，不会把审核判断重新写成 `citable: true`。
+**引用任何 `references/` 文件前，先确认它的 `source` 真能重跑**：本轮另修两处硬编码 `source` 的仪器
+（`tools/submission_episode_snapshot.py`、`tools/live_slot_strength_panel.py`），同类手写 `source` 的约 20 支工具尚未清扫。
+
 ## 标准流程
 
 增量下载 submission 并生成 catalog：
