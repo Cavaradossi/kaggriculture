@@ -24,6 +24,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.isolated_file_agent import fingerprint_vs_pass  # noqa: E402
+from tools.kaggle_cli import kaggle_env, kaggle_executable  # noqa: E402
 from tools.opponent_shelf import extract_notebook  # noqa: E402
 
 
@@ -65,9 +66,11 @@ def pull_source(source: str, pull_root: Path) -> dict:
     source_root = pull_root / slug_dir(source)
     source_root.mkdir(parents=True, exist_ok=True)
     destination = Path(tempfile.mkdtemp(prefix="capture-", dir=source_root))
-    kaggle = ROOT / ".venv" / "Scripts" / "kaggle.exe"
-    exe = str(kaggle if kaggle.exists() else "kaggle")
-    command = [exe, "kernels", "pull", source, "-p", str(destination), "-m"]
+    # One executable lookup and one proxy setting, both owned by tools/kaggle_cli.py. Inlining
+    # `ROOT/.venv/Scripts/kaggle.exe` here made intake unusable from a linked worktree (no .venv of
+    # its own), and the bare "kaggle" fallback then died with a WinError 2 traceback instead of a
+    # record; this call also had no NO_PROXY, which the CLI module documents as mandatory.
+    command = [kaggle_executable(), "kernels", "pull", source, "-p", str(destination), "-m"]
     captured_at = utc_now()
     result = subprocess.run(
         command,
@@ -76,6 +79,7 @@ def pull_source(source: str, pull_root: Path) -> dict:
         text=True,
         encoding="utf-8",
         errors="replace",
+        env=kaggle_env(),
         timeout=120,
     )
     return {

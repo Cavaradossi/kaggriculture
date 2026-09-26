@@ -12,11 +12,20 @@ import json
 import os
 import subprocess
 import io
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+# One executable lookup and one NO_PROXY setting, owned by tools/kaggle_cli.py. Its own comment says
+# it is the single allowed place that sets NO_PROXY; this file used to hard-code
+# `ROOT/.venv/Scripts/kaggle.exe`, which does not exist in a linked worktree.
+from tools.kaggle_cli import kaggle_env, kaggle_executable  # noqa: E402
+
 DEFAULT_ROOT = ROOT / ".research" / "open_source"
 SOURCES = (
     "destbreso/97-predictable-extracting-decision-trees",
@@ -56,10 +65,9 @@ def pull(source: str, root: Path) -> dict:
     slug = source.replace("/", "__")
     destination = root / slug / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     destination.mkdir(parents=True, exist_ok=True)
-    kaggle_exe = ROOT / ".venv" / "Scripts" / "kaggle.exe"
-    command = [str(kaggle_exe if kaggle_exe.exists() else "kaggle"), "kernels", "pull", source, "-p", str(destination), "-m"]
+    command = [kaggle_executable(), "kernels", "pull", source, "-p", str(destination), "-m"]
     captured_at = datetime.now(timezone.utc).isoformat()
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, env=kaggle_env())
     files = []
     for path in sorted(destination.rglob("*")):
         if path.is_file():

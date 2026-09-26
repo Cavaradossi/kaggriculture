@@ -72,6 +72,21 @@ def run_kaggle(*args, timeout=120, check=True):
     )
 
 
+def _relay_streams():
+    """Make our own stdout and stderr able to carry what the child printed.
+
+    2026-09-21 forced UTF-8 on the child, and 2026-09-26 showed the relay itself was still the
+    problem: `kernels list` prints team titles containing `Ø` and emoji, the Windows default stream
+    is GBK, so the tool crashed with UnicodeEncodeError *after* a successful query and returned 1.
+    A read-only query that dies while echoing is worse than one that fails, because the caller sees
+    an empty file and reads it as "no new kernels".
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="replace")
+
+
 def main(argv=None):
     """Forward this script's arguments to the Kaggle CLI and relay what it printed.
 
@@ -80,15 +95,28 @@ def main(argv=None):
     entry point. A read-only query that returns empty output is indistinguishable from
     a query that found nothing, so an unusable invocation must fail loudly instead.
     """
-    args = list(sys.argv[1:] if argv is None else argv)
+    raw = list(sys.argv[1:] if argv is None else argv)
+    timeout = 120.0
+    args = []
+    for item in raw:
+        if item.startswith("--timeout="):
+            timeout = float(item.split("=", 1)[1])
+        else:
+            args.append(item)
+    _relay_streams()
     if not args:
-        print("usage: python tools/kaggle_cli.py <kaggle arguments...>", file=sys.stderr)
+        print("usage: python tools/kaggle_cli.py [--timeout=SECONDS] <kaggle arguments...>",
+              file=sys.stderr)
         return 2
     try:
-        result = run_kaggle(*args, check=False)
+        result = run_kaggle(*args, timeout=timeout, check=False)
     except FileNotFoundError as exc:
         print(f"kaggle_cli: {exc}", file=sys.stderr)
         return 127
+    except subprocess.TimeoutExpired:
+        print(f"kaggle_cli: no answer within {timeout}s; the query was not completed",
+              file=sys.stderr)
+        return 124
     sys.stdout.write(result.stdout)
     sys.stderr.write(result.stderr)
     return result.returncode
