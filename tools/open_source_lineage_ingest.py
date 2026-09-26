@@ -4,12 +4,19 @@ The tool never executes notebook cells. It only asks Kaggle for the notebook
 bytes, extracts standalone agent files using the repository's static extractor,
 hashes payloads, and optionally runs a seed-0 PASS identity probe on extracted
 agents.
+
+Novelty is answered before anything is packaged or promoted: every capture is
+compared against what we have already shipped (`replay_catalog/submission_artifacts.json`
+plus `docs/SUBMISSIONS.md`) and against what we already hold in the public-object
+library. A fresh pull of a notebook we already uploaded is an update of shipping
+code, not a candidate.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -19,6 +26,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RESEARCH_ROOT = ROOT / ".research" / "open_source"
 DEFAULT_EXTRACT_ROOT = DEFAULT_RESEARCH_ROOT / "extracted_agents"
+DEFAULT_ARTIFACT_REGISTRY = ROOT / "replay_catalog" / "submission_artifacts.json"
+DEFAULT_SUBMISSION_LEDGER = ROOT / "docs" / "SUBMISSIONS.md"
+DEFAULT_LINEAGE_DAG = ROOT / "replay_catalog" / "references" / "oss-lineage-dag.json"
+
+HASH_PATTERN = re.compile(r"\b[0-9a-f]{64}\b")
+SUBMISSION_ID_PATTERN = re.compile(r"\b56\d{6}\b")
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -30,6 +43,7 @@ from tools.opponent_shelf import extract_notebook  # noqa: E402
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
 
 
 def sha256_file(path: Path) -> str:
@@ -157,21 +171,154 @@ def ingest_source(source: str, pull_root: Path, extract_root: Path, probe: bool)
     }
 
 
-def main() -> int:
+def _add(index: dict, key, reference: str) -> None:
+    if key:
+        index.setdefault(str(key).strip(), []).append(reference)
+
+
+def shipped_identity_index(artifact_registry: Path = DEFAULT_ARTIFACT_REGISTRY,
+                           submission_ledger: Path = DEFAULT_SUBMISSION_LEDGER) -> dict:
+    """Hashes and upstream notebook slugs for code we already put online.
+
+    Two sources are read on purpose. The artifact registry is the intended single source, but
+    uploads recorded only in the ledger would otherwise be invisible, which is exactly how a
+    re-pull of an already-shipped notebook got as far as being packaged. A match found only in
+    the ledger is reported as a registry gap instead of being silently trusted.
+    """
+    index = {"hashes": {}, "upstream_slugs": {}}
+    if artifact_registry.is_file():
+        registry = json.loads(artifact_registry.read_text(encoding="utf-8"))
+        for row in registry.get("artifacts", []):
+            reference = "registry:%s" % row.get("artifact_id")
+            for field in ("source_sha256", "member_main_sha256", "package_sha256",
+                          "canonical_sha256", "canonical_sha256_v1", "canonical_sha256_v2",
+                          "canonical_sha256_v3", "legacy_canonical_sha256"):
+                _add(index["hashes"], row.get(field), reference)
+            _add(index["upstream_slugs"], (row.get("lineage") or {}).get("source"), reference)
+    if submission_ledger.is_file():
+        ledger_lines = submission_ledger.read_text(encoding="utf-8", errors="replace").splitlines()
+        for number, line in enumerate(ledger_lines, start=1):
+            submission_ids = SUBMISSION_ID_PATTERN.findall(line)
+            reference = "ledger:docs/SUBMISSIONS.md:%d" % number
+            if submission_ids:
+                reference += " (%s)" % ",".join(sorted(set(submission_ids)))
+            for digest in HASH_PATTERN.findall(line):
+                _add(index["hashes"], digest, reference)
+    return index
+
+
+def library_identity_index(lineage_dag: Path = DEFAULT_LINEAGE_DAG) -> dict:
+    """Hashes and seed-0 PASS digests of public objects already held locally."""
+    index = {"hashes": {}, "digests": {}}
+    if not lineage_dag.is_file():
+        return index
+    graph = json.loads(lineage_dag.read_text(encoding="utf-8"))
+    for node in graph.get("nodes", []):
+        reference = "dag:%s" % (node.get("id") or node.get("kernel_id") or node.get("main_sha256"))
+        _add(index["hashes"], node.get("main_sha256"), reference)
+        _add(index["digests"], (node.get("identity_probe") or {}).get("digest"), reference)
+    return index
+
+
+def novelty(record: dict, shipped: dict, library: dict) -> dict:
+    """Answer "is this new code" before anything is packaged, promoted, or uploaded."""
+    kernel = record.get("kernel_id")
+    main_sha = record.get("decoded_main_sha256")
+    digest = (record.get("identity_probe") or {}).get("digest")
+    # A capture that was already merged into the lineage graph must not be reported as something
+    # the library already held; that match is the capture itself.
+    own_node = "dag:source:%s" % kernel
+    if not main_sha:
+        return {"verdict": "NO_LOADABLE_AGENT", "matched_against": [], "registry_gap": False}
+
+    matches = shipped["hashes"].get(main_sha, [])
+    if matches:
+        return {"verdict": "ALREADY_SHIPPED_BYTES", "matched_against": matches,
+                "registry_gap": not any(item.startswith("registry:") for item in matches)}
+    upstream_matches = shipped["upstream_slugs"].get(kernel, [])
+    if upstream_matches:
+        return {"verdict": "UPDATED_VERSION_OF_SHIPPED", "matched_against": upstream_matches,
+                "registry_gap": not any(item.startswith("registry:") for item in upstream_matches)}
+    held = [item for item in library["hashes"].get(main_sha, []) if item != own_node]
+    if digest:
+        held += [item for item in library["digests"].get(digest, []) if item != own_node]
+    if held:
+        return {"verdict": "ALREADY_IN_LOCAL_LIBRARY", "matched_against": held,
+                "registry_gap": False}
+    return {"verdict": "NEW_BYTES_NOT_PREVIOUSLY_HELD", "matched_against": [],
+            "registry_gap": False}
+
+
+UPLOAD_RULE = ("Only a capture verdicted NEW_BYTES_NOT_PREVIOUSLY_HELD may be packaged for "
+               "upload, and only after the paired screen shows it beats every pool member.")
+
+
+def annotate_novelty(records: list, shipped: dict, library: dict) -> dict:
+    """Attach the novelty verdict to every record and summarise what the index proved."""
+    counts: dict[str, int] = {}
+    gaps = []
+    for record in records:
+        verdict = novelty(record, shipped, library)
+        record["novelty"] = verdict
+        counts[verdict["verdict"]] = counts.get(verdict["verdict"], 0) + 1
+        if verdict["registry_gap"]:
+            gaps.append({"kernel_id": record.get("kernel_id"),
+                         "matched_against": verdict["matched_against"]})
+    return {"verdict_counts": counts, "registry_gaps": gaps, "upload_rule": UPLOAD_RULE,
+            "shipped_hashes_indexed": len(shipped["hashes"]),
+            "shipped_upstream_slugs_indexed": len(shipped["upstream_slugs"]),
+            "library_hashes_indexed": len(library["hashes"]),
+            "library_digests_indexed": len(library["digests"])}
+
+
+def print_verdicts(records: list) -> None:
+    for record in records:
+        verdict = record.get("novelty") or {}
+        main_sha = (record.get("decoded_main_sha256") or "-")[:12]
+        matches = ",".join(verdict.get("matched_against", [])) or "-"
+        print("%-58s %-10s %-12s %-32s %s" % (
+            record.get("kernel_id", "?")[:58], (main_sha if main_sha != "-" else "-"),
+            verdict.get("verdict", "?")[:32], matches[:40], ""))
+
+
+def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", action="append", required=True)
-    parser.add_argument("--pull-root", type=Path, required=True)
+    parser.add_argument("--source", action="append", default=[],
+                        help="notebook slug to pull; repeat. Omit when using --score-index.")
+    parser.add_argument("--pull-root", type=Path)
     parser.add_argument("--extract-root", type=Path, default=DEFAULT_EXTRACT_ROOT)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--probe", action="store_true")
-    args = parser.parse_args()
+    parser.add_argument("--score-index", type=Path,
+                        help="score an existing capture index instead of pulling anything")
+    parser.add_argument("--artifact-registry", type=Path, default=DEFAULT_ARTIFACT_REGISTRY)
+    parser.add_argument("--submission-ledger", type=Path, default=DEFAULT_SUBMISSION_LEDGER)
+    parser.add_argument("--lineage-dag", type=Path, default=DEFAULT_LINEAGE_DAG)
+    args = parser.parse_args(argv)
 
+    out = args.out if args.out.is_absolute() else ROOT / args.out
+    shipped = shipped_identity_index(args.artifact_registry, args.submission_ledger)
+    library = library_identity_index(args.lineage_dag)
+
+    if args.score_index:
+        index = json.loads((args.score_index if args.score_index.is_absolute()
+                            else ROOT / args.score_index).read_text(encoding="utf-8"))
+        records = index["captures"]
+        index["novelty"] = annotate_novelty(records, shipped, library)
+        index["novelty_scored_at"] = utc_now()
+        out.write_text(json.dumps(index, indent=2, ensure_ascii=False), encoding="utf-8")
+        print_verdicts(records)
+        print(json.dumps(index["novelty"], indent=2))
+        return 0
+
+    if not args.source or args.pull_root is None:
+        parser.error("--source and --pull-root are required unless --score-index is given")
     pull_root = args.pull_root if args.pull_root.is_absolute() else ROOT / args.pull_root
     extract_root = args.extract_root if args.extract_root.is_absolute() else ROOT / args.extract_root
-    out = args.out if args.out.is_absolute() else ROOT / args.out
     pull_root.mkdir(parents=True, exist_ok=True)
     extract_root.mkdir(parents=True, exist_ok=True)
     records = [ingest_source(source, pull_root, extract_root, args.probe) for source in args.source]
+
     by_main: dict[str, list[str]] = {}
     by_digest: dict[str, list[str]] = {}
     for record in records:
@@ -194,15 +341,18 @@ def main() -> int:
             "main_sha256": {key: value for key, value in by_main.items() if len(value) > 1},
             "g0_pass_digest": {key: value for key, value in by_digest.items() if len(value) > 1},
         },
+        "novelty": annotate_novelty(records, shipped, library),
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(document, indent=2, ensure_ascii=False), encoding="utf-8")
+    print_verdicts(records)
     print(json.dumps({
         "out": out.relative_to(ROOT).as_posix(),
         "captures": len(records),
         "loadable": sum(1 for record in records if record.get("extract_path")),
         "dedup_main_groups": len(document["dedup"]["main_sha256"]),
         "dedup_digest_groups": len(document["dedup"]["g0_pass_digest"]),
+        "novelty": document["novelty"],
     }, indent=2))
     return 0
 

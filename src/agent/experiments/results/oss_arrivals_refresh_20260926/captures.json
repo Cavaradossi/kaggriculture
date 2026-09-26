@@ -68,7 +68,12 @@
         "steps": 720,
         "reward": 204399.0
       },
-      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP"
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "novelty": {
+        "verdict": "NEW_BYTES_NOT_PREVIOUSLY_HELD",
+        "matched_against": [],
+        "registry_gap": false
+      }
     },
     {
       "kernel_id": "hanifnoerrofiq/pioneers-of-kaggle-town-candidate-2",
@@ -118,7 +123,12 @@
       ],
       "extracted_files": [],
       "identity_probe": null,
-      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP"
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "novelty": {
+        "verdict": "NO_LOADABLE_AGENT",
+        "matched_against": [],
+        "registry_gap": false
+      }
     },
     {
       "kernel_id": "yangkuangou/kaggriculture-agent-lab-copy-replay-compare",
@@ -173,7 +183,12 @@
       ],
       "extracted_files": [],
       "identity_probe": null,
-      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP"
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "novelty": {
+        "verdict": "NO_LOADABLE_AGENT",
+        "matched_against": [],
+        "registry_gap": false
+      }
     },
     {
       "kernel_id": "yasutakababa/kaggriculture-late-purchase-v16-submit",
@@ -223,7 +238,12 @@
       ],
       "extracted_files": [],
       "identity_probe": null,
-      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP"
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "novelty": {
+        "verdict": "NO_LOADABLE_AGENT",
+        "matched_against": [],
+        "registry_gap": false
+      }
     },
     {
       "kernel_id": "statma/kaggriculture-herd-safe-sale-window-race-ca25",
@@ -301,7 +321,14 @@
         "steps": 720,
         "reward": 204489.0
       },
-      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP"
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "novelty": {
+        "verdict": "ALREADY_IN_LOCAL_LIBRARY",
+        "matched_against": [
+          "dag:source:dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800"
+        ],
+        "registry_gap": false
+      }
     },
     {
       "kernel_id": "hanifnoerrofiq/pioneers-of-kaggle-town",
@@ -351,7 +378,12 @@
       ],
       "extracted_files": [],
       "identity_probe": null,
-      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP"
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "novelty": {
+        "verdict": "NO_LOADABLE_AGENT",
+        "matched_against": [],
+        "registry_gap": false
+      }
     },
     {
       "kernel_id": "haideptry/the-shepherds-ledger-herd-safe-sovereign",
@@ -415,7 +447,14 @@
         "steps": 720,
         "reward": 204143.0
       },
-      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP"
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "novelty": {
+        "verdict": "UPDATED_VERSION_OF_SHIPPED",
+        "matched_against": [
+          "registry:ART-OSS-NB1-SHEPHERDS-LEDGER-20260924"
+        ],
+        "registry_gap": false
+      }
     },
     {
       "kernel_id": "wzhengbiao/kaggriculture-hybu-submit",
@@ -465,7 +504,12 @@
       ],
       "extracted_files": [],
       "identity_probe": null,
-      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP"
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "novelty": {
+        "verdict": "NO_LOADABLE_AGENT",
+        "matched_against": [],
+        "registry_gap": false
+      }
     },
     {
       "kernel_id": "statma/kaggriculture-thomas-2944-candidate",
@@ -520,7 +564,12 @@
       ],
       "extracted_files": [],
       "identity_probe": null,
-      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP"
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "novelty": {
+        "verdict": "NO_LOADABLE_AGENT",
+        "matched_against": [],
+        "registry_gap": false
+      }
     },
     {
       "kernel_id": "statma/kaggriculture-tetsutani-demand-preserving",
@@ -586,11 +635,31 @@
         "steps": 720,
         "reward": 195494.0
       },
-      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP"
+      "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
+      "novelty": {
+        "verdict": "NEW_BYTES_NOT_PREVIOUSLY_HELD",
+        "matched_against": [],
+        "registry_gap": false
+      }
     }
   ],
   "dedup": {
     "main_sha256": {},
     "g0_pass_digest": {}
-  }
+  },
+  "novelty": {
+    "verdict_counts": {
+      "NEW_BYTES_NOT_PREVIOUSLY_HELD": 2,
+      "NO_LOADABLE_AGENT": 6,
+      "ALREADY_IN_LOCAL_LIBRARY": 1,
+      "UPDATED_VERSION_OF_SHIPPED": 1
+    },
+    "registry_gaps": [],
+    "upload_rule": "Only a capture verdicted NEW_BYTES_NOT_PREVIOUSLY_HELD may be packaged for upload, and only after the paired screen shows it beats every pool member.",
+    "shipped_hashes_indexed": 128,
+    "shipped_upstream_slugs_indexed": 6,
+    "library_hashes_indexed": 22,
+    "library_digests_indexed": 9
+  },
+  "novelty_scored_at": "2026-09-26T12:52:01.385367+00:00"
 }

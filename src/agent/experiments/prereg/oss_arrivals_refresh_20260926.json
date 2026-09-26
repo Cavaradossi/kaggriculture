@@ -25,15 +25,39 @@
   "dedup_within_batch": "no repeated main_sha256 and no repeated seed-0 PASS digest (dedup maps were empty)"
  },
  "arrivals_under_test": [
-  {"ref": "abhinav0370/cha22-agent", "main_sha256_12": "127ed3e62988", "seed0_pass_cash": 204399.0},
-  {"ref": "statma/kaggriculture-herd-safe-sale-window-race-ca25", "main_sha256_12": "c4b72e64aced", "seed0_pass_cash": 204489.0},
-  {"ref": "haideptry/the-shepherds-ledger-herd-safe-sovereign", "main_sha256_12": "9352d53d4a37", "seed0_pass_cash": 204143.0},
-  {"ref": "statma/kaggriculture-tetsutani-demand-preserving", "main_sha256_12": "939c445771d8", "seed0_pass_cash": 195494.0}
+  {
+   "ref": "abhinav0370/cha22-agent",
+   "main_sha256_12": "127ed3e62988",
+   "seed0_pass_cash": 204399.0
+  },
+  {
+   "ref": "statma/kaggriculture-herd-safe-sale-window-race-ca25",
+   "main_sha256_12": "c4b72e64aced",
+   "seed0_pass_cash": 204489.0
+  },
+  {
+   "ref": "haideptry/the-shepherds-ledger-herd-safe-sovereign",
+   "main_sha256_12": "9352d53d4a37",
+   "seed0_pass_cash": 204143.0
+  },
+  {
+   "ref": "statma/kaggriculture-tetsutani-demand-preserving",
+   "main_sha256_12": "939c445771d8",
+   "seed0_pass_cash": 195494.0
+  }
  ],
  "why_the_probe_cash_is_not_a_result": "seed-0 cash against `pass` is an identity signal in this repository, not a win rate; it is used here only to say whether two payloads are the same player.",
  "panel": {
   "harness": "tools/oss_ladder.py allpairs, pinned kaggle_environments 1.32.7",
-  "members": ["pipe18", "v45", "v53", "arrivals20260926_cha22_agent", "arrivals20260926_herd_safe_sale_window_race_ca25", "arrivals20260926_shepherds_ledger_herd_safe_sovereign", "arrivals20260926_tetsutani_demand_preserving"],
+  "members": [
+   "pipe18",
+   "v45",
+   "v53",
+   "arrivals20260926_cha22_agent",
+   "arrivals20260926_herd_safe_sale_window_race_ca25",
+   "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "arrivals20260926_tetsutani_demand_preserving"
+  ],
   "pair_design": "every unordered pair once, both seats played, mirror seats counted as one cluster and not as two samples",
   "seed_band": "260906110-260906117",
   "seed_band_evidence": "python tools/check_seed_band_free.py --band 260906110-260906117 --strict -> FREE, read 264 registry copies and 63091 structured reservations",
@@ -58,14 +82,23 @@
   "src/agent/experiments/results/oss_arrivals_refresh_20260926/seat1_payload_scan.json (opponent seat over the enlarged candidate set)",
   "replay_catalog/references/oss-arrivals-2026-09-26b.json (external observations with captured_at, source, kind)",
   "replay_catalog/references/oss-lineage-dag.json (lineage nodes and edges for the arrivals, now with relationships)",
-  "tools/oss_panel_edge_statistics.py (the per-edge gate the ladder report does not compute)"
+  "tools/oss_panel_edge_statistics.py (the per-edge gate the ladder report does not compute)",
+  "docs/RESEARCH.md 4.9: novelty verdict table for the 2026-09-26 pulls plus the retraction of the pool-leader wording"
  ],
  "stage_b_registered_before_running": {
   "registered_at": "2026-09-26T11:52:00+00:00",
   "asked_by": "operator on 2026-09-26: does the strongest arrival beat every local object, and is there a cycle",
   "question": "Is 9352d53d4a37 the strongest object in the local pool, or does the pool stay cyclic with it inside?",
-  "members": ["arrivals20260926_shepherds_ledger_herd_safe_sovereign", "80b97ae30c0f", "3a6f9948ab10",
-              "20fe549dd457", "d6565929be52", "661d35ff8512", "98df1455ad92", "pipe18_20260922"],
+  "members": [
+   "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "80b97ae30c0f",
+   "3a6f9948ab10",
+   "20fe549dd457",
+   "d6565929be52",
+   "661d35ff8512",
+   "98df1455ad92",
+   "pipe18_20260922"
+  ],
   "why_these": "one candidate for pool leader, the same kernel name captured earlier with different bytes, and the objects that either decided an edge in an earlier panel or are packages this team has shipped",
   "pair_design": "every unordered pair, both mirrored seats: 28 edges, 448 games, 8 clusters per edge",
   "seed_band": "260906120-260906127",
@@ -75,14 +108,17 @@
   "identity_note": "identity is carried by content hash: the title the-shepherds-ledger-herd-safe-sovereign appears twice in the library (9352d53d4a37 captured today, 80b97ae30c0f captured earlier), so a title can never settle who is strongest",
   "not_authorised_here": "upload, restore, naming current_incumbent_artifact_id, and slot changes stay with the operator"
  },
- "status": "DECIDED_STRONGEST_PUBLIC_OBJECT_IS_EXTERNAL",
+ "status": "DECIDED_NO_NEW_STRONGER_PUBLIC_OBJECT",
  "decision": {
   "decided_at": "2026-09-26T11:31:00+00:00",
   "panel": "band 260906110-260906117, 7 objects, 21 edges, 336 games, 0 errors, 0 illegal rows",
   "strongest_arrival": {
    "kernel": "haideptry/the-shepherds-ledger-herd-safe-sovereign",
    "decoded_main_sha256_prefix": "9352d53d4a37",
-   "edges": 6, "wins": 4, "losses": 0, "undifferentiated": 2,
+   "edges": 6,
+   "wins": 4,
+   "losses": 0,
+   "undifferentiated": 2,
    "vs_pipe18_median_coins_per_cluster": 1188.0,
    "vs_v53_median_coins_per_cluster": 872.8,
    "vs_v45_median_coins_per_cluster": 2613.5
@@ -104,7 +140,32 @@
    "melon, population-v15 and our own shipping lines were not in this panel, so this is not a pool-wide first place",
    "no closed-loop gate was run and nothing was uploaded",
    "the arrival is somebody else's code; it is not a candidate of ours"
-  ]
+  ],
+  "stage_c": {
+   "decided_at": "2026-09-26T12:53Z",
+   "answer_to_is_there_new_code": "of ten pulls, two loadable agents are new bytes (abhinav0370/cha22-agent 127ed3e62988, statma/kaggriculture-tetsutani-demand-preserving 939c445771d8); one is an already-shipped notebooks update (9352d53d4a37, our own 56506970); one duplicates an object already held (c4b72e64aced); six carry no loadable agent",
+   "answer_to_is_any_of_them_strongest": "no: each of the two new-byte agents wins one decided edge, against v45, the weakest examiner, and leaves five edges undifferentiated on band 260906110-117",
+   "withdrawn_candidate": "dist/sub-shepherds-ledger-herd-safe-sovereign-updated-isolated.tar.gz canonical 31c8c0b9b3913b95a42dccbecf76ac33cda1a948989cd571a7720a087ffc8b92; the submit command handed over earlier is void",
+   "uploads_made": "none",
+   "root_cause_recorded": "the artifact registry had no row for our three most recent uploads, and intake dedup compared the batch only against itself",
+   "regression_test": "tests/t0_contract/test_open_source_intake_novelty.py"
+  }
  },
- "operator_owned_actions_not_taken_here": "merge, push, upload, restore, naming current_incumbent_artifact_id, choosing the two deadline slots"
+ "operator_owned_actions_not_taken_here": "merge, push, upload, restore, naming current_incumbent_artifact_id, choosing the two deadline slots",
+ "stage_c_registered_before_running": {
+  "registered_at": "2026-09-26T12:50Z",
+  "trigger": "operator rule: only new and strongest code may be uploaded; a package I had prepared was an already-shipped notebooks update",
+  "scope": "instrument and ledger repair plus byte identity classification; it carries no win-rate, promotion, or upload conclusion",
+  "instrument_change": "tools/open_source_lineage_ingest.py gains shipped_identity_index/library_identity_index/novelty, reading replay_catalog/submission_artifacts.json, docs/SUBMISSIONS.md and the lineage DAG, with a self-match exclusion",
+  "ledger_change": "three missing shipped rows registered (56506970, 56506987, 56575557) with hashes recomputed from the archives and stored notebooks",
+  "verdict_labels": [
+   "ALREADY_SHIPPED_BYTES",
+   "UPDATED_VERSION_OF_SHIPPED",
+   "ALREADY_IN_LOCAL_LIBRARY",
+   "NEW_BYTES_NOT_PREVIOUSLY_HELD",
+   "NO_LOADABLE_AGENT"
+  ],
+  "upload_rule": "only NEW_BYTES_NOT_PREVIOUSLY_HELD may be packaged, and only after the paired screen beats every pool member"
+ },
+ "status_correction": "renamed from DECIDED_STRONGEST_PUBLIC_OBJECT_IS_EXTERNAL at 12:5xZ: the headline edge did not replicate on the second band, and the object turned out to be an update of code we already ship"
 }

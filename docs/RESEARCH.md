@@ -5,7 +5,7 @@
 
 ## 1. 当前状态
 
-**组合状态（2026-09-26 11:3xZ 更新，本支）**：第58卡（开源到货更新）已判定收口，见 §4.7。本支可引用的一句话是：**本地钉死引擎上测得最强的公开件不再是 `v53`，而是 haideptry 在 09-26 发布的 `the-shepherds-ledger-herd-safe-sovereign`**——它对我们三支考官（`v45`／`pipe18`／`v53`）每条边都过门，且 0 负。这不是排名（本池已实测循环），不是我们的候选，也不覆盖 melon／population-v15 这些没进面板的对手。本支没有 `PLAN_READY`。
+**组合状态（2026-09-26 12:5xZ 订正，本支）**：第58卡（开源到货更新）已判定收口，见 §4.7–§4.9。**订正一处过判**：本节此前写"本地钉死引擎上测得最强的公开件不再是 `v53`，而是 `the-shepherds-ledger-herd-safe-sovereign`"。换一条带次复现后（§4.8）它对的 7 条边里只有 1 条过门，其余 6 条未分化；同一批 8 簇里它比我们**已经上线**的 `56506970` 差 −258/簇（在 500 金币分辨极限之内），所以"它更强"这句没有证据，只能说"在那三个考官的小面板上没输过"。本支另一条更硬的事实：那支"新到的公开件"就是我们 09-24 上线的那份代码的**新版本**——查重仪器以前看不见自家上线过的字节，这一条已就地修好（§4.9）。本支没有 `PLAN_READY`。
 此前状态（2026-09-25 更新）：第39卡（开源天梯仪器复核）已判定收口，见 §4.3；它不改判任何策略轴，但把"天梯第一"这个序数从可引用清单里划掉了，并第一次量出 production 与公开层的差距。本支没有 `PLAN_READY`。此前状态：**组合状态**：操作者批准的四批计划已跑到最后一批——天梯收尾、订单索引干扰（第36卡判负）、长视界卖单前拉（第37卡判负）、城镇抽取与价格路径普查（第38卡，见 §4.2）都已收口；"逐回合时限实测与离线 torch 能力"与"分析件洞见摘要"两项在登记这批计划时未开工，其当前状态以 §3 索引里那条 current-state 分支为准（本支不把它读作 main 能力）。第36–38卡连续三张非生产判定，按 `AGENTS.md` 的组合规则，**下一步是 STOP_AND_REPORT 加一次组合批准**，不再自动登记第四张诊断卡。第38卡把卖时点这条通道钉得更死：场上确有带幅，但**带幅属于不卖的人**——薄商品里我们自己就是砸价的一方，所以推迟与前移两个方向都已实测判负；剩下的问题变成产量结构，而它需要那台还没合线的逐金币记账器，优先级归操作者。
 此前状态为 `STOP_AND_REPORT`。
 **组合状态**：`STOP_AND_REPORT`。2026-09-21 操作者批准的四批计划已结题：其中最后一条待执行项"订单索引落位"
@@ -704,6 +704,31 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
 - **我们已上线的那版就是同一 kernel 的旧字节**：`80b97ae30c0f` 是 nb1（提交号 `56506970`）里 `main.py` 的哈希（见 `docs/SUBMISSIONS.md` 的 upstream identity 段）。新旧直接对打 **中位 −258/簇（0胜7负簇，未过 500 地板）＝量不出增益**；反倒是旧版赢 melon ＋2,679、赢 v53 ＋709（8/0）。⇒ "把作者今天这版换上去"在本地判据下**不是强度动作**。
 - **顺带抓到的两处身份卫生问题**：`98df1455ad92` 与 `d6565929be52` 在 8 簇上终局差**逐簇精确为 0**（对 melon 的边也逐位相同）⇒ 同一玩家的两个上架标签，09-21 那次查重没归组；`3a6f9948ab10` 这个上架标签指向内容哈希 `a46d3f67db60`（`name_matches_content: false`）。
 - **给操作者的判断**：G-A 那句"打赢本地池"今天有了可引用的反面证据——**本地池内不存在全胜者，且存在实证的环**；同时"赢下本地池"本身也不覆盖榜上打赢我们的那份（它不在 109 个本地候选里）。
+
+### 4.9 第58卡 C 阶段（操作者判"去重没做"后加登记并就地修）：查重以前看不见自家上线过的字节，所以一支"新公开件"其实是我们上线代码的新版本
+
+**这一步的起因**：我把 `haideptry/the-shepherds-ledger-herd-safe-sovereign` 当成新到的公开件打包并给了上传命令。它不是新件：它就是 09-24 上线的 `56506970` 同一个 notebook 的新版本。操作者的规矩由此定死：**只有新的最强代码才上传，其余都免**。
+
+**为什么会看漏（两条都是仪器/台账缺陷，不是判断力问题）**：
+1. `replay_catalog/submission_artifacts.json` 里**没有** `56506970`／`56506987`／`56575557` 三行（原 29 行最后一条登记到 09-23 的 v15）。任何按登记表做的查重对自家最近三次上线都是瞎的。
+2. `tools/open_source_lineage_ingest.py` 的"去重"只在本批内部按哈希分组（`dedup.main_sha256` 只列 len>1 的组），从来没有拿去过的东西和"已上线/已在库"比。
+
+**已在本支修好**：
+- 补齐三行登记：`ART-OSS-NB1-SHEPHERDS-LEDGER-20260924`（member `80b97ae30c0f`、上游 notebook 字节 `8ca23c1b8622`、指纹 `fingerprint_v1:070fe31bbf1c38ce:93c8f446551f1742`）、`ART-OSS-NB2-2965-HYBRID-20260924`（`661d35ff8512`…）、`ART-OSS-MELON-CHASSIS-POPULATION-LATE-TAKEOVER-20260926`（`d84bb60b0547`、指纹 `fingerprint_v1:09a9e72fbc7cb743:b9fdbf95fe5a4aba`）。每个哈希都是从 `dist/` 归档与 `.research` 里存下的 notebook 重新算出来的，不是抄文档；重算值与 §上线台账 09-24 那节引用值逐位相同。三行都写 `restore_eligible: false`（归档未提交进 Git），线上读数取 `2026-09-26T12:48Z` 只读 CLI 列表：`56506970` 1923.0、`56506987` 1900.8、`56575557` 1399.8。
+- 入库工具新增"新旧判别"：读登记表＋上线台账（两个源，台账命中而登记表没有就报 `registry_gap`）与血缘图，给每份抓取一个结论：`ALREADY_SHIPPED_BYTES`／`UPDATED_VERSION_OF_SHIPPED`／`ALREADY_IN_LOCAL_LIBRARY`／`NEW_BYTES_NOT_PREVIOUSLY_HELD`／`NO_LOADABLE_AGENT`。抓取不再匹配到自己刚被并入血缘图的那个节点（这条也是实测出来的）。
+- 契约测试 `tests/t0_contract/test_open_source_intake_novelty.py`（7 项）：用真登记表把这次那支复判成 `UPDATED_VERSION_OF_SHIPPED`；字节等于已上线件的要按哈希命中；只在台账命中的要报 `registry_gap`；真没见过的才算新；并把当天这张抓取表的结论逐条钉住。
+
+**09-26 这批 10 份抓取的结论表**（`src/agent/experiments/results/oss_arrivals_refresh_20260926/captures.json` 的 `novelty` 段，重跑命令 `python tools/open_source_lineage_ingest.py --score-index src/agent/experiments/results/oss_arrivals_refresh_20260926/captures.json --out 同路径`）：
+
+| 抓取 | 解出的 main 哈希 | 结论 |
+|---|---|---|
+| `haideptry/the-shepherds-ledger-herd-safe-sovereign` | `9352d53d4a37` | `UPDATED_VERSION_OF_SHIPPED`（＝已上线 `56506970` 的新版；对它 −258/簇，未过门） |
+| `statma/kaggriculture-herd-safe-sale-window-race-ca25` | `c4b72e64aced` | `ALREADY_IN_LOCAL_LIBRARY`（与 `dmitriigluzdov` 那份同 G0 PASS 摘要） |
+| `abhinav0370/cha22-agent` | `127ed3e62988` | `NEW_BYTES_NOT_PREVIOUSLY_HELD`；6 条边只赢 1 条（`v45`＝最弱考官），5 条未分化 |
+| `statma/kaggriculture-tetsutani-demand-preserving` | `939c445771d8` | `NEW_BYTES_NOT_PREVIOUSLY_HELD`；同样只赢 `v45` |
+| 其余 6 份 | — | `NO_LOADABLE_AGENT`（脚本型或抽不出 agent） |
+
+**判定**：这批里**没有一支"既新又是最强"**。按"只有新的最强代码才上传"，今天不上传任何东西；`dist/sub-shepherds-ledger-herd-safe-sovereign-updated-isolated.tar.gz`（canonical `31c8c0b9b391…`，guard 曾放行）**作废撤回**，之前给你的那条 `kaggle competitions submit` 命令不要执行。上传、tag、合并、槽位仍归操作者。
 
 ## 5. 证据与维护规则
 
