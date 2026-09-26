@@ -14,12 +14,56 @@
 | 当前在槽、production、缺失审计 | [RESEARCH.md](RESEARCH.md)；根入口与隔离上传包分别识别 |
 | 本地研究过程与负例 | [EXPERIMENT_HISTORY.md](EXPERIMENT_HISTORY.md)，不在此重复扩写 |
 
+### 2026-09-26 Melon chassis with a population late takeover
+
+`56575557` was uploaded by the operator at 2026-09-26T09:23:24Z from
+`dist/sub-melon-chassis-population-late-takeover-isolated.tar.gz`. Re-hashing that archive on
+2026-09-26T19:47Z gives package SHA-256
+`d2a7eff6ebdfa8c66194da7922fd6ff0714a158b5f3d60f782b53ac8aad7c8e8`, which equals the registry field
+`package_sha256` of `ART-OSS-MELON-CHASSIS-POPULATION-LATE-TAKEOVER-20260926`, so the archive on disk
+is the package that was uploaded. Its member `main.py` is `d84bb60b0547...`, the same short hash card
+54 ran its paired gate on.
+
+**Shape.** The melon threshold-squeeze chassis (`goodpjw2008/kaggriculture-melon-threshold-squeeze-2749`,
+chassis `3a6f9948ab10`) hands over to the population-robust economy agent
+(`nihilisticneuralnet/kaggriculture-population-robust-economy`, donor `98df1455ad92`) at step 480.
+
+**Local evidence before the upload.**
+`src/agent/experiments/results/oss_melon_chassis_public_late_takeover_20260926/takeover_paired.json`:
+128 games, 0 errors, 8 clusters per cell, both seats, composite margin median per cell.
+
+| examiner | candidate | chassis alone | clusters won/lost | verdict |
+|---|---:|---:|---|---|
+| melon chassis `3a6f9948ab10` | `+2,099` | 0 | 7/1 | `MIXED` |
+| ahmed v53 `20fe549dd457` | `-1,374` | `-4,382` | 1/7 | `LOSS` |
+| shepherds-ledger `80b97ae30c0f` | `-2,256` | `-5,238` | 2/6 | `LOSS` |
+| population donor `98df1455ad92` | `+19,858` | `+19,726` | 8/0 | `WIN` |
+
+`g2_beats_every_examiner: false`, and the follow-up donor scan (48 games, five donors, `abb27e2`)
+found no donor that beats v53, which is what closed the calendar-takeover lane. So this upload is an
+observation challenger: ahead of its own chassis on three of four cells, behind two of the three
+external examiners.
+
+**Public reading, with its capture time.** At **2026-09-26T19:39:04Z** the read-only submission list
+(`python tools/kaggle_cli.py competitions submissions --competition=kaggriculture`) reports `COMPLETE`
+with publicScore **1400.4**, after 10.3 hours holding a slot. Every line we still hold the bytes for
+reads higher: pipe18 `56445007` 2533.1, farmer-john `56426854` 2535.0, yummers `56426863` 2483.4,
+big3 `56380573` 2352.3, v15 `56480046` 2347.6, v7m1-onto-pipe18 `56470272` 2221.7. Those are frozen
+readings taken when each left latest-two, so they are not comparable with a live one across time, and
+a public score is a dynamic external observation rather than a mechanism proof. The reading is written
+because the ledger requires a timestamped observation, and it agrees with the local gate, which already
+had this package losing to both of the two strongest examiners. The upload squeezed `56506970` out of
+latest-two, so the pair now in the slots is `56575557` and `56506987`.
+
+No `sub/` tag exists for this upload yet. Submission tags, slot changes and any merge are
+operator-owned.
+
 ### 2026-09-24 Shepherds-Ledger and 2965 Hybrid observation challengers
 
 Two isolated whole-package challengers were uploaded by the operator by hand on
 2026-09-24 (archives written 08:14 and 08:17 Beijing). Neither was recorded at
 the time and the sandbox cannot read the submission list, so the submission IDs
-are still pending a CLI read. This section records identity and evidence only.
+were read on **2026-09-26T19:39:04Z** from the read-only submission list: Shepherds-Ledger is `56506970` and 2965 Hybrid is `56506987`, both `COMPLETE` with publicScore `1923.0` and `1842.1`. This section records identity and evidence only.
 
 | pipeline label | archive | archive SHA-256 | canonical SHA-256 | member `main.py` SHA-256 | fingerprint_v1 |
 |---|---|---|---|---|---|
@@ -182,6 +226,27 @@ observation the submission was `PENDING`, latest-two was
 - **A measured weakness in the equivalence gate, and its correction.** `tools/submission_guard.py` compares behavior fingerprints, but only in `fingerprint_v1` grammar, and its `behavior_dedup_blind_spot_artifact_ids` list reported **17** artifacts. That list is built from rows which have a fingerprint string at all, so it silently omitted the **7** rows carrying none: the true measurement was **24 of 28 rows uncomparable**. `tools/register_fingerprint_v1_backfill.py` then recomputed the probe from the retained package bytes for the **22** rows whose packages are still on disk (two probe episodes each, pinned env, `[candidate, pass]`, seeds 424242/777001), recording the value in a new `behavior_fingerprint_v1` field and leaving each row's legacy attestation untouched; **6** lineages have no bytes anywhere and stay permanently uncomparable. `tools/submission_guard.py` now compares a challenger against whichever field holds a v1-grammar value, and reports blind spots as rows with no comparable value in either, so the recomputed data actually participates in the gate instead of sitting inertly in the register. Two of the recomputed values reproduce fingerprints an earlier session recorded independently (`ART-OSS-V53-OPENING-SIGNATURE-20260921` `60ae5b4bbd8b85ed`, `ART-OSS-V50-EARLY-YARN-20260920` `4ce49a4b614e4ffb`), which is the probe's own reproducibility check. Per-row evidence: `replay_catalog/references/fingerprint-v1-backfill-2026-09-22T2130Z.json`.
 
 ## 1. 上传台账
+
+### 2026-09-21T22:54Z 至 2026-09-26T09:23Z：七次上传的总表行（2026-09-27T03:47Z 补登）
+
+§1 的总表在此前最后一行是 2026-09-21T11:07Z 那两支；此后七次上传（含当下在槽的两支）没有总表行，包身份只在
+`replay_catalog/submission_artifacts.json` 和本文件上方的身份小节里。下表逐行由 registry 字段与 `git tag`
+生成（哈希取 registry 字段的短形式，不做手抄），publicScore 一列一律带采集时刻；`COMPLETE` 状态同样来自
+那条只读命令，不是推断。
+
+| 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
+|---|---:|---|---|---|---|---|---|
+| 2026-09-21 | `56445003` | `ART-OSS-FARMER-WHEAT-20260922` | observation challenger | `sub/2026-09-22-farmer-wheat-56445003` | lynnsakurai/farmer-john-and-the-wheat-seller；package `9db6046a...f7a03bb2`；canonical `d690b7c8...d6c766d4`；fingerprint_v1:569cdbb0fc2d7dd1:cb6e12d23e3e2591 | 上传 **2026-09-21T22:54:28Z**；2026-09-26T19:39:04+00:00 读到 `status=COMPLETE`、publicScore **2369.0**（读数带时刻，命令见 `latest_public_observation.source`） | 行为与 `56445007` 同一件（11 _draw_0_loss 对 farmer-john），已被 `56470272` 挤出 latest-two |
+| 2026-09-21 | `56445007` | `ART-OSS-PIPE18-20260922` | observation challenger | `sub/2026-09-22-pipe18-56445007` | nathanjacob/kaggriculture-pipe-18-six-layers；package `c4058314...45ce6210`；canonical `dca85cb1...300fd478`；fingerprint_v1:ce73bdd24de20e0b:0ad97762c07ac01a | 上传 **2026-09-21T22:54:56Z**；2026-09-26T19:39:04+00:00 读到 `status=COMPLETE`、publicScore **2533.1**（读数带时刻，命令见 `latest_public_observation.source`） | observation challenger；冻结读数不可跨时刻相减 |
+| 2026-09-22 | `56470272` | `ART-SELF-V7M1-ONTO-PIPE18-20260922` | self-developed increment on an OSS parent | `sub/2026-09-22-v7m1-onto-pipe18-56470272` | 见该 artifact 的 identity 小节；package `24913484...d6bae4fb`；canonical `2c84e108...d3f60935`；fingerprint_v1:4bb83cf2828b6095:97a66f02235f1fa3 | 上传 **2026-09-22T17:11:14Z**；2026-09-26T19:39:04+00:00 读到 `status=COMPLETE`、publicScore **2221.7**（读数带时刻，命令见 `latest_public_observation.source`） | 自身门禁报出量级低于预注册地板，非严格 promotion |
+| 2026-09-23 | `56480046` | `ART-OSS-V15-MARKET-STACK-20260923` | observation challenger | `sub/2026-09-23-v15-market-stack-56480046` | harveyel/kaggriculture-v15-market-stack；package `61cf92fc...daa7a950`；canonical `a143cc17...06e7c634`；fingerprint_v1:95cbf82a6cde4065:75381939293fbd35 | 上传 **2026-09-23T02:30:14Z**；2026-09-26T19:39:04+00:00 读到 `status=COMPLETE`、publicScore **2347.6**（读数带时刻，命令见 `latest_public_observation.source`） | observation challenger；16 簇配对把它排在 pipe18 之上 |
+| 2026-09-24 | `56506970` | `ART-OSS-NB1-SHEPHERDS-LEDGER-20260924` | observation challenger | 无 `sub/` tag（tag 归操作者） | haideptry/the-shepherds-ledger-herd-safe-sovereign；member `main.py` `80b97ae3...941994a7`；package `4bde11cd...ccf3f7ff`；canonical `c5bfcda1...f0ed9299`；fingerprint_v1:070fe31bbf1c38ce:93c8f446551f1742 | 上传 **2026-09-24T00:20:27Z**；2026-09-26T19:39:04+00:00 读到 `status=COMPLETE`、publicScore **1923.0**（读数带时刻，命令见 `latest_public_observation.source`） | observation challenger；被 `56575557` 挤出 latest-two 后攒局归零 |
+| 2026-09-24 | `56506987` | `ART-OSS-NB2-2965-HYBRID-20260924` | observation challenger | 无 `sub/` tag（tag 归操作者） | haideptry/the-2965-master-hybrid-engine；member `main.py` `661d35ff...aaf6e137`；package `61e082f2...c64fe435`；canonical `3d2bb1aa...2ae3a8fd`；fingerprint_v1:77a95640ba8e8576:c0c6c50ef8aede2c | 上传 **2026-09-24T00:21:16Z**；2026-09-26T19:39:04+00:00 读到 `status=COMPLETE`、publicScore **1842.1**（读数带时刻，命令见 `latest_public_observation.source`） | observation challenger；在槽 |
+| 2026-09-26 | `56575557` | `ART-OSS-MELON-CHASSIS-POPULATION-LATE-TAKEOVER-20260926` | observation challenger | 无 `sub/` tag（tag 归操作者） | composed: goodpjw2008/kaggriculture-melon-threshold-squeeze-2749 + nihilisticneuralnet/kaggriculture-population-robust-economy；member `main.py` `d84bb60b...d4511d6c`；package `d2a7eff6...aad7c8e8`；canonical `cf049678...1f1c40a0`；fingerprint_v1:09a9e72fbc7cb743:b9fdbf95fe5a4aba | 上传 **2026-09-26T09:23:24Z**；2026-09-26T19:39:04+00:00 读到 `status=COMPLETE`、publicScore **1400.4**（读数带时刻，命令见 `latest_public_observation.source`） | 第54卡产物：四格里只赢 population donor 一格，对 v53 与 shepherds-ledger 分别 1W/7L、2W/6L，`g2_beats_every_examiner=false` ⇒ 观察性 challenger，不是晋级主张 |
+
+`56506970`、`56506987`、`56575557` 三支没有 `sub/` tag；tag 归操作者，建议名
+`sub/2026-09-24-shepherds-ledger-isolated-56506970`、`sub/2026-09-24-2965-hybrid-isolated-56506987`、
+`sub/2026-09-26-melon-chassis-population-late-takeover-56575557`。
 
 ### 2026-09-21 Farmer John and Yummers observation challengers
 

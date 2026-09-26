@@ -560,7 +560,7 @@
    "source": "dist/oss-refresh-20260922/farmer-wheat.tar.gz",
    "behavior_fingerprint": "fingerprint_v1:569cdbb0fc2d7dd1:cb6e12d23e3e2591",
    "source_tag": "sub/2026-09-22-farmer-wheat-56445003",
-   "status": "UPLOADED_WAITING_PUBLIC",
+   "status": "COMPLETE_OBSERVED_NOT_PROMOTED",
    "restore_eligible": false,
    "evidence": "src/agent/experiments/results/oss_refresh_20260922_farmer_wheat_vs_farmer_john_seed0_7.json",
    "note": "OSS observation challenger from lynnsakurai/farmer-john-and-the-wheat-seller; direct 8-seed dual-seat screen against both latest-two controls. Single-file capture with no license sidecar; license status UNVERIFIED_NO_LICENSE_CAPTURED. This upload was explicitly operator-authorized and is not a strict promotion claim.",
@@ -571,12 +571,14 @@
     "dedup_status": "new canonical package and fixed-probe fingerprint; related families are not treated as equivalent"
    },
    "latest_public_observation": {
-    "captured_at": "2026-09-21T22:56:17.8077747Z",
-    "source": "kaggle competitions submissions -c kaggriculture --csv",
+    "captured_at": "2026-09-26T19:39:04+00:00",
+    "source": "python tools/kaggle_cli.py competitions submissions --competition=kaggriculture",
     "kind": "submission_status_observation",
     "submission_id": "56445003",
-    "status": "PENDING",
-    "latest_two": false
+    "status": "COMPLETE",
+    "public_score": "2369.0",
+    "note": "publicScore is a dynamic external observation, not a mechanism proof; a package that left latest-two stops collecting episodes, so its reading freezes.",
+    "archive": "dist/oss-refresh-20260922/farmer-wheat.tar.gz"
    },
    "behavior_fingerprint_v1": "fingerprint_v1:569cdbb0fc2d7dd1:cb6e12d23e3e2591",
    "behavior_fingerprint_v1_captured_at": "2026-09-22T21:29:23+00:00",
@@ -596,7 +598,7 @@
    "source": "dist/oss-refresh-20260922/pipe18.tar.gz",
    "behavior_fingerprint": "fingerprint_v1:ce73bdd24de20e0b:0ad97762c07ac01a",
    "source_tag": "sub/2026-09-22-pipe18-56445007",
-   "status": "UPLOADED_WAITING_PUBLIC",
+   "status": "COMPLETE_OBSERVED_NOT_PROMOTED",
    "restore_eligible": false,
    "evidence": "src/agent/experiments/results/oss_refresh_20260922_pipe18_vs_farmer_john_seed0_7.json",
    "note": "OSS observation challenger from nathanjacob/kaggriculture-pipe-18-six-layers; direct 8-seed dual-seat screen against both latest-two controls. Single-file capture with no license sidecar; license status UNVERIFIED_NO_LICENSE_CAPTURED. This upload was explicitly operator-authorized and is not a strict promotion claim.",
@@ -607,12 +609,14 @@
     "dedup_status": "new canonical package and fixed-probe fingerprint; related families are not treated as equivalent"
    },
    "latest_public_observation": {
-    "captured_at": "2026-09-21T22:56:17.8077747Z",
-    "source": "kaggle competitions submissions -c kaggriculture --csv",
+    "captured_at": "2026-09-26T19:39:04+00:00",
+    "source": "python tools/kaggle_cli.py competitions submissions --competition=kaggriculture",
     "kind": "submission_status_observation",
     "submission_id": "56445007",
-    "status": "PENDING",
-    "latest_two": false
+    "status": "COMPLETE",
+    "public_score": "2533.1",
+    "note": "publicScore is a dynamic external observation, not a mechanism proof; a package that left latest-two stops collecting episodes, so its reading freezes.",
+    "archive": "dist/oss-refresh-20260922/pipe18.tar.gz"
    },
    "behavior_fingerprint_v1": "fingerprint_v1:ce73bdd24de20e0b:0ad97762c07ac01a",
    "behavior_fingerprint_v1_captured_at": "2026-09-22T21:29:31+00:00",
@@ -632,7 +636,7 @@
    "source": "dist/oss-v15-market-stack-20260923.tar.gz",
    "behavior_fingerprint": "fingerprint_v1:95cbf82a6cde4065:75381939293fbd35",
    "source_tag": "sub/2026-09-23-v15-market-stack-56480046",
-   "status": "UPLOADED_WAITING_PUBLIC",
+   "status": "COMPLETE_OBSERVED_NOT_PROMOTED",
    "restore_eligible": false,
    "evidence": "src/agent/experiments/results/oss_refresh_20260922_v15_vs_pipe18.json; src/agent/experiments/results/oss_refresh_20260922_v15_vs_farmer.json",
    "note": "Operator-authorized OSS-Direct observation challenger from harveyel/kaggriculture-v15-market-stack. Archive and fixed-probe checks passed, but heterogeneous protection evidence was not complete; this is not a strict promotion claim or incumbent replacement.",
@@ -643,12 +647,14 @@
     "dedup_status": "new canonical package and fixed-probe fingerprint"
    },
    "latest_public_observation": {
-    "captured_at": "2026-09-23T02:30:14.830000+00:00",
-    "source": "kaggle competitions submissions -c kaggriculture --csv",
+    "captured_at": "2026-09-26T19:39:04+00:00",
+    "source": "python tools/kaggle_cli.py competitions submissions --competition=kaggriculture",
     "kind": "submission_status_observation",
     "submission_id": "56480046",
-    "status": "PENDING",
-    "latest_two": true
+    "status": "COMPLETE",
+    "public_score": "2347.6",
+    "note": "publicScore is a dynamic external observation, not a mechanism proof; a package that left latest-two stops collecting episodes, so its reading freezes.",
+    "archive": "dist/oss-v15-market-stack-20260923.tar.gz"
    }
   },
   {
@@ -674,17 +680,14 @@
     "behavior_family": "pipe18 plus a market microstructure layer"
    },
    "latest_public_observation": {
-    "captured_at": "2026-09-25T18:01Z",
-    "source": "kaggle competitions submissions kaggriculture --csv via tools/kaggle_cli.run_kaggle",
+    "captured_at": "2026-09-26T19:39:04+00:00",
+    "source": "python tools/kaggle_cli.py competitions submissions --competition=kaggriculture",
     "kind": "submission_status_observation",
     "submission_id": "56470272",
     "status": "COMPLETE",
-    "public_score": 2221.7,
-    "latest_two": false,
-    "latest_two_at_capture": [
-     "56506987",
-     "56506970"
-    ]
+    "public_score": "2221.7",
+    "note": "publicScore is a dynamic external observation, not a mechanism proof; a package that left latest-two stops collecting episodes, so its reading freezes.",
+    "archive": "dist/sub-v7m1-onto-pipe18-isolated.tar.gz"
    },
    "note": "Self-developed market microstructure port onto the pipe18 parent, uploaded 2026-09-22T17:11:14.837000+00:00 under explicit operator authorisation as an observation challenger. This row was written at 21:05Z, four hours after the upload: the tagged commit f016851 carried the submission tag but no artifact row and no docs/SUBMISSIONS.md row, so a scored slot was held by an upload the register did not describe. Every hash above re-derives from the retained tarball with the repository's own functions, and canonical_sha256_v3 matches the hash the live submission description quotes, which is why the row could be completed rather than listed under unregistered_uploads. Not a strict promotion claim: the port's own gate reported its magnitude below the pre-registered floor. restore_eligible stays false because the package bytes live in the gitignored dist/, reproducible on this machine but not from a clone. Merge-time caveat: unmerged commit 7fbd9d7 on exp/win/clone-plan-identity registers the same upload as ART-V7-M1-ONTO-PIPE18-20260923 with a 17:20Z single-game observation of 600.0 and a non-fingerprint_v1 probe string; one upload needs one row, and this one carries the later score and the guard-grammar fingerprint.",
    "behavior_fingerprint_v1": "fingerprint_v1:4bb83cf2828b6095:97a66f02235f1fa3",
@@ -719,13 +722,14 @@
    "identity_source": "python .research/identity_verify/verify_shipped_oss_identity.py (archives under dist/ and stored notebooks under .research/open_source)",
    "tag_note": "No sub/ tag exists for this upload; submission tags are operator-owned.",
    "latest_public_observation": {
-    "captured_at": "2026-09-26T12:48:45.189299+00:00",
-    "source": "python tools/kaggle_cli.py competitions submissions -c kaggriculture --csv",
+    "captured_at": "2026-09-26T19:39:04+00:00",
+    "source": "python tools/kaggle_cli.py competitions submissions --competition=kaggriculture",
     "kind": "submission_status_observation",
     "submission_id": "56506970",
-    "file_name": "sub-nb1-shepherds-ledger-isolated.tar.gz",
-    "public_score": 1923.0,
-    "status": "SubmissionStatus.COMPLETE"
+    "status": "COMPLETE",
+    "public_score": "1923.0",
+    "note": "publicScore is a dynamic external observation, not a mechanism proof; a package that left latest-two stops collecting episodes, so its reading freezes.",
+    "archive": "dist/sub-nb1-shepherds-ledger-isolated.tar.gz"
    }
   },
   {
@@ -742,7 +746,7 @@
    "package_sha256": "61e082f25ea467a863a626dd204872252aba8127768e542b7f0c2f45c64fe435",
    "source": "dist/sub-nb2-2965-hybrid-isolated.tar.gz",
    "behavior_fingerprint": "fingerprint_v1:77a95640ba8e8576:c0c6c50ef8aede2c",
-   "status": "UPLOADED_WAITING_PUBLIC",
+   "status": "COMPLETE_OBSERVED_NOT_PROMOTED",
    "restore_eligible": false,
    "evidence": "docs/SUBMISSIONS.md, 2026-09-24 archive identity section",
    "note": "Uploaded 2026-09-24T00:21:16Z as an OSS observation challenger; member bytes equal the extracted upstream file, so no loader patch was needed. Occupies one of the latest-two slots. Row written 2026-09-26 after the intake dedup check was found blind to it.",
@@ -755,13 +759,14 @@
    "identity_source": "python .research/identity_verify/verify_shipped_oss_identity.py (archives under dist/ and stored notebooks under .research/open_source)",
    "tag_note": "No sub/ tag exists for this upload; submission tags are operator-owned.",
    "latest_public_observation": {
-    "captured_at": "2026-09-26T12:48:45.189299+00:00",
-    "source": "python tools/kaggle_cli.py competitions submissions -c kaggriculture --csv",
+    "captured_at": "2026-09-26T19:39:04+00:00",
+    "source": "python tools/kaggle_cli.py competitions submissions --competition=kaggriculture",
     "kind": "submission_status_observation",
     "submission_id": "56506987",
-    "file_name": "sub-nb2-2965-hybrid-isolated.tar.gz",
-    "public_score": 1900.8,
-    "status": "SubmissionStatus.COMPLETE"
+    "status": "COMPLETE",
+    "public_score": "1842.1",
+    "note": "publicScore is a dynamic external observation, not a mechanism proof; a package that left latest-two stops collecting episodes, so its reading freezes.",
+    "archive": "dist/sub-nb2-2965-hybrid-isolated.tar.gz"
    }
   },
   {
@@ -778,7 +783,7 @@
    "package_sha256": "d2a7eff6ebdfa8c66194da7922fd6ff0714a158b5f3d60f782b53ac8aad7c8e8",
    "source": "dist/sub-melon-chassis-population-late-takeover-isolated.tar.gz",
    "behavior_fingerprint": "fingerprint_v1:09a9e72fbc7cb743:b9fdbf95fe5a4aba",
-   "status": "UPLOADED_WAITING_PUBLIC",
+   "status": "COMPLETE_OBSERVED_NOT_PROMOTED",
    "restore_eligible": false,
    "evidence": "docs/SUBMISSIONS.md, 2026-09-24 archive identity section",
    "note": "Uploaded 2026-09-26T09:23:24Z by the operator. Melon threshold-squeeze chassis handing over to the population-robust economy agent at step 480. Card 54 measured it ahead of the melon chassis on all four examiner cells yet still losing to both donors, so this is an observation challenger and not a promotion claim.",
@@ -791,13 +796,14 @@
    "identity_source": "python .research/identity_verify/verify_shipped_oss_identity.py (archives under dist/ and stored notebooks under .research/open_source)",
    "tag_note": "No sub/ tag exists for this upload; submission tags are operator-owned.",
    "latest_public_observation": {
-    "captured_at": "2026-09-26T12:48:45.189299+00:00",
-    "source": "python tools/kaggle_cli.py competitions submissions -c kaggriculture --csv",
+    "captured_at": "2026-09-26T19:39:04+00:00",
+    "source": "python tools/kaggle_cli.py competitions submissions --competition=kaggriculture",
     "kind": "submission_status_observation",
     "submission_id": "56575557",
-    "file_name": "sub-melon-chassis-population-late-takeover-isolated.tar.gz",
-    "public_score": 1399.8,
-    "status": "SubmissionStatus.COMPLETE"
+    "status": "COMPLETE",
+    "public_score": "1400.4",
+    "note": "publicScore is a dynamic external observation, not a mechanism proof; a package that left latest-two stops collecting episodes, so its reading freezes.",
+    "archive": "dist/sub-melon-chassis-population-late-takeover-isolated.tar.gz"
    }
   }
  ],
