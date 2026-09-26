@@ -1,0 +1,793 @@
+{
+ "kind": "oss_panel_per_edge_statistics",
+ "captured_at": "2026-09-26T11:26:54.678556+00:00",
+ "source": "python tools/oss_panel_edge_statistics.py --band 260906110-260906117 --subject arrivals20260926_cha22_agent --subject arrivals20260926_herd_safe_sale_window_race_ca25 --subject arrivals20260926_shepherds_ledger_herd_safe_sovereign --subject arrivals20260926_tetsutani_demand_preserving --subject pipe18 --subject v45 --subject v53 --out src\\agent\\experiments\\results\\oss_arrivals_refresh_20260926\\edge_statistics.json --card CARD-OSS-ARRIVALS-REFRESH-20260926 --capture .research\\arrivals_20260926b\\ingest_newest.json --reference replay_catalog\\references\\oss-arrivals-2026-09-26b.json",
+ "ladder_cache": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\ladder",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "card": "CARD-OSS-ARRIVALS-REFRESH-20260926",
+ "seed_band": "260906110-260906117",
+ "clusters": 8,
+ "edges": 21,
+ "games": 336,
+ "gate": "|median margin| > 500 coins AND > 2 x standard error over the seed clusters of both mirrored seats; a pair under this line ranks nobody",
+ "resolution_floor_coins": 500,
+ "funding_line_coins_per_cluster": 2000,
+ "subjects": [
+  "arrivals20260926_cha22_agent",
+  "arrivals20260926_herd_safe_sale_window_race_ca25",
+  "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+  "arrivals20260926_tetsutani_demand_preserving",
+  "pipe18",
+  "v45",
+  "v53"
+ ],
+ "subject_tally": {
+  "arrivals20260926_cha22_agent": {
+   "edges": 6,
+   "wins": 1,
+   "losses": 0,
+   "undifferentiated": 5,
+   "wins_against": [
+    "v45"
+   ],
+   "loses_against": [],
+   "wins_every_edge_it_resolved": true,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "arrivals20260926_herd_safe_sale_window_race_ca25": {
+   "edges": 6,
+   "wins": 0,
+   "losses": 1,
+   "undifferentiated": 5,
+   "wins_against": [],
+   "loses_against": [
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "arrivals20260926_shepherds_ledger_herd_safe_sovereign": {
+   "edges": 6,
+   "wins": 4,
+   "losses": 0,
+   "undifferentiated": 2,
+   "wins_against": [
+    "arrivals20260926_herd_safe_sale_window_race_ca25",
+    "pipe18",
+    "v45",
+    "v53"
+   ],
+   "loses_against": [],
+   "wins_every_edge_it_resolved": true,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "arrivals20260926_tetsutani_demand_preserving": {
+   "edges": 6,
+   "wins": 1,
+   "losses": 0,
+   "undifferentiated": 5,
+   "wins_against": [
+    "v45"
+   ],
+   "loses_against": [],
+   "wins_every_edge_it_resolved": true,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "pipe18": {
+   "edges": 6,
+   "wins": 1,
+   "losses": 1,
+   "undifferentiated": 4,
+   "wins_against": [
+    "v45"
+   ],
+   "loses_against": [
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "v45": {
+   "edges": 6,
+   "wins": 0,
+   "losses": 4,
+   "undifferentiated": 2,
+   "wins_against": [],
+   "loses_against": [
+    "arrivals20260926_cha22_agent",
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+    "arrivals20260926_tetsutani_demand_preserving",
+    "pipe18"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "v53": {
+   "edges": 6,
+   "wins": 0,
+   "losses": 1,
+   "undifferentiated": 5,
+   "wins_against": [],
+   "loses_against": [
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  }
+ },
+ "table": [
+  {
+   "left": "arrivals20260926_cha22_agent",
+   "right": "arrivals20260926_herd_safe_sale_window_race_ca25",
+   "identity": [
+    "arrivals20260926_cha22_agent",
+    "arrivals20260926_herd_safe_sale_window_race_ca25"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": -46.5,
+   "mean_margin_left_minus_right": 322.1,
+   "cluster_sd": 1619.7,
+   "standard_error": 572.7,
+   "positive_clusters": 4,
+   "negative_clusters": 4,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "260906110": -228.0,
+    "260906111": 3483.5,
+    "260906112": -1053.0,
+    "260906113": -185.0,
+    "260906114": 906.0,
+    "260906115": -1791.0,
+    "260906116": 92.0,
+    "260906117": 1352.0
+   }
+  },
+  {
+   "left": "arrivals20260926_cha22_agent",
+   "right": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "identity": [
+    "arrivals20260926_cha22_agent",
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": -635.5,
+   "mean_margin_left_minus_right": -484.2,
+   "cluster_sd": 2035.1,
+   "standard_error": 719.5,
+   "positive_clusters": 2,
+   "negative_clusters": 6,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "260906110": -2551.0,
+    "260906111": 3478.5,
+    "260906112": -1389.0,
+    "260906113": -585.0,
+    "260906114": 895.0,
+    "260906115": -2951.0,
+    "260906116": -686.0,
+    "260906117": -85.0
+   }
+  },
+  {
+   "left": "arrivals20260926_cha22_agent",
+   "right": "arrivals20260926_tetsutani_demand_preserving",
+   "identity": [
+    "arrivals20260926_cha22_agent",
+    "arrivals20260926_tetsutani_demand_preserving"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": -776.0,
+   "mean_margin_left_minus_right": -1237.1,
+   "cluster_sd": 1126.0,
+   "standard_error": 398.1,
+   "positive_clusters": 0,
+   "negative_clusters": 8,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "260906110": -665.0,
+    "260906111": -650.0,
+    "260906112": -787.0,
+    "260906113": -3764.5,
+    "260906114": -251.0,
+    "260906115": -765.0,
+    "260906116": -1138.0,
+    "260906117": -1876.0
+   }
+  },
+  {
+   "left": "arrivals20260926_cha22_agent",
+   "right": "pipe18",
+   "identity": [
+    "arrivals20260926_cha22_agent",
+    "pipe18"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": -261.5,
+   "mean_margin_left_minus_right": 149.8,
+   "cluster_sd": 1701.3,
+   "standard_error": 601.5,
+   "positive_clusters": 3,
+   "negative_clusters": 5,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "260906110": -141.0,
+    "260906111": 3522.5,
+    "260906112": -1045.0,
+    "260906113": -532.0,
+    "260906114": 900.0,
+    "260906115": -2151.0,
+    "260906116": -382.0,
+    "260906117": 1027.0
+   }
+  },
+  {
+   "left": "arrivals20260926_cha22_agent",
+   "right": "v45",
+   "identity": [
+    "arrivals20260926_cha22_agent",
+    "v45"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": 4268.5,
+   "mean_margin_left_minus_right": 5798.1,
+   "cluster_sd": 4673.2,
+   "standard_error": 1652.2,
+   "positive_clusters": 8,
+   "negative_clusters": 0,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": true,
+   "winner": "arrivals20260926_cha22_agent",
+   "verdict": "arrivals20260926_cha22_agent_wins_by_this_edge",
+   "cluster_margins": {
+    "260906110": 7975.0,
+    "260906111": 15930.0,
+    "260906112": 3726.0,
+    "260906113": 2633.0,
+    "260906114": 3600.0,
+    "260906115": 871.0,
+    "260906116": 4811.0,
+    "260906117": 6838.5
+   }
+  },
+  {
+   "left": "arrivals20260926_cha22_agent",
+   "right": "v53",
+   "identity": [
+    "arrivals20260926_cha22_agent",
+    "v53"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": -806.0,
+   "mean_margin_left_minus_right": -475.2,
+   "cluster_sd": 1794.6,
+   "standard_error": 634.5,
+   "positive_clusters": 1,
+   "negative_clusters": 7,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "260906110": -895.0,
+    "260906111": 3768.0,
+    "260906112": -717.0,
+    "260906113": -2064.5,
+    "260906114": -558.0,
+    "260906115": -627.0,
+    "260906116": -1034.0,
+    "260906117": -1674.0
+   }
+  },
+  {
+   "left": "arrivals20260926_herd_safe_sale_window_race_ca25",
+   "right": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "identity": [
+    "arrivals20260926_herd_safe_sale_window_race_ca25",
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": -1156.5,
+   "mean_margin_left_minus_right": -1242.9,
+   "cluster_sd": 784.3,
+   "standard_error": 277.3,
+   "positive_clusters": 0,
+   "negative_clusters": 8,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": true,
+   "winner": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "verdict": "arrivals20260926_shepherds_ledger_herd_safe_sovereign_wins_by_this_edge",
+   "cluster_margins": {
+    "260906110": -2165.0,
+    "260906111": -655.0,
+    "260906112": -1087.0,
+    "260906113": -521.0,
+    "260906114": -1483.0,
+    "260906115": -295.0,
+    "260906116": -1226.0,
+    "260906117": -2511.0
+   }
+  },
+  {
+   "left": "arrivals20260926_herd_safe_sale_window_race_ca25",
+   "right": "arrivals20260926_tetsutani_demand_preserving",
+   "identity": [
+    "arrivals20260926_herd_safe_sale_window_race_ca25",
+    "arrivals20260926_tetsutani_demand_preserving"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": -139.0,
+   "mean_margin_left_minus_right": -108.1,
+   "cluster_sd": 1652.3,
+   "standard_error": 584.2,
+   "positive_clusters": 4,
+   "negative_clusters": 4,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "260906110": -279.0,
+    "260906111": -370.0,
+    "260906112": 460.0,
+    "260906113": -3440.0,
+    "260906114": 1435.0,
+    "260906115": 2079.0,
+    "260906116": 1.0,
+    "260906117": -750.5
+   }
+  },
+  {
+   "left": "arrivals20260926_herd_safe_sale_window_race_ca25",
+   "right": "pipe18",
+   "identity": [
+    "arrivals20260926_herd_safe_sale_window_race_ca25",
+    "pipe18"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": -175.0,
+   "mean_margin_left_minus_right": -225.4,
+   "cluster_sd": 654.3,
+   "standard_error": 231.3,
+   "positive_clusters": 3,
+   "negative_clusters": 5,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "260906110": 406.0,
+    "260906111": 603.0,
+    "260906112": -703.0,
+    "260906113": -334.0,
+    "260906114": -16.0,
+    "260906115": -1293.0,
+    "260906116": -727.0,
+    "260906117": 261.0
+   }
+  },
+  {
+   "left": "arrivals20260926_herd_safe_sale_window_race_ca25",
+   "right": "v45",
+   "identity": [
+    "arrivals20260926_herd_safe_sale_window_race_ca25",
+    "v45"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": 2302.0,
+   "mean_margin_left_minus_right": 3731.3,
+   "cluster_sd": 3624.7,
+   "standard_error": 1281.5,
+   "positive_clusters": 8,
+   "negative_clusters": 0,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "260906110": 1846.0,
+    "260906111": 12456.5,
+    "260906112": 2484.0,
+    "260906113": 2068.0,
+    "260906114": 3535.0,
+    "260906115": 3911.0,
+    "260906116": 2120.0,
+    "260906117": 1430.0
+   }
+  },
+  {
+   "left": "arrivals20260926_herd_safe_sale_window_race_ca25",
+   "right": "v53",
+   "identity": [
+    "arrivals20260926_herd_safe_sale_window_race_ca25",
+    "v53"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": 393.2,
+   "mean_margin_left_minus_right": 328.9,
+   "cluster_sd": 1268.6,
+   "standard_error": 448.5,
+   "positive_clusters": 4,
+   "negative_clusters": 4,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "260906110": -364.0,
+    "260906111": 918.5,
+    "260906112": 1037.0,
+    "260906113": -1708.0,
+    "260906114": 1252.0,
+    "260906115": 2272.0,
+    "260906116": -132.0,
+    "260906117": -644.0
+   }
+  },
+  {
+   "left": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "right": "arrivals20260926_tetsutani_demand_preserving",
+   "identity": [
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+    "arrivals20260926_tetsutani_demand_preserving"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": -219.0,
+   "mean_margin_left_minus_right": -265.9,
+   "cluster_sd": 1235.3,
+   "standard_error": 436.7,
+   "positive_clusters": 3,
+   "negative_clusters": 5,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "260906110": -363.0,
+    "260906111": -206.0,
+    "260906112": 693.0,
+    "260906113": -2985.5,
+    "260906114": 817.0,
+    "260906115": 763.0,
+    "260906116": -232.0,
+    "260906117": -613.5
+   }
+  },
+  {
+   "left": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "right": "pipe18",
+   "identity": [
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+    "pipe18"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": 1188.0,
+   "mean_margin_left_minus_right": 999.0,
+   "cluster_sd": 1114.6,
+   "standard_error": 394.1,
+   "positive_clusters": 7,
+   "negative_clusters": 1,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": true,
+   "winner": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "verdict": "arrivals20260926_shepherds_ledger_herd_safe_sovereign_wins_by_this_edge",
+   "cluster_margins": {
+    "260906110": 2668.0,
+    "260906111": 1010.0,
+    "260906112": -793.0,
+    "260906113": 201.0,
+    "260906114": 1455.0,
+    "260906115": 116.0,
+    "260906116": 1366.0,
+    "260906117": 1969.0
+   }
+  },
+  {
+   "left": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "right": "v45",
+   "identity": [
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+    "v45"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": 2613.5,
+   "mean_margin_left_minus_right": 4038.7,
+   "cluster_sd": 3487.2,
+   "standard_error": 1232.9,
+   "positive_clusters": 8,
+   "negative_clusters": 0,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": true,
+   "winner": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "verdict": "arrivals20260926_shepherds_ledger_herd_safe_sovereign_wins_by_this_edge",
+   "cluster_margins": {
+    "260906110": 2523.0,
+    "260906111": 12428.5,
+    "260906112": 2692.0,
+    "260906113": 2535.0,
+    "260906114": 2881.0,
+    "260906115": 4764.0,
+    "260906116": 2085.0,
+    "260906117": 2401.0
+   }
+  },
+  {
+   "left": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "right": "v53",
+   "identity": [
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+    "v53"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": 872.8,
+   "mean_margin_left_minus_right": 570.4,
+   "cluster_sd": 1037.4,
+   "standard_error": 366.8,
+   "positive_clusters": 6,
+   "negative_clusters": 2,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": true,
+   "winner": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "verdict": "arrivals20260926_shepherds_ledger_herd_safe_sovereign_wins_by_this_edge",
+   "cluster_margins": {
+    "260906110": 1544.0,
+    "260906111": 899.5,
+    "260906112": 1340.0,
+    "260906113": -1284.0,
+    "260906114": 846.0,
+    "260906115": 1494.0,
+    "260906116": 369.0,
+    "260906117": -645.0
+   }
+  },
+  {
+   "left": "arrivals20260926_tetsutani_demand_preserving",
+   "right": "pipe18",
+   "identity": [
+    "arrivals20260926_tetsutani_demand_preserving",
+    "pipe18"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": 188.0,
+   "mean_margin_left_minus_right": -14.1,
+   "cluster_sd": 1556.2,
+   "standard_error": 550.2,
+   "positive_clusters": 5,
+   "negative_clusters": 3,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "260906110": 208.0,
+    "260906111": 168.0,
+    "260906112": -503.0,
+    "260906113": 2904.5,
+    "260906114": -1191.0,
+    "260906115": -2530.0,
+    "260906116": 537.0,
+    "260906117": 293.5
+   }
+  },
+  {
+   "left": "arrivals20260926_tetsutani_demand_preserving",
+   "right": "v45",
+   "identity": [
+    "arrivals20260926_tetsutani_demand_preserving",
+    "v45"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": 3999.0,
+   "mean_margin_left_minus_right": 4901.2,
+   "cluster_sd": 1929.5,
+   "standard_error": 682.2,
+   "positive_clusters": 8,
+   "negative_clusters": 0,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": true,
+   "winner": "arrivals20260926_tetsutani_demand_preserving",
+   "verdict": "arrivals20260926_tetsutani_demand_preserving_wins_by_this_edge",
+   "cluster_margins": {
+    "260906110": 8094.0,
+    "260906111": 4112.0,
+    "260906112": 3471.0,
+    "260906113": 3702.5,
+    "260906114": 3886.0,
+    "260906115": 2718.0,
+    "260906116": 6386.0,
+    "260906117": 6840.5
+   }
+  },
+  {
+   "left": "arrivals20260926_tetsutani_demand_preserving",
+   "right": "v53",
+   "identity": [
+    "arrivals20260926_tetsutani_demand_preserving",
+    "v53"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": 669.0,
+   "mean_margin_left_minus_right": 1254.2,
+   "cluster_sd": 1503.9,
+   "standard_error": 531.7,
+   "positive_clusters": 8,
+   "negative_clusters": 0,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "260906110": 502.0,
+    "260906111": 4653.5,
+    "260906112": 497.0,
+    "260906113": 2150.0,
+    "260906114": 886.0,
+    "260906115": 369.0,
+    "260906116": 836.0,
+    "260906117": 140.5
+   }
+  },
+  {
+   "left": "pipe18",
+   "right": "v45",
+   "identity": [
+    "pipe18",
+    "v45"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": 5009.0,
+   "mean_margin_left_minus_right": 6320.5,
+   "cluster_sd": 3330.6,
+   "standard_error": 1177.6,
+   "positive_clusters": 8,
+   "negative_clusters": 0,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": true,
+   "winner": "pipe18",
+   "verdict": "pipe18_wins_by_this_edge",
+   "cluster_margins": {
+    "260906110": 7990.0,
+    "260906111": 13395.0,
+    "260906112": 3784.0,
+    "260906113": 4406.5,
+    "260906114": 5216.0,
+    "260906115": 3272.0,
+    "260906116": 4802.0,
+    "260906117": 7698.5
+   }
+  },
+  {
+   "left": "pipe18",
+   "right": "v53",
+   "identity": [
+    "pipe18",
+    "v53"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": 349.8,
+   "mean_margin_left_minus_right": 377.9,
+   "cluster_sd": 1244.7,
+   "standard_error": 440.1,
+   "positive_clusters": 4,
+   "negative_clusters": 4,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "260906110": -481.0,
+    "260906111": 895.5,
+    "260906112": 1032.0,
+    "260906113": -1241.5,
+    "260906114": 1326.0,
+    "260906115": 2445.0,
+    "260906116": -757.0,
+    "260906117": -196.0
+   }
+  },
+  {
+   "left": "v45",
+   "right": "v53",
+   "identity": [
+    "v45",
+    "v53"
+   ],
+   "seed_band": "260906110-260906117",
+   "clusters": 8,
+   "games": 16,
+   "median_margin_left_minus_right": -3822.2,
+   "mean_margin_left_minus_right": -6116.9,
+   "cluster_sd": 8541.6,
+   "standard_error": 3019.9,
+   "positive_clusters": 0,
+   "negative_clusters": 8,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "260906110": -1614.0,
+    "260906111": -27131.0,
+    "260906112": -2233.0,
+    "260906113": -3814.5,
+    "260906114": -3830.0,
+    "260906115": -3990.0,
+    "260906116": -3947.0,
+    "260906117": -2376.0
+   }
+  }
+ ],
+ "note": "Edges are reported separately and no total order is computed from them."
+}

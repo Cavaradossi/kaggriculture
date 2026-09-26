@@ -5,7 +5,8 @@
 
 ## 1. 当前状态
 
-**组合状态（2026-09-25 更新）**：第39卡（开源天梯仪器复核）已判定收口，见 §4.3；它不改判任何策略轴，但把"天梯第一"这个序数从可引用清单里划掉了，并第一次量出 production 与公开层的差距。本支没有 `PLAN_READY`。此前状态：**组合状态**：操作者批准的四批计划已跑到最后一批——天梯收尾、订单索引干扰（第36卡判负）、长视界卖单前拉（第37卡判负）、城镇抽取与价格路径普查（第38卡，见 §4.2）都已收口；"逐回合时限实测与离线 torch 能力"与"分析件洞见摘要"两项在登记这批计划时未开工，其当前状态以 §3 索引里那条 current-state 分支为准（本支不把它读作 main 能力）。第36–38卡连续三张非生产判定，按 `AGENTS.md` 的组合规则，**下一步是 STOP_AND_REPORT 加一次组合批准**，不再自动登记第四张诊断卡。第38卡把卖时点这条通道钉得更死：场上确有带幅，但**带幅属于不卖的人**——薄商品里我们自己就是砸价的一方，所以推迟与前移两个方向都已实测判负；剩下的问题变成产量结构，而它需要那台还没合线的逐金币记账器，优先级归操作者。
+**组合状态（2026-09-26 11:3xZ 更新，本支）**：第58卡（开源到货更新）已判定收口，见 §4.7。本支可引用的一句话是：**本地钉死引擎上测得最强的公开件不再是 `v53`，而是 haideptry 在 09-26 发布的 `the-shepherds-ledger-herd-safe-sovereign`**——它对我们三支考官（`v45`／`pipe18`／`v53`）每条边都过门，且 0 负。这不是排名（本池已实测循环），不是我们的候选，也不覆盖 melon／population-v15 这些没进面板的对手。本支没有 `PLAN_READY`。
+此前状态（2026-09-25 更新）：第39卡（开源天梯仪器复核）已判定收口，见 §4.3；它不改判任何策略轴，但把"天梯第一"这个序数从可引用清单里划掉了，并第一次量出 production 与公开层的差距。本支没有 `PLAN_READY`。此前状态：**组合状态**：操作者批准的四批计划已跑到最后一批——天梯收尾、订单索引干扰（第36卡判负）、长视界卖单前拉（第37卡判负）、城镇抽取与价格路径普查（第38卡，见 §4.2）都已收口；"逐回合时限实测与离线 torch 能力"与"分析件洞见摘要"两项在登记这批计划时未开工，其当前状态以 §3 索引里那条 current-state 分支为准（本支不把它读作 main 能力）。第36–38卡连续三张非生产判定，按 `AGENTS.md` 的组合规则，**下一步是 STOP_AND_REPORT 加一次组合批准**，不再自动登记第四张诊断卡。第38卡把卖时点这条通道钉得更死：场上确有带幅，但**带幅属于不卖的人**——薄商品里我们自己就是砸价的一方，所以推迟与前移两个方向都已实测判负；剩下的问题变成产量结构，而它需要那台还没合线的逐金币记账器，优先级归操作者。
 此前状态为 `STOP_AND_REPORT`。
 **组合状态**：`STOP_AND_REPORT`。2026-09-21 操作者批准的四批计划已结题：其中最后一条待执行项"订单索引落位"
 就是第36卡，`2026-09-21T14:38Z` 判 `DECIDED_ORDER_INDEX_PLACEMENT_BELOW_FUNDING_LINE`，证据与决定已随
@@ -681,6 +682,18 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
 仍**没有**证据说"这个环境学不出东西"——被否的是这几种具体形状，而 +4,344/簇 的后见余量至今没被任何状态可达的选带器拿走。
 按组合规则（连续判负之后不得自动标 `PLAN_READY`），本文件当前**没有** `PLAN_READY` 卡；
 下一步只能是 `STOP_AND_REPORT` 或操作者点名的换对象入口（"能表达田块动词布局／带整数寻址的策略对象"那张新机制卡仍未批）。
+
+### 4.7 第58卡已判定收口 `DECIDED_STRONGEST_PUBLIC_OBJECT_IS_EXTERNAL`：把 09-26 新到的公开代码走完整入库流程并重打天梯（`CARD-OSS-ARRIVALS-REFRESH-20260926`，lane `oss`，分支 `exp/win/oss-arrivals-refresh`）
+
+- **只问一件事**：这轮新到的公开代码里，有没有比本地已有考官更强的对象；以及榜一那半（Rairo Mukamuri）有没有抄这轮新到的件。预注册先于任何结果性运行：`src/agent/experiments/prereg/oss_arrivals_refresh_20260926.json`。
+- **入库（合同管道 `discover → capture → extract → audit → probe`）**：10 次抓取里 4 次能解出可加载的 agent —— `abhinav0370/cha22-agent`（主包 `127ed3e62988`）、`statma/kaggriculture-herd-safe-sale-window-race-ca25`（`c4b72e64aced`）、`haideptry/the-shepherds-ledger-herd-safe-sovereign`（`9352d53d4a37`）、`statma/kaggriculture-tetsutani-demand-preserving`（`939c445771d8`）。其余 6 次是 `no_agent_extracted`／`no_single_notebook`，记为"没解出东西"，不当 0 分。修好这条要用的三件工具缺陷：`tools/kaggle_cli.py` 把非 ASCII 输出打成崩溃、`tools/open_source_lineage_ingest.py` 与 `tools/audit_open_source.py` 各自找 kaggle 可执行文件（见 `5014425`）。
+- **查重（DAG）**：图谱 178 → 188 节点、359 条边。本轮 10 个抓取节点里 **1 个匹配**（`statma/…race-ca25` 与图内已有节点同主包字节或同行为摘要），**9 个无匹配**。这条"无匹配"的覆盖面必须一起读：图里 188 个节点只有 **21 个带主包哈希、6 个带行为摘要**，所以"跟谁都不一样"仅指"跟这 21 个不一样"。`tools/build_oss_lineage_dag.py` 新增 `classify_captures`（此前新抓取节点是孤立节点，"是新品还是抄谁"这个问题在图上根本问不出来），并把覆盖面随判决一起落盘；契约测试 3 条在 `tests/t0_contract/test_oss_lineage_dag.py`。
+- **重打天梯（面板）**：登记带次 `260906110-260906117`（`tools/check_seed_band_free.py --strict` 读出 FREE 后才用），7 支两两对打 = 21 条边、336 局、0 报错 0 非法。逐边判定用新算器 `tools/oss_panel_edge_statistics.py`（`oss_ladder report` 只给均值，门槛要的是逐簇中位＋簇 sd＋SE；簇差直接取 `oss_ladder.cluster_margins`，不重写镜像座位规则），门槛照 `AGENTS.md`：|中位| > 500 金币 **且** > 2×SE。
+- **量到的强弱**：`shepherds-ledger-herd-safe-sovereign` 6 边 **4 胜 0 负 2 未分辨**，且三支考官全过门 —— 对 `pipe18` **+1,188/簇**（sd 1,115、se 394、7胜1负簇）、对 `v53` **+873**（se 367、6/2）、对 `v45` **+2,614**（se 1,233、8/0）。另两支各只过一条边：`tetsutani-demand-preserving` 对 `v45` +3,999（8/0），`cha22-agent` 对 `v45` +4,269（8/0）；`race-ca25` 对 `v45` 中位 +2,302 但 se 1,282 ⇒ 未分辨，且输给同门的 sovereign −1,157。考官之间：`pipe18` 对 `v45` +5,009（8/0）过门；`v45` 对 `v53` 中位 −3,822 且 **8 簇全负**，却因一簇 −27,131 把 sd 顶到 8,542、se 3,020 ⇒ 判"未分辨"。这条要留着：门槛取中位与 2×SE 的交集是**保守方向**，单簇离群会吞掉符号一致的边；本次不为此挪门槛。
+- **榜一那半抄没抄**：把 4 支新到货放进本地库重扫 `episode-113645812` 座位 1（Rairo Mukamuri 侧，109 个候选、719 步逐拍比），判决 `NO_LOCAL_PAYLOAD_REPRODUCES_THIS_SEAT` ⇒ **没有证据说它抄了这轮新到的开源件**。最接近的是同作者的 `haideptry/the-2965-master-hybrid-engine` 66/719 与新到的 sovereign 70/719，都只是"接近"，不是复现（只有 0 处不匹配才算）。扫过的 109 个里 8 个是加载失败，其 `compared_steps` 为 0，没被当成"0 处不匹配"。
+- **这条读数买到什么**：G-A 那句"本地池"的定义变了——池里已测得最强的公开件不再是 `v53`，任何后续候选的必测边要加上 `9352d53d4a37`；而 G-B 对"我们自己的候选"仍未满足（我们没有候选）。同时它把"公开顶层是循环的"再证一次：过 `v45` 这条边的三支里，两支对 `v53`/`pipe18` 未分辨。
+- **产物**：`src/agent/experiments/results/oss_arrivals_refresh_20260926/{captures.json,edge_statistics.json,seat1_payload_scan.json}`、`replay_catalog/references/oss-arrivals-2026-09-26b.json`（带 `captured_at`/`source`/`kind`，并在 `not_claimed` 里写清它不是排名、不是晋级、不是全池）、`replay_catalog/references/oss-lineage-dag.json`。
+- **本卡没有说的**：没测 `melon`／`population-v15`／我们自己出货的线，所以 sovereign 不是"全池第一"；没做任何闭环比赛、没上传、没动槽位；对手座位那条只证否了"抄本轮新到的件"，没证否"抄了我们没有的公开件"。
 
 ## 5. 证据与维护规则
 

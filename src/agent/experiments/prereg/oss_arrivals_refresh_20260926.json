@@ -53,12 +53,33 @@
   "if an arrival wins every anchor edge, the next action is a separate PRODUCTION_CANDIDATE card, not an upload from this one"
  ],
  "deliverables": [
-  ".research/arrivals_20260926b/ingest_newest.json (capture index with byte identity)",
-  ".research/arrivals_20260926b/ladder_new_vs_anchors.json (paired edges)",
+  "src/agent/experiments/results/oss_arrivals_refresh_20260926/captures.json (capture index with byte identity)",
+  "src/agent/experiments/results/oss_arrivals_refresh_20260926/edge_statistics.json (paired edges with median, sd, SE and the gate verdict)",
+  "src/agent/experiments/results/oss_arrivals_refresh_20260926/seat1_payload_scan.json (opponent seat over the enlarged candidate set)",
   "replay_catalog/references/oss-arrivals-2026-09-26b.json (external observations with captured_at, source, kind)",
-  "lineage DAG nodes and edges for the four loadable arrivals",
-  "an updated opponent-seat identification run over the enlarged candidate set"
+  "replay_catalog/references/oss-lineage-dag.json (lineage nodes and edges for the arrivals, now with relationships)",
+  "tools/oss_panel_edge_statistics.py (the per-edge gate the ladder report does not compute)"
  ],
- "status": "PREREGISTERED_NOT_RUN",
+ "status": "DECIDED_STRONGEST_PUBLIC_OBJECT_IS_EXTERNAL",
+ "decision": {
+  "decided_at": "2026-09-26T11:31:00+00:00",
+  "panel": "band 260906110-260906117, 7 objects, 21 edges, 336 games, 0 errors, 0 illegal rows",
+  "strongest_arrival": {
+   "kernel": "haideptry/the-shepherds-ledger-herd-safe-sovereign",
+   "decoded_main_sha256_prefix": "9352d53d4a37",
+   "edges": 6, "wins": 4, "losses": 0, "undifferentiated": 2,
+   "vs_pipe18_median_coins_per_cluster": 1188.0,
+   "vs_v53_median_coins_per_cluster": 872.8,
+   "vs_v45_median_coins_per_cluster": 2613.5
+  },
+  "no_object_won_every_edge_it_played": true,
+  "opponent_seat_verdict": "NO_LOCAL_PAYLOAD_REPRODUCES_THIS_SEAT over 109 candidates; closest 66/719 (haideptry/the-2965-master-hybrid-engine) and 70/719 (this arrival)",
+  "consequence": "the pool defined by G-A now contains a stronger public object than v53, so every later candidate must also be played against 9352d53d4a37",
+  "not_established": [
+   "melon, population-v15 and our own shipping lines were not in this panel, so this is not a pool-wide first place",
+   "no closed-loop gate was run and nothing was uploaded",
+   "the arrival is somebody else's code; it is not a candidate of ours"
+  ]
+ },
  "operator_owned_actions_not_taken_here": "merge, push, upload, restore, naming current_incumbent_artifact_id, choosing the two deadline slots"
 }
