@@ -14,6 +14,7 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -69,3 +70,45 @@ def run_kaggle(*args, timeout=120, check=True):
         cmd, cwd=ROOT, text=True, capture_output=True, encoding="utf-8", errors="replace",
         env=kaggle_env(), timeout=timeout, check=check,
     )
+
+
+def main(argv=None):
+    """Command-line passthrough, because this module is what the read-only rules name.
+
+    Without it ``python tools/kaggle_cli.py competitions submissions ...`` imports the
+    module, does nothing, and exits 0 with empty output. An empty read then looks exactly
+    like "no submissions", which is how a stale slot decision gets made from a silent
+    instrument. Arguments are forwarded verbatim; stdout, stderr and the exit code come
+    from the real CLI.
+
+    ``run_kaggle`` defaults to a 120 s timeout, which is right for a read and wrong for an
+    upload: a 761 KiB ``competitions submit`` was killed mid-transfer by it. Pass
+    ``--timeout=SECONDS`` (stripped here, never forwarded) to raise it.
+    """
+    args = list(sys.argv[1:] if argv is None else argv)
+    timeout = 900
+    for arg in [a for a in args if a.startswith("--timeout")]:
+        args.remove(arg)
+        if not arg.startswith("--timeout="):
+            sys.stderr.write("use --timeout=SECONDS (one token); got %s\n" % arg)
+            return 2
+        timeout = int(arg.split("=", 1)[1])
+    if not args:
+        print(__doc__.strip())
+        print("usage: python tools/kaggle_cli.py [--timeout=SECONDS] <kaggle arguments...>")
+        return 2
+    proc = run_kaggle(*args, check=False, timeout=timeout)
+    if proc.returncode == 0 and not (proc.stdout or "").strip() and not (proc.stderr or "").strip():
+        sys.stderr.write(
+            "kaggle CLI exited 0 without producing a single byte. A silent read is a "
+            "failed read, not an empty answer; retry or query the CLI directly.\n")
+        return 3
+    if proc.stdout:
+        print(proc.stdout, end="")
+    if proc.stderr:
+        sys.stderr.write(proc.stderr)
+    return proc.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -303,11 +303,21 @@ argcount = getattr(getattr(sel, "__code__", None), "co_argcount", None)
 a = sel(*[obs, cfg][:argcount]) if sel is not None and argcount is not None else None
 ok = isinstance(a, dict) and set(("farmer", "hands", "market")) <= set(a)
 empty = a == {"farmer": ["PASS"], "hands": [], "market": []}
-ext = [m for m in sys.modules.values()
-       if getattr(m, "__file__", None)
-       and not m.__file__.startswith(sys.prefix)
-       and not m.__file__.startswith(os.getcwd())
-       and "lib/python" not in m.__file__]
+
+def _outside(path):
+    # PKG-003 scans real machine absolute paths. A package that materialises an
+    # embedded payload registers a module whose __file__ is a bare relative name;
+    # the child's cwd IS the extract directory, so a relative name is inside the
+    # package and must not be reported as a dependency.
+    if not os.path.isabs(path):
+        return False
+    absolute = os.path.abspath(path)
+    if absolute.startswith(sys.prefix) or "lib/python" in absolute.replace(os.sep, "/"):
+        return False
+    return not absolute.startswith(os.getcwd())
+
+ext = [m for m in sys.modules.values() if getattr(m, "__file__", None)
+       and _outside(m.__file__)]
 print("__MARKER__" + json.dumps({"ok": bool(ok), "selected": name, "argcount": argcount,
                                  "empty": bool(empty),
                                  "keys": sorted(a) if isinstance(a, dict) else None,

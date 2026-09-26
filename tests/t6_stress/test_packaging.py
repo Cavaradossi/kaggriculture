@@ -135,6 +135,71 @@ def test_pkg001_no_parent_directory_dependency(archive, obs_cfg):
     assert outside == [], "loaded modules from the source checkout: %s" % outside
 
 
+# ------------------------------------------------- PKG-003 __file__ predicate
+#
+# Known-answer pair for the absolute-path predicate in smoke()'s child. A
+# composite package that materialises an embedded payload registers a module
+# whose __file__ is a bare relative name; the old predicate called that an
+# outside dependency and failed a self-contained archive. Loosening it is only
+# legitimate while a genuine absolute import is still caught, so both halves
+# are pinned here.
+
+_VIRTUAL_PAYLOAD_MAIN = '''
+import sys, types
+
+_PAYLOAD = """
+def playbook(observation, configuration):
+    return {"farmer": ["PASS"], "hands": [], "market": ["SELL WHEAT 1"]}
+"""
+
+def _materialize(name, source):
+    module = types.ModuleType(name)
+    module.__file__ = name + ".py"          # bare relative name, as an embedded blob
+    exec(compile(source, module.__file__, "exec"), module.__dict__)
+    sys.modules[name] = module
+    return module
+
+_embedded = _materialize("candidate_payload", _PAYLOAD)
+
+def agent(observation, configuration):
+    return _embedded.playbook(observation, configuration)
+'''
+
+
+def _file_agent_archive(tmp_path, main_source, name="sub_virtual.tar.gz"):
+    root = tmp_path / "agent_root"
+    root.mkdir()
+    (root / "main.py").write_text(main_source, encoding="utf-8")
+    archive = tmp_path / name
+    pkg.build_file_agent(str(archive), str(root / "main.py"))
+    return str(archive)
+
+
+def test_pkg003_embedded_relative_payload_is_not_reported_as_outside(tmp_path, obs_cfg):
+    archive = _file_agent_archive(tmp_path, _VIRTUAL_PAYLOAD_MAIN)
+    res = pkg.smoke(archive, *obs_cfg)
+    assert res["ok"] and res["selected"] == "agent" and res["argcount"] == 2, res
+    assert res["outside"] == [], "relative in-package payload flagged: %s" % res["outside"]
+
+
+def test_pkg003_absolute_import_from_outside_the_package_is_still_caught(tmp_path, obs_cfg):
+    smuggled = tmp_path / "smuggled"
+    smuggled.mkdir()
+    (smuggled / "forbidden_dependency.py").write_text("VALUE = 1\n", encoding="utf-8")
+    source = (
+        "import sys\n"
+        "sys.path.append(r'__SMUGGLED_DIR__')\n"
+        "import forbidden_dependency\n"
+        "def agent(observation, configuration):\n"
+        "    units = forbidden_dependency.VALUE\n"
+        "    return {'farmer': ['PASS'], 'hands': [], 'market': ['SELL WHEAT ' + str(units)]}\n"
+    ).replace("__SMUGGLED_DIR__", str(smuggled))
+    archive = _file_agent_archive(tmp_path, source, name="sub_smuggled.tar.gz")
+    res = pkg.smoke(archive, *obs_cfg)
+    flagged = [p for p in res["outside"] if "forbidden_dependency" in p]
+    assert flagged, "absolute outside import escaped the PKG-003 scan: %s" % res
+
+
 # ---------------------------------------------------------------- PKG-002
 
 def test_pkg002_full_episode_without_network_or_project_env_and_zero_writes(archive, tmp_path):
