@@ -7,6 +7,27 @@
  "rule": "citable=true requires captured_at + source + kind in the file itself; the gate re-reads the bytes rather than trusting this row",
  "evidence": [
   {
+   "path": "replay_catalog/references/artifact-recoverability-2026-09-22T2105Z.json",
+   "citable": false,
+   "not_evidence_reason": "derived diagnostic over our own retained tarballs; no outside observation"
+  },
+  {
+   "path": "replay_catalog/references/community-intel-2026-09-15.json",
+   "citable": false,
+   "not_evidence_reason": "operator-supplied messages kept as a lead register; the file's own kind records it as unverified, so rule 1 forbids citing it"
+  },
+  {
+   "path": "replay_catalog/references/community-intel-2026-09-16-kaggle-discussion.json",
+   "citable": false,
+   "not_evidence_reason": "discussion titles and snippets only, kept as a lead register; the file's own kind records it as unverified, re-read the threads to cite"
+  },
+  {
+   "path": "replay_catalog/references/episode-window-2026-09-22T2223Z.json",
+   "citable": true,
+   "captured_at": "2026-09-22T22:23:41Z",
+   "kind": "kaggle_episode_window_listing"
+  },
+  {
    "path": "replay_catalog/references/frozen-pool.json",
    "citable": false,
    "missing_fields": [
@@ -82,12 +103,6 @@
    "kind": "public_leaderboard_snapshot"
   },
   {
-   "path": "replay_catalog/references/leaderboard-2026-09-26T2007Z.json",
-   "citable": true,
-   "captured_at": "2026-09-26T20:07:06+00:00",
-   "kind": "public_leaderboard_snapshot_top_of_first_page"
-  },
-  {
    "path": "replay_catalog/references/leaderboard-view-2026-09-19T0557Z-ours-and-top.json",
    "citable": true,
    "captured_at": "2026-09-19T05:57:26.827059+00:00",
@@ -102,10 +117,28 @@
    "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
   },
   {
-   "path": "replay_catalog/references/live_slot_strength_panel_2026-09-26T2048Z.json",
+   "path": "replay_catalog/references/live-slot-state-2026-09-22T2103Z.json",
    "citable": true,
-   "captured_at": "2026-09-26T20:48:03.072720+00:00",
-   "kind": "live_slot_strength_panel"
+   "captured_at": "2026-09-22T21:02:34Z",
+   "kind": "derived_diagnostic"
+  },
+  {
+   "path": "replay_catalog/references/live-slot-state-2026-09-22T2145Z.json",
+   "citable": true,
+   "captured_at": "2026-09-22T21:45:19Z",
+   "kind": "kaggle_cli_submission_list"
+  },
+  {
+   "path": "replay_catalog/references/live-slot-state-2026-09-22T2234Z.json",
+   "citable": true,
+   "captured_at": "2026-09-22T22:34:27Z",
+   "kind": "kaggle_cli_submission_list"
+  },
+  {
+   "path": "replay_catalog/references/live-slot-state-2026-09-23T0118Z.json",
+   "citable": true,
+   "captured_at": "2026-09-23T01:18:40Z",
+   "kind": "kaggle_cli_submission_list"
   },
   {
    "path": "replay_catalog/references/onlyfarms-56176853-bounded-2026-09-13.json",
@@ -172,6 +205,11 @@
    "citable": true,
    "captured_at": "2026-09-15T16:16:03.528861+00:00",
    "kind": "submission_episode_snapshot"
+  },
+  {
+   "path": "replay_catalog/references/operator-identity.json",
+   "citable": false,
+   "not_evidence_reason": "our own Kaggle identity, read once to label episodes; it is not an observation of anything outside this repository"
   },
   {
    "path": "replay_catalog/references/oss-arrivals-2026-09-26b.json",
@@ -372,6 +410,11 @@
    "kind": "own_submission_state_observation"
   },
   {
+   "path": "replay_catalog/references/research-method-classification.json",
+   "citable": false,
+   "not_evidence_reason": "internal index compiled from our own preregistration, implementation and result paths"
+  },
+  {
    "path": "replay_catalog/references/stable-top50-hq-2026-09-18.json",
    "citable": false,
    "missing_fields": [
@@ -418,6 +461,11 @@
    "citable": true,
    "captured_at": "2026-09-18T11:09:33.846221+00:00",
    "kind": "top_tier_loss_sample"
+  },
+  {
+   "path": "replay_catalog/references/strategy-module-registry.json",
+   "citable": false,
+   "not_evidence_reason": "hand-curated internal registry of our own modules, not an external capture"
   },
   {
    "path": "replay_catalog/references/submission-56277621-episode-snapshot-2026-09-16T1145Z.json",
@@ -532,6 +580,30 @@
    "citable": true,
    "captured_at": "2026-09-17T05:03:18.897539+00:00",
    "kind": "submission_status_observation"
+  },
+  {
+   "path": "replay_catalog/references/tmp-oss-method-rescan-alperen5252525__kaggriculture-before-dawn-stock-cash-sales.json",
+   "citable": true,
+   "captured_at": "2026-09-18T14:24:29.572887+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/tmp-oss-method-rescan-anhadmahajan06__kaggriculture-autonomous-ai-farming-agent.json",
+   "citable": true,
+   "captured_at": "2026-09-18T14:24:22.955148+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/tmp-oss-method-rescan-lynnsakurai__farming-score-v2-a-better-approach.json",
+   "citable": true,
+   "captured_at": "2026-09-18T14:24:16.892736+00:00",
+   "kind": "oss_notebook_capture_index"
+  },
+  {
+   "path": "replay_catalog/references/tmp-oss-method-rescan-sunil123kumar__kaggriculture-v8.json",
+   "citable": true,
+   "captured_at": "2026-09-18T14:24:43.066328+00:00",
+   "kind": "oss_notebook_capture_index"
   },
   {
    "path": "replay_catalog/references/top-live-2026-08-13.json",
@@ -709,6 +781,18 @@
     "source"
    ],
    "why_not_citable": "captured_at/source/kind incomplete, so AGENTS.md rule 1 forbids citing it; keep as an archive anchor and re-capture before any use"
+  },
+  {
+   "path": "replay_catalog/references/tschinkel-current-replays-2026-09-15.json",
+   "citable": true,
+   "captured_at": "2026-09-15T08:02:55.801193+00:00",
+   "kind": "tschinkel_current_replay_catalog"
+  },
+  {
+   "path": "replay_catalog/references/tschinkel-current-submissions-2026-09-15.json",
+   "citable": true,
+   "captured_at": "2026-09-15T08:06:24.425350+00:00",
+   "kind": "team_submission_episode_snapshot"
   },
   {
    "path": "replay_catalog/references/v46-pipe7-episode-snapshot-2026-09-17T0503Z.json",

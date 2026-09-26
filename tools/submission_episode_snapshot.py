@@ -195,6 +195,21 @@ def fetch_episodes(submission_ids: list[str], team_id: int) -> dict[str, Any]:
     return result
 
 
+def recorded_command(argv: list[str]) -> str:
+    """The command exactly as it was run, so a citation can be replayed (AGENTS.md rule 1).
+
+    The `source` field used to be rebuilt from the submission ids alone, which silently dropped
+    `--identity` and `--out`: a reader replaying the citation could not tell which identity file or
+    which output the numbers came from.
+    """
+    script = Path(argv[0]).resolve()
+    try:
+        shown = script.relative_to(ROOT).as_posix()
+    except ValueError:
+        shown = script.name
+    return " ".join(["python", shown] + argv[1:])
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--submission-id", action="append", required=True)
@@ -216,8 +231,7 @@ def main() -> int:
         "schema_version": 1,
         "kind": "submission_episode_snapshot",
         "captured_at": captured_at,
-        "source": "python tools/submission_episode_snapshot.py "
-        + " ".join(f"--submission-id {submission_id}" for submission_id in args.submission_id),
+        "source": recorded_command(sys.argv),
         "team_id": team_id,
         "team_name": identity.get("team_name"),
         "note": "Episode listing only; raw replay bytes are not downloaded. Public score remains dynamic while the submission is active.",
