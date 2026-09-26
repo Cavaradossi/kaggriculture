@@ -60,6 +60,21 @@
   "replay_catalog/references/oss-lineage-dag.json (lineage nodes and edges for the arrivals, now with relationships)",
   "tools/oss_panel_edge_statistics.py (the per-edge gate the ladder report does not compute)"
  ],
+ "stage_b_registered_before_running": {
+  "registered_at": "2026-09-26T11:52:00+00:00",
+  "asked_by": "operator on 2026-09-26: does the strongest arrival beat every local object, and is there a cycle",
+  "question": "Is 9352d53d4a37 the strongest object in the local pool, or does the pool stay cyclic with it inside?",
+  "members": ["arrivals20260926_shepherds_ledger_herd_safe_sovereign", "80b97ae30c0f", "3a6f9948ab10",
+              "20fe549dd457", "d6565929be52", "661d35ff8512", "98df1455ad92", "pipe18_20260922"],
+  "why_these": "one candidate for pool leader, the same kernel name captured earlier with different bytes, and the objects that either decided an edge in an earlier panel or are packages this team has shipped",
+  "pair_design": "every unordered pair, both mirrored seats: 28 edges, 448 games, 8 clusters per edge",
+  "seed_band": "260906120-260906127",
+  "seed_band_evidence": "python tools/check_seed_band_free.py --band 260906120-260906127 --strict -> FREE, rows already in the ladder cache: 0",
+  "gate": "unchanged from stage A: |median| > 500 coins AND > 2 x standard error per edge; the funding line stays +2,000 coins per cluster",
+  "cycle_test": "a cycle is reported when three objects each win one edge of a triangle; no total order is computed, and undifferentiated edges are listed as undifferentiated rather than folded into a rank",
+  "identity_note": "identity is carried by content hash: the title the-shepherds-ledger-herd-safe-sovereign appears twice in the library (9352d53d4a37 captured today, 80b97ae30c0f captured earlier), so a title can never settle who is strongest",
+  "not_authorised_here": "upload, restore, naming current_incumbent_artifact_id, and slot changes stay with the operator"
+ },
  "status": "DECIDED_STRONGEST_PUBLIC_OBJECT_IS_EXTERNAL",
  "decision": {
   "decided_at": "2026-09-26T11:31:00+00:00",
