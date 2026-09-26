@@ -107,3 +107,15 @@ def test_both_cut_points_are_required_and_a_missing_one_fails_closed():
         capture.validate_feature_row(row)
     row["features"]["143"] = {"own_money": 2.0}
     assert capture.validate_feature_row(row)["seed"] == 1
+
+
+def test_a_worker_can_report_its_own_peak_resident_size():
+    """A known answer: this process certainly has one, so None means the call is broken, not small.
+
+    Stage 0(d) of the card asks for peak memory per worker at the chosen worker count. Reporting
+    None is honest but it is not measured, and the budget rule that raises the worker count only
+    under 400 MB cannot be read from an unknown.
+    """
+    rss = capture.worker_peak_rss()
+    assert rss is not None, "the platform call never answered"
+    assert 1_000_000 < rss < 4_000_000_000, "a peak of %s bytes is not this interpreter" % rss

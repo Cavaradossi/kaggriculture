@@ -1,0 +1,102 @@
+{
+ "card": "CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926",
+ "why": "gate 0(d) asks for throughput and peak resident memory on this harness at the chosen worker count. The label grid could not report it: the ctypes handle was truncated to 32 bits, so the platform answered 'invalid handle' and every cell stored unknown. This re-probes the same harness after that fix.",
+ "workers": 4,
+ "cells": 8,
+ "peak_reported_in": 8,
+ "max_peak_mb": 174.4,
+ "median_peak_mb": 154.7,
+ "median_seconds_per_cell": 5.71,
+ "cells_reproducing_their_stored_label": "8/8",
+ "under_the_400_mb_worker_rule": true,
+ "rows": [
+  {
+   "arm": "base",
+   "seed": 960048,
+   "seat": 0,
+   "pid": 9736,
+   "seconds": 5.63,
+   "cash": 96104.0,
+   "crash": "",
+   "peak_rss": 124235776,
+   "cash_matches_stored_label": true
+  },
+  {
+   "arm": "base",
+   "seed": 960048,
+   "seat": 1,
+   "pid": 26116,
+   "seconds": 5.63,
+   "cash": 96104.0,
+   "crash": "",
+   "peak_rss": 132362240,
+   "cash_matches_stored_label": true
+  },
+  {
+   "arm": "plan6",
+   "seed": 960048,
+   "seat": 0,
+   "pid": 3152,
+   "seconds": 5.6,
+   "cash": 83869.0,
+   "crash": "",
+   "peak_rss": 122777600,
+   "cash_matches_stored_label": true
+  },
+  {
+   "arm": "plan6",
+   "seed": 960048,
+   "seat": 1,
+   "pid": 25296,
+   "seconds": 5.65,
+   "cash": 83869.0,
+   "crash": "",
+   "peak_rss": 132087808,
+   "cash_matches_stored_label": true
+  },
+  {
+   "arm": "base",
+   "seed": 960049,
+   "seat": 0,
+   "pid": 3152,
+   "seconds": 5.71,
+   "cash": 99619.0,
+   "crash": "",
+   "peak_rss": 154656768,
+   "cash_matches_stored_label": true
+  },
+  {
+   "arm": "base",
+   "seed": 960049,
+   "seat": 1,
+   "pid": 9736,
+   "seconds": 5.72,
+   "cash": 99619.0,
+   "crash": "",
+   "peak_rss": 162091008,
+   "cash_matches_stored_label": true
+  },
+  {
+   "arm": "plan6",
+   "seed": 960049,
+   "seat": 0,
+   "pid": 26116,
+   "seconds": 5.71,
+   "cash": 99569.0,
+   "crash": "",
+   "peak_rss": 174448640,
+   "cash_matches_stored_label": true
+  },
+  {
+   "arm": "plan6",
+   "seed": 960049,
+   "seat": 1,
+   "pid": 25296,
+   "seconds": 5.82,
+   "cash": 99569.0,
+   "crash": "",
+   "peak_rss": 165076992,
+   "cash_matches_stored_label": true
+  }
+ ]
+}

@@ -52,11 +52,16 @@ def worker_peak_rss():
     """Peak resident set size of this process in bytes, or None when the platform will not say.
 
     None rather than 0, because a silent zero reads as "the workers are small" to whoever sizes
-    the next run.
+    the next run. The handle's return type has to be declared before it is fetched: the current
+    process pseudo-handle is (HANDLE)-1 widened to 64 bits, and ctypes hands a default c_int -1 to
+    the API, which answers "invalid handle". That looked like an unmeasurable platform here for
+    2,688 cells while a 14 MB interpreter was asking to be measured.
     """
     if sys.platform == "win32":
+        from ctypes import wintypes
+
         class Counters(ctypes.Structure):
-            _fields_ = [("cb", ctypes.c_ulong),
+            _fields_ = [("cb", wintypes.DWORD),
                         ("page_faults", ctypes.c_size_t),
                         ("peak_working_set", ctypes.c_size_t),
                         ("working_set", ctypes.c_size_t),
@@ -66,14 +71,22 @@ def worker_peak_rss():
                         ("quota_nonpaged", ctypes.c_size_t),
                         ("usage", ctypes.c_size_t),
                         ("peak_pagefile", ctypes.c_size_t)]
-        info = Counters()
-        info.cb = ctypes.sizeof(Counters)
-        handle = ctypes.windll.kernel32.GetCurrentProcess()
-        for library in ("kernel32", "psapi"):
+
+        kernel32 = ctypes.windll.kernel32
+        kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+        handle = kernel32.GetCurrentProcess()
+        # Two exports for the same call, cross-checked: psapi's is a forwarder on modern Windows and
+        # kernel32 spells it K32GetProcessMemoryInfo, so a version that drops one still answers.
+        for library, export in (("kernel32", "K32GetProcessMemoryInfo"),
+                                ("psapi", "GetProcessMemoryInfo")):
             try:
-                getter = getattr(getattr(ctypes.windll, library), "GetProcessMemoryInfo")
-            except AttributeError:
+                getter = getattr(getattr(ctypes.windll, library), export)
+            except (AttributeError, OSError):
                 continue
+            getter.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
+            getter.restype = wintypes.BOOL
+            info = Counters()
+            info.cb = ctypes.sizeof(Counters)
             if getter(handle, ctypes.byref(info), info.cb):
                 return int(info.peak_working_set)
         return None
