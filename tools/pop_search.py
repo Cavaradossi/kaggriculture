@@ -66,10 +66,7 @@ def _pop_transform(observation, action, config):
 
 def agent(observation, configuration=None):
     action = _POP_PARENT(observation, configuration)
-    try:
-        action = _pop_transform(observation, action, __POP_CONFIG__)
-    except Exception:
-        pass
+    action = _pop_transform(observation, action, __POP_CONFIG__)
     return action
 
 agent.telemetry = getattr(_POP_PARENT, "telemetry", None)

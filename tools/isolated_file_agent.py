@@ -12,6 +12,12 @@ from copy import deepcopy
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# Must be set before any child interpreter starts (string-hash determinism):
+# setting it here, in the parent, makes every ``spawn`` child inherit a fixed
+# hash seed. The worker sets thread-count env vars only, which is too late for
+# PYTHONHASHSEED (the interpreter reads it at its own startup).
+os.environ.setdefault("PYTHONHASHSEED", "0")
+
 
 def _isolated_agent_worker(path, connection, reload_on_reset=False):
     try:
@@ -100,7 +106,7 @@ class IsolatedFileAgent:
     """Callable proxy whose imports cannot leak across competing worktrees."""
 
     def __init__(self, path, startup_timeout=60.0, action_timeout=30.0,
-                 reset_timeout=10.0, reload_on_reset=False):
+                 reset_timeout=10.0, reload_on_reset=True):
         context = mp.get_context("spawn")
         parent, child = context.Pipe()
         self._connection = parent
