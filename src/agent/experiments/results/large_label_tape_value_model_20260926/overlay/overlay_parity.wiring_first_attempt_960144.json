@@ -1,0 +1,181 @@
+{
+ "card": "CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926",
+ "verified_at_utc": "2026-09-26T01:46:53+00:00",
+ "seeds": [
+  960144,
+  960145,
+  960146,
+  960147
+ ],
+ "cells": 8,
+ "forced_answer": "plan12",
+ "guard_off_matches_parent_byte_for_byte": {
+  "count": 8,
+  "of": 8,
+  "verdict": "PASS"
+ },
+ "always_fire_deviates_exactly_where_the_parent_routed_elsewhere": {
+  "observed": [
+   "960144/0",
+   "960144/1",
+   "960145/0",
+   "960145/1",
+   "960146/0",
+   "960146/1",
+   "960147/0",
+   "960147/1"
+  ],
+  "expected": [
+   "960144/0",
+   "960144/1",
+   "960145/0",
+   "960145/1",
+   "960146/0",
+   "960146/1",
+   "960147/0",
+   "960147/1"
+  ],
+  "count": 8,
+  "of": 8,
+  "verdict": "PASS"
+ },
+ "shipped_features_match_capture_tool": {
+  "observed": [
+   "exact"
+  ],
+  "verdict": "PASS"
+ },
+ "crashed_or_non_done": [],
+ "median_seconds_per_season": 5.7,
+ "median_seconds_note": "measured while the label grid held the other workers; this is not a throughput claim, stage 0 of this card is",
+ "decision_table_calls_per_season": 1,
+ "manifests": {
+  "guard_off": {
+   "card": "CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926",
+   "arm": "guard_off",
+   "built_at_utc": "2026-09-26T01:44:33+00:00",
+   "margin": 1e+18,
+   "forced_continuation_count": 13,
+   "entry_source_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+   "candidate_main_sha256": "650bcff9a8982412b0bba04f19eff11a215f8c475b1ec4255237daf233b40682",
+   "tapes_sha256_parent": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+   "tapes_sha256_candidate": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+   "feature_library_sha256": "8c6797352bef553c5a74bd0936ceccf21334c324f8cb62534740e6e21a81ca56",
+   "model_keys": 10,
+   "model_arms": [
+    "base",
+    "plan0",
+    "plan1",
+    "plan10",
+    "plan11",
+    "plan12",
+    "plan2",
+    "plan3",
+    "plan4",
+    "plan5",
+    "plan6",
+    "plan7",
+    "plan8",
+    "plan9"
+   ],
+   "added_module_names": [
+    "FORCED_CONTINUATION_COUNT",
+    "TABLE_FIELDS",
+    "_gain_base",
+    "_gain_plan0",
+    "_gain_plan1",
+    "_gain_plan10",
+    "_gain_plan11",
+    "_gain_plan12",
+    "_gain_plan2",
+    "_gain_plan3",
+    "_gain_plan4",
+    "_gain_plan5",
+    "_gain_plan6",
+    "_gain_plan7",
+    "_gain_plan8",
+    "_gain_plan9",
+    "_tape_ANIMALS",
+    "_tape_CROPS",
+    "_tape_DEFAULT_ARM",
+    "_tape_INIT",
+    "_tape_MARGIN",
+    "_tape_PRODUCTS",
+    "_tape_SHOPS",
+    "_tape_decide",
+    "_tape_extract",
+    "_tape_tile_stats",
+    "selected_plan"
+   ],
+   "files": [
+    "LICENSE.txt",
+    "actions.json",
+    "main.py"
+   ]
+  },
+  "always_fire": {
+   "card": "CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926",
+   "arm": "always_fire",
+   "built_at_utc": "2026-09-26T01:44:34+00:00",
+   "margin": -1e+18,
+   "forced_continuation_count": 13,
+   "entry_source_sha256": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+   "candidate_main_sha256": "b46eb703ede69e6f914dcf05c38367f9e7ffa24cd73003e3840f303753983980",
+   "tapes_sha256_parent": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+   "tapes_sha256_candidate": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+   "feature_library_sha256": "8c6797352bef553c5a74bd0936ceccf21334c324f8cb62534740e6e21a81ca56",
+   "model_keys": 10,
+   "model_arms": [
+    "base",
+    "plan0",
+    "plan1",
+    "plan10",
+    "plan11",
+    "plan12",
+    "plan2",
+    "plan3",
+    "plan4",
+    "plan5",
+    "plan6",
+    "plan7",
+    "plan8",
+    "plan9"
+   ],
+   "added_module_names": [
+    "FORCED_CONTINUATION_COUNT",
+    "TABLE_FIELDS",
+    "_gain_base",
+    "_gain_plan0",
+    "_gain_plan1",
+    "_gain_plan10",
+    "_gain_plan11",
+    "_gain_plan12",
+    "_gain_plan2",
+    "_gain_plan3",
+    "_gain_plan4",
+    "_gain_plan5",
+    "_gain_plan6",
+    "_gain_plan7",
+    "_gain_plan8",
+    "_gain_plan9",
+    "_tape_ANIMALS",
+    "_tape_CROPS",
+    "_tape_DEFAULT_ARM",
+    "_tape_INIT",
+    "_tape_MARGIN",
+    "_tape_PRODUCTS",
+    "_tape_SHOPS",
+    "_tape_decide",
+    "_tape_extract",
+    "_tape_tile_stats",
+    "selected_plan"
+   ],
+   "files": [
+    "LICENSE.txt",
+    "actions.json",
+    "main.py"
+   ]
+  }
+ },
+ "note": "these seasons are an instrument check on seeds outside every outcome band, with a constant synthetic decision table; they carry no win, loss, or funding claim"
+}

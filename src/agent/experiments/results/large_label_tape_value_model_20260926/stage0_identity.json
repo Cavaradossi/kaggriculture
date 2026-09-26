@@ -1,0 +1,33 @@
+{
+ "kind": "tape_value_identity",
+ "card": "CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926",
+ "prereg": "src/agent/experiments/prereg/large_label_tape_value_model_20260926.json",
+ "seeds": [
+  960000,
+  960001,
+  960002,
+  960003
+ ],
+ "world_identity": {
+  "cells": 8,
+  "exact_cells": 8,
+  "tolerance": "bit-exact, no rounding allowed",
+  "missing": [],
+  "mismatched": [],
+  "pass": true
+ },
+ "two_run_determinism": {
+  "cells_compared": 8,
+  "cells_missing_from_one_run": [],
+  "differing_cells": [],
+  "pass": true
+ },
+ "throughput": {
+  "episodes": 16,
+  "median_seconds_per_episode": 6.74,
+  "max_seconds_per_episode": 6.96,
+  "worker_peak_rss_mib": null,
+  "worker_peak_rss_cells_reporting": 0
+ },
+ "run_at_utc": "2026-09-26T01:20:49+00:00"
+}

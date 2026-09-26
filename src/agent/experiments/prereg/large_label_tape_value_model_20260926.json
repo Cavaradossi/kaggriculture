@@ -1,0 +1,142 @@
+{
+ "card_id": "CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926",
+ "topic": "large-label-tape-value-model",
+ "class": "PRODUCTION_CANDIDATE",
+ "lane": "learning",
+ "branch": "exp/win/large-label-tape-value-model",
+ "registered_at": "2026-09-26T01:06Z",
+ "authorized_by": "operator answered the portfolio question at 2026-09-26T00:55Z with 'switch to the tape plus learned-model main line'; this card is the next question that CARD-WORLD-CONDITIONAL-VALUE-REGRESSION-20260920 registered for the portfolio, quoted in registered_next_question below, and it was not run as more seeds on that card",
+ "submission_capable": true,
+ "distance_to_upload": "stage 0 instrument gates, then a stage 1 out-of-fold signal gate inside the new label band, then a stage 2 fresh-band paired funding gate, then the full release set with package audit and submission guard; the upload itself is the operator's action",
+ "problem_ids": [
+  "VALUE-01",
+  "TAPE-01",
+  "EVAL-01",
+  "POLICY-01"
+ ],
+ "question": "The chassis ships 13 recorded continuations and the hindsight oracle over them was measured at +5.7k to +6.4k cash per game against the same seed and seat, which is the only measured headroom left on this base. Two estimators failed to collect any of it: a pair-keyed selector at -963 and a ridge value regression at -535 out of band. The ridge failure had a named cause in its own record - 57 to 68 fitted fields on 32 training cells. Does the same target, the same features and the same fork point collect at least +2,000 per cluster on a fresh band once the label set is three times larger and the estimator is a depth-limited boosted tree rather than a linear fit?",
+ "hypothesis": "Failing to collect the oracle headroom was an estimator-capacity-and-label-volume problem, not evidence that the pre-fork public state carries no signal about which continuation is better. With 96 clusters of paired counterfactual labels (1,344 labelled cells, 42 per fitted arm versus 16 in the closed card) a shallow boosted tree can rank the 13 continuations well enough to clear the funding line on a disjoint fresh band, and if it cannot then the tape-selection axis is closed for this chassis with a real measurement rather than a resolution artefact.",
+ "frozen_parent": {
+  "production_main_sha256_16": "118f1ca60b4d1fdd",
+  "production_actions_sha256_16": "978925b8f2e14963",
+  "verified_at_registration": "both recomputed in this worktree at origin/main c7967d9 on 2026-09-26 and equal to the values recorded by the closed card in features.json, so the labels and the base still describe one world",
+  "chassis_first_seen": "fe1400347a2ca4141f26f3d8e2091ec9e6d15351",
+  "arm_packages": "rebuilt by tools/continuation_ceiling.py prepare_packages, which writes a forced plan index over the entry's own step-144 router; nothing else in the source differs between arms"
+ },
+ "examiners_frozen": [
+  "tests/fixtures/submissions/tschinkel/main.py at sha256 prefix e83be8fa5291f5d4, the same examiner that produced every stored label; a second examiner may not be added to this card",
+  "labels and features must come from this one world distribution, which is why the examiner is pinned rather than sampled"
+ ],
+ "unique_change": "At step 143 only, the entry's own plan index may be overridden by a fitted selector. No other decision, constant, threshold, tape byte, product set, budget or schedule changes. When the margin guard does not fire the emitted action stream is the parent's own tape, byte for byte.",
+ "inputs_and_legality": {
+  "observed_fields": "the 57 keys frozen by the closed card, listed verbatim in src/agent/experiments/results/world_conditional_value_regression_20260920/stage1_step143.json feature_keys, which this card reads from that file instead of restating them; the same file also fixes the capture step at 143 and the second cut point at 69",
+  "not_used": "seed, seat, opponent identity, anything observed after step 143, and every field the closed card did not already fit on",
+  "no_feature_search": "the feature list is consumed as an asset, not chosen by this card; adding or dropping a field after seeing a result is forbidden and would invalidate the gate"
+ },
+ "algorithm": {
+  "primary_estimator": "gradient-boosted regression trees fitted with numpy only, one tree per (arm) target cash_arm minus cash_base, depth limited to 3, 120 rounds, learning rate 0.05, minimum 20 cells per leaf, one shared threshold set per field; hyper-parameters are fixed here and are not tuned against any band",
+  "control_estimator": "the closed card's ridge per-arm regression with alpha chosen by inner cross-validation on the fitted band only, kept so the comparison is like for like and so a pass cannot be attributed to a definition change",
+  "selection_rule": "argmax over the 13 arms of predicted gain, with the base kept unless the best predicted gain exceeds the margin guard, which is the same guard shape the closed card used and is reported as trigger_rate",
+  "cross_fitting": "4 folds over clusters, never over seats of the same seed, so the two seats of a seed cannot sit in different folds and leak",
+  "one_evaluation": "one primary estimator, one control, one gate. Reporting several fitted variants as if they were independent evidence is forbidden",
+  "deployment_form": "the fitted forest is compiled to a pure-Python literal decision table inside the overlay; no numpy, torch or model file at run time, which is the same exportable shape the delivery card proved"
+ },
+ "data": {
+  "label_band": "960048-960143, 96 clusters, both seats, all 14 arms, 2,688 episodes; proven FREE at registration by tools/check_seed_band_free.py reading 288 registry copies and 68,937 structured reservations",
+  "fit_split": "clusters 0-71 of the label band are fitted, clusters 72-95 are the stage 1 out-of-fold signal set; the split is by seed and is fixed here before any run",
+  "stage2_fresh_band": "960208-960271, 64 clusters, both seats, two arms only (selector entry and base entry), 256 real episodes; proven FREE at registration by the same scan",
+  "deliberately_not_registered": "960144-960207 stays unclaimed so a sibling card can use it; this card never reads it",
+  "old_bands": "960000-960015 and 960016-960047 are LABEL-CONSUMED by the ceiling card. This card may reuse their stored labels as an extra fit set only if it says so in the decision, and may never use them as an evaluation band",
+  "independent_unit": "the seed cluster; both seats are averaged into one cluster value and are not two samples",
+  "determinism": "PYTHONHASHSEED=0 and engine kaggle-environments 1.32.7; the engine fact that the step-144 ordered shop pair is NOT seat-invariant for a fixed seed is honoured, so every cell is keyed by (seed, seat)"
+ },
+ "metrics": [
+  "mean paired gain per cluster of the selector entry over the base entry, with its standard error and one-sided 95 percent lower bound",
+  "positive cluster share",
+  "share_of_oracle_headroom_collected = selector gain / hindsight oracle gain on the same band, reported as a diagnostic of how much of the +5.7k was taken",
+  "selector trigger_rate, so a pass that never fires is visible as one",
+  "out-of-fold paired RMSE of the primary against the control on the label band",
+  "crash count, illegal action count, non-DONE steps, seconds per episode and peak resident memory per worker"
+ ],
+ "gates": {
+  "G0_instrument_no_outcome_claim": [
+   "(a) determinism: the base arm twice on the same 4 seeds both seats must give identical per-(seed,seat) cash",
+   "(b) world identity: the base arm replayed on 4 seeds from the closed card's band must reproduce its stored base label to the cent on all 8 cells, proving the new features and the old labels live in the same world",
+   "(c) shared-prefix property re-measured on the new band, not inherited: the 13 arm packages must be byte-identical through step 69, still share 12 of 13 prefixes at step 143, and only fan out from step 145; base against itself must read exact zero per seat",
+   "(d) throughput and peak memory measured on this harness at the chosen worker count, recorded in the same commit as the first outcome run"
+  ],
+  "G1_signal_gate_no_funding": "on the 24 held-out label clusters, evaluated out of fold from stored labels (exact, because steps 0 to 143 are prefix-shared and the fork happens at 145): mean gain at or above +1,000 cash AND positive cluster share at or above 0.25, and the primary must beat the ridge control on the same cells. Failing closes the card as DECIDED_REJECT_NO_SIGNAL_AT_THIS_LABEL_VOLUME.",
+  "G2_funding_bar_real_runs": "one measurement: 64 fresh clusters by both seats by two arms, 256 real episodes. Pass requires the one-sided 95 percent lower bound of the paired difference to reach +2,000 cash per cluster. Power: with the per-arm cluster sd measured on the closed card at 5,000 cash, 39 clusters give 80 percent power and 64 give about 92 percent against a true +2,000, so a failure at 64 is not a low-power miss and this card will not describe it as one.",
+  "G3_release_only_if_G2_passes": "pytest, boundary_scan, smoke720, print_build_id, package.py, the package audit, and the fail-closed submission guard with the canonical hash and a fixed-probe fingerprint; then the operator decides. No upload is authorised inside this card."
+ },
+ "budget": {
+  "engine_episodes": "2,688 label plus 256 fresh plus about 40 for the stage 0 identity work, so roughly 2,984 episodes",
+  "wall_clock": "at the 5.5 seconds per episode measured by the closed card, serial that is 4.6 hours; with 6 workers about 50 minutes, and 24 workers previously caused a MemoryError in this instrument, so the worker count starts at 4 and only rises if peak resident memory per worker is under 400 MB",
+  "memory": "no GPU, no training beyond numpy; the 2 GiB guard is untouched and the run is resumable per cell so an interrupted grid never re-runs finished cells",
+  "calendar": "the deadline is 2026-09-30 23:59Z and an upload needs a two hour observation window plus convergence, so this card stops and reports if G2 cannot be run, read and reported before 2026-09-29 12:00Z"
+ },
+ "stop_conditions": [
+  "any G0 sub-gate fails: stop, no stage 1, report which asset moved",
+  "G1 fails: close, do not add features, do not deepen the trees, do not refit on the held-out cells, do not swap the estimator",
+  "G2 lower bound below +2,000: close as DECIDED_TAPE_SELECTION_HEADROOM_NOT_COLLECTABLE_BY_A_MODEL_ON_PUBLIC_STATE and report the share of oracle headroom that was collected, because that number is what tells the next reader how much is left",
+  "any crash, illegal action or continuation break attributable to the selector: stop immediately",
+  "the label band may not be reused as evaluation under any circumstances, and no band is ever read before it is registered"
+ ],
+ "deliverables": [
+  "tools/tape_value_label_capture.py, a resumable streaming grid over the new label band that writes one flushed line per cell and records seconds and peak memory",
+  "tools/tape_value_forest.py, the numpy boosted-tree fit, its pure-Python compiler, and the contract tests including a test that the compiled table and the fitted model give identical arm choices on every captured cell",
+  "src/agent/experiments/results/large_label_tape_value_model_20260926/{stage0.json,labels.jsonl,features.json,stage1.json,stage2.json,decision.json}",
+  "seed registry entries for 960048-960143 and 960208-960271 with the scan output that proved them free",
+  "a decided card block in docs/RESEARCH.md carrying the numbers, the band used, the collected share of the oracle, and what the card does not say"
+ ],
+ "what_this_card_does_not_say": [
+  "it does not say the environment defeats learned policies; it measures one fork point, one feature set, one chassis and one examiner",
+  "it does not say a larger label set is unnecessary, nor that a nonlinear model over a different state would fail; it prices the specific design registered by the closed card",
+  "it says nothing about the live field, the leaderboard or which two packages should occupy the slot at the deadline"
+ ],
+ "registered_next_question": "verbatim from src/agent/experiments/results/world_conditional_value_regression_20260920/decision.json next_question_for_portfolio: 'the remaining untried variant is not another feature set but a different estimator and a much larger label set: a variance-reduced or nonlinear value model fitted on a freshly registered band (hundreds of clusters, cheap at about 5 seconds per episode) and evaluated on a disjoint fresh band. That is a new preregistration with its own funding line; it must not be run as more seeds on this card.'",
+ "status": "DECIDED_REJECT_NO_SIGNAL_AT_THIS_LABEL_VOLUME",
+ "decided_at": "2026-09-26T02:5xZ",
+ "gates_run": {
+  "G0_instrument": "PASS, no outcome claim: 2,688/2,688 label cells with 0 crashes; the parent arm replays the closed card's stored base cash bit-exactly on 8/8 cells; two-run determinism exact; the shared-prefix property re-measured on the new band (all 14 arms identical at step 69, at least 12/13 matching at step 143); median 5.64 s per cell.",
+  "G0d_peak_memory": "initially NOT MEASURED, then measured in the same round: every label cell stored peak memory as unknown because the ctypes current-process handle was truncated to 32 bits, so the API answered 'invalid handle'. Root cause proven by a one-form-per-process A/B (handle -1 -> ok=0; widened handle -> ok=1). Fixed in tools/tape_value_label_capture.py with a declared restype plus two cross-checked exports, and re-probed on the same harness at 4 workers: max 174.4 MB, median 154.7 MB per worker, under the 400 MB rule that gates raising the worker count, and all 8 probed cells reproduced their stored label (stage0_memory_probe.json).",
+  "G1_signal_gate": "FAIL. On the 24 held-out clusters, out of fold, at the primary step 143: mean gain -666.2 cash per cluster (cluster sd 2,357.7, standard error 481.3, one-sided 95% lower bound -1,457.8), positive clusters 2/24 = 0.083, median 0.0, trigger rate 0.5. Required: mean at or above +1,000 AND share at or above 0.25. The one-sided 95% UPPER bound is +125.5, so +1,000 is excluded by a wide margin rather than merely missed: this is not a low-power read.",
+  "G1_against_the_controls": "The ridge control on the same cells reads -137.2 mean with share 0.083 at trigger rate 0.167, and the step-69 model never fires at all (trigger 0.0, mean 0.0). The hindsight ceiling on these very cells is +4,344.3 per cluster, so the share of the collected headroom is -15.3%: the selector did not fail for want of an upper bound to chase.",
+  "G2_funding_bar": "NOT RUN, and one episode of its 256 was not spent: the registered gate is a stop, not a formality. Band 960208-960271 remains untouched and unplayed.",
+  "delivery_form": "built and proven even though the card closes, because the delivery contract is not gated on this card's outcome: tools/tape_value_overlay.py compiles the fitted table into the shipped folder shape (main.py plus actions.json plus LICENSE.txt, standard library only) and the engine proof reads guard-off == the parent's action stream byte for byte on 8/8 cells, forced-fire deviating on exactly the 8/8 cells whose shop pair the parent routes elsewhere, with the shipped feature extractor equal to the capture library on live observations. Added work is one table call per season at 0.045 ms against a 1,000 ms per-turn budget."
+ },
+ "measured": {
+  "fit_held_split": "72 fit clusters / 24 held clusters, 144 fit cells / 48 held cells, 57 fields",
+  "prediction_error_per_cell_arm_pair": {
+   "primary_tree": 7345.5,
+   "ridge_control": 7793.1,
+   "predict_zero_floor": 10660.2,
+   "pairs": 624
+  },
+  "constant_arm_transfer_check": {
+   "best_arm_chosen_on_the_fit_band_only": "plan0",
+   "its_fit_mean": -1579.8,
+   "its_held_mean": -1690.5,
+   "all_thirteen_arms_on_the_held_band": "-12,934.9 .. -1,690.5, sd 2,801.6",
+   "correlation_of_fit_mean_with_held_mean_across_arms": 0.955
+  }
+ },
+ "what_the_registered_label_gets_wrong": "The registered failure name says 'no signal at this label volume', and that wording is kept because it was written before any run. The measurement is narrower and more useful: there IS signal. The tree cuts per-(cell, arm) prediction error to 7,345.5 against a 10,660.2 predict-zero floor, better than the ridge control's 7,793.1, and the ordering of the thirteen continuations by their gain transfers across bands at rho 0.955. What is absent is positive headroom to signal into: every one of the thirteen frozen continuations loses against the parent's own router on the held-out band, the best by -1,690.5 a cell. So a better estimator, more features, or more labels of the same kind could sharpen a prediction that has nothing favourable left to predict. The argmax over thirteen noisy predictions then makes this worse than doing nothing, which is the winner's-curse term in the -666.2.",
+ "budget_consumed": {
+  "engine_episodes_by_artifact": {
+   "labels": 2688,
+   "features": 192,
+   "stage0 identity 8+8 and prefix 28": 44,
+   "overlay wiring proofs, three verify re-issues of 24 plus one cost season": 73,
+   "memory probe": 8
+  },
+  "total": 3005,
+  "registered_budget": "2,688 label + 256 fresh + about 40 stage 0, so roughly 2,984",
+  "overrun": "21 episodes over the registered figure, 0.7%. Two causes, both recorded rather than rounded away: the 192-episode feature capture is not itemised in the registered budget line, and the overlay parity proof was played three times (73 seasons against about 40 allowed) because it was first issued on a band the preregistration promises never to read, then re-issued once on the label band, then re-issued again so the artifact's own band description is derived instead of asserted. The 256 fresh-band seasons were never spent, and the total is still over.",
+  "fresh_band_960208_960271": "untouched, 256 episodes not spent, and no cell of it played by any tool in this card",
+  "sealed_bands": "7496-7527 and every do_not_reuse band: never read",
+  "throughput": "median 5.64 s per label cell at 4 workers, which is about 63 minutes for the 2,688-cell grid; observed about 70 minutes end to end",
+  "calendar_stop_2026_09_29_1200Z": "not reached; the card closed at its own gate on 2026-09-26"
+ },
+ "decision": "CLOSE the card as DECIDED_REJECT_NO_SIGNAL_AT_THIS_LABEL_VOLUME, with the correction in what_the_registered_label_gets_wrong attached wherever the label is quoted. The stop conditions forbid adding features, deepening the trees, refitting on the held-out cells, or swapping the estimator, and none of them was done; nothing is retuned. The measured consequence for the lane: within this 13-tape library the parent's step-144 shop-pair router is not merely un-beaten by a learned selector, it beats every alternative unconditionally, so 'which tape to play' has no positive state-independent value on this band and its only positive term is the +4,344 hindsight oracle that the 57 legal public fields do not reach at 96-cluster volume. That is the third and last entry of the 2026-09-20 reopened RL specialisation to close with numbers on it, and it closes the in-library selection question rather than leaving it held."
+}

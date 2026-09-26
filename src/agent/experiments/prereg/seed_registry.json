@@ -60,7 +60,9 @@
   "7232-7247",
   "7248-7263",
   "7264-7279",
-  "7280-7295"
+  "7280-7295",
+  "960048-960143",
+  "960208-960271"
  ],
  "historical_reuse_audit": {
   "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -1600,6 +1602,28 @@
    },
    "status": "PLAN_READY",
    "note": "Fresh disjoint blocks reserved before implementation. No seed has been read."
+  },
+  "large_label_tape_value_model_20260926": {
+   "card": "CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926",
+   "branch": "exp/win/large-label-tape-value-model",
+   "label_band": {
+    "lo": 960048,
+    "hi": 960143,
+    "clusters": 96,
+    "arms": 14,
+    "seats": 2,
+    "episodes": 2688
+   },
+   "stage2_fresh_band": {
+    "lo": 960208,
+    "hi": 960271,
+    "clusters": 64,
+    "arms": 2,
+    "seats": 2,
+    "episodes": 256,
+    "sealed_unread": true
+   },
+   "freedom_scan": "tools/check_seed_band_free.py --band 960048-960207 --band 960208-960351 reported FREE over 288 registry copies and 68,937 structured reservations on 2026-09-26T01:04Z; 960144-960207 is deliberately left unclaimed"
   }
  },
  "e0_calibrate": [

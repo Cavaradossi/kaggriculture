@@ -1,0 +1,130 @@
+{
+ "kind": "tape_value_stage1",
+ "card": "CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926",
+ "prereg": "src/agent/experiments/prereg/large_label_tape_value_model_20260926.json",
+ "which_step_gates": {
+  "primary_step": "143",
+  "reported_step": "69",
+  "reason": "the fork happens at step 143, so the primary model sees what the entry sees at that moment; declared before any fit on this band and not chosen by an outcome"
+ },
+ "band": {
+  "label_band": "960048-960143",
+  "fit_clusters": 72,
+  "held_out_clusters": 24,
+  "cells_fit": 144,
+  "cells_held": 48
+ },
+ "fields": {
+  "count": 57,
+  "source": "captured snapshots, identity fields dropped"
+ },
+ "hyper_parameters": {
+  "depth": 3,
+  "rounds": 120,
+  "min_leaf": 20,
+  "learning_rate": 0.05,
+  "margin": 0.0
+ },
+ "gate": {
+  "mean_gain_required": 1000.0,
+  "positive_share_required": 0.25,
+  "pass": false,
+  "applies_to": "the primary model at step 143"
+ },
+ "primary_step_143": {
+  "clusters": 24,
+  "mean_gain": -666.2,
+  "cluster_sd": 2357.7,
+  "standard_error": 481.3,
+  "one_sided_95_lower_bound": -1457.8,
+  "positive_clusters": 2,
+  "positive_share": 0.083,
+  "median_gain": 0.0,
+  "triggered_cells": 24,
+  "trigger_rate": 0.5,
+  "cluster_values": {
+   "960120": -2779.0,
+   "960121": 0.0,
+   "960122": 0.0,
+   "960123": 0.0,
+   "960124": 0.0,
+   "960125": 0.0,
+   "960126": 0.0,
+   "960127": 0.0,
+   "960128": 0.0,
+   "960129": -1789.0,
+   "960130": 0.0,
+   "960131": 0.0,
+   "960132": 0.0,
+   "960133": 0.0,
+   "960134": 0.0,
+   "960135": 0.0,
+   "960136": 0.0,
+   "960137": -10636.0,
+   "960138": -3328.5,
+   "960139": 0.0,
+   "960140": 0.0,
+   "960141": 1535.0,
+   "960142": 1008.0,
+   "960143": 0.0
+  }
+ },
+ "reported_step_69": {
+  "clusters": 24,
+  "mean_gain": 0.0,
+  "cluster_sd": 0.0,
+  "standard_error": 0.0,
+  "one_sided_95_lower_bound": 0.0,
+  "positive_clusters": 0,
+  "positive_share": 0.0,
+  "median_gain": 0.0,
+  "triggered_cells": 0,
+  "trigger_rate": 0.0,
+  "cluster_values": {
+   "960120": 0.0,
+   "960121": 0.0,
+   "960122": 0.0,
+   "960123": 0.0,
+   "960124": 0.0,
+   "960125": 0.0,
+   "960126": 0.0,
+   "960127": 0.0,
+   "960128": 0.0,
+   "960129": 0.0,
+   "960130": 0.0,
+   "960131": 0.0,
+   "960132": 0.0,
+   "960133": 0.0,
+   "960134": 0.0,
+   "960135": 0.0,
+   "960136": 0.0,
+   "960137": 0.0,
+   "960138": 0.0,
+   "960139": 0.0,
+   "960140": 0.0,
+   "960141": 0.0,
+   "960142": 0.0,
+   "960143": 0.0
+  }
+ },
+ "linear_control_step_143": {
+  "clusters": 24,
+  "mean_gain": -137.2,
+  "positive_share": 0.083,
+  "trigger_rate": 0.167
+ },
+ "prediction_error_on_held_out": {
+  "primary": 7345.5,
+  "linear_control": 7793.1,
+  "predict_zero": 10660.2,
+  "pairs": 624,
+  "unit": "cash per (cell, arm) prediction"
+ },
+ "hindsight_ceiling_on_held": {
+  "clusters": 24,
+  "mean_gain": 4344.3
+ },
+ "share_of_ceiling_collected": -0.153,
+ "control_note": "the tree model and the linear control see exactly the same fit cells and the same held-out cells; only the estimator differs",
+ "run_at_utc": "2026-09-26T02:33:55+00:00"
+}
