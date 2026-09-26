@@ -27,6 +27,7 @@ import csv
 import json
 import math
 import statistics
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -193,15 +194,19 @@ def main() -> int:
                          read_registry(resolve(args.registry)), resolve(args.dist), captured_at,
                          args.live_within_hours, args.min_public_games)
 
+    # AGENTS.md rule 1 makes `source` the exact command. The two strings that produced this field
+    # before were both wrong: the snapshot command was summarised as "(all own submissions)" however
+    # many submissions were actually asked for, and this tool's own flags were rebuilt from four
+    # arguments, dropping --registry, --min-public-games and --live-within-hours.
+    script = Path(sys.argv[0]).resolve()
+    shown = script.relative_to(ROOT).as_posix() if str(script).startswith(str(ROOT)) else script.name
+    snapshot_command = snapshot.get("source") or "the snapshot's command was not recorded"
+
     document = {
         "schema_version": 1,
         "kind": "live_slot_strength_panel",
         "captured_at": snapshot.get("captured_at"),
-        "source": ("python tools/submission_episode_snapshot.py (all own submissions), then python "
-                   "tools/live_slot_strength_panel.py "
-                   + " ".join(f"--{key.replace('_', '-')} {value}" for key, value in
-                              [("submissions", args.submissions), ("snapshot", args.snapshot),
-                               ("dist", args.dist), ("out", args.out)])),
+        "source": f"{snapshot_command} ; then " + " ".join(["python", shown] + sys.argv[1:]),
         "team_id": snapshot.get("team_id"),
         "team_name": snapshot.get("team_name"),
         "statistic": {
