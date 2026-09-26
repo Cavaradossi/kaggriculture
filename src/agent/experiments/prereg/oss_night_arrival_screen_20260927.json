@@ -1,0 +1,32 @@
+{
+ "card_id": "CARD-OSS-NIGHT-ARRIVAL-SCREEN-20260927",
+ "class": "DIAGNOSTIC",
+ "status": "DECIDED_ARRIVAL_NOT_STRONGER",
+ "submission_capable": false,
+ "distance_to_upload": "this card only screens. A candidate that beats every pool member opens a separate release-verification step, and the upload itself belongs to the operator.",
+ "lane": "oss",
+ "branch": "exp/win/oss-night-arrival-screen",
+ "registered_at": "2026-09-26T21:06:30+00:00",
+ "object": "the one payload that arrived on the competition kernel page between the 2026-09-26T11:26Z arrivals sweep and 2026-09-26T21:05Z and that the intake pipeline verdicts as new bytes",
+ "question": "Is there a public object we do not hold that beats the bytes currently in our slot? Two publishers (`evgendvorkin/kaggriculture-version-31-26-09-bronze-going-up` and `kunaldesale2408/kaggriculture-2026-v1`) publish the same 301,971-byte agent, sha256 prefix 1cb28df50353, which matches none of the 204 payload files in the local library and has no node in the lineage DAG. Screen it directly against the held bodies.",
+ "hypothesis": "H1 NEW_AND_STRONGER: the arrival has a decided winning edge against every held body, which is the only shape that satisfies the operator's rule that only new and strongest code may be uploaded. H2 NOT_STRONGER: at least one held body has a decided edge against it, or none of its edges clear the floor, in which case today's verdict is the same as the 2026-09-26 morning one (NO_NEW_PUBLIC_OBJECT of interest) and no release work is opened.",
+ "inputs": "the extracted payload plus four held bodies already byte-identified in replay_catalog/submission_artifacts.json: the in-slot submission 56575557, nb1-shepherds-ledger 56506970, v15-market-stack 56480046, v53-opening-signature 56401279.",
+ "method": "Direct head-to-head pairing with the round-robin driver written for the slot matrix (.research/slot_matrix_20260927/round_robin_slot_matrix.py, one-off and not merged into tools/). Each edge is played both seat orders at every seed of one registered band, the pinned engine advances each season to 719 steps, and an observation is the mean cash difference at one seed across the two seat orders, because mirrored seats are one sample, not two.",
+ "seed_band": "8720-8727, proved FREE by python tools/check_seed_band_free.py --band 8720-8727 --strict over 229 registry copies and 53,853 structured reservations plus all refs and worktrees, then appended to do_not_reuse.",
+ "gates": [
+  "G0 expression gate, before any number is read: the arrival must load, its entry must be callable, and its recorded sha256 must equal 1cb28df50353... so the screened object is the object the intake verdicted. A payload that crashes its own season is reported as broken and excluded, not counted as a loss.",
+  "G1 four paired edges (arrival versus each held body) at 8 seeds with both seat orders, 0 engine errors and 0 illegal states per season.",
+  "G2 decision per the standing rule: an edge is decided only when |median margin| exceeds 500 coins AND exceeds two standard errors. The instrument's noise floor is not re-measured here; it was measured twice today at +/-400 coins per cluster with a +120..140 first-load bias (replay_catalog/references/56575557-slot-pair-local-matrix-20260926.json), and any edge under about 1,000 coins is reported as a tendency."
+ ],
+ "metrics": "median margin and standard error per edge in coins per cluster, count of same-sign clusters, seasons completed, error count.",
+ "budget": "4 edges x 8 seeds x 2 seat orders = 64 seasons, a few minutes on two or three workers. Memory is checked before choosing worker count.",
+ "stop_conditions": "G0 failure (payload will not load or hash differs) stops the card with no strength claim. No edge clearing the floor against the in-slot bytes closes the card as H2. Under the funding line no release step is opened.",
+ "forbidden": "No promotion evidence, no packaging, no upload, no restore, no change to root main.py, no Bradley-Terry ranking of the pool, and no movement of the 500-coin or 2,000-coin thresholds.",
+ "prior_axes_this_does_not_reopen": "Cards 47-50 close module transplant and composition; card 55 closes in-library band selection; card 58 closed the morning arrivals; the opponent-market-lane card closed adopting a rival's trading plan. Screening a byte-new external object for strength is a different question from all of them and is the only external lever left while every internal ceiling measures below the funding line.",
+ "deliverables": [
+  "src/agent/experiments/prereg/oss_night_arrival_screen_20260927.json",
+  "src/agent/experiments/results/oss_night_arrival_screen_20260927/screen_summary.json",
+  "src/agent/experiments/results/oss_night_arrival_screen_20260927/decision.json"
+ ],
+ "decision": "H2. The byte-new arrival is decided-losing to nb1-shepherds-ledger, v15-market-stack and v53-opening-signature by 4,136-4,279 coins per cluster with 0 of 8 clusters positive against each, and is undecided against the in-slot package. No release step is opened."
+}
