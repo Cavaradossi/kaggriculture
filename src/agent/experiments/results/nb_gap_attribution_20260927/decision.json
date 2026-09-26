@@ -1,7 +1,7 @@
 {
  "card_id": "CARD-NB-GAP-ATTRIBUTION-20260927",
- "status": "G0_PASSED_LATE_WINDOW_REVENUE_FUNDED",
- "decided_at": "2026-09-26T21:56:30+00:00",
+ "status": "DECIDED_TOMATO_LANE_NOT_EXTRACTABLE_ON_SPARE_LABOUR",
+ "decided_at": "2026-09-26T22:40:30+00:00",
  "gate_reached": "G0 only. G1 build and G2 two-band screen are the next stages of this card.",
  "g0a_instrument_proof": {
   "daily_identity_held_on_every_season": true,
@@ -66,5 +66,46 @@
   "reading": "our shipped package spends 500 coins a season on tomato seed and never puts it in the ground. The upstream public package it is built from has the same dead lane; nb1 is the branch of the same family that completes it. The money is in writing the missing field-verb rule: plant, water before the second day refresh, harvest when ripe, carry to the shed, sell.",
   "ceiling": "3,641 coins per season of forgone tomato revenue plus the 500 already spent, above the +2,000 funding line, though labour and the 100-slot shared shed are shared inputs so the build must earn its own margin",
   "next_stage": "G1 second attempt: a self-authored tomato shepherd wrapped around our shipped composite, needing no edit to any upstream byte"
+ },
+ "g1_build": {
+  "what_was_built": "a self-authored shepherd appended to our shipped dispatcher: it never overrides a non-PASS action, and for an idle unit it places held tomato in the shed, harvests a ripe plant under it, waters an unwatered one, plants held seed on an empty owned tile, otherwise walks one step toward the most urgent job, and adds a SELL TOMATO order after day 20. No upstream byte was edited.",
+  "builder": "src/agent/experiments/results/nb_gap_attribution_20260927/build_tomato_shepherd.py",
+  "arm_sha256": "366e8de2ff08",
+  "shipped_sha256": "d84bb60b0547",
+  "defects_found_while_building": [
+   "the first wrapper called the base agent twice on its error paths, which advanced the shipped tape by two steps and read as a 101,796 coin loss rather than a bad rule; one call per step is now enforced",
+   "the first target list offered empty tiles even when the package held no seed, so the farmer was sent walking from step zero; targets now require real tomato work"
+  ]
+ },
+ "g2_screen_8_clusters": {
+  "arm_vs_in_slot": {
+   "mean": -4425.5,
+   "se": 3524.9,
+   "median": 0.0,
+   "positive": "0/8",
+   "tomato_revenue": 0.0,
+   "reading": "not decided, and the mean is a tail"
+  },
+  "arm_vs_nb1": {
+   "mean": -7970.4,
+   "se": 5745.6,
+   "median": -717.5,
+   "positive": "3/8",
+   "tomato_revenue": 0.0,
+   "reading": "not decided"
+  },
+  "same_bytes_control": {
+   "mean": 0.0,
+   "se": 0.0,
+   "clusters": 8,
+   "reading": "exactly zero, so the runner is comparing the same games and the arm's cost is its own doing"
+  },
+  "path": "src/agent/experiments/results/nb_gap_attribution_20260927/arm_screen.json"
+ },
+ "why_it_failed": {
+  "measured": "the shepherd did plant: at step 438 it held eight seeds and two live tomato plants, at step 447 two seeds and eight plants. It then lost all eight. Over the season there were only 23 steps where a tomato job existed and a unit was idle at the same time, out of 118 steps with tomato state.",
+  "constraint": "tomato needs water on its own day, every day, for eight days before the first yield, then a harvest daily. Eight plants is about eight waterings a day. The shipped plan leaves roughly 0.57 idle hand actions per step, and they are not near the new land when the water is needed, so a rule that may only use spare labour cannot keep the plants alive.",
+  "what_that_means": "the 3,641 coin ceiling is real but is not reachable without taking labour away from the plan that is already running, which is the production-volume construction the 42nd and 59th cards measured as negative. nb1's edge is that its whole schedule leaves the workers where the tomato needs them, which is the same interlock answer cards 47, 49 and 50 gave.",
+  "portfolio_consequence": "local ablation and causal screens have now been tried on every handle with a ceiling above the funding line and all of them are measured. Per the operator's direction the next route is the larger-scale online loss-replay analysis, and the shape to build towards afterwards is a solid tape baseline plus a small fast online algorithm or learned values burned into the tape, trained from top-player games."
  }
 }
