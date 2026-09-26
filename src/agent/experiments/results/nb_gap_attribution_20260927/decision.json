@@ -1,0 +1,53 @@
+{
+ "card_id": "CARD-NB-GAP-ATTRIBUTION-20260927",
+ "status": "G0_PASSED_LATE_WINDOW_REVENUE_FUNDED",
+ "decided_at": "2026-09-26T21:56:30+00:00",
+ "gate_reached": "G0 only. G1 build and G2 two-band screen are the next stages of this card.",
+ "g0a_instrument_proof": {
+  "daily_identity_held_on_every_season": true,
+  "seasons": 8,
+  "seat_orders_played": 16,
+  "every_season_719_turns": true,
+  "error_turns_total": 0,
+  "bad_status_total": 0,
+  "gap_mean": 3285.6,
+  "gap_standard_error": 2000.7,
+  "published_two_band_gap": 4506.0,
+  "published_two_band_standard_error": 1576.0,
+  "combined_standard_error": 2546.8,
+  "reproduces_within_two_combined_standard_errors": true,
+  "note": "the +/-400 control floor is the same-bytes bias, not the band-to-band spread, which the 47th card measured at about 754 coins per band, so the reproduction test is against the pooled estimate with both errors combined"
+ },
+ "identity_closure": {
+  "statement": "revenue difference plus spending difference equals the cash margin exactly, which is what makes the split a decomposition rather than a list of correlated numbers",
+  "revenue_difference": 1561.8,
+  "spend_difference": 1723.9,
+  "sum": 3285.7,
+  "gap_mean": 3285.6
+ },
+ "g0b_attribution": {
+  "per_season_coins": {
+   "gap": 3285.6,
+   "days_0_to_19_revenue": -2246.8,
+   "days_0_to_19_spend": 2615.0,
+   "days_20_to_29_revenue": 3808.5,
+   "days_20_to_29_spend": -891.1,
+   "revenue_item_TOMATO": 3641.0,
+   "revenue_item_WHEAT": -3422.0,
+   "spend_class_BUY_PRODUCT": 2521.0,
+   "revenue_item_CARROT": 841.0,
+   "revenue_item_MILK": 750.0,
+   "spend_class_HIRE": -674.0
+  },
+  "cleared_the_funding_line": {
+   "window_days_20_to_29_revenue": 3808.5,
+   "funding_line": 2000.0,
+   "tomato_commodity_line": 3641.0
+  },
+  "reading": "The rival runs a tomato line our package does not run at all: it sells about twenty tomatoes a season for 3,641 coins and we sell zero, and the whole gain sits in the window after the takeover at step 480. It is not free money - it earns 3,422 less from wheat and spends 2,521 less on bought products, and it hires 674 more. So the reachable shape is adding the line to a package that already out-earns it on wheat, and the binding questions are labour and the 100-slot shared shed, which the 57th card measured as the tight constraint.",
+  "ceiling_honesty": "3,641 is what the line earns in the rival's own mix, not what adding it here would earn; land, labour and shed slots are shared inputs, so the build must show its own margin rather than inherit this number."
+ },
+ "next_stage": "G1: express the late-window line on our own shipped chassis, prove it changes committed volume rather than merely firing, then G2 pairs it against both parents on band 8740-8747 plus one registered band already played, at least 16 clusters per edge, with a same-bytes control alongside.",
+ "band_note": "This band, 8730-8737, is a third independent reading of the same edge and it lands at 3,286 +/- 2,001 against the pooled two-band 4,506 +/- 1,576, consistent within two combined standard errors, which is the band-to-band spread the 47th card warned about.",
+ "forbidden_kept": "no upload, no restore, no main.py change, no ranking fitted, no threshold moved"
+}
