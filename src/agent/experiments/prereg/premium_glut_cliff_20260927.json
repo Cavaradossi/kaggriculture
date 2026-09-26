@@ -7,6 +7,17 @@
  "distance_to_upload": "a quantity rule inside the shipped entry's market rows; release verification (G4) is the only stage between a passing G3 and an upload request",
  "status": "PREREGISTERED",
  "captured_at": "2026-09-27T02:30:00+00:00",
+ "cliff_measured_against_the_board": {
+  "method": "call the pinned engine's own market_price on the inventory the recorded board shows and compare with the quote the board printed",
+  "season": "our own recorded season against pipe18 at seed 8300",
+  "quotes": {"step 60": {"MELON": "inventory 9,997 = $262", "MILK": "9,997 = $175", "WOOL": "9,997 = $212", "WHEAT": "9,976 = $30"},
+             "step 200": {"MELON": "9,991 = $270", "MILK": "9,969 = $208", "WOOL": "10,015 = $187", "WHEAT": "9,923 = $34"},
+             "step 400": {"MELON": "10,127 = $89", "MILK": "9,952 = $220", "WOOL": "10,059 = $1", "WHEAT": "9,727 = $42"},
+             "step 700": {"MELON": "10,114 = $120", "MILK": "9,956 = $218", "WOOL": "10,059 = $1", "WHEAT": "9,744 = $41"}},
+  "fidelity": "16 of 16 sampled item-turns match the board to within one coin, and no mismatch",
+  "reading": "the knee is exactly inventory above the anchor of 10,000, and for wool it is 44 units wide: $187 at 10,015 and $1 at 10,059. melon falls from $270 to $89 over the same distance. The town consumes every day, so inventory falls back below the anchor on its own a few turns later: the question is whether we sell into the knee or wait for it to close."
+ },
+ "ceiling_gate_first_status": "in repair. The first version of the tool contradicted the recorded prices in the same file (it priced melon units as a loss while the board showed $198-272), so its output is withdrawn rather than reported as a result. The bug is in the deferral bookkeeping, not in the cliff, which is measured above against the engine's own function.",
  "question": "Do our own seasons destroy premium-item value by selling quantities that push the shared market inventory past the glut knee, and is the recovered value above the funding line?",
  "hypothesis": "The pinned price curve makes premium items fall off a cliff once inventory passes the anchor: strawberry, melon, milk and wool have base above $100 and above_target greater than one, so a modest glut drives them toward the one-dollar floor. A sale order that ignores where the shared inventory sits therefore sells the last units of an item for almost nothing. If each SELL row is clipped so the item's inventory stays on the near side of that knee, and the remainder goes out on later turns after the town has consumed, then the same units realise materially more, and paired season cash rises.",
  "evidence_that_motivated_it": {
