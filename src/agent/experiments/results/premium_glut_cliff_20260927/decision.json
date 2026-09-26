@@ -1,0 +1,46 @@
+{
+ "card": "CARD-PREMIUM-GLUT-CLIFF-20260927",
+ "ordinal": "第62卡",
+ "branch": "exp/win/premium-glut-cliff",
+ "decided_at": "2026-09-27T03:31:00+00:00",
+ "verdict": "DECIDED_CEILING_NO_HEADROOM",
+ "gate_reached": "G0_ceiling",
+ "gates_not_reached": ["G1_reachability", "G2_funding_screen", "G3_pool_edges", "G4_release_contract"],
+ "candidate_written": false,
+ "engine_games_run": 0,
+ "funding_line": "+2000 coins per cluster. Not moved.",
+ "method": "window_ceiling.py re-runs each recorded episode through the pinned engine, takes every committed sell unit's real coins and the market inventory it was actually quoted against, then reprices the same units under alternative sell schedules with production, the opponent's flow and the town's consumption held fixed. Sample: 10 of our own public episodes, of which 9 seats are ours against a real opponent (the tenth episode is the upload validation self-play and is excluded from the medians). Control: 7 third-party episodes, 14 seats. Reports in this directory are generated from reports/ceiling_census_snapshot_ours.jsonl and reports/ceiling_census_snapshot_third_party.jsonl, which are frozen copies, so the numbers and the rows agree.",
+ "self_proofs": {
+  "alignment": "0 of 6,986 (phase, item) checks disagreed once a commit was read against the board its phase was SHOWN rather than the row the phase produces; the third-party control adds 0 of 6,416. tools/market_cash_recorder.py labels a commit with observation.step + 1, so the board a commit was priced from sits one row earlier. probe_row_alignment.py printed the comparison before the fix: at the assumed alignment 2,030 of 3,289 units mispriced in one season, at the measured offset 256 did, and modelling the engine's same-round lockstep quote takes those last 256 out.",
+  "curve": "of 32,219 committed sell units across our ten episodes, 30,810 equal the engine's own market_price at the inventory read inside their commit call and 1,409 equal it one inventory step either side; none is unexplained. Control: 28,134 exact, 683 one step, none unexplained of 28,817. The one-step units are the engine's lockstep: both seats are quoted from the same pre-commit inventory of a round, then commit in seat order.",
+  "reproduction": "both seats' engine cash equal the recorded reward and both statuses are DONE in 10 of 10 and 7 of 7 episodes."
+ },
+ "ceiling_median_coins_per_season_our_own_seat": {
+  "sample": "9 seasons",
+  "recorded_schedule": 0,
+  "front_never_hold": -11870,
+  "arm_A_clip_at_knee_and_dump_at_end": -11870,
+  "arm_B_release_at_first_fitting_phase": -11870,
+  "arm_A_clip_at_knee_no_release_at_all": -11870,
+  "anchor_gate_storage_respecting": -9660,
+  "anchor_gate_field_storage_unbounded": -4393,
+  "restraint_never_sell_above_anchor": -34012,
+  "hold_everything_dump_at_end": 20638,
+  "single_best_bulk_dump": 30990
+ },
+ "registered_arms_verdict": "every arm the card registered is below the funding line at the ceiling gate: arm A on its own, arm A with the registered end dump, arm B's release-when-it-fits shape, and the anchor-threshold variant the arm C sensitivity would have explored. The card's stop condition fired and no candidate was written.",
+ "why_the_positive_rows_do_not_count": "the only schedules above the line hold the whole season's output and dump it at the end. In the median season that needs 191 extra shed slots for milk and 251 for strawberry, against a shed of 100 slots shared by produce, animals and wheat, and the same seasons already peak at 100 slots used. CARD-EPISODE-RULE-INTERVENTION-20260926 measured what that capacity band costs: holding 96 milk units cost -66,060 a season. The largest gain on offer inside the affordable band is milk at +2,741 for 32 slots, so the binding cost is roughly an order of magnitude larger than the gain.",
+ "price_band_why_the_lane_is_thin": "measured knee widths above the 10,000 anchor are 58 inventories for wool, 75 for milk, 61 for strawberry and 157 for melon, so every unit past the knee is worth the one-dollar floor; the recorded seasons sell 132-450 units of those items. The band is over-subscribed by one to two orders of magnitude, which is the same fact CARD-TOWN-DEMAND-WEATHER-20260924 measured as our listed orders running 21-210 times what the town absorbs, and it is why the engine's own rule that a floor-priced sale adds no supply does not rescue the schedule either.",
+ "control_on_other_peoples_games": "the same instrument over 14 third-party seats reads the unbounded field-storage gate at +1,610 median where our own seat reads -4,393: the external tapes dump into gluts harder than ours do, so this lane is more closed for us than for the pool. Both bulk-dump rows stay positive there too (+26,474 and +29,698), which is the same storage impossibility.",
+ "corroborating_censuses": {
+  "farm_verb_census_six_seasons_vs_pipe18": "per season our seat and the examiner plant 163 against 158 wheat, 31 against 36 carrot, 33 against 33 strawberry, 12 against 12 melon, hire 265 against 275 hands, and buy 7 cows, 8 sheep and 2 geese on both sides. The one structural difference in the whole verb table is tomato: 0 plantings ours against 2 theirs, and the season where they planted it sold 80 tomato units at 193 coins each.",
+  "dusk_overflow_census_six_seasons_vs_pipe18": "0 units destroyed at the day boundary on both sides and nobody carrying anything when the day closes, so the shed-overflow leak does not explain the missing units; the shed does reach 100 used for both."
+ },
+ "instrument_findings_kept": [
+  "phase indexing rule written into docs/REPLAY_GOVERNANCE.md: a commit labelled L is priced from the board at row L-1, so a per-step attribution that skips the shift moves each day's last phase into the next day",
+  "the engine's same-round lockstep quote is now measured rather than inferred: 1,409 of 32,219 units sit one inventory step off for exactly that reason",
+  "window_ceiling.py reads the market inventory inside the engine's own commit call, so it needs no schedule model to know what a unit was quoted against"
+ ],
+ "next_question": "the deficit is not in the sell schedule. The largest stable terms are a wheat-unit shortfall of about 100 units a season at equal plantings, and a production line our plan never schedules at all: tomato, two tiles, 100 coins of seed, 15,443 coins in the one season the examiner ran it. That is a plan-level build, and CARD-PRODUCTION-VOLUME-CONSTRUCTION closed without a single engine game against a planted line.",
+ "not_authorized": "no candidate, no package, no upload, no restore, no incumbent change, no slot change, no merge. Ceiling and attribution only."
+}
