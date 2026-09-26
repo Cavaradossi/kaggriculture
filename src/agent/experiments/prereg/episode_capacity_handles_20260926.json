@@ -1,0 +1,100 @@
+{
+ "card_id": "CARD-EPISODE-CAPACITY-HANDLES-20260926",
+ "card_ordinal_note": "ordinal lives only in docs/RESEARCH.md; this branch is the fifth card started on 2026-09-26",
+ "class": "DIAGNOSTIC",
+ "submission_capable": false,
+ "distance_to_upload": "only a positive ceiling here would justify registering a separate PRODUCTION_CANDIDATE card",
+ "lane": "foundation",
+ "branch": "exp/win/episode-capacity-handles",
+ "topic_token": "episode-capacity-handles",
+ "started_from": "origin/main b61c934",
+ "problem_map_contract": "docs/PROBLEM_MAP.md accounting and action-interface boundaries; this card touches no policy code",
+ "question": "The four losses of our live submission 56575557 were attributed coin by coin. Do the capacity handles that attribution named actually reach the funding line when changed as a rule inside a recorded episode?",
+ "handles_examined": {
+  "backpack_to_shed_transfer_cadence": {
+   "why_it_is_a_handle": "the recorded flows PLACE produce into the shed 78 times while 141 PICKUP actions load WHEAT as feed, and card 57 measured that the 100-unit shared shed, not the market order cap, is what binds: holding 96 units of milk back cost -66,060",
+   "expressible_in_the_instrument": true,
+   "arm_name": "place_backpack_to_shed",
+   "rule_changed": "idle PASS hand slots become PLACE <item> for produce the backpack is holding, everything else untouched"
+  },
+  "repricing_sell_orders_the_engine_voided": {
+   "why_it_is_a_handle": "we placed 27-63 sell orders per game that the engine voided while the opponents who beat us voided 0",
+   "expressible_in_the_instrument": false,
+   "proof_of_expressibility": "read from the recorded action stream of episode 113644419: every SELL row is exactly [SELL, item, count] with no price field, and the only other market verbs present are HIRE, BUY_SEED, BUY_PRODUCT, BUY_ANIMAL, BUY_LAND. There is no action that carries a price, so 'offer at a better price' cannot be issued by any agent, ours or theirs",
+   "consequence": "this handle is closed as NOT EXPRESSIBLE, not measured as zero; any later claim about order pricing must name the state that makes it reachable"
+  },
+  "herd_size_and_feeding_cadence": {
+   "why_it_is_a_handle": "we ended at 17 animals and opened the coop/goose branch on day 10 while two winners held 21-27 from day 6",
+   "expressible_in_the_instrument": "partly",
+   "prior_measurement": "card 57 already priced the animal-side rules on this same instrument: harvest_animal_on_pass -59 per game, care_on_pass exactly 0, field_verb_on_pass non-positive. Buying animals is a shop decision that changes the world state, so a fixed-opponent counterfactual replay cannot price it honestly",
+   "consequence": "not re-run here; it needs a live-opponent paired gate, which is a different card class"
+  }
+ },
+ "instrument": "tools/recorded_episode_rule_intervention.py, transplanted from the audited branch exp/win/episode-rule-intervention with its four tool dependencies already present on main",
+ "stage_0_power_note": "the instrument reports its own per-arm counters, so an arm that never fires is reported as INERT and not as a zero; per-episode delta margins are reported individually and the spread across episodes is printed, since this design has one episode per condition rather than seed clusters",
+ "episodes": {
+  "path": "replay/submissions/56575557/episodes (45 recorded games of our live submission)",
+  "losses": [
+   "episode-113644419",
+   "episode-113645812",
+   "episode-113647027",
+   "episode-113648196",
+   "episode-113649460"
+  ],
+  "wins_as_sign_control": [
+   "episode-113650549"
+  ],
+  "seat": "our seat is identified from the replay by team name, not assumed"
+ },
+ "arms": [
+  "control",
+  "place_backpack_to_shed",
+  "sell_shed_every_step"
+ ],
+ "metrics_and_gates": {
+  "per_episode": "final cash delta of the edited arm against the control replay of the same episode and seat",
+  "self_proofs": [
+   "control must reproduce the recorded final cash for both seats to the coin, otherwise no arm number is read",
+   "every arm's counters must be reported, and the new arm must fire at least once per episode or be labelled INERT"
+  ],
+  "promotion_gate_for_a_follow_up_card": "the arm must gain at least +2,000 coins per game in at least 3 of the 5 loss episodes and must not lose more than that on the win control",
+  "if_the_gate_fails": "record DECIDED_CAPACITY_HANDLE_BELOW_FUNDING_LINE and do not open a production card; the funding line stays at +2,000 per cluster and is not moved"
+ },
+ "budget": "approximately 1.5-4 seconds per replayed game, 6 episodes times 3 arms, under two minutes of engine time, single process",
+ "stop_conditions": [
+  "control reproduction fails on any episode",
+  "an arm crashes the engine or leaves a seat in a non-DONE status"
+ ],
+ "deliverables": [
+  "tools/recorded_episode_rule_intervention.py with the new arm and its counter",
+  "src/agent/experiments/results/episode_capacity_handles_20260926/intervention.json",
+  "a decision recorded in docs/RESEARCH.md on this branch only"
+ ],
+ "legality_note": "counterfactual replay against a frozen opponent action stream is used here for attribution and ceiling pricing only, never as win-rate or promotion evidence",
+ "status": "DECIDED_TRANSFER_HANDLE_BELOW_FUNDING_LINE",
+ "operator_owned_actions_not_taken_here": "merge, push, upload, restore, naming current_incumbent_artifact_id, choosing the two deadline slots",
+ "decision": {
+  "decided_at": "2026-09-26T13:03Z",
+  "self_proofs": "control replay reproduced the recorded final cash for both seats in 6 of 6 episodes; the new arm fired 8-20 times per game, so the negative is a measured loss and not an inert arm",
+  "per_episode_delta_coins": {
+   "113644419": -2412,
+   "113645812": -1274,
+   "113647027": -2241,
+   "113648196": -743,
+   "113649460": -1728,
+   "113650549": -835
+  },
+  "median_delta_coins_per_game": -1501,
+  "episodes_positive": 0,
+  "episodes_measured": 6,
+  "gate": "+2,000 per game in at least 3 of 5 loss episodes",
+  "gate_passed": false,
+  "reading": "putting carried produce into the shed earlier costs money in every episode measured, and it reduces units sold (for example -117 units on 113644419), because the recorded selling happens out of what the actors are holding, so a faster backpack-to-shed transfer strands produce behind the shedCapacity rule",
+  "consequence": "no production card is opened for this handle; the funding line stays at +2,000 per cluster and is not moved",
+  "other_handles": {
+   "repricing_voided_sell_orders": "NOT EXPRESSIBLE, every recorded SELL row is [SELL, item, count] with no price field",
+   "animal_and_feeding_cadence": "already priced by the previous card on this same instrument at -59 and exactly 0 per game"
+  },
+  "legality": "counterfactual replay against a frozen opponent stream, used for attribution and ceiling only"
+ }
+}
