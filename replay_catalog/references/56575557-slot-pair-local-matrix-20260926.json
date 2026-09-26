@@ -1,0 +1,352 @@
+{
+ "captured_at": "2026-09-26T20:32:30+00:00",
+ "source": "python .research/slot_matrix_20260927/round_robin_slot_matrix.py <dir> --seeds 8700-8707 --workers 3 --out <rows> --summary <json>; same-bytes controls re-run with --workers 1 after a worker died to BrokenProcessPool at 4.3 GB free of 15.7 GB",
+ "kind": "local_paired_edge_matrix_for_the_deadline_slot_choice",
+ "why": "A slot choice has to compare artifacts we can actually upload on one body of evidence. Public scores taken at different times are not that evidence: a frozen reading and a live reading are on different scales, and this pool is cyclic.",
+ "gate": "an edge is read as decided only when |median margin| exceeds 1000 coins (twice the same-bytes control's noise floor scale) and 2 x standard error; no Bradley-Terry fit",
+ "seed_band": {
+  "band": "8700-8707",
+  "free_check": "python tools/check_seed_band_free.py --band 8700-8707 --strict -> FREE, 224 registry copies, 52467 reservations, refs and worktrees scanned",
+  "registered_in": "src/agent/experiments/prereg/seed_registry.json do_not_reuse"
+ },
+ "same_bytes_controls": [
+  {
+   "pair": "aaakeep__d84bb60b0547 vs bbbkeep__d84bb60b0547",
+   "clusters": 8,
+   "mean_margin_coins": 140.1,
+   "standard_error": 199.6,
+   "positive_clusters": 2,
+   "reading": "not decided; the instrument's own floor is about +/-400 coins per cluster with a +140 bias for the first-loaded file"
+  },
+  {
+   "pair": "aaanbone__80b97ae30c0f vs bbbnbone__80b97ae30c0f",
+   "mean_margin_coins": 113.8,
+   "standard_error": 166.6,
+   "clusters": 8,
+   "positive_clusters": 2,
+   "reading": "not decided; agrees with the first control on the floor"
+  }
+ ],
+ "cross_process_replay": {
+  "duplicate_seasons": 335,
+  "disagreeing": 0,
+  "note": "two drivers ran the same job list into one file; every repeated (edge, seed, seat) agreed to the coin"
+ },
+ "mirror_seats": "16 of 16 sampled (edge, seed) pairs gave byte-identical cash for the two seat assignments, so a seed is one observation and both seats are not two samples",
+ "round_one": {
+  "packages": [
+   "in-slot-melon-takeover__d84bb60b0547",
+   "nb1-shepherds-ledger__80b97ae30c0f",
+   "nb2-2965-hybrid__661d35ff8512",
+   "pipe18__a4a563c66ea8",
+   "v15-market-stack__d6565929be52",
+   "v53-opening-signature__20fe549dd457",
+   "v7m1-onto-pipe18__60b1a32efd70"
+  ],
+  "seasons": 336,
+  "broken_seasons": 0,
+  "edges": [
+   {
+    "a": "in-slot-melon-takeover__d84bb60b0547",
+    "b": "v15-market-stack__d6565929be52",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 13804.0,
+    "standard_error": 1655.8,
+    "positive_clusters": 8,
+    "decided_over_the_control_floor": true
+   },
+   {
+    "a": "in-slot-melon-takeover__d84bb60b0547",
+    "b": "nb2-2965-hybrid__661d35ff8512",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 13219.6,
+    "standard_error": 2251.9,
+    "positive_clusters": 8,
+    "decided_over_the_control_floor": true
+   },
+   {
+    "a": "in-slot-melon-takeover__d84bb60b0547",
+    "b": "pipe18__a4a563c66ea8",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 13032.1,
+    "standard_error": 2159.2,
+    "positive_clusters": 8,
+    "decided_over_the_control_floor": true
+   },
+   {
+    "a": "in-slot-melon-takeover__d84bb60b0547",
+    "b": "v7m1-onto-pipe18__60b1a32efd70",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 11659.2,
+    "standard_error": 1895.8,
+    "positive_clusters": 8,
+    "decided_over_the_control_floor": true
+   },
+   {
+    "a": "in-slot-melon-takeover__d84bb60b0547",
+    "b": "v53-opening-signature__20fe549dd457",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": -6527.6,
+    "standard_error": 3561.1,
+    "positive_clusters": 4,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "in-slot-melon-takeover__d84bb60b0547",
+    "b": "nb1-shepherds-ledger__80b97ae30c0f",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": -6092.2,
+    "standard_error": 2420.7,
+    "positive_clusters": 3,
+    "decided_over_the_control_floor": true
+   },
+   {
+    "a": "nb2-2965-hybrid__661d35ff8512",
+    "b": "v53-opening-signature__20fe549dd457",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 905.5,
+    "standard_error": 306.2,
+    "positive_clusters": 7,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "pipe18__a4a563c66ea8",
+    "b": "v53-opening-signature__20fe549dd457",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 796.9,
+    "standard_error": 329.7,
+    "positive_clusters": 7,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "nb2-2965-hybrid__661d35ff8512",
+    "b": "pipe18__a4a563c66ea8",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 727.5,
+    "standard_error": 303.3,
+    "positive_clusters": 7,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "nb2-2965-hybrid__661d35ff8512",
+    "b": "v7m1-onto-pipe18__60b1a32efd70",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 538.9,
+    "standard_error": 299.8,
+    "positive_clusters": 5,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "nb1-shepherds-ledger__80b97ae30c0f",
+    "b": "v53-opening-signature__20fe549dd457",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 498.6,
+    "standard_error": 246.5,
+    "positive_clusters": 6,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "v53-opening-signature__20fe549dd457",
+    "b": "v7m1-onto-pipe18__60b1a32efd70",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": -454.1,
+    "standard_error": 204.3,
+    "positive_clusters": 2,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "v15-market-stack__d6565929be52",
+    "b": "v53-opening-signature__20fe549dd457",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 429.1,
+    "standard_error": 179.1,
+    "positive_clusters": 7,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "nb1-shepherds-ledger__80b97ae30c0f",
+    "b": "pipe18__a4a563c66ea8",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 409.6,
+    "standard_error": 279.1,
+    "positive_clusters": 6,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "nb2-2965-hybrid__661d35ff8512",
+    "b": "v15-market-stack__d6565929be52",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 267.8,
+    "standard_error": 557.9,
+    "positive_clusters": 4,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "nb1-shepherds-ledger__80b97ae30c0f",
+    "b": "v7m1-onto-pipe18__60b1a32efd70",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 234.6,
+    "standard_error": 333.9,
+    "positive_clusters": 4,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "nb1-shepherds-ledger__80b97ae30c0f",
+    "b": "nb2-2965-hybrid__661d35ff8512",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": -186.5,
+    "standard_error": 158.2,
+    "positive_clusters": 6,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "v15-market-stack__d6565929be52",
+    "b": "v7m1-onto-pipe18__60b1a32efd70",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 109.2,
+    "standard_error": 164.2,
+    "positive_clusters": 6,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "pipe18__a4a563c66ea8",
+    "b": "v15-market-stack__d6565929be52",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": -62.4,
+    "standard_error": 566.0,
+    "positive_clusters": 1,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "nb1-shepherds-ledger__80b97ae30c0f",
+    "b": "v15-market-stack__d6565929be52",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": -12.4,
+    "standard_error": 363.2,
+    "positive_clusters": 4,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "pipe18__a4a563c66ea8",
+    "b": "v7m1-onto-pipe18__60b1a32efd70",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": -11.5,
+    "standard_error": 227.0,
+    "positive_clusters": 2,
+    "decided_over_the_control_floor": false
+   }
+  ]
+ },
+ "round_two": {
+  "packages": [
+   "in-slot-melon-takeover__d84bb60b0547",
+   "nb1-shepherds-ledger__80b97ae30c0f",
+   "nb3-population-robust-economy__98df1455ad92",
+   "updated-nb1-shepherds-ledger__ed8a73155ff9",
+   "v53-opening-signature__20fe549dd457"
+  ],
+  "seasons": 160,
+  "broken_seasons": 0,
+  "edges": [
+   {
+    "a": "in-slot-melon-takeover__d84bb60b0547",
+    "b": "nb3-population-robust-economy__98df1455ad92",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 13804.0,
+    "standard_error": 1655.8,
+    "positive_clusters": 8,
+    "decided_over_the_control_floor": true
+   },
+   {
+    "a": "in-slot-melon-takeover__d84bb60b0547",
+    "b": "v53-opening-signature__20fe549dd457",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": -6527.6,
+    "standard_error": 3561.1,
+    "positive_clusters": 4,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "in-slot-melon-takeover__d84bb60b0547",
+    "b": "updated-nb1-shepherds-ledger__ed8a73155ff9",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": -6302.4,
+    "standard_error": 2596.6,
+    "positive_clusters": 3,
+    "decided_over_the_control_floor": true
+   },
+   {
+    "a": "in-slot-melon-takeover__d84bb60b0547",
+    "b": "nb1-shepherds-ledger__80b97ae30c0f",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": -6092.2,
+    "standard_error": 2420.7,
+    "positive_clusters": 3,
+    "decided_over_the_control_floor": true
+   },
+   {
+    "a": "nb1-shepherds-ledger__80b97ae30c0f",
+    "b": "v53-opening-signature__20fe549dd457",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 498.6,
+    "standard_error": 246.5,
+    "positive_clusters": 6,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "updated-nb1-shepherds-ledger__ed8a73155ff9",
+    "b": "v53-opening-signature__20fe549dd457",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 461.5,
+    "standard_error": 254.6,
+    "positive_clusters": 6,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "nb3-population-robust-economy__98df1455ad92",
+    "b": "v53-opening-signature__20fe549dd457",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": 429.1,
+    "standard_error": 179.1,
+    "positive_clusters": 7,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "nb1-shepherds-ledger__80b97ae30c0f",
+    "b": "updated-nb1-shepherds-ledger__ed8a73155ff9",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": -210.9,
+    "standard_error": 257.5,
+    "positive_clusters": 2,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "nb3-population-robust-economy__98df1455ad92",
+    "b": "updated-nb1-shepherds-ledger__ed8a73155ff9",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": -125.4,
+    "standard_error": 254.1,
+    "positive_clusters": 2,
+    "decided_over_the_control_floor": false
+   },
+   {
+    "a": "nb1-shepherds-ledger__80b97ae30c0f",
+    "b": "nb3-population-robust-economy__98df1455ad92",
+    "clusters": 8,
+    "mean_margin_a_minus_b_coins": -12.4,
+    "standard_error": 363.2,
+    "positive_clusters": 4,
+    "decided_over_the_control_floor": false
+   }
+  ]
+ },
+ "behaviour_duplicate_found": {
+  "pair": [
+   "v15-market-stack d6565929be52",
+   "nb3-population-robust-economy 98df1455ad92"
+  ],
+  "evidence": "11 matched (opponent, seed) games with identical cash for both packages",
+  "consequence": "the held set is six behaviour bodies, not seven"
+ },
+ "reading": "The in-slot package d84bb60b0547 beats five of the other held bodies by 11.7k to 13.8k coins per cluster with 8/8 clusters the same sign, and loses to the nb1 shepherds-ledger family by about 6.1k (both the 09-24 bytes and the 09-26 update), while nb1 and v15 are within 12 coins of each other. That triangle cannot be produced by any ordering, so nothing here ranks the set."
+}

@@ -55,6 +55,99 @@ because the ledger requires a timestamped observation, and it agrees with the lo
 had this package losing to both of the two strongest examiners. The upload squeezed `56506970` out of
 latest-two, so the pair now in the slots is `56575557` and `56506987`.
 
+**Public readings taken at 2026-09-26T19:39Z-20:07Z, and the one they refuted.** The read-only list
+(`python tools/kaggle_cli.py competitions submissions --competition=kaggriculture`) gave this submission
+**1400.4**; `56506987` 1842.1; the package it displaced, `56506970`, 1923.0. Every package that had
+already left latest-two read higher (2221.7 to 2535.0) and a first reading of those numbers says "our
+in-slot pair is our weakest pair". That reading is invalid: a frozen score and a live score are not on
+the same scale, and this submission's own 44 public games against real opponents, already in
+`replay_catalog/submissions/56575557.json`, show **40 wins, 4 losses**, our mean final cash 110,043
+against opponents' 90,264, a mean margin of +19,779 and a median of +11,191. A package winning 0.909
+of its public games is not the weakest thing we hold; the 1400.4 is the rating still climbing
+(60 episodes after 10.57 hours at 5.58 an hour, read with
+`tools/sync_submission_replays.py 56575557 --list-only`). Limits at the same moment:
+`competitions submission-limits kaggriculture` reports 1 used today, **4 remaining**, 69 lifetime.
+Displacement confirmed by timestamp: `56506970`'s last episode ended 2026-09-26T09:18:47Z, four and a
+half minutes before this upload. Top of the public board, first page only
+(`replay_catalog/references/leaderboard-2026-09-26T2007Z.json`), spans 3073.0 down to 2825.2.
+
+**The local paired matrix behind the slot choice, taken 2026-09-26T20:18Z-20:32Z.** Choosing which
+two packages to leave in latest-two at the deadline has to rest on paired games between artifacts we
+can actually upload; subtracting public scores read at different times is not that evidence, and the
+paragraph above shows why. Driver: `.research/slot_matrix_20260927/round_robin_slot_matrix.py`
+(one-off, deliberately not merged into `tools/`). Every edge, both controls and the reading are
+registered with provenance in
+`replay_catalog/references/56575557-slot-pair-local-matrix-20260926.json`.
+
+Seven held, uploadable payloads were paired head to head. Round one: 7 packages x 21 edges x 8 seeds
+x both seat orders = 336 games. Round two added the two arrivals that had not been in round one, the
+09-26 refresh of `nb1-shepherds-ledger` and `nb3-population-robust-economy`, for 160 more games. The
+seven bytes are the registry rows for submissions `56575557` (in-slot, referred to below as `the
+in-slot package`), `56506987` (`nb2-2965-hybrid`), `56401279` (`v53-opening-signature`), `56445007`
+(`pipe18`), `56480046` (`v15-market-stack`), `56470272` (`v7m1-onto-pipe18`) and `56506970`
+(`nb1-shepherds-ledger`); the two added packages are loadable files we hold but have never uploaded.
+Seed band `8700-8707`: proved free with `tools/check_seed_band_free.py --band 8700-8707 --strict`
+against 224 registry copies plus every ref and every worktree, then appended to `do_not_reuse` in
+`src/agent/experiments/prereg/seed_registry.json`. All 496 games ran 719 steps with 0 errors and 0
+illegal states.
+
+One observation on an edge is the mean cash difference at one seed across the two seat orders, and
+**the two seat orders are not two observations**: 16 of 16 sampled (edge, seed) pairs gave
+byte-identical cash for both assignments. Two drivers ran the same job list into one output file, and
+all 335 repeated games agreed to the coin, which is the fourth independent cross-process determinism
+check on this instrument.
+
+**The same-bytes control runs first, because it decides which rows below may be cited at all.** Each
+of two packages was copied under two file names and played against itself over 8 seeds. The in-slot
+bytes read **+140.1 coins per cluster (se 199.6, only 2 of 8 clusters positive)** and the
+`nb1-shepherds-ledger` bytes read **+113.8 (se 166.6)**. Neither passes, so the instrument's own noise
+floor is about **±400 coins per cluster**, carrying a **+120..140 bias toward whichever file loads
+first**. Anything under roughly 1,000 coins is a tendency, not a finding.
+
+| Edge (A − B, coins per cluster) | Median | SE | Same-sign clusters | Reading |
+|---|---:|---:|---|---|
+| in-slot package − `v15-market-stack` | +13,804 | 1,656 | 8/8 | decided (35x the control floor) |
+| in-slot package − `nb2-2965-hybrid` | +13,220 | 2,252 | 8/8 | decided |
+| in-slot package − `pipe18` | +13,032 | 2,159 | 8/8 | decided |
+| in-slot package − `v7m1-onto-pipe18` | +11,659 | 1,896 | 8/8 | decided |
+| in-slot package − `nb1-shepherds-ledger` | −6,092 | 2,421 | 3/8 | decided, against the in-slot package |
+| in-slot package − 09-26 refresh of `nb1-shepherds-ledger` | −6,302 | 2,597 | 3/8 | decided, against the in-slot package |
+| in-slot package − `v53-opening-signature` | −6,528 | 3,561 | 4/8 | not decided: 2x SE is 7,122 |
+| `nb2-2965-hybrid` − `v53-opening-signature` | +906 | 306 | 7/8 | tendency only |
+| `pipe18` − `v53-opening-signature` | +797 | 330 | 7/8 | tendency only |
+| `nb2-2965-hybrid` − `pipe18` | +728 | 303 | 7/8 | tendency only |
+| `nb1-shepherds-ledger` − 09-26 refresh of itself | −211 | 258 | 2/8 | no decided difference |
+| the remaining 12 edges of round one | all inside ±540 | 158-566 | — | same size as the floor, no judgement |
+
+The three "tendency only" rows survive the 500-coin resolution floor after the +140 load-order bias
+is subtracted, but they are only 1.6-1.8 times the measured control floor, so they are reported as
+tendencies and not as edges. And the refresh of `nb1-shepherds-ledger` has **not** been shown to be
+stronger than the bytes we uploaded as `56506970`: the point estimate favours the refresh by 211
+coins per cluster, which is inside the floor.
+
+Two structural facts have to be said together with the table:
+
+- **`v15-market-stack` and `nb3-population-robust-economy` are one behaviour body.** Across 11 matched
+  (opponent, seed) games their cash came out identical, although the two loadable files have different
+  bytes. The seven packages are six behaviours, and the 09-21 dedup instrument did not group this pair.
+- **The cycle is real, and it lives at exactly this magnitude.** The in-slot package beats
+  `v15-market-stack` by 13,804, `v15-market-stack` and `nb1-shepherds-ledger` sit 12 coins apart, and
+  `nb1-shepherds-ledger` beats the in-slot package by 6,092. No total ordering produces 13.8k / 0.01k /
+  6.1k, which is the same shape as cards 50-51 and as the public-notebook reports of a kernel winning
+  12/12 on one opponent and losing 0/12 to another. **So this section ranks nothing and fits no
+  Bradley-Terry model.**
+
+All this section can say responsibly about the slots is that among the bytes we hold, the only family
+with a decided winning edge against the current in-slot package is `nb1-shepherds-ledger` — both its
+09-24 bytes (`56506970`) and its 09-26 refresh. The other five lose to the in-slot package by
+11,700-13,800 coins per cluster with 8/8 clusters the same sign. `nb1-shepherds-ledger` stopped
+accumulating games only because it was pushed out of latest-two at 2026-09-26T09:18:47Z.
+
+**This section is not an upload instruction.** Re-uploading bytes we already shipped is not a
+challenger path under the gates: the restore clause in `AGENTS.md` requires the operator to name the
+registry `current_incumbent_artifact_id` in the same request, that field is `null`, and these rows carry
+`restore_eligible: false`. Slot choice, uploads, tags and merges belong to the operator.
+
 No `sub/` tag exists for this upload yet. Submission tags, slot changes and any merge are
 operator-owned.
 
