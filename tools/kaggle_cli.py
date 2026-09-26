@@ -72,6 +72,24 @@ def run_kaggle(*args, timeout=120, check=True):
     )
 
 
+def _tolerate_unencodable_output():
+    """Never let one foreign character turn a completed read into a crash.
+
+    Redirecting stdout to a file makes Python encode with the locale codec (GBK here), and a
+    kernel listing carrying one such character raised UnicodeEncodeError after the CLI had
+    already produced every row. A crashed read is indistinguishable from an empty one, which
+    is how a slot decision gets made from nothing. Only the error handler changes: text that
+    cannot be encoded degrades to a marker instead of disappearing.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(errors="replace")
+            except (OSError, ValueError):
+                pass
+
+
 def main(argv=None):
     """Command-line passthrough, because this module is what the read-only rules name.
 
@@ -86,6 +104,7 @@ def main(argv=None):
     ``--timeout=SECONDS`` (stripped here, never forwarded) to raise it.
     """
     args = list(sys.argv[1:] if argv is None else argv)
+    _tolerate_unencodable_output()
     timeout = 900
     for arg in [a for a in args if a.startswith("--timeout")]:
         args.remove(arg)
