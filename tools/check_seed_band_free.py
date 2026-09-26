@@ -87,24 +87,52 @@ def cache_rows(lo: int, hi: int):
     return hits
 
 
-def main() -> int:
+def band_verdict(foreign: int, own: int, strict: bool) -> str:
+    """FREE only means no copy anywhere claimed it; a claim by this checkout is its own state.
+
+    Reporting a band this checkout already reserved as plain FREE let a second card in the
+    same worktree register an overlapping band, which is the collision this tool exists to stop.
+    """
+    if foreign:
+        return "BLOCKED"
+    if own:
+        return "CLAIMED_HERE_ONLY"
+    return "FREE"
+
+
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--band", action="append", required=True, help="LO-HI, repeatable")
     ap.add_argument("--no-refs", action="store_true", help="skip the 200+ branch refs")
     ap.add_argument("--no-worktrees", action="store_true", help="skip worktree working copies")
+    ap.add_argument("--root", type=Path,
+                    help="read this checkout's registry only, and count its claims as this checkout's")
+    ap.add_argument("--strict", action="store_true",
+                    help="exit 3 when the band is already claimed by this checkout, "
+                         "for use before registering a new card's band")
     ap.add_argument("--max-span", type=int, default=600,
                     help="ignore reservations wider than this (default 600 seeds)")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     branch = run("git", "rev-parse", "--abbrev-ref", "HEAD").strip()
     mine = {branch, "HEAD", Path(run("git", "rev-parse", "--show-toplevel").strip()).name}
+    if args.root:
+        mine.add(args.root.name)
 
     def is_here(owner: str) -> bool:
         return owner in mine or owner == f"origin/{branch}"
 
     claims: list[tuple[int, int, str, str]] = []
     parsed = 0
-    for who, text in sources(not args.no_refs, not args.no_worktrees):
+    if args.root:
+        path = args.root / REGISTRY
+        if not path.exists():
+            print(f"FAIL-CLOSED: {path} does not exist")
+            return 2
+        found = [(f"worktree:{args.root.name}", path.read_text(encoding="utf-8"))]
+    else:
+        found = sources(not args.no_refs, not args.no_worktrees)
+    for who, text in found:
         try:
             doc = json.loads(text)
         except json.JSONDecodeError:
@@ -118,6 +146,7 @@ def main() -> int:
           f"this checkout is {sorted(mine)}")
 
     bad = 0
+    own_only = 0
     for spec in args.band:
         match = BAND.match(spec)
         if not match:
@@ -132,7 +161,7 @@ def main() -> int:
                 owners.append(owner)
         foreign = {k: v for k, v in groups.items() if not all(is_here(o) for o in v)}
         played = cache_rows(lo, hi)
-        verdict = "FREE" if not foreign else "BLOCKED"
+        verdict = band_verdict(len(foreign), len(groups) - len(foreign), args.strict)
         print(f"\nband {lo}-{hi}: {verdict} | rows already in the ladder cache: "
               f"{'unknown (set KAG_OSS_LADDER_ROOT)' if played is None else played}")
         for (a, b, where) in sorted(set(groups) - set(foreign)):
@@ -142,7 +171,10 @@ def main() -> int:
                                              if len(owners) > 3 else "")
             print(f"  {a}-{b} at {where}\n      claimed by: {shown}")
         bad += bool(foreign)
-    return 1 if bad else 0
+        own_only += (not foreign) and bool(groups)
+    if bad:
+        return 1
+    return 3 if (args.strict and own_only) else 0
 
 
 if __name__ == "__main__":
