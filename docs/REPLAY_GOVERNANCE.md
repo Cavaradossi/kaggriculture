@@ -134,6 +134,16 @@ reward/status、精确队伍座位、SHA-256、相对路径、操作计数、扩
 plant/structure/animal 峰值。submission manifest 还记录动态分数快照和可选的
 `git_commit`、tag、BUILD_ID、package SHA-256。
 
+- **逐拍仪器的下标必须按"回合"对齐，并按"该回合看到的棋盘"复算一遍报价。**
+  `steps[r].observation` 是第 r 回合双方做动作时看到的棋盘：它等于该回合市场阶段
+  开始前的状态，**不含**本回合成交的卖单；而 `tools/market_cash_recorder.py` 给成交
+  行打的标签是 `observation.step + 1`，也就是这一回合**产出**的那一行。所以标签 L 的
+  成交，报价来自 `steps[L-1]` 的棋盘，仓库状态也取 `steps[L-1]`。第62卡实测：按 L 对齐
+  3,289 件里 2,030 件报错价，按 L-1 对齐 620 个(回合·件)全部精确命中；残余 14% 只差
+  一格库存，那是引擎 lockstep 的固有现象——同一轮双方按同一库存同时报价、再逐件入库。
+  任何按步归因（哪天卖、哪天被拒、哪天成交）如果不做这一步，就会把每天最后一拍的成交
+  记到次日。
+
 ## 分类规则
 
 - submission catalog 必须覆盖 Kaggle API 当前返回窗口中的全部 episode；API 未提供
