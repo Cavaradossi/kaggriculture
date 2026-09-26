@@ -134,12 +134,13 @@ def quoted_price(replay_dict, step, item):
 
 
 def ledger(replay_dict, environment, rows):
-    """Per seat: units and coins actually committed by item, aborted units, issued orders.
+    """Per seat: units and coins actually committed by item, refused sell attempts, issued orders.
 
-    The recorder emits one row per unit, because the engine commits a sale one unit at a
-    time, so an uncommitted SELL row is one unit we had in hand and could not sell that
-    turn. Counting those as "orders" understates what they cost: this reports the units
-    and what they were worth at the price the board was showing.
+    The recorder emits one row per unit per attempt, because the engine commits a sale a
+    unit at a time. These are attempts, not units: the tapes re-issue the same sale on
+    following turns and most attempts later succeed, so this field is not a loss estimate.
+    CARD-SELL-ORDER-BACKLOG-20260927 established that by capping the attempts and losing
+    6,346-11,200 coins per cluster doing it.
     """
     configuration = replay_dict.get("configuration") or {}
     max_orders = int(configuration.get("maxMarketOrdersPerTurn") or 10)
@@ -176,11 +177,11 @@ def ledger(replay_dict, environment, rows):
                          "min_price": min(v["prices"]) if v["prices"] else None,
                          "max_price": max(v["prices"]) if v["prices"] else None}
                     for k, v in sorted(sold.items())},
-            "sell_aborted_units": {item: {"units": value["units"],
+            "sell_refused_attempts": {item: {"units": value["units"],
                                           "coins_at_quote": round(value["coins_at_quote"])}
                                   for item, value in sorted(aborted.items())},
-            "sell_aborted_units_total": sum(value["units"] for value in aborted.values()),
-            "sell_aborted_coins_at_quote": round(sum(value["coins_at_quote"] for value in aborted.values())),
+            "sell_refused_attempts_total": sum(value["units"] for value in aborted.values()),
+            "sell_refused_coins_at_quote": round(sum(value["coins_at_quote"] for value in aborted.values())),
             "bought": {k: {"units": v["units"], "coins": round(v["coins"])}
                        for k, v in sorted(bought.items())},
             "issued": {f"{verb}:{item}": value for (verb, item), value in sorted(issued.items())},
@@ -279,8 +280,8 @@ def report(replay_dict, result):
               f"{row['price_term']:>12}")
     for seat in (ours, other):
         s = result["ledger"]["seats"][seat]
-        print(f"\nseat {seat} ({names[seat]}) units we could not sell, by item: {s['sell_aborted_units']}"
-              f"  total {s['sell_aborted_units_total']} units = {s['sell_aborted_coins_at_quote']} coins"
+        print(f"\nseat {seat} ({names[seat]}) sell attempts the shed could not fill, by item (the same unit is retried on later turns): {s['sell_refused_attempts']}"
+              f"  total {s['sell_refused_attempts_total']} units = {s['sell_refused_coins_at_quote']} coins"
               f" at the quoted price")
         print(f"seat {seat} issued beyond the per-turn cap: {s['issued_beyond_per_turn_cap']}")
         worst = sorted(((v, k) for k, v in s["committed_minus_issued_units"].items()))[:6]
@@ -404,7 +405,7 @@ def summarize(path):
     buy_blocked = collections.defaultdict(lambda: [0, 0])
     for e in good:
         for seat, s in enumerate(e["ledger"]["seats"]):
-            for item, value in s["sell_aborted_units"].items():
+            for item, value in s["sell_refused_attempts"].items():
                 count = value["units"]
                 refused[item][seat] += count
             for key, value in s["issued"].items():
