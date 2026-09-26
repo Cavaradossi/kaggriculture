@@ -14,6 +14,118 @@
 | 当前在槽、production、缺失审计 | [RESEARCH.md](RESEARCH.md)；根入口与隔离上传包分别识别 |
 | 本地研究过程与负例 | [EXPERIMENT_HISTORY.md](EXPERIMENT_HISTORY.md)，不在此重复扩写 |
 
+### 2026-09-24 Shepherds-Ledger and 2965 Hybrid observation challengers
+
+Two isolated whole-package challengers were uploaded by the operator by hand on
+2026-09-24 (archives written 08:14 and 08:17 Beijing). Neither was recorded at
+the time and the sandbox cannot read the submission list, so the submission IDs
+are still pending a CLI read. This section records identity and evidence only.
+
+| pipeline label | archive | archive SHA-256 | canonical SHA-256 | member `main.py` SHA-256 | fingerprint_v1 |
+|---|---|---|---|---|---|
+| nb1 Shepherds-Ledger | `dist/sub-nb1-shepherds-ledger-isolated.tar.gz` | `4bde11cd9d905a3968a3d2efa3a8b52ca03fac905c82b889301abd51ccf3f7ff` | `c5bfcda1f5adfccef8600257a9e67c30a0465915b93cc40be287f0a8f0ed9299` | `80b97ae30c0fd5ec8ef333c5dfd97ee363a0abff13c1a7481c6ae15d941994a7` | `fingerprint_v1:070fe31bbf1c38ce:93c8f446551f1742` |
+| nb2 2965 Hybrid | `dist/sub-nb2-2965-hybrid-isolated.tar.gz` | `61e082f25ea467a863a626dd204872252aba8127768e542b7f0c2f45c64fe435` | `3d2bb1aad263d344ecefbcb6206239887526b8656e059b79df1588d52ae3a8fd` | `661d35ff851282875e9a1a1eb9d430b21198e338ba6d3e41a50acd20aaf6e137` | `fingerprint_v1:77a95640ba8e8576:c0c6c50ef8aede2c` |
+
+**Upstream identity.** Shepherds-Ledger is `haideptry/the-shepherds-ledger-herd-safe-sovereign`,
+ingest SHA-256 `8ca23c1b8622adb03b2bfddd084c7f767e43a38f016c57385d43ef33187ad0f4`
+at 1,040,778 bytes, and re-running `tools.opponent_shelf.extract_notebook` on the
+stored notebook reproduces that hash exactly. The member hash above is **not** the
+extracted upstream file: the extraction declares no `__name__` for the final
+callable, so the upload carries a local loader patch that appends
+`agent.__name__ = "agent"`. That patch adds 69 bytes and rewrites CRLF to LF, which
+is the whole difference from the ingest hash. 2965 Hybrid is
+`haideptry/the-2965-master-hybrid-engine`, ingest SHA-256
+`661d35ff851282875e9a1a1eb9d430b21198e338ba6d3e41a50acd20aaf6e137`, which the
+extracted file still matches, so it needed no patch. The derived Shepherds-Ledger
+build used for the upload is retained at
+`.research/open_source/derived_for_upload/haideptry__the-shepherds-ledger-herd-safe-sovereign.agent_name_declared.py`.
+
+**Local head-to-head results, and why they are not promotion.** Both packages were run against
+`lynnsakurai/farmer-john-and-the-idle-seller` on 8 seed clusters and both returned
+`7W/0D/1L`. The paired Wilson lower bound is `0.5291`; the two-sided sign test is
+`p = 0.0703`; the dense paired cash delta is `+556.6` for Shepherds-Ledger and
+`+545.4` for 2965 Hybrid, each with a 95% interval that contains zero
+(`[-397, +1510]` and `[-403, +1493]`). So neither channel is significant alone, the
+pass sits exactly on the n=8 threshold `paired >= 0.875`, and one further loss puts
+it at `0.416` and fails. The two packages are also one behaviour family: their
+per-seed deltas track to within 8-29 cash, so uploading both spends two of the two
+tracked slots on one lineage. The anchor is additionally out of slot, and by the
+repository rule an intra-family head-to-head can surface a candidate but cannot rank
+one. Both are observations, not established strength.
+
+**Guarded re-run against the in-slot packages (2026-09-24, complete).** With
+`reload_on_reset` enabled and on 16 fresh seed clusters (6360-6375), neither uploaded
+package beats either package that is currently in the slot, and the reference arm
+explains why the earlier result looked favourable.
+
+| candidate | opponent | W/D/L | paired | Wilson lower | mean delta | 95% interval |
+|---|---|---|---|---|---|---|
+| Shepherds-Ledger | `56470272` v7m1-onto-pipe18 | `10W/0D/6L` | 0.625 | `0.3864` | `-19.8` | `[-474.6, 435.0]` |
+| Shepherds-Ledger | `56480046` v15-market-stack | `6W/0D/10L` | 0.375 | `0.1848` | `-341.9` | `[-790.2, 106.4]` |
+| Shepherds-Ledger | pipe18 | `15W/0D/1L` | 0.938 | `0.7167` | `+298.8` | `[-60.2, 657.8]` |
+| 2965 Hybrid | `56470272` v7m1-onto-pipe18 | `10W/0D/6L` | 0.625 | `0.3864` | `-93.9` | `[-506.8, 319.0]` |
+| 2965 Hybrid | `56480046` v15-market-stack | `5W/0D/11L` | 0.312 | `0.1416` | `-431.2` | `[-847.7, -14.7]` |
+| 2965 Hybrid | pipe18 | `13W/0D/3L` | 0.812 | `0.5699` | `+160.9` | `[-154.0, 475.8]` |
+| farmer-john (reference) | `56470272` v7m1-onto-pipe18 | `6W/0D/10L` | 0.375 | `0.1848` | `-362.2` | `[-768.9, 44.5]` |
+| farmer-john (reference) | `56480046` v15-market-stack | `1W/0D/15L` | 0.062 | `0.0111` | `-607.9` | `[-1099.0, -116.8]` |
+| farmer-john (reference) | pipe18 | `0W/15D/1L` | 0.000 | `0.0000` | `-2.6` | `[-8.8, 3.6]` |
+
+All four in-slot cells have a Wilson lower bound below `0.5`, so both uploads fail the
+promotion gate against both in-slot packages; the 2965 Hybrid arm against v15 is worse
+than that, with an interval entirely below zero. The reason the earlier `7W/0D/1L` looked
+favourable is visible in the last row: the reference package farmer-john draws pipe18 on
+15 of 16 seed clusters with a mean delta of `-2.6`, so it is behaviourally the pipe
+chassis, and beating it therefore says nothing about beating another family. The earlier
+result is withdrawn as support; the two uploads are observations only.
+
+**Evidence boundary.** The first screen ran without `reload_on_reset` while both
+packages lack a `reset_sessions` hook, so cross-game state could leak, and it used a
+single out-of-slot anchor. Identity is established above; strength is not.
+
+**Where the two uploads sit against the packages they displaced (2026-09-24).** A guarded
+round robin on 16 fresh seed clusters, both seats, puts the candidates we hold in this
+order, and every interval below excludes zero:
+
+| A | B | W/D/L | Wilson lower | mean (A minus B) | 95% interval |
+|---|---|---|---|---|---|
+| v15-market-stack | v7m1-onto-pipe18 | `15W/0D/1L` | `0.7167` | `+849.1` | `[434.1, 1264.1]` |
+| v15-market-stack | pipe18 | `14W/0D/2L` | `0.6398` | `+547.9` | `[182.8, 913.0]` |
+| v7m1-onto-pipe18 | pipe18 | `14W/0D/2L` | `0.6398` | `+356.4` | `[38.5, 674.3]` |
+| pipe18 | farmer-john-idle-seller | `5W/11D/0L` | `0.1416` | `+18.9` | `[-8.0, 45.8]` |
+
+So `v15 > v7m1 > pipe18 ~ farmer-john`. The last row is eleven draws and no loss, so those
+two are behaviourally the same package, which is the third independent confirmation that
+the earlier anchor was the pipe chassis itself. Note that this order **inverts the public
+score snapshot**, which ranked pipe18 above both v15 and v7m1; the pairwise result is the
+one that matches how the final placement is scored. The uploaded pair is below the pair it
+displaced, so a restore of v15 and v7m1 is the supported action.
+
+### 2026-09-23 OSS-Direct v15 market stack
+
+`harveyel/kaggriculture-v15-market-stack` was uploaded as an operator-authorized
+observation challenger `56480046` at **2026-09-23T02:30:14.830000+00:00**.
+The isolated package contains `main.py`, `LICENSE.txt`, and `NOTICE.txt`.
+Canonical package SHA-256 is
+`a143cc171e06939974a52b897e2d961d9fd1ced52aaf44002170001b06e7c634`;
+the archive SHA-256 is
+`61cf92fc00921f7610dce665beca64957e0f46eb8cc98cdcbbcd286edaa7a950`;
+the fixed-probe behavior fingerprint is
+`fingerprint_v1:95cbf82a6cde4065:75381939293fbd35`.
+The source was screened at `7W/0D/1L` against both Pipe18 and Farmer Wheat on
+8 seed clusters, with zero crashes. Heterogeneous protection was not completed,
+so this upload is not a strict promotion claim, not an incumbent replacement,
+and not evidence that v15 is globally strongest. At the upload-time CLI
+observation the submission was `PENDING`, latest-two was
+`{56480046, 56470272}`, and four submission slots remained.
+
+| 查询 | 入口 |
+|---|---|
+| 某次上传与包身份 | §1，按 submission ID 检索；完整哈希由对应结构化证据核验 |
+| 同策略重复上传及结果边界 | §3，按 Artifact ID 检索 |
+| 可恢复性、restore 资格 | `replay_catalog/submission_artifacts.json` 与实际包核验；历史角色不构成资格 |
+| 当前在槽、production、缺失审计 | [RESEARCH.md](RESEARCH.md)；根入口与隔离上传包分别识别 |
+| 本地研究过程与负例 | [EXPERIMENT_HISTORY.md](EXPERIMENT_HISTORY.md)，不在此重复扩写 |
+
 ### 2026-09-22 OSS refresh: Farmer Wheat and Pipe18
 
 - `56445003`: `lynnsakurai/farmer-john-and-the-wheat-seller`; uploaded
