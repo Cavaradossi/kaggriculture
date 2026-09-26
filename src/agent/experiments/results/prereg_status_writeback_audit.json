@@ -2,7 +2,7 @@
  "kind": "prereg_status_writeback_audit",
  "captured_at": "2026-09-26T03:30:00+00:00",
  "source": "python (inline) over .research/tidy-20260926 mirror of the primary checkout",
- "landed_count": 35,
+ "landed_count": 37,
  "skipped": [
   {
    "card": "bb_multiworker_crop_grid.json",
@@ -53,5 +53,83 @@
    "reason": "not a preregistration"
   }
  ],
- "rule": "a status may be written back into a preregistration only while the artifact it cites exists on the integrated tree and says the same thing; thirteen claims cited nothing and stayed in the working tree"
+ "rule": "a status may be written back into a preregistration only while the artifact it cites exists on the integrated tree and records that same verdict token, checked per citation type",
+ "adjudicated_after_a_second_pass": {
+  "method_correction": "the first pass parsed every citation as JSON and read only top-level string values, so it reported 'absent' for citations that point at an archived markdown entry and 'disagrees' for artifacts whose verdict lives in a nested field",
+  "second_pass_rule": "a markdown citation must contain the exact token inside the archive entry that names this card in its own evidence line; a JSON citation must hold the token as a string value anywhere in the document",
+  "newly_landed": [
+   {
+    "card": "demand_conditioned_strawberry.json",
+    "status": "DECIDED_REJECT_TRAIN_GATE",
+    "cites": "docs/history/foundation.md"
+   },
+   {
+    "card": "sch005_pickup_budget.json",
+    "status": "REJECTED_TRAIN_WINRATE_AND_MEAN_REGRESSION",
+    "cites": "replay_catalog/references/sch005-pickup-budget-001.json"
+   }
+  ],
+  "still_refused": [
+   {
+    "card": "bb_multiworker_crop_grid.json",
+    "claimed_status": "DECIDED_REJECT_TRAIN_GATE",
+    "cites": "docs/history/planning.md",
+    "what_the_citation_says": "the archive entry for this card states a different verdict: NO_SURVIVOR_FOR_IMPORTED_BLACKBOX_CROP_LANES"
+   },
+   {
+    "card": "day_option_compiler.json",
+    "claimed_status": "DECIDED_ACCEPT_FOUNDATION_PASS",
+    "cites": "docs/history/planning.md",
+    "what_the_citation_says": "the archive entry for this card states a different verdict: FOUNDATION_PASS, REJECTED_TRAIN_GATE"
+   },
+   {
+    "card": "e6_opp.json",
+    "claimed_status": "DECIDED_REJECT_TRAIN_GATE",
+    "cites": "docs/history/foundation.md",
+    "what_the_citation_says": "the archive entry for this card states a different verdict: BUY_LAND, CAP_ACTION_SCHEMA, CAP_ANIMAL_ECONOMY"
+   },
+   {
+    "card": "opening_book.json",
+    "claimed_status": "DECIDED_NO_PROMOTE_PRODUCTION_LAYER_STAYS_ON",
+    "cites": "src/agent/experiments/results/e1_rescue/decision.json",
+    "what_the_citation_says": "the artifact's verdict field holds: INCONCLUSIVE, NO_PROMOTE. Executable Wilson gate passed for opening_bo"
+   },
+   {
+    "card": "opening_book_prefix.json",
+    "claimed_status": "DECIDED_NO_PROMOTE_PRODUCTION_LAYER_STAYS_ON",
+    "cites": "src/agent/experiments/results/e1_rescue/decision.json",
+    "what_the_citation_says": "the artifact's verdict field holds: INCONCLUSIVE, NO_PROMOTE. Executable Wilson gate passed for opening_bo"
+   },
+   {
+    "card": "option_consumer_v2.json",
+    "claimed_status": "REJECTED_TRAIN_GATE + ARCHIVED_COOLDOWN",
+    "cites": null,
+    "what_the_citation_says": "the write-back names no artifact at all"
+   },
+   {
+    "card": "reverify_option_consumer_v1_fixed.json",
+    "claimed_status": "DECIDED_PROTOCOL_FIX_LANDED_HARNESS_NOT_RUN",
+    "cites": "docs/history/planning.md",
+    "what_the_citation_says": "the archive entry for this card states a different verdict: DEFAULT_INCUMBENT_ARTIFACT, NO_SURVIVOR, PROMISING"
+   },
+   {
+    "card": "reverify_option_consumer_v1_q51.json",
+    "claimed_status": "DECIDED_UNREGISTERED_POSTHOC_NOT_UPLOADABLE",
+    "cites": "docs/history/planning.md",
+    "what_the_citation_says": "the archive entry for this card states a different verdict: NO_SURVIVOR, PROMISING, STRICTLY_BETTER"
+   },
+   {
+    "card": "reverify_survivor.json",
+    "claimed_status": "DECIDED_NO_SURVIVOR_NO_WRONGLY_KILLED_CANDIDATE",
+    "cites": "docs/history/foundation.md",
+    "what_the_citation_says": "the archive entry for this card states a different verdict: ARCHETYPES, NO_SURVIVOR, STRICTLY_BETTER"
+   }
+  ],
+  "not_a_write_back": [
+   {
+    "card": "seed_registry.json",
+    "reason": "the file carries no back-fill marker; it changed for another reason"
+   }
+  ]
+ }
 }

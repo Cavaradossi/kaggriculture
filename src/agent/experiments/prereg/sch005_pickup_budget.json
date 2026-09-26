@@ -23,5 +23,10 @@
     "validation": "one locked candidate on seeds 8..15; require same strict gate against current production",
     "holdout": "read exactly once only if train and validation pass; do not tune from holdout"
   },
-  "upload_policy": "No upload is authorized by this preregistration. Latest-2 safety, full release checks, and explicit online authorization remain mandatory."
+  "upload_policy": "No upload is authorized by this preregistration. Latest-2 safety, full release checks, and explicit online authorization remain mandatory.",
+  "status": "REJECTED_TRAIN_WINRATE_AND_MEAN_REGRESSION",
+  "decision": {"status": "REJECTED_TRAIN_WINRATE_AND_MEAN_REGRESSION", "summary": "train: w=1 d=0 l=7 n_clusters=8 ci_low=0.022 ci_high=0.471 candidate_mean_reward=76351.0625 control_mean_reward=77832.875 crashes=0 | Shared WHEAT pickup budget fixed the deterministic SCH-005 over-issue case, but train gate was 1/8 clusters with candidate mean 76351.1 below control 77832.9; validation and holdout remain sealed.", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "replay_catalog/references/sch005-pickup-budget-001.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.348328+00:00",
+  "status_backfilled_from": "replay_catalog/references/sch005-pickup-budget-001.json field `decision.verdict`"
 }
