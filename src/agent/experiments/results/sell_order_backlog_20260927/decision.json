@@ -1,0 +1,69 @@
+{
+ "card": "CARD-SELL-ORDER-BACKLOG-20260927",
+ "ordinal": "\u7b2c61\u5361",
+ "status": "DECIDED_SELL_QUEUE_INERT_OR_NEGATIVE",
+ "captured_at": "2026-09-27T01:55:00+00:00",
+ "band": {
+  "screen": "8400-8415 (FREE before use; 8400-8401 consumed here)",
+  "confirmation": "9200-9215 untouched"
+ },
+ "question_this_was_built_from": "the \u7b2c60\u5361 next-question reading said our seasons leave 120-241 units unsold worth 5,043-20,289 coins while the opponent leaves 27-51",
+ "why_that_ceiling_was_wrong": "the recorder emits one row per unit per attempt, so the field counts refused ATTEMPTS, not units that never sold. The shipped tapes re-issue the same sale on following turns and most of those attempts later succeed. Capping the attempts therefore removes sales that were going to happen anyway, which is what measured: cap loses 6,346 per cluster and the retry queue loses 11,200. The instrument field has been renamed to say attempts, and the ceiling it implied is withdrawn here rather than left in prose.",
+ "arms": [
+  {
+   "arm": "cap",
+   "clusters": 4,
+   "paired_differences": [
+    -8211.0,
+    -5371.0,
+    -4842.5,
+    -7320.0
+   ],
+   "median": -6345.5,
+   "examiner_abs_cash": {
+    "pipe18": -45858.2,
+    "extracted_agents": -35616.0
+   },
+   "error_turns_total": 0,
+   "first_round_same_arm_before_fix": -35348.0
+  },
+  {
+   "arm": "retry",
+   "clusters": 4,
+   "paired_differences": [
+    -4466.5,
+    -12130.0,
+    -17397.0,
+    -10270.0
+   ],
+   "median": -11200.0,
+   "examiner_abs_cash": {
+    "pipe18": -6031.8,
+    "extracted_agents": -7923.0
+   },
+   "error_turns_total": 0,
+   "first_round_same_arm_before_fix": -27012.0
+  },
+  {
+   "arm": "no_early",
+   "clusters": 4,
+   "paired_differences": [
+    -4461.0,
+    -12130.0,
+    -17397.0,
+    -10270.0
+   ],
+   "median": -11200.0,
+   "examiner_abs_cash": {
+    "pipe18": -6030.0,
+    "extracted_agents": -7923.0
+   },
+   "error_turns_total": 0,
+   "first_round_same_arm_before_fix": -27012.0
+  }
+ ],
+ "reading": "no arm is positive at any examiner; cap is the least negative and the retry queue is worse than the cap alone, so the shortfall it carries forward is not recoverable stock but already-counted attempts. The engine-order interaction that made the first round catastrophic was real and is now understood: the market commits after the worker actions of the same turn, so the sellable stock is the projected shed, not the observed one.",
+ "consequence_for_the_objective": "the sell timing lane is closed on measurement, twice: \u7b2c56\u5361 found execution symmetric across the public pool and this card found the queue rewrite negative against live opponents. The milk deficit against pipe18 is 78 units actually sold fewer, and the four herd arms in \u7b2c60\u5361 show it is not reachable by buying, stocking, feeding or substituting animals on this chassis.",
+ "funding_line": "+2,000 per cluster, unchanged and not reached",
+ "no_side_effects": "production entry unchanged; no upload, no restore, no merge, no slot change"
+}

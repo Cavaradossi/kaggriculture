@@ -1,0 +1,102 @@
+{
+ "kind": "oss_graft_paired_play",
+ "card": "CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926",
+ "captured_at": "2026-09-26T17:55:06.763910+00:00",
+ "source": ".research/herd_stocking_plan/oss_graft_paired_play.py --candidate .research/sell_order_backlog/candidate/no_early_main.py --control .research/herd_stocking_plan/candidate/control_main.py --examiner .research/open_source/extracted_20260922_refresh/pipe18/capture-static/main.py --examiner .research/open_source/extracted_agents/goodpjw2008__kaggriculture-melon-threshold-squeeze-2749/main.py --seeds 8400 8401 --report-out .research/sell_order_backlog/reports/v2_smoke_no_early.json",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "candidate": {
+  "path": ".research\\sell_order_backlog\\candidate\\no_early_main.py",
+  "sha256_12": "6bbdc2c69a94"
+ },
+ "control": {
+  "path": ".research\\herd_stocking_plan\\candidate\\control_main.py",
+  "sha256_12": "118f1ca60b4d"
+ },
+ "seeds": [
+  8400,
+  8401
+ ],
+ "seats_per_cluster": 2,
+ "seasons": 16,
+ "season_seconds": {
+  "min": 4.38,
+  "max": 5.21
+ },
+ "error_turns_total": 0,
+ "turns_seen": [
+  719
+ ],
+ "trigger_counters_by_season": [],
+ "per_examiner": {
+  ".research\\open_source\\extracted_20260922_refresh\\pipe18\\capture-static\\main.py": {
+   "statistics": {
+    "clusters": 2,
+    "mean_paired_cash_difference": -8295.5,
+    "cluster_standard_deviation": 5422.8,
+    "standard_error": 3834.5,
+    "one_sided_95_lower_bound": -14602.9,
+    "positive_clusters": 0,
+    "negative_clusters": 2,
+    "exactly_zero_clusters": 0,
+    "differences": [
+     -4461.0,
+     -12130.0
+    ]
+   },
+   "max_abs_difference": 12130.0,
+   "outcomes": {
+    "seasons": 8,
+    "candidate_mean_cash": 107493.5,
+    "control_mean_cash": 113523.5,
+    "candidate_wins": 0,
+    "control_wins": 0,
+    "candidate_mean_margin": -20916.5,
+    "control_mean_margin": -12621.0,
+    "mean_abs_cash_difference": -6030.0
+   }
+  },
+  ".research\\open_source\\extracted_agents\\goodpjw2008__kaggriculture-melon-threshold-squeeze-2749\\main.py": {
+   "statistics": {
+    "clusters": 2,
+    "mean_paired_cash_difference": -13833.5,
+    "cluster_standard_deviation": 5039.6,
+    "standard_error": 3563.5,
+    "one_sided_95_lower_bound": -19695.1,
+    "positive_clusters": 0,
+    "negative_clusters": 2,
+    "exactly_zero_clusters": 0,
+    "differences": [
+     -17397.0,
+     -10270.0
+    ]
+   },
+   "max_abs_difference": 17397.0,
+   "outcomes": {
+    "seasons": 8,
+    "candidate_mean_cash": 95437.8,
+    "control_mean_cash": 103360.8,
+    "candidate_wins": 0,
+    "control_wins": 0,
+    "candidate_mean_margin": -22527.5,
+    "control_mean_margin": -8694.0,
+    "mean_abs_cash_difference": -7923.0
+   }
+  }
+ },
+ "pooled": {
+  "clusters": 4,
+  "mean_paired_cash_difference": -11064.5,
+  "cluster_standard_deviation": 5337.7,
+  "standard_error": 2668.9,
+  "one_sided_95_lower_bound": -15454.5,
+  "positive_clusters": 0,
+  "negative_clusters": 4,
+  "exactly_zero_clusters": 0,
+  "differences": [
+   -4461.0,
+   -12130.0,
+   -17397.0,
+   -10270.0
+  ]
+ }
+}

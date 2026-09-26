@@ -1,0 +1,102 @@
+{
+ "kind": "oss_graft_paired_play",
+ "card": "CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926",
+ "captured_at": "2026-09-26T17:52:37.908261+00:00",
+ "source": ".research/herd_stocking_plan/oss_graft_paired_play.py --candidate .research/sell_order_backlog/candidate/cap_main.py --control .research/herd_stocking_plan/candidate/control_main.py --examiner .research/open_source/extracted_20260922_refresh/pipe18/capture-static/main.py --examiner .research/open_source/extracted_agents/goodpjw2008__kaggriculture-melon-threshold-squeeze-2749/main.py --seeds 8400 8401 --report-out .research/sell_order_backlog/reports/v2_smoke_cap.json",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "candidate": {
+  "path": ".research\\sell_order_backlog\\candidate\\cap_main.py",
+  "sha256_12": "e0e3827485d4"
+ },
+ "control": {
+  "path": ".research\\herd_stocking_plan\\candidate\\control_main.py",
+  "sha256_12": "118f1ca60b4d"
+ },
+ "seeds": [
+  8400,
+  8401
+ ],
+ "seats_per_cluster": 2,
+ "seasons": 16,
+ "season_seconds": {
+  "min": 4.34,
+  "max": 4.98
+ },
+ "error_turns_total": 0,
+ "turns_seen": [
+  719
+ ],
+ "trigger_counters_by_season": [],
+ "per_examiner": {
+  ".research\\open_source\\extracted_20260922_refresh\\pipe18\\capture-static\\main.py": {
+   "statistics": {
+    "clusters": 2,
+    "mean_paired_cash_difference": -6791.0,
+    "cluster_standard_deviation": 2008.2,
+    "standard_error": 1420.0,
+    "one_sided_95_lower_bound": -9126.8,
+    "positive_clusters": 0,
+    "negative_clusters": 2,
+    "exactly_zero_clusters": 0,
+    "differences": [
+     -8211.0,
+     -5371.0
+    ]
+   },
+   "max_abs_difference": 8211.0,
+   "outcomes": {
+    "seasons": 8,
+    "candidate_mean_cash": 67665.2,
+    "control_mean_cash": 113523.5,
+    "candidate_wins": 0,
+    "control_wins": 0,
+    "candidate_mean_margin": -19412.0,
+    "control_mean_margin": -12621.0,
+    "mean_abs_cash_difference": -45858.2
+   }
+  },
+  ".research\\open_source\\extracted_agents\\goodpjw2008__kaggriculture-melon-threshold-squeeze-2749\\main.py": {
+   "statistics": {
+    "clusters": 2,
+    "mean_paired_cash_difference": -6081.2,
+    "cluster_standard_deviation": 1751.9,
+    "standard_error": 1238.8,
+    "one_sided_95_lower_bound": -8118.9,
+    "positive_clusters": 0,
+    "negative_clusters": 2,
+    "exactly_zero_clusters": 0,
+    "differences": [
+     -4842.5,
+     -7320.0
+    ]
+   },
+   "max_abs_difference": 7320.0,
+   "outcomes": {
+    "seasons": 8,
+    "candidate_mean_cash": 67744.8,
+    "control_mean_cash": 103360.8,
+    "candidate_wins": 0,
+    "control_wins": 0,
+    "candidate_mean_margin": -14775.2,
+    "control_mean_margin": -8694.0,
+    "mean_abs_cash_difference": -35616.0
+   }
+  }
+ },
+ "pooled": {
+  "clusters": 4,
+  "mean_paired_cash_difference": -6436.1,
+  "cluster_standard_deviation": 1592.2,
+  "standard_error": 796.1,
+  "one_sided_95_lower_bound": -7745.7,
+  "positive_clusters": 0,
+  "negative_clusters": 4,
+  "exactly_zero_clusters": 0,
+  "differences": [
+   -8211.0,
+   -5371.0,
+   -4842.5,
+   -7320.0
+  ]
+ }
+}
