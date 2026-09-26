@@ -49,5 +49,22 @@
  },
  "next_stage": "G1: express the late-window line on our own shipped chassis, prove it changes committed volume rather than merely firing, then G2 pairs it against both parents on band 8740-8747 plus one registered band already played, at least 16 clusters per edge, with a same-bytes control alongside.",
  "band_note": "This band, 8730-8737, is a third independent reading of the same edge and it lands at 3,286 +/- 2,001 against the pooled two-band 4,506 +/- 1,576, consistent within two combined standard errors, which is the band-to-band spread the 47th card warned about.",
- "forbidden_kept": "no upload, no restore, no main.py change, no ranking fitted, no threshold moved"
+ "forbidden_kept": "no upload, no restore, no main.py change, no ranking fitted, no threshold moved",
+ "g1_first_attempt_falsified": {
+  "tried": "move the handover later, or remove it, so the chassis finishes the tomato line it starts. Arms are our own dispatcher with _TAKEOVER_STEP changed from 480 to 648 and to 719, paired against the shipped bytes on the same seeds against nb1, 16 seasons each",
+  "results": {
+   "takeover_at_648": "-1,164.6 coins per season versus shipped (se 464.5), 2 of 16 positive",
+   "no_takeover_719": "-10.1 coins per season versus shipped (se 1,401.4), 4 of 16 positive",
+   "shipped_against_itself_control": "exactly 0.0 on all 16 seasons, which proves the runner compares the same games"
+  },
+  "conclusion": "the seam is not the block. Even with no handover at all the chassis leaves zero tomato tiles alive at the end of the season, so the chassis never plants what it paid for.",
+  "path": "src/agent/experiments/results/nb_gap_attribution_20260927/takeover_seam.json"
+ },
+ "root_cause_measured": {
+  "observation": "in the same pairing both packages commit the same ten BUY_SEED TOMATO orders; nb1 ends the season with ten live tomato tiles and sells eighty tomatoes, our package ends with zero tomato tiles and zero tomato sales",
+  "command_trace": "the shared lane's request hook is called 48 times per season in both packages and emits market BUY_SEED once in both; only nb1 ever emits the PLANT TOMATO field verb, which in this code sits behind a worker being routed onto an empty owned tile",
+  "reading": "our shipped package spends 500 coins a season on tomato seed and never puts it in the ground. The upstream public package it is built from has the same dead lane; nb1 is the branch of the same family that completes it. The money is in writing the missing field-verb rule: plant, water before the second day refresh, harvest when ripe, carry to the shed, sell.",
+  "ceiling": "3,641 coins per season of forgone tomato revenue plus the 500 already spent, above the +2,000 funding line, though labour and the 100-slot shared shed are shared inputs so the build must earn its own margin",
+  "next_stage": "G1 second attempt: a self-authored tomato shepherd wrapped around our shipped composite, needing no edit to any upstream byte"
+ }
 }
