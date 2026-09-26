@@ -39,6 +39,16 @@ def score(value):
         return float("-inf")
 
 
+def command_line() -> str:
+    """The command that produced this capture, which AGENTS.md rule 1 requires on external evidence.
+
+    Both documents written here carry `captured_at` and `kind` but had no `source`, so a reader could not
+    tell which `--top` and `--episodes-per-team` produced a reference file.
+    """
+    script = os.path.relpath(os.path.abspath(sys.argv[0]), ROOT).replace(os.sep, "/")
+    return " ".join(["python", script] + sys.argv[1:])
+
+
 def select_submission(team_submissions, leaderboard_score):
     """Select the active submission represented by the leaderboard score."""
     if not team_submissions:
@@ -164,6 +174,7 @@ def sync(top_n, episodes_per_team, replay_root, output):
         "kind": "dynamic_top_reference",
         "competition": "kaggriculture",
         "captured_at": captured_at,
+        "source": command_line(),
         "selection_policy": {
             "top_n": top_n,
             "episodes_per_team": episodes_per_team,
@@ -304,6 +315,24 @@ def collect_top_losses(top_n, losses_per_team, scan_limit, replay_root, output,
     return document
 
 
+def measured_tree(replay_root: str) -> str:
+    """The tree the budget guard weighs: the replay folder the destination sits inside.
+
+    The guard used to weigh `ROOT/replay` of whatever checkout the tool was run from. With
+    `--replay-root` pointed at another checkout, that measured an empty directory and always passed,
+    so the quota said nothing about the disk the downloads were about to fill.
+    """
+    destination = os.path.abspath(replay_root)
+    path = destination
+    while True:
+        parent, name = os.path.split(path)
+        if name == "replay":
+            return path
+        if parent == path:
+            return destination
+        path = parent
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--top", type=int, default=10)
@@ -343,7 +372,7 @@ def main():
         n_est = args.top * args.episodes_per_team
     if not args.force:
         est_incoming = n_est * 22_000_000
-        ok, cur_gb, msg = budget_ok(os.path.join(ROOT, "replay"),
+        ok, cur_gb, msg = budget_ok(measured_tree(args.replay_root),
                                     args.budget_gb, est_incoming)
         if not ok:
             print(f"[budget] REFUSED: {msg} (use --force to override)",
