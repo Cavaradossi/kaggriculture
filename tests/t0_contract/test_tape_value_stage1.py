@@ -94,3 +94,33 @@ def test_the_gate_needs_the_mean_and_the_share_together():
     assert stage1.gate_verdict({"mean_gain": 1000.0, "positive_share": 0.25}) is True
     assert stage1.gate_verdict({"mean_gain": 999.9, "positive_share": 1.0}) is False
     assert stage1.gate_verdict({"mean_gain": 9000.0, "positive_share": 0.249}) is False
+
+
+def zero_control(arms, keys):
+    return {"keys": list(keys), "centre": [0.0] * len(keys), "spread": [1.0] * len(keys),
+            "arms": {arm: {"coef": [0.0] * (len(keys) + 1), "alpha": 0.01} for arm in arms}}
+
+
+def zero_model(arms, keys):
+    return {"keys": list(keys), "arms": {arm: {"init": 0.0, "trees": []} for arm in arms}}
+
+
+def test_the_error_column_scores_both_estimators_on_identical_targets():
+    labels, features = synthetic_dataset(count=8)
+    cells = stage1.build_cells(labels, features, KEYS)
+    arms = sorted({arm for cell in cells for arm in cell["gains"] if arm != "base"})
+    error = stage1.prediction_error(cells, zero_model(arms, KEYS), zero_control(arms, KEYS), "143")
+    assert error["pairs"] == len(cells) * len(arms)
+    # A table that always answers zero and a line that always answers zero tie the floor exactly,
+    # which is what proves the floor column measures the same targets as the two estimators.
+    assert error["primary"] == error["linear_control"] == error["predict_zero"]
+
+
+def test_a_table_that_finds_the_pattern_beats_the_zero_floor():
+    labels, features = synthetic_dataset(count=24)
+    cells = stage1.build_cells(labels, features, KEYS)
+    from tools.tape_value_forest import fit_forest
+    fitted = fit_forest(cells, ["plan0"], KEYS, step="143", depth=3, rounds=80, min_leaf=2, seed=1)
+    error = stage1.prediction_error(cells, fitted, zero_control(["plan0"], KEYS), "143")
+    assert error["primary"] < error["predict_zero"], error
+    assert error["linear_control"] == error["predict_zero"], "a zero line must sit on the floor"

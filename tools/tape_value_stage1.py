@@ -25,7 +25,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.tape_value_forest import (  # noqa: E402
-    choose_arm, compile_pure_python, fit_forest)
+    choose_arm, compile_pure_python, fit_forest, predict_gains)
 
 CARD = "CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926"
 PREREG = "src/agent/experiments/prereg/large_label_tape_value_model_20260926.json"
@@ -195,6 +195,36 @@ def paired_gain_linear(cells, control, step: str, margin: float) -> dict:
             "trigger_rate": round(triggered / len(cells), 3) if cells else 0.0}
 
 
+def prediction_error(cells, model, control, step: str) -> dict:
+    """The registered error metric: same cells, same arms, primary against the linear control.
+
+    Every arm in every cell carries a real label, so both estimators are scored on an identical set
+    of (cell, arm) targets and neither can win by being asked about easier cells. The zero column is
+    the floor: a model that cannot beat "no continuation is worth deviating for" has learned nothing
+    about this decision, whatever its chosen-arm gain happens to read.
+    """
+    import numpy as np
+    centre, spread = np.array(control["centre"]), np.array(control["spread"])
+    squares = {"primary": [], "linear_control": [], "predict_zero": []}
+    for cell in cells:
+        row = np.array([cell["features"][step][name] for name in control["keys"]], float)
+        scaled = (row - centre) / spread
+        forest = predict_gains(model, cell["features"][step], model["keys"])
+        for arm, actual in cell["gains"].items():
+            if arm == "base" or arm not in forest:
+                continue
+            fitted = control["arms"][arm]["coef"]
+            linear = float(fitted[0] + np.dot(fitted[1:], scaled))
+            squares["primary"].append((forest[arm] - actual) ** 2)
+            squares["linear_control"].append((linear - actual) ** 2)
+            squares["predict_zero"].append(actual ** 2)
+    report = {name: (round(math.sqrt(sum(values) / len(values)), 1) if values else None)
+              for name, values in squares.items()}
+    report["pairs"] = len(squares["primary"])
+    report["unit"] = "cash per (cell, arm) prediction"
+    return report
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--labels", default=str(RESULTS / "labels.jsonl"))
@@ -249,6 +279,7 @@ def main(argv=None) -> int:
         ("primary_step_143", scored),
         ("reported_step_69", secondary),
         ("linear_control_step_143", linear_scored),
+        ("prediction_error_on_held_out", prediction_error(held, model, control, PRIMARY_STEP)),
         ("hindsight_ceiling_on_held", ceiling),
         ("share_of_ceiling_collected", round(scored["mean_gain"] / ceiling["mean_gain"], 3)
             if ceiling["mean_gain"] else None),
