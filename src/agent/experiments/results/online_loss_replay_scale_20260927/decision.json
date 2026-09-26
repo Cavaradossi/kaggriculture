@@ -1,0 +1,113 @@
+{
+ "card_id": "CARD-ONLINE-LOSS-REPLAY-SCALE-20260927",
+ "class": "DIAGNOSTIC",
+ "submission_capable": false,
+ "distance_to_upload": "none: this card measures recordings and builds no candidate",
+ "decided_at": "2026-09-26T23:46:30+00:00",
+ "status": "DECIDED_LATE_WINDOW_CLOSED_FERTILIZER_USE_OPEN_AS_A_LEAD",
+ "evidence": [
+  "src/agent/experiments/results/online_loss_replay_scale_20260927/episode_features.json.gz",
+  "src/agent/experiments/results/online_loss_replay_scale_20260927/scale_report.json",
+  "src/agent/experiments/results/online_loss_replay_scale_20260927/g0_recording_proof.json",
+  "src/agent/experiments/results/online_loss_replay_scale_20260927/slot_losses.json",
+  "src/agent/experiments/results/online_loss_replay_scale_20260927/slot_pool_versus_board.json",
+  "replay_catalog/references/top-live-2026-09-26T2311Z.json"
+ ],
+ "g0_recording_proof": {
+  "verdict": "PASS_AFTER_TWO_FIXES",
+  "defect_one": "final cash was read at step 718 instead of 719, which dropped the last turn of the season: "
+               "9,602 and 1,112 coins on the two known-answer episodes, and it invented a "
+               "reward_not_final_cash flag that disappeared once the index was corrected",
+  "defect_two": "the label last_two_days measured one day, dusk of day 28 to dusk of day 29; both readings are "
+                "now recorded separately as gain_last_day and gain_last_two_days",
+  "known_answer": "episodes 113700280 and 113701451 reproduce all four cash figures and both day-26 leads "
+                  "exactly, and the definition that matches the note written at 22:50Z is gain_from_dusk28",
+  "at_scale": "2,232 rows over 1,933 recordings with zero unreadable rows and zero problem flags, so every "
+              "recorded seat's reward equals its step-719 cash"
+ },
+ "g1_coverage": {
+  "verdict": "PASS",
+  "games_with_our_seat": 1617, "our_record": "957W 536L 124D", "self_play_games": 17,
+  "current_top_twelve_games": 213, "older_third_party_games": 86,
+  "our_packages_read": 20,
+  "pool_note": "of the 62 public games of the in-slot package 56575557, only two opponents appear in the "
+               "captured top hundred and both games were lost, by 22,026 and 27,291; the other sixty were "
+               "52W 8L against teams outside the captured hundred"
+ },
+ "g2_outcome_grouped_contrast": {
+  "verdict": "NO_HANDLERS_IN_THE_CASH_TIMING_FAMILY",
+  "shared_with_the_top_tier": {
+   "lead_at_day26": {"ours": 26326.1, "our_se": 1598.1, "top_tier": 18446.8, "top_tier_se": 3165.1},
+   "final_cash": {"ours": 17842.0, "our_se": 970.9, "top_tier": 13022.1, "top_tier_se": 1285.3},
+   "gain_days0_to_26": {"ours": 13174.1, "top_tier": 9254.2},
+   "gain_last_two_days": {"ours": 3403.9, "top_tier": 3016.5, "top_tier_se": 1166.1}
+  },
+  "reading": "winners lead early and finish with more money in the top tier's own games exactly as they do in "
+             "ours, so every one of these is a description of winning rather than something we could change"
+ },
+ "late_window_hypothesis": {
+  "source": "the operator's pair of episodes against yangjian zhu on 2026-09-26, where the peer converted "
+            "13,640 against our 10,076 on the final day and overtook us",
+  "verdict": "CLOSED_AT_SCALE",
+  "numbers": {
+   "our_last_day_conversion_gap": 2117.9, "our_se": 162.1,
+   "top_tier_last_day_conversion_gap": 1537.2, "top_tier_se": 990.6, "top_tier_ratio": 1.6,
+   "share_of_our_day26_lead_gap": 0.08,
+   "cumulative_cash_conversion_share_by_day_11_19_26_29": {
+    "our_wins": [0.145, 0.496, 0.786, 1.0], "our_losses": [0.149, 0.514, 0.793, 1.0],
+    "top_tier_winners": [0.114, 0.503, 0.802, 1.0], "top_tier_losers": [0.124, 0.514, 0.808, 1.0]}
+  },
+  "reading": "the leaders' games are not decided by end of season conversion at all, and our own conversion "
+             "shape by day sits within two points of theirs; our losses are a level deficit that opens around "
+             "day six and widens monotonically, not a late collapse. Of 536 losses, 63 led at day 26 and lost "
+             "on average by 1,455, while 96 trailed at day 26 and won by 2,806, so the close games do move at "
+             "the end but they are one twelfth of our losses"
+ },
+ "g3_funding": {
+  "verdict": "NOTHING_FUNDED_BY_THIS_CARD",
+  "reason": "a diagnostic card prices nothing; every separating quantity is either shared with the top tier "
+            "or reversed against it, and no counterfactual was run"
+ },
+ "lead_left_open": {
+  "quantity": "fertilizer spent on plants rather than sold",
+  "levels_per_season": {
+   "FERTILIZE": {"our_wins": 96.3, "our_losses": 91.5, "teams_we_play": 91.5, "top_tier": 169.2},
+   "COLLECT_FERTILIZER": {"our_wins": 373.8, "our_losses": 372.0, "teams_we_play": 365.1, "top_tier": 390.8},
+   "PLANT": {"our_wins": 234.9, "top_tier": 250.7},
+   "WATER": {"our_wins": 1095.4, "top_tier": 1133.7},
+   "CARE": {"our_wins": 406.7, "top_tier": 344.1},
+   "PLACE": {"our_wins": 99.7, "top_tier": 76.1},
+   "DROP": {"our_wins": 43.1, "top_tier": 78.8}
+  },
+  "why_this_one_is_different_from_the_closed_axes": "the land and the workforce are the same on both sides, "
+                                                    "three point two quadrants against three point one and "
+                                                    "ten point nine workers against ten point two, and the "
+                                                    "top tier plants only seven percent more. The gap is in "
+                                                    "what happens to fertilizer we already produce: we "
+                                                    "collect three hundred and seventy four units and spend "
+                                                    "ninety six on plants, they collect three hundred and "
+                                                    "ninety one and spend one hundred and sixty nine. "
+                                                    "Earlier cards closed buying seeds, buying land, sell "
+                                                    "timing, herd service, order lot shape and production "
+                                                    "mix; none of them priced spending self collected "
+                                                    "fertilizer",
+  "engine_rule_pinned": "kaggle_environments 1.32.7 kaggriculture.py L475-482 and L796-803: spending one "
+                        "FERTILIZER on a plant tile sets fertilized_until_day to day plus two, and each "
+                        "watered day inside that window the tile gains two units instead of one, capped at "
+                        "the crop's max_yield",
+  "status": "LEAD_NOT_CLAIM", "why_only_a_lead": "levels across pools are not a paired effect; the extra "
+                                                 "units exist only where a watered plant still has max_yield "
+                                                 "headroom, and every unit spent is a unit not sold, at a "
+                                                 "marginal price MODELING.md line 387 already warns is "
+                                                 "contested by the other farm"
+ },
+ "next_question": "Bound the sell-versus-apply choice on our own recorded seasons: count watered plant-days "
+                  "with max_yield headroom by crop, price the extra units at the realised marginal price, "
+                  "subtract the fertilizer sale revenue actually given up, and report the difference per "
+                  "season. If the bound is under 2,000 coins per cluster the axis closes there without a "
+                  "production card.",
+ "portfolio_note": "the operator's standing shapes remain: a solid tape as the baseline, and either a small "
+                   "fast online decision at the few moments that matter or learnings burned into the tape. "
+                   "This card removes the last-day window from that list of moments and replaces it with the "
+                   "opening from about day six, plus one input decision we appear to make backwards"
+}

@@ -45,7 +45,9 @@
   }
  ],
  "same_seed": false,
- "reading": "The two games do not share a seed, so this is not a controlled comparison. Our daily action profile is nearly identical across them and we lead on every day up to day 26 in both. The loss happens at the end: the peer converts 13,640 coins in the last two days against our 10,076, and overtakes us at day 28. Their own score moves only 1,959 coins between the two games while ours moves 15,228, so the swing is on our side of the table. This is the shape a solid tape with no late-game adaptation produces, and it names the window the operator's small-fast-online-or-burned-into-tape rule should target.",
+ "reading": "The two games do not share a seed, so this is not a controlled comparison. Our daily action profile is nearly identical across them and we lead on every day up to day 26 in both. The loss happens at the end: the peer converts 13,640 coins against our 10,076 and overtakes us at day 28. Their own score moves only 1,959 coins between the two games while ours moves 15,228, so the swing is on our side of the table. This is the shape a solid tape with no late-game adaptation produces, and it names the window the operator's small-fast-online-or-burned-into-tape rule should target.",
+ "label_corrections_at_230xZ": "Two numbers in this file were mislabelled when they were first written, and check_recording_proof.py settles both. (1) our_last_two_days_gain and opponent_last_two_days_gain are the gains over the final day only (dusk of day 28 to dusk of day 29), not over two days. (2) The final cash is at step 719, which is also the rewarded cash; reading step 718 instead loses the last turn and cost 9,602 and 1,112 coins on these two episodes. The G0 proof re-reads both episodes and reproduces all four cash figures exactly.",
+ "g0_recording_proof": "g0_recording_proof.json",
  "latest_live_record_at_this_moment": {
   "episodes": 63,
   "wins": 52,
