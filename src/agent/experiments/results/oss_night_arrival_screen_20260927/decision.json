@@ -1,0 +1,123 @@
+{
+ "card_id": "CARD-OSS-NIGHT-ARRIVAL-SCREEN-20260927",
+ "status": "DECIDED_ARRIVAL_NOT_STRONGER",
+ "decided_at": "2026-09-26T21:19:37+00:00",
+ "hypothesis_consumed": "H2 PORTABLE_NOTHING, and it is not a null: the arrival is decided-losing.",
+ "g0_expression_gate": {
+  "payload_loads": true,
+  "entry_callable": true,
+  "byte_identity": "sha256 of the screened file starts 1cb28df50353 and matches the file name",
+  "novelty_check": "matches none of the 204 .py files in the local payload library and has no node in replay_catalog/references/oss-lineage-dag.json",
+  "publishers_of_the_same_bytes": [
+   "evgendvorkin/kaggriculture-version-31-26-09-bronze-going-up",
+   "kunaldesale2408/kaggriculture-2026-v1"
+  ]
+ },
+ "g1_runs": {
+  "seasons": 160,
+  "seeds": "8720-8727",
+  "seat_orders": 2,
+  "broken_seasons": 0,
+  "error_turns_total": 0,
+  "illegal_states_total": 0,
+  "duplicate_replays_that_disagreed": 0
+ },
+ "edges_coins_per_cluster": [
+  {
+   "a": "bronze-v31-arrival",
+   "b": "nb1-shepherds-ledger",
+   "mean": -4278.9,
+   "se": 629.5,
+   "median": -3678.0,
+   "positive_clusters": 0,
+   "decided": true
+  },
+  {
+   "a": "bronze-v31-arrival",
+   "b": "v15-market-stack",
+   "mean": -4276.5,
+   "se": 598.0,
+   "median": -3772.0,
+   "positive_clusters": 0,
+   "decided": true
+  },
+  {
+   "a": "bronze-v31-arrival",
+   "b": "v53-opening-signature",
+   "mean": -4136.2,
+   "se": 727.2,
+   "median": -3665.0,
+   "decided": true,
+   "positive_clusters": 0
+  },
+  {
+   "a": "bronze-v31-arrival",
+   "b": "in-slot package 56575557",
+   "mean": -2638.2,
+   "se": 4855.8,
+   "median": -5084.0,
+   "decided": false,
+   "note": "the spread on this edge is enormous because the two packages share no chassis"
+  }
+ ],
+ "verdict": "No new and stronger public object tonight. The rule that only new code which is also strongest may be uploaded therefore keeps today's answer: nothing to upload.",
+ "secondary_deliverable_two_band_pools": {
+  "why": "the 47th card closed by demanding a multi-band design before pricing an edge at the 500-coin floor; band 8700-8707 and band 8720-8727 now cover the same four edges, so the same pairs can be read with 16 clusters.",
+  "known_answer_check": "the per-band means reproduce the published single-band figures to the coin (in-slot versus nb1 -6092.2, versus v15 +13804.0, versus v53 -6527.6), so the pooling code is reading the same games.",
+  "pooled_edges_16_clusters": [
+   {
+    "a": "in-slot package",
+    "b": "nb1-shepherds-ledger",
+    "mean": -4505.6,
+    "se": 1576.0,
+    "median": -1098.0,
+    "decided": true,
+    "bands": {
+     "8700-8707": -6092.2,
+     "8720-8727": -2918.9
+    }
+   },
+   {
+    "a": "in-slot package",
+    "b": "v15-market-stack",
+    "mean": 11474.8,
+    "se": 1907.0,
+    "median": 12368.0,
+    "decided": true,
+    "bands": {
+     "8700-8707": 13804.0,
+     "8720-8727": 9145.6
+    }
+   },
+   {
+    "a": "in-slot package",
+    "b": "v53-opening-signature",
+    "mean": -4427.1,
+    "se": 1926.0,
+    "median": -1594.5,
+    "decided": true,
+    "bands": {
+     "8700-8707": -6527.6,
+     "8720-8727": -2326.6
+    }
+   },
+   {
+    "a": "nb1-shepherds-ledger",
+    "b": "v15-market-stack",
+    "mean": -614.2,
+    "se": 315.0,
+    "median": -520.0,
+    "decided": false,
+    "note": "|mean| clears 500 but sits under 2 x se, so v15 versus nb1 stays unresolved across both bands"
+   }
+  ],
+  "corrections_it_forces_on_the_ledger": [
+   "the slot-matrix table in docs/SUBMISSIONS.md prints means and labels the column median; the numbers are means.",
+   "on one band v53 versus the in-slot package read not-decided; pooling two bands makes it a DECIDED loss against the in-slot package, so nb1 is not the only held body that beats it.",
+   "the in-slot versus nb1 edge is tail-carried: mean -4,506 against median -1,098, and the two bands differ by 3,173 coins, so its size is not a level."
+  ],
+  "path": "src/agent/experiments/results/oss_night_arrival_screen_20260927/pooled_two_band.json"
+ },
+ "portfolio_consequence": "STOP_AND_REPORT stands. Nothing internal has a ceiling above the +2,000 funding line (56th, 57th, 59th, 62nd cards and the opponent-market-lane card), and the one byte-new external object tonight is decided-losing. The only remaining lever that moves the official score is which two packages sit in latest-two at 2026-09-30T23:59Z, and that is the operator's.",
+ "forbidden_kept": "no packaging, no upload, no restore, no main.py change, no Bradley-Terry ranking, no threshold moved"
+}
