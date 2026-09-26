@@ -1,26 +1,26 @@
-episodes read 7  passing both self-proofs 7
-seats analysed: 14
+episodes read 22  passing both self-proofs 22
+seats analysed: 44
 
 per season, all items pooled (our own seat only)
 plan          median       mean        p25        p75 over 2000
-front         -10646     -20837     -23381      -9742     0/14
-back           26474      15025       9352      28110    11/14
-best_row       29698      20491      18617      31349    11/14
-guarded       -10624     -19860     -22959      -9098     0/14
-guarded_at_knee     -10636     -20092     -22959      -9463     0/14
-gated          -6408     -16588     -14689      -3667     1/14
-gated_in_field       1610      -3551     -17823      15189     7/14
-guarded_held     -10678     -19902     -22982      -9122     0/14
-above_base_only     -27344     -45189     -43175     -20881     0/14
+front          -9546     -18180     -15291      -6777     0/44
+back           26810      20852      17988      34918    39/44
+best_row       31040      26238      20728      39754    39/44
+guarded        -8756     -17148     -12572      -5404     0/44
+guarded_at_knee      -9175     -17499     -12832      -5813     0/44
+gated          -6408     -14307     -11438      -2689     5/44
+gated_in_field       9172       1164      -1661      15694    29/44
+guarded_held      -8806     -17196     -12572      -5446     0/44
+above_base_only     -26342     -39159     -32491     -20431     0/44
 
 per item and plan: median gain over our own seasons, and median peak extra shed slots
 item                         front                  back              best_row               guarded       guarded_at_knee                 gated        gated_in_field          guarded_held       above_base_only
-CARROT                     +2 / e0             -12 / e84             +26 / e64               +2 / e0               +2 / e0               +0 / e0               +2 / e0               +2 / e0              -73 / e0   recorded mean price 37.3
-EGG                      -108 / e0           +545 / e156           +569 / e153             -108 / e0             -108 / e0              -26 / e5              -62 / e5             -108 / e0             -122 / e5   recorded mean price 50.9
-FERTILIZER                +62 / e1          -6240 / e258          -5752 / e249              +62 / e4              +62 / e4           -1435 / e66          -6240 / e258              +62 / e6         -13812 / e262   recorded mean price 52.6
-MELON                   +1205 / e0            -960 / e72            +579 / e63            +1205 / e0            +1205 / e0           -1066 / e46            -542 / e61            +1205 / e0          -11672 / e61   recorded mean price 199.1
-MILK                    -1802 / e5         +15627 / e182         +16064 / e178            -1692 / e5            -1692 / e5           +1445 / e24           +8608 / e67            -1692 / e6           +4340 / e67   recorded mean price 87.8
-STRAWBERRY              -1016 / e0         +10904 / e231         +11058 / e230             -988 / e0             -988 / e0            -421 / e26           +3955 / e34             -988 / e0           +1936 / e34   recorded mean price 126.4
-TOMATO                    -60 / e0             +98 / e65             +98 / e65              -60 / e0              -60 / e0              -60 / e0              -60 / e0              -60 / e0             -172 / e0   recorded mean price 69.6
-WHEAT                   -4546 / e2          -3261 / e506          -2230 / e452            -4546 / e2            -4546 / e2           -4157 / e76          -4210 / e118            -4546 / e2          -7460 / e128   recorded mean price 38.2
-WOOL                    -2774 / e0          +8650 / e123          +8650 / e122           -2154 / e12           -2154 / e12            -711 / e29           +4810 / e66           -2154 / e12            +368 / e66   recorded mean price 102.1
+CARROT                     +0 / e0             -12 / e92             +42 / e84               +0 / e0               +0 / e0               +2 / e0               +4 / e0               +0 / e0              -45 / e0   recorded mean price 41.2
+EGG                       -38 / e0           +425 / e132           +430 / e130              -38 / e0              -38 / e0              -27 / e5              -47 / e5              -38 / e0             -196 / e5   recorded mean price 51.1
+FERTILIZER                -66 / e1          -6213 / e260          -5642 / e248              -66 / e2              -66 / e2           -1700 / e68          -6213 / e260              -66 / e2         -13674 / e263   recorded mean price 53.7
+MELON                   +1098 / e0           -1039 / e72            +396 / e66            +1098 / e0            +1098 / e0            -906 / e47            -621 / e61            +1098 / e0          -11832 / e61   recorded mean price 199.1
+MILK                    -2060 / e6         +15627 / e188         +16326 / e185            -1914 / e6            -2034 / e6           +1401 / e38          +10094 / e68            -1914 / e6           +5024 / e68   recorded mean price 90.0
+STRAWBERRY              -1612 / e0         +12033 / e225         +12252 / e225           -1149 / e14           -1273 / e12            -108 / e35           +6398 / e66           -1150 / e14           +4351 / e66   recorded mean price 95.4
+TOMATO                    -55 / e0            +132 / e80            +187 / e73              -55 / e0              -55 / e0              -50 / e0              -55 / e0              -55 / e0              -83 / e0   recorded mean price 70.6
+WHEAT                   -3760 / e1          -2594 / e448          -1679 / e402            -3760 / e1            -3760 / e1           -3336 / e56           -3146 / e98            -3760 / e1          -6118 / e102   recorded mean price 37.6
+WOOL                    -1356 / e0          +5908 / e120          +5908 / e119            -752 / e13            -996 / e12            -460 / e32           +2424 / e66            -765 / e14            +406 / e66   recorded mean price 104.2
