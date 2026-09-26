@@ -1,0 +1,65 @@
+{
+ "kind": "recorded_episode_rule_intervention_result",
+ "card": "CARD-EPISODE-CAPACITY-HANDLES-20260926",
+ "captured_at": "2026-09-26T13:03:52.840888+00:00",
+ "source": "python tools/recorded_episode_rule_intervention.py --episode <each listed replay> --arms control,place_backpack_to_shed --out .research/capacity/<episode>.json",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "our_submission": "56575557",
+ "seat": "identified from the replay, printed per row",
+ "control_reproduced_recorded_cash": {
+  "113644419": true,
+  "113645812": true,
+  "113647027": true,
+  "113648196": true,
+  "113649460": true,
+  "113650549": true
+ },
+ "arm": "place_backpack_to_shed",
+ "per_episode": {
+  "113644419": {
+   "delta": -2412.0,
+   "place_actions": 20,
+   "unit_delta_milk": -36,
+   "unit_delta_total": -117
+  },
+  "113645812": {
+   "delta": -1274.0,
+   "place_actions": 10,
+   "unit_delta_milk": -11,
+   "unit_delta_total": -21
+  },
+  "113647027": {
+   "delta": -2241.0,
+   "place_actions": 10,
+   "unit_delta_milk": -10,
+   "unit_delta_total": -16
+  },
+  "113648196": {
+   "delta": -743.0,
+   "place_actions": 8,
+   "unit_delta_milk": 0,
+   "unit_delta_total": -19
+  },
+  "113649460": {
+   "delta": -1728.0,
+   "place_actions": 9,
+   "unit_delta_milk": -12,
+   "unit_delta_total": -34
+  },
+  "113650549": {
+   "delta": -835.0,
+   "place_actions": 12,
+   "unit_delta_milk": -16,
+   "unit_delta_total": -27
+  }
+ },
+ "median_delta_coins_per_game": -1501.0,
+ "episodes_positive": 0,
+ "episodes": 6,
+ "gate": "+2,000 coins per game in at least 3 of 5 loss episodes",
+ "gate_passed": false,
+ "decision": "DECIDED_TRANSFER_HANDLE_BELOW_FUNDING_LINE",
+ "second_handle": "repricing voided sell orders is NOT EXPRESSIBLE: every SELL row in the recorded stream is [SELL,item,count] with no price field",
+ "third_handle": "animal side was already priced by card 57 on this instrument at -59 and exactly 0 per game",
+ "not_claimed": "these are counterfactual replays against a frozen opponent action stream: attribution and ceiling only, never win rate, never promotion"
+}
