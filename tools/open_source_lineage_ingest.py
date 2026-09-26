@@ -127,7 +127,7 @@ def ingest_source(source: str, pull_root: Path, extract_root: Path, probe: bool)
     for path in sorted(destination.rglob("*")):
         if path.is_file():
             files.append({
-                "path": path.relative_to(ROOT).as_posix(),
+                "path": display_path(path),
                 "sha256": sha256_file(path),
                 "bytes": path.stat().st_size,
             })
@@ -136,7 +136,7 @@ def ingest_source(source: str, pull_root: Path, extract_root: Path, probe: bool)
         path = extract_dest / name
         if path.is_file():
             extracted_files.append({
-                "path": path.relative_to(ROOT).as_posix(),
+                "path": display_path(path),
                 "sha256": sha256_file(path),
                 "bytes": path.stat().st_size,
                 "extract_kind": extracted.get(path.name),
@@ -163,12 +163,25 @@ def ingest_source(source: str, pull_root: Path, extract_root: Path, probe: bool)
         "metadata": maybe_metadata(destination),
         "notebook_sha256": sha256_file(notebook) if notebook and notebook.is_file() else None,
         "decoded_main_sha256": main_sha,
-        "extract_path": main_path.relative_to(ROOT).as_posix() if main_available else None,
+        "extract_path": display_path(main_path) if main_available else None,
         "files": files,
         "extracted_files": extracted_files,
         "identity_probe": probe_result,
         "lineage_status": "UNCLASSIFIED_PENDING_DEDUP",
     }
+
+
+def display_path(path: Path) -> str:
+    """Repo-relative when the path is inside the checkout, absolute when it is not.
+
+    ``--pull-root`` and ``--out`` are routinely pointed at a sibling scratch directory, and a bare
+    ``relative_to(ROOT)`` raised ValueError there, so an intake run outside the checkout died
+    halfway through instead of reporting what it pulled.
+    """
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
 
 
 def _add(index: dict, key, reference: str) -> None:
@@ -185,7 +198,7 @@ def shipped_identity_index(artifact_registry: Path = DEFAULT_ARTIFACT_REGISTRY,
     re-pull of an already-shipped notebook got as far as being packaged. A match found only in
     the ledger is reported as a registry gap instead of being silently trusted.
     """
-    index = {"hashes": {}, "upstream_slugs": {}}
+    index = {"hashes": {}, "upstream_slugs": {}, "sources": {}}
     if artifact_registry.is_file():
         registry = json.loads(artifact_registry.read_text(encoding="utf-8"))
         for row in registry.get("artifacts", []):
@@ -204,6 +217,8 @@ def shipped_identity_index(artifact_registry: Path = DEFAULT_ARTIFACT_REGISTRY,
                 reference += " (%s)" % ",".join(sorted(set(submission_ids)))
             for digest in HASH_PATTERN.findall(line):
                 _add(index["hashes"], digest, reference)
+    index["sources"] = {str(artifact_registry): artifact_registry.is_file(),
+                        str(submission_ledger): submission_ledger.is_file()}
     return index
 
 
@@ -225,6 +240,12 @@ def novelty(record: dict, shipped: dict, library: dict) -> dict:
     kernel = record.get("kernel_id")
     main_sha = record.get("decoded_main_sha256")
     digest = (record.get("identity_probe") or {}).get("digest")
+    # Nothing to compare against is not the same as "nothing matched". When the shipped index
+    # could not be read, every verdict below would silently claim novelty from an empty table,
+    # which is how a re-pull of our own upload once reached packaging.
+    if not shipped.get("hashes") and not shipped.get("upstream_slugs"):
+        return {"verdict": "INDEX_UNREADABLE", "matched_against": [], "registry_gap": False,
+                "index_sources": shipped.get("sources", {})}
     # A capture that was already merged into the lineage graph must not be reported as something
     # the library already held; that match is the capture itself.
     own_node = "dag:source:%s" % kernel
@@ -265,10 +286,12 @@ def annotate_novelty(records: list, shipped: dict, library: dict) -> dict:
             gaps.append({"kernel_id": record.get("kernel_id"),
                          "matched_against": verdict["matched_against"]})
     return {"verdict_counts": counts, "registry_gaps": gaps, "upload_rule": UPLOAD_RULE,
-            "shipped_hashes_indexed": len(shipped["hashes"]),
-            "shipped_upstream_slugs_indexed": len(shipped["upstream_slugs"]),
-            "library_hashes_indexed": len(library["hashes"]),
-            "library_digests_indexed": len(library["digests"])}
+            "dedup_computed": bool(shipped.get("hashes") or shipped.get("upstream_slugs")),
+            "index_sources": shipped.get("sources", {}),
+            "shipped_hashes_indexed": len(shipped.get("hashes", {})),
+            "shipped_upstream_slugs_indexed": len(shipped.get("upstream_slugs", {})),
+            "library_hashes_indexed": len(library.get("hashes", {})),
+            "library_digests_indexed": len(library.get("digests", {}))}
 
 
 def print_verdicts(records: list) -> None:
@@ -279,6 +302,17 @@ def print_verdicts(records: list) -> None:
         print("%-58s %-10s %-12s %-32s %s" % (
             record.get("kernel_id", "?")[:58], (main_sha if main_sha != "-" else "-"),
             verdict.get("verdict", "?")[:32], matches[:40], ""))
+
+
+def _novelty_exit(novelty_summary: dict) -> int:
+    """Fail closed: an unreadable shipped index cannot support a "this is new code" answer."""
+    if not novelty_summary.get("dedup_computed"):
+        print("novelty NOT computed: no shipped identities were read. Sources tried:",
+              novelty_summary.get("index_sources"), file=sys.stderr)
+        print("Run this file from the repository's own tools/ path, or pass "
+              "--artifact-registry and --submission-ledger explicitly.", file=sys.stderr)
+        return 3
+    return 0
 
 
 def main(argv=None) -> int:
@@ -309,7 +343,7 @@ def main(argv=None) -> int:
         out.write_text(json.dumps(index, indent=2, ensure_ascii=False), encoding="utf-8")
         print_verdicts(records)
         print(json.dumps(index["novelty"], indent=2))
-        return 0
+        return _novelty_exit(index["novelty"])
 
     if not args.source or args.pull_root is None:
         parser.error("--source and --pull-root are required unless --score-index is given")
@@ -347,14 +381,14 @@ def main(argv=None) -> int:
     out.write_text(json.dumps(document, indent=2, ensure_ascii=False), encoding="utf-8")
     print_verdicts(records)
     print(json.dumps({
-        "out": out.relative_to(ROOT).as_posix(),
+        "out": display_path(out),
         "captures": len(records),
         "loadable": sum(1 for record in records if record.get("extract_path")),
         "dedup_main_groups": len(document["dedup"]["main_sha256"]),
         "dedup_digest_groups": len(document["dedup"]["g0_pass_digest"]),
         "novelty": document["novelty"],
     }, indent=2))
-    return 0
+    return _novelty_exit(document["novelty"])
 
 
 if __name__ == "__main__":
