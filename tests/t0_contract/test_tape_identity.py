@@ -34,7 +34,10 @@ def test_the_encoders_copy_of_the_rule_is_the_entry_points_rule():
     assert atomic_policy.TAPE_PAIR_PLANS == dict(entry.SHOP_PLANS)
     assert atomic_policy.TAPE_ROUTE_STEP == entry.ROUTE_STEP
     assert atomic_policy.TAPE_FINAL_PLAN_STEP == entry.FINAL_PLAN_STEP
-    assert atomic_policy.LAST_STEP == 719
+    # The two constants count different things: the entry point names the last step index, this
+    # module holds the number of tape rows, which is one more. Stated as a relation, a shift of
+    # the entry point's final step moves this assertion instead of passing a stale literal.
+    assert atomic_policy.LAST_STEP == entry.LAST_STEP + 1
 
 
 def test_the_tape_file_is_what_the_entry_point_demands_of_it():

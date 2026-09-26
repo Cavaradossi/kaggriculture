@@ -7,7 +7,11 @@ measures is the code the package would actually run. The trunk is computed once 
 by every worker slot, which is the only way a pure-Python decoder fits a one-millisecond turn.
 
 Training tensors are built elsewhere: importing torch here would be a contract violation, and the
-S0 test asserts torch stays out of this module's import graph.
+S0 test asserts torch stays out of this module's import graph. So does every other non-shipping
+helper, because the export tool copies this file verbatim into the one-file candidate: initialising
+random weights lives in tools/atomic_random_weights.py, and nothing here may assert or raise, since
+online code returns a safe fallback instead of using assertions as control flow. The feature-width
+invariant that used to be an inline AssertionError is checked by the t0 suite.
 """
 from __future__ import annotations
 
@@ -202,9 +206,6 @@ def global_features(observation, mine, theirs):
     hour_angle = 2.0 * math.pi * _number(observation.get("hour")) / 24.0
     features += [math.sin(math.pi * phase), math.cos(math.pi * phase),
                  math.sin(hour_angle), math.cos(hour_angle)]
-    if len(features) != GLOBAL_WIDTH:
-        raise AssertionError("feature width drifted: %d built, %d declared" % (
-            len(features), GLOBAL_WIDTH))
     return features
 
 
@@ -351,27 +352,6 @@ def act(observation, weights):
     unit_scores, order_scores = forward_turn(observation, weights, gate=True)
     units = [decode_unit(scores) for scores in unit_scores]
     return {"farmer": units[0], "hands": units[1:], "market": decode_orders(order_scores)}
-
-
-def random_weights(seed):
-    """Deterministic initialisation so the latency probe measures the real call path."""
-    import random
-
-    rng = random.Random(seed)
-    scale = 1.0 / math.sqrt(GLOBAL_WIDTH)
-
-    def block(rows, columns, factor=1.0):
-        return [rng.gauss(0.0, scale * factor) for _ in range(rows * columns)]
-
-    weights = {"trunk_w": block(GLOBAL_WIDTH, TRUNK), "trunk_b": [0.0] * TRUNK,
-               "slot_w": block(TRUNK, SLOT_WIDTH)}
-    for head, size in UNIT_HEADS.items():
-        weights[head + "_w"] = block(size, TRUNK, 0.5)
-        weights[head + "_b"] = [0.0] * size
-    for head, size in ORDER_HEADS.items():
-        weights["order_" + head + "_w"] = block(size * ORDER_SLOTS, TRUNK, 0.5)
-        weights["order_" + head + "_b"] = [0.0] * (size * ORDER_SLOTS)
-    return weights
 
 
 def shape_report():

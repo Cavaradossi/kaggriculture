@@ -134,6 +134,27 @@ def agent(observation, configuration=None):
 # What must never appear in a file that is supposed to run on the contest machine.
 FORBIDDEN_IN_VENDORED = ("import torch", "sys.path", "open(", "socket", "urllib", "subprocess",
                          "requests", "os.path", "os.environ", "getenv")
+# Names that exist only to initialise an untrained network. The forward is copied verbatim, so a
+# training helper placed in tools/atomic_policy.py would ride into the package as dead code.
+TRAINING_ONLY_NAMES = ("random_weights",)
+
+
+def online_code_problems(tree):
+    """Assertion-as-control-flow findings for a file that will run online.
+
+    AGENTS.md forbids assertions as control flow in online code: an unexpected observation must
+    return a schema-valid safe fallback. An `assert` or a raised AssertionError in the copied
+    forward reaches the contest machine as a crash path that only the wrapper's blanket handler
+    hides, so the audit names it instead of passing it.
+    """
+    findings = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assert):
+            findings.append("assert statement at line %d" % node.lineno)
+        elif (isinstance(node, ast.Raise) and isinstance(node.exc, ast.Call)
+              and getattr(node.exc.func, "id", None) == "AssertionError"):
+            findings.append("raised AssertionError at line %d" % node.lineno)
+    return findings
 
 
 def write_vendored(weights, digest, path):
@@ -163,10 +184,13 @@ def audit_vendored(path):
     with open(path, encoding="utf-8") as handle:
         text = handle.read()
     problems = ["forbidden text: %s" % token for token in FORBIDDEN_IN_VENDORED if token in text]
+    problems += ["training-only helper in shipped bytes: %s" % name
+                 for name in TRAINING_ONLY_NAMES if "def %s(" % name in text]
     if text.count("\ndef agent(") != 1:
         problems.append("the loader keeps the last callable named agent, so exactly one is required")
     drives = sorted(set(re.findall(r"[A-Za-z]:[\\/]", text)))
     tree = ast.parse(text)
+    problems += online_code_problems(tree)
     imported = sorted({(node.module or "").split(".")[0] for node in ast.walk(tree)
                        if isinstance(node, ast.ImportFrom)} |
                       {alias.name.split(".")[0] for node in ast.walk(tree)
@@ -270,7 +294,10 @@ def play(make, seed, our_agent):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--weights", default=os.path.join(RESULTS, "clone_weights.json"))
+    parser.add_argument("--weights", required=True,
+                        help="Path to the exported weights JSON. There is no default on purpose: "
+                             "the trainer writes into its own card directory, and a plausible "
+                             "default here once pointed at another card's results directory.")
     parser.add_argument("--episodes", type=int, default=4)
     parser.add_argument("--first-seed", type=int, default=1750096)
     parser.add_argument("--vendored", default=os.path.join(
@@ -348,9 +375,9 @@ def main():
                          "sha256": hashlib.sha256(
                              open(args.vendored, "rb").read()).hexdigest(),
                          "imports_outside_the_python_library_allowlist": sorted(
-                             set(audit["imports"]) - {"math", "random", "time"}),
-                         "carries_training_only_helpers": "def random_weights(" in open(
-                             args.vendored, encoding="utf-8").read(),
+                             set(audit["imports"]) - {"math", "time"}),
+                         "carries_training_only_helpers": any(
+                             "training-only helper" in problem for problem in audit["problems"]),
                          "static_audit": audit,
                          "turns_where_vendored_disagreed_with_reference": len(parity),
                          "disagreement_examples": parity[:3]},
@@ -372,7 +399,7 @@ def main():
     report["verdict"] = ("PASS" if clone_cash and teacher_cash and ratio >= TEACHER_LINE
                          and p99 is not None and p99 <= P99_LIMIT_SECONDS
                          and episode_seconds <= EPISODE_LIMIT_SECONDS and not schema_problems
-                         else "FAIL")
+                         and not audit["problems"] else "FAIL")
     with open(args.out, "w", encoding="utf-8") as handle:
         json.dump(report, handle, indent=1, ensure_ascii=False)
         handle.write("\n")

@@ -31,34 +31,35 @@ EXAMINERS = {"tschinkel": os.path.join(ROOT, "tests", "fixtures", "submissions",
                                        "tschinkel", "main.py"),
              "pipe16": r"D:\project\kaggriculture\.research\community_chassis_20260921"
                        r"\pipe16\main.py"}
-WORKDIR = os.path.join(ROOT, "src", "agent", "experiments", "results",
-                       "fastsim_rollout_search_20260921")
+DEFAULT_WORKDIR = os.path.join(ROOT, "src", "agent", "experiments", "results",
+                               "fastsim_rollout_search_20260921")
 SEEDS = list(range(1200200, 1200216))
 ONE_SIDED_Z = 1.6449
 _streams_cache = {}
 
 
-def streams_for(seed):
-    if seed in _streams_cache:
-        return _streams_cache[seed]
-    edits = json.load(open(os.path.join(WORKDIR, "candidate_train_0_edits.json"),
+def streams_for(seed, workdir):
+    key = (seed, workdir)
+    if key in _streams_cache:
+        return _streams_cache[key]
+    edits = json.load(open(os.path.join(workdir, "candidate_train_0_edits.json"),
                            encoding="utf-8"))["edits"]
     base = fs.load_trace(os.path.join(fs.REFS, "ref_%d.txt" % seed))
-    cand_path = os.path.join(WORKDIR, "g2_cand_%d_%d.txt" % (seed, os.getpid()))
+    cand_path = os.path.join(workdir, "g2_cand_%d_%d.txt" % (seed, os.getpid()))
     fs.write_candidate(base, edits, cand_path)
     cand_trace = fs.load_trace(cand_path)
     os.remove(cand_path)
     out = {"cand": fg.stream_from_trace(cand_trace, 0),
            "base": fg.stream_from_trace(base, 0)}
-    _streams_cache[seed] = out
+    _streams_cache[key] = out
     return out
 
 
 def play(job):
-    seed, our_seat, arm, examiner_path = job
+    seed, our_seat, arm, examiner_path, workdir = job
     from kaggle_environments import make
     from tools.isolated_file_agent import IsolatedFileAgent
-    stream = streams_for(seed)[arm]
+    stream = streams_for(seed, workdir)[arm]
 
     def ours(observation, configuration=None):
         step = int(observation.get("step", 0))
@@ -91,9 +92,15 @@ def main():
     parser.add_argument("--examiner", default="tschinkel", choices=sorted(EXAMINERS))
     parser.add_argument("--band", type=int, nargs=2, default=[1200200, 1200215])
     parser.add_argument("--out", default="g2_screen.json")
+    parser.add_argument("--work-dir", default=DEFAULT_WORKDIR,
+                        help="folder holding candidate_train_0_edits.json; the path travels to "
+                             "each worker because the pool uses the spawn context")
     args = parser.parse_args()
+    edits_file = os.path.join(args.work_dir, "candidate_train_0_edits.json")
+    if not os.path.isfile(edits_file):
+        raise SystemExit("no candidate edits in --work-dir: %s" % edits_file)
     seeds = list(range(args.band[0], args.band[1] + 1))
-    jobs = [(s, seat, arm, EXAMINERS[args.examiner])
+    jobs = [(s, seat, arm, EXAMINERS[args.examiner], args.work_dir)
             for s in seeds for seat in (0, 1) for arm in ("cand", "base")]
     results = []
     started = time.time()
@@ -132,8 +139,9 @@ def main():
             "positive_clusters": sum(1 for d in deltas if d > 0), "clusters": n},
         "per_cluster_delta": [round(d, 1) for d in deltas],
         "gates_registered": "pass = LB>0 and >=12/16 positive",
+        "work_dir": args.work_dir,
         "seconds_total": round(time.time() - started, 1)}
-    out = os.path.join(WORKDIR, args.out)
+    out = os.path.join(args.work_dir, args.out)
     json.dump(payload, open(out, "w", encoding="utf-8"), indent=1)
     print("wrote", out)
     print(json.dumps(payload["delta_candidate_minus_control"]))

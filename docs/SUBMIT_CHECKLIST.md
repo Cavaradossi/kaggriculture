@@ -19,12 +19,16 @@ results, submission IDs, scores, hashes, and limits do not satisfy a current run
 
 ## Release Verification
 
-- [ ] `.venv/bin/python -m pytest -q` passes the default fast/integration set.
-- [ ] `.venv/bin/python -m pytest -q -m release` passes the explicit release set.
-- [ ] `.venv/bin/python tools/boundary_scan.py` passes.
-- [ ] `.venv/bin/python tools/smoke720.py` completes 720 turns with no crash or illegal action.
-- [ ] `.venv/bin/python tools/print_build_id.py` records the current clean BUILD_ID.
-- [ ] `.venv/bin/python tools/package.py` creates `sub.tar.gz`, passes the empty-directory smoke, and prints its canonical SHA-256.
+Run each command below with the project virtualenv interpreter: activate it first
+(`source .venv/bin/activate` on POSIX, `.venv\Scripts\activate` on Windows), because the bare
+`python` these lines assume is not the system one.
+
+- [ ] `python -m pytest -q` passes the default fast/integration set.
+- [ ] `python -m pytest -q -m release` passes the explicit release set.
+- [ ] `python tools/boundary_scan.py` passes.
+- [ ] `python tools/smoke720.py` completes 720 turns with no crash or illegal action.
+- [ ] `python tools/print_build_id.py` records the current clean BUILD_ID.
+- [ ] `python tools/package.py` creates `sub.tar.gz`, passes the empty-directory smoke, and prints its canonical SHA-256.
 
 These default commands exercise root production. When uploading an isolated file
 agent, additionally verify the actual candidate archive through the Kaggle loader,

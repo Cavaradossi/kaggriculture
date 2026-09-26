@@ -76,13 +76,19 @@ def test_parser_rejects_partial_replay(tmp_path):
 
 
 def test_child_timeout_and_output_budget(tmp_path):
+    # Sized to the child, not to bounded_run's 2 GiB default: that default is an
+    # ambient requirement for the real downloader, and it refuses these two
+    # throwaway children on any machine that happens to be busy.
+    small_child = 128 * 1024 ** 2
     env = os.environ.copy()
     with pytest.raises(TimeoutError):
         bounded_run([sys.executable, '-c', 'import time; time.sleep(20)'], tmp_path,
-                    tmp_path / 'timeout', env, timeout=0.1, reserve_bytes=0)
+                    tmp_path / 'timeout', env, timeout=0.1,
+                    memory_bytes=small_child, reserve_bytes=0)
     with pytest.raises(RuntimeError, match="budget"):
         bounded_run([sys.executable, '-c', 'print("x" * 100000)'], tmp_path,
-                    tmp_path / 'large', env, max_stage_bytes=1000, reserve_bytes=0)
+                    tmp_path / 'large', env, max_stage_bytes=1000,
+                    memory_bytes=small_child, reserve_bytes=0)
 
 
 @pytest.mark.skipif(os.name != 'nt', reason='Windows Job Object memory limit')

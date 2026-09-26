@@ -89,8 +89,14 @@ classification basis and confidence. Historical verdicts are immutable.
 `tools/validate_research_card.py` owns schema validation for new cards. It
 accepts legacy cards without the new fields and reports them as
 `LEGACY_UNCLASSIFIED`; it fails a new or `PLAN_READY` card that lacks required
-classification or method-family elements. The tool must remain backward
-compatible with existing preregistration JSON and must not rewrite cards.
+classification or method-family elements. Whether a card is current is read
+from `docs/RESEARCH.md`, never from the preregistration's own `status` string:
+thirteen closed campaigns still carry `PLAN_READY` in their JSON, and
+`docs/BLUEPRINT.md` itself states that a `PLAN_READY` in an old record applied
+only at the time it was written. A prereg that claims readiness the index does
+not back is reported as a stale claim, and only a card the index names is held
+to the full schema. The tool must remain backward compatible with existing
+preregistration JSON and must not rewrite cards.
 The index is updated when a completed card is archived or its implementation
 classification is corrected. It may be retired only when its owner is moved
 to a successor index with an explicit migration note.
@@ -212,6 +218,7 @@ Other behavioral changes still require a separate gate.
 | `EXPERIMENT_HISTORY.md` | 研究记录维护者；路线、时间与旧章节号的检索入口 | 卡片决定或原记录迁移时更新索引；记录追加，解释可纠正 | 不维护当前状态；指向下面的完整原文；停止支持历史复现后才可整体冻结 |
 | `docs/history/{planning,selector,learning,market,oss,foundation}.md`（只有这六卷；`submissions` 与 `tools` 两个 lane 有意不设卷，它们的真源分别是 `SUBMISSIONS.md` 每上传一行与本页 §4 的工具合同，见 `EXPERIMENT_HISTORY.md` 路线索引里的理由） | 同一维护者；按方法路线保存完整历史记录 | 决定后追加，不覆盖旧决定；每条保留来源、稳定锚点和证据路径 | 是 `EXPERIMENT_HISTORY.md` 的分卷，不是新的研究授权源；旧文中的“当前”、排名、`PLAN_READY` 和指令只适用于原记录时点；不再保留对应证据时先登记退役原因 |
 | `docs/history/migration-manifest.json` | 文档维护者；证明本次原文迁移无损 | 仅记录迁移时两份源文档及逐段的内容哈希、顺序、目标锚点；该批次封存 | 内部文档完整性清单，不是外部观察或实验结果；未来迁移使用新批次，不重写此批次 |
+| `replay_catalog/external-evidence.json` | 证据维护者；声明 `references/` 里哪些文件是对外观察、各自现在能不能引用 | 每次在 `replay_catalog/references/` 增删或修复文件都要同步；`citable=true` 不由本行自证，`tools/provenance_gate.py` 会重读文件字节核对 | 只登记可引用性，不复制证据内容；`--check` 不过即视为该轮结论未做来源核验；当全部行都可引用且分类器覆盖整目录时可退役 |
 | `replay_catalog/references/insight-*.json` 与 `v53-weedlag-replay-diagnostic-20260921.json` | 证据维护者；保存本轮方法采集与描述性回放诊断的来源、哈希、适用域和反证 | 每批观察单独冻结；更正标明原因，不把登记时间当原始捕获时间 | 分开保存 OSS、论坛、top-tier、自身提交证据；当前判断仅在 `RESEARCH.md`。不是预注册实验、发布 catalog 或新研究授权；原始证据失效时停止引用，后续正式研究引用合格的冻结数据集 |
 
 路线分卷允许一条记录横跨多个问题：原文只存一次，索引交叉引用；不要为每次实验另开一份日期文件。
@@ -355,7 +362,8 @@ src/agent/
 tools/                       # 均不随包发布
   pin_env.py                 # pin + 记哈希
   boundary_scan.py           # CI 边界扫描
-  package.py                 # 打包 + artifact 校验（PKG-001..004）
+  provenance_gate.py         # 外部证据可引用性门（captured_at/source/kind）
+  package.py                 # 打包 + artifact 校验（PKG-001..004）+ 出货根件齐全性
   perf_baseline.py           # T6 性能基线（PERF-001/002）
   calibrate_opp.py           # E6 对手区间标定报告
   evaluate_animal_allocation.py             # E4 统一时间线结果

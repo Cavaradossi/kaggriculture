@@ -89,6 +89,19 @@ def build(dest, root=ROOT, legacy=False):
     return dest
 
 
+def missing_production_members(names, legacy):
+    """Production archive members an uploaded package is not complete without.
+
+    ``build`` adds each sidecar only ``if os.path.isfile``, so a root that lost ``actions.json`` or
+    the Apache ``LICENSE.txt`` still produces an archive that opens fine. The tape is what the
+    router plays and the licence file is what the upstream Apache-2.0 lineage requires beside it,
+    so the gate names whichever is gone rather than shipping a quietly thinner package.
+    """
+    if legacy:
+        return []
+    return [name for name in PRODUCTION_SIDECARS if name not in names]
+
+
 def build_file_agent(dest, main_py, sidecars=None):
     """Build a file-agent archive with optional root sidecars.
 
@@ -377,8 +390,9 @@ def main():
     if not info["has_root_main"] or info["escaping"] or info["pycache"]:
         print("FAIL: archive layout is not submission-safe")
         return 1
-    if not args.legacy and "actions.json" not in info["names"]:
-        print("FAIL: production package must include actions.json beside main.py")
+    missing = missing_production_members(info["names"], args.legacy)
+    if missing:
+        print("FAIL: production package must carry %s beside main.py" % ", ".join(missing))
         return 1
 
     sys.path.insert(0, ROOT)

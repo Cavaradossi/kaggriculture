@@ -21,6 +21,10 @@ from tools import atomic_policy_trainer as trainer  # noqa: E402
 
 import torch  # noqa: E402
 
+if __name__ != "__main__":
+    raise RuntimeError("this diagnostic trains at import; run it as a script: "
+                       "python tools/atomic_clone_capacity_control.py")
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--out", default=os.path.join(
     ROOT, "src", "agent", "experiments", "results", "bc_ppo_atomic_sim_20260922",
@@ -32,8 +36,11 @@ EPOCHS = args.epochs
 device = torch.device("cpu")
 
 bands = trainer.registered_bands()
-train_rows = trainer.load_corpus(bands["clone_training"])
-validation_rows = trainer.load_corpus(bands["clone_validation"])
+# The trainer names its bands after the card it is registered on. This tool once read a pair of
+# keys from the earlier card's preregistration, which now raises KeyError before it can train
+# anything, so it reads the trainer's current split and never touches the sealed band.
+train_rows = trainer.load_corpus(bands["fitting"])
+validation_rows = trainer.load_corpus(bands["scoring"])
 train = trainer.tensors(train_rows, device)
 validation = trainer.tensors(validation_rows, device)
 print("rows train %d validation %d" % (len(train_rows), len(validation_rows)))
