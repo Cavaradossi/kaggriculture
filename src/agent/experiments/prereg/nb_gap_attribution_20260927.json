@@ -1,0 +1,35 @@
+{
+ "card_id": "CARD-NB-GAP-ATTRIBUTION-20260927",
+ "class": "PRODUCTION_CANDIDATE",
+ "status": "PREREGISTERED",
+ "submission_capable": true,
+ "distance_to_upload": "G0 attribution, then one built rule, then a two-band paired screen against both parents plus a same-bytes control, then the release verification set in docs/SUBMIT_CHECKLIST.md. The upload itself belongs to the operator.",
+ "lane": "market",
+ "branch": "exp/win/nb-gap-attribution",
+ "registered_at": "2026-09-26T21:41:40+00:00",
+ "object": "where the 4,506 coins per cluster that `nb1-shepherds-ledger` keeps over our in-slot bytes actually come from, and whether any single channel of it can be built",
+ "question": "Two registered bands now agree that `nb1-shepherds-ledger` beats the bytes sitting in our slot by a decided 4,506 coins per cluster (16 clusters, se 1,576), while our in-slot bytes beat `v15-market-stack` by 11,475. Is that 4,506 carried by one localised channel with a handle we can write ourselves, or is it spread so thin that no build could pick it up?",
+ "hypothesis": "H1 LOCALISED_CHANNEL: one (day-window x channel) cell accounts for at least 2,000 coins per cluster of the gap, which is the funding line, so a rule aimed at that cell is worth building. H2 DIFFUSE_GAP: no cell reaches 2,000, meaning the gap is an interaction property of whole policies rather than a reachable channel, which closes the build path and is reported as a decision rather than a new card.",
+ "why_this_object_and_not_another": "This is the only measured gap above the funding line that has not been attributed. Cards 47, 49 and 50 attributed the v53-versus-melon and composition gaps and found no transplantable carrier; the opponent-market-lane card found that adopting a rival's whole trading plan costs a median 26,526 coins per episode; tonight's arrival screen found no new public object. None of those attributed the nb1-versus-in-slot gap, and the third card in this portfolio must be a build, not another ceiling measurement. The chassis detail matters and is why this was not simply grafted: our in-slot payload is a 72-line dispatcher that runs the melon chassis and the population donor in separate module namespaces from two embedded compressed blobs, so a donor layer has no shared globals to attach to; the graft family is structurally closed here, and the only open route is writing the mechanism ourselves at the right window.",
+ "inputs": "the two loadable payloads already byte-identified in replay_catalog/submission_artifacts.json: the in-slot submission 56575557 (source sha256 prefix d84bb60b0547) and nb1-shepherds-ledger 56506970 (prefix 80b97ae30c0f), played against each other on the pinned engine.",
+ "method": "G0 plays the pairing at 8 seeds with both seat orders inside `tools/market_cash_recorder.recording()`, which wraps the only three functions in the engine that move money, then aggregates per seat per day: sell revenue split by commodity, spending split by class, units sold, units bought, refused sell attempts, and the observed cash change, with the daily identity check required to pass. The gap is then split two ways at once: by day window (the takeover at step 480 makes days 20-29 a separate window) and by channel (revenue versus spending versus refused volume), and the commodity split is reported because a per-unit price gap and a units gap mean different things.",
+ "seed_band": "8730-8737 for G0, proved FREE by tools/check_seed_band_free.py --band 8730-8737 --strict over 229+ registry copies, all refs and all worktrees, and registered in do_not_reuse. Band 8740-8747 is checked FREE and stays unspent unless G0 passes.",
+ "gates": [
+  "G0a instrument proof before any number is read: the recorder's daily identity must hold on these runs (recorded flows equal the observed cash change for every seat and day), and the same 8 seeds must reproduce the published gap to within the control floor, which is about +/-400 coins per cluster with a +120..140 first-load bias. If the identity fails or the gap does not reproduce, the card stops as NOT_EXPRESSIBLE and reports no mechanism claim.",
+  "G0b attribution gate: report the gap by day window and by channel with the per-commodity revenue split. An edge is a reachable channel only when one cell carries at least 2,000 coins per cluster of the mean gap.",
+  "G1 build, only if G0b passes: implement one rule in our own source at the window G0b names, on top of the shipped composite, and prove it changes committed volume or price rather than just firing.",
+  "G2 paired screen, only if G1 exists: the built arm against both parents (the in-slot bytes and nb1) on band 8740-8747 plus a re-read of one already registered band, so at least 16 clusters per edge, with a same-bytes control run alongside. Promotion reading requires the arm to beat the in-slot bytes by a decided margin and to clear +2,000 coins per cluster.",
+  "Release verification is a separate stage and is not part of this card's automatic pass: package audit, guard with the canonical hash and behaviour fingerprint, and the operator's authorisation."
+ ],
+ "metrics": "coins per cluster for the whole gap and for each day-window x channel cell, per-commodity revenue and units sold, refused sell attempts, spending by class, units held at the season end, and the daily identity check result.",
+ "budget": "G0 is 16 seasons at a few seconds each, single or two workers because free memory is about 3.9 GB of 15.7 GB; G2 would be about 1,300 seasons across two bands and both parents, which is why it is gated behind G0b rather than run by default.",
+ "stop_conditions": "G0a failure stops the card with no mechanism claim. G0b with no cell at 2,000 closes the card as DECIDED_GAP_IS_DIFFUSE, and that is a decision, not a prompt for another card. A G1 arm that fires but does not change committed volume or price closes as inert, which is the outcome the graft family produced three times.",
+ "forbidden": "No Bradley-Terry ranking of the pool. No promotion evidence from a fixed action stream or a single band. No upload, no restore, no change to root main.py, no movement of the 500-coin resolution floor or the +2,000 funding line, and no reading of band 8740-8747 before G0b is decided.",
+ "prior_axes_this_does_not_reopen": "Cards 47, 49, 50 and 51 close transplantable modules, single-layer grafts and composition edits; the opponent-market-lane card closes adopting a rival's market orders; cards 53, 55 and 57 close sell timing in both directions, band selection and the capacity handles; the 62nd card closes the premium glut ceiling. This card attributes a gap none of them localised and builds only if a single cell carries the funding line.",
+ "deliverables": [
+  "src/agent/experiments/prereg/nb_gap_attribution_20260927.json",
+  "src/agent/experiments/results/nb_gap_attribution_20260927/attribute_gap.py",
+  "src/agent/experiments/results/nb_gap_attribution_20260927/gap_attribution.json",
+  "src/agent/experiments/results/nb_gap_attribution_20260927/decision.json"
+ ]
+}
