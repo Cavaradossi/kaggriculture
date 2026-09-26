@@ -27,5 +27,10 @@
     "validation": "read exactly once only if train passes, seeds 8..15, same strict gate",
     "holdout": "read exactly once only if validation passes, seeds 16..23; remain sealed otherwise"
   },
-  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required.",
+  "status": "READY_TO_UPLOAD",
+  "decision": {"status": "READY_TO_UPLOAD", "summary": "train: w=8 d=0 l=0 paired_score=1.0 ci_low=0.676 ci_high=1.0 mean_reward=76617.8125 min_reward=39473.0 crashes=0 verdict=STRICTLY_BETTER | validation: w=8 d=0 l=0 paired_score=1.0 ci_low=0.676 ci_high=1.0 mean_reward=85386.1875 min_reward=72578.0 crashes=0 verdict=STRICTLY_BETTER | holdout: w=8 d=0 l=0 paired_score=1.0 ci_low=0.676 ci_high=1.0 mean_reward=86548.6875 min_reward=46581.0 crashes=0 verdict=STRICTLY_BETTER | Train, validation, frozen-champion secondary, and preregistered holdout gates are all STRICTLY_BETTER with zero crashes. Release checks, package audit, latest-2 safety, and sub", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/terminal_sweep.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.360020+00:00",
+  "status_backfilled_from": "results/terminal_sweep.json field `status`"
 }

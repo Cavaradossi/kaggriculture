@@ -27,5 +27,10 @@
     "validation": "read exactly once only if train passes, seeds 80..87, same strict gate.",
     "holdout": "read exactly once only if validation passes, seeds 88..95; remain sealed otherwise."
   },
-  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required.",
+  "status": "REJECTED_TRAIN_INCONCLUSIVE",
+  "decision": {"status": "REJECTED_TRAIN_INCONCLUSIVE", "summary": "train: w=0 d=8 l=0 paired_score=0.5 ci_low=0.215 ci_high=0.785 mean_reward=82332.6875 min_reward=42497.0 crashes=0 verdict=INCONCLUSIVE | validation: status=sealed (Train gate was not STRICTLY_BETTER.) | holdout: status=sealed (Train gate was not STRICTLY_BETTER.) | Current-price shallow-crop commitment freezing produced no paired train advantage against production defaults. Production remains market_commitment_guard=false; no upload is authorized.", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/market_commitment_guard.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.312380+00:00",
+  "status_backfilled_from": "results/market_commitment_guard.json field `status`"
 }

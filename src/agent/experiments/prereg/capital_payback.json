@@ -27,5 +27,10 @@
     "validation": "read exactly once only if train passes, seeds 8..15, same strict gate",
     "holdout": "read exactly once only if validation passes, seeds 16..23; remain sealed otherwise"
   },
-  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required.",
+  "status": "REJECTED_VALIDATION_INCONCLUSIVE",
+  "decision": {"status": "REJECTED_VALIDATION_INCONCLUSIVE", "summary": "train: w=7 d=1 l=0 paired_score=0.9375 ci_low=0.598 ci_high=0.993 mean_reward=79876.3125 min_reward=39455.0 crashes=0 verdict=STRICTLY_BETTER | validation: w=3 d=5 l=0 paired_score=0.6875 ci_low=0.356 ci_high=0.898 mean_reward=86492.875 min_reward=72568.0 crashes=0 verdict=INCONCLUSIVE | holdout: status=sealed (Validation gate was not STRICTLY_BETTER.) | Late animal capex cutoff produced a strong train signal but did not meet the preregistered validation Wilson lower-bound gate. Production remains capital_payback=false; no upload is authorized.", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/capital_payback.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.277678+00:00",
+  "status_backfilled_from": "results/capital_payback.json field `status`"
 }

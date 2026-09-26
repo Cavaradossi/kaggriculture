@@ -19,5 +19,10 @@
     "tool_contract": "deterministic callable opponents usable by kaggle_environments.make('kaggriculture').run",
     "default_pytest_policy": "Only pure contract tests remain in default pytest; full matrix games are promotion-gate tooling.",
     "promotion": "No strategy promotion or upload can result from this artifact alone. Future candidates must preregister matrix size, train/validation/holdout seeds, and pass strict paired gates separately."
-  }
+  },
+  "status": "FOUNDATION_COMPLETE",
+  "decision": {"status": "FOUNDATION_COMPLETE", "summary": "mirror=true | status=FOUNDATION_COMPLETE | scope=offline scripted opponent matrix; not a promotion gate by itself", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/scripted_opponent_matrix.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.350733+00:00",
+  "status_backfilled_from": "results/scripted_opponent_matrix.json field `status`"
 }

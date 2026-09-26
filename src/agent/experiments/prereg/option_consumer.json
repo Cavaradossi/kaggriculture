@@ -63,5 +63,10 @@
       "default pytest, boundary, smoke720, package, BUILD_ID audit"
     ],
     "upload": "Allowed only if all strict gates pass and latest-2 contains a frozen champion restore."
-  }
+  },
+  "status": "REJECTED_TRAIN_GATE",
+  "decision": {"status": "REJECTED_TRAIN_GATE", "summary": "status=REJECTED_TRAIN_GATE | decision=reject without reading validation or holdout | train_result=src/agent/experiments/results/option_consumer_train.json | reject without reading validation or holdout", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/option_consumer.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.330393+00:00",
+  "status_backfilled_from": "results/option_consumer.json field `status`"
 }

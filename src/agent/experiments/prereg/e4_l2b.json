@@ -9,5 +9,10 @@
   "uplift_boundary_note": "Non-regression vs E2 baseline is the HARD exit gate. The positive spread seen in score_candidate is a deterministic ledger-proxy signal (fertilizer yield bonus + extra carrot tiles), NOT yet a validated live-win gain. A positive competitive uplift requires the multi-hand dedicated animal loop, which is pruned at the consumption gate this stage (animal row score_only) and deferred per BLUEPRINT 14.3.",
   "mirror_safety": "Inherited from E3 (T5 E2E-003/004/005). E4 does not change the online path, so no new mirror risk.",
   "entry_gate": "CAP_TOWN_BOUNDARY verified (version_specific, hash-matched) + absorption row rebuilt as ledger-derived (usage=QUOTA for grid entries).",
-  "decision_rule": "promote if winner.terminal_value >= baseline_clearable_value * (1 + uplift_boundary_pct) AND all grid candidates pass can_enter_param_grid; else reject/inconclusive (fall back to 14.3 pure crops)."
+  "decision_rule": "promote if winner.terminal_value >= baseline_clearable_value * (1 + uplift_boundary_pct) AND all grid candidates pass can_enter_param_grid; else reject/inconclusive (fall back to 14.3 pure crops).",
+  "status": "closed-unified-timeline-screening",
+  "decision": {"status": "closed-unified-timeline-screening", "summary": "baseline_terminal_value=14564 | candidate_count=972 | environment=kaggriculture 1.32.6 | feasible_count=33 | stage=E4 | status=closed-unified-timeline-screening | interpretation=The live 1 COW + 4 SHEEP archetype now shares the crop candidates' turn-ordered cash, market, shed, task, feed, fertilizer and product timeline. Terminal balance is a mean-field fe", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/e4_l2b.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.294621+00:00",
+  "status_backfilled_from": "results/e4_l2b.json field `status`"
 }

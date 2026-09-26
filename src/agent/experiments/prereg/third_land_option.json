@@ -27,5 +27,10 @@
     "validation": "read exactly once only if train passes, seeds 56..63, same strict gate.",
     "holdout": "read exactly once only if validation passes, seeds 64..71; remain sealed otherwise."
   },
-  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required.",
+  "status": "REJECTED_TRAIN_INCONCLUSIVE",
+  "decision": {"status": "REJECTED_TRAIN_INCONCLUSIVE", "summary": "train: w=0 d=3 l=5 paired_score=0.1875 ci_low=0.045 ci_high=0.533 mean_reward=83265.625 min_reward=57766.0 crashes=0 verdict=INCONCLUSIVE | validation: status=sealed (Train gate was not STRICTLY_BETTER.) | holdout: status=sealed (Train gate was not STRICTLY_BETTER.) | The existing third-land day-level option did not improve paired train win rate against production defaults. Production remains staged_cap2.max_paid_land=2; no upload is authorized.", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/third_land_option.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.362089+00:00",
+  "status_backfilled_from": "results/third_land_option.json field `status`"
 }

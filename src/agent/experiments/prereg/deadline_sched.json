@@ -27,5 +27,10 @@
     "validation": "read exactly once only if train passes, seeds 8..15, same strict gate",
     "holdout": "read exactly once only if validation passes, seeds 16..23; remain sealed otherwise"
   },
-  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required.",
+  "status": "REJECTED_TRAIN_GATE",
+  "decision": {"status": "REJECTED_TRAIN_GATE", "summary": "train: w=1 d=0 l=7 paired_score=0.125 mean_reward=79458.125 min_reward=41490.0 crashes=0 verdict=WORSE | The deadline-aware scheduler did not pass the preregistered train gate against current production. It avoided crashes but the clustered paired direction was strongly negative, so validation and holdou", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/deadline_sched.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.287125+00:00",
+  "status_backfilled_from": "results/deadline_sched.json field `status`"
 }

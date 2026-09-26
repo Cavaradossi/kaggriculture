@@ -89,5 +89,10 @@
     "a compiled candidate package folder with policy table artifact and its content hash",
     "src/agent/experiments/results/market_order_policy_layer_20260921/ (g0, train grid, screen, confirm, decision.json)",
     "order-abandonment census (count of turns where a zero-inventory commit killed remaining orders) reported per arm, retained as part of the decision evidence"
-  ]
+  ],
+  "status": "DECIDED_MARKET_ORDER_EMISSION_LAYER_REAL_BUT_TWO_ORDERS_BELOW_FUNDING_LINE",
+  "decision": {"status": "DECIDED_MARKET_ORDER_EMISSION_LAYER_REAL_BUT_TWO_ORDERS_BELOW_FUNDING_LINE", "summary": "verdict=DECIDED_MARKET_ORDER_EMISSION_LAYER_REAL_BUT_TWO_ORDERS_BELOW_FUNDING_LINE | kind=decision | card=CARD-MARKET-ORDER-POLICY-LAYER-20260921 | decided_at_utc=2026-09-20T17:58:30Z | verdict=DECIDED_MARKET_ORDER_EMISSION_LAYER_REAL_BUT_TWO_ORDERS_BELOW_FUNDING_LINE", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/market_order_policy_layer_20260921/decision.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.314456+00:00",
+  "status_backfilled_from": "results/market_order_policy_layer_20260921/decision.json field `verdict`"
 }

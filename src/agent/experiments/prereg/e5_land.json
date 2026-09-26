@@ -4,5 +4,10 @@
   "scope": "L2c search: BUY_LAND (NE/SW/SE) as a knob on the E4 winner core; land cost from LAND_PRICES=[1000,2000,4000]; +25 tiles/quadrant.",
   "exit_rule": "best land-carrying candidate's (clearable_terminal - best_no_land_terminal) > its cumulative land cost (ledger口径, 非买地单价).",
   "baseline_tag": "baseline/v0.1",
-  "note": "wired: planner consumes winner, buy_land capped by affordability, scheduler plants on unlocked tiles"
+  "note": "wired: planner consumes winner, buy_land capped by affordability, scheduler plants on unlocked tiles",
+  "status": "closed-reactive-paired-ab",
+  "decision": {"status": "closed-reactive-paired-ab", "summary": "environment=kaggriculture 1.32.6 | stage=E5 | design=paired cap 0/1 x seeds x player swap x reactive cap-1 champion", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/e5_land.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.296775+00:00",
+  "status_backfilled_from": "results/e5_land.json field `decision.status`"
 }

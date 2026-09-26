@@ -96,5 +96,10 @@
     "src/agent/experiments/results/shaped_horizon_ppo_20260921/ (s0/p1/p2/p3 jsons, update curve, checkpoint evals, decision.json, seed walk output)",
     "candidate package folder (kept out of Git) with parameter sha and behaviour fingerprint recorded",
     "RESEARCH closing section whatever the outcome, including the side-by-side curve against card 25 (the ablation reading)"
-  ]
+  ],
+  "status": "DECIDED_SHAPED_HORIZON_NO_GAIN",
+  "decision": {"status": "DECIDED_SHAPED_HORIZON_NO_GAIN", "summary": "verdict=DECIDED_SHAPED_HORIZON_NO_GAIN | card=CARD-SHAPED-DAY-POTENTIAL-PPO-20260921 | decided_at_utc=2026-09-20T23:55:00Z | fired_stop_condition=1. P1 after the full 150-update schedule is not strictly positive: the reward-horizon ablation is complete and the burned-net line closes at two horizons priced. Stop condition 2 a", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/shaped_horizon_ppo_20260921/decision.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.355360+00:00",
+  "status_backfilled_from": "results/shaped_horizon_ppo_20260921/decision.json field `verdict`"
 }

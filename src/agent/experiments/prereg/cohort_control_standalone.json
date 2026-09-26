@@ -28,5 +28,10 @@
     "validation": "read exactly once only if train passes, seeds 8..15, same strict gate",
     "holdout": "read exactly once only if validation passes, seeds 16..23; remain sealed otherwise"
   },
-  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required.",
+  "status": "REJECTED_TRAIN_GATE",
+  "decision": {"status": "REJECTED_TRAIN_GATE", "summary": "train: w=2 d=0 l=6 paired_score=0.25 mean_reward=75410.625 min_reward=39380.0 crashes=0 verdict=INCONCLUSIVE | Standalone cohort_control did not pass the preregistered train gate against current production. The result is not a crash or schema failure, but the paired seed-cluster direction is negative: only see", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/cohort_control_standalone.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.280289+00:00",
+  "status_backfilled_from": "results/cohort_control_standalone.json field `status`"
 }

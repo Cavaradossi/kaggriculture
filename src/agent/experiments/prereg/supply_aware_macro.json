@@ -31,5 +31,10 @@
     "validation_pass": "Same criteria on validation, read only if train passes.",
     "holdout_pass": "Same criteria on holdout, read once only if validation passes.",
     "upload": "Not authorized by this experiment unless full local release gates and latest-2 safety checks also pass."
-  }
+  },
+  "status": "REJECTED_TRAIN_GATE",
+  "decision": {"status": "REJECTED_TRAIN_GATE", "summary": "train: {\"candidate_vs_control\": {\"candidate_crashes\": 0, \"ci_high\": 0.7200076238864916, \"ci_low\": 0.2799923761135083, \"clusters\": 16, \"control_cras | validation: status=NOT_READ (train gate did not pass) | holdout: status=SEALED (train gate did not pass) | Candidate/control margin deltas were all zero on the preregistered train matrix, so the implemented trigger did not create a closed-loop behavior difference. No validation, holdout, package, or upload", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/supply_aware_macro.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.357588+00:00",
+  "status_backfilled_from": "results/supply_aware_macro.json field `status`"
 }

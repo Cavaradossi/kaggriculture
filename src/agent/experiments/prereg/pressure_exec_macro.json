@@ -37,5 +37,10 @@
     "validation_pass": "Same criteria on validation, read only if train passes.",
     "holdout_pass": "Same criteria on holdout, read once only if validation passes.",
     "upload": "Not authorized unless full local release gates, frozen champion comparison, latest-2 safety, package audit, and submission checklist also pass."
-  }
+  },
+  "status": "REJECTED_TRAIN_GATE",
+  "decision": {"status": "REJECTED_TRAIN_GATE", "summary": "train: {\"candidate_vs_control\": {\"candidate_crashes\": 0, \"ci_high\": 0.7007050855701801, \"ci_low\": 0.2992949144298199, \"clusters\": 20, \"control_cras | validation: status=NOT_READ (train gate did not pass) | holdout: status=SEALED (train gate did not pass) | Candidate/control margin deltas were all zero on the preregistered train matrix, including the new melon_pressure_probe fixture. The default-OFF implementation is mechanically test-covered, but it did", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/pressure_exec_macro.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.339090+00:00",
+  "status_backfilled_from": "results/pressure_exec_macro.json field `status`"
 }

@@ -33,5 +33,10 @@
     "validation": "read exactly once only if train passes, seeds 8..15, same strict gate",
     "holdout": "read exactly once only if validation passes, seeds 16..23; remain sealed otherwise"
   },
-  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required.",
+  "status": "REJECTED_TRAIN_GATE",
+  "decision": {"status": "REJECTED_TRAIN_GATE", "summary": "train: w=4 d=0 l=4 paired_score=0.5 mean_reward=81180.1875 min_reward=37763.0 crashes=0 verdict=INCONCLUSIVE | The macro-mix bundle improved directionality relative to the preceding sell-cadence lane but did not pass the preregistered train gate. Clustered win rate was exactly 4/8 with a Wilson lower bound bel", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/macro_mix.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.305764+00:00",
+  "status_backfilled_from": "results/macro_mix.json field `status`"
 }

@@ -27,5 +27,10 @@
     "validation": "read exactly once only if train passes, seeds 8..15, same strict gate",
     "holdout": "read exactly once only if validation passes, seeds 16..23; remain sealed otherwise"
   },
-  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required.",
+  "status": "REJECTED_TRAIN_INCONCLUSIVE",
+  "decision": {"status": "REJECTED_TRAIN_INCONCLUSIVE", "summary": "train: w=3 d=2 l=3 paired_score=0.5 ci_low=0.215 ci_high=0.785 mean_reward=76589.6875 min_reward=39455.0 crashes=0 verdict=INCONCLUSIVE | validation: status=not_read (Train gate was not STRICTLY_BETTER.) | holdout: status=sealed (Train gate was not STRICTLY_BETTER.) | Visible opponent near-term supply front-run did not clear the preregistered train gate against current production. The default-OFF layer remains available only as archived experimental code; no produc", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/opponent_supply_pressure.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.328429+00:00",
+  "status_backfilled_from": "results/opponent_supply_pressure.json field `status`"
 }

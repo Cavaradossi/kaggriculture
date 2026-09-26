@@ -1,0 +1,57 @@
+{
+ "kind": "prereg_status_writeback_audit",
+ "captured_at": "2026-09-26T03:30:00+00:00",
+ "source": "python (inline) over .research/tidy-20260926 mirror of the primary checkout",
+ "landed_count": 35,
+ "skipped": [
+  {
+   "card": "bb_multiworker_crop_grid.json",
+   "reason": "cited artifact absent on the mainline"
+  },
+  {
+   "card": "day_option_compiler.json",
+   "reason": "cited artifact absent on the mainline"
+  },
+  {
+   "card": "demand_conditioned_strawberry.json",
+   "reason": "cited artifact absent on the mainline"
+  },
+  {
+   "card": "e6_opp.json",
+   "reason": "cited artifact absent on the mainline"
+  },
+  {
+   "card": "opening_book.json",
+   "reason": "cited artifact does not say this status"
+  },
+  {
+   "card": "opening_book_prefix.json",
+   "reason": "cited artifact does not say this status"
+  },
+  {
+   "card": "option_consumer_v2.json",
+   "reason": "no back-fill marker"
+  },
+  {
+   "card": "reverify_option_consumer_v1_fixed.json",
+   "reason": "cited artifact absent on the mainline"
+  },
+  {
+   "card": "reverify_option_consumer_v1_q51.json",
+   "reason": "cited artifact absent on the mainline"
+  },
+  {
+   "card": "reverify_survivor.json",
+   "reason": "cited artifact absent on the mainline"
+  },
+  {
+   "card": "sch005_pickup_budget.json",
+   "reason": "cited artifact absent on the mainline"
+  },
+  {
+   "card": "seed_registry.json",
+   "reason": "not a preregistration"
+  }
+ ],
+ "rule": "a status may be written back into a preregistration only while the artifact it cites exists on the integrated tree and says the same thing; thirteen claims cited nothing and stayed in the working tree"
+}

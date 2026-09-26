@@ -27,5 +27,10 @@
     "validation": "read exactly once only if train passes, seeds 8..15, same strict gate",
     "holdout": "read exactly once only if validation passes, seeds 16..23; remain sealed otherwise"
   },
-  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required."
+  "upload_policy": "No upload authorized by this preregistration. A separate release gate, package audit, current submission-limit query, and latest-2 safety check are required.",
+  "status": "REJECTED_VALIDATION_GATE",
+  "decision": {"status": "REJECTED_VALIDATION_GATE", "summary": "train: w=7 d=0 l=1 paired_score=0.875 mean_reward=75988.0625 min_reward=39389.0 crashes=0 verdict=STRICTLY_BETTER | validation: w=4 d=0 l=4 paired_score=0.5 mean_reward=84011.75 min_reward=70833.0 crashes=0 verdict=INCONCLUSIVE | The value-aware SELL slot ordering passed train but failed the preregistered validation gate. Validation was 4/8 clusters with a Wilson lower bound below 0.5, and candidate mean/min were both slightly", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/market_priority.json",
+  "status_backfilled_at_utc": "2026-09-24T09:35:16.316839+00:00",
+  "status_backfilled_from": "results/market_priority.json field `status`"
 }

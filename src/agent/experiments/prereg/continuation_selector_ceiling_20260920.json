@@ -73,5 +73,10 @@
   "band consumption: these 48 clusters become label-consumed for training and are never a fresh evaluation band for a candidate",
   "the inherited 224/257 lines still owe Apache attribution; unrelated to this card but still gating any upload"
  ],
- "slots_and_governance": "No slot action: latest-two untouched, current_incumbent_artifact_id stays null, no restore, no upload. The upload line keeps the STOP_AND_REPORT recorded by card 16; card 19 on band 950000 (generation lane, drain-oriented) is a different card and this branch never runs its bands."
+ "slots_and_governance": "No slot action: latest-two untouched, current_incumbent_artifact_id stays null, no restore, no upload. The upload line keeps the STOP_AND_REPORT recorded by card 16; card 19 on band 950000 (generation lane, drain-oriented) is a different card and this branch never runs its bands.",
+ "status": "DECIDED_IN_LIBRARY_SELECTOR_BELOW_FUNDING_LINE",
+ "decision": {"status": "DECIDED_IN_LIBRARY_SELECTOR_BELOW_FUNDING_LINE", "summary": "verdict=DECIDED_IN_LIBRARY_SELECTOR_BELOW_FUNDING_LINE | kind=card_decision | card=CARD-CONTINUATION-SELECTOR-CEILING-20260920 | decided_at_utc=2026-09-20T15:05:00Z | stop_condition_applied=condition 2: F1 and F2 both fail after their registered runs | bands_consumed=960000-960015 and 960016-960047 are now LABEL-CONSUMED (registered in the prereg): usable as training labels for a future selector card, never as its fresh evaluation band", "recorded_without_a_run_by_this_card": true},
+ "decision_ref": "src/agent/experiments/results/continuation_selector_ceiling_20260920/decision.json",
+ "status_backfilled_at_utc": "2026-09-24T09:35:16.282726+00:00",
+ "status_backfilled_from": "results/continuation_selector_ceiling_20260920/decision.json field `verdict`"
 }
