@@ -691,6 +691,114 @@
    "behavior_fingerprint_v1_captured_at": "2026-09-22T21:29:39+00:00",
    "behavior_fingerprint_v1_source": "dist\\sub-v7m1-onto-pipe18-isolated.tar.gz",
    "merge_note": "one row per uploaded package; the 2026-09-26 integration merged the duplicate row written from the other branch after checking its package hash and source tag were identical, and restated the status from the live listing at 18:01Z"
+  },
+  {
+   "artifact_id": "ART-OSS-NB1-SHEPHERDS-LEDGER-20260924",
+   "submission_ids": [
+    "56506970"
+   ],
+   "canonical_sha256": "c5bfcda1f5adfccef8600257a9e67c30a0465915b93cc40be287f0a8f0ed9299",
+   "canonical_sha256_v1": "78a66dcc38148f36fa3f18ebc224fac6a44f2441aa6a873f016d508d4ea3bd65",
+   "canonical_sha256_v2": "25c81cf4c9470f537e8fea9ce9587ae3eb1c2cd35d205b319ea768ae07320f1a",
+   "canonical_sha256_v3": "c5bfcda1f5adfccef8600257a9e67c30a0465915b93cc40be287f0a8f0ed9299",
+   "source_sha256": "8ca23c1b8622adb03b2bfddd084c7f767e43a38f016c57385d43ef33187ad0f4",
+   "member_main_sha256": "80b97ae30c0fd5ec8ef333c5dfd97ee363a0abff13c1a7481c6ae15d941994a7",
+   "package_sha256": "4bde11cd9d905a3968a3d2efa3a8b52ca03fac905c82b889301abd51ccf3f7ff",
+   "source": "dist/sub-nb1-shepherds-ledger-isolated.tar.gz",
+   "behavior_fingerprint": "fingerprint_v1:070fe31bbf1c38ce:93c8f446551f1742",
+   "status": "COMPLETE_OBSERVED_NOT_PROMOTED",
+   "restore_eligible": false,
+   "evidence": "docs/SUBMISSIONS.md, 2026-09-24 archive identity section",
+   "note": "Uploaded 2026-09-24T00:20:27Z as an OSS observation challenger. The shipped member is the upstream notebook agent plus the local two-line loader declaration, so member bytes differ from the extracted upstream file by that patch alone. Squeezed out of latest-two by 56575557 on 2026-09-26T09:23Z. Row written 2026-09-26 after the intake dedup check was found blind to it; it was never registered at upload time.",
+   "lineage": {
+    "source": "haideptry/the-shepherds-ledger-herd-safe-sovereign",
+    "behavior_family": "shepherds-ledger",
+    "dedup_status": "One behaviour family. The same notebook slug was re-pulled on 2026-09-26 and changed: see the 2026-09-26 arrival record for the updated upstream bytes."
+   },
+   "identity_captured_at": "2026-09-26T12:48:45.189299+00:00",
+   "identity_source": "python .research/identity_verify/verify_shipped_oss_identity.py (archives under dist/ and stored notebooks under .research/open_source)",
+   "tag_note": "No sub/ tag exists for this upload; submission tags are operator-owned.",
+   "latest_public_observation": {
+    "captured_at": "2026-09-26T12:48:45.189299+00:00",
+    "source": "python tools/kaggle_cli.py competitions submissions -c kaggriculture --csv",
+    "kind": "submission_status_observation",
+    "submission_id": "56506970",
+    "file_name": "sub-nb1-shepherds-ledger-isolated.tar.gz",
+    "public_score": 1923.0,
+    "status": "SubmissionStatus.COMPLETE"
+   }
+  },
+  {
+   "artifact_id": "ART-OSS-NB2-2965-HYBRID-20260924",
+   "submission_ids": [
+    "56506987"
+   ],
+   "canonical_sha256": "3d2bb1aad263d344ecefbcb6206239887526b8656e059b79df1588d52ae3a8fd",
+   "canonical_sha256_v1": "da7ebe62e3aef23fb4291a2d1f0aa44b5e31aa21ff4469d0d32e4bd74e6ccaa9",
+   "canonical_sha256_v2": "e91eaaec8edccc61093ea58d5b9cb44278bccddc062dfe773146441377e347f7",
+   "canonical_sha256_v3": "3d2bb1aad263d344ecefbcb6206239887526b8656e059b79df1588d52ae3a8fd",
+   "source_sha256": "661d35ff851282875e9a1a1eb9d430b21198e338ba6d3e41a50acd20aaf6e137",
+   "member_main_sha256": "661d35ff851282875e9a1a1eb9d430b21198e338ba6d3e41a50acd20aaf6e137",
+   "package_sha256": "61e082f25ea467a863a626dd204872252aba8127768e542b7f0c2f45c64fe435",
+   "source": "dist/sub-nb2-2965-hybrid-isolated.tar.gz",
+   "behavior_fingerprint": "fingerprint_v1:77a95640ba8e8576:c0c6c50ef8aede2c",
+   "status": "UPLOADED_WAITING_PUBLIC",
+   "restore_eligible": false,
+   "evidence": "docs/SUBMISSIONS.md, 2026-09-24 archive identity section",
+   "note": "Uploaded 2026-09-24T00:21:16Z as an OSS observation challenger; member bytes equal the extracted upstream file, so no loader patch was needed. Occupies one of the latest-two slots. Row written 2026-09-26 after the intake dedup check was found blind to it.",
+   "lineage": {
+    "source": "haideptry/the-2965-master-hybrid-engine",
+    "behavior_family": "2965-hybrid",
+    "dedup_status": "One behaviour family; not equivalent to the Shepherds-Ledger lineage."
+   },
+   "identity_captured_at": "2026-09-26T12:48:45.189299+00:00",
+   "identity_source": "python .research/identity_verify/verify_shipped_oss_identity.py (archives under dist/ and stored notebooks under .research/open_source)",
+   "tag_note": "No sub/ tag exists for this upload; submission tags are operator-owned.",
+   "latest_public_observation": {
+    "captured_at": "2026-09-26T12:48:45.189299+00:00",
+    "source": "python tools/kaggle_cli.py competitions submissions -c kaggriculture --csv",
+    "kind": "submission_status_observation",
+    "submission_id": "56506987",
+    "file_name": "sub-nb2-2965-hybrid-isolated.tar.gz",
+    "public_score": 1900.8,
+    "status": "SubmissionStatus.COMPLETE"
+   }
+  },
+  {
+   "artifact_id": "ART-OSS-MELON-CHASSIS-POPULATION-LATE-TAKEOVER-20260926",
+   "submission_ids": [
+    "56575557"
+   ],
+   "canonical_sha256": "cf049678f9efc1b23310e6b53d1776138b2f4cc3bd59e0b3ce56b2e11f1c40a0",
+   "canonical_sha256_v1": "555740dd9771f0df1c2f2e0f813720ab13e181ac14e5389c9e1ce86ec858d987",
+   "canonical_sha256_v2": "79901e455c3cbf49ce8b5bcb71785631e2814a28fc0b989d557a4a5a8d94faa7",
+   "canonical_sha256_v3": "cf049678f9efc1b23310e6b53d1776138b2f4cc3bd59e0b3ce56b2e11f1c40a0",
+   "source_sha256": "d84bb60b0547b48debb2bde5fc80a0449e35b885fb1a06bb55c23e2fd4511d6c",
+   "member_main_sha256": "d84bb60b0547b48debb2bde5fc80a0449e35b885fb1a06bb55c23e2fd4511d6c",
+   "package_sha256": "d2a7eff6ebdfa8c66194da7922fd6ff0714a158b5f3d60f782b53ac8aad7c8e8",
+   "source": "dist/sub-melon-chassis-population-late-takeover-isolated.tar.gz",
+   "behavior_fingerprint": "fingerprint_v1:09a9e72fbc7cb743:b9fdbf95fe5a4aba",
+   "status": "UPLOADED_WAITING_PUBLIC",
+   "restore_eligible": false,
+   "evidence": "docs/SUBMISSIONS.md, 2026-09-24 archive identity section",
+   "note": "Uploaded 2026-09-26T09:23:24Z by the operator. Melon threshold-squeeze chassis handing over to the population-robust economy agent at step 480. Card 54 measured it ahead of the melon chassis on all four examiner cells yet still losing to both donors, so this is an observation challenger and not a promotion claim.",
+   "lineage": {
+    "source": "composed: goodpjw2008/kaggriculture-melon-threshold-squeeze-2749 + nihilisticneuralnet/kaggriculture-population-robust-economy",
+    "behavior_family": "melon-chassis-late-takeover",
+    "dedup_status": "Composition of two public objects; neither donor row is replaced by this one."
+   },
+   "identity_captured_at": "2026-09-26T12:48:45.189299+00:00",
+   "identity_source": "python .research/identity_verify/verify_shipped_oss_identity.py (archives under dist/ and stored notebooks under .research/open_source)",
+   "tag_note": "No sub/ tag exists for this upload; submission tags are operator-owned.",
+   "latest_public_observation": {
+    "captured_at": "2026-09-26T12:48:45.189299+00:00",
+    "source": "python tools/kaggle_cli.py competitions submissions -c kaggriculture --csv",
+    "kind": "submission_status_observation",
+    "submission_id": "56575557",
+    "file_name": "sub-melon-chassis-population-late-takeover-isolated.tar.gz",
+    "public_score": 1399.8,
+    "status": "SubmissionStatus.COMPLETE"
+   }
   }
  ],
  "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",

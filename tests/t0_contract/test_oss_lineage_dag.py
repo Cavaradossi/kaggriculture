@@ -110,3 +110,73 @@ def test_extracted_0911_hash_matches_dag_when_present():
     if not EXTRACT.is_file():
         return
     assert sha256_file(EXTRACT) == simple["main_sha256"]
+
+
+def _node(node_id, main=None, digest=None):
+    return {"id": node_id, "main_sha256": main,
+            "identity_probe": None if digest is None else {"digest": digest}}
+
+
+def _graph(*nodes):
+    return {"nodes": list(nodes), "edges": []}
+
+
+def test_capture_classification_names_the_object_it_duplicates():
+    """A capture must say whether the graph already held it, or the dedup stage has no output."""
+    from tools.build_oss_lineage_dag import classify_captures
+
+    existing = _node("yhay81/shop-router-0909", main="aaa", digest="d-aaa")
+    same_bytes = _node("source:2001", main="aaa", digest="d-other")
+    same_digest = _node("source:2002", main="bbb", digest="d-aaa")
+    brand_new = _node("source:2003", main="ccc", digest="d-ccc")
+    doc = classify_captures(_graph(existing, same_bytes, same_digest, brand_new),
+                            {"source:2001", "source:2002", "source:2003"})
+    by_id = {node["id"]: node for node in doc["nodes"]}
+
+    assert by_id["source:2001"]["lineage_status"] == "IDENTICAL_DECODED_MAIN"
+    assert by_id["source:2002"]["lineage_status"] == "SAME_G0_PASS_DIGEST"
+    assert by_id["source:2003"]["lineage_status"] == "DISTINCT_FROM_ALL_CAPTURED_NODES"
+    assert by_id["source:2001"]["matched_against"] == ["yhay81/shop-router-0909"]
+    assert by_id["source:2003"]["matched_against"] == []
+    assert doc["classification"]["matched"] == ["source:2001", "source:2002"]
+    assert doc["classification"]["unmatched"] == ["source:2003"]
+    # An unmatched verdict only means "not found among the nodes that carry an identity at all",
+    # so the count of such nodes has to be reported next to the verdict.
+    assert doc["classification"]["reference_nodes_available"] == {
+        "with_main_sha256": 4, "with_identity_digest": 4, "total_nodes_in_graph": 4}
+    # The pre-existing node is the reference, so classifying must not relabel it.
+    assert "lineage_status" not in by_id["yhay81/shop-router-0909"]
+    assert [(e["from"], e["to"]) for e in doc["edges"]] == [
+        ("source:2001", "yhay81/shop-router-0909"),
+        ("source:2002", "yhay81/shop-router-0909"),
+    ]
+
+
+def test_capture_classification_is_idempotent_and_never_links_a_capture_to_itself():
+    from tools.build_oss_lineage_dag import classify_captures
+
+    twin_one = _node("source:3001", main="aaa", digest="d-aaa")
+    twin_two = _node("source:3002", main="aaa", digest="d-aaa")
+    doc = classify_captures(_graph(twin_one, twin_two), {"source:3001", "source:3002"})
+    again = classify_captures(doc, {"source:3001", "source:3002"})
+
+    # Two captures that arrived together match each other, and never themselves.
+    assert [e["to"] for e in again["edges"]] == ["source:3002", "source:3001"]
+    assert all(e["from"] != e["to"] for e in again["edges"])
+    # Re-running on the same graph must not accumulate duplicate edges.
+    assert len(again["edges"]) == len(doc["edges"]) == 2
+    assert again["classification"] == doc["classification"]
+
+
+def test_capture_classification_ignores_a_capture_without_a_probe():
+    """A pull that produced no agent has neither hash; that is 'no evidence', not a duplicate."""
+    from tools.build_oss_lineage_dag import classify_captures
+
+    empty = _node("source:4001")
+    doc = classify_captures(_graph(_node("ref", main=None, digest=None), empty),
+                            {"source:4001"})
+    assert doc["nodes"][1]["lineage_status"] == "DISTINCT_FROM_ALL_CAPTURED_NODES"
+    assert doc["edges"] == []
+    # Zero coverage: with nothing hashed in the graph, "distinct from all" proves nothing.
+    assert doc["classification"]["reference_nodes_available"] == {
+        "with_main_sha256": 0, "with_identity_digest": 0, "total_nodes_in_graph": 2}

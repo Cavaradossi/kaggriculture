@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "kind": "oss_lineage_dag",
-  "captured_at": "2026-09-22T15:13:04.801863+00:00",
+  "captured_at": "2026-09-26T11:22:30.753123+00:00",
   "source": "oss-lineage-dag.json prior content | python tools/build_oss_lineage_dag.py --insight replay_catalog/references/insight-oss-2026-09-21.json",
   "engine_pin": "kaggle-environments==1.32.7",
   "note": "Provenance graph, not a ranking and not a promotion gate. Payload nodes are third-party reproductions: they are reference material and examiners, never self-research results or upload candidates. behaviorally_same_as and outcome_same_as edges come from executed play in the pinned engine, so they survive repackaging that changes file hashes.",
@@ -2808,6 +2808,232 @@
         "not a self-developed artifact",
         "static capture is not a strength or promotion result"
       ]
+    },
+    {
+      "id": "source:abhinav0370/cha22-agent",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-26T10:54:06.973054+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull abhinav0370/cha22-agent -p D:\\project\\Kaggriculture.oss-arrivals-refresh\\.research\\pull_newest\\abhinav0370__cha22-agent\\capture-318yj74b -m",
+      "source_url": "https://www.kaggle.com/code/abhinav0370/cha22-agent",
+      "status": "pulled",
+      "main_sha256": "127ed3e62988c0474d386db6527ae8ca9de9bb1fe7004128557ddef67126c652",
+      "notebook_sha256": "6789a04f542d3fc62ef49d3e55a1c02984f9dbc191cfa58d7aba3bdcf92da7e3",
+      "extract_path": ".research/extracted_newest/abhinav0370__cha22-agent/capture-a2j8vjx1/main.py",
+      "identity_probe": {
+        "status": "DONE",
+        "seed": 0,
+        "digest": "8197a72b1bc51cd76c333859152683532bb0eba1a824fedcc6fba85143202147",
+        "steps": 720,
+        "reward": 204399.0
+      },
+      "refresh_manifest": ".research/arrivals_20260926b/ingest_newest.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ],
+      "lineage_status": "DISTINCT_FROM_ALL_CAPTURED_NODES",
+      "matched_against": []
+    },
+    {
+      "id": "source:hanifnoerrofiq/pioneers-of-kaggle-town-candidate-2",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-26T10:54:16.232931+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull hanifnoerrofiq/pioneers-of-kaggle-town-candidate-2 -p D:\\project\\Kaggriculture.oss-arrivals-refresh\\.research\\pull_newest\\hanifnoerrofiq__pioneers-of-kaggle-town-candidate-2\\capture-5g_v86xk -m",
+      "source_url": "https://www.kaggle.com/code/hanifnoerrofiq/pioneers-of-kaggle-town-candidate-2",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "ed4c618be4a83b7a1be6abb0b927eda1b855377eb89fa3509b08ebcb19b8b8b9",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": ".research/arrivals_20260926b/ingest_newest.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ],
+      "lineage_status": "DISTINCT_FROM_ALL_CAPTURED_NODES",
+      "matched_against": []
+    },
+    {
+      "id": "source:yangkuangou/kaggriculture-agent-lab-copy-replay-compare",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-26T10:54:19.640493+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull yangkuangou/kaggriculture-agent-lab-copy-replay-compare -p D:\\project\\Kaggriculture.oss-arrivals-refresh\\.research\\pull_newest\\yangkuangou__kaggriculture-agent-lab-copy-replay-compare\\capture-kuly4c6_ -m",
+      "source_url": "https://www.kaggle.com/code/yangkuangou/kaggriculture-agent-lab-copy-replay-compare",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "a062283f450e64c77741984f38553d3e14102e45d1397aba4b89b42ecc706709",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": ".research/arrivals_20260926b/ingest_newest.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ],
+      "lineage_status": "DISTINCT_FROM_ALL_CAPTURED_NODES",
+      "matched_against": []
+    },
+    {
+      "id": "source:yasutakababa/kaggriculture-late-purchase-v16-submit",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-26T10:54:23.590404+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull yasutakababa/kaggriculture-late-purchase-v16-submit -p D:\\project\\Kaggriculture.oss-arrivals-refresh\\.research\\pull_newest\\yasutakababa__kaggriculture-late-purchase-v16-submit\\capture-trcywydf -m",
+      "source_url": "https://www.kaggle.com/code/yasutakababa/kaggriculture-late-purchase-v16-submit",
+      "status": "no_single_notebook",
+      "main_sha256": null,
+      "notebook_sha256": null,
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": ".research/arrivals_20260926b/ingest_newest.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ],
+      "lineage_status": "DISTINCT_FROM_ALL_CAPTURED_NODES",
+      "matched_against": []
+    },
+    {
+      "id": "source:statma/kaggriculture-herd-safe-sale-window-race-ca25",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-26T10:54:28.523577+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull statma/kaggriculture-herd-safe-sale-window-race-ca25 -p D:\\project\\Kaggriculture.oss-arrivals-refresh\\.research\\pull_newest\\statma__kaggriculture-herd-safe-sale-window-race-ca25\\capture-4uxmpyvi -m",
+      "source_url": "https://www.kaggle.com/code/statma/kaggriculture-herd-safe-sale-window-race-ca25",
+      "status": "pulled",
+      "main_sha256": "c4b72e64acede4053c4b41d797afb562ce2aeadf5d9d0cf58e18aed9baa33c9e",
+      "notebook_sha256": "d02c89ad771d815a576116c2567ae197daf4c99e8f81473d5816d3441c981554",
+      "extract_path": ".research/extracted_newest/statma__kaggriculture-herd-safe-sale-window-race-ca25/capture-taps4bqy/main.py",
+      "identity_probe": {
+        "status": "DONE",
+        "seed": 0,
+        "digest": "66ba4b3c24e413a9f1c2eb12d142e980c6d62ef939021b331ff9894a49e893ce",
+        "steps": 720,
+        "reward": 204489.0
+      },
+      "refresh_manifest": ".research/arrivals_20260926b/ingest_newest.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ],
+      "lineage_status": "SAME_G0_PASS_DIGEST",
+      "matched_against": [
+        "source:dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800"
+      ]
+    },
+    {
+      "id": "source:hanifnoerrofiq/pioneers-of-kaggle-town",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-26T10:54:38.897864+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull hanifnoerrofiq/pioneers-of-kaggle-town -p D:\\project\\Kaggriculture.oss-arrivals-refresh\\.research\\pull_newest\\hanifnoerrofiq__pioneers-of-kaggle-town\\capture-_lr00sqb -m",
+      "source_url": "https://www.kaggle.com/code/hanifnoerrofiq/pioneers-of-kaggle-town",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "39f7a486cc2bda7cfee950273aab987eab98b38ba3b9efe12ba36a36df0355b8",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": ".research/arrivals_20260926b/ingest_newest.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ],
+      "lineage_status": "DISTINCT_FROM_ALL_CAPTURED_NODES",
+      "matched_against": []
+    },
+    {
+      "id": "source:haideptry/the-shepherds-ledger-herd-safe-sovereign",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-26T10:54:42.636748+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull haideptry/the-shepherds-ledger-herd-safe-sovereign -p D:\\project\\Kaggriculture.oss-arrivals-refresh\\.research\\pull_newest\\haideptry__the-shepherds-ledger-herd-safe-sovereign\\capture-n0zgxtq9 -m",
+      "source_url": "https://www.kaggle.com/code/haideptry/the-shepherds-ledger-herd-safe-sovereign",
+      "status": "pulled",
+      "main_sha256": "9352d53d4a37b80818bee26268b62ee83e67a952fa7b409dd8b6917277cca9ca",
+      "notebook_sha256": "f5179fc47b6b9024a805119b643abf386cdb14dc6c2344e9e81cdfb715b6185e",
+      "extract_path": ".research/extracted_newest/haideptry__the-shepherds-ledger-herd-safe-sovereign/capture-o4ved3cl/main.py",
+      "identity_probe": {
+        "status": "DONE",
+        "seed": 0,
+        "digest": "7c7c17297911ab8ded91d1cd90d0db253fee939a835a16bf83dc82c90c6dd58c",
+        "steps": 720,
+        "reward": 204143.0
+      },
+      "refresh_manifest": ".research/arrivals_20260926b/ingest_newest.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ],
+      "lineage_status": "DISTINCT_FROM_ALL_CAPTURED_NODES",
+      "matched_against": []
+    },
+    {
+      "id": "source:wzhengbiao/kaggriculture-hybu-submit",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-26T10:54:51.547152+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull wzhengbiao/kaggriculture-hybu-submit -p D:\\project\\Kaggriculture.oss-arrivals-refresh\\.research\\pull_newest\\wzhengbiao__kaggriculture-hybu-submit\\capture-37tpbtam -m",
+      "source_url": "https://www.kaggle.com/code/wzhengbiao/kaggriculture-hybu-submit",
+      "status": "no_single_notebook",
+      "main_sha256": null,
+      "notebook_sha256": null,
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": ".research/arrivals_20260926b/ingest_newest.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ],
+      "lineage_status": "DISTINCT_FROM_ALL_CAPTURED_NODES",
+      "matched_against": []
+    },
+    {
+      "id": "source:statma/kaggriculture-thomas-2944-candidate",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-26T10:54:56.081201+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull statma/kaggriculture-thomas-2944-candidate -p D:\\project\\Kaggriculture.oss-arrivals-refresh\\.research\\pull_newest\\statma__kaggriculture-thomas-2944-candidate\\capture-7bwxuwqr -m",
+      "source_url": "https://www.kaggle.com/code/statma/kaggriculture-thomas-2944-candidate",
+      "status": "no_agent_extracted",
+      "main_sha256": null,
+      "notebook_sha256": "f85e5658ba321bb95ca123b91514d4ac43e79b0d259169ee9c6dd51b034da0d9",
+      "extract_path": null,
+      "identity_probe": null,
+      "refresh_manifest": ".research/arrivals_20260926b/ingest_newest.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ],
+      "lineage_status": "DISTINCT_FROM_ALL_CAPTURED_NODES",
+      "matched_against": []
+    },
+    {
+      "id": "source:statma/kaggriculture-tetsutani-demand-preserving",
+      "kind": "oss_notebook_static_capture",
+      "captured_at": "2026-09-26T10:54:58.311143+00:00",
+      "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\kaggle.exe kernels pull statma/kaggriculture-tetsutani-demand-preserving -p D:\\project\\Kaggriculture.oss-arrivals-refresh\\.research\\pull_newest\\statma__kaggriculture-tetsutani-demand-preserving\\capture-1z2hpd8i -m",
+      "source_url": "https://www.kaggle.com/code/statma/kaggriculture-tetsutani-demand-preserving",
+      "status": "pulled",
+      "main_sha256": "939c445771d83901f27478561d0cc3137133e2233b3ef266f26277aa0b2c7714",
+      "notebook_sha256": "ec5ff3c79273443f6b8d277c126f4f18d989fbde29105ab9fd962c37b8f690c5",
+      "extract_path": ".research/extracted_newest/statma__kaggriculture-tetsutani-demand-preserving/capture-n5xdwwmo/main.py",
+      "identity_probe": {
+        "status": "DONE",
+        "seed": 0,
+        "digest": "295286bce826109bb9db0ff68e5b69d1bc2af654fc42802529df7448e903112c",
+        "steps": 720,
+        "reward": 195494.0
+      },
+      "refresh_manifest": ".research/arrivals_20260926b/ingest_newest.json",
+      "closed_loop_games": false,
+      "not": [
+        "not a self-developed artifact",
+        "static capture is not a strength or promotion result"
+      ],
+      "lineage_status": "DISTINCT_FROM_ALL_CAPTURED_NODES",
+      "matched_against": []
     }
   ],
   "edges": [
@@ -5049,18 +5275,53 @@
         "manifest": "replay_catalog/references/oss-refresh-2026-09-22.json",
         "closed_loop": false
       }
+    },
+    {
+      "type": "behaviorally_same_as",
+      "from": "source:statma/kaggriculture-herd-safe-sale-window-race-ca25",
+      "to": "source:dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800",
+      "evidence": {
+        "relation": "SAME_G0_PASS_DIGEST",
+        "sha256": "66ba4b3c24e413a9f1c2eb12d142e980c6d62ef939021b331ff9894a49e893ce",
+        "closed_loop": false
+      }
     }
   ],
   "last_rebuild": {
-    "at": "2026-09-22T15:13:04.803337+00:00",
+    "at": "2026-09-26T11:22:30.754345+00:00",
     "from": "replay_catalog/references/insight-oss-2026-09-21.json",
     "refresh": "replay_catalog/references/oss-refresh-2026-09-22.json",
-    "capture": "replay_catalog/references/oss-captures-2026-09-22-new.json",
+    "capture": ".research/arrivals_20260926b/ingest_newest.json",
     "added": "static captures of 2026-09-21, refresh-manifest source/upload nodes, the _R108_DATA shared-payload group and the in-slot upload packages",
     "still": "a provenance graph, not a ranking or a promotion gate"
   },
   "refresh_manifests": [
+    ".research/arrivals_20260926b/ingest_newest.json",
     "replay_catalog/references/oss-captures-2026-09-22-new.json",
     "replay_catalog/references/oss-refresh-2026-09-22.json"
-  ]
+  ],
+  "classification": {
+    "captures_considered": 10,
+    "captures_updated": 10,
+    "reference_nodes_available": {
+      "with_main_sha256": 25,
+      "with_identity_digest": 10,
+      "total_nodes_in_graph": 188
+    },
+    "matched": [
+      "source:statma/kaggriculture-herd-safe-sale-window-race-ca25"
+    ],
+    "unmatched": [
+      "source:abhinav0370/cha22-agent",
+      "source:haideptry/the-shepherds-ledger-herd-safe-sovereign",
+      "source:hanifnoerrofiq/pioneers-of-kaggle-town",
+      "source:hanifnoerrofiq/pioneers-of-kaggle-town-candidate-2",
+      "source:statma/kaggriculture-tetsutani-demand-preserving",
+      "source:statma/kaggriculture-thomas-2944-candidate",
+      "source:wzhengbiao/kaggriculture-hybu-submit",
+      "source:yangkuangou/kaggriculture-agent-lab-copy-replay-compare",
+      "source:yasutakababa/kaggriculture-late-purchase-v16-submit"
+    ],
+    "meaning": "byte or behaviour-digest identity against this graph; not a ranking, and not a claim that an unmatched payload is unique forever"
+  }
 }

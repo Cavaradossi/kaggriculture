@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import collections
 import hashlib
 import json
 import tarfile
@@ -270,6 +271,80 @@ def capture_nodes(capture_doc: dict, manifest_path: str) -> list[dict]:
     return nodes
 
 
+SAME_MAIN_BYTES = "IDENTICAL_DECODED_MAIN"
+SAME_PROBE_DIGEST = "SAME_G0_PASS_DIGEST"
+NOT_MATCHED = "DISTINCT_FROM_ALL_CAPTURED_NODES"
+
+
+def classify_captures(document: dict, capture_ids: set) -> dict:
+    """Give every newly added capture node its relationship, which is what the contract asks for.
+
+    Two readings count as a match, and both are byte-level rather than narrative: the decoded
+    `main.py` hash, and the seed-0-versus-PASS behaviour digest. Anything else is recorded as
+    NOT_MATCHED, which means only "no node in this graph shares its bytes or its digest" -- not
+    that the payload is unique forever, and not that it is stronger.
+
+    Without this step a capture enters the graph as an isolated node, so "did today's arrivals
+    bring a new object or a copy of something we already hold?" cannot be answered from the DAG at
+    all, which is the question the dedup stage exists to answer. Every other node counts as a
+    reference, including a node that arrived in the same batch; a node never matches itself.
+    """
+    nodes = document["nodes"]
+    by_main = collections.defaultdict(list)
+    by_digest = collections.defaultdict(list)
+    for node in nodes:
+        if node.get("main_sha256"):
+            by_main[node["main_sha256"]].append(node["id"])
+        digest = (node.get("identity_probe") or {}).get("digest")
+        if digest:
+            by_digest[digest].append(node["id"])
+
+    edges, changed = [], 0
+    already_linked = {(e["type"], e["from"], e["to"]) for e in document["edges"]}
+    for node in nodes:
+        if node["id"] not in capture_ids:
+            continue
+        main = node.get("main_sha256")
+        digest = (node.get("identity_probe") or {}).get("digest")
+        matches = [(SAME_MAIN_BYTES, other) for other in by_main.get(main or "", [])
+                   if other != node["id"]]
+        matches += [(SAME_PROBE_DIGEST, other) for other in by_digest.get(digest or "", [])
+                    if other != node["id"]]
+        for relation, other in matches:
+            if ("behaviorally_same_as", node["id"], other) in already_linked:
+                continue
+            already_linked.add(("behaviorally_same_as", node["id"], other))
+            edges.append({
+                "type": "behaviorally_same_as", "from": node["id"], "to": other,
+                "evidence": {"relation": relation,
+                             "sha256": main if relation == SAME_MAIN_BYTES else digest,
+                             "closed_loop": False},
+            })
+        node["lineage_status"] = matches[0][0] if matches else NOT_MATCHED
+        node["matched_against"] = sorted({other for _, other in matches})
+        changed += 1
+    document["edges"] = list(document["edges"]) + edges
+    document["classification"] = {
+        "captures_considered": len(capture_ids),
+        "captures_updated": changed,
+        "reference_nodes_available": {
+            "with_main_sha256": sum(1 for n in nodes if n.get("main_sha256")),
+            "with_identity_digest": sum(1 for n in nodes
+                                        if (n.get("identity_probe") or {}).get("digest")),
+            "total_nodes_in_graph": len(nodes),
+        },
+        "matched": sorted({node["id"] for node in nodes
+                           if node["id"] in capture_ids
+                           and node.get("lineage_status") in (SAME_MAIN_BYTES, SAME_PROBE_DIGEST)}),
+        "unmatched": sorted({node["id"] for node in nodes
+                             if node["id"] in capture_ids
+                             and node.get("lineage_status") == NOT_MATCHED}),
+        "meaning": "byte or behaviour-digest identity against this graph; not a ranking, and not a "
+                   "claim that an unmatched payload is unique forever",
+    }
+    return document
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--insight", type=Path, default=INSIGHT)
@@ -294,20 +369,19 @@ def main() -> int:
             json.loads(refresh_path.read_text(encoding="utf-8")),
             refresh_path.relative_to(ROOT).as_posix(),
         )
+    capture_ids = set()
     if capture_path and capture_path.is_file():
         capture_manifest = capture_path.relative_to(ROOT).as_posix()
+        capture_nodes_new = capture_nodes(
+            json.loads(capture_path.read_text(encoding="utf-8")), capture_manifest)
+        capture_ids = {node["id"] for node in capture_nodes_new}
         merged = {node["id"]: node for node in rebuilt["nodes"]}
-        merged.update({
-            node["id"]: node
-            for node in capture_nodes(
-                json.loads(capture_path.read_text(encoding="utf-8")),
-                capture_manifest,
-            )
-        })
+        merged.update({node["id"]: node for node in capture_nodes_new})
         rebuilt["nodes"] = list(merged.values())
         rebuilt["refresh_manifests"] = sorted(set(
             rebuilt.get("refresh_manifests", []) + [capture_manifest]
         ))
+        rebuilt = classify_captures(rebuilt, capture_ids)
     rebuilt["source"] = " | ".join([
         dag_path.name + " prior content",
         f"python tools/build_oss_lineage_dag.py --insight {insight_path.relative_to(ROOT).as_posix()}",
@@ -325,6 +399,11 @@ def main() -> int:
     }
     before = len(json.loads(dag_path.read_text(encoding="utf-8"))["nodes"])
     print(f"nodes {before} -> {len(rebuilt['nodes'])}, edges -> {len(rebuilt['edges'])}")
+    if "classification" in rebuilt:
+        found = rebuilt["classification"]
+        print("captures classified:", found["captures_updated"],
+              "matched:", found["matched"] or "none",
+              "unmatched:", len(found["unmatched"]))
     if not args.check:
         dag_path.write_text(
             json.dumps(rebuilt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

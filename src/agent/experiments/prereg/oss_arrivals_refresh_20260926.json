@@ -1,0 +1,171 @@
+{
+ "card_id": "CARD-OSS-ARRIVALS-REFRESH-20260926",
+ "card_ordinal": "unassigned: 56/57/58/59 are claimed by decided or parallel-session cards on unmerged branches; the ordinal is set in docs/RESEARCH.md at merge time, and this card is referenced by id until then",
+ "class": "DIAGNOSTIC",
+ "submission_capable": false,
+ "distance_to_upload": "two steps: only a new arrival that beats every anchor may be proposed as a production candidate, and that requires its own PRODUCTION_CANDIDATE card",
+ "lane": "oss",
+ "branch": "exp/win/oss-arrivals-refresh",
+ "topic_token": "oss-arrivals-refresh",
+ "problem_map_contract": "docs/PROBLEM_MAP.md lane `oss`: pool membership by byte identity and loadability, per-edge paired strength, no total order over a cyclic pool",
+ "question": "Do the 2026-09-26 public arrivals change (a) who the opponent Rairo Mukamuri plays as, or (b) the measured top of the local pool?",
+ "hypotheses": [
+  "H1 the opponent's seat is a byte copy of some local payload, including the new arrivals: falsified only by a 0-mismatch read over the whole candidate set, and a nonzero residual is noise because one differing decision changes the history each side then sees.",
+  "H2 at least one new arrival beats every anchor (pipe18, v45, v53) on a paired edge: the pool has not gained a leader unless this holds.",
+  "H3 the new arrivals are descendants of chassis already in the lineage DAG: recorded as a relationship, not as a new mechanism."
+ ],
+ "intake_window": {
+  "discovery_command": "python tools/kaggle_cli.py kernels list --competition kaggriculture --sort-by dateCreated --page-size 60",
+  "discovered_at_utc": "2026-09-26T10:48:49Z",
+  "listed": 60,
+  "capture_command": "python tools/open_source_lineage_ingest.py --source <ref> --pull-root .research/pull_newest --extract-root .research/extracted_newest --out .research/arrivals_20260926b/ingest_newest.json --probe",
+  "pulls": 10,
+  "loadable_agent_extracted": 4,
+  "no_agent_extracted": 6,
+  "dedup_within_batch": "no repeated main_sha256 and no repeated seed-0 PASS digest (dedup maps were empty)"
+ },
+ "arrivals_under_test": [
+  {
+   "ref": "abhinav0370/cha22-agent",
+   "main_sha256_12": "127ed3e62988",
+   "seed0_pass_cash": 204399.0
+  },
+  {
+   "ref": "statma/kaggriculture-herd-safe-sale-window-race-ca25",
+   "main_sha256_12": "c4b72e64aced",
+   "seed0_pass_cash": 204489.0
+  },
+  {
+   "ref": "haideptry/the-shepherds-ledger-herd-safe-sovereign",
+   "main_sha256_12": "9352d53d4a37",
+   "seed0_pass_cash": 204143.0
+  },
+  {
+   "ref": "statma/kaggriculture-tetsutani-demand-preserving",
+   "main_sha256_12": "939c445771d8",
+   "seed0_pass_cash": 195494.0
+  }
+ ],
+ "why_the_probe_cash_is_not_a_result": "seed-0 cash against `pass` is an identity signal in this repository, not a win rate; it is used here only to say whether two payloads are the same player.",
+ "panel": {
+  "harness": "tools/oss_ladder.py allpairs, pinned kaggle_environments 1.32.7",
+  "members": [
+   "pipe18",
+   "v45",
+   "v53",
+   "arrivals20260926_cha22_agent",
+   "arrivals20260926_herd_safe_sale_window_race_ca25",
+   "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "arrivals20260926_tetsutani_demand_preserving"
+  ],
+  "pair_design": "every unordered pair once, both seats played, mirror seats counted as one cluster and not as two samples",
+  "seed_band": "260906110-260906117",
+  "seed_band_evidence": "python tools/check_seed_band_free.py --band 260906110-260906117 --strict -> FREE, read 264 registry copies and 63091 structured reservations",
+  "clusters_per_edge": 8,
+  "games": "21 pairs x 8 seeds x 2 seats = 336",
+  "measured_cost": "6.3 s/game at 10 workers -> about 4 minutes wall clock"
+ },
+ "metrics_and_gates": [
+  "per edge: median cash difference, cluster sd, standard error, sign counts",
+  "an edge counts as decided only when |median| > 500 coins AND |median| > 2 x SE; 500 is this repository's measured resolution floor",
+  "H2 is confirmed for an arrival only if it wins every one of its three anchor edges; one win is a partial and is reported as such",
+  "no Bradley-Terry or star-panel ordering is produced from this panel, because the pool is measured cyclic"
+ ],
+ "stage_0_power_note": "the 8-cluster sd is read from this run, not assumed. With sd near 754 in ladder pairings an 8-cluster edge resolves about 530 coins, so an edge between 500 and about 1,100 is reported as undecided rather than as a win.",
+ "stop_conditions": [
+  "if no arrival wins every anchor edge, this card closes as DECIDED_NO_NEW_POOL_LEADER and no follow-up card is opened from it",
+  "if an arrival wins every anchor edge, the next action is a separate PRODUCTION_CANDIDATE card, not an upload from this one"
+ ],
+ "deliverables": [
+  "src/agent/experiments/results/oss_arrivals_refresh_20260926/captures.json (capture index with byte identity)",
+  "src/agent/experiments/results/oss_arrivals_refresh_20260926/edge_statistics.json (paired edges with median, sd, SE and the gate verdict)",
+  "src/agent/experiments/results/oss_arrivals_refresh_20260926/seat1_payload_scan.json (opponent seat over the enlarged candidate set)",
+  "replay_catalog/references/oss-arrivals-2026-09-26b.json (external observations with captured_at, source, kind)",
+  "replay_catalog/references/oss-lineage-dag.json (lineage nodes and edges for the arrivals, now with relationships)",
+  "tools/oss_panel_edge_statistics.py (the per-edge gate the ladder report does not compute)",
+  "docs/RESEARCH.md 4.9: novelty verdict table for the 2026-09-26 pulls plus the retraction of the pool-leader wording"
+ ],
+ "stage_b_registered_before_running": {
+  "registered_at": "2026-09-26T11:52:00+00:00",
+  "asked_by": "operator on 2026-09-26: does the strongest arrival beat every local object, and is there a cycle",
+  "question": "Is 9352d53d4a37 the strongest object in the local pool, or does the pool stay cyclic with it inside?",
+  "members": [
+   "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "80b97ae30c0f",
+   "3a6f9948ab10",
+   "20fe549dd457",
+   "d6565929be52",
+   "661d35ff8512",
+   "98df1455ad92",
+   "pipe18_20260922"
+  ],
+  "why_these": "one candidate for pool leader, the same kernel name captured earlier with different bytes, and the objects that either decided an edge in an earlier panel or are packages this team has shipped",
+  "pair_design": "every unordered pair, both mirrored seats: 28 edges, 448 games, 8 clusters per edge",
+  "seed_band": "260906120-260906127",
+  "seed_band_evidence": "python tools/check_seed_band_free.py --band 260906120-260906127 --strict -> FREE, rows already in the ladder cache: 0",
+  "gate": "unchanged from stage A: |median| > 500 coins AND > 2 x standard error per edge; the funding line stays +2,000 coins per cluster",
+  "cycle_test": "a cycle is reported when three objects each win one edge of a triangle; no total order is computed, and undifferentiated edges are listed as undifferentiated rather than folded into a rank",
+  "identity_note": "identity is carried by content hash: the title the-shepherds-ledger-herd-safe-sovereign appears twice in the library (9352d53d4a37 captured today, 80b97ae30c0f captured earlier), so a title can never settle who is strongest",
+  "not_authorised_here": "upload, restore, naming current_incumbent_artifact_id, and slot changes stay with the operator"
+ },
+ "status": "DECIDED_NO_NEW_STRONGER_PUBLIC_OBJECT",
+ "decision": {
+  "decided_at": "2026-09-26T11:31:00+00:00",
+  "panel": "band 260906110-260906117, 7 objects, 21 edges, 336 games, 0 errors, 0 illegal rows",
+  "strongest_arrival": {
+   "kernel": "haideptry/the-shepherds-ledger-herd-safe-sovereign",
+   "decoded_main_sha256_prefix": "9352d53d4a37",
+   "edges": 6,
+   "wins": 4,
+   "losses": 0,
+   "undifferentiated": 2,
+   "vs_pipe18_median_coins_per_cluster": 1188.0,
+   "vs_v53_median_coins_per_cluster": 872.8,
+   "vs_v45_median_coins_per_cluster": 2613.5
+  },
+  "no_object_won_every_edge_it_played": true,
+  "opponent_seat_verdict": "NO_LOCAL_PAYLOAD_REPRODUCES_THIS_SEAT over 109 candidates; closest 66/719 (haideptry/the-2965-master-hybrid-engine) and 70/719 (this arrival)",
+  "consequence": "the pool defined by G-A now contains a stronger public object than v53, so every later candidate must also be played against 9352d53d4a37",
+  "stage_b": {
+   "measured_at": "2026-09-26T12:05:00+00:00",
+   "evidence": "src/agent/experiments/results/oss_arrivals_refresh_20260926/stage_b_edge_statistics.json and replay_catalog/references/oss-pool-cycle-2026-09-26.json",
+   "answer_to_the_question": "no local object wins every edge, and the pool is cyclic with a fully decided triangle: 20fe549dd457 beats a46d3f67db60 (melon) by +2544, melon beats pipe18 by +14582, pipe18 beats 20fe549dd457 by +659 coins per cluster",
+   "sovereign_record": "9352d53d4a37: 1 decided win (+2859 over melon), 0 decided losses, 6 undifferentiated of 7 edges",
+   "stage_a_edge_that_did_not_replicate": "sovereign versus pipe18: +1188 (se 394) on band 260906110-260906117, +359 (se 290) on band 260906120-260906127",
+   "update_versus_what_we_already_shipped": "the shipped nb1 main.py is 80b97ae30c0f, the same kernel title with different bytes; head to head median -258 coins per cluster, under the 500 floor, so the author's update buys no measured gain",
+   "identity_hygiene": "98df1455ad92 and d6565929be52 are one player (8 clusters of exactly 0 difference), and staged label 3a6f9948ab10 carries content a46d3f67db60",
+   "revised_consequence": "beating the local pool is not a well-defined target: the pool has no undefeated object and contains a decided cycle, and neither in-slot candidate covers the outside object that beat us by 22,026"
+  },
+  "not_established": [
+   "melon, population-v15 and our own shipping lines were not in this panel, so this is not a pool-wide first place",
+   "no closed-loop gate was run and nothing was uploaded",
+   "the arrival is somebody else's code; it is not a candidate of ours"
+  ],
+  "stage_c": {
+   "decided_at": "2026-09-26T12:53Z",
+   "answer_to_is_there_new_code": "of ten pulls, two loadable agents are new bytes (abhinav0370/cha22-agent 127ed3e62988, statma/kaggriculture-tetsutani-demand-preserving 939c445771d8); one is an already-shipped notebooks update (9352d53d4a37, our own 56506970); one duplicates an object already held (c4b72e64aced); six carry no loadable agent",
+   "answer_to_is_any_of_them_strongest": "no: each of the two new-byte agents wins one decided edge, against v45, the weakest examiner, and leaves five edges undifferentiated on band 260906110-117",
+   "withdrawn_candidate": "dist/sub-shepherds-ledger-herd-safe-sovereign-updated-isolated.tar.gz canonical 31c8c0b9b3913b95a42dccbecf76ac33cda1a948989cd571a7720a087ffc8b92; the submit command handed over earlier is void",
+   "uploads_made": "none",
+   "root_cause_recorded": "the artifact registry had no row for our three most recent uploads, and intake dedup compared the batch only against itself",
+   "regression_test": "tests/t0_contract/test_open_source_intake_novelty.py"
+  }
+ },
+ "operator_owned_actions_not_taken_here": "merge, push, upload, restore, naming current_incumbent_artifact_id, choosing the two deadline slots",
+ "stage_c_registered_before_running": {
+  "registered_at": "2026-09-26T12:50Z",
+  "trigger": "operator rule: only new and strongest code may be uploaded; a package I had prepared was an already-shipped notebooks update",
+  "scope": "instrument and ledger repair plus byte identity classification; it carries no win-rate, promotion, or upload conclusion",
+  "instrument_change": "tools/open_source_lineage_ingest.py gains shipped_identity_index/library_identity_index/novelty, reading replay_catalog/submission_artifacts.json, docs/SUBMISSIONS.md and the lineage DAG, with a self-match exclusion",
+  "ledger_change": "three missing shipped rows registered (56506970, 56506987, 56575557) with hashes recomputed from the archives and stored notebooks",
+  "verdict_labels": [
+   "ALREADY_SHIPPED_BYTES",
+   "UPDATED_VERSION_OF_SHIPPED",
+   "ALREADY_IN_LOCAL_LIBRARY",
+   "NEW_BYTES_NOT_PREVIOUSLY_HELD",
+   "NO_LOADABLE_AGENT"
+  ],
+  "upload_rule": "only NEW_BYTES_NOT_PREVIOUSLY_HELD may be packaged, and only after the paired screen beats every pool member"
+ },
+ "status_correction": "renamed from DECIDED_STRONGEST_PUBLIC_OBJECT_IS_EXTERNAL at 12:5xZ: the headline edge did not replicate on the second band, and the object turned out to be an update of code we already ship"
+}

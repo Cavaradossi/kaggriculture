@@ -1,0 +1,673 @@
+{
+ "kind": "oss_arrivals_panel_evidence",
+ "captured_at": "2026-09-26T12:06:43.470736+00:00",
+ "source": "python tools/oss_panel_edge_statistics.py --band 260906120-260906127 --subject arrivals20260926_shepherds_ledger_herd_safe_sovereign --subject 80b97ae30c0f --subject 3a6f9948ab10 --subject 20fe549dd457 --subject d6565929be52 --subject 661d35ff8512 --subject 98df1455ad92 --subject pipe18_20260922 --out src\\agent\\experiments\\results\\oss_arrivals_refresh_20260926\\stage_b_edge_statistics.json --card CARD-OSS-ARRIVALS-REFRESH-20260926 --capture .research\\arrivals_20260926b\\ingest_newest.json --reference replay_catalog\\references\\oss-pool-cycle-2026-09-26.json",
+ "capture_manifest": ".research\\arrivals_20260926b\\ingest_newest.json",
+ "evidence": "src\\agent\\experiments\\results\\oss_arrivals_refresh_20260926\\stage_b_edge_statistics.json",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "panel": {
+  "seed_band": "260906120-260906127",
+  "clusters": 8,
+  "edges": 28,
+  "games": 448,
+  "pairing": "each pair on both mirrored seats, so one cluster is two games",
+  "illegal_rows": 0,
+  "error_rows": 0
+ },
+ "objects": [
+  {
+   "staged_label": "20fe549dd457",
+   "canonical_name": "ahmedberatozer/kaggriculture-v53-opening-signature@20fe549dd457",
+   "content_sha256_12": "20fe549dd457",
+   "name_matches_content": true,
+   "played_edges": 7
+  },
+  {
+   "staged_label": "3a6f9948ab10",
+   "canonical_name": "goodpjw2008/kaggriculture-melon-threshold-squeeze-2749@a46d3f67db60",
+   "content_sha256_12": "a46d3f67db60",
+   "name_matches_content": false,
+   "played_edges": 7
+  },
+  {
+   "staged_label": "661d35ff8512",
+   "canonical_name": "haideptry/the-2965-master-hybrid-engine@661d35ff8512",
+   "content_sha256_12": "661d35ff8512",
+   "name_matches_content": true,
+   "played_edges": 7
+  },
+  {
+   "staged_label": "80b97ae30c0f",
+   "canonical_name": "haideptry/the-shepherds-ledger-herd-safe-sovereign@80b97ae30c0f",
+   "content_sha256_12": "80b97ae30c0f",
+   "name_matches_content": true,
+   "played_edges": 7
+  },
+  {
+   "staged_label": "98df1455ad92",
+   "canonical_name": "nihilisticneuralnet/kaggriculture-population-robust-economy@98df1455ad92",
+   "content_sha256_12": "98df1455ad92",
+   "name_matches_content": true,
+   "played_edges": 7
+  },
+  {
+   "staged_label": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "canonical_name": "unresolved/9352d53d4a37@9352d53d4a37",
+   "content_sha256_12": "9352d53d4a37",
+   "name_matches_content": false,
+   "played_edges": 7
+  },
+  {
+   "staged_label": "d6565929be52",
+   "canonical_name": "harveyel/kaggriculture-v15-market-stack@d6565929be52",
+   "content_sha256_12": "d6565929be52",
+   "name_matches_content": true,
+   "played_edges": 7
+  },
+  {
+   "staged_label": "pipe18_20260922",
+   "canonical_name": "unresolved/a4a563c66ea8@a4a563c66ea8",
+   "content_sha256_12": "a4a563c66ea8",
+   "name_matches_content": false,
+   "played_edges": 7
+  }
+ ],
+ "cycles_of_decided_edges": [
+  {
+   "objects": [
+    "20fe549dd457",
+    "3a6f9948ab10",
+    "pipe18_20260922"
+   ],
+   "edges": [
+    {
+     "winner": "20fe549dd457",
+     "loses_to": "3a6f9948ab10"
+    },
+    {
+     "winner": "3a6f9948ab10",
+     "loses_to": "pipe18_20260922"
+    },
+    {
+     "winner": "pipe18_20260922",
+     "loses_to": "20fe549dd457"
+    }
+   ]
+  }
+ ],
+ "gate": "|median margin| > 500 coins AND > 2 x standard error over the seed clusters of both mirrored seats; a pair under this line ranks nobody",
+ "funding_line_coins_per_cluster": 2000,
+ "captures": [
+  {
+   "kernel": "abhinav0370/cha22-agent",
+   "source_url": "https://www.kaggle.com/code/abhinav0370/cha22-agent",
+   "title": "cha22 agent",
+   "captured_at": "2026-09-26T10:54:06.973054+00:00",
+   "status": "pulled",
+   "returncode": 0,
+   "decoded_main_sha256": "127ed3e62988c0474d386db6527ae8ca9de9bb1fe7004128557ddef67126c652",
+   "notebook_sha256": "6789a04f542d3fc62ef49d3e55a1c02984f9dbc191cfa58d7aba3bdcf92da7e3",
+   "probe_seed": 0,
+   "probe_status": "DONE",
+   "probe_steps": 720,
+   "probe_reward_vs_pass": 204399.0,
+   "probe_digest": "8197a72b1bc51cd76c333859152683532bb0eba1a824fedcc6fba85143202147"
+  },
+  {
+   "kernel": "hanifnoerrofiq/pioneers-of-kaggle-town-candidate-2",
+   "source_url": "https://www.kaggle.com/code/hanifnoerrofiq/pioneers-of-kaggle-town-candidate-2",
+   "title": "Pioneers of Kaggle Town - Candidate 2",
+   "captured_at": "2026-09-26T10:54:16.232931+00:00",
+   "status": "no_agent_extracted",
+   "returncode": 0,
+   "decoded_main_sha256": null,
+   "notebook_sha256": "ed4c618be4a83b7a1be6abb0b927eda1b855377eb89fa3509b08ebcb19b8b8b9",
+   "probe_seed": null,
+   "probe_status": null,
+   "probe_steps": null,
+   "probe_reward_vs_pass": null,
+   "probe_digest": null
+  },
+  {
+   "kernel": "yangkuangou/kaggriculture-agent-lab-copy-replay-compare",
+   "source_url": "https://www.kaggle.com/code/yangkuangou/kaggriculture-agent-lab-copy-replay-compare",
+   "title": "Kaggriculture Agent Lab: Copy, Replay & Compare",
+   "captured_at": "2026-09-26T10:54:19.640493+00:00",
+   "status": "no_agent_extracted",
+   "returncode": 0,
+   "decoded_main_sha256": null,
+   "notebook_sha256": "a062283f450e64c77741984f38553d3e14102e45d1397aba4b89b42ecc706709",
+   "probe_seed": null,
+   "probe_status": null,
+   "probe_steps": null,
+   "probe_reward_vs_pass": null,
+   "probe_digest": null
+  },
+  {
+   "kernel": "yasutakababa/kaggriculture-late-purchase-v16-submit",
+   "source_url": "https://www.kaggle.com/code/yasutakababa/kaggriculture-late-purchase-v16-submit",
+   "title": "kaggriculture late purchase v16 submit",
+   "captured_at": "2026-09-26T10:54:23.590404+00:00",
+   "status": "no_single_notebook",
+   "returncode": 0,
+   "decoded_main_sha256": null,
+   "notebook_sha256": null,
+   "probe_seed": null,
+   "probe_status": null,
+   "probe_steps": null,
+   "probe_reward_vs_pass": null,
+   "probe_digest": null
+  },
+  {
+   "kernel": "statma/kaggriculture-herd-safe-sale-window-race-ca25",
+   "source_url": "https://www.kaggle.com/code/statma/kaggriculture-herd-safe-sale-window-race-ca25",
+   "title": "Kaggriculture: Herd-Safe Sale Window race ca25",
+   "captured_at": "2026-09-26T10:54:28.523577+00:00",
+   "status": "pulled",
+   "returncode": 0,
+   "decoded_main_sha256": "c4b72e64acede4053c4b41d797afb562ce2aeadf5d9d0cf58e18aed9baa33c9e",
+   "notebook_sha256": "d02c89ad771d815a576116c2567ae197daf4c99e8f81473d5816d3441c981554",
+   "probe_seed": 0,
+   "probe_status": "DONE",
+   "probe_steps": 720,
+   "probe_reward_vs_pass": 204489.0,
+   "probe_digest": "66ba4b3c24e413a9f1c2eb12d142e980c6d62ef939021b331ff9894a49e893ce"
+  },
+  {
+   "kernel": "hanifnoerrofiq/pioneers-of-kaggle-town",
+   "source_url": "https://www.kaggle.com/code/hanifnoerrofiq/pioneers-of-kaggle-town",
+   "title": "Pioneers of Kaggle Town",
+   "captured_at": "2026-09-26T10:54:38.897864+00:00",
+   "status": "no_agent_extracted",
+   "returncode": 0,
+   "decoded_main_sha256": null,
+   "notebook_sha256": "39f7a486cc2bda7cfee950273aab987eab98b38ba3b9efe12ba36a36df0355b8",
+   "probe_seed": null,
+   "probe_status": null,
+   "probe_steps": null,
+   "probe_reward_vs_pass": null,
+   "probe_digest": null
+  },
+  {
+   "kernel": "haideptry/the-shepherds-ledger-herd-safe-sovereign",
+   "source_url": "https://www.kaggle.com/code/haideptry/the-shepherds-ledger-herd-safe-sovereign",
+   "title": "The Shepherds Ledger Herd Safe Sovereign",
+   "captured_at": "2026-09-26T10:54:42.636748+00:00",
+   "status": "pulled",
+   "returncode": 0,
+   "decoded_main_sha256": "9352d53d4a37b80818bee26268b62ee83e67a952fa7b409dd8b6917277cca9ca",
+   "notebook_sha256": "f5179fc47b6b9024a805119b643abf386cdb14dc6c2344e9e81cdfb715b6185e",
+   "probe_seed": 0,
+   "probe_status": "DONE",
+   "probe_steps": 720,
+   "probe_reward_vs_pass": 204143.0,
+   "probe_digest": "7c7c17297911ab8ded91d1cd90d0db253fee939a835a16bf83dc82c90c6dd58c"
+  },
+  {
+   "kernel": "wzhengbiao/kaggriculture-hybu-submit",
+   "source_url": "https://www.kaggle.com/code/wzhengbiao/kaggriculture-hybu-submit",
+   "title": "kaggriculture hybu submit",
+   "captured_at": "2026-09-26T10:54:51.547152+00:00",
+   "status": "no_single_notebook",
+   "returncode": 0,
+   "decoded_main_sha256": null,
+   "notebook_sha256": null,
+   "probe_seed": null,
+   "probe_status": null,
+   "probe_steps": null,
+   "probe_reward_vs_pass": null,
+   "probe_digest": null
+  },
+  {
+   "kernel": "statma/kaggriculture-thomas-2944-candidate",
+   "source_url": "https://www.kaggle.com/code/statma/kaggriculture-thomas-2944-candidate",
+   "title": "Kaggriculture: Thomas 2944 candidate",
+   "captured_at": "2026-09-26T10:54:56.081201+00:00",
+   "status": "no_agent_extracted",
+   "returncode": 0,
+   "decoded_main_sha256": null,
+   "notebook_sha256": "f85e5658ba321bb95ca123b91514d4ac43e79b0d259169ee9c6dd51b034da0d9",
+   "probe_seed": null,
+   "probe_status": null,
+   "probe_steps": null,
+   "probe_reward_vs_pass": null,
+   "probe_digest": null
+  },
+  {
+   "kernel": "statma/kaggriculture-tetsutani-demand-preserving",
+   "source_url": "https://www.kaggle.com/code/statma/kaggriculture-tetsutani-demand-preserving",
+   "title": "kaggriculture-tetsutani-demand-preserving",
+   "captured_at": "2026-09-26T10:54:58.311143+00:00",
+   "status": "pulled",
+   "returncode": 0,
+   "decoded_main_sha256": "939c445771d83901f27478561d0cc3137133e2233b3ef266f26277aa0b2c7714",
+   "notebook_sha256": "ec5ff3c79273443f6b8d277c126f4f18d989fbde29105ab9fd962c37b8f690c5",
+   "probe_seed": 0,
+   "probe_status": "DONE",
+   "probe_steps": 720,
+   "probe_reward_vs_pass": 195494.0,
+   "probe_digest": "295286bce826109bb9db0ff68e5b69d1bc2af654fc42802529df7448e903112c"
+  }
+ ],
+ "subject_tally": {
+  "arrivals20260926_shepherds_ledger_herd_safe_sovereign": {
+   "edges": 7,
+   "wins": 1,
+   "losses": 0,
+   "undifferentiated": 6,
+   "wins_against": [
+    "3a6f9948ab10"
+   ],
+   "loses_against": [],
+   "wins_every_edge_it_resolved": true,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "80b97ae30c0f": {
+   "edges": 7,
+   "wins": 2,
+   "losses": 2,
+   "undifferentiated": 3,
+   "wins_against": [
+    "20fe549dd457",
+    "3a6f9948ab10"
+   ],
+   "loses_against": [
+    "98df1455ad92",
+    "d6565929be52"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "3a6f9948ab10": {
+   "edges": 7,
+   "wins": 4,
+   "losses": 3,
+   "undifferentiated": 0,
+   "wins_against": [
+    "661d35ff8512",
+    "98df1455ad92",
+    "d6565929be52",
+    "pipe18_20260922"
+   ],
+   "loses_against": [
+    "20fe549dd457",
+    "80b97ae30c0f",
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "20fe549dd457": {
+   "edges": 7,
+   "wins": 1,
+   "losses": 5,
+   "undifferentiated": 1,
+   "wins_against": [
+    "3a6f9948ab10"
+   ],
+   "loses_against": [
+    "661d35ff8512",
+    "80b97ae30c0f",
+    "98df1455ad92",
+    "d6565929be52",
+    "pipe18_20260922"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "d6565929be52": {
+   "edges": 7,
+   "wins": 4,
+   "losses": 1,
+   "undifferentiated": 2,
+   "wins_against": [
+    "20fe549dd457",
+    "661d35ff8512",
+    "80b97ae30c0f",
+    "pipe18_20260922"
+   ],
+   "loses_against": [
+    "3a6f9948ab10"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "661d35ff8512": {
+   "edges": 7,
+   "wins": 1,
+   "losses": 3,
+   "undifferentiated": 3,
+   "wins_against": [
+    "20fe549dd457"
+   ],
+   "loses_against": [
+    "3a6f9948ab10",
+    "98df1455ad92",
+    "d6565929be52"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "98df1455ad92": {
+   "edges": 7,
+   "wins": 4,
+   "losses": 1,
+   "undifferentiated": 2,
+   "wins_against": [
+    "20fe549dd457",
+    "661d35ff8512",
+    "80b97ae30c0f",
+    "pipe18_20260922"
+   ],
+   "loses_against": [
+    "3a6f9948ab10"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "pipe18_20260922": {
+   "edges": 7,
+   "wins": 1,
+   "losses": 3,
+   "undifferentiated": 3,
+   "wins_against": [
+    "20fe549dd457"
+   ],
+   "loses_against": [
+    "3a6f9948ab10",
+    "98df1455ad92",
+    "d6565929be52"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  }
+ },
+ "edges": [
+  {
+   "left": "20fe549dd457",
+   "right": "3a6f9948ab10",
+   "clusters": 8,
+   "median": 2544.5,
+   "cluster_sd": 3524.1,
+   "standard_error": 1246.0,
+   "signs": "7/1",
+   "winner": "20fe549dd457"
+  },
+  {
+   "left": "20fe549dd457",
+   "right": "661d35ff8512",
+   "clusters": 8,
+   "median": -703.0,
+   "cluster_sd": 427.1,
+   "standard_error": 151.0,
+   "signs": "0/8",
+   "winner": "661d35ff8512"
+  },
+  {
+   "left": "20fe549dd457",
+   "right": "80b97ae30c0f",
+   "clusters": 8,
+   "median": -709.0,
+   "cluster_sd": 813.8,
+   "standard_error": 287.7,
+   "signs": "0/8",
+   "winner": "80b97ae30c0f"
+  },
+  {
+   "left": "20fe549dd457",
+   "right": "98df1455ad92",
+   "clusters": 8,
+   "median": -746.0,
+   "cluster_sd": 856.2,
+   "standard_error": 302.7,
+   "signs": "0/8",
+   "winner": "98df1455ad92"
+  },
+  {
+   "left": "20fe549dd457",
+   "right": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "clusters": 8,
+   "median": -601.0,
+   "cluster_sd": 936.7,
+   "standard_error": 331.2,
+   "signs": "0/8",
+   "winner": null
+  },
+  {
+   "left": "20fe549dd457",
+   "right": "d6565929be52",
+   "clusters": 8,
+   "median": -746.0,
+   "cluster_sd": 856.2,
+   "standard_error": 302.7,
+   "signs": "0/8",
+   "winner": "d6565929be52"
+  },
+  {
+   "left": "20fe549dd457",
+   "right": "pipe18_20260922",
+   "clusters": 8,
+   "median": -659.5,
+   "cluster_sd": 411.4,
+   "standard_error": 145.4,
+   "signs": "0/8",
+   "winner": "pipe18_20260922"
+  },
+  {
+   "left": "3a6f9948ab10",
+   "right": "661d35ff8512",
+   "clusters": 8,
+   "median": 14812.5,
+   "cluster_sd": 3828.4,
+   "standard_error": 1353.5,
+   "signs": "8/0",
+   "winner": "3a6f9948ab10"
+  },
+  {
+   "left": "3a6f9948ab10",
+   "right": "80b97ae30c0f",
+   "clusters": 8,
+   "median": -2679.5,
+   "cluster_sd": 1040.8,
+   "standard_error": 368.0,
+   "signs": "0/8",
+   "winner": "80b97ae30c0f"
+  },
+  {
+   "left": "3a6f9948ab10",
+   "right": "98df1455ad92",
+   "clusters": 8,
+   "median": 12868.0,
+   "cluster_sd": 6149.5,
+   "standard_error": 2174.2,
+   "signs": "8/0",
+   "winner": "3a6f9948ab10"
+  },
+  {
+   "left": "3a6f9948ab10",
+   "right": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "clusters": 8,
+   "median": -2859.5,
+   "cluster_sd": 854.1,
+   "standard_error": 302.0,
+   "signs": "0/8",
+   "winner": "arrivals20260926_shepherds_ledger_herd_safe_sovereign"
+  },
+  {
+   "left": "3a6f9948ab10",
+   "right": "d6565929be52",
+   "clusters": 8,
+   "median": 12868.0,
+   "cluster_sd": 6149.5,
+   "standard_error": 2174.2,
+   "signs": "8/0",
+   "winner": "3a6f9948ab10"
+  },
+  {
+   "left": "3a6f9948ab10",
+   "right": "pipe18_20260922",
+   "clusters": 8,
+   "median": 14582.0,
+   "cluster_sd": 4540.9,
+   "standard_error": 1605.4,
+   "signs": "8/0",
+   "winner": "3a6f9948ab10"
+  },
+  {
+   "left": "661d35ff8512",
+   "right": "80b97ae30c0f",
+   "clusters": 8,
+   "median": -9.0,
+   "cluster_sd": 379.7,
+   "standard_error": 134.2,
+   "signs": "1/7",
+   "winner": null
+  },
+  {
+   "left": "661d35ff8512",
+   "right": "98df1455ad92",
+   "clusters": 8,
+   "median": -772.0,
+   "cluster_sd": 587.7,
+   "standard_error": 207.8,
+   "signs": "2/6",
+   "winner": "98df1455ad92"
+  },
+  {
+   "left": "661d35ff8512",
+   "right": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "clusters": 8,
+   "median": -408.0,
+   "cluster_sd": 526.4,
+   "standard_error": 186.1,
+   "signs": "0/8",
+   "winner": null
+  },
+  {
+   "left": "661d35ff8512",
+   "right": "d6565929be52",
+   "clusters": 8,
+   "median": -772.0,
+   "cluster_sd": 587.7,
+   "standard_error": 207.8,
+   "signs": "2/6",
+   "winner": "d6565929be52"
+  },
+  {
+   "left": "661d35ff8512",
+   "right": "pipe18_20260922",
+   "clusters": 8,
+   "median": 203.0,
+   "cluster_sd": 97.1,
+   "standard_error": 34.3,
+   "signs": "8/0",
+   "winner": null
+  },
+  {
+   "left": "80b97ae30c0f",
+   "right": "98df1455ad92",
+   "clusters": 8,
+   "median": -545.0,
+   "cluster_sd": 643.7,
+   "standard_error": 227.6,
+   "signs": "3/5",
+   "winner": "98df1455ad92"
+  },
+  {
+   "left": "80b97ae30c0f",
+   "right": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "clusters": 8,
+   "median": -258.0,
+   "cluster_sd": 506.7,
+   "standard_error": 179.2,
+   "signs": "0/7",
+   "winner": null
+  },
+  {
+   "left": "80b97ae30c0f",
+   "right": "d6565929be52",
+   "clusters": 8,
+   "median": -545.0,
+   "cluster_sd": 643.7,
+   "standard_error": 227.6,
+   "signs": "3/5",
+   "winner": "d6565929be52"
+  },
+  {
+   "left": "80b97ae30c0f",
+   "right": "pipe18_20260922",
+   "clusters": 8,
+   "median": 216.0,
+   "cluster_sd": 524.2,
+   "standard_error": 185.3,
+   "signs": "8/0",
+   "winner": null
+  },
+  {
+   "left": "98df1455ad92",
+   "right": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "clusters": 8,
+   "median": -225.8,
+   "cluster_sd": 646.8,
+   "standard_error": 228.7,
+   "signs": "3/5",
+   "winner": null
+  },
+  {
+   "left": "98df1455ad92",
+   "right": "d6565929be52",
+   "clusters": 8,
+   "median": 0.0,
+   "cluster_sd": 0.0,
+   "standard_error": 0.0,
+   "signs": "0/0",
+   "winner": null
+  },
+  {
+   "left": "98df1455ad92",
+   "right": "pipe18_20260922",
+   "clusters": 8,
+   "median": 960.5,
+   "cluster_sd": 713.6,
+   "standard_error": 252.3,
+   "signs": "7/1",
+   "winner": "98df1455ad92"
+  },
+  {
+   "left": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "right": "d6565929be52",
+   "clusters": 8,
+   "median": 225.8,
+   "cluster_sd": 646.8,
+   "standard_error": 228.7,
+   "signs": "5/3",
+   "winner": null
+  },
+  {
+   "left": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "right": "pipe18_20260922",
+   "clusters": 8,
+   "median": 358.5,
+   "cluster_sd": 819.1,
+   "standard_error": 289.6,
+   "signs": "6/2",
+   "winner": null
+  },
+  {
+   "left": "d6565929be52",
+   "right": "pipe18_20260922",
+   "clusters": 8,
+   "median": 960.5,
+   "cluster_sd": 713.6,
+   "standard_error": 252.3,
+   "signs": "7/1",
+   "winner": "d6565929be52"
+  }
+ ],
+ "not_claimed": [
+  "not a ranking: the pool is measured cyclic, so the edges are reported separately",
+  "not a promotion decision: no closed-loop gate was run and nothing was uploaded",
+  "not a pool-wide statement: only the objects staged for this panel were played, so a subject that wins every edge it resolved still has unmeasured opponents",
+  "not a leaderboard observation: every number here is measured on the pinned engine"
+ ]
+}

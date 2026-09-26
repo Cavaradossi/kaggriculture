@@ -1,0 +1,483 @@
+{
+ "kind": "oss_arrivals_panel_evidence",
+ "captured_at": "2026-09-26T11:26:54.680835+00:00",
+ "source": "python tools/oss_panel_edge_statistics.py --band 260906110-260906117 --subject arrivals20260926_cha22_agent --subject arrivals20260926_herd_safe_sale_window_race_ca25 --subject arrivals20260926_shepherds_ledger_herd_safe_sovereign --subject arrivals20260926_tetsutani_demand_preserving --subject pipe18 --subject v45 --subject v53 --out src\\agent\\experiments\\results\\oss_arrivals_refresh_20260926\\edge_statistics.json --card CARD-OSS-ARRIVALS-REFRESH-20260926 --capture .research\\arrivals_20260926b\\ingest_newest.json --reference replay_catalog\\references\\oss-arrivals-2026-09-26b.json",
+ "capture_manifest": ".research\\arrivals_20260926b\\ingest_newest.json",
+ "evidence": "src\\agent\\experiments\\results\\oss_arrivals_refresh_20260926\\edge_statistics.json",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "panel": {
+  "seed_band": "260906110-260906117",
+  "clusters": 8,
+  "edges": 21,
+  "games": 336,
+  "pairing": "each pair on both mirrored seats, so one cluster is two games",
+  "illegal_rows": 0,
+  "error_rows": 0
+ },
+ "gate": "|median margin| > 500 coins AND > 2 x standard error over the seed clusters of both mirrored seats; a pair under this line ranks nobody",
+ "funding_line_coins_per_cluster": 2000,
+ "captures": [
+  {
+   "kernel": "abhinav0370/cha22-agent",
+   "source_url": "https://www.kaggle.com/code/abhinav0370/cha22-agent",
+   "title": "cha22 agent",
+   "captured_at": "2026-09-26T10:54:06.973054+00:00",
+   "status": "pulled",
+   "returncode": 0,
+   "decoded_main_sha256": "127ed3e62988c0474d386db6527ae8ca9de9bb1fe7004128557ddef67126c652",
+   "notebook_sha256": "6789a04f542d3fc62ef49d3e55a1c02984f9dbc191cfa58d7aba3bdcf92da7e3",
+   "probe_seed": 0,
+   "probe_status": "DONE",
+   "probe_steps": 720,
+   "probe_reward_vs_pass": 204399.0,
+   "probe_digest": "8197a72b1bc51cd76c333859152683532bb0eba1a824fedcc6fba85143202147"
+  },
+  {
+   "kernel": "hanifnoerrofiq/pioneers-of-kaggle-town-candidate-2",
+   "source_url": "https://www.kaggle.com/code/hanifnoerrofiq/pioneers-of-kaggle-town-candidate-2",
+   "title": "Pioneers of Kaggle Town - Candidate 2",
+   "captured_at": "2026-09-26T10:54:16.232931+00:00",
+   "status": "no_agent_extracted",
+   "returncode": 0,
+   "decoded_main_sha256": null,
+   "notebook_sha256": "ed4c618be4a83b7a1be6abb0b927eda1b855377eb89fa3509b08ebcb19b8b8b9",
+   "probe_seed": null,
+   "probe_status": null,
+   "probe_steps": null,
+   "probe_reward_vs_pass": null,
+   "probe_digest": null
+  },
+  {
+   "kernel": "yangkuangou/kaggriculture-agent-lab-copy-replay-compare",
+   "source_url": "https://www.kaggle.com/code/yangkuangou/kaggriculture-agent-lab-copy-replay-compare",
+   "title": "Kaggriculture Agent Lab: Copy, Replay & Compare",
+   "captured_at": "2026-09-26T10:54:19.640493+00:00",
+   "status": "no_agent_extracted",
+   "returncode": 0,
+   "decoded_main_sha256": null,
+   "notebook_sha256": "a062283f450e64c77741984f38553d3e14102e45d1397aba4b89b42ecc706709",
+   "probe_seed": null,
+   "probe_status": null,
+   "probe_steps": null,
+   "probe_reward_vs_pass": null,
+   "probe_digest": null
+  },
+  {
+   "kernel": "yasutakababa/kaggriculture-late-purchase-v16-submit",
+   "source_url": "https://www.kaggle.com/code/yasutakababa/kaggriculture-late-purchase-v16-submit",
+   "title": "kaggriculture late purchase v16 submit",
+   "captured_at": "2026-09-26T10:54:23.590404+00:00",
+   "status": "no_single_notebook",
+   "returncode": 0,
+   "decoded_main_sha256": null,
+   "notebook_sha256": null,
+   "probe_seed": null,
+   "probe_status": null,
+   "probe_steps": null,
+   "probe_reward_vs_pass": null,
+   "probe_digest": null
+  },
+  {
+   "kernel": "statma/kaggriculture-herd-safe-sale-window-race-ca25",
+   "source_url": "https://www.kaggle.com/code/statma/kaggriculture-herd-safe-sale-window-race-ca25",
+   "title": "Kaggriculture: Herd-Safe Sale Window race ca25",
+   "captured_at": "2026-09-26T10:54:28.523577+00:00",
+   "status": "pulled",
+   "returncode": 0,
+   "decoded_main_sha256": "c4b72e64acede4053c4b41d797afb562ce2aeadf5d9d0cf58e18aed9baa33c9e",
+   "notebook_sha256": "d02c89ad771d815a576116c2567ae197daf4c99e8f81473d5816d3441c981554",
+   "probe_seed": 0,
+   "probe_status": "DONE",
+   "probe_steps": 720,
+   "probe_reward_vs_pass": 204489.0,
+   "probe_digest": "66ba4b3c24e413a9f1c2eb12d142e980c6d62ef939021b331ff9894a49e893ce"
+  },
+  {
+   "kernel": "hanifnoerrofiq/pioneers-of-kaggle-town",
+   "source_url": "https://www.kaggle.com/code/hanifnoerrofiq/pioneers-of-kaggle-town",
+   "title": "Pioneers of Kaggle Town",
+   "captured_at": "2026-09-26T10:54:38.897864+00:00",
+   "status": "no_agent_extracted",
+   "returncode": 0,
+   "decoded_main_sha256": null,
+   "notebook_sha256": "39f7a486cc2bda7cfee950273aab987eab98b38ba3b9efe12ba36a36df0355b8",
+   "probe_seed": null,
+   "probe_status": null,
+   "probe_steps": null,
+   "probe_reward_vs_pass": null,
+   "probe_digest": null
+  },
+  {
+   "kernel": "haideptry/the-shepherds-ledger-herd-safe-sovereign",
+   "source_url": "https://www.kaggle.com/code/haideptry/the-shepherds-ledger-herd-safe-sovereign",
+   "title": "The Shepherds Ledger Herd Safe Sovereign",
+   "captured_at": "2026-09-26T10:54:42.636748+00:00",
+   "status": "pulled",
+   "returncode": 0,
+   "decoded_main_sha256": "9352d53d4a37b80818bee26268b62ee83e67a952fa7b409dd8b6917277cca9ca",
+   "notebook_sha256": "f5179fc47b6b9024a805119b643abf386cdb14dc6c2344e9e81cdfb715b6185e",
+   "probe_seed": 0,
+   "probe_status": "DONE",
+   "probe_steps": 720,
+   "probe_reward_vs_pass": 204143.0,
+   "probe_digest": "7c7c17297911ab8ded91d1cd90d0db253fee939a835a16bf83dc82c90c6dd58c"
+  },
+  {
+   "kernel": "wzhengbiao/kaggriculture-hybu-submit",
+   "source_url": "https://www.kaggle.com/code/wzhengbiao/kaggriculture-hybu-submit",
+   "title": "kaggriculture hybu submit",
+   "captured_at": "2026-09-26T10:54:51.547152+00:00",
+   "status": "no_single_notebook",
+   "returncode": 0,
+   "decoded_main_sha256": null,
+   "notebook_sha256": null,
+   "probe_seed": null,
+   "probe_status": null,
+   "probe_steps": null,
+   "probe_reward_vs_pass": null,
+   "probe_digest": null
+  },
+  {
+   "kernel": "statma/kaggriculture-thomas-2944-candidate",
+   "source_url": "https://www.kaggle.com/code/statma/kaggriculture-thomas-2944-candidate",
+   "title": "Kaggriculture: Thomas 2944 candidate",
+   "captured_at": "2026-09-26T10:54:56.081201+00:00",
+   "status": "no_agent_extracted",
+   "returncode": 0,
+   "decoded_main_sha256": null,
+   "notebook_sha256": "f85e5658ba321bb95ca123b91514d4ac43e79b0d259169ee9c6dd51b034da0d9",
+   "probe_seed": null,
+   "probe_status": null,
+   "probe_steps": null,
+   "probe_reward_vs_pass": null,
+   "probe_digest": null
+  },
+  {
+   "kernel": "statma/kaggriculture-tetsutani-demand-preserving",
+   "source_url": "https://www.kaggle.com/code/statma/kaggriculture-tetsutani-demand-preserving",
+   "title": "kaggriculture-tetsutani-demand-preserving",
+   "captured_at": "2026-09-26T10:54:58.311143+00:00",
+   "status": "pulled",
+   "returncode": 0,
+   "decoded_main_sha256": "939c445771d83901f27478561d0cc3137133e2233b3ef266f26277aa0b2c7714",
+   "notebook_sha256": "ec5ff3c79273443f6b8d277c126f4f18d989fbde29105ab9fd962c37b8f690c5",
+   "probe_seed": 0,
+   "probe_status": "DONE",
+   "probe_steps": 720,
+   "probe_reward_vs_pass": 195494.0,
+   "probe_digest": "295286bce826109bb9db0ff68e5b69d1bc2af654fc42802529df7448e903112c"
+  }
+ ],
+ "subject_tally": {
+  "arrivals20260926_cha22_agent": {
+   "edges": 6,
+   "wins": 1,
+   "losses": 0,
+   "undifferentiated": 5,
+   "wins_against": [
+    "v45"
+   ],
+   "loses_against": [],
+   "wins_every_edge_it_resolved": true,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "arrivals20260926_herd_safe_sale_window_race_ca25": {
+   "edges": 6,
+   "wins": 0,
+   "losses": 1,
+   "undifferentiated": 5,
+   "wins_against": [],
+   "loses_against": [
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "arrivals20260926_shepherds_ledger_herd_safe_sovereign": {
+   "edges": 6,
+   "wins": 4,
+   "losses": 0,
+   "undifferentiated": 2,
+   "wins_against": [
+    "arrivals20260926_herd_safe_sale_window_race_ca25",
+    "pipe18",
+    "v45",
+    "v53"
+   ],
+   "loses_against": [],
+   "wins_every_edge_it_resolved": true,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "arrivals20260926_tetsutani_demand_preserving": {
+   "edges": 6,
+   "wins": 1,
+   "losses": 0,
+   "undifferentiated": 5,
+   "wins_against": [
+    "v45"
+   ],
+   "loses_against": [],
+   "wins_every_edge_it_resolved": true,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "pipe18": {
+   "edges": 6,
+   "wins": 1,
+   "losses": 1,
+   "undifferentiated": 4,
+   "wins_against": [
+    "v45"
+   ],
+   "loses_against": [
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "v45": {
+   "edges": 6,
+   "wins": 0,
+   "losses": 4,
+   "undifferentiated": 2,
+   "wins_against": [],
+   "loses_against": [
+    "arrivals20260926_cha22_agent",
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+    "arrivals20260926_tetsutani_demand_preserving",
+    "pipe18"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  },
+  "v53": {
+   "edges": 6,
+   "wins": 0,
+   "losses": 1,
+   "undifferentiated": 5,
+   "wins_against": [],
+   "loses_against": [
+    "arrivals20260926_shepherds_ledger_herd_safe_sovereign"
+   ],
+   "wins_every_edge_it_resolved": false,
+   "wins_every_edge_including_undifferentiated": false
+  }
+ },
+ "edges": [
+  {
+   "left": "arrivals20260926_cha22_agent",
+   "right": "arrivals20260926_herd_safe_sale_window_race_ca25",
+   "clusters": 8,
+   "median": -46.5,
+   "cluster_sd": 1619.7,
+   "standard_error": 572.7,
+   "signs": "4/4",
+   "winner": null
+  },
+  {
+   "left": "arrivals20260926_cha22_agent",
+   "right": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "clusters": 8,
+   "median": -635.5,
+   "cluster_sd": 2035.1,
+   "standard_error": 719.5,
+   "signs": "2/6",
+   "winner": null
+  },
+  {
+   "left": "arrivals20260926_cha22_agent",
+   "right": "arrivals20260926_tetsutani_demand_preserving",
+   "clusters": 8,
+   "median": -776.0,
+   "cluster_sd": 1126.0,
+   "standard_error": 398.1,
+   "signs": "0/8",
+   "winner": null
+  },
+  {
+   "left": "arrivals20260926_cha22_agent",
+   "right": "pipe18",
+   "clusters": 8,
+   "median": -261.5,
+   "cluster_sd": 1701.3,
+   "standard_error": 601.5,
+   "signs": "3/5",
+   "winner": null
+  },
+  {
+   "left": "arrivals20260926_cha22_agent",
+   "right": "v45",
+   "clusters": 8,
+   "median": 4268.5,
+   "cluster_sd": 4673.2,
+   "standard_error": 1652.2,
+   "signs": "8/0",
+   "winner": "arrivals20260926_cha22_agent"
+  },
+  {
+   "left": "arrivals20260926_cha22_agent",
+   "right": "v53",
+   "clusters": 8,
+   "median": -806.0,
+   "cluster_sd": 1794.6,
+   "standard_error": 634.5,
+   "signs": "1/7",
+   "winner": null
+  },
+  {
+   "left": "arrivals20260926_herd_safe_sale_window_race_ca25",
+   "right": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "clusters": 8,
+   "median": -1156.5,
+   "cluster_sd": 784.3,
+   "standard_error": 277.3,
+   "signs": "0/8",
+   "winner": "arrivals20260926_shepherds_ledger_herd_safe_sovereign"
+  },
+  {
+   "left": "arrivals20260926_herd_safe_sale_window_race_ca25",
+   "right": "arrivals20260926_tetsutani_demand_preserving",
+   "clusters": 8,
+   "median": -139.0,
+   "cluster_sd": 1652.3,
+   "standard_error": 584.2,
+   "signs": "4/4",
+   "winner": null
+  },
+  {
+   "left": "arrivals20260926_herd_safe_sale_window_race_ca25",
+   "right": "pipe18",
+   "clusters": 8,
+   "median": -175.0,
+   "cluster_sd": 654.3,
+   "standard_error": 231.3,
+   "signs": "3/5",
+   "winner": null
+  },
+  {
+   "left": "arrivals20260926_herd_safe_sale_window_race_ca25",
+   "right": "v45",
+   "clusters": 8,
+   "median": 2302.0,
+   "cluster_sd": 3624.7,
+   "standard_error": 1281.5,
+   "signs": "8/0",
+   "winner": null
+  },
+  {
+   "left": "arrivals20260926_herd_safe_sale_window_race_ca25",
+   "right": "v53",
+   "clusters": 8,
+   "median": 393.2,
+   "cluster_sd": 1268.6,
+   "standard_error": 448.5,
+   "signs": "4/4",
+   "winner": null
+  },
+  {
+   "left": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "right": "arrivals20260926_tetsutani_demand_preserving",
+   "clusters": 8,
+   "median": -219.0,
+   "cluster_sd": 1235.3,
+   "standard_error": 436.7,
+   "signs": "3/5",
+   "winner": null
+  },
+  {
+   "left": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "right": "pipe18",
+   "clusters": 8,
+   "median": 1188.0,
+   "cluster_sd": 1114.6,
+   "standard_error": 394.1,
+   "signs": "7/1",
+   "winner": "arrivals20260926_shepherds_ledger_herd_safe_sovereign"
+  },
+  {
+   "left": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "right": "v45",
+   "clusters": 8,
+   "median": 2613.5,
+   "cluster_sd": 3487.2,
+   "standard_error": 1232.9,
+   "signs": "8/0",
+   "winner": "arrivals20260926_shepherds_ledger_herd_safe_sovereign"
+  },
+  {
+   "left": "arrivals20260926_shepherds_ledger_herd_safe_sovereign",
+   "right": "v53",
+   "clusters": 8,
+   "median": 872.8,
+   "cluster_sd": 1037.4,
+   "standard_error": 366.8,
+   "signs": "6/2",
+   "winner": "arrivals20260926_shepherds_ledger_herd_safe_sovereign"
+  },
+  {
+   "left": "arrivals20260926_tetsutani_demand_preserving",
+   "right": "pipe18",
+   "clusters": 8,
+   "median": 188.0,
+   "cluster_sd": 1556.2,
+   "standard_error": 550.2,
+   "signs": "5/3",
+   "winner": null
+  },
+  {
+   "left": "arrivals20260926_tetsutani_demand_preserving",
+   "right": "v45",
+   "clusters": 8,
+   "median": 3999.0,
+   "cluster_sd": 1929.5,
+   "standard_error": 682.2,
+   "signs": "8/0",
+   "winner": "arrivals20260926_tetsutani_demand_preserving"
+  },
+  {
+   "left": "arrivals20260926_tetsutani_demand_preserving",
+   "right": "v53",
+   "clusters": 8,
+   "median": 669.0,
+   "cluster_sd": 1503.9,
+   "standard_error": 531.7,
+   "signs": "8/0",
+   "winner": null
+  },
+  {
+   "left": "pipe18",
+   "right": "v45",
+   "clusters": 8,
+   "median": 5009.0,
+   "cluster_sd": 3330.6,
+   "standard_error": 1177.6,
+   "signs": "8/0",
+   "winner": "pipe18"
+  },
+  {
+   "left": "pipe18",
+   "right": "v53",
+   "clusters": 8,
+   "median": 349.8,
+   "cluster_sd": 1244.7,
+   "standard_error": 440.1,
+   "signs": "4/4",
+   "winner": null
+  },
+  {
+   "left": "v45",
+   "right": "v53",
+   "clusters": 8,
+   "median": -3822.2,
+   "cluster_sd": 8541.6,
+   "standard_error": 3019.9,
+   "signs": "0/8",
+   "winner": null
+  }
+ ],
+ "not_claimed": [
+  "not a ranking: the pool is measured cyclic, so the edges are reported separately",
+  "not a promotion decision: no closed-loop gate was run and nothing was uploaded",
+  "not a pool-wide statement: only the objects staged for this panel were played, so a subject that wins every edge it resolved still has unmeasured opponents",
+  "not a leaderboard observation: every number here is measured on the pinned engine"
+ ]
+}
