@@ -143,6 +143,44 @@ with a decided winning edge against the current in-slot package is `nb1-shepherd
 11,700-13,800 coins per cluster with 8/8 clusters the same sign. `nb1-shepherds-ledger` stopped
 accumulating games only because it was pushed out of latest-two at 2026-09-26T09:18:47Z.
 
+**A later reading, taken 2026-09-26T20:48Z, points the other way, and it is the one the score is made
+of.** `python tools/submission_episode_snapshot.py` over eight submissions and
+`python tools/live_slot_strength_panel.py` (both commands recorded in
+`replay_catalog/references/live_slot_strength_panel_2026-09-26T2048Z.json`) rank our held packages by
+the win rate each is holding over its last 40 public games. Under rating-based matchmaking that
+statistic measures the gap between a package's score and the strength the field accepts, so above 0.5
+means its score is still climbing:
+
+| Submission | Package | Score | Last-40 win rate | SE | Median margin | Whole-life | Still playing |
+|---|---|---:|---:|---:|---:|---:|---|
+| `56575557` | in-slot package | 1415.7 | **0.800** | 0.063 | +7,609 | 0.836 | yes, climbing |
+| `56401279` | `v53-opening-signature` | 2306.6 | 0.688 | 0.073 | +493 | 0.817 | no, frozen |
+| `56480046` | `v15-market-stack` | 2347.6 | 0.550 | 0.079 | +9 | 0.684 | no, frozen |
+| `56470272` | `v7m1-onto-pipe18` | 2221.7 | 0.400 | 0.077 | −72 | 0.495 | no, frozen |
+| `56506970` | `nb1-shepherds-ledger` | 1923.0 | 0.338 | 0.075 | −64 | 0.419 | yes, falling |
+| `56445007` | `pipe18` | 2533.1 | 0.287 | 0.072 | −217 | 0.486 | no, frozen |
+| `56506987` | `nb2-2965-hybrid` | 1830.4 | 0.275 | 0.071 | −694 | 0.407 | yes, falling |
+| `56445003` | `farmer-wheat` | 2369.0 | 0.237 | 0.067 | −214 | 0.503 | no, frozen |
+
+Read as trajectories these are consistent with everything above, but read as a strength statement they
+contradict the local matrix: `nb1-shepherds-ledger` holds a **decided +6,092 local edge** over the
+in-slot package and yet wins only 0.338 of its games at a rating 500 points **above** it, while the
+in-slot package wins 0.800 at a rating 500 points below. Two different opponent sets give opposite
+answers, and only one of them is the set the official score is computed from.
+
+**Precedence used here:** for a slot decision, the live reading outranks the local paired edge, because
+the leaderboard score and the post-deadline tournament are both produced by the live matched pool. The
+local matrix is the right instrument for checking our own code against a named opponent and for
+attributing mechanisms; it is the wrong instrument for choosing which two packages to leave in the
+slots. The sentence immediately above ("the only family with a decided winning edge against the
+current in-slot package is `nb1-shepherds-ledger`") is therefore **not** an argument for putting
+`nb1-shepherds-ledger` in a slot, and it should not be read as one.
+
+The registry forecloses the alternatives anyway, as of this reading: `current_incumbent_artifact_id` is
+`null` and every one of these rows carries `restore_eligible: false`, so no displaced package can be
+restored under `AGENTS.md`'s restore clause; changing a slot requires a fresh upload of new code, and no
+package we hold is both new and stronger than what is already in the slots.
+
 **This section is not an upload instruction.** Re-uploading bytes we already shipped is not a
 challenger path under the gates: the restore clause in `AGENTS.md` requires the operator to name the
 registry `current_incumbent_artifact_id` in the same request, that field is `null`, and these rows carry
