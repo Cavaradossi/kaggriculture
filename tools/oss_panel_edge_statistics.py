@@ -109,6 +109,35 @@ def subject_tally(table, subjects) -> dict:
     return out
 
 
+def find_cycles(table) -> list:
+    """Every three-object cycle whose three edges are all decided by the gate.
+
+    The pool is not rankable, and the proof is a closed directed triangle rather than a narrative:
+    A beats B, B beats C, C beats A, each edge clearing the floor and twice its own standard error.
+    Undifferentiated edges are skipped, so a cycle reported here cannot be an artifact of noise.
+    """
+    decided = {}
+    for edge in table:
+        if edge.get("winner"):
+            loser = next(name for name in edge["identity"] if name != edge["winner"])
+            decided[edge["winner"]] = loser
+    names = sorted({name for edge in table for name in edge["identity"]})
+    cycles = []
+    for first in names:
+        second = decided.get(first)
+        third = decided.get(second)
+        if not second or not third or third == first:
+            continue
+        if decided.get(third) == first:
+            trio = tuple(sorted({first, second, third}))
+            if first == trio[0]:  # report each triangle once, from its alphabetically first member
+                cycles.append({
+                    "objects": list(trio),
+                    "edges": [{"winner": winner, "loses_to": decided[winner]} for winner in trio],
+                })
+    return cycles
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -133,6 +162,7 @@ def main(argv=None) -> int:
         edge["seed_band"] = args.band
 
     games = sum(e["games"] for e in table)
+    cycles = find_cycles(table)
     source = "python tools/oss_panel_edge_statistics.py --band %s %s --out %s%s%s" % (
         args.band,
         " ".join("--subject %s" % s for s in args.subject),
@@ -159,6 +189,7 @@ def main(argv=None) -> int:
         "funding_line_coins_per_cluster": 2000,
         "subjects": args.subject,
         "subject_tally": subject_tally(table, args.subject),
+        "cycles_of_decided_edges": cycles,
         "table": table,
         "note": "Edges are reported separately and no total order is computed from them.",
     }
@@ -180,6 +211,10 @@ def main(argv=None) -> int:
         print("%-56s edges=%d wins=%d losses=%d undiff=%d wins_every_resolved_edge=%s"
               % (subject[:56], tally["edges"], tally["wins"], tally["losses"],
                  tally["undifferentiated"], tally["wins_every_edge_it_resolved"]))
+    print("\ncycles where all three edges clear the gate: %d" % len(cycles))
+    for cycle in cycles:
+        print("  " + " -> ".join("%s beats %s" % (edge["winner"], edge["loses_to"])
+                                 for edge in cycle["edges"]))
     print("written:", args.out)
 
     if args.reference:
@@ -193,6 +228,26 @@ def relative_to_root(path) -> str:
         return resolved.relative_to(ROOT).as_posix()
     except ValueError:
         return str(resolved)
+
+
+def panel_objects(document) -> list:
+    """Identity of every object in the panel, read from the ladder registry rather than retyped.
+
+    A title cannot settle who is strongest: the same kernel name was captured twice with different
+    bytes, so each row carries the staged label, the canonical `owner/package@sha12`, the content
+    hash, and whether the staged label agrees with the content.
+    """
+    registry = oss_ladder.build_registry()
+    labels = sorted({name for edge in document["table"] for name in edge["identity"]})
+    objects = []
+    for label in labels:
+        row = registry.get(label) or {}
+        objects.append({"staged_label": label,
+                        "canonical_name": row.get("canonical_name"),
+                        "content_sha256_12": row.get("sha256_12"),
+                        "name_matches_content": row.get("name_matches_content"),
+                        "played_edges": sum(1 for edge in document["table"] if label in edge["identity"])})
+    return objects
 
 
 def write_reference(args, document) -> None:
@@ -234,6 +289,8 @@ def write_reference(args, document) -> None:
             "illegal_rows": sum(e.get("illegal_rows", 0) for e in document["table"]),
             "error_rows": sum(e.get("error_rows", 0) for e in document["table"]),
         },
+        "objects": panel_objects(document),
+        "cycles_of_decided_edges": document["cycles_of_decided_edges"],
         "gate": document["gate"],
         "funding_line_coins_per_cluster": document["funding_line_coins_per_cluster"],
         "captures": captures,

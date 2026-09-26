@@ -695,6 +695,16 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
 - **产物**：`src/agent/experiments/results/oss_arrivals_refresh_20260926/{captures.json,edge_statistics.json,seat1_payload_scan.json}`、`replay_catalog/references/oss-arrivals-2026-09-26b.json`（带 `captured_at`/`source`/`kind`，并在 `not_claimed` 里写清它不是排名、不是晋级、不是全池）、`replay_catalog/references/oss-lineage-dag.json`。
 - **本卡没有说的**：没测 `melon`／`population-v15`／我们自己出货的线，所以 sovereign 不是"全池第一"；没做任何闭环比赛、没上传、没动槽位；对手座位那条只证否了"抄本轮新到的件"，没证否"抄了我们没有的公开件"。
 
+### 4.8 第58卡 B 阶段（操作者追问后加登记，跑前注册）：本地池里到底有没有"全胜者"，以及环在不在
+
+- **问题与规模**：登记带次 `260906120-260906127`（`check_seed_band_free --strict` 读出 FREE、缓存内 0 行）上 8 支对象两两配对 = 28 边、448 局、0 错 0 非法；门槛与资助线照 A 阶段不动。产物 `src/agent/experiments/results/oss_arrivals_refresh_20260926/stage_b_edge_statistics.json`，外部证据 `replay_catalog/references/oss-pool-cycle-2026-09-26.json`。
+- **环被直接量出来了（一条三边全过门的环）**：`ahmedberatozer/…v53-opening-signature@20fe549dd457` 赢 `goodpjw2008/…melon-threshold-squeeze-2749@a46d3f67db60` **＋2,544/簇**（7胜1负簇）→ melon 赢 `pipe18` **＋14,582**（8/0）→ `pipe18` 赢 v53 **＋659**（8/0）。算器 `tools/oss_panel_edge_statistics.py` 里的 `find_cycles` 只认三边全过门的三角形，未分辨边不参与，所以这条不是噪声拼出来的。
+- **没有任何一支打赢全部本地代码**：`9352d53d4a37`（本轮新到的 sovereign）7 边 **1 胜 0 负 6 未分辨**（唯一过门的边是赢 melon ＋2,859，8/0）；melon 4 胜 3 负；`population-robust@98df1455ad92` 与 `v15-market-stack@d6565929be52` 4 胜 1 负；v53 只有 1 胜却输 5 边。
+- **A 阶段那条"干净扫过三考官"没有复现**：同一条 `sovereign vs pipe18` 边，A 阶段是 ＋1,188（se 394，7/1）过门，B 阶段新带次只有 ＋359（se 290，6/2）＝未分辨。⇒ 换带次买到的仍然是撤销，与第51-52卡的结论同向：**500 金币以上的单边证据必须在第二条带次上重跑才可用**。
+- **我们已上线的那版就是同一 kernel 的旧字节**：`80b97ae30c0f` 是 nb1（提交号 `56506970`）里 `main.py` 的哈希（见 `docs/SUBMISSIONS.md` 的 upstream identity 段）。新旧直接对打 **中位 −258/簇（0胜7负簇，未过 500 地板）＝量不出增益**；反倒是旧版赢 melon ＋2,679、赢 v53 ＋709（8/0）。⇒ "把作者今天这版换上去"在本地判据下**不是强度动作**。
+- **顺带抓到的两处身份卫生问题**：`98df1455ad92` 与 `d6565929be52` 在 8 簇上终局差**逐簇精确为 0**（对 melon 的边也逐位相同）⇒ 同一玩家的两个上架标签，09-21 那次查重没归组；`3a6f9948ab10` 这个上架标签指向内容哈希 `a46d3f67db60`（`name_matches_content: false`）。
+- **给操作者的判断**：G-A 那句"打赢本地池"今天有了可引用的反面证据——**本地池内不存在全胜者，且存在实证的环**；同时"赢下本地池"本身也不覆盖榜上打赢我们的那份（它不在 109 个本地候选里）。
+
 ## 5. 证据与维护规则
 
 - 引擎/代码事实以 pin 和确定性测试为准；开源来源、top-tier 回放、自身回放分别记录，不混用因果与相关。

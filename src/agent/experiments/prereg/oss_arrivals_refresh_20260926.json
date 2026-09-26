@@ -90,6 +90,16 @@
   "no_object_won_every_edge_it_played": true,
   "opponent_seat_verdict": "NO_LOCAL_PAYLOAD_REPRODUCES_THIS_SEAT over 109 candidates; closest 66/719 (haideptry/the-2965-master-hybrid-engine) and 70/719 (this arrival)",
   "consequence": "the pool defined by G-A now contains a stronger public object than v53, so every later candidate must also be played against 9352d53d4a37",
+  "stage_b": {
+   "measured_at": "2026-09-26T12:05:00+00:00",
+   "evidence": "src/agent/experiments/results/oss_arrivals_refresh_20260926/stage_b_edge_statistics.json and replay_catalog/references/oss-pool-cycle-2026-09-26.json",
+   "answer_to_the_question": "no local object wins every edge, and the pool is cyclic with a fully decided triangle: 20fe549dd457 beats a46d3f67db60 (melon) by +2544, melon beats pipe18 by +14582, pipe18 beats 20fe549dd457 by +659 coins per cluster",
+   "sovereign_record": "9352d53d4a37: 1 decided win (+2859 over melon), 0 decided losses, 6 undifferentiated of 7 edges",
+   "stage_a_edge_that_did_not_replicate": "sovereign versus pipe18: +1188 (se 394) on band 260906110-260906117, +359 (se 290) on band 260906120-260906127",
+   "update_versus_what_we_already_shipped": "the shipped nb1 main.py is 80b97ae30c0f, the same kernel title with different bytes; head to head median -258 coins per cluster, under the 500 floor, so the author's update buys no measured gain",
+   "identity_hygiene": "98df1455ad92 and d6565929be52 are one player (8 clusters of exactly 0 difference), and staged label 3a6f9948ab10 carries content a46d3f67db60",
+   "revised_consequence": "beating the local pool is not a well-defined target: the pool has no undefeated object and contains a decided cycle, and neither in-slot candidate covers the outside object that beat us by 22,026"
+  },
   "not_established": [
    "melon, population-v15 and our own shipping lines were not in this panel, so this is not a pool-wide first place",
    "no closed-loop gate was run and nothing was uploaded",

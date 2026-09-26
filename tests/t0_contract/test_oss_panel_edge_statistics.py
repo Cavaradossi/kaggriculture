@@ -60,6 +60,27 @@ def test_a_seat_mirror_pair_counts_as_one_cluster_not_two():
     assert mirrored[0]["verdict"] == "TOO_FEW_CLUSTERS_TO_JUDGE"
 
 
+def test_a_cycle_needs_all_three_edges_decided_and_is_reported_once():
+    from tools.oss_panel_edge_statistics import find_cycles
+
+    def edge(winner, loser):
+        return {"identity": sorted([winner, loser]), "winner": winner}
+
+    undecided = {"identity": ["melon", "v53"], "winner": None}
+    triangle = find_cycles([edge("v53", "melon"), edge("melon", "pipe18"),
+                            edge("pipe18", "v53"), undecided])
+    assert len(triangle) == 1
+    assert set(triangle[0]["objects"]) == {"v53", "melon", "pipe18"}
+    assert {e["winner"] for e in triangle[0]["edges"]} == {"v53", "melon", "pipe18"}
+
+    # One undifferentiated edge breaks the cycle: it is not reported as a ranking either way.
+    broken = find_cycles([edge("v53", "melon"), undecided, edge("pipe18", "v53")])
+    assert broken == []
+    assert find_cycles([edge("a", "b"), edge("b", "c"), edge("c", "a"),
+                        edge("x", "y"), edge("y", "x")]) == find_cycles(
+        [edge("a", "b"), edge("b", "c"), edge("c", "a")])
+
+
 def test_subject_tally_separates_wins_from_edges_the_panel_cannot_resolve():
     played = rows(260906200, "a", "b", 1000) + rows(260906201, "a", "b", 1200)
     played += rows(260906200, "c", "b", 8500) + rows(260906201, "c", "b", 8520)
