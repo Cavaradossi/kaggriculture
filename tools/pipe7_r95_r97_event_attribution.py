@@ -18,6 +18,7 @@ if str(ROOT) not in sys.path:
 from kaggle_environments import make
 from tools import pipe7_joint_terminal_assignment as common
 from tools.isolated_file_agent import IsolatedFileAgent, ObservedAgent
+from tools.pinned_source_identity import match_raw_pin
 
 PARENT_LINE = "        result=_r95_replenish(observation,result)"
 ABLATION_LINE = "        result=result  # SELF-DEVELOPED PIPE7 R95 ABLATION"
@@ -32,21 +33,32 @@ def _source_identity(path: Path) -> dict:
     }
 
 
+def check_registered_identity(label: str, registered: dict, root: Path) -> str:
+    """Bind a control to its registration, and say which byte form carries the registered raw hash.
+
+    The canonical hash is the one that must match: it is line-ending independent, and it is what the
+    transform checks below compare against, so nothing runs that was not registered. The raw hash was
+    recorded from a working copy, and on this repository Git may hand a checked-out text file back with
+    CRLF while the commit stores LF, so the raw pin is accepted from the working copy, from the
+    committed bytes, or from their CRLF image -- and refused against anything else.
+    """
+    relative = registered["source"]
+    path = root / relative
+    here = _source_identity(path)
+    if here["canonical_sha256"] != registered["canonical_sha256"]:
+        raise ValueError(f"{label} canonical identity mismatch: {here['canonical_sha256']} "
+                         f"!= registered {registered['canonical_sha256']}")
+    return match_raw_pin(relative, registered["raw_sha256"], worktree_path=path)
+
+
 def build_sources(prereg: dict, parent_output: Path, ablation_output: Path) -> dict:
     parent = ROOT / prereg["controls"]["pipe7_parent"]["source"]
     ablation = ROOT / prereg["controls"]["r95_ablation"]["source"]
+    parent_form = check_registered_identity("pipe7_parent", prereg["controls"]["pipe7_parent"], ROOT)
+    ablation_form = check_registered_identity("r95_ablation", prereg["controls"]["r95_ablation"], ROOT)
     parent_identity = _source_identity(parent)
     ablation_identity = _source_identity(ablation)
-    if parent_identity != {
-        "raw_sha256": prereg["controls"]["pipe7_parent"]["raw_sha256"],
-        "canonical_sha256": prereg["controls"]["pipe7_parent"]["canonical_sha256"],
-    }:
-        raise ValueError(f"parent identity mismatch: {parent_identity}")
-    if ablation_identity != {
-        "raw_sha256": prereg["controls"]["r95_ablation"]["raw_sha256"],
-        "canonical_sha256": prereg["controls"]["r95_ablation"]["canonical_sha256"],
-    }:
-        raise ValueError(f"ablation identity mismatch: {ablation_identity}")
+    print(f"registered controls verified: parent via {parent_form}, ablation via {ablation_form}")
 
     parent_bytes = common.canonical_bytes(parent)
     parent_source = parent_bytes.decode("utf-8")
