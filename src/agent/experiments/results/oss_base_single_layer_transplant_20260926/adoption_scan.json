@@ -1,0 +1,107 @@
+{
+ "kind": "oss_guard_adoption_scan",
+ "packages_scanned": 12,
+ "any_package_carries_the_guard": false,
+ "packages": [
+  {
+   "package": "ahmedberatozer__kaggriculture-v50-early-yarn-commit",
+   "entry": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v50-early-yarn-commit\\main.py",
+   "entry_sha256_12": "044a26601be2",
+   "guard_definitions": 0,
+   "guard_call_sites": 0,
+   "carries_the_guard": false
+  },
+  {
+   "package": "ahmedberatozer__kaggriculture-v51-lean-flock",
+   "entry": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v51-lean-flock\\main.py",
+   "entry_sha256_12": "c1e3590d02e4",
+   "guard_definitions": 0,
+   "guard_call_sites": 0,
+   "carries_the_guard": false
+  },
+  {
+   "package": "ahmedberatozer__kaggriculture-v52-lean-flock-yarn-route",
+   "entry": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v52-lean-flock-yarn-route\\main.py",
+   "entry_sha256_12": "8c0f7d90db96",
+   "guard_definitions": 0,
+   "guard_call_sites": 0,
+   "carries_the_guard": false
+  },
+  {
+   "package": "ahmedberatozer__kaggriculture-v53-opening-signature",
+   "entry": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v53-opening-signature\\main.py",
+   "entry_sha256_12": "20fe549dd457",
+   "guard_definitions": 0,
+   "guard_call_sites": 0,
+   "carries_the_guard": false
+  },
+  {
+   "package": "ahmedberatozer__kaggriculture-v54-funding-order",
+   "entry": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v54-funding-order\\main.py",
+   "entry_sha256_12": "5fbb75c9c40e",
+   "guard_definitions": 0,
+   "guard_call_sites": 0,
+   "carries_the_guard": false
+  },
+  {
+   "package": "ahmedberatozer__kaggriculture-v54-productive-wheat-and-patient",
+   "entry": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v54-productive-wheat-and-patient\\main.py",
+   "entry_sha256_12": "5fbb75c9c40e",
+   "guard_definitions": 0,
+   "guard_call_sites": 0,
+   "carries_the_guard": false
+  },
+  {
+   "package": "ahmedberatozer__kaggriculture-v55-funding-order",
+   "entry": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v55-funding-order\\main.py",
+   "entry_sha256_12": "f09034624844",
+   "guard_definitions": 0,
+   "guard_call_sites": 0,
+   "carries_the_guard": false
+  },
+  {
+   "package": "ahmedberatozer__kaggriculture-v55-one-turn-market-race-edge",
+   "entry": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v55-one-turn-market-race-edge\\main.py",
+   "entry_sha256_12": "f09034624844",
+   "guard_definitions": 0,
+   "guard_call_sites": 0,
+   "carries_the_guard": false
+  },
+  {
+   "package": "ahmedberatozer__kaggriculture-v56-funding-order",
+   "entry": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v56-funding-order\\main.py",
+   "entry_sha256_12": "a1ad0fd1d174",
+   "guard_definitions": 0,
+   "guard_call_sites": 0,
+   "carries_the_guard": false
+  },
+  {
+   "package": "ahmedberatozer__kaggriculture-v56-smarter-seeds-and-fertilizer",
+   "entry": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v56-smarter-seeds-and-fertilizer\\main.py",
+   "entry_sha256_12": "a1ad0fd1d174",
+   "guard_definitions": 0,
+   "guard_call_sites": 0,
+   "carries_the_guard": false
+  },
+  {
+   "package": "ahmedberatozer__kaggriculture-v57-funding-order",
+   "entry": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v57-funding-order\\main.py",
+   "entry_sha256_12": "2ee689fdc58f",
+   "guard_definitions": 0,
+   "guard_call_sites": 0,
+   "carries_the_guard": false
+  },
+  {
+   "package": "ahmedberatozer__kaggriculture-v57-funding-order-invariant",
+   "entry": "D:\\project\\kaggriculture\\.research\\open_source\\extracted_agents\\ahmedberatozer__kaggriculture-v57-funding-order-invariant\\main.py",
+   "entry_sha256_12": "2ee689fdc58f",
+   "guard_definitions": 0,
+   "guard_call_sites": 0,
+   "carries_the_guard": false
+  }
+ ],
+ "card": "CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926",
+ "reading": "the guard appears in no v5x release of this line, including the three releases whose own title is funding-order",
+ "meaning": "our graft reintroduces an experiment the line author stopped shipping; the result must be read as a recombination, not as a new idea",
+ "command": "python tools/oss_layer_graft.py --adoption-scan <extracted open-source packages>"
+}

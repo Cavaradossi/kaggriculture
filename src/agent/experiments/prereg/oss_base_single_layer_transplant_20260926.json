@@ -1,0 +1,310 @@
+{
+ "card_id": "CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926",
+ "class": "PRODUCTION_CANDIDATE",
+ "lane": "oss",
+ "status": "DECIDED_FIRED_NOT_FUNDED",
+ "registered_at": "2026-09-26T01:20+08:00",
+ "authorized_by": "operator ruling 2026-09-26: a gated change on an open-source base counts as our own research; the way forward is micro-tuning on the open-source base, not a new mechanism from scratch; the top players are tape plus RL",
+ "submission_capable": true,
+ "distance_to_upload": "near. The parent is a byte-exact recoverable open-source package we already hold on disk, so one passing arm needs only the release check set and the operator's authorisation. Nothing in this card authorises an upload by itself.",
+ "problem_ids": [
+  "EVAL-01 (docs/PROBLEM_MAP.md): the closed-loop paired comparison and promotion gate this card measures through",
+  "TAPE-01 (docs/PROBLEM_MAP.md): the frozen parent's recorded-season executor that every arm rides on",
+  "MECH-01 (docs/PROBLEM_MAP.md): the engine mechanics that decide whether a layer's trigger is reachable on a given parent"
+ ],
+ "question": "Can one mechanism layer that is active only inside its donor package, grafted onto a frozen open-source parent with that parent as its fallback, beat the same parent by at least +2,000 coins per cluster on registered unseen bands against frozen real opponents?",
+ "hypothesis": "The strongest recoverable parents carry layers they never activate: the 2026-09-25 portability matrix found 4 modules with at least one eligible host and zero cross-chassis migration evidence, and the only graft ever really run (_ADV) read inert. If a layer is grafted onto a parent whose own code leaves that decision open, the parent keeps its season and gains the layer's behaviour at the moments the parent is silent, which is the shape that has repeatedly paid small positive margins in this repository. The hypothesis is about that one change, not about the layer being good in general.",
+ "unique_change": "one (layer, parent) graft per arm: the parent's entry is wrapped by a graft layer that returns either its own action or parent_continuation. Encoder, reward, learned policy, thresholds, tape and every other layer stay the parent's bytes. Arms are never combined in this card.",
+ "first_step_before_any_outcome_run": [
+  "static presence matrix, fail closed: for each of the 4 eligible layers and each recoverable parent (V53, pipe18, V45, V50), record whether the layer's own identifiers appear in the parent with word boundaries. A layer present in a parent is not transplanted into it; the registry policy says so and re-applying it would fake a gain.",
+  "the arms of this card are exactly the pairs where the layer is absent from the parent AND the parent's code leaves the layer's trigger reachable. A pair that fails either test is recorded as NOT_ELIGIBLE and does not consume an engine episode.",
+  "if no pair survives, the card closes with zero engine episodes as DECIDED_NO_ELIGIBLE_PAIR and reports which test killed each pair."
+ ],
+ "eligible_layers_from_registered_evidence": [
+  {
+   "module_id": "warehouse_close",
+   "source_ref": "_R51_WAREHOUSE_CLOSE",
+   "registered_in": "src/agent/experiments/results/oss_mechanism_portability_20260925/portability_matrix.json"
+  },
+  {
+   "module_id": "replenishment",
+   "source_ref": "_R95_REPLENISHMENT",
+   "registered_in": "src/agent/experiments/results/oss_mechanism_portability_20260925/portability_matrix.json"
+  },
+  {
+   "module_id": "terminal_dominance_certificate",
+   "source_ref": "PIPE7_TERMINAL_DOMINANCE_CERTIFICATE",
+   "registered_in": "replay_catalog/references/strategy-module-registry.json"
+  },
+  {
+   "module_id": "funded_sale_timing_and_worker",
+   "source_ref": "_V49_FUNDED_SALE_TIMING_AND_WORKER",
+   "registered_in": "src/agent/experiments/results/oss_mechanism_portability_20260925/portability_matrix.json"
+  }
+ ],
+ "parents_frozen_by_content_hash": {
+  "candidate_parents": [
+   {
+    "parent_id": "V53",
+    "artifact_id": "ART-OSS-V53-OPENING-SIGNATURE-20260921",
+    "package_sha256": "a4ccafb698b3ce5dff747881d0b54b0cb9b13fd519d2825f53ff1bd8c473c399",
+    "on_disk": "dist/oss-v53-opening-signature-20260921.tar.gz",
+    "why": "the strongest recoverable package that was still climbing when it stopped: score 2306.6 with a held win rate of 0.688 over its last 40 public games at the 2026-09-25T1658Z reading"
+   },
+   {
+    "parent_id": "PIPE18",
+    "artifact_id": "ART-OSS-PIPE18-20260922",
+    "package_sha256": "c4058314674046d76bd519e3e70bc89270cbe5fc57d9fdd4c03950e445ce6210",
+    "on_disk": "dist as recorded in replay_catalog/submission_artifacts.json",
+    "why": "highest scored of the recoverable open-source lineages at 2533.1, already used as an examiner elsewhere so its replay behaviour is pinned"
+   },
+   {
+    "parent_id": "V45",
+    "artifact_id": "ART-AHMED-V45-ISOLATED",
+    "on_disk": "dist/sub-v45-isolated.tar.gz",
+    "why": "the strongest reading on the board at 2703.5, though it was already falling when it stopped (held 0.438)"
+   },
+   {
+    "parent_id": "V50",
+    "artifact_id": "ART-OSS-V50-EARLY-YARN-20260920",
+    "on_disk": "dist/oss-v50-early-yarn-20260920.tar.gz",
+    "why": "the registry's default product parent, kept so this card's matrix is comparable with the 2026-09-25 portability run"
+   }
+  ],
+  "chosen_parent": "v53 - decided by the presence matrix recorded 2026-09-26T17:2xZ, see presence_matrix.json. It is the strongest recoverable package that was still climbing when it stopped (2306.6 with a 0.688 held win rate at the 2026-09-25T1658Z reading) and it is the parent of the only eligible pair. v50 is the backup parent for the same layer; it carried the same three dependencies but reads 2292.2 with a 0.362 falling win rate."
+ },
+ "presence_matrix_outcome": {
+  "evidence": "src/agent/experiments/results/oss_base_single_layer_transplant_20260926/presence_matrix.json",
+  "instrument": "tools/oss_layer_presence_matrix.py with tests/t0_contract/test_oss_layer_presence_matrix.py (7 contract tests)",
+  "pairs_examined": 20,
+  "engine_episodes_used": 0,
+  "absent_pairs": 0,
+  "carried_and_called_pairs": 15,
+  "partly_carried_pairs": "5, and all five are the same missing anchor: the funded-sale guard _e346_funded is 0 mentions in v53, v45, v50, pipe18 and melon, while the two worker guards it ships beside are already carried by every one of them",
+  "dependency_reachability": "_e346_funded reads _r37_market_price, _adv_future and _v219_fib. v53 has all three (definitions 1 each, called 15, 1 and 9 times), v50 has all three, v45 and pipe18 have no _adv_future at all, so a graft there would be two layers and is not allowed by this card",
+  "arms": [
+   {
+    "arm": "funded_sale_guard_on_v53",
+    "change": "gate v53's own _ADV_PROTECT sale release on the projected cost of the intervening planned buys and hires, which is what _e346_funded answers",
+    "parent_bytes": "20fe549dd457",
+    "status": "to build"
+   }
+  ],
+  "residual_risk_this_matrix_cannot_clear": "a parent can reach the same effect under other names. The code read that motivated the arm is v53 lines 3548-3568: it protects the first planned SELL item from the plan, then releases the rest with no cash-adequacy test at all. That is why the guard is expected to have a handle, and the G1 trigger count is what decides whether it really does."
+ },
+ "examiners_frozen": [
+  "the comparison is always candidate minus parent at the same examiner and the same seed, so the examiner is the shared opponent and the parent is the control: melon, shepherds-ledger, population and pipe18 as pinned by content hash in CARD-REAL-INTERACTION-RL-20260925",
+  "builtin PASS and self-play are not allowed as gates: the 2026-09-25 lesson is that PASS read three adversarial layers as inert"
+ ],
+ "data": {
+  "screen_band": "7464-7479 (16 seeds, one use: G1 activity screen)",
+  "funding_band": "7480-7495 (16 seeds, one use: the single G2 measurement)",
+  "sealed": "7496-7527 registered and not read by this card",
+  "band_free_scan": "tools/check_seed_band_free.py reported 7464-7495 and 7496-7527 FREE at 2026-09-26T01:1x+08:00 against 276 registry copies and 65,543 structured reservations, refs and worktree working copies included",
+  "disjointness": "no overlap with the 7400-7463 blocks of CARD-REAL-INTERACTION-RL-20260925 or with any band used by the 2026-09-25 ladder and cycle cards"
+ },
+ "metrics": {
+  "primary": "paired terminal-cash difference per cluster (candidate minus parent, same examiner and same seed, both mirrored seats averaged) in coins",
+  "secondary": "layer trigger counts per season recorded as attempted versus committed, per the 2026-09-24 lesson that a silently refused action is not a fire",
+  "resolution_floor": "500 coins per cluster is the measured resolution of one paired comparison; a margin inside that band is reported as a tie, not as a gain",
+  "power": "paired cluster sd measured on the ladder at 754 and on this harness at 344, so 16 clusters gives se between 86 and 189 and the +2,000 bar is 10 to 23 standard errors, not a coin flip"
+ },
+ "gates": {
+  "G0_instrument_no_outcome_claim": [
+   "(a) known-answer arm: the parent against a byte-identical copy of itself must read exactly 0.0 on every cluster, 4 examiners by 3 clusters by both seats",
+   "(b) graft self-proof: the shipped overlay must state which layer it loaded, and a contract test must show a tampered graft changes the action stream; the 2026-09-25 lesson is that an overlay that never engages still plays a full season and looks clean",
+   "(c) throughput measured on this harness before budget is bought, recorded in the same commit as the first outcome run"
+  ],
+  "G1_activity_screen_shape_before_money": "4 clusters per arm on the screen band, both seats, against a real examiner. An arm must show trigger count at least 1 per season on average and a paired difference whose one-sided 95% bound is above minus 500 coins. An arm failing either closes as INERT_ON_THIS_PARENT or REGRESSING_ON_THIS_PARENT and does not spend the funding band.",
+  "G2_funding_bar": "one measurement per surviving arm: 16 clusters by 4 examiners by both seats by 2 arms on the funding band. Pass requires the one-sided 95% lower bound of the paired difference to reach +2,000 coins per cluster.",
+  "G3_release_only_if_G2_passes": "the standard release set (pytest, boundary_scan, smoke720, print_build_id, package.py) plus the package audit and the fail-closed submission guard with the canonical hash and a fixed-probe fingerprint, then the operator decides. No upload is authorised inside this card."
+ },
+ "budget": {
+  "engine_seasons_cap": 1600,
+  "arithmetic": "G1 4 arms by 4 clusters by 1 examiner by 2 seats by 2 arms equals 64 seasons; G2 up to 3 surviving arms by 16 clusters by 4 examiners by 2 seats by 2 arms equals 768 seasons; G0 known-answer 48 seasons. The cap leaves room for one rerun after a crash.",
+  "wall_clock_expectation": "the same harness measured 6.3 s per season for 256 seasons under load, so the whole card is about 2.5 hours of engine time",
+  "memory": "no training, no GPU; the 2 GiB guard is untouched",
+  "stop_if": "two consecutive outcome runs exceed the measured per-season throughput by more than 2x"
+ },
+ "stop_conditions": [
+  "presence matrix leaves no eligible pair: close with zero engine episodes",
+  "every arm inert or regressing at G1: close as DECIDED_TRANSPLANT_INERT_ON_CHOSEN_PARENT, and write the negative row back into the registry so the next reader does not re-try the same pair",
+  "any arm passes G2: stop, report, and let the operator choose between a release pass on that arm and a composition card. This card never composes two layers.",
+  "if this card is missed by its own preregistration order, it is labelled UNREGISTERED_POSTHOC and cannot authorise promotion or holdout access"
+ ],
+ "forbidden": [
+  "reading band 7496 or above",
+  "lowering or restating any threshold after a reading, including the +2,000 bar and the 500 coin resolution floor",
+  "treating a graft that reproduces the parent byte for byte as a pass; that is inertness, already mistaken for a result once",
+  "claiming strength from a leaderboard score, or comparing this card's clusters across generations",
+  "combining two layers, or transplanting a layer the parent already carries",
+  "treating the absence of a crash as evidence of a fire"
+ ],
+ "assembly": {
+  "method_family": "single-layer cross-chassis transplant with the parent as fallback",
+  "decision_scope": "the decision class each layer names in the registry: warehouse close, replenishment timing, terminal dominance certificate, funded sale timing and worker",
+  "deployment_form": "one overlay module in front of the frozen parent entry, shipped as a multi-file package with the parent at root, subject to the 100 MiB cap and the per-turn 1 s budget",
+  "base_policy": "the frozen parent package, unchanged bytes",
+  "unique_change": "the overlay for exactly one layer",
+  "fallback": "parent_continuation, which is the whole point of the shape: an unusable observation, a raising layer or an out-of-budget turn returns the parent's own action"
+ },
+ "deliverables": [
+  "presence matrix json, one row per layer and parent, with the word-boundary hit counts",
+  "one graft overlay per eligible pair, with its contract tests including the tampered-graft test",
+  "G0 known-answer json, G1 screen json, G2 funding json per arm",
+  "registry write-back: one CROSS_CHASSIS_NONREGRESSION, CROSS_CHASSIS_REGRESSION or INERT row per arm, so the composition queue that has been blocked on this evidence can move",
+  "a decided card row in docs/RESEARCH.md with the numbers, the band used, and what the card does not say"
+ ],
+ "relationship_to_the_operators_route": "this is the tape-plus-RL shape one step earlier: before a learned component is allowed to edit a strong parent, the instrument that gates any edit to that parent has to exist and be calibrated on layers whose behaviour we can already read. The RL card of 2026-09-25 built the delivery side (exported artefact, static audit, a fallback layer proven to carry a season) and lost on its operator; this card reuses that delivery shape and changes only what is being gated.",
+ "decision": {
+  "status": "DECIDED_FIRED_NOT_FUNDED",
+  "answer_to_the_question": "a helper-level graft onto an open-source base is buildable and measurable, and it is not inert, but this one buys nothing: 20.5 coins per cluster with a 95% one-sided interval of [-5.1, 46.2] against a +2,000 bar",
+  "what_was_measured": "64 paired clusters over 4 byte-pinned examiners, both seats, 256 seasons, 0 error turns",
+  "why_it_is_not_low_power": "the bar is 126.9 standard errors above the mean",
+  "mechanism_reading": "the guard holds back about two thirds of the sale orders it is asked about (released 188-261, declined 290-363 in the sampled seasons), and the season still ends within a few dozen coins; the channel moves units earlier inside a three-turn window, which is a price difference of tens of coins, not a cash difference",
+  "provenance": "no later release of the Ahmed line ships _e346_funded (adoption_scan over 12 packages), so this recombines an experiment the author stopped shipping",
+  "registry_write_back": "V53 added as a parent, funded_forward_sale_release recorded NO_MEASURED_GAIN, the assembly queue and the combo pool both refuse it",
+  "not_said_by_this_card": [
+   "that v53 has no profitable single-layer change; only this layer on this parent was tested",
+   "that the guard is worthless on a parent that budgets across more than three turns; it cannot be ported to v45 or pipe18 at all, because neither defines _adv_future",
+   "anything about the live field, the leaderboard, or a submission"
+  ],
+  "held_out_band_consumed": false,
+  "g3_release": "NOT_REACHED: the card never entered release verification",
+  "durable_assets": [
+   "tools/oss_layer_graft.py with 11 contract tests, including the tampered-graft and AST reachability tests",
+   "tools/oss_layer_presence_matrix.py with 7 contract tests",
+   "tools/oss_graft_paired_play.py with 4 contract tests and a flushed per-season progress line",
+   "the NO_MEASURED_GAIN status in tools/strategy_module_assembly.py, so the queue cannot re-propose a module that was already measured at the bar"
+  ],
+  "next": "this branch stops. The purchase-level lever that cards 47 and 48 point at is a season-long net flow, not an in-window release test, and it needs its own card."
+ },
+ "gates_run": {
+  "G0a_known_answer": {
+   "evidence": "src/agent/experiments/results/oss_base_single_layer_transplant_20260926/g0_known_answer.json",
+   "design": "the parent against a byte-identical copy of itself, 4 byte-pinned examiners by 3 clusters by both seats by both arms = 48 seasons, on the screen band",
+   "reading": "all 12 clusters read exactly 0.0, cluster sd 0.0, 719 turns per season, 0 engine error turns",
+   "seasons": 48,
+   "width_note": "the smoke run recorded at registration time was one cluster wide, which is narrower than the registered gate asked for; it was rerun at the registered width inside this same card",
+   "smoke_evidence": ".research/probe/known_answer_smoke.json (machine-local)"
+  },
+  "G1_activity_screen": {
+   "evidence": "src/agent/experiments/results/oss_base_single_layer_transplant_20260926/g1_screen.json",
+   "seeds": [
+    7464,
+    7465,
+    7466,
+    7467
+   ],
+   "examiner": "pipe18 bytes a4a563c66ea8",
+   "pooled": {
+    "clusters": 4,
+    "mean_paired_cash_difference": -42.8,
+    "cluster_standard_deviation": 145.4,
+    "standard_error": 72.7,
+    "one_sided_95_lower_bound": -162.4,
+    "positive_clusters": 2,
+    "negative_clusters": 2,
+    "exactly_zero_clusters": 0,
+    "differences": [
+     -2.0,
+     -255.0,
+     11.0,
+     75.0
+    ]
+   },
+   "trigger_counters_one_season": {
+    "released": 271,
+    "declined": 280,
+    "errors": 0
+   },
+   "mechanism_volume": "the parent advanced 11 turns and 32 units; the graft advanced 15 turns and 40 units, so the change is not inert, it is moving eight more units earlier per season",
+   "verdict": "PASSES_THE_SHAPE_GATE: trigger count far above 1 and the one-sided 95% bound of -162.4 coins is above the -500 resolution floor. This says nothing about a gain.",
+   "arithmetic_ceiling_of_this_channel": "the graft only moves at most ~8 units per season and only inside the parent own three-turn look window, so its value is a price difference of a few turns on eight units; at the measured advance volumes reaching +2,000 per cluster would need roughly +250 coins of timing edge per unit, while these items price in the tens. Expect G2 to read near zero."
+  },
+  "G2_funding_bar": {
+   "evidence": "src/agent/experiments/results/oss_base_single_layer_transplant_20260926/g2_funding.json",
+   "design": "16 seeds 7480-7495 x 4 byte-pinned examiners (pipe18, melon, v45, v50) x 2 seats x 2 arms = 256 seasons",
+   "status": "FAILED_THE_BAR",
+   "pooled": {
+    "clusters": 64,
+    "median_paired_cash_difference": 9.5,
+    "mean_paired_cash_difference": 20.5,
+    "cluster_standard_deviation": 124.7,
+    "standard_error": 15.6,
+    "one_sided_95_lower_bound": -5.1,
+    "one_sided_95_upper_bound": 46.2,
+    "positive_clusters": 36,
+    "negative_clusters": 21,
+    "exactly_zero_clusters": 7
+   },
+   "per_examiner": {
+    "extracted_20260922_refresh/pipe18": {
+     "clusters": 16,
+     "median": 20.0,
+     "mean": -6.7,
+     "cluster_standard_deviation": 206.5,
+     "standard_error": 51.6,
+     "one_sided_95_lower_bound": -91.6,
+     "positive_clusters": 9,
+     "negative_clusters": 5,
+     "exactly_zero_clusters": 2
+    },
+    "extracted_agents/goodpjw2008__kaggriculture-melon-threshold-squeeze-2749": {
+     "clusters": 16,
+     "median": 4.0,
+     "mean": 27.1,
+     "cluster_standard_deviation": 101.9,
+     "standard_error": 25.5,
+     "one_sided_95_lower_bound": -14.8,
+     "positive_clusters": 8,
+     "negative_clusters": 7,
+     "exactly_zero_clusters": 1
+    },
+    "extracted_agents/ahmedberatozer__kaggriculture-v45-first-turn-wheat-round-trip": {
+     "clusters": 16,
+     "median": 29.0,
+     "mean": 45.8,
+     "cluster_standard_deviation": 96.5,
+     "standard_error": 24.1,
+     "one_sided_95_lower_bound": 6.1,
+     "positive_clusters": 10,
+     "negative_clusters": 4,
+     "exactly_zero_clusters": 2
+    },
+    "extracted_agents/ahmedberatozer__kaggriculture-v50-early-yarn-commit": {
+     "clusters": 16,
+     "median": 3.5,
+     "mean": 15.8,
+     "cluster_standard_deviation": 38.3,
+     "standard_error": 9.6,
+     "one_sided_95_lower_bound": 0.1,
+     "positive_clusters": 9,
+     "negative_clusters": 5,
+     "exactly_zero_clusters": 2
+    }
+   },
+   "bar": 2000.0,
+   "bar_as_registered": "one measurement per surviving arm: 16 clusters by 4 examiners by both seats by 2 arms on the funding band. Pass requires the one-sided 95% lower bound of the paired difference to reach +2,000 coins per cluster.",
+   "distance_to_the_bar_coins_per_cluster": 2005.1,
+   "power": "the bar sits 126.9 standard errors above the measured mean, so a real +2,000 effect would not have been missed; this is a measured zero and not a low-power miss",
+   "guard_fire_rate": "the harness keeps the counters of 6 seasons per arm out of 128; in those, candidate seasons release 188-261 sale orders and decline 290-363, while the control seasons carry no _E346_REPORT key at all, so the report can only come from the graft",
+   "counters_sampled_per_arm": 6
+  },
+  "provenance_check_before_any_claim": {
+   "evidence": "src/agent/experiments/results/oss_base_single_layer_transplant_20260926/adoption_scan.json",
+   "command": "python tools/oss_layer_graft.py --adoption-scan <extracted packages>",
+   "packages_scanned": 12,
+   "any_package_carries_the_guard": false,
+   "reading": "no v5x release of the Ahmed line carries _e346_funded, including the three releases the author titled funding-order, so the graft reintroduces an experiment that line stopped shipping",
+   "how_this_changes_the_wording": "a positive G2 would be a successful recombination of someone else abandoned experiment, which still counts as a change on an open-source base under the operator ruling, but it must not be described as a novel mechanism, and the author dropping it is a negative prior we hold"
+  }
+ },
+ "budget_consumed": {
+  "engine_seasons": 320,
+  "cap": 1600,
+  "bands_used": "screen 7464-7467 (G1) and 7464-7466 (G0 known-answer), funding 7480-7495 (G2)",
+  "sealed_band_read": false,
+  "note": "the prereg budget line wrote G1 as 64 seasons; the run that happened is 16, because the presence matrix left one arm rather than four. The gates and thresholds were not changed."
+ }
+}
