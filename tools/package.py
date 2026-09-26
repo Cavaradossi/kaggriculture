@@ -29,6 +29,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import shutil
 import gzip
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -362,50 +363,24 @@ def smoke(archive, observation, configuration, python=None, no_site=True):
                        % (out.stdout, out.stderr))
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("-o", "--out", default=os.path.join(ROOT, "sub.tar.gz"))
-    ap.add_argument("--legacy", action="store_true", help="package the retained Hungarian policy")
-    args = ap.parse_args()
+def check_packaged_agent(archive):
+    """Run the archive through the pinned loader and apply the fail-closed package rules.
 
-    problems = verify_params() if args.legacy else []
-    if problems:
-        print("ARTIFACT VERIFY FAILED:")
-        for p in problems:
-            print("  -", p)
-        return 1
-
-    build(args.out, legacy=args.legacy)
-    info = inspect(args.out)
-    print("archive : %s (%.1f KiB, %d members)"
-          % (args.out, info["size"] / 1024.0, len(info["names"])))
-    print("root main.py : %s" % info["has_root_main"])
-    print("escaping members : %s" % (info["escaping"] or "none"))
-    print("pycache members  : %s" % (info["pycache"] or "none"))
-    print("canonical sha256 : %s" % canonical_content_sha256(args.out))
-
-    if info["size"] > MAX_BYTES:
-        print("FAIL: archive exceeds the 100 MiB submission ceiling")
-        return 1
-    if not info["has_root_main"] or info["escaping"] or info["pycache"]:
-        print("FAIL: archive layout is not submission-safe")
-        return 1
-    missing = missing_production_members(info["names"], args.legacy)
-    if missing:
-        print("FAIL: production package must carry %s beside main.py" % ", ".join(missing))
-        return 1
-
+    Returns True only when Kaggle would call `agent(observation, configuration)` and that call
+    produced a non-empty action: a schema-valid default PASS also satisfies the schema, which is
+    how 720 no-op turns once scored as a green package.
+    """
     sys.path.insert(0, ROOT)
     from kaggle_environments import make
     env = make("kaggriculture", configuration={"seed": 0})
     obs = json.loads(json.dumps(env.state[0].observation))
     cfg = json.loads(json.dumps(env.configuration))
-    res = smoke(args.out, obs, cfg)
+    res = smoke(archive, obs, cfg)
     print("smoke (-S, empty dir) : ok=%s keys=%s" % (res["ok"], res["keys"]))
     print("kaggle-selected callable : %s/%s" % (res["selected"], res["argcount"]))
     if res["outside"]:
         print("FAIL: modules loaded from outside the package: %s" % res["outside"])
-        return 1
+        return False
     # SUB-001: Kaggle takes the LAST callable in main.py's globals and truncates
     # the args to its co_argcount. Anything other than `agent` taking exactly
     # (observation, configuration) means the submission will run something else.
@@ -413,10 +388,10 @@ def main():
         print("FAIL: Kaggle would call %r with %s arg(s), not agent(observation, "
               "configuration). `agent` must be the LAST callable bound in main.py."
               % (res["selected"], res["argcount"]))
-        return 1
+        return False
     if not res["ok"]:
         print("FAIL: packaged agent did not return a valid action")
-        return 1
+        return False
     # A schema-valid action is not enough: the engine's default PASS is also
     # schema-valid, which is precisely how 720 no-op turns scored as a green
     # package. On a fresh board the agent has money and empty land, so a
@@ -425,9 +400,88 @@ def main():
         print("FAIL: packaged agent returned the default PASS action on step 0 "
               "(farmer PASS, no hands, no market). This is the zero-action "
               "signature -- the agent pipeline is not running.")
-        return 1
+        return False
     print("PACKAGE OK")
-    return 0
+    return True
+
+
+def build_file_agent_archive(dest, main_py, declare_agent_name=False):
+    """Package one standalone payload as the isolated file-agent archives already shipped look.
+
+    The loader takes the last *newly bound* module-level callable, and CPython keeps a key at its
+    first insertion position when the name is reassigned. So a payload ending with
+    `agent = kaggle_submission_agent` can still be outranked by an inner function defined under a
+    name bound later, and renaming the existing binding changes nothing. Measured 2026-09-26 on
+    haideptry's updated sovereign: without help the selected callable was `hs4_ig_agent`, and the
+    single `agent.__name__` line the 2026-09-24 uploads carried was not enough on its own. The
+    appended pair binds a fresh name to the payload's own `agent` and names it `agent`, which is
+    what SUB-001 asserts. Line endings are normalised because the same bytes otherwise hash
+    differently per checkout platform.
+    """
+    with open(main_py, "rb") as handle:
+        source = handle.read().replace(b"\r\n", b"\n")
+    if declare_agent_name:
+        source += (b"\n# kaggle loader: the last newly bound module-level callable must be named"
+                   b" agent\nagent_entry_point = agent\nagent_entry_point.__name__ = \"agent\"\n")
+    staging = tempfile.mkdtemp(prefix="file_agent_")
+    try:
+        staged = os.path.join(staging, "main.py")
+        with open(staged, "wb") as handle:
+            handle.write(source)
+        build_file_agent(dest, staged)
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
+    return hashlib.sha256(source).hexdigest()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("-o", "--out", default=os.path.join(ROOT, "sub.tar.gz"))
+    ap.add_argument("--legacy", action="store_true", help="package the retained Hungarian policy")
+    ap.add_argument("--file-agent", metavar="MAIN_PY",
+                    help="package one standalone main.py as an isolated file-agent archive")
+    ap.add_argument("--declare-agent-name", action="store_true",
+                    help="with --file-agent: append the agent name declaration the Kaggle loader needs")
+    args = ap.parse_args()
+
+    if args.file_agent:
+        member_sha = build_file_agent_archive(args.out, args.file_agent, args.declare_agent_name)
+        print("file agent payload : %s" % args.file_agent)
+        print("member main.py sha256 : %s" % member_sha)
+    else:
+        problems = verify_params() if args.legacy else []
+        if problems:
+            print("ARTIFACT VERIFY FAILED:")
+            for problem in problems:
+                print("  -", problem)
+            return 1
+        build(args.out, legacy=args.legacy)
+
+    info = inspect(args.out)
+    print("archive : %s (%.1f KiB, %d members)"
+          % (args.out, info["size"] / 1024.0, len(info["names"])))
+    print("root main.py : %s" % info["has_root_main"])
+    print("escaping members : %s" % (info["escaping"] or "none"))
+    print("pycache members  : %s" % (info["pycache"] or "none"))
+    with open(args.out, "rb") as handle:
+        print("archive sha256        : %s" % hashlib.sha256(handle.read()).hexdigest())
+    print("canonical sha256 v1/v2/v3 : %s / %s / %s" % (
+        canonical_content_sha256_v1(args.out), canonical_content_sha256_v2(args.out),
+        canonical_content_sha256_v3(args.out)))
+
+    if info["size"] > MAX_BYTES:
+        print("FAIL: archive exceeds the 100 MiB submission ceiling")
+        return 1
+    if not info["has_root_main"] or info["escaping"] or info["pycache"]:
+        print("FAIL: archive layout is not submission-safe")
+        return 1
+    if not args.file_agent:
+        missing = missing_production_members(info["names"], args.legacy)
+        if missing:
+            print("FAIL: production package must carry %s beside main.py" % ", ".join(missing))
+            return 1
+
+    return 0 if check_packaged_agent(args.out) else 1
 
 
 if __name__ == "__main__":
