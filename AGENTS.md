@@ -98,13 +98,12 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 ## Sprint regime
 
 Before the final submission deadline the operator may declare a sprint window together with one named route.
-While the window is open, this section decides which process rules bind. The window's dates, the declared
-route, its gate chain and its budget live in `docs/ROUTE.md`, which is the only place they are written down;
-this file stays free of them. When the window closes, every default in the sections below applies again, and
-a conclusion produced under the regime states that it was. If local `main` is ahead of `origin/main`, the
-rule about branching from the latest fetched `origin/main` cannot be satisfied against the documents you were
-sent to read: start the branch from the local handover commit, say so in the branch's first record, and ask
-the operator to push.
+While the window is open, this section decides which process rules bind; the window's dates, the declared
+route, its gate chain and its budget live in `docs/ROUTE.md` alone. When the window closes, every default in
+the sections below applies again, and a conclusion produced under the regime states that it was. If local
+`main` is ahead of `origin/main`, the rule about branching from the latest fetched `origin/main` cannot be
+satisfied against the documents you were sent to read: start the branch from the local handover commit, say
+so in the branch's first record, and ask the operator to push.
 
 The unit of sprint work is a task brief, which replaces the research-card ceremony. A brief is three lines
 recorded in the route section of `docs/RESEARCH.md` before any outcome-bearing run: the single change, the
