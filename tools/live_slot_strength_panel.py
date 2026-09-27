@@ -1,0 +1,257 @@
+"""Rank our own live submissions by the win rate they are currently holding.
+
+Why this exists: the official leaderboard score of a submission is a Bradley-Terry estimate that
+keeps moving while the submission plays, and the final ranking is produced by one tournament over
+the episodes the last-two submissions collect after the deadline (docs/COMPETITION_OVERVIEW.md
+sections 1 and 4). So the number that informs a slot choice is not a frozen score reading but the
+win rate a package is holding against the pool it is currently matched into. Under rating-based
+matchmaking a package that wins more than half its games is rated below its strength and will climb,
+and one that wins less than half will fall; the whole-life win rate is biased upward because a fresh
+package is matched easy at first, so it is reported only as a reference.
+
+Inputs are two files produced by read-only Kaggle calls:
+  * the CSV dump of `kaggle competitions submissions --competition=kaggriculture --csv`
+  * a snapshot from tools/submission_episode_snapshot.py (public episodes, own-seat games excluded)
+
+Outputs one JSON document carrying captured_at, source and kind, plus a table on stdout. This tool
+never touches the network and decides nothing: the slot choice belongs to the operator.
+
+Run:  python tools/live_slot_strength_panel.py --submissions <list.csv> --snapshot <snapshot.json>
+          --out replay_catalog/references/live_slot_strength_panel_<stamp>.json
+          [--dist <dir with the uploaded tarballs>] [--min-public-games 40]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import statistics
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CONVERGED_WINDOW = 40
+
+
+def parse_time(value):
+    if not value:
+        return None
+    text = str(value).strip().replace("Z", "+00:00")
+    for pattern in ("%Y-%m-%d %H:%M:%S.%f", "%Y-%m-%d %H:%M:%S"):
+        try:
+            return datetime.strptime(text[:26], pattern).replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    try:
+        parsed = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
+
+def read_submission_list(path: Path):
+    """Parse the submission-list CSV dump into {submission_id: metadata}."""
+    lines = [line for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    header = next(index for index, line in enumerate(lines) if line.startswith("ref,"))
+    rows = {}
+    for row in csv.DictReader(lines[header:]):
+        key = (row.get("ref") or "").strip()
+        if not key.isdigit():
+            continue
+        score = (row.get("publicScore") or "").strip()
+        rows[key] = {
+            "file_name": (row.get("fileName") or "").strip(),
+            "uploaded_at": (row.get("date") or "").strip(),
+            "status": (row.get("status") or "").strip().replace("SubmissionStatus.", ""),
+            "public_score": float(score) if score else None,
+            "description": (row.get("description") or "").strip(),
+        }
+    return rows
+
+
+def read_registry(path: Path):
+    """Map submission id -> the registry row that says which artifact it was."""
+    if not path.is_file():
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    registry = {}
+    for artifact in payload.get("artifacts", []):
+        for submission_id in artifact.get("submission_ids", []):
+            registry[str(submission_id)] = {
+                "artifact_id": artifact.get("artifact_id"),
+                "artifact_status": artifact.get("status"),
+                "restore_eligible": artifact.get("restore_eligible"),
+                "package_source": artifact.get("source"),
+            }
+    return registry
+
+
+def package_on_disk(recorded: str, dist: Path) -> bool:
+    """Whether the tarball the registry names is present, under a checkout-independent rule.
+
+    Registry rows store either 'dist/<file>' or a bare path, and some keep a subdirectory under dist/,
+    so both the recorded layout and a flat layout are accepted: a missing file here only means the
+    actionability flag stays off, never that the package was never uploaded.
+    """
+    if not recorded:
+        return False
+    recorded_path = Path(recorded.replace("\\", "/"))
+    candidates = [dist / recorded_path.name, dist.parent / recorded_path]
+    if recorded_path.is_absolute():
+        candidates.insert(0, recorded_path)
+    return any(candidate.is_file() for candidate in candidates)
+def win_rate(rows):
+    decided = [row for row in rows if row.get("outcome") in ("W", "D", "L")]
+    if not decided:
+        return None, 0
+    value = sum(1.0 if row["outcome"] == "W" else 0.5 if row["outcome"] == "D" else 0.0 for row in decided)
+    return value / len(decided), len(decided)
+
+
+def submission_stats(rows, uploaded_at, captured_at) -> dict:
+    """One submission's public-game record: lifetime rate, held rate, and how fresh it is."""
+    public = sorted((row for row in rows
+                     if row.get("episode_type") == "public" and row.get("outcome") in ("W", "D", "L")),
+                    key=lambda row: row.get("create_time") or "")
+    life, _ = win_rate(public)
+    tail = public[-CONVERGED_WINDOW:]
+    tail_rate, tail_games = win_rate(tail)
+    times = [time for time in (parse_time(row.get("create_time")) for row in public) if time]
+    games_per_hour = last_episode = hours_since = span_start = None
+    if times:
+        last_episode = max(times)
+        hours_since = round((captured_at - last_episode).total_seconds() / 3600.0, 2)
+        first = min(filter(None, [parse_time(uploaded_at), min(times)]))
+        span_start = first
+        games_per_hour = len(public) / max((last_episode - first).total_seconds() / 3600.0, 1e-9)
+    margins = [row["margin"] for row in tail if row.get("margin") is not None]
+    return {
+        "public_games": len(public),
+        "win_rate_life": life,
+        "win_rate_held": tail_rate,
+        "held_games": tail_games,
+        "held_standard_error": (math.sqrt(tail_rate * (1 - tail_rate) / tail_games)
+                                if tail_rate is not None and tail_games > 1 else None),
+        "median_margin_held": statistics.median(margins) if margins else None,
+        "games_per_hour": games_per_hour,
+        "held_window_start": span_start.isoformat() if span_start else None,
+        "last_public_episode": last_episode.isoformat() if last_episode else None,
+        "hours_since_last_episode": hours_since,
+    }
+
+
+def build_panel(snapshot: dict, listed: dict, registry: dict, dist: Path, captured_at,
+                live_within_hours: float, min_public_games: int) -> list:
+    panel = []
+    joined = 0
+    for raw_id, block in snapshot["submissions"].items():
+        # Ids arrive from a file another stage wrote, and a stray carriage return turns a join into a
+        # silent miss: the win-rate columns still print, while package, upload time and score go empty.
+        submission_id = "".join(character for character in str(raw_id) if character.isdigit())
+        meta = listed.get(submission_id, {})
+        joined += 1 if meta else 0
+        stats = submission_stats(block["rows"], meta.get("uploaded_at"), captured_at)
+        held = registry.get(submission_id, {})
+        recorded = held.get("package_source") or meta.get("file_name") or ""
+        panel.append({
+            "submission_id": submission_id,
+            "package_file": meta.get("file_name") or "",
+            "label": (meta.get("file_name") or "").replace(".tar.gz", ""),
+            "uploaded_at": meta.get("uploaded_at"),
+            "status": meta.get("status"),
+            "public_score_now": meta.get("public_score"),
+            "playing_now": stats["hours_since_last_episode"] is not None
+                           and stats["hours_since_last_episode"] <= live_within_hours,
+            "on_leaderboard_trajectory": (None if stats["win_rate_held"] is None
+                                          else "climbing" if stats["win_rate_held"] > 0.5
+                                          else "falling" if stats["win_rate_held"] < 0.5 else "level"),
+            **stats,
+            **held,
+            "package_on_disk": package_on_disk(recorded, dist),
+        })
+    if listed and not joined:
+        raise SystemExit("not one submission id matched the --submissions list; empty metadata columns "
+                         "are a broken join, not missing data")
+    panel.sort(key=lambda row: (row["win_rate_held"] is None, -(row["win_rate_held"] or 0.0)))
+    return [row for row in panel if row["public_games"] >= min_public_games]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--submissions", type=Path, required=True, help="submission list CSV dump")
+    parser.add_argument("--snapshot", type=Path, required=True, help="output of submission_episode_snapshot.py")
+    parser.add_argument("--registry", type=Path, default=ROOT / "replay_catalog/submission_artifacts.json")
+    parser.add_argument("--dist", type=Path, default=ROOT / "dist",
+                        help="directory holding the uploaded tarballs; point it at the main checkout when "
+                             "running from a linked worktree, whose own dist/ is empty")
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--min-public-games", type=int, default=CONVERGED_WINDOW)
+    parser.add_argument("--live-within-hours", type=float, default=12.0)
+    args = parser.parse_args()
+
+    def resolve(path: Path) -> Path:
+        return path if path.is_absolute() else ROOT / path
+
+    out = resolve(args.out)
+    snapshot_path = resolve(args.snapshot)
+    snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    captured_at = parse_time(snapshot.get("captured_at")) or datetime.now(timezone.utc)
+    ranked = build_panel(snapshot, read_submission_list(resolve(args.submissions)),
+                         read_registry(resolve(args.registry)), resolve(args.dist), captured_at,
+                         args.live_within_hours, args.min_public_games)
+
+    # AGENTS.md rule 1 makes `source` the exact command. The two strings that produced this field
+    # before were both wrong: the snapshot command was summarised as "(all own submissions)" however
+    # many submissions were actually asked for, and this tool's own flags were rebuilt from four
+    # arguments, dropping --registry, --min-public-games and --live-within-hours.
+    script = Path(sys.argv[0]).resolve()
+    shown = script.relative_to(ROOT).as_posix() if str(script).startswith(str(ROOT)) else script.name
+    snapshot_command = snapshot.get("source") or "the snapshot's command was not recorded"
+
+    document = {
+        "schema_version": 1,
+        "kind": "live_slot_strength_panel",
+        "captured_at": snapshot.get("captured_at"),
+        "source": f"{snapshot_command} ; then " + " ".join(["python", shown] + sys.argv[1:]),
+        "team_id": snapshot.get("team_id"),
+        "team_name": snapshot.get("team_name"),
+        "statistic": {
+            "win_rate_held": f"win rate over the last {CONVERGED_WINDOW} public games of that submission "
+                             "(draw counts as half). Rating-based matchmaking means this measures the gap "
+                             "between the submission's current score and the strength the pool accepts, so "
+                             "above 0.5 means the score is still climbing and below 0.5 means it is falling.",
+            "win_rate_life": "reported for reference only: a fresh package is matched easy in its first hours",
+            "playing_now": f"true when the last public episode is within {args.live_within_hours} hours of captured_at",
+            "package_on_disk": f"the tarball named in the registry (or the uploaded file name) exists under {args.dist}; "
+                               "an actionability flag, not an identity proof",
+            "not_measured": "packages earned their held window on different days and in different rating bands, "
+                            "so this panel ranks drift direction, not absolute strength; and it cannot be "
+                            "compared with the local paired fixtures, which the 2026-09-23 panel card showed "
+                            "do not track the live board",
+        },
+        "min_public_games": args.min_public_games,
+        "ranked": ranked,
+    }
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(document, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    print(f"captured_at={document['captured_at']} ranked={len(ranked)} submissions "
+          f"(minimum {args.min_public_games} public games)")
+    print(f"{'submission':9} {'games':>5} {'held_wr':>8} {'se':>6} {'life_wr':>8} {'med_mgn':>8} "
+          f"{'score':>7} {'g/h':>5} live traj held package")
+    for row in ranked:
+        se = f"{row['held_standard_error']:.3f}" if row["held_standard_error"] else "  -  "
+        score = f"{row['public_score_now']:.1f}" if row["public_score_now"] is not None else "-"
+        on_disk = {True: "pkg", False: "--", None: "  ?"}[row["package_on_disk"]]
+        print(f"{row['submission_id']:9} {row['public_games']:5d} {row['win_rate_held']:8.3f} {se:>6} "
+              f"{row['win_rate_life']:8.3f} {row['median_margin_held']:8.0f} {score:>7} "
+              f"{row['games_per_hour']:5.1f} {'YES' if row['playing_now'] else '  . '} "
+              f"{row['on_leaderboard_trajectory']:>8} {on_disk:>3}  {row['label'][:30]}")
+    print(f"\nwrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

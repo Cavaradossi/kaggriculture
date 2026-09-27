@@ -239,7 +239,8 @@ def main() -> int:
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(document, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps({"out": out.relative_to(ROOT).as_posix(), "captured_at": captured_at}, indent=2))
+    print(json.dumps({"out": str(out.relative_to(ROOT)) if out.is_relative_to(ROOT) else str(out),
+                      "captured_at": captured_at}, indent=2))
     return 0
 
 
