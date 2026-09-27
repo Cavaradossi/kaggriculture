@@ -33,6 +33,9 @@ def repo(tmp_path, monkeypatch):
     (work / "tools" / "committed.py").write_text("print('ok')\n", encoding="utf-8")
     (work / "tools" / "stray.py").write_text("print('not committed')\n", encoding="utf-8")
     (work / "docs").mkdir()
+    (work / "docs" / "RESEARCH.md").write_text(
+        "# index\n\n## 4. 当前卡\n\n### 4.10 第59卡收口\n\n某臂配对中位 −1,234 金币/簇。\n",
+        encoding="utf-8")
     doc = work / "docs" / "HANDOVER.md"
     doc.write_text(
         "committed tool: tools/committed.py\n"
@@ -76,3 +79,33 @@ def test_a_clean_repository_reads_clean_rather_than_empty(repo):
     report = hpc.check([doc], probes=False)
     assert report["missing"] == [] and report["untracked"] == []
     assert report["cited"] == 2, report
+
+
+def write_blacklist(repo, body):
+    (repo / "docs" / "CLOSED_AXES.md").write_text(body, encoding="utf-8")
+
+
+def test_a_line_number_anchor_in_the_blacklist_is_a_failure(repo):
+    write_blacklist(repo, "## 一、生产量与建造\n\n| 轴 | 判定 | 实测数 | 卡 | 证据 | 出处 |\n"
+                          "|---|---|---|---|---|---|\n"
+                          "| 某条轴 | 判负 | −1,234 金币/簇 | `CARD-PLANTED-20260927` | `x.json` | `R466` |\n")
+    problems = hpc.blacklist_findings()
+    assert any("行号锚" in p for p in problems), problems
+
+
+def test_a_locator_pointing_at_a_missing_section_is_a_failure(repo):
+    write_blacklist(repo, "## 一、生产量与建造\n\n| 轴 | 判定 | 实测数 | 卡 | 证据 | 出处 |\n"
+                          "|---|---|---|---|---|---|\n"
+                          "| 某条轴 | 判负 | −1,234 | `CARD-PLANTED-20260927` | `x.json` | `RESEARCH §9.9` |\n")
+    problems = hpc.blacklist_findings()
+    assert any("不存在的小节" in p for p in problems), problems
+
+
+def test_landing_flags_and_verified_locators_are_accepted(repo):
+    write_blacklist(repo,
+                    "## 一、生产量与建造\n\n| 轴 | 判定 | 实测数 | 卡 | 证据 | 出处 |\n"
+                    "|---|---|---|---|---|---|\n"
+                    "| 轴甲 | 判负 | −1,234 | `CARD-PLANTED-20260927` | `x.json` | main |\n"
+                    "| 轴乙 | 判负 | −5,678 | `CARD-PLANTED-20260927` | `y.json` | 分支（未合入） |\n"
+                    "| 轴丙 | 判负 | −9,000 | `CARD-PLANTED-20260927` | `z.json` | `产物 committed.py` |\n")
+    assert hpc.blacklist_findings() == []

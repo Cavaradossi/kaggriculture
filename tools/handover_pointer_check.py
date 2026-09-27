@@ -153,6 +153,72 @@ def flag_findings(documents: list[Path]) -> list[str]:
     return sorted(set(warnings))
 
 
+LANDING_VALUES = {"main", "分支（未合入）", "—", "-", "同上"}
+LOCATOR_RE = re.compile(r"^`(RESEARCH §\d+(?:\.\d+)?[^`]*|档案 EXPERIMENT_HISTORY|产物目录 [\w.-]+|"
+                        r"产物 [\w.@-]+[^`]*|分支 [\w/._-]+[^`]*|口径记录[^`]*|按短语现查 RESEARCH)`")
+LINE_ANCHOR_RE = re.compile(r"\bR\d{2,4}\b")
+CARD_TOKEN_RE = re.compile(r"CARD-[A-Z0-9]+(?:-[A-Z0-9]+)*-\d{8}")
+SECTION_RE = re.compile(r"^#{2,3} (\d+(?:\.\d+)?)\b", re.MULTILINE)
+
+
+def blacklist_findings() -> list[str]:
+    """`docs/CLOSED_AXES.md` may only cite things a clone can actually open.
+
+    Line-number anchors into RESEARCH.md rot on the next insertion - measured on 2026-09-27, 89% of
+    them already missed their own numbers - so the file now carries locators instead: a RESEARCH
+    section, an artefact directory, or a branch. Every form is verified here.
+    """
+    problems: list[str] = []
+    closed = ROOT / "docs" / "CLOSED_AXES.md"
+    research = ROOT / "docs" / "RESEARCH.md"
+    if not closed.is_file() or not research.is_file():
+        return ["docs/CLOSED_AXES.md or docs/RESEARCH.md missing"]
+    sections = set(SECTION_RE.findall(research.read_text(encoding="utf-8-sig")))
+    tracked = _tracked_paths()
+    for number, line in enumerate(closed.read_text(encoding="utf-8-sig").splitlines(), start=1):
+        where = "docs/CLOSED_AXES.md:%d" % number
+        if line.startswith("| ") and "---" not in line and not line.startswith("| 轴"):
+            cells = [c.strip() for c in line.rstrip().strip("|").split("|")]
+            if LINE_ANCHOR_RE.search(cells[-1]):
+                problems.append("%s 仍用会漂移的行号锚 %s" % (where, LINE_ANCHOR_RE.search(cells[-1]).group(0)))
+                continue
+            if cells[-1].strip("`") in LANDING_VALUES:
+                continue
+            if not LOCATOR_RE.match(cells[-1]):
+                if not cells[-1].startswith("|"):
+                    problems.append("%s 出处列不是可解析定位符：%s" % (where, cells[-1][:40]))
+                continue
+            token = cells[-1].strip("`")
+            if token.startswith("RESEARCH §"):
+                found = re.match(r"RESEARCH §(\d+(?:\.\d+)?)", token)
+                if not found or found.group(1) not in sections:
+                    problems.append("%s 指向 RESEARCH 不存在的小节 %s" % (where, token[:40]))
+            elif token.startswith("按短语现查 RESEARCH"):
+                body = " ".join(cells[:-1])
+                nums = [n for n in re.findall(r"\d[\d,]{4,}", re.sub(r"20\d{6,8}", "", body))]
+                text = (ROOT / "docs" / "RESEARCH.md").read_text(encoding="utf-8-sig").replace(",", "")
+                if nums and not any(n.replace(",", "") in text for n in nums):
+                    problems.append("%s 让读者按短语现查，但本行的数在 RESEARCH 里找不到" % where)
+            elif token.startswith("产物目录 "):
+                name = token.split(" ", 1)[1].split("（")[0].strip("`")
+                if not any("/%s/" % name in p for p in tracked):
+                    problems.append("%s 的产物目录 %s 不在 main 上（该写成 分支 <ref>）" % (where, name))
+            elif token.startswith("产物 "):
+                name = token.split(" ", 1)[1].split("（")[0].strip("`")
+                if not any(p.split("/")[-1] == name for p in tracked) and not _first_ref_holding(name):
+                    problems.append("%s 的产物 %s 既不在 main 也不在任何 ref" % (where, name))
+            elif token.startswith("分支 "):
+                ref = token.split(" ", 1)[1].split("（")[0].strip("`")
+                done = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", ref],
+                                      capture_output=True)
+                if done.returncode:
+                    problems.append("%s 指向不存在的 ref %s" % (where, ref))
+        elif LINE_ANCHOR_RE.search(line) and not line.startswith("#"):
+            problems.append("%s 正文仍用行号锚 %s（改用「按短语现查 RESEARCH」）"
+                            % (where, LINE_ANCHOR_RE.search(line).group(0)))
+    return problems
+
+
 def check(documents: list[Path], probes: bool = True) -> dict:
     tracked = _tracked_paths()
     cites = cited_paths(documents)
@@ -183,6 +249,7 @@ def check(documents: list[Path], probes: bool = True) -> dict:
               "cited": len(cites), "tracked_ok": tracked_ok, "missing": missing,
               "untracked": untracked, "off_main": off_main,
               "declared_absent": declared_absent,
+              "blacklist": blacklist_findings(),
               "warnings": flag_findings(documents) if probes else []}
     return report
 
@@ -207,11 +274,14 @@ def main() -> int:
         print("%s: %d" % (title, len(rows)))
         for row in rows:
             print("  - %s" % row)
+    print("blacklist locators: %d" % len(report["blacklist"]))
+    for row in report["blacklist"]:
+        print("  - %s" % row)
     if report["warnings"]:
         print("flag warnings (not a failure): %d" % len(report["warnings"]))
         for row in report["warnings"]:
             print("  ? %s" % row)
-    if report["missing"] or report["untracked"]:
+    if report["missing"] or report["untracked"] or report["blacklist"]:
         print("HANDOVER POINTER CHECK FAILED")
         return 1
     print("HANDOVER POINTER CHECK OK: every cited path is committed, off a named ref, or declared absent")

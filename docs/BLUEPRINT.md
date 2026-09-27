@@ -200,7 +200,7 @@ Other behavioral changes still require a separate gate.
 - `CODE_HYGIENE_INVENTORY.md`：legacy Hungarian 树的 KEEP_ARCHIVE / rename 登记，不是现状报告。更新触发：生产路径或 removal-gate 变化。
 - `PERSPECTIVES_ANALYSIS.md`：多专家假设生成器，只提出可证伪方向，不记录提交或宣称结论。
 - `SUBMISSIONS.md`、`REPLAY_GOVERNANCE.md`、`TESTING.md`、`SUBMIT_CHECKLIST.md`：分别负责上传台账与 artifact 复盘、回放审计、测试契约和出包门禁。
-- `CLOSED_AXES.md`：重测黑名单——一条已判负的轴一行，带数字、判定、卡号与出处。**单一职责**：只回答"这条轴量过没有、量到多少"，不承载研究状态（那是 `RESEARCH.md`）也不承载过程（那是预注册与产物）。**更新触发**：任何一张卡写下 `DECIDED_*` 判定、或一条旧依据被撤回时。**生命周期**：长期；终评后并入 `EXPERIMENT_HISTORY.md`，本文件保留为黑名单。**与现有源的关系**：数字必须能在 `RESEARCH.md` 行号或分支产物里逐位复现；本文件不新造结论。**退役条件**：无（比赛后作为负结果档案保留）。
+- `CLOSED_AXES.md`：重测黑名单——一条已判负的轴一行，带数字、判定、卡号与出处。**单一职责**：只回答"这条轴量过没有、量到多少"，不承载研究状态（那是 `RESEARCH.md`）也不承载过程（那是预注册与产物）。**更新触发**：任何一张卡写下 `DECIDED_*` 判定、或一条旧依据被撤回时。**生命周期**：长期；终评后并入 `EXPERIMENT_HISTORY.md`，本文件保留为黑名单。**与现有源的关系**：每行的出处列必须是**可解析定位符**（`RESEARCH §小节号`／`产物目录 X`／`产物 文件`／`分支 <ref>`／`按短语现查 RESEARCH`），或者明示证据落点（`main`／`分支（未合入）`）；**禁止行号锚**——2026-09-27 实测 154 处 `R###` 行号锚里 89% 已漂到别的句子，所以整列换掉了。这个约束由 `tools/handover_pointer_check.py` 当场验证（小节号要真的存在、产物要真的在某个 ref 上）。本文件不新造结论。**退役条件**：无（比赛后作为负结果档案保留）。
 - `HANDOVER.md`：接手方（人或模型）动手前必读的唯一冷启动入口。**单一职责**：只放"先读什么、当前读数从哪个产物取、哪几件事归操作者"，不放研究状态也不放读数本身。**更新触发**：入口顺序变化、新增/撤换常驻仪器、操作者裁定变化。**生命周期**：长期；终评后并入 `EXPERIMENT_HISTORY.md`。**与现有源的关系**：每一条读数都必须写成"命令或产物路径"，本文件里不出现抄来的当前值（抄来的值一定会过期）。**退役条件**：无（每个新会话都需要入口）。
 - `ROUTE.md`：操作者已点名的冲刺期主路线，一次写全（15 个形式化要素、门链、数据合同、预算、停止条件、未定项）。**单一职责**：路线规格；运行状态一律回 `RESEARCH.md`。**更新触发**：操作者改动路线、某道门产生新事实、数据合同变更（挂载点钉死、日窗选定、θ 定型）。**生命周期**：冲刺期与终评期。**与现有源的关系**：它是 `PROBLEM_MAP.md` 里 `BASE-RL-01` 组合合同的字段级实现，取代带日期的预注册 JSON（校验记录留在 Git）。**退役条件**：终评后整体并入 `EXPERIMENT_HISTORY.md`。
 - **不建 CHANGELOG.md**。账号/队名变更写入 `replay_catalog/references/operator-identity.json`（单一职责：Kaggle/GitHub 唯一键 vs 可变标签）。更新触发：`kaggle_username`、`team_id`、`display_name` 或 `team_name` 变化。把旧队名追加进 `former_team_names` / `team_name_aliases`。比赛结束且不再匹配历史回放后可退休。当前：username `hoowoo`，TeamId `16658365`，展示名 `CavaradØssi`，队名 `OnlyFarms`；旧 `TeamNames` `Hoo Woo` 仍是我方。
@@ -434,6 +434,14 @@ replay_catalog/
 | `smoke720.py` | 真入口跑满 720 回合、DONE、非全 PASS | `python tools/smoke720.py` |
 | `kaggle_cli.py` | Kaggle CLI 唯一封装（含 `NO_PROXY` 与 UTF-8 中继）；既是 API 也可当转发器 | `python tools/kaggle_cli.py competitions submissions kaggriculture --csv` |
 | `check_seed_band_free.py` | 种子带是否已被消耗（真源 `src/agent/experiments/prereg/seed_registry.json`） | `python tools/check_seed_band_free.py --strict --band <LO-HI>`（`--band` 必填） |
+| `run_episode.py` | 双 agent 引擎对跑（发布验证集里那条），按 seed 与步数跑一局并落逐拍结果 | `python tools/run_episode.py --p0 <agent-a> --p1 <agent-b> --seed <seed>` |
+| `replay_io.py` | **不是命令，是库**：录像行读取、`_seat_metrics`（末拍现金、步数、状态）等复用实现；写新脚本前先用它，别自己 parse JSON | `from tools import replay_io` |
+| `provenance_gate.py` | 外部证据可引用性门：`references/` 里每个对外观察文件必须有 `captured_at`/`source`/`kind`，声明与文件字节不符即失败 | `python tools/provenance_gate.py --check`（`--report` 打印条数与不可引清单，`--seed` 重建声明表） |
+| `observe_competition.py` | 第三方观察池的有界增量采集与**退出**：下载、状态、按引用集裁旧、解析单局 | `python tools/observe_competition.py {run,status,cleanup,parse-replay}`（`cleanup` 默认干跑，加 `--apply` 才删；裁切用 `--retention-days/--cache-gb/--free-gb`，默认值在大池上回收 0） |
+| `oss_panel_edge_statistics.py` | 把天梯原始行汇总成可引边与环：每条边的每簇中位、SE、反向簇数 | `python tools/oss_panel_edge_statistics.py --band <LO-HI> --subject <节点> --out <报告.json>`（`--band` 与 `--out` 必填） |
+| `live_slot_strength_panel.py` | 槽内两支与已出槽支的现读强度（公开局数、held 胜率与 se、终身胜率、中位差、攒局速度）；只给方向，不给晋级结论 | `python tools/live_slot_strength_panel.py --submissions <csv> --snapshot <json> --dist D:/project/kaggriculture/dist --out replay_catalog/references/live_slot_strength_panel_<UTC>.json` |
+| `submission_episode_snapshot.py` | 取指定提交的逐局结果与末拍现金，喂给上面那把看板 | `python tools/submission_episode_snapshot.py --submission-id <id> --submission-id <id> --out <json>` |
+| `episode_corpus_tiering.py` | 公开语料按天编目：每天最小 episode id 括号、可学位数、下载价码（第67卡的仪器） | `python tools/episode_corpus_tiering.py {crawl,scan,report,probe}`（子命令各自的参数看 `--help`） |
 | `handover_pointer_check.py` | 交接文档里每一条路径引用是否**在干净克隆里也成立**：分成已提交／未提交／只在某个 ref（打印 ref）／正文自己声明它不存在；未提交与悬空即退出码 1 | `python tools/handover_pointer_check.py`（`--docs` 换文档集，`--no-flags` 跳过命令参数探针） |
 | `decided_card_landing_audit.py` → `unlanded_evidence_index.py` | 已判定卡的产物有没有落到集成分支；前者数账，后者把没落的每张写成可执行的取回命令 | `python tools/decided_card_landing_audit.py --integration main --include all`，再 `python tools/unlanded_evidence_index.py`（落 `replay_catalog/references/unlanded-evidence-index.json`） |
 | `market_cash_recorder.py` | 逐件"成交件数 × 成交价"，替代按报价算均价（磁带会重复发未成交单） | 作为库/CLI 使用 |

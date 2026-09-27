@@ -74,24 +74,28 @@ python tools/live_slot_strength_panel.py --submissions .scratch/subs.csv --snaps
 ⑦ `SATURATED_NO_RESOLUTION`＋种子带登记。**暂停永不覆盖任何门禁**（`AGENTS.md` 原文）。
 重开 `docs/CLOSED_AXES.md` 判负的轴＝操作者裁定，任务简报不构成授权。
 
-## 5. 动手会用到的东西（仪器的职责与命令在 `docs/BLUEPRINT.md` §4.1，这里只给算力和坑）
+## 5. 动手会用到的东西（只给"用什么＋坑＋实测算力"）
 
-**解释器**：本文件的命令一律用项目 venv 跑——Windows 是 `.venv/Scripts/python.exe`，POSIX 是
-`.venv/bin/python`。裸 `python` 在本机没有 `kaggle_environments`，`conftest.py` 会当场拒绝收集测试。
+**命令拼写的唯一住所是 `docs/BLUEPRINT.md` §4.1**，本表有意不再抄一遍参数——今天就是被这种重复咬的：
+同一把工具的参数在两处各写一次，其中一处写错，照抄的人直接跑不动（`--band` 漏写、`audit` 少两个必填参数）。
+要改参数就改 §4.1，别在这里另起炉灶。
 
-| 要做的事 | 用什么 | 实测耗时/规模 |
+**解释器**：一律用项目 venv——Windows `.venv/Scripts/python.exe`，POSIX `.venv/bin/python`；裸 `python` 没有
+`kaggle_environments`，`conftest.py` 会当场拒绝收集测试。
+
+| 要做的事 | 用什么 | 坑与实测 |
 |---|---|---|
-| 跑全量验证 | `pytest -q`；`tools/boundary_scan.py`；`tools/smoke720.py`；`tools/package.py` | 全量约 **165 秒**；**通过/失败数以你这次跑出来的为准，本文件不记**（已知的一处红见 §7 第 4 行） |
-| 配对强度判定（adopt/kill 唯一正门） | `tools/winrate_gate.py --mode file --seeds …`（**种子带必须显式给**，默认带已删） | 见下条 |
-| 天梯/面板 | `tools/oss_ladder.py allpairs --only … --seed-band <LO-HI>` → `tools/oss_panel_edge_statistics.py --band … --subject …` | 实测吞吐 **≈91 局/分钟 @14 worker**（14 支两两 91 对＝1,456 局跑完 16 分钟，0 错 0 非法）。**不传 `--seed-band` 时它用自己那份历史带**，那份带的缓存里已有约 7,900 行且 `check_seed_band_free.py` 看不见 ⇒ 不能当"未见带"用 |
-| 选种子带 | `tools/check_seed_band_free.py --strict --band <LO-HI>`（**`--band` 是必填项**；真源 `src/agent/experiments/prereg/seed_registry.json`） | 秒级 |
-| 上传前最后一道闸 | `tools/submission_guard.py`（包哈希＋`fingerprint_v1`＋latest-two＋restore 五条件） | 秒级 |
-| 证据可引用性 | `tools/provenance_gate.py --check` / `--report` / `--seed` | 秒级；条数由 `--report` 打印（另有一批零引用的不可引用件住在 `replay_catalog/references/uncited/`，那里只放不能引也不能回填的文件） |
-| 入口文档的指针完整性 | `tools/handover_pointer_check.py` | 秒级；把入口文档引用的每条路径分成"已提交／未提交／只在某个 ref／正文自己声明它不存在"，第一、二类之外的引用即失败，第三类会打印可用的 ref |
-| **以往实验结果在哪里**（别重做，先取回） | `tools/decided_card_landing_audit.py --integration main --include all` → `tools/unlanded_evidence_index.py` | 秒级；实测已判定 155 张卡里 **45 张**的预注册/逐臂产物不在 main，索引给每张一条 `git show <ref>:<path>`，且实测**没有一张是彻底丢失的**。清单产物 `replay_catalog/references/unlanded-evidence-index.json`（内部账，不可当证据引用） |
-| 回放编目 | `tools/replay_catalog.py audit <manifest.json> --raw-root <dir>`（**两个参数都必填**）＋`tools/replay_io.py` | 秒级（**空清单不再报 OK**） |
-| 第三方观察池的下载与**退出** | `tools/observe_competition.py {run,status,cleanup,parse-replay}`；`cleanup` 默认干跑，加 `--apply` 才删 | 体积与可回收量用 `status` 和干跑现查，**不要引用文档里的旧体积**；裁切参数见下段 |
-| 语料抽取（路线的数据面） | `tools/episode_corpus_tiering.py {crawl,probe,scan,report}` | 每日 ≈647 局／≈21.45 GB（全档案实测 40,306 局）；**抽取件住 `.research/`（gitignored），只有派生证据才提交** |
+| 跑全量验证 | `pytest`＋`boundary_scan.py`＋`smoke720.py`＋`package.py` | 全量约 **165 秒**；**通过/失败数以你这次跑出来的为准，本文件不记**（已知的一处红见 §7 第 4 行） |
+| 配对强度判定（adopt/kill 唯一正门） | `winrate_gate.py` | 种子带**必须显式给**，默认带已删；`--allow-inconclusive` 只放松 `INCONCLUSIVE` 这一种判定（它曾把判负一起放过，`winrate_gate.py:476` 起记着这次修正），判负与判崩仍退非零 |
+| 天梯／面板 | `oss_ladder.py` → `oss_panel_edge_statistics.py` | 实测吞吐 **≈91 局/分钟 @14 worker**（14 支两两 91 对＝1,456 局跑完 16 分钟，0 错 0 非法）；**不指定带次时它用自己那份历史带**，那份带缓存里已有约 7,900 行而 `check_seed_band_free.py` 看不见 ⇒ 不能当"未见带"用 |
+| 选种子带 | `check_seed_band_free.py` | 秒级；真源 `src/agent/experiments/prereg/seed_registry.json`；未登记的带见 §6 |
+| 上传前最后一道闸 | `submission_guard.py` | 秒级；包哈希＋`fingerprint_v1`＋latest-two＋restore 五条件 |
+| 证据可引用性 | `provenance_gate.py` | 秒级；条数由 `--report` 打印。另有一批零引用不可引件住在 `replay_catalog/references/uncited/`，那里只放不能引也不能回填的文件 |
+| 入口文档的指针完整性 | `handover_pointer_check.py` | 秒级；把入口文档引用的每条路径分成已提交／未提交／只在某个 ref／正文自己声明它不存在，并**逐条验证 `docs/CLOSED_AXES.md` 的出处定位符**（小节号是否存在、产物是否在某个 ref 上、是否还有人用会漂的行号锚） |
+| **以往实验结果在哪里**（别重做，先取回） | `decided_card_landing_audit.py` → `unlanded_evidence_index.py` | 秒级；实测已判定 155 张卡里 **45 张**的预注册/逐臂产物不在 main，索引给每张一条 `git show <ref>:<path>`，且实测**没有一张是彻底丢失的**。清单产物 `replay_catalog/references/unlanded-evidence-index.json`（内部账，不可当证据引用） |
+| 回放编目 | `replay_catalog.py`（`replay_io.py` **是库不是命令**） | 秒级；audit 需要 manifest 与 raw 根两个参数，**空清单不再报 OK** |
+| 第三方观察池的下载与**退出** | `observe_competition.py` | 体积与可回收量用 `status` 和干跑现查，**不要引用文档里的旧体积**；`cleanup` 默认干跑；裁切参数见下段 |
+| 语料抽取（路线的数据面） | `episode_corpus_tiering.py` | 每日 ≈647 局／≈21.45 GB（全档案实测 40,306 局）；**抽取件住 `.research/`（gitignored），只有派生证据才提交** |
 
 **回放的退出与抽取件的存放**：合同在 `docs/REPLAY_GOVERNANCE.md` 的"抽取件存放地与语料循环的自限参数"一节，
 要点三条——① 解出的逐位行与日档案住 `.research/`（gitignored，**默认不可引用**），要引用先派生成

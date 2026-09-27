@@ -27,224 +27,224 @@
 
 | 轴 | 判定 | 实测数 | 卡号 | 证据 | 出处 |
 |---|---|---|---|---|---|
-| 把买地单往前挪 | `STOPPED_AT_G1_ROUTE_A_CLOSED_FOR_THIS_PARENT_PACKAGE` | 12 条重写 11 条静默丢单；提前 2 步当时现金差 **24 金币**即拒单，那块地整季再没买过，终局 67,439 比父包少 **46,515**；地＋钱一起挪一步：三种子 **+13,454 / −13,683 / −36,441**；两步以上 **−46,681 / −44,918 / −69,526** | `CARD-PRODUCTION-CHAIN-GENERATION-20260921` | `results/production_chain_generation_20260921/{g1_engine_feasibility_of_earlier_purchases,posthoc_joint_forward_edit}.json` | `R466,485-487` |
-| 读"每步百金币"级配对应得 | 效应量÷判定成本关闭（不是被一次亏损关闭） | 一块地从第 151 步到终局值 **44,918–69,526** 金币 ⇒ 摊到 567 步约 **100 金币/步**；同 seed 配对三 seed 标准差已是 **24,980** ⇒ 读出它要 **6.2 万对(1σ)/39 万对(80% 功效)** ≈ 钉死引擎 **57/360 核时** | 同上 | `.../decision.json` | `R493-508` |
-| 多雇的手有没有活可干 | 已被证据消掉，不开卡 | 父包整季 **260 笔 `HIRE` 全部成交、零拒单**，共花 **3,630** 金币；引擎侧无日薪无维护费（pin 1.32.7 `kaggriculture.py:702-710,880-882`）；86,808 个工人回合普查：干活 48.7%、走路且在缩短 43.7%、等待但后面有活 5.8%、白走 1.3%、**干等 0.5%** | 同上（收口后追加判断） | — | `R518-521` |
-| 同一批活换顺序做（走路合并） | `P0 不过线、不建造` | 省 **10.89%** 工人回合，门 **25%** | `CARD-JOB-ORDER-RESEQUENCING-20260919` | `docs/history/planning.md:555`（决定段 `:539`） | `R513` |
-| 保留录音活序、只改去哪块地 | `P0 不过线、不建造` | 可回收 **1.26%** 工人回合（预注册线 8.0%，逐条 1.12%–1.96%） | `CARD-TAPE-SEQUENCE-EXECUTOR-20260919` | `docs/history/planning.md:633,672` | `R514` |
-| 离线日程→磁带这个抽象 | G1 判负；"永久关闭"已就地更正为**只覆盖被测的那套计划/执行组合** | **−97,334**、**0/16 正簇** | `CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920` | `docs/history/planning.md:1389` | `R515,394` |
-| 有积压才抬 `hire_count` | 出货 false；且**打在 legacy 政策层，不构成对出货入口的否定** | seeds 120..127 双座位 **2胜0平6负**、Wilson95 **[0.071, 0.591]** | `backlog_crew`（2026-08-15） | `docs/history/foundation.md:393` | `R516` |
-| 计划编译跑畜牧执行 | 判负（只否被测组合，不得永久关闭计划编译） | 零引擎局：第19卡在缺关键畜牧执行动作时失败 | 第19卡 | — | `R110` |
-| 改父包工人站位 | 大负 | 动工人的 M1 对两个考官都是 **−11~−13%** | 第31卡 | `results/program_overlay_mutation_20260921/` | `R256` |
-| 移植 V54 闲置工人开局 | 不可移植（实测不是假设：田块动词作用于脚下格，磁带动词重锚到错误地块） | 零引擎局 | 第31卡 | 同上 | `R256` |
-| 整程序覆写变异小批筛选 | `DECIDED_SMALL_BATCH_NO_GAIN` | 4 个注册覆写变异；S1 可行率 **2/4**；S2 32 fresh 簇双考官配对；**6.2 s/局/worker**；无候选、不动生产默认 | 第31卡 | 同上 | `R256` |
-| 少买小麦种子 | 件数净减 | `buy_wheat_seed_half` **−1,436.3 件** | 第42卡 | `results/quadrant_plan_regeneration_20260921/layer_capacity_probe.json` | `R425` |
-| 少雇两个人 | 件数净减 | `hire_minus_2` **−1,394.2 件** | 第42卡 | 同上 | `R425` |
-| 日 11–18 加买第三块付费地 | 件数与现金双负（**确实成交**） | `land_add_days11-18` **−221.2 件**且 **−13,250 金币**；quadrants **+1.0** | 第42卡 | 同上 | `R425` |
-| 日 1–10 化肥翻倍 | 一都没多长 | `buy_fertilizer_x2_days1-10` **+3.1 件/seed 而 d_produced 恰为 0**；+323 收入 对 +459 支出 ⇒ **−124 金币** | 第42卡 | 同上 | `R426` |
-| "多买投入不会挤占劳力" | 同一面墙 | **16 条臂里 15 条把已售件数净减少**（16 seeds、恒等对照逐位精确） | 第42卡 | 同上 | `R425` |
-| 把第三象限纳入计划再生成 | `CLOSED_FOR_THE_ROW_EDIT_VOCABULARY_REGENERATION_NEEDS_A_LAYOUT_BUILD` | **13,328 局**联合筛：小麦种子 ×1.5/×2/×3 ＝ **−52/−114/−1,369 件**，减半 **−1,705 件**；胡萝卜种子加倍件数不变而多花 **616**；唯一正通道是 **+1,135 金币/局** 的价格微调，低于 +2,000 | `CARD-QUADRANT-PLAN-REGENERATION-20260921` | `.../decision.json` | `R425-431` |
+| 把买地单往前挪 | `STOPPED_AT_G1_ROUTE_A_CLOSED_FOR_THIS_PARENT_PACKAGE` | 12 条重写 11 条静默丢单；提前 2 步当时现金差 **24 金币**即拒单，那块地整季再没买过，终局 67,439 比父包少 **46,515**；地＋钱一起挪一步：三种子 **+13,454 / −13,683 / −36,441**；两步以上 **−46,681 / −44,918 / −69,526** | `CARD-PRODUCTION-CHAIN-GENERATION-20260921` | `results/production_chain_generation_20260921/{g1_engine_feasibility_of_earlier_purchases,posthoc_joint_forward_edit}.json` | `RESEARCH §4.1` |
+| 读"每步百金币"级配对应得 | 效应量÷判定成本关闭（不是被一次亏损关闭） | 一块地从第 151 步到终局值 **44,918–69,526** 金币 ⇒ 摊到 567 步约 **100 金币/步**；同 seed 配对三 seed 标准差已是 **24,980** ⇒ 读出它要 **6.2 万对(1σ)/39 万对(80% 功效)** ≈ 钉死引擎 **57/360 核时** | `CARD-PRODUCTION-CHAIN-GENERATION-20260921`（同表上一行的卡，同一次运行的另一臂） | `.../decision.json` | `RESEARCH §4.1` |
+| 多雇的手有没有活可干 | 已被证据消掉，不开卡 | 父包整季 **260 笔 `HIRE` 全部成交、零拒单**，共花 **3,630** 金币；引擎侧无日薪无维护费（pin 1.32.7 `kaggriculture.py:702-710,880-882`）；86,808 个工人回合普查：干活 48.7%、走路且在缩短 43.7%、等待但后面有活 5.8%、白走 1.3%、**干等 0.5%** | `CARD-PRODUCTION-CHAIN-GENERATION-20260921`（同表上一行的卡，同一次运行的另一臂） | — | `RESEARCH §4.1` |
+| 同一批活换顺序做（走路合并） | `P0 不过线、不建造` | 省 **10.89%** 工人回合，门 **25%** | `CARD-JOB-ORDER-RESEQUENCING-20260919` | `docs/history/planning.md:555`（决定段 `:539`） | `RESEARCH §4.1` |
+| 保留录音活序、只改去哪块地 | `P0 不过线、不建造` | 可回收 **1.26%** 工人回合（预注册线 8.0%，逐条 1.12%–1.96%） | `CARD-TAPE-SEQUENCE-EXECUTOR-20260919` | `docs/history/planning.md:633,672` | `RESEARCH §4.1` |
+| 离线日程→磁带这个抽象 | G1 判负；"永久关闭"已就地更正为**只覆盖被测的那套计划/执行组合** | **−97,334**、**0/16 正簇** | `CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920` | `docs/history/planning.md:1389` | `RESEARCH §4.0` |
+| 有积压才抬 `hire_count` | 出货 false；且**打在 legacy 政策层，不构成对出货入口的否定** | seeds 120..127 双座位 **2胜0平6负**、Wilson95 **[0.071, 0.591]** | `CARD-DRAIN-ORIENTED-LIVESTOCK-PLAN-20260920`（同表上一行的卡，同一次运行的另一臂） | `docs/history/foundation.md:393` | `RESEARCH §4.0` |
+| 计划编译跑畜牧执行 | 判负（只否被测组合，不得永久关闭计划编译） | 零引擎局：第19卡在缺关键畜牧执行动作时失败 | 第19卡 | — | `RESEARCH §2.1` |
+| 改父包工人站位 | 大负 | 动工人的 M1 对两个考官都是 **−11~−13%** | 第31卡 | `results/program_overlay_mutation_20260921/` | `RESEARCH §2.4` |
+| 移植 V54 闲置工人开局 | 不可移植（实测不是假设：田块动词作用于脚下格，磁带动词重锚到错误地块） | 零引擎局 | 第31卡 | 同上 | `RESEARCH §2.4` |
+| 整程序覆写变异小批筛选 | `DECIDED_SMALL_BATCH_NO_GAIN` | 4 个注册覆写变异；S1 可行率 **2/4**；S2 32 fresh 簇双考官配对；**6.2 s/局/worker**；无候选、不动生产默认 | 第31卡 | 同上 | `RESEARCH §2.4` |
+| 少买小麦种子 | 件数净减 | `buy_wheat_seed_half` **−1,436.3 件** | 第42卡 | `results/quadrant_plan_regeneration_20260921/layer_capacity_probe.json` | `RESEARCH §4.0` |
+| 少雇两个人 | 件数净减 | `hire_minus_2` **−1,394.2 件** | 第42卡 | 同上 | `RESEARCH §4.0` |
+| 日 11–18 加买第三块付费地 | 件数与现金双负（**确实成交**） | `land_add_days11-18` **−221.2 件**且 **−13,250 金币**；quadrants **+1.0** | 第42卡 | 同上 | `RESEARCH §4.0` |
+| 日 1–10 化肥翻倍 | 一都没多长 | `buy_fertilizer_x2_days1-10` **+3.1 件/seed 而 d_produced 恰为 0**；+323 收入 对 +459 支出 ⇒ **−124 金币** | 第42卡 | 同上 | `RESEARCH §4.0` |
+| "多买投入不会挤占劳力" | 同一面墙 | **16 条臂里 15 条把已售件数净减少**（16 seeds、恒等对照逐位精确） | 第42卡 | 同上 | `RESEARCH §4.0` |
+| 把第三象限纳入计划再生成 | `CLOSED_FOR_THE_ROW_EDIT_VOCABULARY_REGENERATION_NEEDS_A_LAYOUT_BUILD` | **13,328 局**联合筛：小麦种子 ×1.5/×2/×3 ＝ **−52/−114/−1,369 件**，减半 **−1,705 件**；胡萝卜种子加倍件数不变而多花 **616**；唯一正通道是 **+1,135 金币/局** 的价格微调，低于 +2,000 | `CARD-QUADRANT-PLAN-REGENERATION-20260921` | `.../decision.json` | `产物目录 quadrant_plan_regeneration_20260921` |
 | 削减磁带多买的种子 | `DECIDED_NO_SEED_PURCHASE_HEADROOM` | 零引擎局（买到 0 场，4 场确认局因 OOM 从未启动，带 1900100-103 未消耗）：13 份录像剩余种子合计 **7,280 金币＝560 金币/录像**；保证不饿死自身种植的安全释放 `buffer_2` **2,150＝165/录像**、`buffer_5` 900＝69、`buffer_10` 180＝14、`buffer_20` **0** | `CARD-SEED-PURCHASE-CEILING-20260924` | `results/seed_purchase_ceiling_20260924/decision.json` | main |
-| 自采化肥施到作物而不是卖掉 | `DECIDED_FERTILIZER_DELIVERY_UNREACHABLE_BY_A_WRAPPER`（轴因"够不着"关闭） | 上界真实：G0 净 **5,021.7 金币/季**（中位 4,980.5、p05 3,836.0）＞资金线 2,000；可达性判死：每季看见可施作物 **194.4 次**只被允许开火 **3.2 次（1.65%）**，G2 最好臂 **−67.1 金币/簇**、最差 **−50,706.9**，`cells_at_or_over_the_funding_line` **0**；704＋154 局、超预算 602 | `CARD-FERTILIZER-SPEND-VERSUS-SELL-20260927` | `results/fertilizer_spend_versus_sell_20260927/decision.json` | main |
-| 畜群服务覆盖率（补喂补照护） | `DECIDED_HERD_ROUTE_BELOW_LINE` | arm A 配对差 **[−337.0, −480.0]**、均值 **−128.5 金币/簇**、2 簇；出货磁带已每天喂 17 头里的 **16 头** | `CARD-HERD-STOCKING-PLAN-20260927` | `results/herd_stocking_plan_20260927/decision.json` | main |
-| 把余下小麦留作饲料不买 | `DECIDED_HERD_ROUTE_BELOW_LINE` | arm B **32 簇**池化：中位 **+5.0 金币/簇**、均值 125.0、sd 233.0、se 41.0、26/32 为正、0 error ⇒ +5 对 500 地板与 2,000 线即**测量上的零** | 同上 | 同上 | main |
-| 仓里没有牛时补栏奶牛 | `DECIDED_HERD_ROUTE_BELOW_LINE` | arm C 4 簇 **[−11,979, −30,698, −10,850, −14,575]**、中位 **−21,338**、se 4,624、**4/4 为负**；买了 8 头、只放下 7 头、**130 拍困在仓内**、174 拍因钱不够被挡 | 同上 | 同上 | main |
-| 把磁带里的买羊改成买牛 | `DECIDED_HERD_ROUTE_BELOW_LINE` | arm D 两个 seed 绝对现金 [107,051→138,450]、[46,864→79,759] 金币，约 **−31,000 金币/季**；每头牛回报：奶牛 **5,919**（对手 12 头）到 **6,778**（我方 8 头）、鹅 1,462、羊 **911** | 同上 | 同上 | main |
-| 提前建圈舍买牲畜并用闲置拍喂照护 | `DECIDED_HERD_CHAIN_NOT_REACHABLE_BY_ACTION_EDIT` | 每局差额 **[−12,999, −8,851, −6,321, −6,985, −11,004, −12,567]**、0/6 为正；每局买 12 头花 **4,800** 金币而 `PLACE` 仅开火 **0–1 次**；绑约束是"踩在空圈舍上带兽那一步"：阻挡 **1,326–1,389 次**检查，对钱下限 227 次、仓满 4–24 次 | `CARD-EPISODE-CAPACITY-HANDLES-20260926` | `results/episode_capacity_handles_20260926/herd_chain.json` | 分支（未合入） |
-| 在空余劳动上补一条番茄线 | `DECIDED_TOMATO_LANE_NOT_EXTRACTABLE_ON_SPARE_LABOUR` | 缺口真实：G0a **3,285.6 金币/季**（se 2,000.7）复现两带公布值 4,506.0（se 1,576.0）；番茄商品线 **3,641.0 金币/季**；G2 8 簇最好臂 **−4,425.5 金币/簇**（se 3,524.9，中位 0.0，**0/8 正**），最差 **−7,970.4**；约束：全季只有 **23 拍**同时存在番茄活与单元闲置（118 拍有番茄状态），出货计划每拍只剩约 **0.57 次**空闲手动作 | `CARD-NB-GAP-ATTRIBUTION-20260927` | `results/nb_gap_attribution_20260927/decision.json` | main |
+| 自采化肥施到作物而不是卖掉 | `DECIDED_FERTILIZER_DELIVERY_UNREACHABLE_BY_A_WRAPPER`（轴因"够不着"关闭） | 上界真实：G0 净 **5,021.7 金币/季**（中位 4,980.5、p05 3,836.0）＞资金线 2,000；可达性判死：每季看见可施作物 **194.4 次**只被允许开火 **3.2 次（1.65%）**，G2 最好臂 **−67.1 金币/簇**、最差 **−50,706.9**，`cells_at_or_over_the_funding_line` **0**；704＋154 局、超预算 602 | `CARD-FERTILIZER-SPEND-VERSUS-SELL-20260927` | `results/fertilizer_spend_versus_sell_20260927/decision.json` | `RESEARCH §4.15` |
+| 畜群服务覆盖率（补喂补照护） | `DECIDED_HERD_ROUTE_BELOW_LINE` | arm A 配对差 **[−337.0, −480.0]**、均值 **−128.5 金币/簇**、2 簇；出货磁带已每天喂 17 头里的 **16 头** | `CARD-HERD-STOCKING-PLAN-20260927` | `results/herd_stocking_plan_20260927/decision.json` | `RESEARCH §4.14` |
+| 把余下小麦留作饲料不买 | `DECIDED_HERD_ROUTE_BELOW_LINE` | arm B **32 簇**池化：中位 **+5.0 金币/簇**、均值 125.0、sd 233.0、se 41.0、26/32 为正、0 error ⇒ +5 对 500 地板与 2,000 线即**测量上的零** | `CARD-HERD-STOCKING-PLAN-20260927`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.14` |
+| 仓里没有牛时补栏奶牛 | `DECIDED_HERD_ROUTE_BELOW_LINE` | arm C 4 簇 **[−11,979, −30,698, −10,850, −14,575]**、中位 **−21,338**、se 4,624、**4/4 为负**；买了 8 头、只放下 7 头、**130 拍困在仓内**、174 拍因钱不够被挡 | `CARD-HERD-STOCKING-PLAN-20260927`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.14` |
+| 把磁带里的买羊改成买牛 | `DECIDED_HERD_ROUTE_BELOW_LINE` | arm D 两个 seed 绝对现金 [107,051→138,450]、[46,864→79,759] 金币，约 **−31,000 金币/季**；每头牛回报：奶牛 **5,919**（对手 12 头）到 **6,778**（我方 8 头）、鹅 1,462、羊 **911** | `CARD-HERD-STOCKING-PLAN-20260927`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.14` |
+| 提前建圈舍买牲畜并用闲置拍喂照护 | `DECIDED_HERD_CHAIN_NOT_REACHABLE_BY_ACTION_EDIT` | 每局差额 **[−12,999, −8,851, −6,321, −6,985, −11,004, −12,567]**、0/6 为正；每局买 12 头花 **4,800** 金币而 `PLACE` 仅开火 **0–1 次**；绑约束是"踩在空圈舍上带兽那一步"：阻挡 **1,326–1,389 次**检查，对钱下限 227 次、仓满 4–24 次 | `CARD-EPISODE-CAPACITY-HANDLES-20260926` | `results/episode_capacity_handles_20260926/herd_chain.json` | `RESEARCH §4.10` |
+| 在空余劳动上补一条番茄线 | `DECIDED_TOMATO_LANE_NOT_EXTRACTABLE_ON_SPARE_LABOUR` | 缺口真实：G0a **3,285.6 金币/季**（se 2,000.7）复现两带公布值 4,506.0（se 1,576.0）；番茄商品线 **3,641.0 金币/季**；G2 8 簇最好臂 **−4,425.5 金币/簇**（se 3,524.9，中位 0.0，**0/8 正**），最差 **−7,970.4**；约束：全季只有 **23 拍**同时存在番茄活与单元闲置（118 拍有番茄状态），出货计划每拍只剩约 **0.57 次**空闲手动作 | `CARD-NB-GAP-ATTRIBUTION-20260927` | `results/nb_gap_attribution_20260927/decision.json` | `RESEARCH §4.17` |
 | 在闲置拍补 Coop 照护节奏 | `DECIDED_COOP_CADENCE_NO_GAIN` | 最好臂 **+1.5 金币/簇**（sd 1,344.3、12 簇 se 388、7 领先 5 落后），逐考官 +516.3 对 −513.3，钩每簇开火 10–38 次；最差臂 **−76,524.8 金币/簇**（0 领先 12 落后）、−72,490.6。**可复用读数：在本家族上挪/延一个磁带动词约 160 次/季 就付 72,000–76,500 金币/簇，即每个被 displaced 的步约 450 金币** | `CARD-TOP-TEAM-FARM-STRUCTURE-DIFF-20260925` | `results/top_team_farm_structure_diff_20260925/G2_decision.json` | 分支（未合入） |
 | 按坐标布局重建田块 | **未判定**（`DRAFT_AWAITING_PORTFOLIO_APPROVAL`，且仪器自判无效） | 13 条磁带 walking 松弛池化 **0.0126** 对预注册 **0.08** 门（逐带 0.0112–0.0196）；走路占工人回合 **43.5–46.5%** 而其中只有 **1.2%** 是松弛 ⇒ 缩短路线已枯竭；静态布局上界仪器**自判失效**：相邻作业最短路合计 3,652 对同局实测走路 2,782，紧凑布局跳数反而大 **41%** | `CARD-TILE-LAYOUT-CONSTRUCTION-20260923` | `results/tile_layout_construction_20260923/walking_census.json` | 分支（未合入） |
-| 逐拍改派工（单步偏离上界） | `DECIDED_NEGATIVE_FOR_THE_DISPATCH_LAYER_TAIL_IS_WORLD_DIVERGENCE` | 弱底盘 21,270 臂：不偷看中位 **−384.0**、p01 −30,458、p99 +9,931、**22.4% 步亏损超 2,000**、处处施加净 **−803,483**；强底盘 pipe18 21,561 臂：中位 **−251.0**、净 −633,829；偷看也只 +42.0/+25.5 中位；八大臂全是 item 0 的 `WATER` 而成交件数反少 **7–71 件**；**8/8 在钉死引擎上逐金币复现**（尾部长的是世界发散，不是端口误差） | `CARD-TILE-DISPATCH-VALUE-20260922` | `results/tile_dispatch_value_20260922/decision.json` | `R348`区 |
+| 逐拍改派工（单步偏离上界） | `DECIDED_NEGATIVE_FOR_THE_DISPATCH_LAYER_TAIL_IS_WORLD_DIVERGENCE` | 弱底盘 21,270 臂：不偷看中位 **−384.0**、p01 −30,458、p99 +9,931、**22.4% 步亏损超 2,000**、处处施加净 **−803,483**；强底盘 pipe18 21,561 臂：中位 **−251.0**、净 −633,829；偷看也只 +42.0/+25.5 中位；八大臂全是 item 0 的 `WATER` 而成交件数反少 **7–71 件**；**8/8 在钉死引擎上逐金币复现**（尾部长的是世界发散，不是端口误差） | `CARD-TILE-DISPATCH-VALUE-20260922` | `results/tile_dispatch_value_20260922/decision.json` | `产物目录 tile_dispatch_value_20260922` |
 | 把背包货在日界删除前调度走 | 判否（未成卡的上界测量，按"上界不到 2,000/簇 不开卡"就地关闭；按仓库规矩属 `UNREGISTERED_POSTHOC`） | 30 局尾部分层、30/30 逐金币复现：我方每局被删中位 **9 件／996.0 金币**上界（均值 1,065.6、sd 1,135.2、最大 5,502），仅 **3/30** 达 2,000；败尾 10 局中位 811.0、**0/10 达线**；对手中位 **0 件**；被删的主要不是奶：草莓 60 件 11,453、甜瓜 103 件 8,599、小麦 85 件 4,422、奶 15 件 2,625（30 局合计） | 无卡号 | `results/shed_discard_ceiling_20260926/ceiling.json` | 分支（未合入） |
 
 ## 二、市场与卖法（价带／卖单／价格预测／收尾变现）
 
 | 轴 | 判定 | 实测数 | 卡号 | 证据 | 出处 |
 |---|---|---|---|---|---|
-| 注册"城镇抽取速率/价格路径"先验 | `DECIDED_PRIOR_NOT_USABLE_NO_GAIN_OVER_PERSISTENCE` | 零引擎局：7 个 reference 队列各 28 局＝**142 局、102,240 观测、0 解析失败**；九种商品在 **51,840** 个 train 观测上"观测价 − `market_price(可见库存)`"残差**精确 0**、双座位读市场字典 **0 次不一致** ⇒ 报价充分，只剩预测；而 day-ahead 绝对误差对"沿用上一拍"的比值最好只有 CARROT **0.65**、TOMATO **0.73**、MELON **0.85**，其余 ≥1.0（小麦 1.10、羊毛 1.39、草莓 1.42、奶 1.84）⇒ **注册的两倍门 0/9 通过** | `CARD-TOWN-DRAIN-PRICE-PATH-20260921` | `results/town_drain_price_path_20260921/{decision.json,census.json}` | `R579,585` |
-| 用"买方池容量"解释压价 | 判否（口径要改） | 实测中位抽取＝单品店 **2 件**、多品店 **1 件**、镇中心**每 24 步每种 1 件**；肥料从未低于 10,000；**1,195 个观测停在 $1 地板**；羊毛 5,494/51,840（**10.6%**）；库存只在 `I0=10,000` 上下 745 内浮动（小麦 9,255–10,501） | 同上 | `.../census.json` | `R582` |
-| 重开"卖时点"族 | 字面触发了重开条件，**结论是不重开**，卖时点族仍关闭 | 小麦/胡萝卜/蛋/番茄/甜瓜/肥料全季 **0**；奶 0→**22.5% 基准/天**、草莓 0→20–25%、羊毛 0→6–21% | 同上 | 同上 | `R587` |
-| 靠"薄商品日内带幅"赚钱 | 判否（对本底盘不可收集，方向甚至是反的：**带幅属于不卖的人**） | seed 6296 我方收尾把奶卖成均价 **2.9**，而它更早的最高价是 **201**；羊毛 10.6% 的观测停在 $1 地板 | 同上 | 同上 | `R589` |
-| 晚卖量前移（收尾上界） | 实测判负 | 上界 **+11,232**、实测判负 | 同上（第54卡配对） | `results/oss_melon_chassis_public_late_takeover_20260926/takeover_paired.json` | `R592` |
+| 注册"城镇抽取速率/价格路径"先验 | `DECIDED_PRIOR_NOT_USABLE_NO_GAIN_OVER_PERSISTENCE` | 零引擎局：7 个 reference 队列各 28 局＝**142 局、102,240 观测、0 解析失败**；九种商品在 **51,840** 个 train 观测上"观测价 − `market_price(可见库存)`"残差**精确 0**、双座位读市场字典 **0 次不一致** ⇒ 报价充分，只剩预测；而 day-ahead 绝对误差对"沿用上一拍"的比值最好只有 CARROT **0.65**、TOMATO **0.73**、MELON **0.85**，其余 ≥1.0（小麦 1.10、羊毛 1.39、草莓 1.42、奶 1.84）⇒ **注册的两倍门 0/9 通过** | `CARD-TOWN-DRAIN-PRICE-PATH-20260921` | `results/town_drain_price_path_20260921/{decision.json,census.json}` | `RESEARCH §4.2` |
+| 用"买方池容量"解释压价 | 判否（口径要改） | 实测中位抽取＝单品店 **2 件**、多品店 **1 件**、镇中心**每 24 步每种 1 件**；肥料从未低于 10,000；**1,195 个观测停在 $1 地板**；羊毛 5,494/51,840（**10.6%**）；库存只在 `I0=10,000` 上下 745 内浮动（小麦 9,255–10,501） | `CARD-TOWN-DRAIN-PRICE-PATH-20260921`（同表上一行的卡，同一次运行的另一臂） | `.../census.json` | `RESEARCH §4.2` |
+| 重开"卖时点"族 | 字面触发了重开条件，**结论是不重开**，卖时点族仍关闭 | 小麦/胡萝卜/蛋/番茄/甜瓜/肥料全季 **0**；奶 0→**22.5% 基准/天**、草莓 0→20–25%、羊毛 0→6–21% | `CARD-TOWN-DRAIN-PRICE-PATH-20260921`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.2` |
+| 靠"薄商品日内带幅"赚钱 | 判否（对本底盘不可收集，方向甚至是反的：**带幅属于不卖的人**） | seed 6296 我方收尾把奶卖成均价 **2.9**，而它更早的最高价是 **201**；羊毛 10.6% 的观测停在 $1 地板 | `CARD-TOWN-DRAIN-PRICE-PATH-20260921`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.2` |
+| 晚卖量前移（收尾上界） | 实测判负 | 上界 **+11,232**、实测判负 | `CARD-TOWN-DRAIN-PRICE-PATH-20260921`（同表上一行的卡，同一次运行的另一臂） | `results/oss_melon_chassis_public_late_takeover_20260926/takeover_paired.json` | `RESEARCH §4.2` |
 | 把公开局的差额归到挂单执行 | `DECIDED`（G1＝**市场执行是量出来的零**） | **169 局全部逐金币复现、0 抛错**：margin 中位 **+0**、均值 +2,092、最差 −24,154、最好 +104,682，82 胜 79 负；units 项中位 −94、price 项中位 +153、交互 −1（units 更大只 **74/169**）；卖单首件被拒数双方对称（化肥 14.7 对 13.7、奶 12.0 对 11.1 每局）；**7 场大败尾部 MILK 合计差额 59,006 金币里 units 占 59,774、price 只 −555**（我方 814 件 对 对手 1,171 件，单价 221.1 对 220.7）；全样本平摊奶仅 **+563 金币/局**，在 +2,000 线之下 | `CARD-EPISODE-COIN-LEDGER-20260926` | `results/episode_coin_ledger_20260926/census_report.txt` | 分支（未合入） |
-| 改写卖单积压（限次或补重试队列） | `DECIDED_SELL_QUEUE_INERT_OR_NEGATIVE` | 4 簇/臂：cap 配对差 **[−8,211, −5,371, −4,842.5, −7,320]**、中位 **−6,345.5 金币/簇**；retry **[−4,466.5, −12,130, −17,397, −10,270]**、中位 **−11,200**；no_early 中位 −11,200；被继承的 **5,043–20,289 上限作废**，因为记账字段数的是**被拒的尝试次数不是件数** | `CARD-SELL-ORDER-BACKLOG-20260927` | `results/sell_order_backlog_20260927/decision.json` | main |
+| 改写卖单积压（限次或补重试队列） | `DECIDED_SELL_QUEUE_INERT_OR_NEGATIVE` | 4 簇/臂：cap 配对差 **[−8,211, −5,371, −4,842.5, −7,320]**、中位 **−6,345.5 金币/簇**；retry **[−4,466.5, −12,130, −17,397, −10,270]**、中位 **−11,200**；no_early 中位 −11,200；被继承的 **5,043–20,289 上限作废**，因为记账字段数的是**被拒的尝试次数不是件数** | `CARD-SELL-ORDER-BACKLOG-20260927` | `results/sell_order_backlog_20260927/decision.json` | `RESEARCH §4.13` |
 | 整体接手更强对手的 market 通道 | `DECIDED_ADOPTION_BELOW_LINE_AND_NEGATIVE` | 6 局：`adopt_opponent_market_lane` 中位 **−26,526 金币/局**（sd 40,335、最差 −95,367、**0/6 达 +2,000**、2/6 为正、比对照少成交 **3,804 件**）；最好臂 `adopt_on_top_of_ours` 中位 **−24,173**、少 1,062 件；唯一改善是触发本卡的那一局 +1,817 | `CARD-OPPONENT-MARKET-LANE-SWAP-20260926` | `results/opponent_market_lane_swap_20260926/six_episode_ceiling.json` | 分支（未合入） |
-| 把溢价件削进可成交价带 | `DECIDED_CEILING_NO_HEADROOM` | 24 季中位（金币/季）：**−8,530**（额外仓容需求 0…90 格），登记臂**没有任何一根在 24 季里有 1 季过线** | `CARD-PREMIUM-GLUT-CLIFF-20260927` | `results/premium_glut_cliff_20260927/decision.json` | `R867` |
-| 削价带外＋季末倒掉／有空位就放行／阈值挪到锚点／锚点件整季不卖 | `DECIDED_CEILING_NO_HEADROOM` | 中位分别 **−8,470 / −8,775 / −7,874 / −29,238 金币/季**（需 71…336 格） | 同上 | 同上 | `R868-871` |
-| 留货到期末一次性倒／只在最好一拍倒 | 判负（物理不可行） | 收益 **+21,862**（22/24 季为正）与 **+30,237**（23/24），但要 **奶 191 格＋草莓 251 格** 额外仓容，而**共仓只有 100 格且这些赛季已用满** | 同上 | 同上 | `R872-873` |
-| 按住奶件等放行 | 判负 | 按住 96 件奶＝**−66,060 金币/局**（胜尾 −99,175）、少成交 **7,074 件**；可负担档里最大正数是奶 **＋2,741**（占 32 格），成本比收益大一个数量级 | 同上（含第57卡） | `results/episode_rule_intervention_20260926/interventions.json` | `R877` |
-| 靠价带上方余量消化溢价款 | 判负（结构性） | 价带在锚点之上只有 **58 格（羊毛）/75（奶）/61（草莓）/157（甜瓜）**，而那些赛季每件要卖 **132–450 件** ⇒ 超订一到两个数量级 | `CARD-PREMIUM-GLUT-CLIFF-20260927` | 同上 | `R878` |
-| 用别人赛季的"留货到田里"抄进我方 | 判负 | 同一仪器跑 7 局别人的赛季（14 个座位）读 **+1,610** 中位，**我方座位读 −4,393**；对照 44 个第三方座位在同一门读 **+9,172（29/44 过线）** 对我方 **−844（9/24）** | 同上 | 同上 | `R880` |
-| 拿日末仓容删货解释我方亏损 | **判否（假设撤回）** | 双方每个日末被删掉的件数**都是 0**，收工时没人还背着货（仓容确实天天顶到 100） | 同上 | `results/premium_glut_cliff_20260927/reports/` | `R887` |
-| 改卖法与排序来找强度差 | 判否 | 零引擎局＋天花板门 `DECIDED_CEILING_NO_HEADROOM` ⇒ "**输的不是卖法**" | 同上 | — | `R890` |
-| 闲置步换成田间/采收动词 | `DECIDED_INTERVENTION_ARMS_ALL_BELOW_LINE` | 最好臂 `care_on_pass` **精确 0 金币/局**（10/10 局，尽管替换了 8–58 步）；`harvest_animals_on_pass` 败尾 −59（sd 228）、胜尾 −284；`field_verb_on_pass` −218/−1,031；`harvest_on_pass_crops_and_animals` −1,211/−8,983；最差 `sell_shed_every_step` 败尾 **−131,238**、胜尾 −123,306 | `CARD-EPISODE-RULE-INTERVENTION-20260926` | `results/episode_rule_intervention_20260926/interventions.json` | 分支（未合入） |
-| 拿着奶当场清仓卖 | `DECIDED_INTERVENTION_ARMS_ALL_BELOW_LINE` | `hold_milk_back_then_sell_it` 败尾 **−3,068 金币/局**（sd 2,587）、胜尾 −7,482、**0 of 10 为正**，成交价 221.1→218.7 而卖出件数同为 96 | 同上 | 同上 | 分支（未合入） |
+| 把溢价件削进可成交价带 | `DECIDED_CEILING_NO_HEADROOM` | 24 季中位（金币/季）：**−8,530**（额外仓容需求 0…90 格），登记臂**没有任何一根在 24 季里有 1 季过线** | `CARD-PREMIUM-GLUT-CLIFF-20260927` | `results/premium_glut_cliff_20260927/decision.json` | `RESEARCH §4.12` |
+| 削价带外＋季末倒掉／有空位就放行／阈值挪到锚点／锚点件整季不卖 | `DECIDED_CEILING_NO_HEADROOM` | 中位分别 **−8,470 / −8,775 / −7,874 / −29,238 金币/季**（需 71…336 格） | `CARD-PREMIUM-GLUT-CLIFF-20260927`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.12` |
+| 留货到期末一次性倒／只在最好一拍倒 | 判负（物理不可行） | 收益 **+21,862**（22/24 季为正）与 **+30,237**（23/24），但要 **奶 191 格＋草莓 251 格** 额外仓容，而**共仓只有 100 格且这些赛季已用满** | `CARD-PREMIUM-GLUT-CLIFF-20260927`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.12` |
+| 按住奶件等放行 | 判负 | 按住 96 件奶＝**−66,060 金币/局**（胜尾 −99,175）、少成交 **7,074 件**；可负担档里最大正数是奶 **＋2,741**（占 32 格），成本比收益大一个数量级 | 同上（含第57卡） | `results/episode_rule_intervention_20260926/interventions.json` | `RESEARCH §4.10` |
+| 靠价带上方余量消化溢价款 | 判负（结构性） | 价带在锚点之上只有 **58 格（羊毛）/75（奶）/61（草莓）/157（甜瓜）**，而那些赛季每件要卖 **132–450 件** ⇒ 超订一到两个数量级 | `CARD-PREMIUM-GLUT-CLIFF-20260927` | 同上 | `RESEARCH §4.12` |
+| 用别人赛季的"留货到田里"抄进我方 | 判负 | 同一仪器跑 7 局别人的赛季（14 个座位）读 **+1,610** 中位，**我方座位读 −4,393**；对照 44 个第三方座位在同一门读 **+9,172（29/44 过线）** 对我方 **−844（9/24）** | `CARD-PREMIUM-GLUT-CLIFF-20260927`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.12` |
+| 拿日末仓容删货解释我方亏损 | **判否（假设撤回）** | 双方每个日末被删掉的件数**都是 0**，收工时没人还背着货（仓容确实天天顶到 100） | `CARD-PREMIUM-GLUT-CLIFF-20260927`（同表上一行的卡，同一次运行的另一臂） | `results/premium_glut_cliff_20260927/reports/` | `RESEARCH §4.12` |
+| 改卖法与排序来找强度差 | 判否 | 零引擎局＋天花板门 `DECIDED_CEILING_NO_HEADROOM` ⇒ "**输的不是卖法**" | `CARD-PREMIUM-GLUT-CLIFF-20260927`（同表上一行的卡，同一次运行的另一臂） | — | `RESEARCH §4.12` |
+| 闲置步换成田间/采收动词 | `DECIDED_INTERVENTION_ARMS_ALL_BELOW_LINE` | 最好臂 `care_on_pass` **精确 0 金币/局**（10/10 局，尽管替换了 8–58 步）；`harvest_animals_on_pass` 败尾 −59（sd 228）、胜尾 −284；`field_verb_on_pass` −218/−1,031；`harvest_on_pass_crops_and_animals` −1,211/−8,983；最差 `sell_shed_every_step` 败尾 **−131,238**、胜尾 −123,306 | `CARD-EPISODE-RULE-INTERVENTION-20260926` | `results/episode_rule_intervention_20260926/interventions.json` | `RESEARCH §4.12` |
+| 拿着奶当场清仓卖 | `DECIDED_INTERVENTION_ARMS_ALL_BELOW_LINE` | `hold_milk_back_then_sell_it` 败尾 **−3,068 金币/局**（sd 2,587）、胜尾 −7,482、**0 of 10 为正**，成交价 221.1→218.7 而卖出件数同为 96 | `CARD-EPISODE-RULE-INTERVENTION-20260926`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.12` |
 | 把磁带里买货量按输出抑制门控 | `DECIDED_NOT_THE_PURCHASE_MECHANISM_AND_LEAK_LOCATED` | 8 簇配对 margin：对 v53 **−23,200 金币/簇**、对 shepherds_ledger −26,347、对 population **精确 0**（8 簇里 7 簇门根本没绑定）；抑窗内双方买入 37,381 对 37,398 金币（任一天差不超 46）；卖单价上界只有 **992 金币/簇**（把 melon 每件价抬到 v53 水平，8 局值 7,933），低于 1,000 入门线且不足 3,378 缺口的三分之一；被废卖单 **1,220 次 对 v53 的 266 次**，成交件数几乎相等 1,222.6 对 1,234.8 ⇒ 缺口在 **days 20–28 少卖 4,083 金币** | `CARD-OSS-MELON-CONTESTED-BOOK-SPEND-20260926` | `prereg/oss_melon_contested_book_spend_20260926.json` | 分支（未合入） |
 | 跨拍买入再卖出的季内套利纪律 | `DECIDED_CEILING_BELOW_RESOLUTION_FLOOR_AND_MECHANISM_SIGN_INVERTED` | G0 普查 32 季：WHEAT 每季买 **104.6 件**、**99.6% 之后卖掉**（中位 105 拍后），付 35.19、成交 38.38，中位净 **+2.75 金币/件** ⇒ 整条流 **+277 金币/季**；FERTILIZER 47.2 件全不转卖。反向杠杆上界（故意宽松）：中位 **1,386 金币/季@105 件**、2,771@300、**饱和 2,828@700** ⇒ 到 +2,000 需约 **730 件＝父包规模七倍**；门 0 局 | `CARD-OSS-SEASON-PURCHASE-DISCIPLINE-20260925` | `results/oss_season_purchase_discipline_20260925/G0_reachability.md` | 分支（未合入） |
 | 调 day-0 小麦对冲的剂量 | `DECIDED_NOT_IDENTIFIED`（同拍买卖对冲按引擎恒等式判惰） | 384 局、0 error：`_SQ_UNITS` 90/45/25 在 **24/24 簇给出逐字节相同现金**；整层删掉对 v53 只移动 **−171 ± 364 金币/簇**（7/24 正），对 population 动不了；注册门（位移 ≥1,500 且 SE <750）**无一臂通过** | `CARD-OSS-CYCLE-ACCOUNTING-20260925` | `results/oss_cycle_accounting_20260925/churn_power.md` | 分支（未合入） |
 | 砍掉踩 1 金币地板价的产品线 | `DECIDED_NO_FLOOR_CONCENTRATION` | band 1900140-147：最接近门的是 WOOL 地板件占比 **0.4935 对 50% 门**（差半个百分点），第二高 STRAWBERRY **12.3%**；`products_at_or_over_bar` **0**；EGG 摊满共仓小麦回购池后转负（盈亏平衡份额 0.3699，摊满 **−104,754**，宽松规则下 +61,502）；G3 亏损线判 **0 个产品** | `CARD-PRODUCTION-MIX-REALIZED-PRICE-20260924` | `results/production_mix_realized_price_20260924/decision.json` | main |
-| 季末最后两天集中变现（末段窗口） | `DECIDED_LATE_WINDOW_CLOSED_FERTILIZER_USE_OPEN_AS_A_LEAD` | **1,933 份录像、2,232 行、0 不可读**；含我方座位 1,617 场（957W 536L 124D）；我方末日变现差 **2,117.9 金币（se 162.1）** 对顶级层 **1,537.2（se 990.6，比值 1.6）**，只占 day26 领先差的 **0.08**；累计变现份额 day 11/19/26/29：我方胜 [.145,.496,.786,1.0]、我方负 [.149,.514,.793,1.0]、顶级胜者 [.114,.503,.802,1.0]、顶级败者 [.124,.514,.808,1.0] ⇒ **变现节奏与胜者几乎相同**；536 场败局中 63 场 day26 领先却平均只输 1,455、96 场落后却赢 2,806；G3 `NOTHING_FUNDED_BY_THIS_CARD`。**留下的未判上界**：`FERTILIZE` 我方胜 96.3/负 91.5 对顶级 **169.2**，`COLLECT_FERTILIZER` 373.8/372.0 对 390.8 | `CARD-ONLINE-LOSS-REPLAY-SCALE-20260927` | `results/online_loss_replay_scale_20260927/decision.json` | main |
+| 季末最后两天集中变现（末段窗口） | `DECIDED_LATE_WINDOW_CLOSED_FERTILIZER_USE_OPEN_AS_A_LEAD` | **1,933 份录像、2,232 行、0 不可读**；含我方座位 1,617 场（957W 536L 124D）；我方末日变现差 **2,117.9 金币（se 162.1）** 对顶级层 **1,537.2（se 990.6，比值 1.6）**，只占 day26 领先差的 **0.08**；累计变现份额 day 11/19/26/29：我方胜 [.145,.496,.786,1.0]、我方负 [.149,.514,.793,1.0]、顶级胜者 [.114,.503,.802,1.0]、顶级败者 [.124,.514,.808,1.0] ⇒ **变现节奏与胜者几乎相同**；536 场败局中 63 场 day26 领先却平均只输 1,455、96 场落后却赢 2,806；G3 `NOTHING_FUNDED_BY_THIS_CARD`。**留下的未判上界**：`FERTILIZE` 我方胜 96.3/负 91.5 对顶级 **169.2**，`COLLECT_FERTILIZER` 373.8/372.0 对 390.8 | `CARD-ONLINE-LOSS-REPLAY-SCALE-20260927` | `results/online_loss_replay_scale_20260927/decision.json` | `RESEARCH §4.15` |
 | 照对手订单日程补我们静默的类别 | `NO_ORDER_SCHEDULE_GAP` | 47 份第三方录像 ＋ 冻结入口 64 季（seeds 6800-6815）：注册条款（≥ +2,000 金币/季 且我方 ≤0.5 单/季）`qualifying_classes` **为空**；我方静默类别里最大金币量 **699.4**；最大五条绝对差全是**我们已在用的类别**（`SELL:MELON:day10` 他们 14,105.2 对我方 480.2、`SELL:STRAWBERRY:day10` 11,947.9 对 2,749.4、`SELL:MILK:day10` 9,326.4 对 487.2…）；总收益 121,622.8 对 107,645.6 金币/季 | `CARD-TOP-TEAM-ORDER-SCHEDULE-GAP-20260925` | `results/top_team_order_schedule_gap_20260925/G0_decision.json` | 分支（未合入） |
-| 给被引擎废掉的卖单重新报价 | **问不出问题**（`NOT EXPRESSIBLE`） | 零引擎局：回放里每条 `SELL` 都是 `[SELL, item, count]`，**没有任何动作携带价格**，市场动作里其余只有 `HIRE/BUY_SEED/BUY_PRODUCT/BUY_ANIMAL/BUY_LAND` | `CARD-EPISODE-CAPACITY-HANDLES-20260926` | `prereg/episode_capacity_handles_20260926.json` | `R812` |
+| 给被引擎废掉的卖单重新报价 | **问不出问题**（`NOT EXPRESSIBLE`） | 零引擎局：回放里每条 `SELL` 都是 `[SELL, item, count]`，**没有任何动作携带价格**，市场动作里其余只有 `HIRE/BUY_SEED/BUY_PRODUCT/BUY_ANIMAL/BUY_LAND` | `CARD-EPISODE-CAPACITY-HANDLES-20260926` | `prereg/episode_capacity_handles_20260926.json` | `RESEARCH §4.10` |
 
 ## 三、学习件、选带器与蒸馏
 
-| 轴 | 判定 | 实测数 | 卡号 | 证据 | 出处 |
+| 轴 | 判定 | 实测数 | `CARD-EPISODE-CAPACITY-HANDLES-20260926`（同表上一行的卡，同一次运行的另一臂） | 证据 | `RESEARCH §4.10` |
 |---|---|---|---|---|---|
-| 用当拍可见特征挑高收益节点 | 不过 0.65 门（**且第一次过线是仪器假象**） | 门槛 0.65 的 AUC 被 `alternatives_at_node` 以 **0.7582** 跨过——查下来是**我自己仪器的假象**；分层零假设后落到 **0.5004**；最高 `winner_stands_on_plant` **0.6108**（日历类最高 0.5745） | `CARD-SINGLE-STEP-DEVIATION-CEILING-20260927` | `results/single_step_deviation_ceiling_20260927/control_artefact_check.py` | `R349` |
-| 把一拍超额归因于"决定变好" | 不可归因（**这是这条线的真实结论**） | 24 局引擎配对里 **12 条最大赢流逐条与模拟器终局现金差 0.0**、参照流 12/12 逐位复现录像 ⇒ 数字不是仿真器 bug；但 **12/12 全部改写了小镇解锁的商店集合**（＝重洗世界）；`unit5:PASS` 与 `unit5:DIG` 给出**完全相同的 75,059** | 同上 | `.../decision.json` | `R350` |
-| 只在日 0 附近找高收益节点 | 到此为止 | 12 季全量下**过线节点只有 37.6% 落在日 0–2**，且 12 条最大赢流里 **11 条来自同一季 8808**、8810 一季过线节点为 **0** | 同上 | 同上 | `R351` |
-| 单拍替换做"节点接管"件的上界 | `DECIDED_CEILING_NOT_OBSERVABLE`（天花板存在但不可观察，判决只否证可观察性） | raw 最优中位数 **30,264 金币/季**；用本季自身扰动零假设校正后仍 **22,413 金币/季＝+2,000 资金线的 11 倍**；全季中位节点 **−11,623**；12 季合计 639 个节点校后过线；模拟器内 **1,348,757 次替换** | 同上 | 同上 | `R348` |
-| 4,094 参数学生学磁带 | `DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE`（标签措辞已被本卡 P1 否证，见第四节） | 查表 **0.9997**（16 个未见种子、**107,318** 个位置，地板 0.1653）；学生 **0.3054**，**在自己的训练带上也只有 0.3060**（所以不是过拟合），注册线 **0.70** | `CARD-CLONE-PLAN-IDENTITY-20260922` | `results/clone_plan_identity_20260922/identity_ceiling.json` | `R360` |
-| 加脚下地块与背包特征 | 无额外信息（不是通路坏） | P1 三件键 **0.9997** → P2 读数二只到 **0.9998** | 同上 | 同上 | `R358` |
-| 把步整数粗化 | 塌掉（注册外读数） | 精确 **0.9997** → 8 步一格 **0.1886** → 抹掉步 **0.1906** | 同上 | `.../craft_probe.json` | `R360` |
-| 多训轮次与调 lr 救学生 | 不是主因 | **0.3054 → 0.3316**（同架构 600 轮、lr 1e-3），训练不足只值 **+0.027** | 同上 | `.../craft_probe.json` | `R368` |
-| 大网络＋步 one-hot＋非线性混合 | **超预算**，判决标签不改 | 11,284 参数 → **0.371**；13,532 → **0.3782**；74,844 → **0.7436**（训练带 0.7345）；而**步 one-hot 本身（7,190 参数）就已超 4,096 预算** | 同上 | `.../craft_probe_fix_arms.json` | `R369` |
-| 注册的加性每槽工人头 | 连取阈值都表达不出来 | 正对照 512 行：加性每槽路径 **0.754**，改非线性混合 **0.901** | 同上 | `.../craft_probe.json` | `R370` |
-| 把 0.3054 读作"不可被网络表示" | **越界（已收回）** | 0.3054 → **0.7436**；查表上限 0.9997 ⇒ 未否证更大/带整数寻址的学生，也未否证端到端 RL 本身 | 同上 | — | `R370,374` |
-| 在 4,096 出货预算内做对架构 | 注册门仍判负 | 2×2 四格全落在 **0.3162–0.3320**；合成分位通路对照只有 0.7217；订单六个头 2,250 参数占 3,476 的 **65%**，工人侧只剩约 **1.2k** | 同上 | `.../craft_probe_budget_a.json` | `R373` |
-| 原子粒度克隆出货入口再模拟器内精调 | `DECIDED_CLONE_CANNOT_REPRODUCE_TEACHER` | 引擎现金：克隆臂 **[780, 630, 580, 850] 金币** 对同座位教师 **[82,105, 82,083, 135,105, 128,946]**，比值 **0.0066**；加权一致率 **0.6208**（最好 `order_verb` **0.8923**、最差 `unit_verb` **0.2992**）；参数 **3,824/上限 4,096**；容量对照 `unit_verb` 按 trunk 10:0.269→128:0.3162（参数 3,824→45,596）⇒ 市场动作类型可学、工人动作类型不可学 | `CARD-BC-PPO-ATOMIC-SIM-20260922` | `results/bc_ppo_atomic_sim_20260922/decision.json` | `R321` |
-| BC 学生跑磁带执行器 | 判负 | 零引擎局＋BC 学生严重偏离教师闭环产出；本卡未跑 PPO | 第24卡 | `results/bc_ppo_tape_executor_20260921/decision.json` | `R314` |
-| 从 BC 初始化跑 PPO | 候选失败（训练对手协议缺陷须随结果披露） | 零引擎局 | 第25卡 | `results/ppo_from_bc_executor_20260921/decision.json` | `R315` |
-| 加视界 shaping 的 PPO | 未修复长程生产 | 零引擎局 | 第26卡 | `results/shaped_horizon_ppo_20260921/decision.json` | `R316` |
-| 在学生状态执行 DAgger 聚合 | 止于聚合前（教师在学生状态可标域不足） | 零引擎局 | 第27卡 | `results/onpolicy_distillation_20260921/decision.json` | `R317` |
-| 有限尾段库选路 selector | 止于资助门（仅三条独特尾段，未训练学习器） | 零引擎局 | 第28卡 | `results/final_route_selector_20260921/decision.json` | `R318` |
+| 用当拍可见特征挑高收益节点 | 不过 0.65 门（**且第一次过线是仪器假象**） | 门槛 0.65 的 AUC 被 `alternatives_at_node` 以 **0.7582** 跨过——查下来是**我自己仪器的假象**；分层零假设后落到 **0.5004**；最高 `winner_stands_on_plant` **0.6108**（日历类最高 0.5745） | `CARD-SINGLE-STEP-DEVIATION-CEILING-20260927` | `results/single_step_deviation_ceiling_20260927/control_artefact_check.py` | `RESEARCH §4.0` |
+| 把一拍超额归因于"决定变好" | 不可归因（**这是这条线的真实结论**） | 24 局引擎配对里 **12 条最大赢流逐条与模拟器终局现金差 0.0**、参照流 12/12 逐位复现录像 ⇒ 数字不是仿真器 bug；但 **12/12 全部改写了小镇解锁的商店集合**（＝重洗世界）；`unit5:PASS` 与 `unit5:DIG` 给出**完全相同的 75,059** | `CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`（同表上一行的卡，同一次运行的另一臂） | `.../decision.json` | `RESEARCH §4.0` |
+| 只在日 0 附近找高收益节点 | 到此为止 | 12 季全量下**过线节点只有 37.6% 落在日 0–2**，且 12 条最大赢流里 **11 条来自同一季 8808**、8810 一季过线节点为 **0** | `CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.0` |
+| 单拍替换做"节点接管"件的上界 | `DECIDED_CEILING_NOT_OBSERVABLE`（天花板存在但不可观察，判决只否证可观察性） | raw 最优中位数 **30,264 金币/季**；用本季自身扰动零假设校正后仍 **22,413 金币/季＝+2,000 资金线的 11 倍**；全季中位节点 **−11,623**；12 季合计 639 个节点校后过线；模拟器内 **1,348,757 次替换** | `CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.0` |
+| 4,094 参数学生学磁带 | `DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE`（标签措辞已被本卡 P1 否证，见第四节） | 查表 **0.9997**（16 个未见种子、**107,318** 个位置，地板 0.1653）；学生 **0.3054**，**在自己的训练带上也只有 0.3060**（所以不是过拟合），注册线 **0.70** | `CARD-CLONE-PLAN-IDENTITY-20260922` | `results/clone_plan_identity_20260922/identity_ceiling.json` | `RESEARCH §4.0` |
+| 加脚下地块与背包特征 | 无额外信息（不是通路坏） | P1 三件键 **0.9997** → P2 读数二只到 **0.9998** | `CARD-CLONE-PLAN-IDENTITY-20260922`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.0` |
+| 把步整数粗化 | 塌掉（注册外读数） | 精确 **0.9997** → 8 步一格 **0.1886** → 抹掉步 **0.1906** | `CARD-CLONE-PLAN-IDENTITY-20260922`（同表上一行的卡，同一次运行的另一臂） | `.../craft_probe.json` | `RESEARCH §4.0` |
+| 多训轮次与调 lr 救学生 | 不是主因 | **0.3054 → 0.3316**（同架构 600 轮、lr 1e-3），训练不足只值 **+0.027** | `CARD-CLONE-PLAN-IDENTITY-20260922`（同表上一行的卡，同一次运行的另一臂） | `.../craft_probe.json` | `RESEARCH §4.0` |
+| 大网络＋步 one-hot＋非线性混合 | **超预算**，判决标签不改 | 11,284 参数 → **0.371**；13,532 → **0.3782**；74,844 → **0.7436**（训练带 0.7345）；而**步 one-hot 本身（7,190 参数）就已超 4,096 预算** | `CARD-CLONE-PLAN-IDENTITY-20260922`（同表上一行的卡，同一次运行的另一臂） | `.../craft_probe_fix_arms.json` | `RESEARCH §4.0` |
+| 注册的加性每槽工人头 | 连取阈值都表达不出来 | 正对照 512 行：加性每槽路径 **0.754**，改非线性混合 **0.901** | `CARD-CLONE-PLAN-IDENTITY-20260922`（同表上一行的卡，同一次运行的另一臂） | `.../craft_probe.json` | `RESEARCH §4.0` |
+| 把 0.3054 读作"不可被网络表示" | **越界（已收回）** | 0.3054 → **0.7436**；查表上限 0.9997 ⇒ 未否证更大/带整数寻址的学生，也未否证端到端 RL 本身 | `CARD-CLONE-PLAN-IDENTITY-20260922`（同表上一行的卡，同一次运行的另一臂） | — | `RESEARCH §4.0` |
+| 在 4,096 出货预算内做对架构 | 注册门仍判负 | 2×2 四格全落在 **0.3162–0.3320**；合成分位通路对照只有 0.7217；订单六个头 2,250 参数占 3,476 的 **65%**，工人侧只剩约 **1.2k** | `CARD-CLONE-PLAN-IDENTITY-20260922`（同表上一行的卡，同一次运行的另一臂） | `.../craft_probe_budget_a.json` | `RESEARCH §4.0` |
+| 原子粒度克隆出货入口再模拟器内精调 | `DECIDED_CLONE_CANNOT_REPRODUCE_TEACHER` | 引擎现金：克隆臂 **[780, 630, 580, 850] 金币** 对同座位教师 **[82,105, 82,083, 135,105, 128,946]**，比值 **0.0066**；加权一致率 **0.6208**（最好 `order_verb` **0.8923**、最差 `unit_verb` **0.2992**）；参数 **3,824/上限 4,096**；容量对照 `unit_verb` 按 trunk 10:0.269→128:0.3162（参数 3,824→45,596）⇒ 市场动作类型可学、工人动作类型不可学 | `CARD-BC-PPO-ATOMIC-SIM-20260922` | `results/bc_ppo_atomic_sim_20260922/decision.json` | `产物目录 bc_ppo_atomic_sim_20260922` |
+| BC 学生跑磁带执行器 | 判负 | 零引擎局＋BC 学生严重偏离教师闭环产出；本卡未跑 PPO | `CARD-BC-PPO-ATOMIC-SIM-20260922`（同表上一行的卡，同一次运行的另一臂） | `results/bc_ppo_tape_executor_20260921/decision.json` | `产物目录 bc_ppo_atomic_sim_20260922` |
+| 从 BC 初始化跑 PPO | 候选失败（训练对手协议缺陷须随结果披露） | 零引擎局 | `CARD-BC-PPO-ATOMIC-SIM-20260922`（同表上一行的卡，同一次运行的另一臂） | `results/ppo_from_bc_executor_20260921/decision.json` | `产物目录 bc_ppo_atomic_sim_20260922` |
+| 加视界 shaping 的 PPO | 未修复长程生产 | 零引擎局 | `CARD-BC-PPO-ATOMIC-SIM-20260922`（同表上一行的卡，同一次运行的另一臂） | `results/shaped_horizon_ppo_20260921/decision.json` | `产物目录 bc_ppo_atomic_sim_20260922` |
+| 在学生状态执行 DAgger 聚合 | 止于聚合前（教师在学生状态可标域不足） | 零引擎局 | 第27卡 | `results/onpolicy_distillation_20260921/decision.json` | `RESEARCH §2.1` |
+| 有限尾段库选路 selector | 止于资助门（仅三条独特尾段，未训练学习器） | 零引擎局 | 第28卡 | `results/final_route_selector_20260921/decision.json` | `RESEARCH §2.1` |
 | 真实交互 PPO 训这版空间-记忆表示 | `NO_LEARNING_SIGNAL` | 池化 **64 簇**：训练臂减自己的克隆初始化 ＝ **−2,712.4 金币/簇**（簇 sd 343.8、se 43.0、单侧 95% 下界 −2,783.0、**0/64 为正**；256 季，band 7416-7431，四考官均值 −2,695.2…−2,758.9）；每条臂 **719/719 拍由网络出招、0 回退拍**；试点曲线熵 0.639→0.843 而策略损失只 0.0941→0.0803；**密封带 7432-7447 未读** | `CARD-REAL-INTERACTION-RL-20260925` | `results/real_interaction_rl_20260925/g1_validation.json` | 分支（未合入） |
 | 把学习到的执行器打包上线 | `DECIDED_DELIVERY_VERIFIED_WEAKER_THAN_PARENT`（**交付管线不是卡点，缺的是更强的学习件**） | 128 局＝16 簇×2 座位×2 考官：对 `oss-countering-big3` 均值 **−167,379.6 金币/簇**（sd 23,970.5、单边上界 −177,237.5、**0/16 正**）；对 `oss-v53-opening-signature` **−161,843.8**（sd 18,250.1、0/16）；候选终局现金 **0–3,030（中位 53）** 对父包 **57,998–147,306（中位 92,795）**；同字节对照精确 **0.0** | `CARD-EXPORTABLE-TAPE-EXECUTOR-DELIVERY-20260924` | `results/exportable_tape_executor_delivery_20260924/gate.json` | main |
-| 96 簇在库选带价值模型 | `DECIDED_REJECT_NO_SIGNAL_AT_THIS_LABEL_VOLUME` | 24 个留出簇、逐簇 out-of-fold、step 143 ⇒ 均值 **−666.2 金币/簇**（簇 sd 2,357.7、SE 481.3、单边 95% 下界 −1,457.8），正簇 **2/24＝0.083**，中位 0.0，触发率 0.5 | `CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926` | `results/large_label_tape_value_model_20260926/stage1.json` | `R728` |
-| "+1,000 只是没测够"这条解释 | 判否（**+1,000 是被排除的，不是没测够；这不是低功效判负**） | 单边 95% 上界只有 **+125.5** | 同上 | `.../linear_control.json` | `R730` |
-| ridge 控制臂 | 判负（同向） | ridge 控制 **−137.2**（正簇 0.083、触发 0.167） | 同上 | 同上 | `R731` |
-| step 69 计划形状 | 不触发 | step 69 模型根本不触发（触发 0.0、均值 0.0） | 同上 | `.../stage1.json` | `R731` |
-| 后见天花板可追程度 | 判否（**天花板一直在那儿，我方份额为负**） | 同一批留出格的后见天花板 **+4,344.3/簇** ⇒ 收集到的份额 **−15.3%** | 同上 | 同上 | `R732` |
-| 十三条冻结延续带换正余量 | 全部输给父包自己的路由器 | 最好的 plan0 也只有 **−1,690.5/格**（全体范围 **−12,934.9…−1,690.5**、sd 2,801.6） | 同上 | `.../transfer_check.json` | `R736` |
-| 以拟合带排名第一定选带 | 判否（拟合第一外推仍为负） | 拟合 **−1,579.8** ⇒ 乐观度只有 **+110.7** | 同上 | `.../model.json` | `R737` |
-| 13 路 argmax 挑最大者 | 判否（这就是输家诅咒那一项） | 13 路 argmax 取噪声最大者，把"什么都不改"的 0.0 拉成 **−666.2** | 同上 | `.../stage1.json` | `R739` |
-| 换更强估计器／加字段／加倍带次 | 判否（**在锐化一个无物可预测的预测**） | 零引擎局＋缺的不是信号，是能被信号装进去的正余量。同时保留：预测确实有信号（主模型 7,345.5 对 ridge 7,793.1 对地板 10,660.2，比地板低 **31%**；臂序跨带迁移 ρ＝**0.955**） | 同上 | `.../model.json` | `R735,756` |
+| 96 簇在库选带价值模型 | `DECIDED_REJECT_NO_SIGNAL_AT_THIS_LABEL_VOLUME` | 24 个留出簇、逐簇 out-of-fold、step 143 ⇒ 均值 **−666.2 金币/簇**（簇 sd 2,357.7、SE 481.3、单边 95% 下界 −1,457.8），正簇 **2/24＝0.083**，中位 0.0，触发率 0.5 | `CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926` | `results/large_label_tape_value_model_20260926/stage1.json` | `RESEARCH §4.6` |
+| "+1,000 只是没测够"这条解释 | 判否（**+1,000 是被排除的，不是没测够；这不是低功效判负**） | 单边 95% 上界只有 **+125.5** | `CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926`（同表上一行的卡，同一次运行的另一臂） | `.../linear_control.json` | `RESEARCH §4.6` |
+| ridge 控制臂 | 判负（同向） | ridge 控制 **−137.2**（正簇 0.083、触发 0.167） | `CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.6` |
+| step 69 计划形状 | 不触发 | step 69 模型根本不触发（触发 0.0、均值 0.0） | `CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926`（同表上一行的卡，同一次运行的另一臂） | `.../stage1.json` | `RESEARCH §4.6` |
+| 后见天花板可追程度 | 判否（**天花板一直在那儿，我方份额为负**） | 同一批留出格的后见天花板 **+4,344.3/簇** ⇒ 收集到的份额 **−15.3%** | `CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.6` |
+| 十三条冻结延续带换正余量 | 全部输给父包自己的路由器 | 最好的 plan0 也只有 **−1,690.5/格**（全体范围 **−12,934.9…−1,690.5**、sd 2,801.6） | `CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926`（同表上一行的卡，同一次运行的另一臂） | `.../transfer_check.json` | `RESEARCH §4.6` |
+| 以拟合带排名第一定选带 | 判否（拟合第一外推仍为负） | 拟合 **−1,579.8** ⇒ 乐观度只有 **+110.7** | `CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926`（同表上一行的卡，同一次运行的另一臂） | `.../model.json` | `RESEARCH §4.6` |
+| 13 路 argmax 挑最大者 | 判否（这就是输家诅咒那一项） | 13 路 argmax 取噪声最大者，把"什么都不改"的 0.0 拉成 **−666.2** | `CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926`（同表上一行的卡，同一次运行的另一臂） | `.../stage1.json` | `RESEARCH §4.6` |
+| 换更强估计器／加字段／加倍带次 | 判否（**在锐化一个无物可预测的预测**） | 零引擎局＋缺的不是信号，是能被信号装进去的正余量。同时保留：预测确实有信号（主模型 7,345.5 对 ridge 7,793.1 对地板 10,660.2，比地板低 **31%**；臂序跨带迁移 ρ＝**0.955**） | `CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926`（同表上一行的卡，同一次运行的另一臂） | `.../model.json` | `RESEARCH §4.6` |
 | 按对手身份条件化选包 | `DECIDED_SELECTOR_NO_HEADROOM` | 零引擎局（all-bands 阶梯表重算）：神谕选择器均值增益 **980 金币/回合**，低于 +2,000/簇 资金线；固定最佳包 `pipe18`（共同对手平均 margin 22,126）；最大单对手摆动 **+19,087**（神谕 42,342 对最佳 23,255）、另一格 **+14,812**（7,060 对 −7,752）；覆盖 78 个有 ≥2 候选的对手、取 72 个 | `CARD-OPPONENT-WEAKNESS-CENSUS-20260925` | `results/opponent_weakness_census_20260925/selector_gain.json` | 分支（未合入） |
 | 知道对手是谁再选包（零局重算） | `DECIDED_CEILING_BELOW_BAR_ON_A_ZERO_GAME_REANALYSIS` | 零引擎局、零带消耗（重读 7 payload×21 配对×8 簇完整循环赛）：melon 六对手合计 **61,582**（10,264/配对）对神谕选择器 **66,996**（11,166）⇒ 通道值 **+902 金币/配对**，低于 +1,000 入门线与 +2,000 资金线；**全部 +902 来自一格**（遇 v53 时池内最佳 population +868 而 melon −4,546，5,414 摆动摊到六配对）；G2 识别 `NOT_RUN` | `CARD-OSS-PAIRING-SELECTOR-CEILING-20260926` | `prereg/oss_pairing_selector_ceiling_20260926.json` | 分支（未合入） |
-| 在出货库内换延续带 | 默认带不输给任何替代 | 15 个键每一个都含 `YARN_STORE`，8 局里 7 局无 `YARN_STORE`；48 局钉死引擎；tape 2 为 **+212 / −161 / −10 / +20**；tape 10 **+4,850 对 −16,172 / −15,196 / −15,923**；未过自设 +5,000 线与 +2,000 现金资助线 | `CARD-TAPE-ROUTING-COVERAGE-20260921` | `results/tape_routing_coverage_20260921/substitution.json` | `R392` |
-| 在库选带（旧口径） | `DECIDED_IN_LIBRARY_SELECTOR_BELOW_FUNDING_LINE` | 零引擎局＋本节未印实测数；本卡在"无键格"复现了同一天花板 | 第20卡 | `docs/EXPERIMENT_HISTORY.md:42` | `R393` |
-| 用价值学习器替路由器 | 不敌路由器 | 零引擎局＋本节未印实测数 | 第21卡 | — | `R393` |
-| 浅树搜索选动作／粗粒度策略梯度选择 | 判负 | 零引擎局＋本节未印实测数（第21卡浅树失败、粗粒度选择＋论坛宏层负例） | 第21卡 | — | `R111,166` |
-| 大模板吞吐上量 | 不过线（**只约束该模板/机器/预算**） | 约 **603 ms** 的纯 Python Transformer 与假定 2M 局的预算外推。保留：后续小网络 p99 约 **4.6–5.4 ms**，已反驳"所有网络不可部署" | 第22卡 | — | `R112` |
-| 无条件随机混合策略群体 | 不能超过最佳纯策略（硬上界定理） | 零引擎局＋固定对手分布下的期望收益论证 | — | — | `R265` |
+| 在出货库内换延续带 | 默认带不输给任何替代 | 15 个键每一个都含 `YARN_STORE`，8 局里 7 局无 `YARN_STORE`；48 局钉死引擎；tape 2 为 **+212 / −161 / −10 / +20**；tape 10 **+4,850 对 −16,172 / −15,196 / −15,923**；未过自设 +5,000 线与 +2,000 现金资助线 | `CARD-TAPE-ROUTING-COVERAGE-20260921` | `results/tape_routing_coverage_20260921/substitution.json` | `RESEARCH §4.0` |
+| 在库选带（旧口径） | `DECIDED_IN_LIBRARY_SELECTOR_BELOW_FUNDING_LINE` | 零引擎局＋本节未印实测数；本卡在"无键格"复现了同一天花板 | 第20卡 | `docs/EXPERIMENT_HISTORY.md:42` | `RESEARCH §4.0` |
+| 用价值学习器替路由器 | 不敌路由器 | 零引擎局＋本节未印实测数 | 第21卡 | — | `RESEARCH §2.1` |
+| 浅树搜索选动作／粗粒度策略梯度选择 | 判负 | 零引擎局＋本节未印实测数（第21卡浅树失败、粗粒度选择＋论坛宏层负例） | 第21卡 | — | `RESEARCH §2.1` |
+| 大模板吞吐上量 | 不过线（**只约束该模板/机器/预算**） | 约 **603 ms** 的纯 Python Transformer 与假定 2M 局的预算外推。保留：后续小网络 p99 约 **4.6–5.4 ms**，已反驳"所有网络不可部署" | 第22卡 | — | `RESEARCH §2.1` |
+| 无条件随机混合策略群体 | 不能超过最佳纯策略（硬上界定理） | 零引擎局＋固定对手分布下的期望收益论证 | `CARD-TAPE-ROUTING-COVERAGE-20260921`（同表上一行的卡，同一次运行的另一臂） | — | `RESEARCH §4.0` |
 | 四族自研机制的上界普查 | `DECIDED_SCREEN_TWO_OPEN_DOORS` | 零引擎局（设计上不跑引擎局，只聚合既有判决）：OR 收尾羊毛/牛奶前移上界 **+11,232/局** 已判负；ML 旧表示标签可得率 **0.53/0.60 < 0.75** 前置失败、同批查表 0.9997 而 4,096 参数学生 0.3054、修对架构同一教师 0.7436（74,844 参数）仍判负；组合族无条件混合上界 **~0**；RL/C 标 `UNQUANTIFIED` ⇒ **没有任何一族有已测且 ≥ +2,000/簇 的上界** | `CARD-MECHANISM-CEILING-SCREEN-20260925` | `results/mechanism_ceiling_screen_20260925/ceiling_screen.json` | 分支（未合入） |
-| 把 C++ 端口当 RL 采样器 | `DECIDED_PORT_USABLE_AS_RL_SAMPLER`（**判为可用，不是判负**） | 40 局（seed 1740000-039）、**28,760** 个动作步比对、**86,280** 行现金与库存比对、**0 验证失败、0 缺动词**；**684.37 局/核·秒**；随机出招 80 局中位终局 **0.0 金币**、80/80 不高于起始 3,000 | `CARD-SIM-SAMPLER-FIDELITY-AUDIT-20260922` | `results/sim_sampler_fidelity_20260922/decision.json` | `R300` |
-| 用官方 `clone()` 做后缀加速 | **未判定** | 零引擎局＋官方 `clone()` 未复制 `info`、策略模块状态也不随环境自动快照 ⇒ 先证明环境与双方策略同轨 | — | — | `R301` |
+| 把 C++ 端口当 RL 采样器 | `DECIDED_PORT_USABLE_AS_RL_SAMPLER`（**判为可用，不是判负**） | 40 局（seed 1740000-039）、**28,760** 个动作步比对、**86,280** 行现金与库存比对、**0 验证失败、0 缺动词**；**684.37 局/核·秒**；随机出招 80 局中位终局 **0.0 金币**、80/80 不高于起始 3,000 | `CARD-SIM-SAMPLER-FIDELITY-AUDIT-20260922` | `results/sim_sampler_fidelity_20260922/decision.json` | `产物目录 sim_sampler_fidelity_20260922` |
+| 用官方 `clone()` 做后缀加速 | **未判定** | 零引擎局＋官方 `clone()` 未复制 `info`、策略模块状态也不随环境自动快照 ⇒ 先证明环境与双方策略同轨 | `CARD-SIM-SAMPLER-FIDELITY-AUDIT-20260922`（同表上一行的卡，同一次运行的另一臂） | — | `产物目录 sim_sampler_fidelity_20260922` |
 
 ## 四、开源件、移植与槽位读数
 
 | 轴 | 判定 | 实测数 | 卡号 | 证据 | 出处 |
 |---|---|---|---|---|---|
-| 在顶层找唯一最强件 | **不存在唯一最强（非传递）** | 三代 **6,336 局，0 错误 0 非法**；可分辨边 **31/66**，且 31 条在三代里同号（**0 条翻向**）；`melon` 对另 11 支赢 9 场、每场 **10,274–12,022/轮**、46–48/48 簇为正，却 0/48 输给 `shepherds-ledger` **−3,762** 与 `ahmed v53` **−3,378** | `CARD-OSS-STRENGTH-RANKING-20260925` | `results/oss_strength_ranking_20260925/decision.json` | `R217,232` |
-| 用传递闭包覆盖全体排序 | **这条判据是空的** | 环让 12 支里有 **9 支**都满足 | 同上 | `.../strength_ranking_48clusters.json` | `R224` |
-| 按单代可分辨边定头部 | 含假阳性（**加簇买到的是撤销**） | 16→32→48 簇：可引边 **39→35→31，新增 0 条**；被撤 8 条：+504→+341、+540→+447、+532/+541/+561→+448/+478/+478、+524→+482 | 同上 | `.../decision.json` | `R225` |
-| 把三考官称作"最强" | 是错的（他们只是低/中/高考官） | `v45` 对 `v53` **−3,304**、对 `pipe18` **−5,959** | `CARD-OSS-ARRIVAL-SCREEN-20260925` | — | `R200` |
-| 用本地天梯答"谁最强" | 答不了 | 零新增判据＋考官梯度只到 pipe18、头部互测跨代＋离群敏感、与线上反号 | 同上 | — | `R207` |
-| 换 boatlee/v16-rc5 上槽 | 三锚点全 **0/8 簇**、显著更弱 | 对 `v45` **−31,304**、对 `v53` **−28,103**、对 `pipe18` **−30,062**（自报 84–88% 胜率不可信） | 同上 | `results/oss_arrival_screen_20260925/arrivals_vs_anchors.json` | `R189` |
-| 换 ahmedberatozer/v38 上槽 | 三锚点全 **0/8 簇**、显著更弱 | 对 `v45` **−8,187**、对 `v53` **−6,710**、对 `pipe18` **−6,664** | 同上 | 同上 | `R190` |
-| 换 three-day-shop-router 上槽 | 0/8~0/9 簇为正 ⇒ 更弱 | 对 `v45` **−22,280**、对 `v53` **−23,340**、对 `pipe18` **−23,496** | 同上 | 同上 | `R191` |
-| 换 structured-economic-policy 上槽 | 0/8~0/9 簇为正 ⇒ 更弱 | 对 `v45` **−11,512**、对 `v53` **−9,303**、对 `pipe18` **−8,490** | 同上 | 同上 | `R192` |
+| 在顶层找唯一最强件 | **不存在唯一最强（非传递）** | 三代 **6,336 局，0 错误 0 非法**；可分辨边 **31/66**，且 31 条在三代里同号（**0 条翻向**）；`melon` 对另 11 支赢 9 场、每场 **10,274–12,022/轮**、46–48/48 簇为正，却 0/48 输给 `shepherds-ledger` **−3,762** 与 `ahmed v53` **−3,378** | `CARD-OSS-STRENGTH-RANKING-20260925` | `results/oss_strength_ranking_20260925/decision.json` | `产物目录 oss_strength_ranking_20260925` |
+| 用传递闭包覆盖全体排序 | **这条判据是空的** | 环让 12 支里有 **9 支**都满足 | `CARD-OSS-STRENGTH-RANKING-20260925`（同表上一行的卡，同一次运行的另一臂） | `.../strength_ranking_48clusters.json` | `产物目录 oss_strength_ranking_20260925` |
+| 按单代可分辨边定头部 | 含假阳性（**加簇买到的是撤销**） | 16→32→48 簇：可引边 **39→35→31，新增 0 条**；被撤 8 条：+504→+341、+540→+447、+532/+541/+561→+448/+478/+478、+524→+482 | `CARD-OSS-STRENGTH-RANKING-20260925`（同表上一行的卡，同一次运行的另一臂） | `.../decision.json` | `产物目录 oss_strength_ranking_20260925` |
+| 把三考官称作"最强" | 是错的（他们只是低/中/高考官） | `v45` 对 `v53` **−3,304**、对 `pipe18` **−5,959** | `CARD-OSS-ARRIVAL-SCREEN-20260925` | — | `产物目录 oss_arrival_screen_20260925` |
+| 用本地天梯答"谁最强" | 答不了 | 零新增判据＋考官梯度只到 pipe18、头部互测跨代＋离群敏感、与线上反号 | `CARD-OSS-ARRIVAL-SCREEN-20260925`（同表上一行的卡，同一次运行的另一臂） | — | `产物目录 oss_arrival_screen_20260925` |
+| 换 boatlee/v16-rc5 上槽 | 三锚点全 **0/8 簇**、显著更弱 | 对 `v45` **−31,304**、对 `v53` **−28,103**、对 `pipe18` **−30,062**（自报 84–88% 胜率不可信） | `CARD-OSS-ARRIVAL-SCREEN-20260925`（同表上一行的卡，同一次运行的另一臂） | `results/oss_arrival_screen_20260925/arrivals_vs_anchors.json` | `产物目录 oss_arrival_screen_20260925` |
+| 换 ahmedberatozer/v38 上槽 | 三锚点全 **0/8 簇**、显著更弱 | 对 `v45` **−8,187**、对 `v53` **−6,710**、对 `pipe18` **−6,664** | `CARD-OSS-ARRIVAL-SCREEN-20260925`（同表上一行的卡，同一次运行的另一臂） | 同上 | `产物目录 oss_arrival_screen_20260925` |
+| 换 three-day-shop-router 上槽 | 0/8~0/9 簇为正 ⇒ 更弱 | 对 `v45` **−22,280**、对 `v53` **−23,340**、对 `pipe18` **−23,496** | `CARD-OSS-ARRIVAL-SCREEN-20260925`（同表上一行的卡，同一次运行的另一臂） | 同上 | `产物目录 oss_arrival_screen_20260925` |
+| 换 structured-economic-policy 上槽 | 0/8~0/9 簇为正 ⇒ 更弱 | 对 `v45` **−11,512**、对 `v53` **−9,303**、对 `pipe18` **−8,490** | `CARD-OSS-ARRIVAL-SCREEN-20260925`（同表上一行的卡，同一次运行的另一臂） | 同上 | `产物目录 oss_arrival_screen_20260925` |
 | 从 500 分段榜吸新包 | `DECIDED_BAND_500_OFFERS_NOTHING_ABOVE_REFERENCE` | `biohack-kaggriculture` 对 `oss-countering-big3` **−79,849.8 金币/簇**（8 簇、分辨地板 2,561.9、**0 领先 8 落后**），对 `oss-two-coins-lb-2650` **−86,333.6/簇**（sd 8,659.4、单侧下界 −91,369.5、簇胜率差 −1.0）；参照本身每簇取 1,781.2 与 8,421.8；确认带 2400408-439 **未读** | `CARD-RELEASED-BAND-500-RECRUITMENT-20260923` | `results/released_band_500_recruitment_20260923/decision.json` | main |
 | 把当日刷新进来的榜位包配对 | `DECIDED_FRESH_BATCH_ADDS_NO_UPGRADE` | 80 局、零 error、零非法：最好臂 `wzhengbiao hybu` **+362 金币/簇**（7/8 正，对 pipe16），其次 `yasutakababa` +231（6/8）、`statma sale-window` +48（5/8）、`statma tetsutani` −259（3/8）、`aurax7 reactive-router` **−11,734**（0/8）；**8 簇在此类配对的可分辨下限约 ±930 金币** ⇒ 前几名与参照不可区分（**不得写成非劣**） | `CARD-RELEASED-BAND-REFRESH-INTAKE-20260923` | `results/released_band_refresh_intake_20260923/intake-refresh-20260923.json` | main |
-| 把昨晚新到的公开件压过手里三支 | `DECIDED_ARRIVAL_NOT_STRONGER` | 单带 8 簇：对 `nb1-shepherds-ledger` **−4,279**（se 630、0/8）、对 `v15-market-stack` **−4,277**（se 598、0/8）、对 `v53-opening-signature` **−4,136**（se 727、0/8）；对**在槽件 `56575557` 未判定**：−2,638（se 4,856、3/8） | `CARD-OSS-NIGHT-ARRIVAL-SCREEN-20260927` | — | `R830-833` |
+| 把昨晚新到的公开件压过手里三支 | `DECIDED_ARRIVAL_NOT_STRONGER` | 单带 8 簇：对 `nb1-shepherds-ledger` **−4,279**（se 630、0/8）、对 `v15-market-stack` **−4,277**（se 598、0/8）、对 `v53-opening-signature` **−4,136**（se 727、0/8）；对**在槽件 `56575557` 未判定**：−2,638（se 4,856、3/8） | `CARD-OSS-NIGHT-ARRIVAL-SCREEN-20260927` | — | `RESEARCH §4.11` |
 | 本地池里有"全胜者"可上传 | `DECIDED_NO_VERIFIED_PACKAGE_BEATS_ALL` | 8 簇：10 条边只有 **1 条**同时过 500 地板与两倍 se（`v53` 对 `pipe18` 上传字节 median **−581**，2W6L，sd 589、se 208）；表内最大幅度 683；**两个在槽包 median −8 金币/簇（sd 17）＝两槽同一份强度**；stage-0 十格最大簇 sd 1,087 | `CARD-OSS-VERIFIED-ANCHOR-MATRIX-20260926` | `results/oss_verified_anchor_matrix_20260926/matrix.json` | 分支（未合入） |
-| 把"打赢本地池"当作覆盖榜上 | 判否（有反面证据，且不覆盖榜上打赢我们的那份） | 本地池内不存在全胜者且存在实证的环；打赢我们的那份**不在 109 个本地候选里** | 同上（含第58卡） | `replay_catalog/references/oss-pool-cycle-2026-09-26.json` | `R780` |
-| 把 melon 上线当作"取到最强" | 不授权上传 | `pipe18` 对 melon **−10,390/轮**（2/48 簇为正）；melon 被 `shepherds-ledger` −3,762、`ahmed v53` −3,378 各 **0/48** 击败 | `CARD-OSS-STRENGTH-RANKING-20260925` | `results/oss_strength_ranking_20260925/decision.json` | `R232` |
+| 把"打赢本地池"当作覆盖榜上 | 判否（有反面证据，且不覆盖榜上打赢我们的那份） | 本地池内不存在全胜者且存在实证的环；打赢我们的那份**不在 109 个本地候选里** | 同上（含第58卡） | `replay_catalog/references/oss-pool-cycle-2026-09-26.json` | `RESEARCH §4.7` |
+| 把 melon 上线当作"取到最强" | 不授权上传 | `pipe18` 对 melon **−10,390/轮**（2/48 簇为正）；melon 被 `shepherds-ledger` −3,762、`ahmed v53` −3,378 各 **0/48** 击败 | `CARD-OSS-STRENGTH-RANKING-20260925` | `results/oss_strength_ranking_20260925/decision.json` | `产物目录 oss_strength_ranking_20260925` |
 | 在最强父包上叠两层的买货控制 | `DECIDED_COMPOSITION_NOT_CLEARED` | 组合臂对 `20fe549dd457` 中位 **−15.0 金币/簇**、均值 12.1（sd 131.3、se 23.2、单侧下界 −26.1、**4/32 正**）；对 `98df1455ad92` 中位 −4.5、均值 180.0（se 106.2、下界 +5.2、6/32 正）；单臂 `wheat_purchase_cap` 中位 −15.0（se 2.4、下界 −23.7、168 次改动入账）；mirror 臂 `INERT_NEVER_FIRED`。判决语："**每簇移动 −4 到 −15 金币，落在 500 金币分辨地板内，比资金线低两个数量级**" | `CARD-OSS-COMPOSE-PURCHASE-CONTROL-20260925` | `results/oss_compose_purchase_control_20260925/G2_stack.verdict.json` | 分支（未合入） |
-| 第50卡那条买入上限通道 | 判负（结算为几十金币） | **32 簇、单侧上界最高 +355** | 同上 | 同上 | `R711` |
-| v53 的"可分离克制层"嫁到 melon 底盘 | `DECIDED_FAIL_NO_SEPARABLE_COUNTER_AND_COMPOSITION_GATE_NOT_CLEARED` | **76 个单层消融里 11 个**推动 ≥500，但消掉最狠的一层（v53 L20，**−2,124**）后 v53 仍领先 melon **＋2,694**；**六层一起消**才把 +3,084 打反成 **−5,812**；22 个"载体×受害者"比较里副作用规则路径 **0 条**；组合门 `accepted_arms: []`（两臂都输给 melon 自己 −301、−872） | `CARD-MELON-COUNTER-STACK-20260925` | `results/melon_counter_stack_20260925/{G1_layer_ablation,G2_side_effect,G3_composition}.json` | `R649-651` |
-| 按 `def agent` 数层来取层 | 判否（**原先那把仪器是错的**） | 89 个同名顶层对象里 **83 个逐字节相同**；真入口不叫 `agent`（v53＝`_e363_agent`、population＝`v15_submission_entry`）；改后 v53 47 / melon 29 / population 57 / pipe18 53 层 | 同上 | `.../G0_variants.json` | `R648` |
-| 现金校验层（V49）嫁到 v53 的提前卖放行点 | `DECIDED_FIRED_NOT_FUNDED` | **64 簇配对差：中位 +9.5、均值 +20.5、簇间 sd 124.7、se 15.6**；门槛是 +2,000/簇 的单侧下界 ⇒ **差 2,005 金币**，而 se 只有 15.6 ⇒ 真效应若为 +2,000 会在 **127 个标准误**外被看到 ⇒ **这是量出来的零，不是功效不足**（单侧 95% 区间 [−5.1, +46.2]，36 正／21 负／7 恰好为 0） | `CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926` | `results/oss_base_single_layer_transplant_20260926/g2_funding.json` | `R684-687` |
-| 逐考官分层找嫁件的正效应 | 判负（无一过线） | pipe18 −6.7／+20／−91.6（被单簇 −732 拖住）、melon +27.1／+4、v45 +45.8／+29（下界 +6.1）、v50 +15.8／+3.5 | 同上 | 同上 | `R686` |
-| "嫁件没开火"这条质疑 | 判否（机制确实满负荷开火） | 128 局/臂里留 6 局计数器：这 6 局放行 **188–261 单**、拒 **290–363 单**，约 **2/3 被拦** | 同上 | 同上 | `R690` |
-| 称该层为"新机制" | 不得这样称（作者弃用是负先验） | 扫 12 支 Ahmed v5x 包，`_e346_funded` 在 **v50–v57 全部 0 个定义** | 同上 | `.../adoption_scan.json` | `R699` |
-| registry 再收该层入队 | 终态 `NO_MEASURED_GAIN`；`queueable: false`；`reason: measured_without_gain_at_the_bar` | 契约测试 2 条新增（9 passed） | 同上 | 同上 | `R696` |
-| 用 `oss_layer_algebra` 做辅助函数移植 | 判否（既做不出也测不出来） | `layers()` 只把名叫 `agent` 的包装层算作层（V49 **32 个 / 共 144 个**模块级 `def`） | 同上 | `tools/oss_layer_algebra.py` | `R703` |
-| "移植臂与基座逐位相同＝惰性"这条判负 | **收回**（机械成因在此，不在机制） | 零引擎局＋`graft()` 只把块追加到文件末尾、不改调用点 | 同上 | `tools/oss_layer_graft.py` | `R704` |
-| 其余三层跨底盘移植宿主 | **未判定**（无候选臂，在场矩阵 0 局） | 4 层 × 5 母包＝20 组 ⇒ 缺失 0、已带且已调用 15、部分带 5，而那 5 组是同一个缺口 `_e346_funded`（v53/v45/v50/pipe18/melon 各 **0 次**出现） | 同上 | `.../presence_matrix.json` | `R671` |
+| 第50卡那条买入上限通道 | 判负（结算为几十金币） | **32 簇、单侧上界最高 +355** | 同上 | 同上 | `RESEARCH §4.5` |
+| v53 的"可分离克制层"嫁到 melon 底盘 | `DECIDED_FAIL_NO_SEPARABLE_COUNTER_AND_COMPOSITION_GATE_NOT_CLEARED` | **76 个单层消融里 11 个**推动 ≥500，但消掉最狠的一层（v53 L20，**−2,124**）后 v53 仍领先 melon **＋2,694**；**六层一起消**才把 +3,084 打反成 **−5,812**；22 个"载体×受害者"比较里副作用规则路径 **0 条**；组合门 `accepted_arms: []`（两臂都输给 melon 自己 −301、−872） | `CARD-MELON-COUNTER-STACK-20260925` | `results/melon_counter_stack_20260925/{G1_layer_ablation,G2_side_effect,G3_composition}.json` | `RESEARCH §4.4` |
+| 按 `def agent` 数层来取层 | 判否（**原先那把仪器是错的**） | 89 个同名顶层对象里 **83 个逐字节相同**；真入口不叫 `agent`（v53＝`_e363_agent`、population＝`v15_submission_entry`）；改后 v53 47 / melon 29 / population 57 / pipe18 53 层 | `CARD-MELON-COUNTER-STACK-20260925`（同表上一行的卡，同一次运行的另一臂） | `.../G0_variants.json` | `RESEARCH §4.4` |
+| 现金校验层（V49）嫁到 v53 的提前卖放行点 | `DECIDED_FIRED_NOT_FUNDED` | **64 簇配对差：中位 +9.5、均值 +20.5、簇间 sd 124.7、se 15.6**；门槛是 +2,000/簇 的单侧下界 ⇒ **差 2,005 金币**，而 se 只有 15.6 ⇒ 真效应若为 +2,000 会在 **127 个标准误**外被看到 ⇒ **这是量出来的零，不是功效不足**（单侧 95% 区间 [−5.1, +46.2]，36 正／21 负／7 恰好为 0） | `CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926` | `results/oss_base_single_layer_transplant_20260926/g2_funding.json` | `RESEARCH §4.5` |
+| 逐考官分层找嫁件的正效应 | 判负（无一过线） | pipe18 −6.7／+20／−91.6（被单簇 −732 拖住）、melon +27.1／+4、v45 +45.8／+29（下界 +6.1）、v50 +15.8／+3.5 | `CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.5` |
+| "嫁件没开火"这条质疑 | 判否（机制确实满负荷开火） | 128 局/臂里留 6 局计数器：这 6 局放行 **188–261 单**、拒 **290–363 单**，约 **2/3 被拦** | `CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.5` |
+| 称该层为"新机制" | 不得这样称（作者弃用是负先验） | 扫 12 支 Ahmed v5x 包，`_e346_funded` 在 **v50–v57 全部 0 个定义** | `CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926`（同表上一行的卡，同一次运行的另一臂） | `.../adoption_scan.json` | `RESEARCH §4.5` |
+| registry 再收该层入队 | 终态 `NO_MEASURED_GAIN`；`queueable: false`；`reason: measured_without_gain_at_the_bar` | 契约测试 2 条新增（9 passed） | `CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926`（同表上一行的卡，同一次运行的另一臂） | 同上 | `RESEARCH §4.5` |
+| 用 `oss_layer_algebra` 做辅助函数移植 | 判否（既做不出也测不出来） | `layers()` 只把名叫 `agent` 的包装层算作层（V49 **32 个 / 共 144 个**模块级 `def`） | `CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926`（同表上一行的卡，同一次运行的另一臂） | `tools/oss_layer_algebra.py` | `RESEARCH §4.5` |
+| "移植臂与基座逐位相同＝惰性"这条判负 | **收回**（机械成因在此，不在机制） | 零引擎局＋`graft()` 只把块追加到文件末尾、不改调用点 | `CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926`（同表上一行的卡，同一次运行的另一臂） | `tools/oss_layer_graft.py` | `RESEARCH §4.5` |
+| 其余三层跨底盘移植宿主 | **未判定**（无候选臂，在场矩阵 0 局） | 4 层 × 5 母包＝20 组 ⇒ 缺失 0、已带且已调用 15、部分带 5，而那 5 组是同一个缺口 `_e346_funded`（v53/v45/v50/pipe18/melon 各 **0 次**出现） | `CARD-OSS-BASE-SINGLE-LAYER-TRANSPLANT-20260926`（同表上一行的卡，同一次运行的另一臂） | `.../presence_matrix.json` | `RESEARCH §4.5` |
 | 换成 pipe18 底盘再挂自家模块 | 底盘切换本身是**大项**、模块挂不上 | 入口切换 **+7,315 金币/回合**（完全复现）；模块侧 `advance-sell` **+68 金币/回合 < 500 地板**；planner 是自家架构上的叠层而非这个单体底盘的 drop-in；硬化后入口复现 6472-6479 带全部 32 张现金行（0 不匹配）、smoke720 奖励 204,419.0 与原底盘相同、per-turn 最差 72.83 ms、包 795,046 字节 | `CARD-PIPE18-BASE-WITH-OWN-MODULES-20260925` | `results/pipe18_base_with_own_modules_20260925/G0_entry.json` | 分支（未合入） |
 | 把移植段升为独立槽位 | `DECIDED_PORT_NOT_CONFIRMED_ON_FRESH_PANEL` | 384 局（＋166 作废）：对 `v53` **+13 金币/簇**、对 two-coins **+147**、对 countering **+281**，单侧下界 −201/+64/+6 ⇒ 两个注册子句都不满足；**方法学**：同考官同 seed 双臂配对的噪声 **285–947 金币/簇**，32 簇只分辨 **82–273** ⇒ 推翻上传时"13/0/3 簇、下界 0.570 过门"的读数 | `CARD-SLOT-INCREMENT-PROMOTION-PANEL-20260923` | `prereg/slot_increment_promotion_panel_20260923.json` | main |
 | 把提前卖单位重跑一遍求晋级 | `DECIDED_POINT_UNIT_CANDIDATE_FOUND` 但**判负于资金线** | `advance_sell_1` 池化 32 簇：均值 **+68.19 金币/簇**、簇 sd 87.29、单侧 95% **+42.81**、胜率 **+5.82 点**（下界 +3.73），`clears_the_2000_coin_bar: false`；rollout 臂判负为对手池效应：countering-big3 +13.25（下界 −145.47）、v53 +109.66（下界 −61.88），而其记录值对 tschinkel 是 +324.77（27/32 正） | `CARD-POINT-UNIT-PROMOTION-RERUN-20260924` | `results/point_unit_promotion_rerun_20260924/decision.json` | 分支（未合入） |
-| 用本地面板给槽位排强弱 | `DECIDED_PANEL_CANNOT_SEPARATE_THE_RECOVERABLE_TOP_FOUR` | 5 包×3 考官×32 簇×2 座位＝**960 局、0 error 行**：配对簇胜率 sd 0.1768、观测差 **0.0312**、32 簇分辨地板 0.0514 ⇒ 80% 功效要 **198 簇＝单考官 792 局、双考官 1,584 局**；`king-buy30-sell25` 考官 `SATURATED_NO_RESOLUTION`（五包簇胜率全 1.0）；四强互相最多差 **0.031**，对 two-coins 全部 0.969 且逐对差精确零；**换统计量即翻向**：v15 包在该考官平均现金 margin 最高 +1,943 而簇胜率是四强最低 0.938 | `CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923` | `results/tracked_slot_strength_ranking_20260923/decision.json` | main |
-| 把在槽包换回可恢复的父包 | `DECIDED_IN_SLOT_PACKAGE_NOT_WEAKER_THAN_HELD_PARENT` | 8 簇 16 局：候选均值配对 margin **+513.8 金币/簇**、配对 sd 1,386.1、单侧 95% 下界 −414.9、此簇数分辨地板 **928.7**；6 簇领先 2 落后 0 平 ⇒ 只能写"不比父包弱" | `CARD-LIVE-SLOT-VERSUS-HELD-PARENT-20260923` | `results/live_slot_versus_held_parent_20260923/decision.json` | `R36-38` |
-| 以"引用天梯第一"这个序数下判断 | `DECIDED_BOARD_ORDINAL_NOT_REPRODUCIBLE_ON_SEEN_BAND`（此后不得引用） | 我们的出货入口落后公开层约 **1.3 万金币/簇**；对折叠第 2 名 **3 胜 5 负、−937/簇**（937 > 地板）；旧带 −386、新带 −937；对兄弟包只赢 **+13 金币**（地板以下） | `CARD-OSS-LADDER-IMPLEMENTATION-AUDIT-20260925` | `replay_catalog/references/oss-ladder-2026-09-25-{collapsed-all-bands,band6456}.json` | `R623-629` |
-| 把公布榜第2名与第3名当作两支队 | 判否（**是同一个行为**） | 折叠 13.761；只用可分辨边 13.019，地板以上 **32 胜 0 负**；`98df1455ad92` 与 `d6565929be52` 在 8 簇上终局差**逐簇精确为 0**（字节不同、行为同一） | 同上 | 同上＋`replay_catalog/references/oss-behaviour-dedupe-2026-09-21.json` | `R616,230` |
-| 差额跨对手相加当强度 | 判否（**差额不跨对手可加**） | `melon` 包输第一名 5,188 却赢折叠第二名 **14,103** | 同上 | `.../collapsed-all-bands.json` | `R625` |
-| 500 金币以下的差值拿去分辨 | 等于猜（**地板未下调**） | 实测分辨率地板 **500 金币**：250–500 段跨波段同意率 **53%（等于猜）**，≥500 为 **100%（753 对）**；低于地板但离零 ≥2 se 的 9 对（+330~+356、48W0L、se 41）"有序"这一事实保留、**不可引用于名次** | 同上 | 同上 | `R620,228` |
-| production 原样进榜能不能打 | 每对 **0 胜 8 负** | 对四个公开行为每对 0 胜 8 负，**−12,059 ~ −14,323/簇** | 同上 | `.../band6456.json` | `R626` |
-| 折叠后重发榜当排名引用 | `INSUFFICIENT_GRAPH_DENSITY_NOT_A_RANKING` | 6 个节点对手数 **< 20%**，最少 16 个 | 同上 | `results/oss_ladder_behaviour_collapse_20260925/decision.json` | `R619` |
+| 用本地面板给槽位排强弱 | `DECIDED_PANEL_CANNOT_SEPARATE_THE_RECOVERABLE_TOP_FOUR` | 5 包×3 考官×32 簇×2 座位＝**960 局、0 error 行**：配对簇胜率 sd 0.1768、观测差 **0.0312**、32 簇分辨地板 0.0514 ⇒ 80% 功效要 **198 簇＝单考官 792 局、双考官 1,584 局**；`king-buy30-sell25` 考官 `SATURATED_NO_RESOLUTION`（五包簇胜率全 1.0）；四强互相最多差 **0.031**，对 two-coins 全部 0.969 且逐对差精确零；**换统计量即翻向**：v15 包在该考官平均现金 margin 最高 +1,943 而簇胜率是四强最低 0.938 | `CARD-TRACKED-SLOT-STRENGTH-RANKING-20260923` | `results/tracked_slot_strength_ranking_20260923/decision.json` | `RESEARCH §1` |
+| 把在槽包换回可恢复的父包 | `DECIDED_IN_SLOT_PACKAGE_NOT_WEAKER_THAN_HELD_PARENT` | 8 簇 16 局：候选均值配对 margin **+513.8 金币/簇**、配对 sd 1,386.1、单侧 95% 下界 −414.9、此簇数分辨地板 **928.7**；6 簇领先 2 落后 0 平 ⇒ 只能写"不比父包弱" | `CARD-LIVE-SLOT-VERSUS-HELD-PARENT-20260923` | `results/live_slot_versus_held_parent_20260923/decision.json` | `产物目录 live_slot_versus_held_parent_20260923` |
+| 以"引用天梯第一"这个序数下判断 | `DECIDED_BOARD_ORDINAL_NOT_REPRODUCIBLE_ON_SEEN_BAND`（此后不得引用） | 我们的出货入口落后公开层约 **1.3 万金币/簇**；对折叠第 2 名 **3 胜 5 负、−937/簇**（937 > 地板）；旧带 −386、新带 −937；对兄弟包只赢 **+13 金币**（地板以下） | `CARD-OSS-LADDER-IMPLEMENTATION-AUDIT-20260925` | `replay_catalog/references/oss-ladder-2026-09-25-{collapsed-all-bands,band6456}.json` | `RESEARCH §4.3（第39卡：天梯仪器复核与按行为折叠重发榜）` |
+| 把公布榜第2名与第3名当作两支队 | 判否（**是同一个行为**） | 折叠 13.761；只用可分辨边 13.019，地板以上 **32 胜 0 负**；`98df1455ad92` 与 `d6565929be52` 在 8 簇上终局差**逐簇精确为 0**（字节不同、行为同一） | 同上 | 同上＋`replay_catalog/references/oss-behaviour-dedupe-2026-09-21.json` | `产物 oss-behaviour-dedupe-2026-09-21.json（在 main）` |
+| 差额跨对手相加当强度 | 判否（**差额不跨对手可加**） | `melon` 包输第一名 5,188 却赢折叠第二名 **14,103** | 同上 | `.../collapsed-all-bands.json` | `RESEARCH §4.3（按本行唯一数字 5,188 定位）` |
+| 500 金币以下的差值拿去分辨 | 等于猜（**地板未下调**） | 实测分辨率地板 **500 金币**：250–500 段跨波段同意率 **53%（等于猜）**，≥500 为 **100%（753 对）**；低于地板但离零 ≥2 se 的 9 对（+330~+356、48W0L、se 41）"有序"这一事实保留、**不可引用于名次** | 同上 | 同上 | `RESEARCH §4.3（第39卡：天梯仪器复核与按行为折叠重发榜）` |
+| production 原样进榜能不能打 | 每对 **0 胜 8 负** | 对四个公开行为每对 0 胜 8 负，**−12,059 ~ −14,323/簇** | 同上 | `.../band6456.json` | `RESEARCH §4.3（按本行唯一数字 12,059 定位）` |
+| 折叠后重发榜当排名引用 | `INSUFFICIENT_GRAPH_DENSITY_NOT_A_RANKING` | 6 个节点对手数 **< 20%**，最少 16 个 | 同上 | `results/oss_ladder_behaviour_collapse_20260925/decision.json` | `RESEARCH §4.3（第39卡：天梯仪器复核与按行为折叠重发榜）` |
 | 认出打赢我们的座位是抄谁 | `DECIDED_NOT_A_COPY_OF_ANYTHING_WE_HOLD` | 零引擎局、0 条注册带：扫 **108 个不同 payload**，100 个载入并答满 719 步，**0 个复现 episode 113645812 seat 1**；最接近 `haideptry/the-2965-master-hybrid-engine` 差 **66 步且第 0 步就不同**；已知答案：我方自己包对我方座位 **0/719**、`v53` 对同座位 212/719、改一行动作的变异 155/719 | `CARD-REPLAY-SEAT-IDENTIFICATION-20260926` | `results/replay_seat_identification_20260926/seat1_against_local_library.json` | 分支（未合入） |
-| 换作者今天这版字节 | **不是强度动作** | 新旧直接对打 中位 **−258/簇**（0 胜 7 负簇，未过 500 地板）＝量不出增益；终态 `UPDATED_VERSION_OF_SHIPPED` | 同上（第58卡 C） | `results/oss_arrivals_refresh_20260926/captures.json` | `R778,799` |
-| 把 A 阶段"干净扫过三考官"当作稳定结论 | 没有复现（**换带次买到的仍然是撤销**） | 同一条 `sovereign vs pipe18` 边：A 阶段 **+1,188（se 394，7/1）过门**，B 阶段新带次只有 **+359（se 290，6/2）＝未分辨** | 同上 | `.../stage_b_edge_statistics.json` | `R777` |
-| 单带次 500 金币以上的单边证据可以直接用 | **不可用**（必须在第二条带次上重跑） | 8 支对象两两配对＝28 边、448 局、0 错 0 非法；再开第四张单带卡"不该"：把 500 金币增益钉到 2 se 需约 **9 个带次（≈144 簇、每次比较约 4,600 局）**，2,000 金币约需 **2 个带次** | 同上（含第47卡） | `replay_catalog/references/oss-pool-cycle-2026-09-26.json` | `R774,655` |
-| 用 `oss_ladder report` 过门 | 判否 | 它只给均值，门槛要的是逐簇中位＋簇 sd＋SE（7 支两两＝21 条边、336 局、0 报错 0 非法） | `CARD-OSS-ARRIVALS-REFRESH-20260926` | `tools/oss_panel_edge_statistics.py` | `R765` |
-| 为离群边挪门槛 | 本次不为此挪门槛 | `v45` 对 `v53` 中位 **−3,822 且 8 簇全负**，却因一簇 −27,131 把 sd 顶到 8,542、se 3,020 ⇒ 判"未分辨"。门槛取中位与 2×SE 的交集是保守方向 | 同上 | `.../edge_statistics.json` | `R766` |
-| 把 DAG"无匹配"即判新件 | 判否（"跟谁都不一样"仅指跟这 21 个不一样） | 10 个抓取节点里 1 个匹配、9 个无匹配；**188 个节点只有 21 个带主包哈希、6 个带行为摘要** | 同上 | `replay_catalog/references/oss-lineage-dag.json` | `R764` |
-| ingest 只在本批内按哈希分组去重 | 判否（**从来没有和已上线/已在库比**） | `dedup.main_sha256` 只列 `len>1` 的组；09-21 那批没把 `98df1455ad92`/`d6565929be52` 归组 | 同上 | `tools/open_source_lineage_ingest.py` | `R779,788` |
-| 按登记表做自家上线查重 | 判否（**对最近三次上线是瞎的**） | `submission_artifacts.json` 里没有 `56506970`／`56506987`／`56575557` 三行（原 29 行最后一条登记到 09-23 的 v15） | 同上 | `replay_catalog/submission_artifacts.json` | `R787` |
-| 把"抽不出 agent"记 0 分 | 不当 0 分（记为"没解出东西"） | 10 次抓取里 4 次能解出可加载的 `agent`；其余 6 次是 `no_agent_extracted`／`no_single_notebook` | 同上 | `.../captures.json` | `R763` |
-| 把在槽包换成别的在库强包（v15／nb1／v53） | 见第二节；16 簇两带合并后全部判负 | 边"在槽件 − v15"＝均值 **+11,475**、中位 **+12,368**（两带 +13,804/+9,146）；"在槽件 − nb1"＝均值 **−4,506**、**中位 −1,098**（尾巴撑起 4.1 倍）；"在槽件 − v53"＝均值 −4,427、中位 −1,594（**两带合并后从未判定变判负**）；`nb1 − v15`＝−614、se 315 ⇒ **未判定** | 同上（第58卡 C/夜间卡） | `pooled_two_band.json` | `R841-844` |
-| 按剩余储备分级关部件来省时间 | `DECIDED_NOTHING_TO_DROP` | 入口稳定回合工作 **0.045 ms**（中位重复），除首回合外没有回合超 **0.26 ms** ⇒ 分级表无可关对象 | `CARD-OVERAGE-AWARE-DEGRADE-20260921` | — | `R912` |
-| 关掉首次磁带解析省时 | 判否（不可关） | 5.1 MB 磁带解析在 `main.py:196` 首次调用、**42.6 ms、一次性**，它就是策略本身 | 同上 | — | `R913` |
-| 补坏输入的兜底漏洞 | 判否（无洞可补） | 坏 `actions.json`、缺 `town` 块、缺 `remainingOverageTime`、空观测、负储备五种输入都返回 schema 合法动作，**800 次强制调用逐条验证** | 同上 | `fallback_probe.json` | `R916` |
+| 换作者今天这版字节 | **不是强度动作** | 新旧直接对打 中位 **−258/簇**（0 胜 7 负簇，未过 500 地板）＝量不出增益；终态 `UPDATED_VERSION_OF_SHIPPED` | 同上（第58卡 C） | `results/oss_arrivals_refresh_20260926/captures.json` | `RESEARCH §4.7` |
+| 把 A 阶段"干净扫过三考官"当作稳定结论 | 没有复现（**换带次买到的仍然是撤销**） | 同一条 `sovereign vs pipe18` 边：A 阶段 **+1,188（se 394，7/1）过门**，B 阶段新带次只有 **+359（se 290，6/2）＝未分辨** | `CARD-REPLAY-SEAT-IDENTIFICATION-20260926`（同表上一行的卡，同一次运行的另一臂） | `.../stage_b_edge_statistics.json` | `分支 exp/win/replay-seat-identification` |
+| 单带次 500 金币以上的单边证据可以直接用 | **不可用**（必须在第二条带次上重跑） | 8 支对象两两配对＝28 边、448 局、0 错 0 非法；再开第四张单带卡"不该"：把 500 金币增益钉到 2 se 需约 **9 个带次（≈144 簇、每次比较约 4,600 局）**，2,000 金币约需 **2 个带次** | 同上（含第47卡） | `replay_catalog/references/oss-pool-cycle-2026-09-26.json` | `RESEARCH §1` |
+| 用 `oss_ladder report` 过门 | 判否 | 它只给均值，门槛要的是逐簇中位＋簇 sd＋SE（7 支两两＝21 条边、336 局、0 报错 0 非法） | `CARD-OSS-ARRIVALS-REFRESH-20260926` | `tools/oss_panel_edge_statistics.py` | `RESEARCH §4.7` |
+| 为离群边挪门槛 | 本次不为此挪门槛 | `v45` 对 `v53` 中位 **−3,822 且 8 簇全负**，却因一簇 −27,131 把 sd 顶到 8,542、se 3,020 ⇒ 判"未分辨"。门槛取中位与 2×SE 的交集是保守方向 | `CARD-OSS-ARRIVALS-REFRESH-20260926`（同表上一行的卡，同一次运行的另一臂） | `.../edge_statistics.json` | `RESEARCH §4.7` |
+| 把 DAG"无匹配"即判新件 | 判否（"跟谁都不一样"仅指跟这 21 个不一样） | 10 个抓取节点里 1 个匹配、9 个无匹配；**188 个节点只有 21 个带主包哈希、6 个带行为摘要** | `CARD-OSS-ARRIVALS-REFRESH-20260926`（同表上一行的卡，同一次运行的另一臂） | `replay_catalog/references/oss-lineage-dag.json` | `RESEARCH §4.7` |
+| ingest 只在本批内按哈希分组去重 | 判否（**从来没有和已上线/已在库比**） | `dedup.main_sha256` 只列 `len>1` 的组；09-21 那批没把 `98df1455ad92`/`d6565929be52` 归组 | `CARD-OSS-ARRIVALS-REFRESH-20260926`（同表上一行的卡，同一次运行的另一臂） | `tools/open_source_lineage_ingest.py` | `RESEARCH §4.7` |
+| 按登记表做自家上线查重 | 判否（**对最近三次上线是瞎的**） | `submission_artifacts.json` 里没有 `56506970`／`56506987`／`56575557` 三行（原 29 行最后一条登记到 09-23 的 v15） | `CARD-OSS-ARRIVALS-REFRESH-20260926`（同表上一行的卡，同一次运行的另一臂） | `replay_catalog/submission_artifacts.json` | `RESEARCH §4.7` |
+| 把"抽不出 agent"记 0 分 | 不当 0 分（记为"没解出东西"） | 10 次抓取里 4 次能解出可加载的 `agent`；其余 6 次是 `no_agent_extracted`／`no_single_notebook` | `CARD-OSS-ARRIVALS-REFRESH-20260926`（同表上一行的卡，同一次运行的另一臂） | `.../captures.json` | `RESEARCH §4.7` |
+| 把在槽包换成别的在库强包（v15／nb1／v53） | 见第二节；16 簇两带合并后全部判负 | 边"在槽件 − v15"＝均值 **+11,475**、中位 **+12,368**（两带 +13,804/+9,146）；"在槽件 − nb1"＝均值 **−4,506**、**中位 −1,098**（尾巴撑起 4.1 倍）；"在槽件 − v53"＝均值 −4,427、中位 −1,594（**两带合并后从未判定变判负**）；`nb1 − v15`＝−614、se 315 ⇒ **未判定** | 同上（第58卡 C/夜间卡） | `pooled_two_band.json` | `RESEARCH §4.7` |
+| 按剩余储备分级关部件来省时间 | `DECIDED_NOTHING_TO_DROP` | 入口稳定回合工作 **0.045 ms**（中位重复），除首回合外没有回合超 **0.26 ms** ⇒ 分级表无可关对象 | `CARD-OVERAGE-AWARE-DEGRADE-20260921` | — | `RESEARCH §6` |
+| 关掉首次磁带解析省时 | 判否（不可关） | 5.1 MB 磁带解析在 `main.py:196` 首次调用、**42.6 ms、一次性**，它就是策略本身 | `CARD-OVERAGE-AWARE-DEGRADE-20260921`（同表上一行的卡，同一次运行的另一臂） | — | `RESEARCH §6` |
+| 补坏输入的兜底漏洞 | 判否（无洞可补） | 坏 `actions.json`、缺 `town` 块、缺 `remainingOverageTime`、空观测、负储备五种输入都返回 schema 合法动作，**800 次强制调用逐条验证** | `CARD-OVERAGE-AWARE-DEGRADE-20260921`（同表上一行的卡，同一次运行的另一臂） | `fallback_probe.json` | `RESEARCH §6` |
 
 ## 五、证据治理（禁引、撤回、口径）——这些不是实验结论，但违反它们会产出假结论
 
-| 条目 | 状态 | 依据（原文数字） | 出处 |
+| 条目 | 状态 | 依据（原文数字） | `RESEARCH §6` |
 |---|---|---|---|
-| "25 个候选里 20 个买不起地" | **禁引**（那道检查从未具有定价能力） | 价目缺 `PLANT`(239 次)/`BUILD_PASTURE`(14)/`BUILD_COOP`(5)，未知动词记 **999,999** 金币；跑在父包未改磁带上第 3 步报 **−998,109**、终局 **−250,159,857**，而引擎里同一串动作全程不为负、终局 **84,958–113,954** | `R458-461,501` |
-| 单带 8 簇的**数值** | **只有符号可引用**，数值不可引用；且槽位矩阵那张表列名写"中位"、里面的数其实是**均值** | 同一批边在两带合并后从"未判定"变"判负"（v53 边），或从过门变未分辨（sovereign 边） | `R846,777` |
-| 按"标签晚一行"的下标做逐件归因 | **方法撤回并修好**；未先对回"该回合看到的棋盘"的按步归因一律不可引用（每天最后一拍会被记到次日） | 按原假设下标复算：单季 3,289 件里**错掉 2,030 件**；对齐后 25 局 **17,969 个 (回合·件) 全部命中**、第三方 22 局 19,193 个也 0 个不对；81,668 件里 78,658 命中、3,010 差一格（引擎 lockstep 固有）、**0 件无法解释** | `R858-861` |
-| 用公开榜分数差归因机制 | 未判定：有噪声地板且**不存在金币→分数的换算公式** | 同一 sha 的两份提交实测 **2857 对 2786**（捕获 2026-09-21）⇒ 噪声下限约 **90 分** | `R904` |
-| BT 高分＝高胜率 | 否证：把 0.2% 级效应交给公开榜读，会被噪声吃掉 | pipe18 榜分 **2533.1** 而逐局胜率 **0.4861**（180 局）；`56575557` 榜分 **1438.9** 而 held 胜率 **0.725**（40 场） | `R36-38`＋面板 `live_slot_strength_panel_2026-09-27T0858Z.json` |
-| 跨时刻读数相减比强弱 | 不可比；同刻 cohort 是唯一可信比较 | 2.45 小时内只有 in-slot 两包动：+10 局 −12.5 分（held 0.325→0.275）、+8 局 −14.5 分（0.225→0.2375）；**其余 43 个包一分未动** | `R38` |
-| 终身/早期胜率当强度 | 偏差已知：新包头几小时被打得容易 | 我方 6 包每个包第一段胜率 **0.77–0.95**、最后一段 **0.28–0.71**，中位差同步塌到 ≈0 | 项目记忆＋面板 held 列 |
-| "更早的 V53/V50 可恢复" | **不得再引用** | 27 行 artifact 里 23 行 `source` 指向 `dist/`，其中 **21 行既不在工作树也未提交**；唯一拦 restore 的理由是 `artifact is not restore-eligible` | `R40,402,408` |
-| 称"历史提交全是开源挑出的" | 不准确 | 自研 `h5`（`56277621`）曾实际上线，对 `V45` H2H **0W/16L** | `R25` |
-| "移植臂与基座逐位相同 ⇒ 机制天花板" | **收回**：机械成因（`graft()` 只把块追加到文件末尾、不改调用点） | 零引擎局 | `R704` |
-| `DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE` 的字面措辞 | 已被该卡自己的 P1 否证；真实陈述是"**状态可表示，但给定预算的编码器不可压缩**" | 查表 0.9997、学生 0.3054、74,844 参数学生 0.7436 | `R355,361` |
-| "四次复现一致" | 撤回为"**一致的只有符号**" | +3,482/+3,166/+4,938/+4,818；单带 sd **754**、极差 **2,149**、六带合并 SE 308 | `R653,656` |
-| 冒烟 seed 写进正式带 | 仪器污染（已修流程） | seed 7000 混进正式带，一度把 yhay81/pilkwang 读成 **9 簇** | `R206` |
-| 峰值内存读成 `unknown` | 作废并修好（**仪器错，不是数据缺**）：`GetCurrentProcess` 未声明 `restype=HANDLE` | **2,688 格**全部记成 unknown；修好后 4 worker 下 max 174.4 MB／中位 154.7 MB | `R745,747` |
-| 预算超支要如实报 | 已如实报 | 实际 **3,005 局** 对注册"约 2,984"（超 21 局＝0.7%）；192 局特征捕获未被注册预算列到；叠加件接线证明跑了三次（73 局，对约 40 的额度） | `R749` |
-| 外部自报名次/收益 | 不可引用为收益，只能当假设来源 | 外部自报 **103/128、+23,441、CVaR −8,854**；`kaitofukami` 自报"8 负转胜、0 胜转负"＝`UNVERIFIED_CLAIM`、零引擎局；"TOP 大多用 RL"**不是本仓已验证的群体统计** | `R178-180,117` |
-| 打赢旧包（King/Tschinkel/0909）当上传依据 | 不足以支持当前上传，只作旧机制回归 | 零引擎局 | `R129` |
-| 论坛自述训练法当证据 | 不是复现，也不是 TOP 方法占比 | 作者自述 BC warm-up＋宏层 PPO＋终局胜负奖励，均未建证 | `R142` |
-| 引"只有 nb1 赢在槽件" | 作废（两带合并后 v53 也判负，且 nb1 那条由尾巴撑起） | 中位 −1,098 而均值 −4,506（4.1 倍） | `R10,842` |
-| "与预算基线相差 40 倍"这条旧读数 | **判否（就地撤回）** | 真因是两把仪器测的不是同一个 agent（预算支那条集成线的根 `main.py` 是 **38 行 legacy 包装器**）；同字节互指后部署件读作 **0.030–0.045 ms** 中位，仍未归因的只有该仪器在固定步 226/443 的尖峰 | `CARD-OVERAGE-AWARE-DEGRADE-20260921`，`docs/RESEARCH.md` §6 |
+| "25 个候选里 20 个买不起地" | **禁引**（那道检查从未具有定价能力） | 价目缺 `PLANT`(239 次)/`BUILD_PASTURE`(14)/`BUILD_COOP`(5)，未知动词记 **999,999** 金币；跑在父包未改磁带上第 3 步报 **−998,109**、终局 **−250,159,857**，而引擎里同一串动作全程不为负、终局 **84,958–113,954** | `RESEARCH §6` |
+| 单带 8 簇的**数值** | **只有符号可引用**，数值不可引用；且槽位矩阵那张表列名写"中位"、里面的数其实是**均值** | 同一批边在两带合并后从"未判定"变"判负"（v53 边），或从过门变未分辨（sovereign 边） | `RESEARCH §6` |
+| 按"标签晚一行"的下标做逐件归因 | **方法撤回并修好**；未先对回"该回合看到的棋盘"的按步归因一律不可引用（每天最后一拍会被记到次日） | 按原假设下标复算：单季 3,289 件里**错掉 2,030 件**；对齐后 25 局 **17,969 个 (回合·件) 全部命中**、第三方 22 局 19,193 个也 0 个不对；81,668 件里 78,658 命中、3,010 差一格（引擎 lockstep 固有）、**0 件无法解释** | `RESEARCH §6` |
+| 用公开榜分数差归因机制 | 未判定：有噪声地板且**不存在金币→分数的换算公式** | 同一 sha 的两份提交实测 **2857 对 2786**（捕获 2026-09-21）⇒ 噪声下限约 **90 分** | `RESEARCH §6` |
+| BT 高分＝高胜率 | 否证：把 0.2% 级效应交给公开榜读，会被噪声吃掉 | pipe18 榜分 **2533.1** 而逐局胜率 **0.4861**（180 局）；`56575557` 榜分 **1438.9** 而 held 胜率 **0.725**（40 场） | `RESEARCH §6` |
+| 跨时刻读数相减比强弱 | 不可比；同刻 cohort 是唯一可信比较 | 2.45 小时内只有 in-slot 两包动：+10 局 −12.5 分（held 0.325→0.275）、+8 局 −14.5 分（0.225→0.2375）；**其余 43 个包一分未动** | `RESEARCH §6` |
+| 终身/早期胜率当强度 | 偏差已知：新包头几小时被打得容易 | 我方 6 包每个包第一段胜率 **0.77–0.95**、最后一段 **0.28–0.71**，中位差同步塌到 ≈0 | `RESEARCH §6` |
+| "更早的 V53/V50 可恢复" | **不得再引用** | 27 行 artifact 里 23 行 `source` 指向 `dist/`，其中 **21 行既不在工作树也未提交**；唯一拦 restore 的理由是 `artifact is not restore-eligible` | `RESEARCH §6` |
+| 称"历史提交全是开源挑出的" | 不准确 | 自研 `h5`（`56277621`）曾实际上线，对 `V45` H2H **0W/16L** | `RESEARCH §6` |
+| "移植臂与基座逐位相同 ⇒ 机制天花板" | **收回**：机械成因（`graft()` 只把块追加到文件末尾、不改调用点） | 零引擎局 | `RESEARCH §6` |
+| `DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE` 的字面措辞 | 已被该卡自己的 P1 否证；真实陈述是"**状态可表示，但给定预算的编码器不可压缩**" | 查表 0.9997、学生 0.3054、74,844 参数学生 0.7436 | `RESEARCH §6` |
+| "四次复现一致" | 撤回为"**一致的只有符号**" | +3,482/+3,166/+4,938/+4,818；单带 sd **754**、极差 **2,149**、六带合并 SE 308 | `RESEARCH §6` |
+| 冒烟 seed 写进正式带 | 仪器污染（已修流程） | seed 7000 混进正式带，一度把 yhay81/pilkwang 读成 **9 簇** | `RESEARCH §6` |
+| 峰值内存读成 `unknown` | 作废并修好（**仪器错，不是数据缺**）：`GetCurrentProcess` 未声明 `restype=HANDLE` | **2,688 格**全部记成 unknown；修好后 4 worker 下 max 174.4 MB／中位 154.7 MB | `RESEARCH §6` |
+| 预算超支要如实报 | 已如实报 | 实际 **3,005 局** 对注册"约 2,984"（超 21 局＝0.7%）；192 局特征捕获未被注册预算列到；叠加件接线证明跑了三次（73 局，对约 40 的额度） | `RESEARCH §6` |
+| 外部自报名次/收益 | 不可引用为收益，只能当假设来源 | 外部自报 **103/128、+23,441、CVaR −8,854**；`kaitofukami` 自报"8 负转胜、0 胜转负"＝`UNVERIFIED_CLAIM`、零引擎局；"TOP 大多用 RL"**不是本仓已验证的群体统计** | `RESEARCH §6` |
+| 打赢旧包（King/Tschinkel/0909）当上传依据 | 不足以支持当前上传，只作旧机制回归 | 零引擎局 | `RESEARCH §6` |
+| 论坛自述训练法当证据 | 不是复现，也不是 TOP 方法占比 | 作者自述 BC warm-up＋宏层 PPO＋终局胜负奖励，均未建证 | `RESEARCH §6` |
+| 引"只有 nb1 赢在槽件" | 作废（两带合并后 v53 也判负，且 nb1 那条由尾巴撑起） | 中位 −1,098 而均值 −4,506（4.1 倍） | `RESEARCH §6` |
+| "与预算基线相差 40 倍"这条旧读数 | **判否（就地撤回）** | 真因是两把仪器测的不是同一个 agent（预算支那条集成线的根 `main.py` 是 **38 行 legacy 包装器**）；同字节互指后部署件读作 **0.030–0.045 ms** 中位，仍未归因的只有该仪器在固定步 226/443 的尖峰 | `RESEARCH §6` |
 
 ## 六、口径冲突（引用前先解，别把不可比的数当同一道门）
 
-1. **资助线单位不一致**：`R815` 写 "+2,000/**局**"、`R848,853` 写 "+2,000/**簇**"、4.12 天花板读数用
-   **金币/季**、`R348` 又用 "22,413 金币/季＝资金线的 11 倍"。同一道门三种单位。本表照原文抄不换算；
-   引用前统一到同种子双座位**簇**这一档。
-2. **单带数值既被判负又被禁引**：`R830-832` 用单带 8 簇的均值与 SE 下"判负"，`R846` 强制修正为"单带
-   数值不可引用"。⇒ 那三行夜间到货只支持符号，4,000 多的量级不可当效应量引用。
-3. **第58卡内部顶牛**：`R768` 称"池里已测得最强的公开件不再是 v53，后续必测边要加 `9352d53d4a37`"，
-   `R776` 又称该件"7 边 1 胜 0 负 **6 未分辨**"。同一对象先判池内最强、后判未分辨 ⇒ 以 `R776` 为准，
-   `R768` 那句话按"符号证据"读。
-4. **第38卡的两处自相矛盾**：`R15` 称城镇抽取普查"已收口"、`R17-22` 称"唯一没有下落的是它，
-   git grep 找不到它的卡或决定"；`R15` 称产量结构"需要那台还没合线的逐金币记账器"、`R382` 称
-   `tools/market_cash_recorder.py` 已合入 main。⇒ 以 `R382` 与 `tools/` 现状为准。
-5. **注册预算与预注册文本冲突**：`R363` 同一预注册的 `compute_budget` 写"不跑训练"，而 P2 读数三
-   按定义即训练；`R328` 记第28卡存在"下界 >0"与"均值 +2000"两种资助口径未解。
+1. **资助线的单位不一致**：同一个 "+2,000" 在索引里出现过 **每局**、**每簇**、**每季** 三种写法；
+   `docs/RESEARCH.md` §4.0 那句 "22,413 金币/季＝资金线的 11 倍" 用的就是每季。⇒ 本表照原文抄、不做换算；
+   要引用就先统一到"同种子双座位**簇**"这一档，换算表不存在。
+2. **单带次的数值既被拿去判负又被禁止引用**：`docs/RESEARCH.md` §4.11 那三行夜间到货用单带 8 簇的均值与
+   SE 下了"判负"，后来同一条线又被修正为"单带只读符号"。⇒ 那三行只支持符号，四千元级的量不可当效应量引用。
+3. **第58卡内部顶牛**：`docs/RESEARCH.md` §4.7 称"池里已测得最强的公开件不再是 v53，后续必测边要加
+   `9352d53d4a37`"，§4.8 又称同一件"7 边 1 胜 0 负 **6 未分辨**"。先判池内最强、后判未分辨 ⇒
+   以 §4.8 为准，§4.7 那句按"符号证据"读。
+4. **第38卡的两处自相矛盾**：`docs/RESEARCH.md` §1 一处称城镇抽取普查"已收口"、另一处称产量结构"需要那台
+   还没合线的逐金币记账器"；而该记账器 `tools/market_cash_recorder.py` 现在已在 main 上，普查判定本身在 §4.2。
+   ⇒ 以 §4.2 与 `tools/` 现状为准；早期那两句是被后续改写覆盖的旧稿，冲突事实以本条为准。
+5. **注册预算与预注册文本冲突**：`docs/RESEARCH.md` §4.0 里同一预注册的 `compute_budget` 写"不跑训练"，而
+   P2 的读数三按定义即训练；§3 另记第28卡存在"下界 >0"与"均值 +2,000"两种资助口径，至今未解。
 
 ## 七、"未判定／问不出问题"——别把这些当关闭
 
-| 条目 | 状态 | 缺口 | 出处 |
+| 条目 | 状态 | 缺口 | `RESEARCH §6` |
 |---|---|---|---|
-| 净买入／产能扩张类 | **仪器不适用**，从未判负 | 固定对手动作流的反事实重放不能诚实定价"改变世界状态"的臂 ⇒ 只能上活对手配对门；`harvest_animal_on_pass` −59/局、`care_on_pass` 精确 0 是这条限制的旁证 | `R813,815` |
-| 建造这条线 | **一局引擎都没跑过** | 番茄产线（对方 2 株、那季卖 80 件番茄、每件 193 金币＝**15,443 金币**）与小麦件数每季约少 **100 件**；`CARD-PRODUCTION-VOLUME-CONSTRUCTION` 收口时未测这条产线 | `R885-892` |
-| 双方农场结构差 | 普查**有效**，未被否证 | 163 对 158 小麦、31 对 36 胡萝卜、33 对 33 草莓、12 对 12 甜瓜、雇 265 对 275 手、都买 7 牛 8 羊 2 鹅，**唯一结构差是番茄** | `R884-886` |
-| 把最后一天的量前挪到日 25–28 低谷 | **这一形状仍未测**；只是首次零局上界作废 | 要做须逐件数成交，工具已合线，达不到千金币级就不开卡 | `R382` |
-| 其余三层跨底盘移植 | 未判定（无候选臂） | 在场矩阵 0 局；那 5 组缺口都是 `_e346_funded` | `R671` |
-| 到货件 vs 在槽件 `56575557` | 未判定 | −2,638、se 4,856、3/8 | `R833` |
-| `nb1 − v15` 定序 | 未判定 | −614、se 315（过 500 线但不到 2×SE） | `R844` |
-| 换 pipe18 底盘挂自家模块 | 判"挂不上"，但**模块臂未组装** ⇒ 该轴实际未判定 | `G0_entry.json` 给了 verdict，main 上预注册仍是 `PLAN_READY` | 分支 |
-| 预算尖峰 | **未归因** | 固定步 226/443 的 **82–107 ms** 尖峰；同字节仪器上看不到 ⇒ 不属入口成本 | `R919-920` |
-| 第42卡那类"件数为目标"的多因子有界枚举 | 无法确认或否证 | 13,328 局按现金排序，行里只有聚合 `d_sold`；要先补逐产品记账与按分量筛选的枚举器 | `R431` |
-| `sovereign` 是否全池第一 | 未判定 | 没测 melon／population-v15／我们自己出货的线 | `R770` |
+| 净买入／产能扩张类 | **仪器不适用**，从未判负 | 固定对手动作流的反事实重放不能诚实定价"改变世界状态"的臂 ⇒ 只能上活对手配对门；`harvest_animal_on_pass` −59/局、`care_on_pass` 精确 0 是这条限制的旁证 | `RESEARCH §6` |
+| 建造这条线 | **一局引擎都没跑过** | 番茄产线（对方 2 株、那季卖 80 件番茄、每件 193 金币＝**15,443 金币**）与小麦件数每季约少 **100 件**；`CARD-PRODUCTION-VOLUME-CONSTRUCTION` 收口时未测这条产线 | `RESEARCH §4.12` |
+| 双方农场结构差 | 普查**有效**，未被否证 | 163 对 158 小麦、31 对 36 胡萝卜、33 对 33 草莓、12 对 12 甜瓜、雇 265 对 275 手、都买 7 牛 8 羊 2 鹅，**唯一结构差是番茄** | `RESEARCH §4.12` |
+| 把最后一天的量前挪到日 25–28 低谷 | **这一形状仍未测**；只是首次零局上界作废 | 要做须逐件数成交，工具已合线，达不到千金币级就不开卡 | `RESEARCH §4.12` |
+| 其余三层跨底盘移植 | 未判定（无候选臂） | 在场矩阵 0 局；那 5 组缺口都是 `_e346_funded` | `RESEARCH §4.12` |
+| 到货件 vs 在槽件 `56575557` | 未判定 | −2,638、se 4,856、3/8 | `RESEARCH §4.12` |
+| `nb1 − v15` 定序 | 未判定 | −614、se 315（过 500 线但不到 2×SE） | `RESEARCH §4.12` |
+| 换 pipe18 底盘挂自家模块 | 判"挂不上"，但**模块臂未组装** ⇒ 该轴实际未判定 | `G0_entry.json` 给了 verdict，main 上预注册仍是 `PLAN_READY` | `RESEARCH §4.12` |
+| 预算尖峰 | **未归因** | 固定步 226/443 的 **82–107 ms** 尖峰；同字节仪器上看不到 ⇒ 不属入口成本 | `RESEARCH §4.12` |
+| 第42卡那类"件数为目标"的多因子有界枚举 | 无法确认或否证 | 13,328 局按现金排序，行里只有聚合 `d_sold`；要先补逐产品记账与按分量筛选的枚举器 | `RESEARCH §4.0` |
+| `sovereign` 是否全池第一 | 未判定 | 没测 melon／population-v15／我们自己出货的线 | `RESEARCH §4.12` |
 
 ## 八、只在未合并分支上的判定与仪器（main 上看不见，引用前先决定"合入还是放弃"）
 
