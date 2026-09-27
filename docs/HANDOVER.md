@@ -7,7 +7,7 @@
 > **本文件不含**：研究状态（`docs/RESEARCH.md`）、契约与门禁（`AGENTS.md`）、重测黑名单
 > （`docs/CLOSED_AXES.md`）、工具地图（`docs/BLUEPRINT.md` §4.1）。**不要再建第二份入口文档。**
 
-## 0. 三条先读（违反任何一条都会产出假结论）
+## 0. 四条先读（违反任何一条都会产出假结论）
 
 1. **榜分不能判断包强弱**。同一时点实测：`56445007` 榜分 **2533.1** 而逐局胜率 **0.4861**（180 局）；
    `56575557` 榜分 **1438.9** 而最近 40 场 held 胜率 **0.725**、中位差 **＋4,464 金币**。
@@ -15,7 +15,15 @@
 2. **唯一还能改变官方名次的动作，是截止时刻 latest-two 槽里放哪两支**。其余把手已全部带数字量过：
    `docs/CLOSED_AXES.md` 183 行判负覆盖生产量、市场卖法、学习件、开源件四条通道，
    资助线 ＋2,000 金币/簇以上**没有任何一条内部手柄过线**。
-3. **开任何新卡之前先查 `docs/CLOSED_AXES.md`**。找到带数字的判负行 ⇒ 必须说明你的差异在哪一层、
+3. **主路线已由操作者点名（2026-09-27T11:55Z）**：开源基座 ＋ TOP 选手回放训练的**后段决策头**，
+   其余方法/手段/路线为它让路。唯一就绪卡＝`docs/RESEARCH.md` §4.18
+   `CARD-OSS-BASE-TOP-REPLAY-RL-20260927`（class `PRODUCTION_CANDIDATE`，合同 `docs/PROBLEM_MAP.md` 的
+   `BASE-RL-01`）。**RL 的 15 个形式化字段（agent／environment／observation／action／reward／return／γ／
+   policy／value／transition／termination／exploration／learning algorithm／hyperparameters／evaluation）、
+   门链 G0-G3、算力与停止条件、数据合同与泄漏控制，全部在**
+   `src/agent/experiments/prereg/oss_base_top_replay_rl_20260927.json`，由 `tools/validate_research_card.py`
+   判 VALID。开工读这三处，不要靠对话复述；未定项（挂载点、日窗、θ 维度、抽取件存放位置）就写在卡里。
+4. **开任何新卡之前先查 `docs/CLOSED_AXES.md`**。找到带数字的判负行 ⇒ 必须说明你的差异在哪一层、
    且该差异能改变结论，否则这张卡不该开。
 
 ## 1. 身份与不会过期的事实

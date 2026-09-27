@@ -182,6 +182,33 @@ EVAL-01 ─ task checks, closed-loop comparison, promotion ───────
 - **装配门槛**：同一父包上先做单模块迁移测试，父包 continuation 永远作为 fallback。只有 `RUNTIME_SAFE` 或 `NONREGRESSION` 的模块进入组合池；组合完成后必须做反向消融，移除无贡献、负贡献或冲突层。已在父包中存在的模块只登记为 parent capability，不重复装配。
 - **磁带 OOD（离线分层，不是线上 unknown）**：三类分开记录——（1）提交动作被引擎静默 no-op 的执行错位；（2）实际 `unlocked_shops`（前两家是闭集 64 对；未点名的 49 对共用 plan 0，仍在支持集内）；（3）考官标签。族谱指纹只做身份。生产不得把 plan 0 改成 PASS。实现：`tools/tape_ood.py`。查表输入若来自自研盘，必须先满足 `TAPE-01` 的录回放判定。
 
+### BASE-RL-01 出货组合：开源基座 ＋ 后段决策头（组合合同，不重述子问题）
+
+- **性质**：这是一条**组合合同**——它不新增子问题，只规定已有合同怎么拼成一条出货路线。
+  字段级形式化（agent/environment/observation/action/reward/return/discount/policy/value/transition/
+  termination/exploration/learning algorithm/hyperparameters/evaluation）住在卡片预注册的 `rl` 字段里，
+  由 `tools/validate_research_card.py` 校验；本合同只钉**接口与依赖**。
+- **问题**：在不退化基座的前提下，把"日 20+ 的变现/放行决策"从基座里挖出来当**一个具名决策点**，
+  用第三方头部对局的回报形状标定它的参数，使组合体在活对手配对上稳定优于两个在槽现任。
+- **依赖（谁给谁什么）**：
+  `MECH-01` → 结算相位与静默拒单语义（头的分母必须是投影后仓容）；
+  `LEDGER-FEAS` → 逐件金钱账（`tools/recorded_episode_ledger.py`，含 lockstep 差一格的声明）；
+  `VALUE-01` → 短视野/终局价值的排序质量与消费分布覆盖（头的打分器，不上线）；
+  `OPP-01` → 对手阶段估计只作条件，不当标签；
+  `LEARN-01` → 数据分割、标签类型（`behavior_label`/`counterfactual_label`/`outcome_label`）、训练环境差分一致；
+  `EVAL-01` → 唯一变化、冻结对照、seed cluster、0 crash/illegal、性能门；
+  `POLICY-01` → 头的接入必须是**可消融的单 consumer**，且 degrade 后仍合法。
+  本合同**不依赖** `DISTILL-01`：蒸馏的前提是"已验证的独立 oracle gap"，而逐步模仿已判死（查表 0.9997 对
+  学生 0.3054），所以头不是压缩器，是新增决策面。
+- **信息边界**：头只能看基座该拍可见的字段 ＋ 我方定长历史；不得用对手私有、未来、隐藏 seed；
+  离线标签必须按 `action[t]↔obs[t-1]` 对齐（晚一行会错 2,030/3,289 件）。
+- **判定**：基座不动是唯一变化；同字节候选必须逐簇 0.0；头的收益要在第二条独立带次上复现符号；
+  上槽前还须满足"新字节新行为且不属在槽血缘"。
+- **预算**：离线训练与搜索不得进线上；线上纯 Python 前向按已测 p99 0.66 ms／4,094 参数为参照，
+  每拍 ≤1 ms、整局增量 ≤0.5 s、随包权重 ≤ `actions.json` 量级；`actTimeout=1`、`remainingOverageTime=60`。
+- **本合覆盖不到的（要显式承认）**：反事实价值（固定动作流不能给净买入定价）、
+  基座内部层的可移植性（已判死）、榜分与金币差的换算（不存在公式）。
+
 ## 4. 研究卡片引用规则
 
 `RESEARCH.md` 中的动态卡片必须引用一个或多个 Problem ID。卡片状态固定为 `DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可转入 `BLOCKED`。只有字段完整的 `PLAN_READY` 卡片可直接交给计划模式；缺少 oracle、数据边界、主指标、预算或停止条件时，agent 只能补规格，不能开始实现。
