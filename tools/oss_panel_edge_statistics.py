@@ -19,6 +19,7 @@ and no total order is computed from them.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import math
 import statistics
@@ -115,28 +116,33 @@ def find_cycles(table) -> list:
     The pool is not rankable, and the proof is a closed directed triangle rather than a narrative:
     A beats B, B beats C, C beats A, each edge clearing the floor and twice its own standard error.
     Undifferentiated edges are skipped, so a cycle reported here cannot be an artifact of noise.
+
+    A winner keeps *every* loser it beat. Walking one successor per node, as this function did
+    until 2026-09-27, only finds a cycle when the panel happens to be a functional graph: a node
+    with two gate-cleared wins stored one of them and dropped the other, so the band
+    ``260927020-260927027`` printed "cycles: 0" while melon beat this-2965, this-2965 beat
+    shepherds-ledger and shepherds-ledger beat melon were all three decided. That is a false
+    negative on the very claim the ladder cyclicality conclusion rests on.
     """
-    decided = {}
+    beats = {}
     for edge in table:
-        if edge.get("winner"):
-            loser = next(name for name in edge["identity"] if name != edge["winner"])
-            decided[edge["winner"]] = loser
+        winner = edge.get("winner")
+        if winner:
+            loser = next(name for name in edge["identity"] if name != winner)
+            beats.setdefault(winner, set()).add(loser)
     names = sorted({name for edge in table for name in edge["identity"]})
     cycles = []
-    for first in names:
-        second = decided.get(first)
-        third = decided.get(second)
-        if not second or not third or third == first:
-            continue
-        if decided.get(third) == first:
-            trio = tuple(sorted({first, second, third}))
-            if first == trio[0]:  # report each triangle once, from its alphabetically first member
+    for trio in itertools.combinations(names, 3):
+        for first, second, third in ((trio[0], trio[1], trio[2]), (trio[0], trio[2], trio[1])):
+            if second in beats.get(first, ()) and third in beats.get(second, ()) \
+                    and first in beats.get(third, ()):
                 cycles.append({
                     "objects": list(trio),
-                    "edges": [{"winner": winner, "loses_to": decided[winner]} for winner in trio],
+                    "edges": [{"winner": winner, "loses_to": loser} for winner, loser in
+                              ((first, second), (second, third), (third, first))],
                 })
+                break  # one orientation per unordered trio
     return cycles
-
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,

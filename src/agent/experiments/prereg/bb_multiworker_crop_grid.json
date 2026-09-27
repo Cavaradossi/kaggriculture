@@ -31,5 +31,10 @@
     "validation": "read exactly once only if train passes, seeds 8..15, same strict gate",
     "holdout": "read exactly once only if validation passes, seeds 16..23; remain sealed otherwise"
   },
-  "upload_policy": "No upload authorized by this preregistration. The candidate must pass parent paired gates and package audit before any separate authorization."
+  "upload_policy": "No upload authorized by this preregistration. The candidate must pass parent paired gates and package audit before any separate authorization.",
+  "status": "NO_SURVIVOR_FOR_IMPORTED_BLACKBOX_CROP_LANES",
+  "decision": {"status": "NO_SURVIVOR_FOR_IMPORTED_BLACKBOX_CROP_LANES", "summary": "backfill table said 'DECIDED_REJECT_TRAIN_GATE'; the archive entry says 'NO_SURVIVOR_FOR_IMPORTED_BLACKBOX_CROP_LANES' and the archive wins. Imported blackbox crop lanes: no survivor (2026-08-15); 0/8 clusters, Wilson95 [0.000, 0.324]", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "docs/history/planning.md",
+  "status_backfilled_at_utc": "2026-09-27T09:33:49.612596+00:00",
+  "status_backfilled_from": "archive docs/history/planning.md"
 }

@@ -46,11 +46,26 @@ def test_a_present_archive_still_matches_its_recorded_hashes():
         recorded_canonical = row.get("canonical_sha256_v3") or row.get("canonical_sha256")
         if not recorded_canonical:
             continue
-        assert package.canonical_content_sha256(path) == recorded_canonical, (
-            "%s: archive content no longer matches the registry" % row["artifact_id"])
+        actual_canonical = package.canonical_content_sha256(path)
+        if actual_canonical != recorded_canonical:
+            # A second build of one artifact id is allowed only when the row says so and can prove
+            # which bytes it is talking about; otherwise "the archive was replaced" is invisible.
+            declared = row.get("working_tree_archive") or {}
+            assert declared.get("canonical_sha256_v3") == actual_canonical, (
+                "%s: archive matches neither the registered canonical nor its recorded "
+                "working-tree identity (%s != %s), so these bytes were swapped without being "
+                "written down" % (row["artifact_id"], actual_canonical[:12],
+                                  str(declared.get("canonical_sha256_v3"))[:12]))
+            assert row.get("archive_matches_registered_build") is False, (
+                "%s: diverging archive without archive_matches_registered_build=False"
+                % row["artifact_id"])
+            assert row.get("identity_divergence_reason"), (
+                "%s: diverging archive with no stated reason" % row["artifact_id"])
         recorded_package = row.get("package_sha256")
         if recorded_package:
-            assert hashlib.sha256(open(path, "rb").read()).hexdigest() == recorded_package, (
+            actual_bytes = hashlib.sha256(open(path, "rb").read()).hexdigest()
+            declared_bytes = (row.get("working_tree_archive") or {}).get("package_sha256")
+            assert actual_bytes in (recorded_package, declared_bytes), (
                 "%s: archive bytes no longer match the uploaded package" % row["artifact_id"])
         checked += 1
     assert checked >= 1, "no registry row had a readable archive; the check proved nothing"

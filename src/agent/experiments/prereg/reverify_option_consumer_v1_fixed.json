@@ -50,5 +50,10 @@
     "why_priority": "Only candidate with a positive point estimate at Q49; Q51 gave +2563 own-balance delta and 43/21 positive on the (wrong) metric. Most promising wrongly-killed line, but Q51 cannot authorize upload. This Q52 re-verify is the valid test.",
     "form": "UNCHANGED vs Q49/Q51 -- option_consumer layer ON, production option_consumer params as-is (min_day 9, max_day 18, min_cash_after_land 900, min_herd 8, min_crop_units 32, target_wheat 56, target_strawberry 40, target_melon 10, target_carrot 8), routing_mode 'hungarian'. No parameter change."
   },
-  "outcome_policy": "Survivor forms an evidence commit ONLY. If frozen_artifact_block STRICTLY_BETTER, deliver an uploadable agent + the manual submit command and proceed to validation/risk-check/full release gate (per user step 6). If not STRICTLY_BETTER, status stays PROMISING (no upload, no production change). Does NOT modify production, package, or upload unless STRICTLY_BETTER on the VALID metric. Not expanded to other candidates or combination experiments."
+  "outcome_policy": "Survivor forms an evidence commit ONLY. If frozen_artifact_block STRICTLY_BETTER, deliver an uploadable agent + the manual submit command and proceed to validation/risk-check/full release gate (per user step 6). If not STRICTLY_BETTER, status stays PROMISING (no upload, no production change). Does NOT modify production, package, or upload unless STRICTLY_BETTER on the VALID metric. Not expanded to other candidates or combination experiments.",
+  "status": "PROMISING / INVALID_COMPARISON / UNREGISTERED_POSTHOC / NOT_UPLOADABLE",
+  "decision": {"status": "PROMISING / INVALID_COMPARISON / UNREGISTERED_POSTHOC / NOT_UPLOADABLE", "summary": "backfill table said 'DECIDED_PROTOCOL_FIX_LANDED_HARNESS_NOT_RUN'; the archive entry says 'PROMISING / INVALID_COMPARISON / UNREGISTERED_POSTHOC / NOT_UPLOADABLE' and the archive wins. repaired harness recorded own+opp reward and stated incumbent head-to-head as the authoritative read; not run at decision time", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "docs/history/planning.md",
+  "status_backfilled_at_utc": "2026-09-27T09:33:49.613428+00:00",
+  "status_backfilled_from": "archive docs/history/planning.md"
 }

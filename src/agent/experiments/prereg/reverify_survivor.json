@@ -59,5 +59,10 @@
       "why_suspect_wrongly_killed": "Passed win-rate gate (ci_low 0.596 > 0.5) but killed by min-regression veto. New protocol forbids sole-min veto; re-test with full stratified matrix + risk metrics."
     }
   ],
-  "outcome_policy": "Survivor forms an evidence commit ONLY. Does NOT modify production, package, or upload. If a candidate is STRICTLY_BETTER, deliver an uploadable agent + the manual submit command (sandbox blocks AI upload)."
+  "outcome_policy": "Survivor forms an evidence commit ONLY. Does NOT modify production, package, or upload. If a candidate is STRICTLY_BETTER, deliver an uploadable agent + the manual submit command (sandbox blocks AI upload).",
+  "status": "NO_SURVIVOR / NO_WRONGLY_KILLED_CANDIDATE",
+  "decision": {"status": "NO_SURVIVOR / NO_WRONGLY_KILLED_CANDIDATE", "summary": "backfill table said 'DECIDED_NO_SURVIVOR_NO_WRONGLY_KILLED_CANDIDATE'; the archive entry says 'NO_SURVIVOR / NO_WRONGLY_KILLED_CANDIDATE' and the archive wins. all three suspected-wrongly-killed candidates below STRICTLY_BETTER; production strategy.json unchanged", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "docs/history/foundation.md",
+  "status_backfilled_at_utc": "2026-09-27T09:33:49.614125+00:00",
+  "status_backfilled_from": "archive docs/history/foundation.md"
 }

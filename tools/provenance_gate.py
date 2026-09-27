@@ -213,8 +213,17 @@ def main() -> int:
         print("declared external evidence: %d rows, citable %d, uncitable %d"
               % (len(listed["evidence"]), len(citable), len(listed["evidence"]) - len(citable)))
         for row in listed["evidence"]:
-            if not row.get("citable"):
-                print("  UNCITABLE %s  missing=%s" % (row["path"], ",".join(row["missing_fields"])))
+            if row.get("citable"):
+                continue
+            # An uncitable row carries one of two shapes: it is missing the provenance fields, or a
+            # reviewer wrote down why it is not evidence at all. `--report` used to read only the
+            # first shape and raised KeyError on the six rows carrying `not_evidence_reason`.
+            if row.get("missing_fields"):
+                why = "missing=%s" % ",".join(row["missing_fields"])
+            else:
+                why = "reason=%s" % str(row.get("not_evidence_reason")
+                                        or row.get("why_not_citable") or "(none stated)")
+            print("  UNCITABLE %s  %s" % (row["path"], why))
         return 0
 
     problems = check()

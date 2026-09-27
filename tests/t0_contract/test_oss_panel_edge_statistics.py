@@ -80,6 +80,23 @@ def test_a_cycle_needs_all_three_edges_decided_and_is_reported_once():
                         edge("x", "y"), edge("y", "x")]) == find_cycles(
         [edge("a", "b"), edge("b", "c"), edge("c", "a")])
 
+    # A node on the cycle may beat other objects too. Real shape of band 260927020-260927027:
+    # melon beat twelve objects, so a detector that keeps one loser per winner lost the
+    # melon->this-2965 edge and reported "cycles: 0" for a panel that is cyclic.
+    crowded = [edge("melon", "this2965"), edge("this2965", "shepherds"),
+               edge("shepherds", "melon")]
+    for extra in ("v45", "v53", "v57", "pipe18", "population"):
+        crowded.append(edge("melon", extra))
+        crowded.append(edge("this2965", extra))
+    assert len(crowded) == 13
+    found = find_cycles(crowded)
+    assert len(found) == 1, found
+    assert set(found[0]["objects"]) == {"melon", "this2965", "shepherds"}
+    assert find_cycles([edge("a", "b"), edge("b", "c"), edge("c", "a"), edge("a", "d"),
+                        edge("d", "b")]) == [{"objects": ["a", "b", "c"], "edges": [
+        {"winner": "a", "loses_to": "b"}, {"winner": "b", "loses_to": "c"},
+        {"winner": "c", "loses_to": "a"}]}]
+
 
 def test_subject_tally_separates_wins_from_edges_the_panel_cannot_resolve():
     played = rows(260906200, "a", "b", 1000) + rows(260906201, "a", "b", 1200)
