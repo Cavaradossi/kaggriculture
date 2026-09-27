@@ -145,8 +145,13 @@ def submission_stats(rows, uploaded_at, captured_at) -> dict:
 def build_panel(snapshot: dict, listed: dict, registry: dict, dist: Path, captured_at,
                 live_within_hours: float, min_public_games: int) -> list:
     panel = []
-    for submission_id, block in snapshot["submissions"].items():
+    joined = 0
+    for raw_id, block in snapshot["submissions"].items():
+        # Ids arrive from a file another stage wrote, and a stray carriage return turns a join into a
+        # silent miss: the win-rate columns still print, while package, upload time and score go empty.
+        submission_id = "".join(character for character in str(raw_id) if character.isdigit())
         meta = listed.get(submission_id, {})
+        joined += 1 if meta else 0
         stats = submission_stats(block["rows"], meta.get("uploaded_at"), captured_at)
         held = registry.get(submission_id, {})
         recorded = held.get("package_source") or meta.get("file_name") or ""
@@ -166,6 +171,9 @@ def build_panel(snapshot: dict, listed: dict, registry: dict, dist: Path, captur
             **held,
             "package_on_disk": package_on_disk(recorded, dist),
         })
+    if listed and not joined:
+        raise SystemExit("not one submission id matched the --submissions list; empty metadata columns "
+                         "are a broken join, not missing data")
     panel.sort(key=lambda row: (row["win_rate_held"] is None, -(row["win_rate_held"] or 0.0)))
     return [row for row in panel if row["public_games"] >= min_public_games]
 
