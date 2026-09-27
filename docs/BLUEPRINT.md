@@ -401,6 +401,62 @@ replay_catalog/
 - `src/agent/logmin.py`——从未建立却挂在 `boundary_scan.py` 的 `LAYER` 表里，是**死条目**。**本轮已删除**，并补上该表的对偶自检 `check_layer_table()`：`LAYER` 每个键都必须在磁盘上有对应模块。该自检上线即抓出第二个真实缺陷——`src/agent/lib` 已登记却没有 `__init__.py`（PEP 420 命名空间包），已补建空 `__init__.py`。
 - 打包侧同批修正：`tools/package.py` 新增 `EXCLUDE_NAMES`（`.DS_Store`/`Thumbs.db`/`.gitkeep`），此前有 4 个 `.DS_Store` 随提交包发布（41→38 members）。
 
+### 4.1 工具地基与上手清单
+
+`tools/` 不是"一个脚本目录"，而是四种不同寿命的东西叠在一起。接手时按层读，不要按字母表读。
+本节数字来自 2026-09-27 的全库清点（`git ls-files` ＋ 标识符引用索引），**是一次观测不是常量**，
+引用前先重算，别把这里的数字当事实。
+
+| 层 | 规模 | 判据 | 处置 |
+|---|---:|---|---|
+| 地基仪器 | 13（全库被 ≥5 处引用的共 124 个） | 自己校验输入（缺数据即失败），被多处引用 | 下表，改动须配契约测试 |
+| 卡片探针 | 274 个 / 70,288 行自 09-22 起未再改动 | 零引用 11 个、只被提到一次 41 个；CLI 默认值常写死某张卡的预注册路径 | 作为历史收据保留，不复用、不顺手删 |
+| 重复运行器家族 | 约 51 个 | 同一件事的多份实现：`pipe7_*` 15、`tape_executor_*` 8、`atomic_*` 7、`v46_*` 6、`method_suite_*` 5、`fastsim*` 5、`v45_*` 3、`oss_reproduce*` 3 | 整族归档候选，不要再往任一成员上加功能 |
+| 分支独有 | 59 | `git ls-files tools/<name>.py` 在 main 上为 0 | 先决定"合入还是放弃"，不能当 main 能力引用 |
+| 会话草稿 | ~290 项 | 位于 gitignored `.workbuddy/`，一次性 `_*.py` / `_*.txt` | 其中 `ladder_config.json`、`_oom_resume.py` 是被点名的在用件，别当垃圾清 |
+
+**地基仪器**（`refs` ＝全库引用点数，作量级参考）：
+
+| 文件 | 它保证什么 | 单独跑 |
+|---|---|---|
+| `package.py` | 三包齐全、Kaggle 按位置解析入口（SUB-001）、空目录解压冒烟、canonical v1/v2/v3 哈希 | `python tools/package.py` |
+| `replay_catalog.py` ＋ `replay_io.py` | 逐行重算 raw 哈希比对清单；缺文件/漂移/未编目即失败；容器无关（`.json`/`.gz`） | `python tools/replay_catalog.py audit <manifest> --raw-root <dir>` |
+| `submission_guard.py` | 上传前最后一道闸：包哈希与 `fingerprint_v1` 去重、latest-two、restore 五条件 | `python tools/submission_guard.py --help` |
+| `winrate_gate.py` | 唯一权威的配对门：逐局现金判 W/D/L → 按 seed 取均值 → Wilson；`--mode file` 用 IsolatedFileAgent | 需显式 `--seeds`（见 §4.2） |
+| `isolated_file_agent.py` | 每个候选在**独立解释器**里加载并按 reset 重建，避免同名 package 串味 | 作为库使用 |
+| `opponent_shelf.py` | 对手台身份/家族/哈希登记，追加不改写；`kind=file` 行 fail-closed | `python tools/opponent_shelf.py audit` |
+| `oss_ladder.py` | 天梯：内容寻址载荷缓存、镜像座位、逐簇差值 `cluster_margins`、分辨率地板 | `python tools/oss_ladder.py report` |
+| `public_candidate_screen.py` | 公开候选筛查与 `SATURATED_NO_RESOLUTION` 判定（只看逐局负局） | 需冻结面板 |
+| `boundary_scan.py` | 分层 import 方向、禁网/禁写盘/禁 env、线上零 assert，双向查表 | `python tools/boundary_scan.py` |
+| `smoke720.py` | 真入口跑满 720 回合、DONE、非全 PASS | `python tools/smoke720.py` |
+| `kaggle_cli.py` | Kaggle CLI 唯一封装（含 `NO_PROXY` 与 UTF-8 中继）；既是 API 也可当转发器 | `python tools/kaggle_cli.py competitions submissions kaggriculture --csv` |
+| `check_seed_band_free.py` | 种子带是否已被消耗（真源 `src/agent/experiments/prereg/seed_registry.json`） | `python tools/check_seed_band_free.py --strict <band>` |
+| `market_cash_recorder.py` | 逐件"成交件数 × 成交价"，替代按报价算均价（磁带会重复发未成交单） | 作为库/CLI 使用 |
+
+**新写脚本之前必须做两次检查**（本目录最大的浪费就是重复造同一把尺）：
+
+1. 名字与引用面：`git ls-files tools | grep <关键词>`，再按标识符（不是 `tools/x.py` 整串）数引用点——
+   零引用不等于死码（历史收据有意保留），但"只被一张卡引用"通常意味着它是一次性探针。
+2. 统计与门禁一律复用现成实现：配对统计用 `winrate_gate.seed_cluster_summary` / `wilson_ci` /
+   `cvar10`，逐簇差值用 `oss_ladder.cluster_margins`。就地数过的重复实现：**14 个工具自带一份
+   `wilson_ci`/`wilson_interval` 定义**（`conditional_winrate_search`、`crop_mix_search`、`gate_c_check`、
+   `pipe7_critical_path_rescue`、`pipe7_joint_terminal_assignment`、`pipe7_race_lost_plan`、
+   `pipe7_race_mirror`、`pipe7_step1_wheat_netting`、`planner_behavior_search`、`reverify_survivor`、
+   `run_v44_cashflow_train`、`staged_land_search`、`supply_controller_distillation`、
+   `v45_commitment_finance`），**8 个工具自带一份 seed-cluster 汇总**（其中 4 个是同批 `pipe7_*`）。
+   这些副本与权威口径的差异（是否按 seed 聚、是否把双座位当两次 Bernoulli、平局记 0.5 还是不算）
+   就是本仓库最主要的错数来源，不是风格问题。
+
+**三条最容易踩的执行事实**（都踩过，写在代码注释里也要保留在这里）：
+
+- 入口按**位置**解析：`kaggle_environments.agent.get_last_callable` 取模块最后一个 callable 再按 `co_argcount`
+  截参；任何"按名字 `from main import agent`"的测试对 SUB-001 那类缺陷完全不可见。
+- 确定性必须在**子进程启动前**设 `PYTHONHASHSEED=0`；在函数体内 `os.environ[...] = "0"` 是空操作
+  （清点时 24 个工具这么写）。跨包 H2H 的边际结论若未钉 hashseed，一律存疑。
+- 种子带登记是唯一真源：跑任何 outcome-bearing 面板前先 `check_seed_band_free.py --strict`；
+  探针用的 seed 必须避开登记带（曾有一次冒烟 seed 混进正式带，把 8 簇读成 9 簇）。
+
+
 **边界规则**（~几十行检查，非重框架）：
 
 - `src/agent/**` 禁 import `tools`/`tests`；第三方仅白名单锁版本；禁网络/写盘/`subprocess`/读机密 env。

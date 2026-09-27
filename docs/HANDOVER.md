@@ -10,6 +10,116 @@
 
 ---
 
+## 2026-09-27 15:3x 增量（新到公开件：试探面板 360 局，判定"无新最强"）
+
+按操作者要求"先跑几场对三档考官、内部互打、严格去重"。登记：**本会话消耗种子带
+`260927000-260927003`（7 对象 21 边，168 局）与 `260927004-260927019`（4 对象 6 边，192 局）**，
+跑前均由 `tools/check_seed_band_free.py --strict` 判 FREE；两批均 0 error 0 illegal。
+产物在 gitignored `.research/probe_20260927_oss_sprint/`（探针级，不当证据引用）。门槛照 `AGENTS.md`：
+**|中位| > 500 金币 且 > 2×SE**；资助线 2,000/簇。
+
+**入库与去重（24 份抓取 → 7 份可加载 agent → 只有 4 个字节身份 → 3 个行为身份）**：
+
+| 字节身份 | 上架标签 | 去重判决 |
+|---|---|---|
+| `127ed3e62988` | `abhinav0370/cha22-agent` ＋ `guruprasaathas111/master-engine-v3` ＋ `flexonafft/multi-route-farming-agent` | **三个名字一份代码**；09-26 已入库 |
+| `1cb28df50353` | `kunaldesale2408/2026-v1` ＋ `evgendvorkin/version-31` | 昨夜已判负 |
+| `6ab076b92773` | `syedtahahassan/kaggriculture-hack` | 字节与上一行差 2 B，**逐簇差值恒为 0 ⇒ 行为等同**（四层去重的第 3 层） |
+| `701c0157cb5f` | `haideptry/the-2965-master-hybrid-engine` | `UPDATED_VERSION_OF_SHIPPED`＝在槽 `56506987` 作者的新版 |
+
+**逐边结果（合并两带次；正数＝左胜，金币/簇）**：
+`1cb28df50353`/`6ab076b92773` 对 v45 −7,972、对 v53 −4,352、对 pipe18 −5,994、对 `127ed3e62988` −4,666 **全部过门判负**；
+`127ed3e62988` 对 v45 **＋7,012**、对两弱件 ＋4,666 过门，对 v53 ＋162、对 pipe18 ＋269 **未分辨**；
+`701c0157cb5f` 对 v45 ＋8,798、对 v53 ＋1,214（过门未到资助线），对 pipe18 ＋758（14/20 同向，se 579）**未分辨**，
+**对我们在槽的那一版 `661d35ff8512` 只有 −216（7/16 同向）＝未分辨**。
+`nb1 80b97ae30c0f` 对 pipe18 ＋176（se 171）、`nb2` 对 `nb1` −4 ⇒ **这一整片全在 500 金币分辨率之下**。
+
+**判定**：`无新最强`——没有任何新到件对我们在槽档位跑出过门胜边；唯一值得看的血缘（2965 新版）与槽内版本
+统计上同一。**不进入打包/上传**。内部最强＝`127ed3e62988`，但它不高于 v53/pipe18。
+
+**顺带抓到的三处仪器缺陷（都影响"严格去重"）**：
+① `open_source_lineage_ingest.py` 的新旧判别**不扫已量过的载荷库** `.research/oss_reproduce_20260921/payloads/`，
+导致 `1cb28df50353`（昨夜已判负）与 `6ab076b92773` 今天都被报 `NEW_BYTES_NOT_PREVIOUSLY_HELD`；
+② `oss_ladder.py report` **把一个覆盖完整的节点整片丢掉**（`6ab076b92773` 有全部 48 个 in-band 缓存文件，
+报告却只给 6 节点/15 边并写 `pairs_attempted: 15`，`pairs_dropped_every_game_failed` 还是 0）⇒ 静默缩面板；
+③ `allpairs --only` 在 `registry` 刷新前直接拒绝新载荷（"unknown method names"），流程上必须先 `oss_ladder.py registry`。
+
+
+## 2026-09-27 14:3x 增量（`56575557` 对手档位实测 ＋ 撤回两句）
+
+**撤回**：本节 §1.2/§1.3 与本轮会话初稿里"BT 高分≠高胜率，所以败局对手是高分队这件事解释不了低分"一类的
+因果说法**没有依据**——`COMPETITION_OVERVIEW §3.2/§3.4` 明写 rating 初值、更新系数、`mu/sigma` 口径都不公开，
+不能从实时分数反推 BT 参数。涉及打分的句子只允许写观测。
+
+**实测**（44 局计分局，对手分数取 09-27T06:30:32Z 全榜下载 `competitions leaderboard -d`，10,063 行）：
+
+| 第几局 | 对手 | 该队现榜分/名次 | 现金差 |
+|---|---|---|---:|
+| 1 | Rairo Mukamuri | 2341.9 / 523 | −2,363 |
+| 15 | **Vadim Vasilenko** | **2994.0 / 名 3** | −22,026 |
+| 34 | elmo | 2754.9 / 37 | −27,291 |
+| 38 | 我小栗帽要娶藤正进行曲💍 | 1854.3 / 1750 | −51,548 |
+
+40 场胜局对手榜分**中位 1201**（min 358 / max 2152）。分档：对手 <1300 → 31/31 胜；1300–1800 → 7/7 胜；
+>1800 → 2 胜 4 负。**四场败局全部来自名次 3–1750 的队。**
+⇒ 这支包的 0.909 终身胜率**几乎全部来自一个异常弱的池**（池中位分 1227，历史各包是 1591–2029）；
+它对 ≥1800 档是 2/6。复算工具 `.scratch/tier_join.py`（一次性，36 份 catalog 全跑）。
+**同一把尺横比 ourselves**（局数｜池中位分｜pooled｜对手≥1900 档 n:胜率｜现榜分）：
+`56207467` 30｜1804｜.917｜13:.88｜1895.7 ＋ `56401279`(v53) 116｜1735｜.832｜51:.74｜2306.6 ＋
+`56246289`(v43) 38｜1825｜.855｜18:.69｜2649.1 ＋ `56266203`(v45) 99｜1931｜.702｜51:.66｜2703.5 ＋
+`56445007`(pipe18) 161｜2029｜.503｜102:.43｜2533.1 ＋ **在槽 `56575557` 44｜1227｜.909｜5:.40｜1433.5**。
+⇒ **在槽两支里唯一有 catalog 的那支，是全部历史包里对强队最差的一支。**
+**跨时代比较本身有偏**（榜分随赛季整体收缩，V46 曾三天跌 540 分），所以上表只作档位量级参照，
+**不构成"谁最强"的判定**；判定仍须同档同池的本地配对。
+
+**新的空白（比之前所有断言都更该先补）**：当前替我们持有 1766.2 榜分的 `56506987` 有 **400 局计分、5.14 局/时**，
+`56506970` 有 292 局，**两支都从未编目**（`replay_catalog/submissions/` 里没有它们的行）。
+⇒ 在决定"截止时留哪两支"之前，这两份 catalog 是唯一能改变判断的缺失证据。
+
+---
+
+## 2026-09-27 14:0x 增量（版本治理第二轮 ＋ 就地更正）
+
+本节由第二轮治理会话写。**下面 §0/§1/§2/§3/§5 中标 ⚠ 的句子已在错误对象上测过**（前一轮的测量发生在
+`transplant/20260924-ledger` 那个陈旧检出上，不是 main），已就地更正，保留原判断痕迹以便追责。
+
+- **主检出已在 main**：`D:\project\kaggriculture` ＝ `main` @ `18646bd`，与 `origin/main` **0 ahead / 0 behind**，
+  跟踪文件零改动（本轮有 8 个文件被有意改动未提交，见下条）。⇒ §0 第 2 条与 §2.1 的表格作废。
+- **本轮 8 个未提交文件**（等复核后由人 commit）：`.gitattributes`（`actions.json`/`LICENSE.txt` 钉 `text=crlf`，
+  自证重建包 canonical v3 仍是 `f63d529e0949…` 逐位不变）、`tools/replay_catalog.py`（audit 不再对空清单／不存在的
+  raw 根报 OK）、`tools/winrate_gate.py`（`--allow-inconclusive` 不再赦 WORSE；取消落在已消耗带 `0-45` 的默认种子；
+  对手路径 abspath）、`tools/smoke720.py`（四条裸 `assert` 改显式检查＋非零退出，`python -O` 不再让门禁消失）、
+  `tools/run_episode.py`（入口改用平台自己的 `get_last_callable`，不再按名字取）、`tools/package.py`（仅 docstring：
+  说清 `verify_params` 属 legacy，生产路径的等价检查是 `missing_production_members`＋`check_packaged_agent`）、
+  `docs/BLUEPRINT.md`（新增 §4.1 工具地基与上手清单）、`AGENTS.md`（§Repository map 指向 §4.1 ＋ 新增
+  "Time-scoped relaxation"，让 §2.5 的冲刺精简在 bootstrap 里可见）。
+- **版本治理**：删 5 个死工作树 ＋ 1 个 `.codex` detached 残留（删前把各自 `.research` 复制进抢救区）；
+  `_kag_archive_20260926` 实测 **18.5 GB**（本文件 §3.1/§3.2 写的"约 10.4 GB"少报 8.1 GB，因为清点用了
+  `git status --porcelain -uall`，看不见 gitignored 的 raw）已整体删除，删前救出 16 个唯一小文件（88 KB）。
+  剩 **9 个在用工作树**，其中 4 支在治理期间仍在提交 ⇒ 统一到单一地址要等它们落 main，
+  复核 `git rev-list --count main..<branch>` 为 0。D: 空闲 63.4 → 81.4 GB。
+- **⚠ 更正 §5.2.5**：`tools/check_seed_band_free.py`、`replay_catalog/external-evidence.json` **在 main 上都在**；
+  seed registry 的实际路径是 `src/agent/experiments/prereg/seed_registry.json`（不是 `replay_catalog/` 下）。
+  真只在分支、main 上没有的是 `tools/live_slot_strength_panel.py` 与 `tools/release_candidate_sheet.py`
+  （main 共 313 个工具脚本，另有 59 个只在未合并分支上）。⇒ "seed 带防冲突与 provenance 门禁没有执行面"
+  这句不成立；门禁有执行面，只是**没人自动跑**（无 CI）。
+- **⚠ 更正 §5.2.4 后半**：`56506970`/`56506987`/`56575557` 现已各有 `docs/SUBMISSIONS.md` 行、
+  `submission_artifacts.json` 行（含 `package_sha256`）和 `sub/` tag ⇒ §7 第 4 条已完成。
+  **但 `restore_eligible` 32 行全为 false、`current_incumbent_artifact_id` 仍为 null ⇒ `submission_guard`
+  现在拒绝一切 restore**，也就是说"截止时刻把某支已上传过的包放回槽里"这条动作目前**不可执行**。
+- **本轮新发现的仓库内死物**：根目录 `_block.py`（已跟踪，7 个函数逐字复制 `tools/oss_ladder.py` 的
+  `coverage_flags`/`resolution_floor` 等，零引用，调用即抛）与 `run_stage2.sh`（已跟踪，它点名的
+  `tools/run_stage2.py`/`stage2_verify.py`/`param_search.py` 三个都不存在）。两者删除各一行命令。
+- **4 个测试红，且都与本轮改动无关**（跑过 pristine-main 对照臂）：`test_provenance_gate` ← 13 个
+  **从未提交**的 `replay_catalog/references/oss-ladder-*`、`top-live-*` 未登记（其中 9 个三字段完备，
+  `docs/RESEARCH.md §4.3/§4.5` 正在引用它们 ⇒ fresh clone 上引用链断裂）；`test_artifact_recoverability`
+  ← `dist/sub-ship-main-production.tar.gz`（mtime 09-01）与 registry 记录不符，而 `dist/` 被 ignore
+  ⇒ 在别人机器上这测试**静默全绿**；`test_prereg_card_verdict_coverage` ×2 ← 这个测试文件本身
+  连同 `tools/card_verdict_backfill.py`、`tools/deploy_latency_curve.py`、`tools/render_oss_lineage_graph.py`
+  是堆在 main 工作副本里**未跟踪**的。
+
+---
+
 ## 2026-09-27 06:xx 增量（WorkBuddy 接替兄弟会话）
 
 - **版本治理已推进**：① 12 个本地-only 分支全部 push 到 origin（含抢救 `.codex` 悬空链
@@ -31,10 +141,11 @@
    当时只有 45 局样本、Bradley-Terry 评级尚在爬升；**它的逐局胜率是 90.9%（40/45）**。
    对比 09-21 的 pipe18：分数 2533.1 却只有 **48.8%** 胜率。
    **判断包强弱只看逐局 W/D/L 与现金差，不看 publicScore。**（详见 §1.2，本条是本文件最重要的一条）
-2. **主工作区 `D:\project\kaggriculture` 当前不在 `main`**，停在 `transplant/20260924-ledger`，
-   **落后 `origin/main` 121 个提交**，且有一个**未解决的合并冲突**。**不要在这个检出上开新卡。**
-3. 距截止 **2026-09-30 23:59 UTC**（北京 10-01 07:59）约 **4 天**；每日提交配额 5 次；
-   **终评只取 latest-two**，其分数 = 两条的较大值。
+2. ⚠ **已作废（09-27 14:0x 更正）**：主工作区 `D:\project\kaggriculture` 现在**就在 `main`** @ `18646bd`，
+   与 `origin/main` 同步（0 ahead / 0 behind），无未解决冲突；上一条是在 `transplant/20260924-ledger`
+   那个陈旧检出上测的。可以在此开新卡，但**并行会话仍占着 9 个兄弟工作树**（清单见顶部增量）。
+3. 距截止 **2026-09-30 23:59 UTC ＝ 北京时间 2026-10-01 07:59**（09-27 14:03 北京时点剩 3 天 17 小时）；
+   每日提交配额 5 次；**终评只取 latest-two**，其分数 = 两条的较大值。
 
 ---
 
@@ -45,11 +156,16 @@
 | 项 | 值 | 来源 |
 |---|---|---|
 | TeamId / 队名 / 用户 | `16658365` / `OnlyFarms` / `hoowoo` | `replay_catalog/references/operator-identity.json` |
-| 榜单 Rank / 总队数 | **1786 / 10048** | `kaggriculture-publicleaderboard-2026-09-26T16:24:32.csv` |
-| 榜单 Score | **1872.6** | 同上（`SubmissionCount=2`） |
-| Leaderboard leader | `Boey` (TeamId 16915014) **3080.2** | 同上，观测于 2026-09-26T16:24:32Z |
-| 截止 | 2026-09-30 23:59 UTC | `docs/COMPETITION_OVERVIEW.md` |
-| 每日提交配额 | 5 | 同上 |
+| 榜单 Rank / 总队数 | **1980 / 10060**（09-26 读数 1786/10048） | `kaggle competitions list -s kaggriculture --csv` 的 `userRank`，现查于 09-27 14:03 北京 |
+| 榜单 Score（best-of-two） | **1760.6**（＝`max(56575557 1429.5, 56506987 1760.6)`；09-26 读数是 1872.6） | 现查于 09-27 14:03 北京，`competitions submissions --csv` |
+| Leaderboard leader | `DSM` 3086.9、`Boey` 3035.6（09-26 读数 leader 是 Boey 3080.2） | `competitions leaderboard -s` 前 20 行，现查于 09-27 14:0x 北京 |
+| 截止 | 2026-09-30 23:59 UTC ＝ **北京 2026-10-01 07:59** | `competitions list` 的 `deadline` 字段现查 |
+| 每日提交配额 | 5（`numToday` 0、累计 69） | `competitions submission-limits kaggriculture` 现查 |
+| 在槽包公开局窗口 | `56575557` 共 **70** 局计分＋1 局 validation，跨 19.88 h ⇒ **3.52 局/时**，最后一局止于 09-27T05:20Z | `tools/sync_submission_replays.py 56575557 --list-only` 现查 |
+
+`kaggle competitions leaderboard --csv` 这一版本不支持（只接受 `--show/--download`），
+`-s` 只返回前 20 行且无翻页参数 ⇒ 自己的名次只能用 `competitions list ... --csv` 的 `userRank` 读；
+仓库里**没有**读取自身名次的工具，别手写第二份。
 
 ### 1.2 latest-two 与被挤掉的包
 
@@ -75,7 +191,11 @@
 ② BT 分数取决于**匹配到的对手强度**，强池里赢球涨分慢；
 ③ 已知 56575557 的败局对手含 **TOP-10 选手**。
 ⇒ 本仓 `MEMORY.md §2` 的"**BT 高分 ≠ 高胜率**"在此得到最强印证。
-**结论：56575557 是目前本地+线上证据下最强的包，1403.9 是爬升期读数，不是能力读数。**
+**结论：⚠ 已被 09-27 14:3x 的档位实测否证。** 原文"56575557 是目前本地＋线上证据下最强的包，1403.9 是爬升期读数"
+不成立：它那 0.909 里 38 场来自榜分中位 1201 的对手（历史各包的池是 1591–2029），而它对 >1800 档是 2 胜 4 负、
+四场败局对手名次 3–1750（含第 15 局负于当时名 3 的 `Vadim Vasilenko` −22,026）。
+**准确说法是：它的终身胜率高到 0.909 主要因为池子弱，而不是因为它强**；爬升期读数这半句仍然成立。
+详见顶部 09-27 14:3x 增量的横比表。
 
 ### 1.3 最后 4 天真正要算的事（不要用 1872.6 当基准）
 

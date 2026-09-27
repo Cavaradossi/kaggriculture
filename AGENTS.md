@@ -74,7 +74,7 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 - `main.py` is the submission entry point.
 - `src/agent/` retains the legacy policy pipeline; `src/agent/params/` configures that policy. `legacy_main.py` explicitly selects it; default packages contain root `main.py` plus `actions.json` and `LICENSE.txt`.
 - `src/agent/ledger/` is the single source for economic/accounting derivations.
-- `tools/` is offline-only evaluation, replay, packaging, and audit tooling.
+- `tools/` is offline-only evaluation, replay, packaging, and audit tooling. Most scripts are one-off probes for a single research card rather than reusable instruments, and some reusable instruments exist only on unmerged branches. Read `docs/BLUEPRINT.md` §4.1 before writing a new script, and reuse `winrate_gate.seed_cluster_summary`, `winrate_gate.wilson_ci`, and `oss_ladder.cluster_margins` rather than re-implementing a statistic.
 - `tests/t0_*` through `tests/t6_*` are the layered verification suite.
 - `replay/` is gitignored raw data; `replay_catalog/` contains tracked manifests and derived evidence.
 
@@ -91,6 +91,21 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 9. A public candidate screen with no losing observation against every opponent is
    `SATURATED_NO_RESOLUTION`: retain raw summaries for diagnosis, but do not rank
    candidates or emit an acceptance/promotion conclusion from that panel.
+
+## Time-scoped relaxation
+
+When the operator declares a sprint window before the final submission deadline, the reduced rule set
+recorded in `docs/HANDOVER.md` §5.3 (mirrored in the local session memory) is authoritative for which
+process rules bind: the declared kept
+rules still bind exactly as written, and the rules the operator has paused (pre-registration field
+count, experiment-history indexing, document-ownership paperwork, stale-snapshot resampling, capability
+tri-state gating, replay retention tiers, commit-count and naming limits) do not block work during that
+window and must not be re-imposed by a later agent as if they were still in force.
+
+A declared relaxation never reaches this file's "Non-negotiable runtime rules" or the release
+verification in "Verification": a paused rule may skip paperwork, never a gate that has already been
+shown to stop a bad submission. When the window ends, the full default set applies again, and any
+conclusion produced under relaxation states that it was produced under relaxation.
 
 ## Change and experiment discipline
 
