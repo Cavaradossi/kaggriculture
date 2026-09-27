@@ -1,0 +1,32 @@
+{
+ "card_id": "CARD-ONLINE-LOSS-REPLAY-SCALE-20260927",
+ "class": "DIAGNOSTIC",
+ "status": "PREREGISTERED",
+ "submission_capable": false,
+ "distance_to_upload": "findings feed one PRODUCTION_CANDIDATE card shaped as a solid tape baseline plus either a small fast online algorithm at critical moments or values burned into the tape; nothing here is uploadable",
+ "lane": "oss",
+ "branch": "exp/win/online-loss-replay-scale",
+ "registered_at": "2026-09-26T22:43:20+00:00",
+ "object": "what separates the episodes we win on the live field from the episodes we lose, measured over every recorded episode we hold rather than a sample",
+ "why_this_object_and_now": "The operator closed the local ablation route at 2026-09-26T22:32Z after the tomato line failed: a day of causal screens on local pairings without a funded mechanism is a waste, and the next route is the larger-scale online loss-replay analysis. The last coin-ledger card read 169 episodes; this one reads every episode on disk, which is 1,616 of our own games plus 87 third-party games between other teams, about ten times larger and drawn from the pool the official score is actually computed on.",
+ "question": "Within a single recorded episode, compare our farm to the opponent farm on quantities that the recording states exactly rather than infers: cash, held produce at each dusk, live plants by crop, seeds, worker count, structures, unlocked and locked cells, weeds, market orders issued by kind and commodity, and field verbs issued by kind. Then ask which of those differences is largest between our winning episodes and our losing episodes, and how our winners compare with games between two external teams.",
+ "hypothesis": "H1 SEPARABLE_QUANTITY: at least one within-episode difference separates our wins from our losses by more than the spread between episodes, which is the signal a tape baseline plus learned values should encode. H2 NO_SEPARABLE_QUANTITY: no difference separates them at this scale, which would mean the online record carries no reachable signal either and the remaining honest action is the slot choice, reported and closed.",
+ "inputs": "raw recordings under replay/submissions/<submission-id>/episodes/ for our games and under replay/admitted plus replay/reference/top-live for external games, with provenance from replay_catalog. Seat identity comes from info.TeamNames against the operator identity file; self-play episodes are labelled and excluded from win-rate claims.",
+ "method": "Read the recording only. No engine is advanced, so every number in the output is something the recording states: the observation each seat is shown contains its own private shed, seeds, hands, tiles and the market and town view, and each state carries the action that seat issued. Dusk is the last step of each 24-step day, when hands are empty and inventories are on the way to the shed, which is the only moment the daily ledger is unambiguous. Paired comparison inside the same episode is the primary statistic: ours minus theirs on the same board, the same market inventory and the same town sequence, so board luck cannot masquerade as a mechanism.",
+ "gates": [
+  "G0 recording proof before any reading is used: every episode must have 720 steps, both seats DONE, a final reward equal to the final cash it reports, and an identified subject seat. Anything else is counted, named in the output, and excluded from the groups, never silently dropped.",
+  "G1 coverage report: how many episodes, which submissions, how many external games, and the distribution of margins, so the sample is auditable before any contrast is quoted.",
+  "G2 contrast: for each within-episode difference, the mean and standard error across episodes separately for our wins and our losses, plus the external-versus-external games as the leader baseline. A quantity only counts as separating when the win and loss groups differ by more than two standard errors of their own spread.",
+  "G3 a funded handle is not claimed from this card. If a quantity separates, the next card must price the mechanism's ceiling before building, with the standing +2,000 coins per cluster funding line and the two-band design the 47th card and the 63rd card both demanded."
+ ],
+ "metrics": "per-episode within-game differences in final cash, dusk holdings by commodity, live plants by crop, seeds held, worker count, structures, locked cells, weeds, market orders issued by kind and commodity, and field verbs issued by kind; grouped by outcome.",
+ "budget": "reading 1,703 recordings at about half a megabyte each. Single worker first to prove the parser, then two or three workers depending on free memory; nothing here advances the engine, so this is minutes not hours.",
+ "stop_conditions": "If fewer than half the recordings survive G0 the card stops as UNPARSEABLE_SAMPLE and reports why. If no quantity separates wins from losses at G2, the card closes as H2 and says plainly that the online record carries no reachable signal.",
+ "forbidden": "No win-rate claim from self-play episodes. No promotion evidence, no upload, no restore, no change to root main.py. No Bradley-Terry ranking. No treating an open-loop replay contrast as counterfactual value, which AGENTS.md forbids: the separates-the-groups reading is descriptive, and any mechanism it suggests still has to pass a ceiling gate.",
+ "deliverables": [
+  "src/agent/experiments/prereg/online_loss_replay_scale_20260927.json",
+  "src/agent/experiments/results/online_loss_replay_scale_20260927/extract_episode_features.py",
+  "src/agent/experiments/results/online_loss_replay_scale_20260927/episode_features.jsonl",
+  "src/agent/experiments/results/online_loss_replay_scale_20260927/scale_report.json"
+ ]
+}

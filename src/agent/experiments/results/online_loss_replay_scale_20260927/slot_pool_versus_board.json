@@ -1,0 +1,55 @@
+{
+ "card_id": "CARD-ONLINE-LOSS-REPLAY-SCALE-20260927",
+ "kind": "our_public_pool_versus_the_board",
+ "submission": "56575557",
+ "episode_listing_captured_at": "2026-09-26T23:07:08.390021+00:00",
+ "episode_listing_source": "python tools/submission_episode_snapshot.py --submission-id 56575557 --identity D:/project/kaggriculture/replay_catalog/references/operator-identity.json --out .research/slot_56575557.json",
+ "board_capture": {
+  "rows": 100,
+  "leader": "DSM",
+  "leader_score": 3056.5,
+  "captured_at": "2026-09-26T23:28:14+00:00",
+  "source": "python tools/kaggle_cli.py competitions leaderboard kaggriculture -s --csv --page-size 100"
+ },
+ "this_command": "read_our_pool_against_the_board.py --snapshot D:/project/Kaggriculture.online-loss-replay-scale/.research/slot_56575557.json --leaderboard D:/project/Kaggriculture.online-loss-replay-scale/.research/board_top100_20260926T2328Z.csv --identity D:/project/kaggriculture/replay_catalog/references/operator-identity.json --submission 56575557 --out slot_pool_versus_board.json",
+ "our_position_on_the_captured_board": null,
+ "per_band": {
+  "off_the_captured_board": {
+   "games": 60,
+   "wins": 52,
+   "losses": 8,
+   "draws": 0,
+   "win_rate": 0.867,
+   "mean_margin": 16379.7,
+   "worst_margin": -51548.0,
+   "mean_opponent_score": null,
+   "opponent_ranks": []
+  },
+  "rank_1_10": {
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "draws": 0,
+   "win_rate": 0.0,
+   "mean_margin": -22026.0,
+   "worst_margin": -22026.0,
+   "mean_opponent_score": 2967.0,
+   "opponent_ranks": [
+    4
+   ]
+  },
+  "rank_51_100": {
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "draws": 0,
+   "win_rate": 0.0,
+   "mean_margin": -27291.0,
+   "worst_margin": -27291.0,
+   "mean_opponent_score": 2682.1,
+   "opponent_ranks": [
+    68
+   ]
+  }
+ }
+}

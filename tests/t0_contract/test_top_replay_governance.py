@@ -1,9 +1,23 @@
 from tools.sync_top_replays import (
     csv_rows,
+    measured_tree,
     select_episodes,
     select_submission,
     team_matches_filters,
 )
+
+
+def test_the_budget_guard_weighs_the_tree_the_downloads_fill(tmp_path):
+    """A --replay-root in another checkout used to be measured against this checkout's empty replay/.
+
+    The guard then always passed and said nothing about the disk the download was about to fill.
+    """
+    destination = tmp_path / "pool" / "replay" / "reference" / "top-live" / "episodes"
+    destination.mkdir(parents=True)
+    assert measured_tree(str(destination)) == str(destination.parents[2])
+    loose = tmp_path / "loose-episodes"
+    loose.mkdir()
+    assert measured_tree(str(loose)) == str(loose)
 
 
 def test_csv_rows_ignores_cli_pagination_notice():

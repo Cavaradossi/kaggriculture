@@ -195,6 +195,18 @@ def fetch_episodes(submission_ids: list[str], team_id: int) -> dict[str, Any]:
     return result
 
 
+def shown(path: Path) -> str:
+    """A repo-relative path when there is one, otherwise the absolute path.
+
+    `relative_to` raises for any path outside the checkout, and `--out` is routinely pointed at a
+    scratch directory, so reporting had to stop assuming the file landed inside the repository.
+    """
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def recorded_command(argv: list[str]) -> str:
     """The command exactly as it was run, so a citation can be replayed (AGENTS.md rule 1).
 
@@ -202,12 +214,7 @@ def recorded_command(argv: list[str]) -> str:
     `--identity` and `--out`: a reader replaying the citation could not tell which identity file or
     which output the numbers came from.
     """
-    script = Path(argv[0]).resolve()
-    try:
-        shown = script.relative_to(ROOT).as_posix()
-    except ValueError:
-        shown = script.name
-    return " ".join(["python", shown] + argv[1:])
+    return " ".join(["python", shown(Path(argv[0]).resolve())] + argv[1:])
 
 
 def main() -> int:
@@ -239,8 +246,7 @@ def main() -> int:
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(document, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps({"out": str(out.relative_to(ROOT)) if out.is_relative_to(ROOT) else str(out),
-                      "captured_at": captured_at}, indent=2))
+    print(json.dumps({"out": shown(out), "captured_at": captured_at}, indent=2))
     return 0
 
 

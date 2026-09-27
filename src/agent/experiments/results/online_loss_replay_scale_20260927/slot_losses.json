@@ -1,0 +1,838 @@
+{
+ "card_id": "CARD-ONLINE-LOSS-REPLAY-SCALE-20260927",
+ "kind": "slot_loss_roster",
+ "submission": "56575557",
+ "captured_at": "2026-09-26T23:07:08.390021+00:00",
+ "source": "python tools/submission_episode_snapshot.py --submission-id 56575557 --identity D:/project/kaggriculture/replay_catalog/references/operator-identity.json --out .research/slot_56575557.json",
+ "this_command": "check_slot_losses.py --snapshot D:/project/Kaggriculture.online-loss-replay-scale/.research/slot_56575557.json --submission 56575557 --leaderboard D:/project/Kaggriculture.online-loss-replay-scale/replay_catalog/references/top-live-2026-09-26T2311Z.json --out slot_losses.json",
+ "summary": {
+  "public_games": 62,
+  "validation_games": 1,
+  "wins": 52,
+  "draws": 0,
+  "losses": 10,
+  "win_rate": 0.8387096774193549,
+  "mean_margin": 15055.870967741936,
+  "median_margin": 9940.5,
+  "first_half": {
+   "games": 31,
+   "wins": 29,
+   "draws": 0,
+   "losses": 2
+  },
+  "second_half": {
+   "games": 31,
+   "wins": 23,
+   "draws": 0,
+   "losses": 8
+  },
+  "loss_episode_ids": [
+   113780711,
+   113779028,
+   113745036,
+   113708456,
+   113701451,
+   113697891,
+   113687961,
+   113683518,
+   113662199,
+   113645812
+  ]
+ },
+ "rows_without_margin": [
+  {
+   "episode_id": 113644419,
+   "episode_type": "validation"
+  }
+ ],
+ "losses": [
+  {
+   "episode_id": 113645812,
+   "created": "2026-09-26T09:28:55.321000+00:00",
+   "margin": -2363.0,
+   "our_reward": 84814.0,
+   "opponent_reward": 87177.0,
+   "opponent_team": "Rairo Mukamuri",
+   "opponent_team_id": 16666566,
+   "opponent_board_position": null
+  },
+  {
+   "episode_id": 113662199,
+   "created": "2026-09-26T10:24:49.694000+00:00",
+   "margin": -22026.0,
+   "our_reward": 102670.0,
+   "opponent_reward": 124696.0,
+   "opponent_team": "Vadim Vasilenko",
+   "opponent_team_id": 16770421,
+   "opponent_board_position": {
+    "rank": 5,
+    "score": 2966.8,
+    "captured_at": "2026-09-26T23:11:18.343937+00:00"
+   }
+  },
+  {
+   "episode_id": 113683518,
+   "created": "2026-09-26T11:36:52.720000+00:00",
+   "margin": -27291.0,
+   "our_reward": 114284.0,
+   "opponent_reward": 141575.0,
+   "opponent_team": "elmo",
+   "opponent_team_id": 16811307,
+   "opponent_board_position": null
+  },
+  {
+   "episode_id": 113687961,
+   "created": "2026-09-26T11:52:51.850000+00:00",
+   "margin": -51548.0,
+   "our_reward": 77303.0,
+   "opponent_reward": 128851.0,
+   "opponent_team": "我小栗帽要娶藤正进行曲！！！💍",
+   "opponent_team_id": 16861362,
+   "opponent_board_position": null
+  },
+  {
+   "episode_id": 113697891,
+   "created": "2026-09-26T12:24:49.289000+00:00",
+   "margin": -4011.0,
+   "our_reward": 62544.0,
+   "opponent_reward": 66555.0,
+   "opponent_team": "Matvey Skovordin",
+   "opponent_team_id": 16864072,
+   "opponent_board_position": null
+  },
+  {
+   "episode_id": 113701451,
+   "created": "2026-09-26T12:36:46.852000+00:00",
+   "margin": -4104.0,
+   "our_reward": 95585.0,
+   "opponent_reward": 99689.0,
+   "opponent_team": "yangjian zhu",
+   "opponent_team_id": 16942429,
+   "opponent_board_position": null
+  },
+  {
+   "episode_id": 113708456,
+   "created": "2026-09-26T13:00:47.894000+00:00",
+   "margin": -19623.0,
+   "our_reward": 91880.0,
+   "opponent_reward": 111503.0,
+   "opponent_team": "hinemos",
+   "opponent_team_id": 16669490,
+   "opponent_board_position": null
+  },
+  {
+   "episode_id": 113745036,
+   "created": "2026-09-26T15:04:48.913000+00:00",
+   "margin": -16197.0,
+   "our_reward": 96439.0,
+   "opponent_reward": 112636.0,
+   "opponent_team": "MYOUCER",
+   "opponent_team_id": 16680690,
+   "opponent_board_position": null
+  },
+  {
+   "episode_id": 113779028,
+   "created": "2026-09-26T17:00:52.798000+00:00",
+   "margin": -1315.0,
+   "our_reward": 116959.0,
+   "opponent_reward": 118274.0,
+   "opponent_team": "Kamal Kadakara",
+   "opponent_team_id": 16865261,
+   "opponent_board_position": null
+  },
+  {
+   "episode_id": 113780711,
+   "created": "2026-09-26T17:08:49.249000+00:00",
+   "margin": -9373.0,
+   "our_reward": 117042.0,
+   "opponent_reward": 126415.0,
+   "opponent_team": "PeterDreamHan",
+   "opponent_team_id": 16811949,
+   "opponent_board_position": null
+  }
+ ],
+ "per_opponent": [
+  {
+   "opponent_team": "我小栗帽要娶藤正进行曲！！！💍",
+   "opponent_team_id": 16861362,
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "mean_margin": -51548.0,
+   "worst_margin": -51548.0,
+   "best_margin": -51548.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "elmo",
+   "opponent_team_id": 16811307,
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "mean_margin": -27291.0,
+   "worst_margin": -27291.0,
+   "best_margin": -27291.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Vadim Vasilenko",
+   "opponent_team_id": 16770421,
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "mean_margin": -22026.0,
+   "worst_margin": -22026.0,
+   "best_margin": -22026.0,
+   "board_position": {
+    "rank": 5,
+    "score": 2966.8,
+    "captured_at": "2026-09-26T23:11:18.343937+00:00"
+   }
+  },
+  {
+   "opponent_team": "hinemos",
+   "opponent_team_id": 16669490,
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "mean_margin": -19623.0,
+   "worst_margin": -19623.0,
+   "best_margin": -19623.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "MYOUCER",
+   "opponent_team_id": 16680690,
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "mean_margin": -16197.0,
+   "worst_margin": -16197.0,
+   "best_margin": -16197.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "PeterDreamHan",
+   "opponent_team_id": 16811949,
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "mean_margin": -9373.0,
+   "worst_margin": -9373.0,
+   "best_margin": -9373.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Matvey Skovordin",
+   "opponent_team_id": 16864072,
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "mean_margin": -4011.0,
+   "worst_margin": -4011.0,
+   "best_margin": -4011.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Rairo Mukamuri",
+   "opponent_team_id": 16666566,
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "mean_margin": -2363.0,
+   "worst_margin": -2363.0,
+   "best_margin": -2363.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Kamal Kadakara",
+   "opponent_team_id": 16865261,
+   "games": 1,
+   "wins": 0,
+   "losses": 1,
+   "mean_margin": -1315.0,
+   "worst_margin": -1315.0,
+   "best_margin": -1315.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "bobodict",
+   "opponent_team_id": 16861998,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 1028.0,
+   "worst_margin": 1028.0,
+   "best_margin": 1028.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "GzmCR632",
+   "opponent_team_id": 16627194,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 1214.0,
+   "worst_margin": 1214.0,
+   "best_margin": 1214.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "siren2345",
+   "opponent_team_id": 16809721,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 1524.0,
+   "worst_margin": 1524.0,
+   "best_margin": 1524.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Neural Subscribed Operator",
+   "opponent_team_id": 16879360,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 2189.0,
+   "worst_margin": 2189.0,
+   "best_margin": 2189.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "yangjian zhu",
+   "opponent_team_id": 16942429,
+   "games": 2,
+   "wins": 1,
+   "losses": 1,
+   "mean_margin": 2530.5,
+   "worst_margin": -4104.0,
+   "best_margin": 9165.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "c-number",
+   "opponent_team_id": 16639642,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 3037.0,
+   "worst_margin": 3037.0,
+   "best_margin": 3037.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Becegatto",
+   "opponent_team_id": 16799024,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 3632.0,
+   "worst_margin": 3632.0,
+   "best_margin": 3632.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "xiang W",
+   "opponent_team_id": 16791712,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 3718.0,
+   "worst_margin": 3718.0,
+   "best_margin": 3718.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Jackmama-nolfwin",
+   "opponent_team_id": 16863498,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 3794.0,
+   "worst_margin": 3794.0,
+   "best_margin": 3794.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Piyal Chowdhury",
+   "opponent_team_id": 16691270,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 4559.0,
+   "worst_margin": 4559.0,
+   "best_margin": 4559.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "YUXUCH",
+   "opponent_team_id": 16867375,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 5021.0,
+   "worst_margin": 5021.0,
+   "best_margin": 5021.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Charismatic Pizza Party🍕",
+   "opponent_team_id": 16623988,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 6089.0,
+   "worst_margin": 6089.0,
+   "best_margin": 6089.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "kglctf",
+   "opponent_team_id": 16631536,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 6831.0,
+   "worst_margin": 6831.0,
+   "best_margin": 6831.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "t.me/aetheranime",
+   "opponent_team_id": 16684641,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 7165.0,
+   "worst_margin": 7165.0,
+   "best_margin": 7165.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "vecxoz",
+   "opponent_team_id": 16631967,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 8053.0,
+   "worst_margin": 8053.0,
+   "best_margin": 8053.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Shunsuke Hayashi",
+   "opponent_team_id": 16778744,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 8850.0,
+   "worst_margin": 8850.0,
+   "best_margin": 8850.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Dhruv Bansal",
+   "opponent_team_id": 16722849,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 8904.0,
+   "worst_margin": 8904.0,
+   "best_margin": 8904.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Stanislav Tsepa",
+   "opponent_team_id": 16653311,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 9485.0,
+   "worst_margin": 9485.0,
+   "best_margin": 9485.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "rock paper scissors",
+   "opponent_team_id": 16855035,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 9499.0,
+   "worst_margin": 9499.0,
+   "best_margin": 9499.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "yuyutech(Genuine)",
+   "opponent_team_id": 16823782,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 9802.0,
+   "worst_margin": 9802.0,
+   "best_margin": 9802.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "juu meng",
+   "opponent_team_id": 16881267,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 9898.0,
+   "worst_margin": 9898.0,
+   "best_margin": 9898.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Luca Mussino",
+   "opponent_team_id": 16811247,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 9983.0,
+   "worst_margin": 9983.0,
+   "best_margin": 9983.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Shivcharanraju Anga",
+   "opponent_team_id": 16814852,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 10411.0,
+   "worst_margin": 10411.0,
+   "best_margin": 10411.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Vibe Farmer",
+   "opponent_team_id": 16720797,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 10420.0,
+   "worst_margin": 10420.0,
+   "best_margin": 10420.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "lizhengui",
+   "opponent_team_id": 16830984,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 10691.0,
+   "worst_margin": 10691.0,
+   "best_margin": 10691.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "BlueSky_sora",
+   "opponent_team_id": 16858828,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 11018.0,
+   "worst_margin": 11018.0,
+   "best_margin": 11018.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Rafael Molina Castaño",
+   "opponent_team_id": 16718823,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 11364.0,
+   "worst_margin": 11364.0,
+   "best_margin": 11364.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Yihao Wei",
+   "opponent_team_id": 16865917,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 11691.0,
+   "worst_margin": 11691.0,
+   "best_margin": 11691.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Thirst",
+   "opponent_team_id": 16764546,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 12375.0,
+   "worst_margin": 12375.0,
+   "best_margin": 12375.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "skyShenzi5822",
+   "opponent_team_id": 16796600,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 12865.0,
+   "worst_margin": 12865.0,
+   "best_margin": 12865.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "ayman elamin",
+   "opponent_team_id": 16729092,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 14425.0,
+   "worst_margin": 14425.0,
+   "best_margin": 14425.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "AlekseiProvorov",
+   "opponent_team_id": 16794207,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 14637.0,
+   "worst_margin": 14637.0,
+   "best_margin": 14637.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Nguyen Cat Luong",
+   "opponent_team_id": 16923006,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 14792.0,
+   "worst_margin": 14792.0,
+   "best_margin": 14792.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Ryoya Kochiyma",
+   "opponent_team_id": 16743191,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 14956.0,
+   "worst_margin": 14956.0,
+   "best_margin": 14956.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "X1a0Ch3n",
+   "opponent_team_id": 16695229,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 15883.0,
+   "worst_margin": 15883.0,
+   "best_margin": 15883.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "xiy lin",
+   "opponent_team_id": 16660281,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 16969.0,
+   "worst_margin": 16969.0,
+   "best_margin": 16969.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "God111",
+   "opponent_team_id": 16884753,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 18171.0,
+   "worst_margin": 18171.0,
+   "best_margin": 18171.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Bridgeport",
+   "opponent_team_id": 16723132,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 20324.0,
+   "worst_margin": 20324.0,
+   "best_margin": 20324.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "qianyuatkaggle",
+   "opponent_team_id": 16808178,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 23645.0,
+   "worst_margin": 23645.0,
+   "best_margin": 23645.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "YDDDDDD999",
+   "opponent_team_id": 16638823,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 23719.0,
+   "worst_margin": 23719.0,
+   "best_margin": 23719.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Ernnnn4u",
+   "opponent_team_id": 16758634,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 27427.0,
+   "worst_margin": 27427.0,
+   "best_margin": 27427.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "beanbamboozled",
+   "opponent_team_id": 16696608,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 27654.0,
+   "worst_margin": 27654.0,
+   "best_margin": 27654.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "ali dzaki",
+   "opponent_team_id": 16663445,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 28095.0,
+   "worst_margin": 28095.0,
+   "best_margin": 28095.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Jordan Schaeffer",
+   "opponent_team_id": 16662653,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 30682.0,
+   "worst_margin": 30682.0,
+   "best_margin": 30682.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Isaac Diaz Lopez",
+   "opponent_team_id": 16671622,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 34449.0,
+   "worst_margin": 34449.0,
+   "best_margin": 34449.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "MECHINE",
+   "opponent_team_id": 16795391,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 35355.0,
+   "worst_margin": 35355.0,
+   "best_margin": 35355.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Economist",
+   "opponent_team_id": 16734435,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 39035.0,
+   "worst_margin": 39035.0,
+   "best_margin": 39035.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Yuchuan Ding",
+   "opponent_team_id": 16794630,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 45562.0,
+   "worst_margin": 45562.0,
+   "best_margin": 45562.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Cường Dược Sĩ",
+   "opponent_team_id": 16858196,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 49287.0,
+   "worst_margin": 49287.0,
+   "best_margin": 49287.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "dupakdungking",
+   "opponent_team_id": 16672241,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 57086.0,
+   "worst_margin": 57086.0,
+   "best_margin": 57086.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Jianyu Lin",
+   "opponent_team_id": 16747683,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 150725.0,
+   "worst_margin": 150725.0,
+   "best_margin": 150725.0,
+   "board_position": null
+  },
+  {
+   "opponent_team": "Richard",
+   "opponent_team_id": 16844770,
+   "games": 1,
+   "wins": 1,
+   "losses": 0,
+   "mean_margin": 164162.0,
+   "worst_margin": 164162.0,
+   "best_margin": 164162.0,
+   "board_position": null
+  }
+ ],
+ "against_the_current_top_twelve": {
+  "teams_we_met": 1,
+  "games": 1,
+  "wins": 0,
+  "losses": 1,
+  "leaderboard_capture": "2026-09-26T23:11:18.343937+00:00"
+ }
+}
