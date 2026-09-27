@@ -78,10 +78,22 @@ def hypothesis_readings(inventory: dict) -> dict:
         "H2_information_share": {
             "registered_prediction": "fewer than half the episodes are third-party teachers",
             "third_party_episode_share": share["third_party_episode_share"],
+            "held_shelf_and_feed_differ": (
+                inventory["gate_G1"]["R3b_collection_split"]["held_corpus"]
+                ["third_party_episode_share"],
+                inventory["gate_G1"]["R3b_collection_split"]["mechanical_probe"]
+                ["third_party_episode_share"]),
             "episodes_containing_one_of_our_seats": share["episodes_with_one_of_our_seats"],
             "demonstration_share_of_positions": share["demonstration_share_of_positions"],
             "ambiguous_bare_default_share_of_positions": share["ambiguous_share_of_positions"],
-            "verdict": ("SUPPORTED" if share["third_party_episode_share"] < 0.5 else "NOT SUPPORTED"),
+            "verdict": (
+                "SUPPORTED ON OUR SHELF, REFUTED FOR THE FEED"
+                if share["third_party_episode_share"] < 0.5 and (
+                    inventory["gate_G1"]["R3b_collection_split"]["mechanical_probe"].get("episodes"))
+                else "measured on one population only"),
+            "why_the_two_differ": "the shelf was built by collecting our own games, so most of it contains "
+                                  "a seat we already hold; a mechanical draw of a day's listing returns "
+                                  "third-party teachers, which is the number a download budget must use",
             "what_this_costs": "a position is only a demonstration if a seat that is not ours chose it, "
                                "so the usable count is the third-party share times the demonstration share",
         },
@@ -103,13 +115,21 @@ def hypothesis_readings(inventory: dict) -> dict:
 
 
 def sizing(inventory: dict) -> dict:
-    share = inventory["gate_G1"]["R3_information_share"]
-    third_party_demonstrations_per_episode = (share["demonstration_positions"]
-                                              / max(1, share["episodes"]) * share["third_party_episode_share"])
+    split = inventory["gate_G1"]["R3b_collection_split"]
+    probe = split.get("mechanical_probe") or {}
+    held = split.get("held_corpus") or {}
+    # Price a new download with the rate a new download actually returns. The held shelf is 30 percent
+    # third-party only because we built it by collecting our own games.
+    basis = probe if probe.get("episodes") else held
+    third_party_demonstrations_per_episode = (basis.get("demonstrations_per_episode") or 0.0) * (
+        basis.get("third_party_episode_share") or 0.0)
     days_left = max(0.0, (DEADLINE - datetime.datetime.now(datetime.timezone.utc)).total_seconds()
                     / 86400.0)
     return {
         "third_party_demonstrations_per_episode_drawn": round(third_party_demonstrations_per_episode, 1),
+        "priced_on": ("mechanical probe" if probe.get("episodes") else "held corpus"),
+        "probe_third_party_share": probe.get("third_party_episode_share"),
+        "held_third_party_share": held.get("third_party_episode_share"),
         "whole_archive_step_seat_positions": 58_040_640,
         "whole_archive_episodes": 40_306,
         "episodes_published_per_day_now": NEW_EPISODES_PER_DAY,

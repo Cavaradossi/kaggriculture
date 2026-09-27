@@ -1,152 +1,152 @@
 {
-  "schema_version": 1,
-  "kind": "preregistration",
-  "card_id": "CARD-EPISODE-CORPUS-TIERING-20260927",
-  "topic": "episode-corpus-tiering",
-  "classification_version": 1,
-  "registered_at": "2026-09-27T05:46:00+00:00",
-  "lane": "learning",
-  "branch": "exp/win/episode-corpus-tiering",
-  "results_dir": "src/agent/experiments/results/episode_corpus_tiering_20260927",
-  "class": "FOUNDATION",
-  "submission_capable": false,
-  "distance_to_upload": "Three cards. This card only sizes and orders a training corpus; it trains nothing, packages nothing and authorises no upload. A later card must fit a learner on the corpus this one selects, and a third must clear the paired engine gate.",
-
-  "revision_at_registration": "A first draft of this file estimated the local corpus at about 150 episodes and registered a 4.7 GB download of five sampled days. Both were wrong and nothing was run against them: the local corpus is 2,420 distinct episode ids, so the calendar probe needs 24 episodes rather than 150 and the cap drops to 1.5 GB. The draft is replaced here before any measurement, and that replacement is recorded rather than quietly overwritten.",
-
-  "revision_A1_before_any_readout": {
-    "registered_at": "2026-09-27T05:56:00+00:00",
-    "what_changed": "A staff post read after this file was written but before any tier number was produced redefines what the official index columns mean. The per-day dataset is built by ordering that day's episodes by the average rating of the two agents playing and then taking up to 20 GiB of replays. So the score columns are agent ratings, not episode cash, and episode count per day tracks replay weight rather than how many strong games a day had.",
-    "what_that_does_to_the_question_as_first_posed": "The calendar premise loses its main apparent support before being tested: the archive is already ordered by rating and truncated by bytes, so every published episode sits above that day's rating cut, and the falling daily episode count is an artefact of replays getting bigger. Date is therefore not a free quality axis, and a rising median in the index is a rising field rating, not a richer season.",
-    "what_survives_unchanged": "Every gate, every threshold, the download cap, the call cap and the stop conditions. What is added is one more ladder to read, and the requirement that the two ladders be reported apart rather than pooled.",
-    "source": "https://www.kaggle.com/competitions/kaggriculture/discussion/731215 (Bovard Doerschuk-Tiberi, Kaggle staff, posted 2 months ago), read 2026-09-27T05:54Z; the byte-cap consequence is stated independently in that thread by Georgy Mamarin, rank 339, posted 15 days ago, who measures 22.0 MiB per replay on Jul 31 against 31.1 MiB on Sep 11 and 928 episodes against 657."
+ "schema_version": 1,
+ "kind": "preregistration",
+ "card_id": "CARD-EPISODE-CORPUS-TIERING-20260927",
+ "topic": "episode-corpus-tiering",
+ "classification_version": 1,
+ "registered_at": "2026-09-27T05:46:00+00:00",
+ "lane": "learning",
+ "branch": "exp/win/episode-corpus-tiering",
+ "results_dir": "src/agent/experiments/results/episode_corpus_tiering_20260927",
+ "class": "FOUNDATION",
+ "submission_capable": false,
+ "distance_to_upload": "Three cards. This card only sizes and orders a training corpus; it trains nothing, packages nothing and authorises no upload. A later card must fit a learner on the corpus this one selects, and a third must clear the paired engine gate.",
+ "revision_at_registration": "A first draft of this file estimated the local corpus at about 150 episodes and registered a 4.7 GB download of five sampled days. Both were wrong and nothing was run against them: the local corpus is 2,420 distinct episode ids, so the calendar probe needs 24 episodes rather than 150 and the cap drops to 1.5 GB. The draft is replaced here before any measurement, and that replacement is recorded rather than quietly overwritten.",
+ "revision_A1_before_any_readout": {
+  "registered_at": "2026-09-27T05:56:00+00:00",
+  "what_changed": "A staff post read after this file was written but before any tier number was produced redefines what the official index columns mean. The per-day dataset is built by ordering that day's episodes by the average rating of the two agents playing and then taking up to 20 GiB of replays. So the score columns are agent ratings, not episode cash, and episode count per day tracks replay weight rather than how many strong games a day had.",
+  "what_that_does_to_the_question_as_first_posed": "The calendar premise loses its main apparent support before being tested: the archive is already ordered by rating and truncated by bytes, so every published episode sits above that day's rating cut, and the falling daily episode count is an artefact of replays getting bigger. Date is therefore not a free quality axis, and a rising median in the index is a rising field rating, not a richer season.",
+  "what_survives_unchanged": "Every gate, every threshold, the download cap, the call cap and the stop conditions. What is added is one more ladder to read, and the requirement that the two ladders be reported apart rather than pooled.",
+  "source": "https://www.kaggle.com/competitions/kaggriculture/discussion/731215 (Bovard Doerschuk-Tiberi, Kaggle staff, posted 2 months ago), read 2026-09-27T05:54Z; the byte-cap consequence is stated independently in that thread by Georgy Mamarin, rank 339, posted 15 days ago, who measures 22.0 MiB per replay on Jul 31 against 31.1 MiB on Sep 11 and 928 episodes against 657."
+ },
+ "method_family": [
+  "SUPERVISED_ML"
+ ],
+ "decision_scope": "FULL_POLICY",
+ "deployment_form": "HYBRID_FALLBACK",
+ "base_policy": "No policy is changed by this card. The field records what the corpus is being built for: a learned layer over the shipped fixed-tape chassis, whose fallback remains the shipped tape.",
+ "unique_change": "tools/episode_corpus_tiering.py, an offline inventory that adds the one axis no tracked artifact in this repository has - the calendar date of an episode - and joins it to the seat, score and team data replay_catalog already carries. No online code, no parameter file, no tape byte is touched.",
+ "fallback": "Not applicable offline. If the tool cannot read an episode it records the episode with a reason instead of dropping it, so the denominator of every fraction in this card is auditable.",
+ "method_specification": {
+  "label_source": "The acting seat's own action in a recorded public episode, paired with the observation the engine handed that seat on the previous step, which is the pairing tools/prior_extract_actions.py already proves against the pinned interpreter.",
+  "feature_boundary": "Only what the recorded step's observation carries for the acting seat. The opponent's fields are recorded for diagnosis and excluded from any tier statistic that will authorise a learner.",
+  "target_or_loss": "Not trained here. This card fixes the corpus and its tier variable; the loss belongs to the next card.",
+  "data_split": "Split by calendar day of the episode, never by episode, so two episodes from one afternoon cannot sit on both sides. Holdout days belong to the next card and this one may not consume them.",
+  "calibration": "None. This card produces counts, not probabilities.",
+  "ood_protocol": "A tier rule fitted on the dated sample is scored on the remaining days of the index ladder; a rule that does not rank those days the same way is reported as day-specific rather than as a quality scale.",
+  "deployment_consumer": "A future behaviour-cloning or reward-shaping card. This card ships nothing runnable."
+ },
+ "question": "How large is the public episode corpus measured in decision positions a learner could actually consume, which of the available tier variables measures decision quality rather than the inflation of the score scale, and is the binding constraint on the learning lane the size of the corpus or the information in it?",
+ "why_this_is_the_next_question": "The operator directed that the replay data be classified on the theory that later episodes are stronger, that the corpus may need to grow toward the 300,000 episodes reportedly used by others, and that a training design must exploit rather than fight the sparse terminal reward. Each of those needs a measured inventory before it can be priced.",
+ "inputs_seen_before_registration": {
+  "note": "These were read before this file existed, so no gate may rest on them. They are recorded so later reads can be compared.",
+  "captured_at": "2026-09-27T04:55:00+00:00",
+  "source": "python tools/kaggle_cli.py datasets files kaggle/kaggriculture-episodes-index, then datasets download of manifest.csv",
+  "whole_feed_to_date": "59 days from 2026-07-30 to 2026-09-26, 40,306 episodes, 1,258 GB, 31.2 MB per episode, so 58.0 million step-seat positions exist in total. 300,000 episodes is 7.4 times the entire public feed and cannot be an official-episode count.",
+  "per_day_top_average_score": "1,152 on 2026-07-30, maximum 3,240 on 2026-09-20, 3,083 on 2026-09-26. The top of the field has been flat since early August while the day's median rose 670 to 2,967, a factor of 4.4.",
+  "episodes_per_day": "864 on 2026-07-30 falling to 596 on 2026-09-26, so the feed shrinks while the deadline is fixed.",
+  "per_episode_metadata": "A daily dataset's file listing carries name, size and creationDate per episode, so the calendar axis costs listing pages and no downloads. The two team names are only inside each 31 MB episode file.",
+  "local_corpus_measured_at_registration": "replay/ holds 2,420 distinct episode ids, 1,748 of them still on disk across 6.76 GB of plain json and 1.13 GB of gzipped payloads, the rest known only from replay_catalog manifests. The on-disk ids run 104.0 million to 113.9 million, which is the last five weeks only, so the calendar premise cannot be tested from local files alone. Episode counts by id band: 104M-106M 35, 106M-108M 665, 108M-110M 1,015, 110M-112M 430, 112M-114M 274.",
+  "prior_measured_corpus": "The last card to count consumable rows, CARD-PRIOR-COMPILED-POLICY-20260919, extracted 637,965 worker-turn rows from 90 admitted episodes and its learner reached 33.85 percent on holdout against a 30.13 percent coarse baseline. docs/history/learning.md records the conclusion that the gap is missing information, not missing samples. That number is the incumbent this card must beat on the size axis, and it is the claim the size axis will be read against."
+ },
+ "hypotheses": [
+  {
+   "id": "H1_calendar_ladder",
+   "claim": "A later episode is a better teacher.",
+   "predicted_if_true": "Winner's achieved final money rises with the episode's date, and so does the within-episode winner-minus-loser margin.",
+   "competing_effect_registered_in_advance": "Two effects push the same way as H1 and must not be read as decision quality. First, the daily set is selected by rating and cut at 20 GiB, so a later day contributes fewer and heavier episodes rather than better ones. Second, in-episode cash is a co-moving quantity across the season archive: the index's rating column rose about four-fold between July and September, and whether the cash inside the replays moved with it is a measurement this card has to make rather than assume. The card therefore reports a rating ladder from the index and a cash ladder from the episodes separately, and says which of them moves."
   },
-
-  "method_family": ["SUPERVISED_ML"],
-  "decision_scope": "FULL_POLICY",
-  "deployment_form": "HYBRID_FALLBACK",
-  "base_policy": "No policy is changed by this card. The field records what the corpus is being built for: a learned layer over the shipped fixed-tape chassis, whose fallback remains the shipped tape.",
-  "unique_change": "tools/episode_corpus_tiering.py, an offline inventory that adds the one axis no tracked artifact in this repository has - the calendar date of an episode - and joins it to the seat, score and team data replay_catalog already carries. No online code, no parameter file, no tape byte is touched.",
-  "fallback": "Not applicable offline. If the tool cannot read an episode it records the episode with a reason instead of dropping it, so the denominator of every fraction in this card is auditable.",
-  "method_specification": {
-    "label_source": "The acting seat's own action in a recorded public episode, paired with the observation the engine handed that seat on the previous step, which is the pairing tools/prior_extract_actions.py already proves against the pinned interpreter.",
-    "feature_boundary": "Only what the recorded step's observation carries for the acting seat. The opponent's fields are recorded for diagnosis and excluded from any tier statistic that will authorise a learner.",
-    "target_or_loss": "Not trained here. This card fixes the corpus and its tier variable; the loss belongs to the next card.",
-    "data_split": "Split by calendar day of the episode, never by episode, so two episodes from one afternoon cannot sit on both sides. Holdout days belong to the next card and this one may not consume them.",
-    "calibration": "None. This card produces counts, not probabilities.",
-    "ood_protocol": "A tier rule fitted on the dated sample is scored on the remaining days of the index ladder; a rule that does not rank those days the same way is reported as day-specific rather than as a quality scale.",
-    "deployment_consumer": "A future behaviour-cloning or reward-shaping card. This card ships nothing runnable."
+  {
+   "id": "H2_information_share",
+   "claim": "Most of the bytes we hold carry no new information, because a seat that is our own submission replays a tape we already have.",
+   "predicted_if_true": "The share of episodes where neither seat is one of our own teams is below one half, and the share of positions usable as demonstrations is well below the share of positions present, because a seat that returned nothing is not a demonstration."
   },
-
-  "question": "How large is the public episode corpus measured in decision positions a learner could actually consume, which of the available tier variables measures decision quality rather than the inflation of the score scale, and is the binding constraint on the learning lane the size of the corpus or the information in it?",
-
-  "why_this_is_the_next_question": "The operator directed that the replay data be classified on the theory that later episodes are stronger, that the corpus may need to grow toward the 300,000 episodes reportedly used by others, and that a training design must exploit rather than fight the sparse terminal reward. Each of those needs a measured inventory before it can be priced.",
-
-  "inputs_seen_before_registration": {
-    "note": "These were read before this file existed, so no gate may rest on them. They are recorded so later reads can be compared.",
-    "captured_at": "2026-09-27T04:55:00+00:00",
-    "source": "python tools/kaggle_cli.py datasets files kaggle/kaggriculture-episodes-index, then datasets download of manifest.csv",
-    "whole_feed_to_date": "59 days from 2026-07-30 to 2026-09-26, 40,306 episodes, 1,258 GB, 31.2 MB per episode, so 58.0 million step-seat positions exist in total. 300,000 episodes is 7.4 times the entire public feed and cannot be an official-episode count.",
-    "per_day_top_average_score": "1,152 on 2026-07-30, maximum 3,240 on 2026-09-20, 3,083 on 2026-09-26. The top of the field has been flat since early August while the day's median rose 670 to 2,967, a factor of 4.4.",
-    "episodes_per_day": "864 on 2026-07-30 falling to 596 on 2026-09-26, so the feed shrinks while the deadline is fixed.",
-    "per_episode_metadata": "A daily dataset's file listing carries name, size and creationDate per episode, so the calendar axis costs listing pages and no downloads. The two team names are only inside each 31 MB episode file.",
-    "local_corpus_measured_at_registration": "replay/ holds 2,420 distinct episode ids, 1,748 of them still on disk across 6.76 GB of plain json and 1.13 GB of gzipped payloads, the rest known only from replay_catalog manifests. The on-disk ids run 104.0 million to 113.9 million, which is the last five weeks only, so the calendar premise cannot be tested from local files alone. Episode counts by id band: 104M-106M 35, 106M-108M 665, 108M-110M 1,015, 110M-112M 430, 112M-114M 274.",
-    "prior_measured_corpus": "The last card to count consumable rows, CARD-PRIOR-COMPILED-POLICY-20260919, extracted 637,965 worker-turn rows from 90 admitted episodes and its learner reached 33.85 percent on holdout against a 30.13 percent coarse baseline. docs/history/learning.md records the conclusion that the gap is missing information, not missing samples. That number is the incumbent this card must beat on the size axis, and it is the claim the size axis will be read against."
+  {
+   "id": "H3_sparse_reward_profile",
+   "claim": "The terminal reward is settled long before the season ends, so the learning signal a day-scale label can carry is where the sparse reward actually lives.",
+   "predicted_if_true": "The rank correlation between a seat's cash at day k and its final cash is already high by day 10, and the mean absolute coin movement after day 20 is small against the spread of final cash across the sample."
+  }
+ ],
+ "stage0_design": {
+  "dating": "One listing page per index day gives that day's lowest episode id; 59 days therefore give the id-to-calendar boundaries. Ids are checked for monotonicity across days before any episode is dated, and a local episode is then assigned to the unique day whose bracket contains it. Where a day bracket is not resolved, the episode is reported as undated rather than guessed.",
+  "exact_crawl": "Two days, one early and one late, are crawled to their last page and used to check that the single-page brackets are consistent with the full membership.",
+  "calendar_probe_downloads": "24 episodes from 2026-08-05 and 24 from 2026-09-05, taken mechanically as the first names of those days' listings in ascending id order, about 1.5 GB. Contents are not consulted when picking, because a tier rule chosen on the data it grades is not a rule.",
+  "local_episodes_scanned": "every episode payload still on disk under the main checkout's replay directory, plus the 2,151 ids recorded in replay_catalog/submissions manifests",
+  "leaderboard_snapshots_used": "Only dated files already committed under replay_catalog/references that carry captured_at, source and kind. August has no such snapshot, so board rank is joined where it exists and reported as missing where it does not; the primary tier variable stays inside the episode."
+ },
+ "gates": [
+  {
+   "id": "G0_instrument",
+   "must_pass_before": "any tier number is reported",
+   "checks": [
+    "G0.1 replay exactness: for every episode read, the recorded rewards must equal the engine's own final-step cash for both seats and the step count must equal the file's own configured episodeSteps. A mismatch names the episode and fails the gate.",
+    "G0.2 position accounting: every step of both seats is classified as a returned action, an empty default, an error or timeout status, or a seat that had already finished. The classes must add up to the positions in the file, and usable demonstrations are reported against that total and never against a smaller denominator.",
+    "G0.3 calendar join: the crawled day brackets must be strictly increasing in episode id, the two fully crawled days must contain exactly the ids their bracket predicts, and every dated episode must fall in one bracket only. A dropped page token fails the gate rather than shrinking the sample silently.",
+    "G0.4 digest cross-check: the sha256 the tool computes for an episode payload must equal the sha256 already recorded in replay_catalog for the same episode id, on every episode both sources name."
+   ]
   },
-
-  "hypotheses": [
-    {
-      "id": "H1_calendar_ladder",
-      "claim": "A later episode is a better teacher.",
-      "predicted_if_true": "Winner's achieved final money rises with the episode's date, and so does the within-episode winner-minus-loser margin.",
-      "competing_effect_registered_in_advance": "Two effects push the same way as H1 and must not be read as decision quality. First, the daily set is selected by rating and cut at 20 GiB, so a later day contributes fewer and heavier episodes rather than better ones. Second, in-episode cash is a co-moving quantity across the season archive: the index's rating column rose about four-fold between July and September, and whether the cash inside the replays moved with it is a measurement this card has to make rather than assume. The card therefore reports a rating ladder from the index and a cash ladder from the episodes separately, and says which of them moves."
-    },
-    {
-      "id": "H2_information_share",
-      "claim": "Most of the bytes we hold carry no new information, because a seat that is our own submission replays a tape we already have.",
-      "predicted_if_true": "The share of episodes where neither seat is one of our own teams is below one half, and the share of positions usable as demonstrations is well below the share of positions present, because a seat that returned nothing is not a demonstration."
-    },
-    {
-      "id": "H3_sparse_reward_profile",
-      "claim": "The terminal reward is settled long before the season ends, so the learning signal a day-scale label can carry is where the sparse reward actually lives.",
-      "predicted_if_true": "The rank correlation between a seat's cash at day k and its final cash is already high by day 10, and the mean absolute coin movement after day 20 is small against the spread of final cash across the sample."
-    }
-  ],
-
-  "stage0_design": {
-    "dating": "One listing page per index day gives that day's lowest episode id; 59 days therefore give the id-to-calendar boundaries. Ids are checked for monotonicity across days before any episode is dated, and a local episode is then assigned to the unique day whose bracket contains it. Where a day bracket is not resolved, the episode is reported as undated rather than guessed.",
-    "exact_crawl": "Two days, one early and one late, are crawled to their last page and used to check that the single-page brackets are consistent with the full membership.",
-    "calendar_probe_downloads": "24 episodes from 2026-08-05 and 24 from 2026-09-05, taken mechanically as the first names of those days' listings in ascending id order, about 1.5 GB. Contents are not consulted when picking, because a tier rule chosen on the data it grades is not a rule.",
-    "local_episodes_scanned": "every episode payload still on disk under the main checkout's replay directory, plus the 2,151 ids recorded in replay_catalog/submissions manifests",
-    "leaderboard_snapshots_used": "Only dated files already committed under replay_catalog/references that carry captured_at, source and kind. August has no such snapshot, so board rank is joined where it exists and reported as missing where it does not; the primary tier variable stays inside the episode."
+  {
+   "id": "G1_tiering",
+   "readings": [
+    "R0 two ladders on the calendar axis, reported apart and never pooled: the day-level average rating the official index publishes, and the day-level in-episode cash this card measures from the replays. If the rating ladder rises while the cash ladder does not, the calendar premise is a property of the rating scale and the tier variable must be built inside the episode.",
+    "R1 three tier variables on the same episodes: raw achieved final money, the within-episode winner-minus-loser margin, and money standing relative to the same calendar day's sample. Report the rank agreement between them. This is the answer to which axis measures quality: if raw money and relative standing disagree, the calendar premise is a scale artefact and any selection rule must use the relative variable.",
+    "R2 the date ladder of H1 on each of the three variables with its standard error over the crawled days and the two probe days, so a flat top is stated as a measurement and not as an opinion.",
+    "R3 the information share of H2: per episode whether either seat is one of our own teams and whether each seat's team can be named at all, plus usable demonstration positions per gigabyte.",
+    "R4 the sparse-reward profile of H3: for days 5, 10, 15, 20 and 25, the rank correlation of that day's cash with final cash and the mean absolute cash movement still to come after that day.",
+    "R5 the price list: gigabytes, listing pages and wall-clock time to reach one, five and twenty million usable positions under the measured yield of R3, and the ceiling the shrinking feed leaves before 2026-09-30T23:59Z."
+   ],
+   "pass_rule": "G1 is answered rather than passed, with one measurable floor: at least two thirds of scanned episodes must have both seats named by the engine's own info block. Below that the tier variable cannot be a teacher-quality ranking and the card reports the corpus as unorderable instead of recommending it."
   },
-
-  "gates": [
-    {
-      "id": "G0_instrument",
-      "must_pass_before": "any tier number is reported",
-      "checks": [
-        "G0.1 replay exactness: for every episode read, the recorded rewards must equal the engine's own final-step cash for both seats and the step count must equal the file's own configured episodeSteps. A mismatch names the episode and fails the gate.",
-        "G0.2 position accounting: every step of both seats is classified as a returned action, an empty default, an error or timeout status, or a seat that had already finished. The classes must add up to the positions in the file, and usable demonstrations are reported against that total and never against a smaller denominator.",
-        "G0.3 calendar join: the crawled day brackets must be strictly increasing in episode id, the two fully crawled days must contain exactly the ids their bracket predicts, and every dated episode must fall in one bracket only. A dropped page token fails the gate rather than shrinking the sample silently.",
-        "G0.4 digest cross-check: the sha256 the tool computes for an episode payload must equal the sha256 already recorded in replay_catalog for the same episode id, on every episode both sources name."
-      ]
-    },
-    {
-      "id": "G1_tiering",
-      "readings": [
-        "R0 two ladders on the calendar axis, reported apart and never pooled: the day-level average rating the official index publishes, and the day-level in-episode cash this card measures from the replays. If the rating ladder rises while the cash ladder does not, the calendar premise is a property of the rating scale and the tier variable must be built inside the episode.",
-        "R1 three tier variables on the same episodes: raw achieved final money, the within-episode winner-minus-loser margin, and money standing relative to the same calendar day's sample. Report the rank agreement between them. This is the answer to which axis measures quality: if raw money and relative standing disagree, the calendar premise is a scale artefact and any selection rule must use the relative variable.",
-        "R2 the date ladder of H1 on each of the three variables with its standard error over the crawled days and the two probe days, so a flat top is stated as a measurement and not as an opinion.",
-        "R3 the information share of H2: per episode whether either seat is one of our own teams and whether each seat's team can be named at all, plus usable demonstration positions per gigabyte.",
-        "R4 the sparse-reward profile of H3: for days 5, 10, 15, 20 and 25, the rank correlation of that day's cash with final cash and the mean absolute cash movement still to come after that day.",
-        "R5 the price list: gigabytes, listing pages and wall-clock time to reach one, five and twenty million usable positions under the measured yield of R3, and the ceiling the shrinking feed leaves before 2026-09-30T23:59Z."
-      ],
-      "pass_rule": "G1 is answered rather than passed, with one measurable floor: at least two thirds of scanned episodes must have both seats named by the engine's own info block. Below that the tier variable cannot be a teacher-quality ranking and the card reports the corpus as unorderable instead of recommending it."
-    },
-    {
-      "id": "G2_decision",
-      "output": "A selection rule written as a sort key over fields this tool records, the budget table from R5, and an explicit statement of whether the binding constraint is corpus size or corpus information, with the number that decides it. This card may not recommend a training run; that needs its own registered card and budget."
-    }
-  ],
-
-  "metrics": [
-    "usable_positions_per_gigabyte",
-    "spearman_between_raw_money_and_date_relative_standing",
-    "spearman_between_margin_and_date",
-    "third_party_episode_share",
-    "named_seat_share",
-    "terminal_cash_rank_correlation_at_day_k",
-    "mean_absolute_cash_movement_after_day_k"
-  ],
-
-  "compute_budget": {
-    "downloads": "1.5 GB registered cap, hard stop at 2 GB. Disk free must be at least 60 GB when the stage starts; the tool refuses below that. Current free is 82 GB.",
-    "api_calls": "Cap 220 read-only calls, all through tools/kaggle_cli.py so the proxy workaround stays in the one audited place. 59 for the day brackets, about 60 for the two exact days, about 100 for the probe-day pages needed to name 48 files.",
-    "cpu": "The scan pass reads a 31 MB payload at a time; at most four concurrent processes, and it is time-boxed with a checkpoint so a restart continues the same files rather than re-reading them.",
-    "engine_games": "Zero. This card opens no simulator and no engine season."
-  },
-
-  "stop_conditions": [
-    "The Kaggle API rate-limits twice in a row: stop, report what was crawled, do not retry in a loop.",
-    "An episode fails G0.1 or G0.4: stop the tier readings and name the episodes and the discrepancy, because an unexplained exactness failure invalidates every fraction built on that file.",
-    "The scan pass exceeds 40 minutes of wall clock: stop at the checkpoint and report the covered subset with its coverage fraction.",
-    "Download would exceed 2 GB: stop at the cap and report the partial sample as partial."
-  ],
-
-  "deliverables": [
-    "tools/episode_corpus_tiering.py",
-    "src/agent/experiments/results/episode_corpus_tiering_20260927/inventory.json",
-    "src/agent/experiments/results/episode_corpus_tiering_20260927/decision.json",
-    "a dated card entry in docs/RESEARCH.md section 4 and, if the tier conclusion is durable, one paragraph in docs/MODELING.md"
-  ],
-
-  "not_claimed": [
-    "Public leaderboard score is a dynamic observation, not a strength ranking, and the opponent pool turns over within weeks; nothing here ranks two teams.",
-    "A tier rule built from recorded episodes measures which episodes look strong, not which action was better at a given step. Counterfactual value needs the paired engine gate, which this card does not run.",
-    "A handful of crawled days cannot establish a trend; date readings carry their standard error precisely so a flat line is not over-read in either direction.",
-    "This card does not open or close the learning lane. It prices it."
-  ],
-
-  "status": "REGISTERED_AND_RUNNING"
+  {
+   "id": "G2_decision",
+   "output": "A selection rule written as a sort key over fields this tool records, the budget table from R5, and an explicit statement of whether the binding constraint is corpus size or corpus information, with the number that decides it. This card may not recommend a training run; that needs its own registered card and budget."
+  }
+ ],
+ "metrics": [
+  "usable_positions_per_gigabyte",
+  "spearman_between_raw_money_and_date_relative_standing",
+  "spearman_between_margin_and_date",
+  "third_party_episode_share",
+  "named_seat_share",
+  "terminal_cash_rank_correlation_at_day_k",
+  "mean_absolute_cash_movement_after_day_k"
+ ],
+ "compute_budget": {
+  "downloads": "1.5 GB registered cap, hard stop at 2 GB. Disk free must be at least 60 GB when the stage starts; the tool refuses below that. Current free is 82 GB.",
+  "api_calls": "Cap 220 read-only calls, all through tools/kaggle_cli.py so the proxy workaround stays in the one audited place. 59 for the day brackets, about 60 for the two exact days, about 100 for the probe-day pages needed to name 48 files.",
+  "cpu": "The scan pass reads a 31 MB payload at a time; at most four concurrent processes, and it is time-boxed with a checkpoint so a restart continues the same files rather than re-reading them.",
+  "engine_games": "Zero. This card opens no simulator and no engine season."
+ },
+ "stop_conditions": [
+  "The Kaggle API rate-limits twice in a row: stop, report what was crawled, do not retry in a loop.",
+  "An episode fails G0.1 or G0.4: stop the tier readings and name the episodes and the discrepancy, because an unexplained exactness failure invalidates every fraction built on that file.",
+  "The scan pass exceeds 40 minutes of wall clock: stop at the checkpoint and report the covered subset with its coverage fraction.",
+  "Download would exceed 2 GB: stop at the cap and report the partial sample as partial."
+ ],
+ "deliverables": [
+  "tools/episode_corpus_tiering.py",
+  "src/agent/experiments/results/episode_corpus_tiering_20260927/inventory.json",
+  "src/agent/experiments/results/episode_corpus_tiering_20260927/decision.json",
+  "a dated card entry in docs/RESEARCH.md section 4 and, if the tier conclusion is durable, one paragraph in docs/MODELING.md"
+ ],
+ "not_claimed": [
+  "Public leaderboard score is a dynamic observation, not a strength ranking, and the opponent pool turns over within weeks; nothing here ranks two teams.",
+  "A tier rule built from recorded episodes measures which episodes look strong, not which action was better at a given step. Counterfactual value needs the paired engine gate, which this card does not run.",
+  "A handful of crawled days cannot establish a trend; date readings carry their standard error precisely so a flat line is not over-read in either direction.",
+  "This card does not open or close the learning lane. It prices it."
+ ],
+ "status": "DECIDED_CORPUS_SIZE_IS_BOUNDED_AND_INFORMATION_IS_THE_CONSTRAINT",
+ "decided_at": "2026-09-27T07:25:00+00:00",
+ "revision_A2_before_the_probe_finished": {
+  "registered_at": "2026-09-27T07:16:00+00:00",
+  "what_changed": "the registered probe was 24 episodes from 2026-08-05 and 24 from 2026-09-05. The early day completed at 24 and the late day reached 11 before the download was stopped by decision, because the held corpus already carries 46 episodes on 2026-09-05 once those 11 joined it, and the throughput had fallen to about one file every four minutes.",
+  "what_did_not_change": "no gate, threshold, sample-pick rule or budget cap. 1.04 GB of the registered 1.5 GB was spent. The partial sample is labelled partial in probe.json and in the inventory coverage."
+ },
+ "decision_artifacts": [
+  "src/agent/experiments/results/episode_corpus_tiering_20260927/inventory.json",
+  "src/agent/experiments/results/episode_corpus_tiering_20260927/decision.json",
+  ".research/episode_corpus_tiering_20260927/scan.jsonl",
+  ".research/episode_corpus_tiering_20260927/crawl.json",
+  ".research/episode_corpus_tiering_20260927/probe.json"
+ ]
 }
