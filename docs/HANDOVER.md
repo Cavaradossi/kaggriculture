@@ -132,6 +132,11 @@ python tools/live_slot_strength_panel.py --submissions .scratch/subs.csv --snaps
 仓库**没有任何 CI**；`tools/` 的人口现查 `git ls-files tools/ | wc -l`，"哪些仪器只在分支上"现查
 `docs/CLOSED_AXES.md` §八（那份清单由 `tools/handover_pointer_check.py` 逐条核过，每条都注了可取到它的分支名）；
 `recorded_episode_ledger.py` 本轮已合进 main，`market_absorption_census.py` 与 `closed_channel_check.py` 仍在分支上。
+**留一处未修**：`tools/idle_feed_census.py:41`、`tools/terminal_exit_solver.py:37`、`tools/town_drain_price_census.py:63`
+在**模块作用域**调用 `sell_price_calibration.load_engine_module()` ⇒ 该函数一旦解析不到 pin 引擎，`pytest` 收集就整体死掉
+（不是某个测试失败）。本轮已把两处成因收掉：pin 现在**先按当前解释器实际安装的模块**解析（原来只有两条硬编码路径，
+其中一条猜的是 `<父目录>/kaggriculture/.venv`，在第二个检出／工作树里必然落空），并把 `SystemExit` 换成 `RuntimeError`。
+三个 import 期调用点本身仍未改。
 另两处本轮查到但没修的：根目录 `sub.tar.gz` 与 `dist/sub-oss-0909-isolated-56146840.tar.gz` 同哈希
 （`3a728681…`），可这个哈希不在任何被跟踪文件里（`ART-OSS-0909-ISOLATED` 行缺 `package_sha256`）
 ⇒ 按现有登记它过不了 `submission_guard` 的哈希核对；以及 `tools/oss_ladder.py` 不传 `--seed-band` 时

@@ -26,7 +26,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def load_engine_module():
-    candidates = [os.path.join(ROOT, ".venv", "Lib", "site-packages", "kaggle_environments", "envs",
+    # The pin the running interpreter actually resolves is the first candidate: this tool's
+    # docstring asks for the installed kaggle_environments module, and a path guess breaks in
+    # any second checkout (a git worktree sits beside a differently-named parent, so the
+    # sibling-.venv guess below resolved to nothing and the import-time callers killed
+    # `pytest` collection outright). The two path guesses stay as fallbacks for a tool run
+    # outside the project venv.
+    candidates = []
+    try:
+        import kaggle_environments.envs.kaggriculture.kaggriculture as pinned
+        candidates.append(os.path.abspath(pinned.__file__))
+    except Exception:
+        pass
+    candidates += [os.path.join(ROOT, ".venv", "Lib", "site-packages", "kaggle_environments", "envs",
                                "kaggriculture", "kaggriculture.py"),
                   os.path.join(os.path.dirname(ROOT), "kaggriculture", ".venv", "Lib", "site-packages",
                                "kaggle_environments", "envs", "kaggriculture", "kaggriculture.py")]
@@ -37,7 +49,10 @@ def load_engine_module():
             sys.modules[spec.name] = module
             spec.loader.exec_module(module)
             return module, path
-    raise SystemExit("pinned kaggriculture engine source not found")
+    # Not SystemExit: three probes call this at module scope, and SystemExit during pytest
+    # collection is an INTERNALERROR that stops the whole run instead of failing one file.
+    raise RuntimeError(
+        f"pinned kaggriculture engine source not found; tried: {candidates}")
 
 
 def realised_sale(engine, item, start_inventory, quantity):
