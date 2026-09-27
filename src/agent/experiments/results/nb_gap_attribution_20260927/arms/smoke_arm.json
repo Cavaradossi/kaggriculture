@@ -1,0 +1,59 @@
+{
+ "card_id": "CARD-NB-GAP-ATTRIBUTION-20260927",
+ "gate": "G2 arm screen",
+ "generated_at": "2026-09-26T22:30:43.084659+00:00",
+ "source": "python screen_arm.py --arm arms/tomato_shepherd.py --seeds 8730-8731 --out arms/smoke_arm.json",
+ "kind": "arm_screen",
+ "arm": "tomato_shepherd.py",
+ "arm_sha256": "aebd06c6c079",
+ "seeds": [
+  8730,
+  8731
+ ],
+ "pairings": [
+  {
+   "pairing": "arm_vs_in_slot",
+   "clusters": 2,
+   "clean_clusters": 0,
+   "mean_margin_coins": -3539.0,
+   "standard_error": 3539.0,
+   "median_margin_coins": -3539.0,
+   "positive_clusters": 0,
+   "tomato_revenue_per_season": 0.0,
+   "tomato_units_per_season": 0.0,
+   "mirror_seats_identical": 2,
+   "reading": "not decided",
+   "clusters_expected": 2
+  },
+  {
+   "pairing": "arm_vs_nb1",
+   "clusters": 2,
+   "clean_clusters": 0,
+   "mean_margin_coins": -7018.0,
+   "standard_error": 5861.0,
+   "median_margin_coins": -7018.0,
+   "positive_clusters": 0,
+   "tomato_revenue_per_season": 0.0,
+   "tomato_units_per_season": 0.0,
+   "mirror_seats_identical": 2,
+   "reading": "not decided",
+   "clusters_expected": 2
+  },
+  {
+   "pairing": "same_bytes_control",
+   "clusters": 2,
+   "clean_clusters": 0,
+   "mean_margin_coins": 0.0,
+   "standard_error": 0.0,
+   "median_margin_coins": 0.0,
+   "positive_clusters": 0,
+   "tomato_revenue_per_season": 0.0,
+   "tomato_units_per_season": 0.0,
+   "mirror_seats_identical": 2,
+   "reading": "not decided",
+   "clusters_expected": 2
+  }
+ ],
+ "funding_line_coins": 2000.0,
+ "decision_rule": "promote only when arm_vs_in_slot is decided and its mean clears 2,000 coins per cluster, and the same-bytes control stays under the floor"
+}
