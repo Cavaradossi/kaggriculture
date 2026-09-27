@@ -43,12 +43,27 @@ def main():
     print("non-empty candidate actions:", non_empty)
     print("t_episode = %.3fs" % elapsed)
 
-    assert num_steps == 720
-    assert status_list == ["DONE", "DONE"]
-    assert reward_list[0] > 3000.0, "candidate never converted its opening into income"
-    assert non_empty > 0, "candidate emitted only the engine default PASS"
+    # Explicit checks rather than ``assert``: these four conditions are a release
+    # gate listed in SUBMIT_CHECKLIST, and ``python -O`` strips assertions -- the
+    # whole gate then disappeared while this file still printed ``SMOKE720 AGENT OK``
+    # and exited 0, because ``main()`` returned nothing either way.
+    failures = []
+    if num_steps != 720:
+        failures.append(f"episode ran {num_steps} steps, expected 720")
+    if status_list != ["DONE", "DONE"]:
+        failures.append(f"final statuses {status_list}, expected ['DONE', 'DONE']")
+    if not reward_list or reward_list[0] is None or reward_list[0] <= 3000.0:
+        failures.append(f"candidate reward {reward_list[:1]} never converted its "
+                        "opening into income")
+    if non_empty == 0:
+        failures.append("candidate emitted only the engine default PASS")
+    for failure in failures:
+        print("SMOKE720 FAILED:", failure)
+    if failures:
+        return 1
     print("SMOKE720 AGENT OK")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -75,13 +75,28 @@ def write_manifest(document, output):
 
 
 def audit(document, raw_root):
+    """Re-derive every catalog row against the raw bytes and find stray raws.
+
+    An audit that examined nothing must not report success. Measured before this
+    guard existed: a document with no ``episodes`` key, and a ``--raw-root`` pointing
+    at a path that does not exist, both printed
+    ``REPLAY CATALOG OK: 0 episodes`` and exited 0 -- ``os.walk`` on a missing
+    directory yields no rows, so "every raw is uncataloged" collapsed into "nothing
+    to complain about". ``AGENTS.md`` and ``TESTING.md`` RPL-002 both say this audit
+    fails closed.
+    """
     failures = []
+    records = document.get("episodes")
+    if not isinstance(records, list) or not records:
+        failures.append("manifest lists no episodes, so there is nothing to audit")
+    if not os.path.isdir(raw_root):
+        failures.append(f"raw root is not a directory: {raw_root}")
     seen = set()
     expected_paths = set()
     # Re-match with the same rule the manifest was built with, otherwise every
     # episode recorded under a former team name would read as metadata drift.
     team = document.get("team_aliases") or document.get("team")
-    for expected in document.get("episodes", []):
+    for expected in records or []:
         episode_id = expected.get("episode_id")
         if episode_id in seen:
             failures.append(f"duplicate catalog episode {episode_id}")

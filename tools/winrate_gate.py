@@ -263,7 +263,8 @@ def main():
     ap.add_argument("--opponent", default=os.path.join(ROOT, "tests", "fixtures", "submissions", "king", "main.py"),
                     help="agent .py file path for --mode file")
     ap.add_argument("--seeds", default=None,
-                    help="seed list; default 0..11 (file) / 0..7 (builtin) / 0..3 (matrix)")
+                    help="seed list, required for --mode file/matrix; see "
+                         "tools/check_seed_band_free.py --strict before choosing one")
     ap.add_argument("--baseline-json", default=None)
     ap.add_argument("--out-json", default=None)
     ap.add_argument("--no-mirror", action="store_true")
@@ -337,16 +338,33 @@ def main():
                     games.append((f"episode-{ep['episode_id']}-seat-{source_seat}",
                                   cr, orr, st))
     elif args.mode == "file":
-        seeds = [int(s) for s in (args.seeds or
-                "0,1,2,3,4,5,6,7,8,9,10,11").split(",") if s != ""]
-        games.extend(run_file_games(args.opponent, candidate, seeds, seats))
+        # No default seed band. The old one was 0..11, which sits inside
+        # ``seed_registry.json`` ``do_not_reuse`` band ``0-45``, so every
+        # gate run that relied on the default compared candidates on seeds
+        # already spent by earlier campaigns -- and this is the gate that
+        # decides adopt/kill.
+        if not args.seeds:
+            ap.error("--mode file needs an explicit --seeds band; check "
+                     "python tools/check_seed_band_free.py --strict <band> first "
+                     "(seed_registry.json do_not_reuse lists every consumed band)")
+        seeds = [int(s) for s in args.seeds.split(",") if s != ""]
+        if not seeds:
+            ap.error("--seeds parsed to an empty list")
+        # Only the candidate was abspath-ed, so a relative --opponent resolved
+        # against the caller's cwd rather than the repository.
+        games.extend(run_file_games(os.path.abspath(args.opponent), candidate,
+                                    seeds, seats))
     elif args.mode == "matrix":
         opponents = (available_archetypes() if args.opponents == "all"
                      else tuple(t for t in args.opponents.split(",") if t))
         unknown = sorted(set(opponents) - set(available_archetypes()))
         if unknown:
             ap.error("unknown scripted opponents: %s" % ",".join(unknown))
-        seeds = [int(s) for s in (args.seeds or "0,1,2,3").split(",") if s != ""]
+        seeds = [int(s) for s in (args.seeds or "").split(",") if s != ""]
+        if not seeds:
+            ap.error("--mode matrix needs an explicit --seeds band (the old default "
+                     "0..3 sits inside consumed band 0-45); check "
+                     "python tools/check_seed_band_free.py --strict first")
         for opp_name in opponents:
             opp = make_scripted_opponent(opp_name)
             for seed in seeds:
@@ -455,8 +473,15 @@ def main():
             }, f, indent=2)
         print(f"wrote {args.out_json}")
 
-    strict = not args.allow_inconclusive
-    sys.exit(1 if (strict and verdict != "STRICTLY_BETTER") else 0)
+    # ``--allow-inconclusive`` relaxes exactly one verdict: "not resolved yet".
+    # It used to exit 0 for *every* verdict, so a candidate measured WORSE -- or
+    # one that crashed -- reported success, and because the same flag also waived
+    # the --out-json requirement, that run left no evidence behind either.
+    if args.allow_inconclusive and not verdict.startswith("INCONCLUSIVE"):
+        print("GATE FAILED (%s): --allow-inconclusive only tolerates an "
+              "INCONCLUSIVE verdict" % verdict, file=sys.stderr)
+        sys.exit(1)
+    sys.exit(1 if verdict != "STRICTLY_BETTER" else 0)
 
 
 if __name__ == "__main__":

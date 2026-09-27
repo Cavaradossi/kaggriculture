@@ -3,6 +3,7 @@ import os
 import sys
 import time
 from kaggle_environments import make
+from kaggle_environments.agent import get_last_callable
 
 # Ensure project root is importable so `from src.agent...` resolves when we
 # exec() main.py below (exec does not add the caller's directory to sys.path).
@@ -17,13 +18,28 @@ BUILTIN_AGENTS = ("pass", "random", "starter")
 
 
 def load_agent(spec):
-    """spec: 'pass' | 'random' | 'starter' | <path>.py"""
+    """spec: 'pass' | 'random' | 'starter' | <path>.py
+
+    Resolves the entry point the way the platform resolves it, not the way a
+    developer guesses. Reading ``namespace["agent"]`` is the name-based lookup that
+    let submission 55397849 run 720 turns of default PASS while every test stayed
+    green (see the SUB-001 note in ``tools/package.py``), so this uses the pinned
+    loader's own ``get_last_callable`` and then asserts the winner really is a
+    two-argument ``agent``.
+    """
     if spec in BUILTIN_AGENTS:
         return spec
-    namespace = {}
-    code = open(spec).read()
-    exec(compile(code, spec, "exec"), namespace)
-    return namespace["agent"]
+    path = os.path.abspath(spec)
+    with open(path, encoding="utf-8") as handle:
+        raw = handle.read()
+    target = get_last_callable(raw, path=path)
+    name = getattr(target, "__name__", repr(target))
+    argcount = getattr(getattr(target, "__code__", None), "co_argcount", None)
+    if name != "agent" or argcount != 2:
+        raise SystemExit(
+            f"{path}: the platform would call '{name}' with {argcount} "
+            "argument(s), not a 2-argument 'agent' (SUB-001)")
+    return target
 
 
 def main():

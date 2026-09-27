@@ -2,3 +2,13 @@ tests/fixtures/submissions/** -text
 main.py -text
 
 src/agent/experiments/results/**/*.py -text
+
+# The two production sidecars are tarred from working-tree bytes by tools/package.py,
+# and canonical_content_sha256_v3 hashes those bytes, so their line endings are part
+# of the artifact identity. actions.json is 5,099,830 B (LF) in the index but
+# 5,485,443 B (CRLF) on disk under core.autocrlf=true, so a clone with autocrlf
+# off -- or any Linux runner -- builds a different canonical hash and
+# tools/restore_submission_sources.py refuses to match the uploaded package.
+# text=crlf pins the checked-out bytes to exactly what was uploaded.
+actions.json text=crlf
+LICENSE.txt text=crlf

@@ -11,9 +11,13 @@ Three jobs, in the order SUBMIT_CHECKLIST needs them:
      ``src`` with ``main.py`` at the archive ROOT (Kaggle rejects nested
      roots), no ``__pycache__``, no ``.venv``, no absolute or parent-relative
      members.
-  2. ``verify_params`` -- refuse to ship an artifact whose ``caps.json`` /
-     ``budget.json`` / ``strategy.json`` is missing, unparseable or structurally wrong. PKG-004:
-     the failure must be loud at BUILD time, never a silent default at runtime.
+  2. ``verify_params`` -- refuse to ship a *legacy* artifact whose ``caps.json`` /
+     ``budget.json`` / ``strategy.json`` is missing, unparseable or structurally
+     wrong. PKG-004: the failure must be loud at BUILD time, never a silent default
+     at runtime. Those three files belong to the legacy policy only, so on the
+     production path the equivalent checks are ``missing_production_members``
+     (``actions.json`` and ``LICENSE.txt`` present) plus ``check_packaged_agent``
+     (SUB-001 loader resolution and a step-0 action that is not the engine default).
   3. ``smoke`` -- extract into an empty directory and call ``agent()`` through
      the root ``main.py`` only, with ``-S`` so nothing may come from
      site-packages.
