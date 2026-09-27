@@ -1,0 +1,44 @@
+{
+ "card_id": "CARD-FERTILIZER-SPEND-VERSUS-SELL-20260927",
+ "classification_version": 1,
+ "class": "PRODUCTION_CANDIDATE",
+ "status": "PLAN_READY",
+ "submission_capable": true,
+ "distance_to_upload": "G0_bound_on_recorded_seasons_then_G1_rule_and_noop_proof_then_G2_paired_screen_on_a_fresh_registered_band_then_G3_release_gates",
+ "lane": "market",
+ "problem_ids": ["MARKET-01", "VALUE-01", "EVAL-01"],
+ "selected_by": "CARD-ONLINE-LOSS-REPLAY-SCALE-20260927 next_question, verbatim: \"count watered plant-days with max_yield headroom by crop, price the extra units at the realised marginal price, subtract the fertilizer sale revenue actually given up, and report the difference per season. If the bound is under 2,000 coins per cluster the axis closes without a production card.\"",
+ "class_note": "registered as a production candidate rather than another diagnostic because the portfolio rule requires the step after two consecutive non-production decisions to be one; the bound is this card's own first gate, so the registration costs no engine time if the axis is worthless",
+ "method_family": "HEURISTIC",
+ "decision_scope": "CRITICAL_NODE",
+ "deployment_form": "COMPILED_RULES",
+ "base_policy": "the behaviour body recovered from the in-slot package 56575557, which is the melon chassis carrying the population late-takeover layer; the rule below is the only change to it",
+ "unique_change": "one decision per collected fertilizer unit: spend it on a watered plant tile that still has max_yield headroom, or sell it, whichever the recorded price path says is worth more",
+ "fallback": "the base package's existing path, which sells the unit",
+ "trigger_condition": "a fertilizer unit is in hand or in the shed and at least one plant tile on this farm is watered today with yield_units below its crop's max_yield",
+ "hypothesis": {
+  "observation": "Read from 1,933 recordings on 2026-09-26 (docs/RESEARCH.md section 4.13). Per season our own packages collect 374 fertilizer units and issue 96 FERTILIZE actions; the current top twelve collect 391 and issue 169. Both sides run the same unlocked land (3.2 against 3.1 quadrants), the same workforce (10.9 against 10.2 hands at dusk) and only seven percent different planting counts, so the difference is not capacity or land, it is the destination of a unit we already produce. Engine rule pinned from kaggle_environments 1.32.7 kaggriculture.py lines 475 to 482 and 796 to 803: one unit spent on a plant tile sets fertilized_until_day to day plus two, and each watered day inside that window the tile gains two units instead of one, capped at max_yield.",
+  "assumption": "For premium crops the applied path is worth more than the sale. STRAWBERRY base 120 and MELON base 250 against FERTILIZER base 100 with a linear glut curve, so three extra units of either command roughly double the forgone sale even before the marginal sale price falls with our own volume. MODELING.md line 387 already demands the planner treat rush-sell, hold-price, apply-in-place and opponent-rebuy as four separate branches, and line 385 restricts the earlier negative finding to fertilizer bought at a fixed 100, which this is not.",
+  "falsifiable_prediction": "G0 must produce, from our own recorded seasons only, a per-season upper bound on the applied path net of the sale revenue given up. If that bound is below 2,000 coins per cluster the axis closes at G0 and no rule is written. If it clears, the rule must then beat the base package on a fresh registered band by a mean of at least 2,000 coins per cluster with the mean beyond two standard errors of the cluster spread."
+ },
+ "method_specification": {
+  "candidate_generation": "the plant tiles of this farm that are watered today and have yield_units below the crop max_yield, read from the observation the engine already gives us at no cost",
+  "scoring_or_priority": "estimated extra units from spending one unit now, which is the lesser of the days still covered and the remaining headroom, multiplied by that crop's last observed realised unit price, against that same unit's estimated sale value at the current market inventory",
+  "trigger_condition": "a fertilizer unit is available and at least one tile qualifies; if none qualifies the unit follows the base path",
+  "applicability_domain": "crops we actually grow in quantity, which the recordings show as strawberry, tomato and melon; wheat and carrot headroom is excluded from the bound's credit because their base prices are 25 and 35",
+  "safety_condition": "the rule may never spend a unit that a shed or inventory boundary makes unreachable, never issue more than maxMarketOrdersPerTurn market orders, and never raise worst-case turn time beyond the base package's measured budget",
+  "fallback": "sell the unit, which is the base behaviour"
+ },
+ "preregistered_gates": {
+  "G0_bound": "no engine games. Read our own recorded seasons at one step granularity and count, per crop, the watered plant-days that still had max_yield headroom, then value them at the price that unit actually fetched in that season and subtract the fertilizer sale revenue given up for the same units. Report the per-season bound with its spread across packages and across the days it was earned on. Stop condition: bound below 2,000 coins per cluster, which closes the axis and files this card as DECIDED_FERTILIZER_BOUND_BELOW_FUNDING_LINE.",
+  "G1_implementation": "the rule as an overlay on the base behaviour body, plus the proof that switching it off reproduces the base package action for action and cash for cash on the same seeds, and that a malformed observation still returns a schema-valid action.",
+  "G2_paired_screen": "only if G0 clears. Same-seed paired clusters on a band registered free before the run, both load orders per cluster, against the base package as its own control plus a same-bytes control. Acceptance is the standing per-edge rule: mean beyond 500 coins and beyond two standard errors, reported alongside the median, mirror seats counted once.",
+  "G3_release": "only if G2 clears. The repository release set, package audit, behaviour fingerprint, and the fail-closed submission guard, then the upload decision goes to the operator."
+ },
+ "budget": "G0 is one pass over recordings already on disk, bounded by the same wall clock as the 2026-09-26 read of 1,933 files, which took 557 seconds. G2 is capped at 256 engine games, and the sealed bands listed in replay_catalog stay unread.",
+ "compute_memory_limits": "single process per file, one recording decoded at a time, no model, no online search, no network in the online path",
+ "data_splits": "G0 uses our own recorded seasons only, which are observation and never a counterfactual. Any G2 confirmation band is registered free of prior use before it is touched, and the sealed blocks stay sealed.",
+ "stop_conditions": ["G0 bound under 2,000 coins per cluster", "the headroom census cannot be read from the recordings, which is recorded as NOT MEASURABLE rather than approximated", "G2 mean under 500 or inside two standard errors"],
+ "deliverables": ["src/agent/experiments/results/fertilizer_spend_versus_sell_20260927/headroom_bound.json", "the reader that produced it", "a decision.json naming this card id and the gate it stopped at", "a docs/RESEARCH.md section with the numbers and the corrected reading"],
+ "evidence_order_note": "G0 is a bound computed from what the recordings state plus the pinned engine rule. It authorises writing a rule. It does not authorise any claim that the rule wins games; that is G2 against a live frozen examiner."
+}
