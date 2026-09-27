@@ -127,6 +127,10 @@ replay_catalog/
   references/oss-families.json                  # 开源核可执行家族指纹（耐久；非现榜）
   references/top-tape-census-<YYYY-MM-DD>.json  # 公开局走路/买地普查（按 payload captured_at 日期命名，不覆盖）
   references/<submission-id>-<topic>.json       # 派生诊断，文件名带来源 submission
+.research/                                      # gitignored 工作存放地：日档案、解出的逐位行、探针中间件
+  corpus/<date>/                                # 当日原始 episode（验证通过后可删，可按 id 重取）
+  corpus/rows/<date>.jsonl                      # 抽取产物 (观测,动作)，默认不可引用
+  corpus/index.json                             # 哪天解了多少位、验证结果
 ```
 
 原始文件可能达到数百 MB，不进入 Git。catalog 记录 episode ID、seed、队伍、
@@ -408,5 +412,28 @@ raw 变化后必须重建并审查 diff，不得手改 episode record 掩盖变�
 建议工作流：下载新 submission 前先 `retain_replays.py --apply` 压缩 Cold/Warm 原始，
 再用 `replay_budget.py check` 复核；只有确需回收空间才 `prune --allow-raw`。
 护栏只防"无限膨胀"，不替代 §留存与复核 的三层归档策略。
+
+## 抽取件存放地与语料循环的自限参数
+
+冲刺期主路线要按天下载公开对局、解出 (观测,动作) 行、验证后再删。这条循环的**存放地与退出合同**如下
+（路线侧的引用见 `docs/ROUTE.md` §5）：
+
+- **存放地＝`.research/`**（已 gitignore）。子约定：`.research/corpus/<date>/` 放当日原始档案，
+  `.research/corpus/rows/<date>.jsonl` 放解出的逐位行，`.research/corpus/index.json` 放"哪一天解了多少位、
+  验证结果如何"。**这里的任何东西都不是可引用证据**；要引用必须先派生成
+  `replay_catalog/references/` 或 `src/agent/experiments/results/` 里的文件，并带
+  `captured_at`/`source`/`kind`（见 §证据新鲜度与时效标签）。
+- **循环顺序不可颠倒**：下载一天 → 抽取 → **逐局验证**（DONE/DONE、步数＝配置 `episodeSteps`、
+  reward 与引擎末拍现金逐位相等）→ 该天全部验证通过才删该天原始档案 → `replay_budget.py check` 复核。
+  未通过验证的档案不得删（它就是唯一副本）；**删过就必须能重取**（按 episode id＋日期括号
+  `kaggle datasets download -f <id>.json kaggle/kaggriculture-episodes-<date>`）。
+- **自限参数（跑循环时显式给）**：单批下载 `--max-gb 1.5`；磁盘可用低于 **60 GB 停止入站**；
+  第三方观察池 `observe_competition.py cleanup --retention-days 3 --cache-gb 2 --free-gb 60`
+  （默认值 7/8/15 在本池当前体积下**回收 0**，所以必须显式给）。工具默认值不改，因为那会静默改变
+  其它实验的保留语义。
+- **不许动的部分**：`cleanup` 的保护集是算出来的（被跟踪文件引用到的 episode ＋ `state.json` 的
+  `own_results` ＋ `pins.json` 显式钉住的 id），任何"为了腾地方"把它们删掉的做法都等于销毁证据。
+- 本池的归档分层另见 §留存与复核；`replay_catalog.py build` 与 `retain_replays.py` 对
+  `.research/` 与观察池**都不适用**（前者因 `objects/` 混放被 strict 拒收，后者按提交台账分层会找到 0 局）。
 
 > 历史时点快照已迁入 `EXPERIMENT_HISTORY.md §17.2`；本文件只维护可复用的 replay 治理契约。

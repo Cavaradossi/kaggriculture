@@ -64,6 +64,9 @@ Historical documents and immutable ledger rows may contain `champion`. Unless th
 - `docs/SUBMISSIONS.md`: one immutable ledger row per actual upload plus one evidence-backed review per strategy artifact. Exact resubmits and same-strategy rebuilds remain separate ledger rows but share a review.
 - `docs/REPLAY_GOVERNANCE.md`: replay provenance, retention, synchronization, evidence freshness/validity windows, and audit rules only.
 - `docs/PERSPECTIVES_ANALYSIS.md`: hypothesis generator; it does not authorize implementation or promotion.
+- `docs/ROUTE.md`: the route the operator has decided on, stated once: its reinforcement-learning formalization, data contract, gate chain, budget, and stop conditions. For route work it replaces a per-card preregistration file.
+- `docs/CLOSED_AXES.md`: re-test blacklist, one row per axis already closed with numbers, its verdict, card id and evidence path. Nothing may re-open a row on its own.
+- `docs/HANDOVER.md`: the single cold-start entry for whoever picks the work up. Rules, instruments and command spellings only; every current reading comes from the file or command it names.
 - `docs/TESTING.md` and `docs/SUBMIT_CHECKLIST.md`: verification and release contracts.
 - `replay_catalog/` and `src/agent/experiments/results/`: auditable evidence, not narrative truth.
 
@@ -76,7 +79,7 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
 - `src/agent/ledger/` is the single source for economic/accounting derivations.
 - `tools/` is offline-only evaluation, replay, packaging, and audit tooling. Most scripts are one-off probes for a single research card rather than reusable instruments, and some reusable instruments exist only on unmerged branches. Read `docs/BLUEPRINT.md` §4.1 before writing a new script, and reuse `winrate_gate.seed_cluster_summary`, `winrate_gate.wilson_ci`, and `oss_ladder.cluster_margins` rather than re-implementing a statistic.
 - `tests/t0_*` through `tests/t6_*` are the layered verification suite.
-- `replay/` is gitignored raw data; `replay_catalog/` contains tracked manifests and derived evidence.
+- `replay/` is gitignored raw data; `replay_catalog/` contains tracked manifests and derived evidence. `.research/` and `.scratch/` are gitignored working stores for day archives, extracted observation/action rows and probes in progress; nothing in them is evidence anyone may cite without registering it first.
 
 ## Non-negotiable runtime rules
 
@@ -92,20 +95,32 @@ Do not create dated takeover, audit, gap, status, or review documents. If a genu
    `SATURATED_NO_RESOLUTION`: retain raw summaries for diagnosis, but do not rank
    candidates or emit an acceptance/promotion conclusion from that panel.
 
-## Time-scoped relaxation
+## Sprint regime
 
-When the operator declares a sprint window before the final submission deadline, the reduced rule set
-recorded in `docs/HANDOVER.md` §5.3 (mirrored in the local session memory) is authoritative for which
-process rules bind: the declared kept
-rules still bind exactly as written, and the rules the operator has paused (pre-registration field
-count, experiment-history indexing, document-ownership paperwork, stale-snapshot resampling, capability
-tri-state gating, replay retention tiers, commit-count and naming limits) do not block work during that
-window and must not be re-imposed by a later agent as if they were still in force.
+Before the final submission deadline the operator may declare a sprint window together with one named route.
+While the window is open, this section decides which process rules bind. The window's dates, the declared
+route, its gate chain and its budget live in `docs/ROUTE.md`, which is the only place they are written down;
+this file stays free of them. When the window closes, every default in the sections below applies again, and
+a conclusion produced under the regime states that it was.
 
-A declared relaxation never reaches this file's "Non-negotiable runtime rules" or the release
-verification in "Verification": a paused rule may skip paperwork, never a gate that has already been
-shown to stop a bad submission. When the window ends, the full default set applies again, and any
-conclusion produced under relaxation states that it was produced under relaxation.
+The unit of sprint work is a task brief, which replaces the research-card ceremony. A brief is three lines
+recorded in the route section of `docs/RESEARCH.md` before any outcome-bearing run: the single change, the
+frozen control it is measured against, and the stop condition. That brief is this regime's preregistration,
+so a brief written after the runs is still `UNREGISTERED_POSTHOC` and still bars promotion. The intent of the
+rule that a branch may execute exactly one research card carries over unchanged: one branch, one brief, and
+the branch stops once the brief is decided.
+
+Suspended while the window is open: preregistration field count and schema certification, the portfolio
+pacing and re-evaluation rituals, experiment-history indexing, document-ownership paperwork, stale-snapshot
+resampling, capability tri-state gating, replay retention tiers, and the milestone-commit count and naming
+limits. Re-opening an axis that `docs/CLOSED_AXES.md` closes with numbers is not a brief: it requires the
+operator's decision to re-order the portfolio.
+
+The regime suspends paperwork, never a gate. These bind exactly as written: the non-negotiable runtime rules
+above; the paired promotion gate with its frozen promotion control; the requirement that Only a `PRODUCTION_CANDIDATE`
+task advance from its internal gates into release verification and upload; the fail-closed submission guard;
+the full release verification set; and the rule that every recorded decision carries its measured numbers,
+evidence paths and caveats.
 
 ## Change and experiment discipline
 

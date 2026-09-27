@@ -186,8 +186,8 @@ EVAL-01 ─ task checks, closed-loop comparison, promotion ───────
 
 - **性质**：这是一条**组合合同**——它不新增子问题，只规定已有合同怎么拼成一条出货路线。
   字段级形式化（agent/environment/observation/action/reward/return/discount/policy/value/transition/
-  termination/exploration/learning algorithm/hyperparameters/evaluation）住在卡片预注册的 `rl` 字段里，
-  由 `tools/validate_research_card.py` 校验；本合同只钉**接口与依赖**。
+  termination/exploration/learning algorithm/hyperparameters/evaluation/deployment）住在
+  `docs/ROUTE.md` §3；本合同只钉**接口与依赖**。
 - **问题**：在不退化基座的前提下，把"日 20+ 的变现/放行决策"从基座里挖出来当**一个具名决策点**，
   用第三方头部对局的回报形状标定它的参数，使组合体在活对手配对上稳定优于两个在槽现任。
 - **依赖（谁给谁什么）**：
@@ -211,4 +211,4 @@ EVAL-01 ─ task checks, closed-loop comparison, promotion ───────
 
 ## 4. 研究卡片引用规则
 
-`RESEARCH.md` 中的动态卡片必须引用一个或多个 Problem ID。卡片状态固定为 `DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可转入 `BLOCKED`。只有字段完整的 `PLAN_READY` 卡片可直接交给计划模式；缺少 oracle、数据边界、主指标、预算或停止条件时，agent 只能补规格，不能开始实现。
+`RESEARCH.md` 中的动态卡片必须引用一个或多个 Problem ID。卡片状态固定为 `DRAFT -> PLAN_READY -> RUNNING -> DECIDED -> ARCHIVED`，也可转入 `BLOCKED`。只有字段完整的 `PLAN_READY` 卡片可直接交给计划模式；缺少 oracle、数据边界、主指标、预算或停止条件时，agent 只能补规格，不能开始实现。冲刺制度下（`AGENTS.md` 的 Sprint regime）三条式任务简报等效于字段完整的卡片：规格读 `docs/ROUTE.md`，缺的项按该文件 §7 标"待钉"，不得凭偏好补。
