@@ -122,6 +122,18 @@ def test_ready_card_ids_pairs_readiness_with_a_card_id(tmp_path):
     assert ready_card_ids(doc) == {"CARD-CURRENT-20260923"}
 
 
+def test_prose_about_the_token_does_not_authorise_a_card_that_sits_nearby(tmp_path):
+    """A decided card was being reported as live because the portfolio line above it said 没有 PLAN_READY.
+
+    The window around a readiness mention exists so a table row whose id sits on the previous line still
+    counts, but that also swept up sentences which use the token to deny readiness.
+    """
+    doc = tmp_path / "RESEARCH.md"
+    doc.write_text("### 4.7 第58卡已判定收口 CARD-DECIDED-20260926\n\n"
+                   "**本支没有 `PLAN_READY`，`STOP_AND_REPORT` 继续成立。**\n", encoding="utf-8")
+    assert ready_card_ids(doc) == set()
+
+
 def test_the_portfolio_indexes_at_most_one_ready_card():
     """A second live card would silently authorize two campaigns at once.
 
