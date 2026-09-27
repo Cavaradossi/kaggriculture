@@ -74,7 +74,7 @@ python tools/live_slot_strength_panel.py --submissions .scratch/subs.csv --snaps
 ⑦ `SATURATED_NO_RESOLUTION`＋种子带登记。**暂停永不覆盖任何门禁**（`AGENTS.md` 原文）。
 重开 `docs/CLOSED_AXES.md` 判负的轴＝操作者裁定，任务简报不构成授权。
 
-## 5. 动手会用到的东西（13 把仪器的职责与命令在 `docs/BLUEPRINT.md` §4.1，这里只给算力和坑）
+## 5. 动手会用到的东西（仪器的职责与命令在 `docs/BLUEPRINT.md` §4.1，这里只给算力和坑）
 
 **解释器**：本文件的命令一律用项目 venv 跑——Windows 是 `.venv/Scripts/python.exe`，POSIX 是
 `.venv/bin/python`。裸 `python` 在本机没有 `kaggle_environments`，`conftest.py` 会当场拒绝收集测试。
