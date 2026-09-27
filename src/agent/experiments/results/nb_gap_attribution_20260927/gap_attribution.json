@@ -1,0 +1,418 @@
+{
+ "card_id": "CARD-NB-GAP-ATTRIBUTION-20260927",
+ "generated_at": "2026-09-26T21:54:24.043587+00:00",
+ "source": "python  (run from D:\\project\\Kaggriculture.nb-gap-attribution)",
+ "kind": "nb_gap_attribution",
+ "pairing": [
+  "nb1-shepherds-ledger__80b97ae30c0f.py",
+  "in-slot-melon-takeover__d84bb60b0547.py"
+ ],
+ "seeds": [
+  8730,
+  8731,
+  8732,
+  8733,
+  8734,
+  8735,
+  8736,
+  8737
+ ],
+ "g0a_instrument_proof": {
+  "daily_identity_held_on_every_season": true,
+  "seasons": 8,
+  "seat_orders_played": 16,
+  "every_season_719_turns": true,
+  "error_turns_total": 0,
+  "bad_status_total": 0,
+  "gap_mean": 3285.6,
+  "gap_standard_error": 2000.7,
+  "published_two_band_gap": 4506.0,
+  "published_two_band_standard_error": 1576.0,
+  "combined_standard_error": 2546.8,
+  "reproduces_within_two_combined_standard_errors": true,
+  "note": "the +/-400 control floor is the same-bytes bias, not the band-to-band spread, which the 47th card measured at about 754 coins per band, so the reproduction test is against the pooled estimate with both errors combined"
+ },
+ "gap_by_window": {
+  "days 0-19, chassis": {
+   "revenue": -2246.8,
+   "spend": 2615.0,
+   "units_sold": -86.5
+  },
+  "days 20-29, after takeover": {
+   "revenue": 3808.5,
+   "spend": -891.1,
+   "units_sold": 12.5
+  }
+ },
+ "channel_totals_per_season": {
+  "refused_sell_item_CARROT": {
+   "nb": 1.5,
+   "slot": 1.5,
+   "difference": 0.0
+  },
+  "refused_sell_item_EGG": {
+   "nb": 1.0,
+   "slot": 1.6,
+   "difference": -0.6
+  },
+  "refused_sell_item_FERTILIZER": {
+   "nb": 13.9,
+   "slot": 12.8,
+   "difference": 1.1
+  },
+  "refused_sell_item_MILK": {
+   "nb": 13.8,
+   "slot": 19.0,
+   "difference": -5.2
+  },
+  "refused_sell_item_STRAWBERRY": {
+   "nb": 11.4,
+   "slot": 12.0,
+   "difference": -0.6
+  },
+  "refused_sell_item_WHEAT": {
+   "nb": 7.1,
+   "slot": 4.2,
+   "difference": 2.9
+  },
+  "refused_sell_item_WOOL": {
+   "nb": 7.0,
+   "slot": 12.5,
+   "difference": -5.5
+  },
+  "revenue": {
+   "nb": 145244.2,
+   "slot": 143682.5,
+   "difference": 1561.8
+  },
+  "revenue_item_CARROT": {
+   "nb": 8618.5,
+   "slot": 7777.6,
+   "difference": 840.9
+  },
+  "revenue_item_EGG": {
+   "nb": 5105.2,
+   "slot": 5065.5,
+   "difference": 39.8
+  },
+  "revenue_item_FERTILIZER": {
+   "nb": 15348.9,
+   "slot": 15354.9,
+   "difference": -6.0
+  },
+  "revenue_item_MELON": {
+   "nb": 14267.0,
+   "slot": 14267.0,
+   "difference": 0.0
+  },
+  "revenue_item_MILK": {
+   "nb": 23377.5,
+   "slot": 22627.1,
+   "difference": 750.4
+  },
+  "revenue_item_STRAWBERRY": {
+   "nb": 32763.6,
+   "slot": 32810.2,
+   "difference": -46.6
+  },
+  "revenue_item_TOMATO": {
+   "nb": 3641.0,
+   "slot": 0.0,
+   "difference": 3641.0
+  },
+  "revenue_item_WHEAT": {
+   "nb": 31661.8,
+   "slot": 35083.8,
+   "difference": -3422.0
+  },
+  "revenue_item_WOOL": {
+   "nb": 10460.8,
+   "slot": 10696.4,
+   "difference": -235.6
+  },
+  "spend": {
+   "nb": -48937.6,
+   "slot": -50661.5,
+   "difference": 1723.9
+  },
+  "spend_class_BUY_ANIMAL": {
+   "nb": -7025.0,
+   "slot": -7012.5,
+   "difference": -12.5
+  },
+  "spend_class_BUY_LAND": {
+   "nb": -4000.0,
+   "slot": -4000.0,
+   "difference": 0.0
+  },
+  "spend_class_BUY_PRODUCT": {
+   "nb": -25976.4,
+   "slot": -28497.5,
+   "difference": 2521.1
+  },
+  "spend_class_BUY_SEED": {
+   "nb": -6870.0,
+   "slot": -6758.8,
+   "difference": -111.2
+  },
+  "spend_class_HIRE": {
+   "nb": -5066.2,
+   "slot": -4392.8,
+   "difference": -673.5
+  },
+  "units_item_CARROT": {
+   "nb": 152.6,
+   "slot": 136.2,
+   "difference": 16.4
+  },
+  "units_item_EGG": {
+   "nb": 103.6,
+   "slot": 101.5,
+   "difference": 2.1
+  },
+  "units_item_FERTILIZER": {
+   "nb": 337.8,
+   "slot": 338.0,
+   "difference": -0.2
+  },
+  "units_item_MELON": {
+   "nb": 72.0,
+   "slot": 72.0,
+   "difference": 0.0
+  },
+  "units_item_MILK": {
+   "nb": 213.8,
+   "slot": 211.6,
+   "difference": 2.1
+  },
+  "units_item_STRAWBERRY": {
+   "nb": 247.9,
+   "slot": 250.1,
+   "difference": -2.2
+  },
+  "units_item_TOMATO": {
+   "nb": 20.0,
+   "slot": 0.0,
+   "difference": 20.0
+  },
+  "units_item_WHEAT": {
+   "nb": 745.9,
+   "slot": 858.0,
+   "difference": -112.1
+  },
+  "units_item_WOOL": {
+   "nb": 115.8,
+   "slot": 115.8,
+   "difference": 0.0
+  },
+  "units_sold": {
+   "nb": 2009.2,
+   "slot": 2083.2,
+   "difference": -74.0
+  }
+ },
+ "seasons_detail": [
+  {
+   "seed": 8730,
+   "seat": 0,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": 5909.0,
+   "refused_sell_nb": 58,
+   "refused_sell_slot": 68,
+   "revenue_nb": 257103,
+   "revenue_slot": 249175
+  },
+  {
+   "seed": 8730,
+   "seat": 1,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": 5909.0,
+   "refused_sell_nb": 58,
+   "refused_sell_slot": 68,
+   "revenue_nb": 257103,
+   "revenue_slot": 249175
+  },
+  {
+   "seed": 8731,
+   "seat": 0,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": 1157.0,
+   "refused_sell_nb": 50,
+   "refused_sell_slot": 64,
+   "revenue_nb": 126237,
+   "revenue_slot": 127473
+  },
+  {
+   "seed": 8731,
+   "seat": 1,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": 1157.0,
+   "refused_sell_nb": 50,
+   "refused_sell_slot": 64,
+   "revenue_nb": 126237,
+   "revenue_slot": 127473
+  },
+  {
+   "seed": 8732,
+   "seat": 0,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": -388.0,
+   "refused_sell_nb": 58,
+   "refused_sell_slot": 56,
+   "revenue_nb": 145277,
+   "revenue_slot": 148483
+  },
+  {
+   "seed": 8732,
+   "seat": 1,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": -388.0,
+   "refused_sell_nb": 58,
+   "refused_sell_slot": 56,
+   "revenue_nb": 145277,
+   "revenue_slot": 148483
+  },
+  {
+   "seed": 8733,
+   "seat": 0,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": 16138.0,
+   "refused_sell_nb": 52,
+   "refused_sell_slot": 63,
+   "revenue_nb": 177561,
+   "revenue_slot": 161231
+  },
+  {
+   "seed": 8733,
+   "seat": 1,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": 16138.0,
+   "refused_sell_nb": 52,
+   "refused_sell_slot": 63,
+   "revenue_nb": 177561,
+   "revenue_slot": 161231
+  },
+  {
+   "seed": 8734,
+   "seat": 0,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": -326.0,
+   "refused_sell_nb": 47,
+   "refused_sell_slot": 62,
+   "revenue_nb": 104903,
+   "revenue_slot": 107902
+  },
+  {
+   "seed": 8734,
+   "seat": 1,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": -326.0,
+   "refused_sell_nb": 47,
+   "refused_sell_slot": 62,
+   "revenue_nb": 104903,
+   "revenue_slot": 107902
+  },
+  {
+   "seed": 8735,
+   "seat": 0,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": -152.0,
+   "refused_sell_nb": 64,
+   "refused_sell_slot": 65,
+   "revenue_nb": 111568,
+   "revenue_slot": 114308
+  },
+  {
+   "seed": 8735,
+   "seat": 1,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": -152.0,
+   "refused_sell_nb": 64,
+   "refused_sell_slot": 65,
+   "revenue_nb": 111568,
+   "revenue_slot": 114308
+  },
+  {
+   "seed": 8736,
+   "seat": 0,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": 3669.0,
+   "refused_sell_nb": 62,
+   "refused_sell_slot": 64,
+   "revenue_nb": 107639,
+   "revenue_slot": 106637
+  },
+  {
+   "seed": 8736,
+   "seat": 1,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": 3669.0,
+   "refused_sell_nb": 62,
+   "refused_sell_slot": 64,
+   "revenue_nb": 107639,
+   "revenue_slot": 106637
+  },
+  {
+   "seed": 8737,
+   "seat": 0,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": 278.0,
+   "refused_sell_nb": 54,
+   "refused_sell_slot": 67,
+   "revenue_nb": 131666,
+   "revenue_slot": 134251
+  },
+  {
+   "seed": 8737,
+   "seat": 1,
+   "turns": 719,
+   "errors": 0,
+   "bad_status": 0,
+   "margin": 278.0,
+   "refused_sell_nb": 54,
+   "refused_sell_slot": 67,
+   "revenue_nb": 131666,
+   "revenue_slot": 134251
+  }
+ ],
+ "g0b_reading": {
+  "gap": 3285.6,
+  "se": 2000.7,
+  "largest_window_revenue_cell": {
+   "window": "days 20-29, after takeover",
+   "revenue_difference": 3808.5
+  },
+  "funding_line": 2000.0,
+  "cell_clears_the_line": true
+ }
+}
