@@ -418,7 +418,7 @@ print(run_kaggle("competitions", "download", "kaggriculture", "-p", "kaggricultu
 
 标题中的分数、排名和“top”均为作者声明或动态观测，不是质量认证。使用前固定 owner/slug、可取得的 kernel/version ID、捕获时间与源码/载荷哈希。机制归因使用冻结 mechanism control；是否值得替换线上方案使用现查 latest-two 的 promotion control，并加入多样可执行考官，具体合同见 `TESTING.md §1.2`。根 production 或旧回归考官不能自动替代在槽对照。
 
-所有 Kaggle CLI 调用优先通过 `tools/kaggle_cli.py` 的 `run_kaggle()`；不在 shell 手写 `NO_PROXY` 或绕过封装。封装是 Python API，不是独立命令行转发器。当前列表可用以下查询重新发现，并为输出记录准确捕获时间和命令：
+所有 Kaggle CLI 调用优先通过 `tools/kaggle_cli.py` 的 `run_kaggle()`；不在 shell 手写 `NO_PROXY` 或绕过封装。该模块既可 `import` 也可当转发器用（`python tools/kaggle_cli.py competitions submissions kaggriculture --csv`），但**必须先 `import` 侧确认存在 `main()`**：2026-09-22 之前它没有入口点，转发一条查询会静默返回空输出，而空输出与"查无结果"不可分辨。当前列表可用以下查询重新发现，并为输出记录准确捕获时间和命令：
 
 ```python
 from tools.kaggle_cli import run_kaggle
@@ -426,7 +426,18 @@ from tools.kaggle_cli import run_kaggle
 print(run_kaggle("kernels", "list", "--competition", "kaggriculture",
                  "--search", "kaggriculture", "--sort-by", "dateRun", "--csv").stdout)
 print(run_kaggle("competitions", "topics", "list", "kaggriculture", "--format", "json").stdout)
+# 官方每日公开局数据集：清单只有 manifest.csv（日期、当日局数、当日字节、当日双方平均评分）。
+print(run_kaggle("datasets", "files", "kaggle/kaggriculture-episodes-index", "--csv").stdout)
+# 某一天的逐局列表带 name/size/creationDate，是"哪个 episode id 属于哪一天"的唯一公开来源；
+# --page-size 上限 200，翻页要回传 --page-token。
+print(run_kaggle("datasets", "files", "kaggle/kaggriculture-episodes-2026-09-26",
+                 "--csv", "--page-size", "200").stdout)
+# 下载单个文件用 `-p`（目录）与 `-f`（文件名）。`-d` 不是有效参数，`-w` 的含义是
+# "下到当前工作目录"而不是"覆盖"，且不带 `--unzip` 时 `datasets download` 会落一个整包 zip。
+# 2026-09-27 实测踩过这三处，记录以免重复。
 ```
+
+每日数据集的**构造口径**由官方说明（论坛 731215，Kaggle staff）给出：当日所有局按"两个参赛 agent 当时的平均评分"排序，然后**截断到 20 GB**。因此 `top_avg_score`／`median_avg_score` 是**选手评分**而不是局内金币，且每日局数由体积决定（实测 59 天里 58 天 ≥ 19.9 GiB，单局平均体积 15.8 MB → 37.2 MB 使局数从 864 掉到 596）。把这两条当作"日期不是免费质量轴"的依据使用，不要当作强度证据。
 
 不要盲目复制公开 notebook。其 score 是动态匹配结果，且可能依赖当时对手池；应抽取机制、做消融，并在本地对多种 opponent/seed 评测。
 
