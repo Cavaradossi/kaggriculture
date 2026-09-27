@@ -1,6 +1,6 @@
 # Kaggriculture Research Portfolio
 
-> Owner：当前研究状态与组合决策的唯一索引。更新于 2026-09-22。
+> Owner：当前研究状态与组合决策的唯一索引。本页最后一次改动时刻现查 `git log -1 --format=%cI -- docs/RESEARCH.md`。
 > 完整旧卡按路线保存在 [EXPERIMENT_HISTORY](EXPERIMENT_HISTORY.md)；旧状态不构成当前授权。
 
 ## 1. 当前状态
@@ -29,8 +29,11 @@
 就是第36卡，`2026-09-21T14:38Z` 判 `DECIDED_ORDER_INDEX_PLACEMENT_BELOW_FUNDING_LINE`，证据与决定已随
 `ea43db9` 合入 main（`src/agent/experiments/results/market_order_index_compaction_20260921/decision.json`）。
 本节此前把它写成"下一张可执行卡"，等于把一张已判负的卡留在当前态索引里；这里只更正索引，不改该卡结论。
-四批计划里唯一没有下落的是"城镇抽取速率普查"：`git grep` 在 docs、预注册和结果台账里都找不到它的卡或决定，
-只有本机一个未被任何提交引用的 `src/agent/experiments/results/town_drain_price_path_20260921/`。
+"城镇抽取速率普查"的下落问题**本节此前写过两次，第一次写错了**：当时 `git grep` 找不到它的卡或决定，
+只有本机一个目录 `src/agent/experiments/results/town_drain_price_path_20260921/`；该件后来随分支合入，
+预注册 `src/agent/experiments/prereg/town_drain_price_path_20260921.json` 与产物
+`src/agent/experiments/results/town_drain_price_path_20260921/{census.json,decision.json}` 现在都在 main 上，
+判定就是 §4.2 那条。留在索引里的正确结论是"四批计划里曾有一批在索引中失联"，不是"它没有下落"。
 下一张卡要由操作者从 §2 的路线结论里重新选；连续否定之后不自动登记第三张非生产卡。
 目标仍是最终官方第一名；现有证据没有证明近期自研候选取得可稳定晋级的收益。
 近期线上主力来自开源整包复现，但“历史所有提交都是开源”不准确：自研 h5 `56277621` 曾实际上传，

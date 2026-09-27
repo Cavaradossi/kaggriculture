@@ -16,7 +16,8 @@
    （`replay_catalog/references/` 里最新一份 `live_slot_strength_panel_*.json`）。
    判断强弱只看**逐局 W/D/L 与同种子配对现金差**；`publicScore` 只用于记账。
 2. **唯一还能改变官方名次的动作，是截止时刻 latest-two 槽里放哪两支**。其余把手已全部带数字量过：
-   `docs/CLOSED_AXES.md`（行数现查：`grep -c '^| ' docs/CLOSED_AXES.md`，该数含 6 行表头）覆盖生产量、市场卖法、学习件、
+   `docs/CLOSED_AXES.md` §一–§四 共 **146 条判负行**（现查 `grep -c '^| ' docs/CLOSED_AXES.md` 读 183＝含 6 行表头，
+   另有 §五 20 条证据治理与 §七 11 条"未判定"，那两类不是判负），覆盖生产量、市场卖法、学习件、
    开源件四条通道，资助线 ＋2,000 金币/簇以上**没有任何一条内部手柄过线**。
 3. **主路线已由操作者点名，其余路线为它让路**。路线规格＝`docs/ROUTE.md`（15 个形式化要素、门链 G0-G3、
    算力与停止条件、数据合同与泄漏控制、未定项清单全在里面，含基座候选与其血缘互斥约束）；
@@ -75,15 +76,19 @@ python tools/live_slot_strength_panel.py --submissions .scratch/subs.csv --snaps
 
 ## 5. 动手会用到的东西（13 把仪器的职责与命令在 `docs/BLUEPRINT.md` §4.1，这里只给算力和坑）
 
+**解释器**：本文件的命令一律用项目 venv 跑——Windows 是 `.venv/Scripts/python.exe`，POSIX 是
+`.venv/bin/python`。裸 `python` 在本机没有 `kaggle_environments`，`conftest.py` 会当场拒绝收集测试。
+
 | 要做的事 | 用什么 | 实测耗时/规模 |
 |---|---|---|
 | 跑全量验证 | `pytest -q`；`tools/boundary_scan.py`；`tools/smoke720.py`；`tools/package.py` | 全量约 **165 秒**；**通过/失败数以你这次跑出来的为准，本文件不记**（已知的一处红见 §7 第 4 行） |
 | 配对强度判定（adopt/kill 唯一正门） | `tools/winrate_gate.py --mode file --seeds …`（**种子带必须显式给**，默认带已删） | 见下条 |
-| 天梯/面板 | `tools/oss_ladder.py allpairs --only …` → `tools/oss_panel_edge_statistics.py --band … --subject …` | 实测吞吐 **≈91 局/分钟 @14 worker**（14 支两两 91 对＝1,456 局跑完 16 分钟，0 错 0 非法） |
-| 选种子带 | `tools/check_seed_band_free.py --strict <band>`（真源 `src/agent/experiments/prereg/seed_registry.json`） | 秒级 |
+| 天梯/面板 | `tools/oss_ladder.py allpairs --only … --seed-band <LO-HI>` → `tools/oss_panel_edge_statistics.py --band … --subject …` | 实测吞吐 **≈91 局/分钟 @14 worker**（14 支两两 91 对＝1,456 局跑完 16 分钟，0 错 0 非法）。**不传 `--seed-band` 时它用自己那份历史带**，那份带的缓存里已有约 7,900 行且 `check_seed_band_free.py` 看不见 ⇒ 不能当"未见带"用 |
+| 选种子带 | `tools/check_seed_band_free.py --strict --band <LO-HI>`（**`--band` 是必填项**；真源 `src/agent/experiments/prereg/seed_registry.json`） | 秒级 |
 | 上传前最后一道闸 | `tools/submission_guard.py`（包哈希＋`fingerprint_v1`＋latest-two＋restore 五条件） | 秒级 |
 | 证据可引用性 | `tools/provenance_gate.py --check` / `--report` / `--seed` | 秒级；条数由 `--report` 打印（另有一批零引用的不可引用件住在 `replay_catalog/references/uncited/`，那里只放不能引也不能回填的文件） |
-| 回放编目 | `tools/replay_catalog.py audit`＋`tools/replay_io.py` | 秒级（**空清单不再报 OK**） |
+| 入口文档的指针完整性 | `tools/handover_pointer_check.py` | 秒级；把入口文档引用的每条路径分成"已提交／未提交／只在某个 ref／正文自己声明它不存在"，第一、二类之外的引用即失败，第三类会打印可用的 ref |
+| 回放编目 | `tools/replay_catalog.py audit <manifest.json> --raw-root <dir>`（**两个参数都必填**）＋`tools/replay_io.py` | 秒级（**空清单不再报 OK**） |
 | 第三方观察池的下载与**退出** | `tools/observe_competition.py {run,status,cleanup,parse-replay}`；`cleanup` 默认干跑，加 `--apply` 才删 | 体积与可回收量用 `status` 和干跑现查，**不要引用文档里的旧体积**；裁切参数见下段 |
 | 语料抽取（路线的数据面） | `tools/episode_corpus_tiering.py {crawl,probe,scan,report}` | 每日 ≈647 局／≈21.45 GB（全档案实测 40,306 局）；**抽取件住 `.research/`（gitignored），只有派生证据才提交** |
 
@@ -99,7 +104,7 @@ python tools/live_slot_strength_panel.py --submissions .scratch/subs.csv --snaps
 
 ## 6. 种子带：真源在 registry，未登记的住在这里
 
-跑前 `python tools/check_seed_band_free.py --strict <LO-HI>`（退出 3＝已被占）。**正式登记归操作者**
+跑前 `python tools/check_seed_band_free.py --strict --band <LO-HI>`（退出 3＝已被占）。**正式登记归操作者**
 （写进 `src/agent/experiments/prereg/seed_registry.json`）。已消费但尚未登记的带次列在
 `replay_catalog/references/seed-bands-consumed-pending.json`——`check_seed_band_free.py` 看不见那个文件，
 所以在操作者并入之前，任何接手方都必须把里面列的带当"已用过"，否则所谓"第二条独立带次复现"是假的。

@@ -1,0 +1,40 @@
+{
+ "schema_version": 1,
+ "kind": "atomic_clone_craft_probe",
+ "card": "CARD-CLONE-PLAN-IDENTITY-20260922",
+ "class": "UNREGISTERED_PROBE_opens_closes_and_moves_no_gate",
+ "captured_at": "2026-09-22T03:50:31Z",
+ "source": "python tools/atomic_clone_craft_probe.py --device cuda",
+ "registered_reference": {
+  "epochs": 120,
+  "batch": 1024,
+  "learning_rate": 0.0003,
+  "trunk": 10,
+  "parameters": 4094,
+  "fitting_band_unit_action": 0.306,
+  "scoring_band_unit_action": 0.3054,
+  "table_ceiling_scoring_band": 0.9997
+ },
+ "rules": {
+  "R1": "memorise_subset below 0.95 on its own rows voids the expression claim",
+  "R2": "longer_and_hotter at or below 0.40 with R1 clear means craft is not the binding constraint at the registered architecture",
+  "R3": "step_one_hot at or above 0.90 on both bands means addressing was the missing ingredient",
+  "R4": "step_one_hot low while the table nails the same key means a label or feature defect comes first"
+ },
+ "torch": "2.14.0+cu126",
+ "arms": [
+  {
+   "arm": "memorise_subset",
+   "parameters": 4094,
+   "over_registered_parameter_cap": false,
+   "rows_trained_on": 512,
+   "epochs": 600,
+   "learning_rate": 0.001,
+   "seconds": 2.4,
+   "fitting_band_unit_action": 0.436,
+   "scoring_band_unit_action": 0.386,
+   "scoring_band_order_action": 0.8738
+  }
+ ],
+ "verdict": "R1_TRAINING_PATH_BROKEN_STUDENT_CLAIMS_VOID"
+}

@@ -27,6 +27,13 @@
 - **基座候选**：`haideptry/the-shepherds-ledger-herd-safe-sovereign@80b97ae30c0f` 优先（16 簇面板上唯一过门
   不输：2 胜 0 负 2 未分辨，赢 melon ＋4,567/簇、0/16 反向）；备选 goodpjw2008 melon 线 `3a6f9948ab10`
   （11 胜 2 负）。二者与在槽 `56506987` 同作者同血缘 ⇒ **若它上槽，另一槽不得再押 haideptry**。
+- **基座字节住在哪里（新克隆必须先看这条）**：两支候选是内容寻址的 payload 文件
+  `.research/oss_reproduce_20260921/payloads/<sha256[:12]>.py`，那是 gitignored 的机器本地库
+  （`tools/oss_ladder.py:44` 的 `PAYLOADS` 就指它），**克隆里没有**。重取路径：
+  `python tools/open_source_lineage_ingest.py --source <kernel ref> --out <capture.json>` 重新拉公开 notebook
+  并按内容哈希落 payload，然后 `python tools/oss_ladder.py allpairs --only <sha12> --plan-only`
+  证明字节到位（`--plan-only` 不开一局）。落盘后必须复核文件名那 12 位与上面两个前缀一致，才算同一件；
+  `.research/` 里的东西默认可引用性为零，这条路只是"重新取回"，不是"引用旧证据"。
 - **依赖的合同**：`BASE-RL-01`（组合合同）、`MECH-01`、`LEDGER-FEAS`、`VALUE-01`、`OPP-01`、`LEARN-01`、
   `EVAL-01`、`POLICY-01`。**不依赖 `DISTILL-01`**：蒸馏前提是"已验证的独立 oracle gap"，而逐步模仿已判死
   （查表 0.9997 对 4,094 参数学生 0.3054，74,844 参数才 0.7436 且超预算）⇒ 头不是压缩器，是新增决策面。
@@ -35,7 +42,7 @@
 
 | 被排除的做法 | 实测理由 |
 |---|---|
-| 继续找内部手柄 | 资助线 ＋2,000/簇以上，`docs/CLOSED_AXES.md` 现有 **177 条判负行**（`grep -c '^| '` 读 183＝含 6 行表头）里没有任何一条内部手柄过线；市场执行＝量出来的零（169 局中位 ＋0）；价带膝宽 58-157 格 对 每季卖 132-450 件（超订 1-2 个数量级） |
+| 继续找内部手柄 | 资助线 ＋2,000/簇以上，`docs/CLOSED_AXES.md` §一–§四 的 **146 条判负行**里没有任何一条内部手柄过线（`grep -c '^| '` 读 183＝含 6 行表头，另有 §五 20 条证据治理与 §七 11 条"未判定"，那两类不是判负）；市场执行＝量出来的零（169 局中位 ＋0）；价带膝宽 58-157 格 对 每季卖 132-450 件（超订 1-2 个数量级） |
 | 逐拍模仿 TOP 动作 | 查表上限 0.9997，4,094 参数学生 0.3054（在**自己训练带**上 0.3060）⇒ 学动作＝换个地方存表，净增能力为零 |
 | 换更大的基座层/嫁件 | 单层嫁件 64 簇配对差中位 ＋9.5、均值 ＋20.5（se 15.6）＝量出来的零；真入口不叫 `agent`（v53＝`_e363_agent`、population＝`v15_submission_entry`）⇒ 只能整包换 |
 | 加更多磁带 | 我方 13 盘带几乎同一布局；39 个「带·局」已解锁却从未用过的地恒为 0；榜头行为不由"前两家店"解释（Boey 11 局里 7 局同一开局程序，而那 7 局第 144 拍商店输入七种全不同） |
@@ -50,7 +57,7 @@
 | environment | `kaggle-environments==1.32.7`，`kaggriculture.py` sha256 `bc8a5487…e653e`；720 步；`actTimeout=1`、`remainingOverageTime=60`；共仓 100 格；`maxMarketOrdersPerTurn=10`；付费地 NE→SW→SE＝1000/2000/4000；价格＝`base+sign·amp·f(|inv−I0|)`，`I0=10000`；雇工一次性 Fibonacci、无日薪；动物两天未喂永久逃；买地按瞬间静默拒单、现金永不为负 | 引擎事实不过期 |
 | — 商店 RNG | town 商店每 3 天抽一次，与杂草生成共用日终 RNG `random.Random((seed*1_000_003) ^ day)` ⇒ 由 seed×day 决定，**不由座位决定** | 镜像双座不消除它 |
 | — 对手池 | 线上按 Bradley-Terry 配对、截止后约两周继续攒局；本地池**不可排序**（同一条带次实测 11 条三边全过门的环）；v45/v53/pipe18 只是低/中/高考官，不是"最强" | 见 §6 评测口径 |
-| — 随机化单位 | 一个统计簇＝同一 seed × 镜像双座位取平均；双座位不算两次独立观测；跑前必过 `tools/check_seed_band_free.py --strict` | `EVAL-01` |
+| — 随机化单位 | 一个统计簇＝同一 seed × 镜像双座位取平均；双座位不算两次独立观测；跑前必过 `tools/check_seed_band_free.py --strict --band <LO-HI>`（`--band` 必填） | `EVAL-01` |
 | observation | 只允许在线可见字段：`step/hour/day/player`、`market{prices,inventory}`、`town{unlocked_shops}`、`farms[i]{money,tiles,hands,animals,unlocked_quadrants,hires_today}`、`private{shed,seeds,inventories}`、`remainingOverageTime`；历史只允许我方自维护定长 deque。**禁止**对手 private、未来商店、隐藏 seed、文件/网络/env | 三条对齐规矩见下 |
 | — 对齐规矩 | ① `farms` 按座位下标、不随视角旋转；② `action[t]` 驱动 `obs[t-1]→obs[t]`（晚一行曾把单季 3,289 件错成 2,030 件）；③ 一拍内相位固定（工人移动→作业→订单→日终结算→抽商店→杂草），可交付分母是**投影后仓容** | `LEDGER-FEAS` |
 | action | 头的输出不是原子动作，而是基座具名决策点上的 1-3 个低维量（放行哪个商品／日 20+ 的配额或阈值／清算时点档），最终仍渲染成 schema 合法动作。原子层只作对照与回退：farmer 动词、hands 逐工动作、market 订单（每拍 ≤10 单） | `POLICY-01` |
@@ -110,8 +117,9 @@
 - **磁盘退出机制**：语料循环必须自我回收——下载 → 抽取 → 验证 → 删原始。观察池用
   `tools/observe_competition.py cleanup`（默认干跑，`--apply` 才删），保护集是**算出来的**
   （被跟踪文件引用到的 episode ＋ `state.json` 的 `own_results` ＋ `pins.json` 显式钉住的 id），
-  裁切参数 `--retention-days/--cache-gb/--free-gb`；日档案下载侧由 `tools/replay_budget.py check/prune`
-  与 `--budget-gb` 护栏兜住。`replay_catalog.py build` 与 `retain_replays.py` **对这个池不适用**
+  裁切参数 `--retention-days/--cache-gb/--free-gb`；日档案下载侧由 `tools/replay_budget.py check --max-gb X`
+  与两个同步工具的 `--budget-gb`（`sync_submission_replays.py`、`sync_top_replays.py`）兜住。
+  `replay_catalog.py build` 与 `retain_replays.py` **对这个池不适用**
   （前者因 `objects/` 混放被 strict 拒收，后者按提交台账分层会找到 0 局）。删掉的局可按 episode id＋日期括号
   从官方每日数据集重取，所以不必为省磁盘而提前删；但**不许为了攒数据而无限攒**。
 
@@ -141,6 +149,7 @@
 | θ 维度与取值域 | **待定**：上限 ≤3 维已钉死 |
 | 抽取件存放位置 | **已定（操作者 2026-09-27）**：`.research/`，见 §5 |
 | 基座最终选择 | **待 G0**：候选两支已列在 §1，含血缘互斥约束 |
+| 路线分支 | **尚未创建**：`exp/win/oss-base-top-replay-rl` 是计划名，不是现有分支。第一条任务开工前建，并且**从本地的 handover 提交建**（`AGENTS.md` 的 Sprint regime 写了：`origin/main` 还早于这些文档时，先问操作者 push，不要从没有本文件的远端开分支） |
 
 **任务简报登记处**：`docs/RESEARCH.md` 的路线段（§4.18 之后）。一条任务三条——唯一变化／冻结对照／停止条件——
 写在跑之前；一条分支一条任务，判定即停。本文件不收集运行状态。

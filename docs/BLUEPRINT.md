@@ -433,7 +433,7 @@ replay_catalog/
 | `boundary_scan.py` | 分层 import 方向、禁网/禁写盘/禁 env、线上零 assert，双向查表 | `python tools/boundary_scan.py` |
 | `smoke720.py` | 真入口跑满 720 回合、DONE、非全 PASS | `python tools/smoke720.py` |
 | `kaggle_cli.py` | Kaggle CLI 唯一封装（含 `NO_PROXY` 与 UTF-8 中继）；既是 API 也可当转发器 | `python tools/kaggle_cli.py competitions submissions kaggriculture --csv` |
-| `check_seed_band_free.py` | 种子带是否已被消耗（真源 `src/agent/experiments/prereg/seed_registry.json`） | `python tools/check_seed_band_free.py --strict <band>` |
+| `check_seed_band_free.py` | 种子带是否已被消耗（真源 `src/agent/experiments/prereg/seed_registry.json`） | `python tools/check_seed_band_free.py --strict --band <LO-HI>`（`--band` 必填） |
 | `market_cash_recorder.py` | 逐件"成交件数 × 成交价"，替代按报价算均价（磁带会重复发未成交单） | 作为库/CLI 使用 |
 
 **新写脚本之前必须做两次检查**（本目录最大的浪费就是重复造同一把尺）：
@@ -456,7 +456,7 @@ replay_catalog/
   截参；任何"按名字 `from main import agent`"的测试对 SUB-001 那类缺陷完全不可见。
 - 确定性必须在**子进程启动前**设 `PYTHONHASHSEED=0`；在函数体内 `os.environ[...] = "0"` 是空操作
   （清点时 24 个工具这么写）。跨包 H2H 的边际结论若未钉 hashseed，一律存疑。
-- 种子带登记是唯一真源：跑任何 outcome-bearing 面板前先 `check_seed_band_free.py --strict`；
+- 种子带登记是唯一真源：跑任何 outcome-bearing 面板前先 `check_seed_band_free.py --strict --band <LO-HI>`；
   探针用的 seed 必须避开登记带（曾有一次冒烟 seed 混进正式带，把 8 簇读成 9 簇）。
 
 

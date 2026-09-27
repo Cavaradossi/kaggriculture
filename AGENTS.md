@@ -29,7 +29,7 @@ Rules:
 
 ## Bootstrap reading order
 
-1. Read this file completely.
+1. Read this file completely. If you are picking the work up cold, read `docs/HANDOVER.md` next: it is the single entry point, and it names the decided route (`docs/ROUTE.md`) and the re-test blacklist (`docs/CLOSED_AXES.md`) that every other document defers to.
 2. Read `docs/COMPETITION_OVERVIEW.md` sections 1 and 3 for the task and scoring frame.
 3. Read `docs/RESEARCH.md` sections 1 and 2 for current state and active conclusions.
 4. For research or planning work, read the selected card in `docs/RESEARCH.md` and its stable contract in `docs/PROBLEM_MAP.md`.
@@ -101,7 +101,10 @@ Before the final submission deadline the operator may declare a sprint window to
 While the window is open, this section decides which process rules bind. The window's dates, the declared
 route, its gate chain and its budget live in `docs/ROUTE.md`, which is the only place they are written down;
 this file stays free of them. When the window closes, every default in the sections below applies again, and
-a conclusion produced under the regime states that it was.
+a conclusion produced under the regime states that it was. If local `main` is ahead of `origin/main`, the
+rule about branching from the latest fetched `origin/main` cannot be satisfied against the documents you were
+sent to read: start the branch from the local handover commit, say so in the branch's first record, and ask
+the operator to push.
 
 The unit of sprint work is a task brief, which replaces the research-card ceremony. A brief is three lines
 recorded in the route section of `docs/RESEARCH.md` before any outcome-bearing run: the single change, the
@@ -158,7 +161,10 @@ evidence paths and caveats.
 
 ## Verification
 
-Run checks proportionate to the change. Submission-affecting changes require the full release set:
+Run checks proportionate to the change. Use the project environment's interpreter for every command
+below (`.venv/Scripts/python.exe` on Windows, `.venv/bin/python` elsewhere); a bare `python` usually has no
+`kaggle_environments`, and `conftest.py` stops collection for exactly that reason. Submission-affecting
+changes require the full release set:
 
 ```bash
 pytest -q
@@ -180,4 +186,4 @@ Before submission or replay analysis, audit the relevant `replay_catalog/*.json`
 - Add one row to `docs/SUBMISSIONS.md` only after an actual upload; update its artifact review only from audited evidence. Mark old submissions without sufficient evidence `LEGACY_NO_REVIEW` rather than reconstructing a narrative.
 - Archive completed campaign detail in `docs/EXPERIMENT_HISTORY.md`; do not duplicate it across current documents.
 
-At handoff, leave the worktree understandable: current conclusions aligned with code, validation recorded, relevant changes committed, and any required remote synchronization command stated for the user to run.
+At handoff, leave the worktree understandable: current conclusions aligned with code, validation recorded, relevant changes committed, `tools/handover_pointer_check.py` reporting no uncommitted or dangling citation, `tools/print_build_id.py` reporting no `-dirty` suffix, and any required remote synchronization command stated for the user to run.

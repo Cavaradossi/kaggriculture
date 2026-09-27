@@ -254,18 +254,27 @@
 所以有 15 行的证据现在能按 `git ls-files` 查到；其余仍按分支算。
 本节的"分支"判定用 `git ls-files` 逐行核过，不是按卡片标题猜的。此外这一轮实测出：
 
-- **约 40 把可复用仪器只在分支上**，其中被点名"以后还会用"的：
-  `tools/recorded_episode_ledger.py`（把逐单位现金记账器指向公开录像并强制逐金币复现——第56/57/60卡的入口，
-  **只有它的驱动脚本合了线**）、`tools/market_absorption_census.py`（闭合
+- **可复用仪器只在分支上**（每条注明能用 `git show <分支>:<路径>` 取到的分支；这份清单由
+  `tools/handover_pointer_check.py` 逐条核过，它把"只存在于别的 ref"单独成一类）：
+  `tools/market_absorption_census.py`（分支 `exp/win/fastsim-item-revenue-instrument`；闭合
   `final_inventory − I0 = sold − town − bought − sold_at_the_floor`，带 9 条契约测试与"地板项缺失即拒收"守卫）、
-  `tools/closed_channel_check.py`（开卡前查某通道是否已被任一支预注册关掉；缺它时曾有 **384 场引擎局**
-  花在 2026-09-19 已判 22 金币/局的回道上）、`tools/real_interaction_g0/g1.py`（RL 卡的吞吐读数
-  **6.34 秒/局、1,096.7 局/小时** 由此产生）、`tools/strategy_module_compose/screen.py`、
-  `tools/point_unit_promotion_rerun.py`、`tools/shed_discard_ceiling.py`、`tools/_selector_gain.py`。
-- 两份**放在 `results/` 里而不在 `tools/` 下**的可复用件：
-  `premium_glut_cliff_20260927/window_ceiling.py`（在引擎 commit 内部读库存，无需排期模型即可给每件货定基准价，
-  本卡全部上界由它产生）与 `fertilizer_spend_vs_sell_20260927/{bound_cycle_cap.py,fertilizer_rule.py}`；
-  `nb_gap_attribution_20260927/replay_arm_strictly.py`（去掉 all-PASS 吞异常后再放录像，防"坏臂读成便宜季"——
-  正文记为**同一隐患第四次复发**）。
+  `tools/closed_channel_check.py`（`exp/win/oss-season-purchase-discipline`；开卡前查某通道是否已被任一支预注册关掉；
+  缺它时曾有 **384 场引擎局** 花在 2026-09-19 已判 22 金币/局的回道上）、
+  `tools/real_interaction_g0.py` 与 `tools/real_interaction_g1.py`（`exp/win/real-interaction-rl`；RL 卡的吞吐读数
+  **6.34 秒/局、1,096.7 局/小时** 由此产生）、`tools/strategy_module_compose.py` 与
+  `tools/strategy_module_screen.py`（`exp/win/oss-compose-purchase-control`）、
+  `tools/point_unit_promotion_rerun.py`（`exp/win/point-unit-promotion-rerun`）、
+  `tools/shed_discard_ceiling.py`（`exp/win/shed-discard-ceiling`）、
+  `tools/_selector_gain.py`（`archive/win/20260926-competing-entries`）。
+- **本轮已合进 main、以前记为"只在分支上"的四件**（09-27 早上的七支合并带进来的，引用前别再按分支找）：
+  `tools/recorded_episode_ledger.py`（把逐单位现金记账器指向公开录像并强制逐金币复现——第56/57/60卡的入口）、
+  `src/agent/experiments/results/premium_glut_cliff_20260927/window_ceiling.py`（在引擎 commit 内部读库存，
+  无需排期模型即可给每件货定基准价，第61卡全部上界由它产生）、
+  `src/agent/experiments/results/fertilizer_spend_versus_sell_20260927/bound_cycle_cap.py` 与
+  `src/agent/experiments/results/fertilizer_spend_versus_sell_20260927/fertilizer_rule.py`、
+  `src/agent/experiments/results/herd_stocking_plan_20260927/replay_arm_strictly.py`
+  （去掉 all-PASS 吞异常后再放录像，防"坏臂读成便宜季"——正文记为**同一隐患第四次复发**）。
+  订正两处旧路径：该目录实名是 `fertilizer_spend_versus_sell_20260927`（本文件曾写 `..._vs_sell_...`），
+  `replay_arm_strictly.py` 住在 `herd_stocking_plan_20260927`（曾写 `nb_gap_attribution_20260927`）。
 - 18 个分支上找不到该卡自己的 `decision.json`（判决写在 `prereg` 的 `status`、或 `results/*.md`、或别处）。
   ⇒ **别把"没有 decision.json"读成"这张卡没结论"**；`tools/replay_catalog.py` 类清点会因此漏判。
