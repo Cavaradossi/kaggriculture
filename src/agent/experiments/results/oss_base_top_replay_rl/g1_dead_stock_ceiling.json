@@ -1,0 +1,82 @@
+{
+ "kind": "g1_dead_stock_ceiling",
+ "captured_at": "2026-09-27T18:06:16.839094+00:00",
+ "source": "python tools/recorded_episode_ledger.py --batch .research/competition-observer/objects --out .scratch/g1_dead_stock_census.json --checkpoint .scratch/g1_dead_stock_ckpt.json --max-seconds 2400  (from D:/project/kaggriculture with the .venv interpreter, 2026-09-27T17:2x-17:5xZ) | then: python src/agent/experiments/results/oss_base_top_replay_rl/g1_value_leftovers.py --census <that file> --out <this file>",
+ "evidence_scope": "Recorded public episodes of the third-party observation pool (top-of-field games), not our own seasons and not the chosen base's own seasons.",
+ "episodes_in_census": 552,
+ "episodes_usable": 248,
+ "episodes_unusable": 304,
+ "unit": "coins per seat-episode, at that seat's realized coins-per-unit",
+ "leftover_units": {
+  "seats": 496,
+  "median": 0.0,
+  "mean": 1.25,
+  "p90": 2,
+  "p95": 7,
+  "p99": 25,
+  "max": 58,
+  "share_exactly_zero": 0.8347,
+  "count_at_or_over_funding_line": 0,
+  "count_at_or_over_detection_floor": 0
+ },
+ "leftover_value_coins": {
+  "seats": 496,
+  "median": 0.0,
+  "mean": 63.97,
+  "p90": 106.2,
+  "p95": 474.0,
+  "p99": 1242.4,
+  "max": 2871.0,
+  "share_exactly_zero": 0.8528,
+  "count_at_or_over_funding_line": 1,
+  "count_at_or_over_detection_floor": 22
+ },
+ "funding_line_coins": 2000.0,
+ "detection_floor_coins": 500.0,
+ "decision_statistic": "median of the per-seat-episode ceiling (registered rule)",
+ "tail_top_seats": [
+  {
+   "episode_id": 113848555,
+   "seat": 0,
+   "team": "M & M & P & Q",
+   "units": 58,
+   "coins": 2871.0
+  },
+  {
+   "episode_id": 114171200,
+   "seat": 1,
+   "team": "M & M & P & Q",
+   "units": 35,
+   "coins": 1515.2
+  },
+  {
+   "episode_id": 113699234,
+   "seat": 0,
+   "team": "Vadim Vasilenko",
+   "units": 27,
+   "coins": 1403.2
+  },
+  {
+   "episode_id": 113699449,
+   "seat": 0,
+   "team": "M & M & P & Q",
+   "units": 24,
+   "coins": 1381.3
+  },
+  {
+   "episode_id": 113422371,
+   "seat": 0,
+   "team": "M & M & P & Q",
+   "units": 29,
+   "coins": 1379.8
+  }
+ ],
+ "seats_at_or_over_funding_line": 1,
+ "verdict": "DECIDED_DEAD_STOCK_CEILING_BELOW_LINE",
+ "caveats": [
+  "Values the leftover inventory that no later step sells. It is an upper bound for a clearance head only: realizing those units earlier would itself move prices, which a fixed-action-flow replay cannot price.",
+  "The maximum in this pool is NOT the ceiling to plan against: the gate reads per-cluster medians, and one tail seat out of 496 cannot carry a card.",
+  "The census' `reproduces` column is not load-bearing here and is not cited: recorded_episode_ledger.py --corrupt-step has not been shown to change the engine outcome, so its known-answer control is unproven.",
+  "The chosen base's own end-of-season inventory is not measured by this file. It is read as a by-product of G0."
+ ]
+}
