@@ -208,7 +208,7 @@ Other behavioral changes still require a separate gate.
 - **Git 纪律**：`main` 是当前事实源；短期实验分支统一命名为 `exp/<os>/<topic>`。不重写已推送历史；实验分支必须在一个可审计里程碑合并。一个实验提交至少应成组包含 preregistration、代码、结果 JSON、结论索引；禁止为同一实验拆出“指令 / 中间输出 / 复述”多个 docs-only 提交。线上提交用 annotated tag `sub/YYYY-MM-DD-<slug>-<submission-id>` 追踪；同一包/同一 lineage 的重提保留多个 submission tag，并在 tag message 标明 shared package lineage。额度不是提交 KPI。
 - **漏预注册处置**：不得在看到结果后补写伪 preregistration。此类实验标为 `UNREGISTERED_POSTHOC`，保留原始产物并另写结构化 decision；只能否定已测试的具体实现，不能授权晋级、读取 holdout 或关闭整个架构族。
 - **远程机器纪律**：Windows/AMD 只运行带 commit SHA 的 `exp/win/<topic>` 实验分支，并把结果 JSON 与命令行参数回传到 `RESEARCH.md`；不得直接改动 `main` 的生产默认参数。过夜作业必须可断点续跑（JSONL 按局追加）、写心跳文件（进程、当前局、开始时刻），并把墙钟写成「局数 × 已测秒/局 × 分割数」，再按约两倍留量。只写 train 局数不算墙钟：`CARD-OSS-0909-ISOLATED-ADOPT` 预注册只报 train 640 局，三门合计约 1920 局，实测约 3 小时。单卡因前提不成立而停止时，机器应接下一条已预注册作业，而不是空转。没有可执行生成器或未读 seed 矩阵时，禁止用旋钮笛卡尔积填满夜间。
-- **环境命名与重建**：`.venv` 永远表示当前 main 的默认引擎；`python tools/bootstrap_env.py` 从 `requirements-dev.txt` + `requirements-engine.txt` 重建它。历史复现使用 `.venv-kaggriculture-<version>`，例如 `--historical` 创建 1.32.6。禁止通过移动/重命名 venv 目录升级；venv 内脚本和 `.pth` 可能含绝对路径。所有 `.venv*` 均不进入 Git 或 package。
+- **环境命名与重建**：`.venv` 永远表示当前 main 的默认引擎；`python tools/bootstrap_env.py` 从 `requirements-dev.txt` 装依赖、从 `tools/engine_contract.py` 取引擎版本（`requirements-engine.txt` 只给人和 `conftest.py` 的报错信息看，由 `tests/t0_contract/test_environment_bootstrap.py` 钉住它不漂移；改版本只改 `engine_contract`）。历史复现使用 `.venv-kaggriculture-<version>`，例如 `--historical` 创建 1.32.6。禁止通过移动/重命名 venv 目录升级；venv 内脚本和 `.pth` 可能含绝对路径。所有 `.venv*` 均不进入 Git 或 package。
 
 ### 0.1 当前索引与路线档案
 

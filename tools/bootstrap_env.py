@@ -10,8 +10,13 @@ import venv
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CURRENT_VERSION = "1.32.7"
-HISTORICAL_VERSION = "1.32.6"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools import engine_contract
+
+CURRENT_VERSION = engine_contract.PACKAGE_VERSION
+HISTORICAL_VERSION = engine_contract.HISTORICAL_PACKAGE_VERSION
 
 
 def default_target(historical: bool) -> Path:
