@@ -863,6 +863,20 @@ replay 的里程碑、阶段与长前缀可提出 option 假设，不能证明�
 
 现金恒等式适合核验奖励；机制约束可作 action mask、辅助 loss 或合法任务生成器；经验证的局部模型可提供 rollout/representation 辅助。但现金闭合不证明模拟器等价，surrogate 上改进也不保证引擎上改进。深度、表格与规则基线应按数据覆盖、任务误差和完整计算预算比较；无需先假定原子策略必然失败或复杂模型必然胜出。历史见[学习路线](EXPERIMENT_HISTORY.md#route-learning)与[选择器路线](EXPERIMENT_HISTORY.md#route-selector)。
 
+有限时域、完整日志与 γ=1 允许先回归剩余回报：`M_t=本席现金−对席现金`，`Y_t=M_T−M_t`。
+它估计采样行为策略下的 value，不是另一 θ 的因果改善；同状态的 V 对不同 θ 没有不同分数。
+候选排序需要可审计的后状态/动作条件标签接口、即时收益及后续策略假设，另由独立活对手干预验证。
+当前现金与终局的高相关可能只来自现金存量承接；先比较零剩余价值/当前现金基线，不能据相关性推出决策机会或 loss 权重。
+
+pinball@0.10 估计下分位数阈值，CVaR10 是下尾均值；outcome 的尾部与候选相对对照的配对改善尾部也不同。
+Huber 估计稳健位置，一般不严格等于条件均值；混合回归/分类损失须明确目标缩放与梯度尺度。
+只对验证数据进行架构选择、对校准数据拟合 isotonic，封存 test 不拟合任何量。
+isotonic 不创造排序信息。按固定视野/上下文报告排序；完整候选 regret 需要真实候选结果，不能仅由已推荐 top-k 推算。
+
+拍不是独立样本，同局双席和邻拍共同分组；重复轨迹、教师版本、日期与行为家族的关联需报告。
+训练随机种子方差不代替按 episode/seed cluster 估计的采样不确定性。筛少候选可能减少总试验量，
+但不自动改变单一候选效应的配对方差、功效或晋级门。具体后段实现规格见 `docs/ROUTE.md` §8。
+
 ### D.3 公开 ML route selector：把学习问题压到少量 option ranking
 
 在 `2026-09-18T07:12:32.966907+00:00` 捕获的 `mzcao7/kaggriculture-2476-8-peak-lightgbm-xgboost` notebook 入口及其来源命令、文件哈希见 [capture record](../replay_catalog/references/oss-captures-2026-09-18-latest.json)。该记录的 `lineage_status=UNCLASSIFIED_PENDING_DEDUP`；不能据旧叙述把整个 Dataset 资产已审计当作事实。

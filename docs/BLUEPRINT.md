@@ -703,6 +703,7 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 | E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |
 | E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |
 | 离线 ML | research-only | main 已有选择器与吞吐审计资产；后续 BC/PPO 分支集成状态查 RESEARCH；尚无已晋级模型 |
+| TOP 后段价值模型 | specification-draft | 合同见 ROUTE §8、VALUE-01/BASE-RL-01；V 离线，线上消费者另验。G0 接点证据在独立分支（RESEARCH §4.21）；θ 评分接口、支持/切分和有效上界未就绪，不授权训练或 G2 |
 | 对手台 | infrastructure-ready / panel-refresh-required | `replay_catalog/opponent_shelf.json` 提供加载身份；G0 互异不证明现时强度或完整行为异构。新卡须冻结当前 promotion control 与新鲜异构考官，合同见 TESTING / EVAL-01 |
 | 磁带工厂 | Stage 0 ready | `tools/tape_factory.py` 录回放 16/16 过门；证据 `src/agent/experiments/results/offline_tape_factory/`；不授权搜盘、改根包或上传 |
 | 0909 败局机制 | diagnostic-ready | `tools/loss_mechanisms.py`；`CARD-0909-LOSS-MECHANISMS` 已 `DECIDED_ACCEPT_DIAGNOSTIC`；option 草稿不是搜盘授权；不改根包 |

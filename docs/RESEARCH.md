@@ -5,13 +5,19 @@
 
 ## 1. 当前状态
 
+**2026-09-28 接手后的当前读法**：旧路线支已按操作者要求合入 main `c58ea38`；新支
+`exp/win/shepherds-head-reachability` 的修正版 G0 已收口 `G0_PASS_NO_PROMOTION`（§4.21，33局）。
+TOP 回放价值学习仍是主路线，没有训练或晋级结果。旧 §4.20 未执行草案撤销；下一阶段 G1 为 DRAFT，
+需先冻结 θ评分接口、TOP日期/episode切分、泄漏/支持覆盖与同单位有效上界，当前没有新的 `PLAN_READY` 任务。
+后段价值规格的批判性审查已落 `docs/ROUTE.md` §8，审查记录见 §4.22；仅文档/源码核查，无训练或新增引擎局。
+本段取代下面旧状态里“唯一就绪项/PLAN_READY”的现在时，不改变那些记录的历史事实。
+
 **组合裁定（2026-09-27T11:55Z，操作者点名，优先级高于本文件此前所有组合判断）**：冲刺期只剩一条主路线
 ——**开源基座 ＋ TOP 选手回放训练的后段决策头**，其余方法/手段/路线为它让路。路线规格（15 个形式化要素、
 门链 G0-G3、数据合同、预算、停止条件、未定项）住在 **`docs/ROUTE.md`**，不再住在带日期的预注册 JSON 里；
 合同＝`docs/PROBLEM_MAP.md` 的 `BASE-RL-01`，制度＝`AGENTS.md` 的 **Sprint regime**（三条任务简报取代卡片手续，
-门禁一条不降）。唯一就绪项＝**§4.18**（class `PRODUCTION_CANDIDATE`，分支 `exp/win/oss-base-top-replay-rl`）。
-基座候选 `80b97ae30c0f`（今日 16 簇面板唯一过门不输）优先、melon 线 `3a6f9948ab10` 备选；
-数据面今天实测：每日档案头部即最高评分配对，抽样 120 局 100% 复现（DONE/DONE、720 步、reward＝引擎末拍现金）。
+门禁一条不降）。**§4.18** 保留组合层路线，具体运行是否就绪以本节顶部和最新任务收口为准。
+基座已由操作者钉死 shepherds `80b97ae30c0f`；旧“melon备选”及错名哈希按 ROUTE §1撤回。
 仍归操作者的：槽位内容、上传执行、带次登记、`restore_eligible`、push。现查读数见 `docs/HANDOVER.md` §2。
 
 **组合状态（2026-09-26 21:2xZ，夜间到货筛查之后）**：21:05Z 再扫公开内核页（`dateCreated` 60 条与 `dateRun` 25 条，全部 ref 都已在跟踪台账里），今晚唯一一份手里没有的字节是两份发布同源的 `main.py`（`1cb28df50353`）。配对量完：它对 `nb1-shepherds-ledger`、`v15-market-stack`、`v53-opening-signature` **三条判负**（−4,136…−4,279 金币/簇，各 0/8 同向簇），对现役在槽件未判定，判决 `DECIDED_ARRIVAL_NOT_STRONGER`（见 §4.11），按"只有新的最强代码才上传"今晚无可上传对象。
@@ -1085,20 +1091,19 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
   （该隐患在本卡被记为第四次复发）。
 - **保留项**：缺口本身与番茄这条产线的存在性没有被否证；被否的是"用现有空闲劳动补出来"这一种取法。
 
-### 4.18 PLAN_READY 第68卡（当前主路线，操作者 2026-09-27 点名）：开源基座 ＋ TOP 选手回放训练的后段决策头（`CARD-OSS-BASE-TOP-REPLAY-RL-20260927`，lane `learning`，class `PRODUCTION_CANDIDATE`，分支 `exp/win/oss-base-top-replay-rl`，路线规格 `docs/ROUTE.md`）
+### 4.18 当前主路线（G0 已通过，G1 待定）：开源基座 ＋ TOP 选手回放训练的后段决策头（`CARD-OSS-BASE-TOP-REPLAY-RL-20260927`，lane `learning`，class `PRODUCTION_CANDIDATE`，路线规格 `docs/ROUTE.md`）
 
 - **规格的位置**：本节只留组合判断；15 个形式化要素、门链、数据合同、预算、停止条件与未定项全部在
   **`docs/ROUTE.md`**。原来的 50 字段预注册 JSON 已折进该文件（机器校验记录留在提交 `e2ecf89`），
   因为冲刺制度不把路线规格放在一个带日期的文件里。
 
 - **操作者的组合裁定（本条的授权来源）**：冲刺期只剩这一条夺冠路线，**其余方法/手段/路线全部为它让路**。
-  因此本条是组合层当前唯一 `PLAN_READY`；§4.1–§4.17 的判负结论不变，任何想重开已判负轴的做法都要先申请组合重排，
-  不得自行开工。上面 §4.1–§4.16 各处"本文件没有 `PLAN_READY`"的旧表述按本条作废（那是判定当时的事实）。
+  本条保留唯一组合路线，**不表示 G1 实施已 PLAN_READY**；最新阻塞见 §4.22。
+  §4.1–§4.17 的判负结论按其测量范围保留，重开关闭轴仍须操作者裁定，不能用本规格审查代替。
 - **本条只留组合判断**：假设、15 个形式化要素、门链 G0-G3、算力与停止条件、数据合同与泄漏控制、未定项清单
   全部在 `docs/ROUTE.md`；开工读那份文件，不要靠对话复述。制度口径读 `AGENTS.md` 的 **Sprint regime**：
   一条任务三条（唯一变化／冻结对照／停止条件）写在 `docs/RESEARCH.md`，先写后跑；门禁一条不降。
-- **基座候选**：`80b97ae30c0f`（shepherds，今日 16 簇面板唯一过门不输：2 胜 0 负 2 未分辨）优先；
-  `3a6f9948ab10`（melon 线，11 胜 2 负）为备选。二者都与在槽 `56506987` 同作者血缘 ⇒ 上槽时另一槽不得再押 haideptry。
+- **冻结基座**：shepherds `80b97ae30c0f`，身份链与血缘约束见 ROUTE §1；production、incumbent 与此基座分开标识。
 - **本条不做的**：端到端动作模仿、在线搜索/大模型推理、"更多磁带"、把公开榜读数当晋级依据。
 
 ### 4.19 任务简报（路线第 1 条，G1 零引擎局）：基座出厂即关的"后段放行/清算"两层值多少钱
@@ -1131,7 +1136,10 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
   基座 `80b97ae30c0f` 自己收工时剩几件**没测**。这半是 G0 的顺带读数（末拍 `private.shed` 与 `hands` 求和，
   不额外花局）⇒ G0 跑数时一并出。**若基座自己每局剩 ≥2,000 金币，本判定就地推翻并开 G2**；否则这条轴关闭。
 
-### 4.20 任务简报（路线第 2 条，G0 可达性与仪器自检）：季中放行阀，不是末拍清算
+### 4.20 已撤销的未执行简报：季中放行阀
+
+以下草案未执行；2026-09-28 操作者批准先合旧分支再开新分支，以 §4.21 取代。
+它在已判定分支上登记第二条任务、窗口早于 day 20、且 32 格预算未乘齐对照与考官，不能据此开跑。
 
 - **唯一变化**：在基座 `haideptry/the-shepherds-ledger-herd-safe-sovereign@80b97ae30c0f` 的**季中放行阀**上
   加 θ（配额档 × 放行商品），即 `_r36_reserve` 的运行期重绑 `:5839` → 实现 `:3987`（窗口 `192 ≤ step < 696`）；
@@ -1142,6 +1150,88 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
   ③ 网格 **32 格**（配额 4 档 × 商品 8）在 A 带次选格、B 带次认格，两带次符号不一致 ⇒ 判未分辨并停，不挪门槛、不加带次赌显著性。
 - **预算**：G0 ≤64 局（含同字节自检与开火统计）；G2 若开门 32 格 × 16 簇 × 2 座 ≈ 1,000 局 ≈ 12 分钟 @14 worker；
   跑前 `check_seed_band_free.py --strict --band <LO-HI>`。class 仍是 `PRODUCTION_CANDIDATE`（同一路线卡，不重开组合）。
+
+### 4.21 已收口任务：shepherds-head-reachability（修正版 G0）
+
+**资产定位**：以下工具与结果在分支 `exp/win/shepherds-head-reachability` 的提交 `442e5a7`，尚未合 main。
+本次规格审查选择性带入文档说明，不复制或宣称已集成该分支代码/结果；可用 `git show 442e5a7:<下列仓库路径>` 读取。
+
+- **唯一变化**：在冻结 shepherds 整包最终绑定的 `_r36_reserve` 加离线可观测接点；OFF 仅计数，ON 仅在 `day >= 20` 且 `step < 696` 跳过本次 reserve，作为强制开火的仪器阳性对照，不是候选策略或收益搜索。TOP 回放价值学习仍是主路线，本任务不训练、不枚举 θ、不读取 holdout。
+- **冻结对照**：`80b97ae30c0fd5ec8ef333c5dfd97ee363a0abff13c1a7481c6ae15d941994a7` 原字节；身份与 `dist/sub-nb1-shepherds-ledger-isolated.tar.gz` 内 main.py 逐位核对。G0 考官为同基座与 v53 `20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e`，不构成 G2 面板。每个 seed×考官×座位运行原件、原件重跑、OFF、强制 ON 四臂，动作和状态指纹均保存。
+- **停止条件**：同字节/OFF 全轨迹不等、异常/非法动作、接点不可达或强制 ON 没有最终动作差即停止并报缺陷；通过也只判 G0，禁止据此晋级或开启 G2。机制上界未证 ≥2,000/簇，本任务不宣称获得资助。预算最多 33 局＝2 seed×2 考官×2 座×4 臂＋1 次恢复重跑；单次最多 8 局、`--max-seconds 60`，局间内容寻址缓存＋带 RNG 状态的任务队列检查点，重跑一局验证恢复位相同。
+
+本分支 `exp/win/shepherds-head-reachability` 从操作者要求先合并后的本地 main `c58ea38` 创建；未 push，远端尚无这些路线提交。主目录用户未提交项留在主目录。
+seed `260928100-260928101` 于开跑前由 `check_seed_band_free.py --strict --band 260928100-260928101` 检查：242 份 registry、缓存 0 行、FREE；另核 pending 文件不重叠。正式 registry 不写；实际消费随 decision.json 交操作者登记。
+产物统一在 `src/agent/experiments/results/shepherds-head-reachability/`；离线工具 `tools/shepherds_head_reachability.py`。控制 pin 1.32.7 与引擎 SHA-256；进程启动前 `PYTHONHASHSEED=0`；双方 `IsolatedFileAgent(reload_on_reset=True)`；不下载语料，当前磁盘大于 60 GB。
+G1 旧结果 §4.19 仅是第三方 TOP 库存描述：估值改为季均成交价、source 有占位符、未测基座，不能当成本基座的清算上界；不修改旧结果、不回填预注册。
+
+**收口（2026-09-27T18:54:36Z，Sprint regime）**：`G0_PASS_NO_PROMOTION`，本分支判定即停。
+33局＝32注册格＋1局恢复重跑；8/8同字节、8/8 OFF 的双方动作、合法观测与完整状态指纹均一致，
+四个考官内 seed 簇的配对 margin 差精确0（仅2个不同 seed，不虚报成4个独立随机种子）。
+8/8强制 ON 有最终动作差，每局19–107拍，首差在step481或483；每局216次日20+接点调用，
+原接点7–33次实际动作改写。调用/尝试数与成交数分栏记录，未把跳过次数称作新增成交。
+33/33跑满720状态行、每席719次调用、DONE/DONE、reward与末拍现金逐位相等；外层0异常、0 schema非法、0异常status。
+缓存按输入/代码/引擎哈希隔离，恢复重跑动作与状态相同；不宣称支持引擎中途快照。
+8个基座对照格末拍库存按可见报价折算均0，但样本小且是描述量，不据此关闭架构或宣称收益上界。
+结果与完整逐臂指纹：`src/agent/experiments/results/shepherds-head-reachability/decision.json`，
+`checkpoint.json`、`resume-verification.json`、`games/`；实际消费band260928100-260928101已写pending，registry未改。
+验证：新增定向20 passed；默认1488 passed / 4 skipped / 1 failed / 95 deselected，唯一红仍是四张老卡缺判定；
+boundary/provenance通过。详见同目录`validation.json`。未运行release：生产文件零改动，ON是离线阳性对照，不可打包上线。
+**下一瓶颈**：G1必须先把TOP回放的outcome价值与动作因果价值区分，再冻结语料切分/泄漏/支持覆盖。
+训练架构、θ域与≥2000/簇机制上界均未就绪，所以不把下一任务标PLAN_READY，不执行旧32格搜索；不改变基座与主路线。
+
+### 4.22 已完成规格审查：late-value-specification（2026-09-28，非实验）
+
+**授权与范围**：操作者要求批判审查 V_k 方案并沉淀文档。本任务从本地 main `c58ea38` 新建
+`exp/win/late-value-specification`；main领先远端，遵照 Sprint regime 使用本地接手提交，未push。
+仅选择性移入已审计G0的 ROUTE/PROBLEM_MAP/RESEARCH 文档修正，G0资产仍在 §4.21 的独立分支。
+未训练、未下载语料、未读取封存集、未生成新候选、未运行新引擎局；因此本条没有实验收益判定或新卡预注册。
+
+**判断**：方向保留，原稿不能直接作为完整实施规格。审查后的单一规格在 `docs/ROUTE.md` §8；
+稳定边界在 MODELING D.2，接口在 VALUE-01/BASE-RL-01，实施就绪程度在 BLUEPRINT §15。
+关键修正：V(s)到θ评分缺接口；剩余回报与配对改善不可混用；q10不是CVaR；
+train/validation/calibration/sealed test分工；离线V与线上消费者分开预算；
+修正背包活体动物、杂草/空畜舍、单位身份、特征维数、参数数与日终RNG相位。
+旧BC/PPO局部失败不关闭整个方法族，当前也不授权重跑关闭轴。
+
+**核查时间**：`captured_at=2026-09-27T19:19:54.471838+00:00`，北京时间2026-09-28；
+`kind=local_source_and_arithmetic_check`。`source` 为下面完整 venv 命令，同时计算源码哈希与结构/预算算术。
+**源码核查**：pin `kaggle-environments==1.32.7`；`kaggriculture.py` SHA-256
+`bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e`。
+来源为本地安装源码，字段/相位定位见 ROUTE §8.3；非外部实时强度观测，不沿用旧榜分、磁盘余量或上游活跃度作论据。
+
+**算术复核**：原155输入网络的trunk=36,790、三头=645、合计37,435；示例GRU(5,64)=13,632，
+共51,067且未含集合塔。原草案对手6维再加现金差实际为7维，拼接156维。
+96候选的单带五考官需15,360候选局；top2+冻结对照的两带预算示例960局，连G0为993局。
+这些是结构/预算算术，不是训练结果、已选模型或已授权引擎预算；可复算命令如下（在此分支工作目录运行）：
+
+```powershell
+@'
+import hashlib, json
+from datetime import datetime, timezone
+from pathlib import Path
+import torch
+from torch import nn
+import kaggle_environments
+n = lambda m: sum(p.numel() for p in m.parameters())
+trunk = nn.Sequential(nn.LayerNorm(155), nn.Linear(155,128), nn.SiLU(), nn.Dropout(.1), nn.Linear(128,128), nn.SiLU())
+heads = nn.ModuleList([nn.Linear(128,1), nn.Linear(128,1), nn.Linear(128,3)])
+gru = nn.GRU(5,64,batch_first=True)
+pin = Path(kaggle_environments.__file__).parent / 'envs/kaggriculture/kaggriculture.py'
+print(json.dumps({'captured_at':datetime.now(timezone.utc).isoformat(),'kind':'local_source_and_arithmetic_check','torch':torch.__version__,'engine':kaggle_environments.__version__,'engine_sha256':hashlib.sha256(pin.read_bytes()).hexdigest(),'trunk':n(trunk),'heads':n(heads),'trunk_heads':n(trunk)+n(heads),'gru_example':n(gru),'subtotal':n(trunk)+n(heads)+n(gru),'concat_corrected':sum([4,18,8,6,7,17,16,16,64]),'candidate_games':8*4*3*16*2*5,'budget_example':(2+1)*2*16*2*5+33}))
+'@ | D:/project/kaggriculture/.venv/Scripts/python.exe -
+```
+
+**当前决定**：审查完成；训练/G1实施仍为 DRAFT，原因是 θ语义与评分接口、日期/episode分组、
+基座消费分布覆盖、同单位有效上界、选择指标阈值与全成本预算尚未冻结。
+不新增 `PLAN_READY`，不将语料抽取前置，也不把 `NOT_IDENTIFIED` 写成整条价值学习判负。
+下一运行仍需一分支一任务，三条简报先于实施和结果；所有操作者专属动作归属不变。
+
+**文档验证**：`git diff --check` 通过；`tools/provenance_gate.py --check` 通过；
+`tools/handover_pointer_check.py`（含参数检查）：missing=0、untracked=0，分支资产可经已命名ref解析。
+本任务仅改文档，未重复默认pytest或发布局；G0测试记录及四张旧卡的已知失败保留在 §4.21，未代操作者填判定。
+远程同步未执行；若操作者决定保存此审查分支，命令为
+`git -C D:/project/kaggriculture-wt/late-value-specification push -u origin exp/win/late-value-specification`。
 
 ## 5. 证据与维护规则
 /代码事实以 pin 和确定性测试为准；开源来源、top-tier 回放、自身回放分别记录，不混用因果与相关。
@@ -1172,3 +1262,17 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
   说明：强度差不在运行时、不在输入供给、不在卖法与排序，而在冻结磁带没有排进去的生产量。
 - 常驻仪器：`tools/overage_profile.py`（实录局内逐回合计时＋关掉收集器重跑＋代际计数），
   `--fallback-probe` 模式给出坏载荷韧性表。
+
+### 4.23 late-value-learning：已批准实施，PLAN_READY（2026-09-28）
+
+CARD-LATE-VALUE-LEARNING-20260928；class FOUNDATION（建造），submission_capable=false，distance_to_upload=未定。
+操作者明确授权。合同BASE-RL-01/VALUE-01及ROUTE §9；仅教师剩余现金差预测，不做θ或生产变更。
+分支exp/win/late-value-learning从本地main c58ea3898781a52c52c1bc446c2e268126ecdb29起步（Sprint未推例外），
+选择性取回017f948已审查五文档；主工作树已有修改不动，远端同步归操作者。
+- 唯一变化：冻结静态编码器加16拍GRU；两固定架构×种子0/1/2完成真实训练验证。
+- 冻结对照：静态14679参数、结构化Ridge(alpha1)、零及时钟/margin基线；三日整组shuffle seed0共用split，ROUTE §9冻结详细配置。
+- 停止条件：先冒烟与逐位恢复；下载30GB/准备2h/磁盘60GB/冒烟15min/训练每次30min共3h/评估15min任一耗尽即停；不足384降96，再不足仅冒烟DATA_INSUFFICIENT，不降低教师标准；结束STOP_AND_REPORT。
+
+关闭轴检查：在库选带价值模型/动作学生/PPO旧失败不覆盖本次教师回报预测，不重开其收益或部署结论。
+训练前冻结名单/文件哈希/封存排除/近重复组/split；结果在src/agent/experiments/results/late-value-learning，raw/权重在忽略目录。
+本简报先于实现和结果运行；工程完成与增量预测信号分开判定。
