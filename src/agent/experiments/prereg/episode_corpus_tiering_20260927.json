@@ -14,6 +14,14 @@
 
   "revision_at_registration": "A first draft of this file estimated the local corpus at about 150 episodes and registered a 4.7 GB download of five sampled days. Both were wrong and nothing was run against them: the local corpus is 2,420 distinct episode ids, so the calendar probe needs 24 episodes rather than 150 and the cap drops to 1.5 GB. The draft is replaced here before any measurement, and that replacement is recorded rather than quietly overwritten.",
 
+  "revision_A1_before_any_readout": {
+    "registered_at": "2026-09-27T05:56:00+00:00",
+    "what_changed": "A staff post read after this file was written but before any tier number was produced redefines what the official index columns mean. The per-day dataset is built by ordering that day's episodes by the average rating of the two agents playing and then taking up to 20 GiB of replays. So the score columns are agent ratings, not episode cash, and episode count per day tracks replay weight rather than how many strong games a day had.",
+    "what_that_does_to_the_question_as_first_posed": "The calendar premise loses its main apparent support before being tested: the archive is already ordered by rating and truncated by bytes, so every published episode sits above that day's rating cut, and the falling daily episode count is an artefact of replays getting bigger. Date is therefore not a free quality axis, and a rising median in the index is a rising field rating, not a richer season.",
+    "what_survives_unchanged": "Every gate, every threshold, the download cap, the call cap and the stop conditions. What is added is one more ladder to read, and the requirement that the two ladders be reported apart rather than pooled.",
+    "source": "https://www.kaggle.com/competitions/kaggriculture/discussion/731215 (Bovard Doerschuk-Tiberi, Kaggle staff, posted 2 months ago), read 2026-09-27T05:54Z; the byte-cap consequence is stated independently in that thread by Georgy Mamarin, rank 339, posted 15 days ago, who measures 22.0 MiB per replay on Jul 31 against 31.1 MiB on Sep 11 and 928 episodes against 657."
+  },
+
   "method_family": ["SUPERVISED_ML"],
   "decision_scope": "FULL_POLICY",
   "deployment_form": "HYBRID_FALLBACK",
@@ -51,7 +59,7 @@
       "id": "H1_calendar_ladder",
       "claim": "A later episode is a better teacher.",
       "predicted_if_true": "Winner's achieved final money rises with the episode's date, and so does the within-episode winner-minus-loser margin.",
-      "competing_effect_registered_in_advance": "Final money is a co-moving quantity: the whole field's cash level rose 4.4 times between July and September while the top of the board did not move at all. A positive date trend in raw money is therefore not evidence of better decisions. The card must report the margin ladder next to the money ladder and say which of them moves."
+      "competing_effect_registered_in_advance": "Two effects push the same way as H1 and must not be read as decision quality. First, the daily set is selected by rating and cut at 20 GiB, so a later day contributes fewer and heavier episodes rather than better ones. Second, in-episode cash is a co-moving quantity across the season archive: the index's rating column rose about four-fold between July and September, and whether the cash inside the replays moved with it is a measurement this card has to make rather than assume. The card therefore reports a rating ladder from the index and a cash ladder from the episodes separately, and says which of them moves."
     },
     {
       "id": "H2_information_share",
@@ -87,6 +95,7 @@
     {
       "id": "G1_tiering",
       "readings": [
+        "R0 two ladders on the calendar axis, reported apart and never pooled: the day-level average rating the official index publishes, and the day-level in-episode cash this card measures from the replays. If the rating ladder rises while the cash ladder does not, the calendar premise is a property of the rating scale and the tier variable must be built inside the episode.",
         "R1 three tier variables on the same episodes: raw achieved final money, the within-episode winner-minus-loser margin, and money standing relative to the same calendar day's sample. Report the rank agreement between them. This is the answer to which axis measures quality: if raw money and relative standing disagree, the calendar premise is a scale artefact and any selection rule must use the relative variable.",
         "R2 the date ladder of H1 on each of the three variables with its standard error over the crawled days and the two probe days, so a flat top is stated as a measurement and not as an opinion.",
         "R3 the information share of H2: per episode whether either seat is one of our own teams and whether each seat's team can be named at all, plus usable demonstration positions per gigabyte.",
