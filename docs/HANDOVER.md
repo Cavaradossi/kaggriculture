@@ -114,7 +114,7 @@ python tools/live_slot_strength_panel.py --submissions .scratch/subs.csv --snaps
 
 | 动作 | 现状 | 需要操作者给的东西 |
 |---|---|---|
-| `git push`（领先多少：`git rev-list --count origin/main..HEAD`） | 未授权 | 一句"push" |
+| `git push`（领先多少：`git rev-list --count origin/main..HEAD`） | 未授权。**推之前 `origin/main` 上没有 `docs/ROUTE.md`、`docs/CLOSED_AXES.md` 和 Sprint regime**，所以任何新分支只能从本地 handover 提交（tag `baseline/handover-ready-20260927`）开，而不是从 `origin/main` 开——`AGENTS.md` 那条"从最新 fetched origin/main 建分支"在未推送期间按此执行 | 一句"push" |
 | 上传/换槽 | 沙箱不自动上传；面板只给方向 | 一句"传 X／不传"，命令由我给出后由操作者执行 |
 | `restore_eligible` 翻旗（latest-two 安全锚） | 现查：`grep -c '"restore_eligible": true' replay_catalog/submission_artifacts.json`；归档件的哈希逐位验证由 `tests/t0_contract/test_artifact_recoverability.py` 做 | 指定翻哪 2–3 行（我没有替你翻） |
 | 4 张老卡无判定 | `day_option_compiler`/`e6_opp`/`opening_book`/`opening_book_prefix` 的档案里**给不出可引用的判定原话**；`tools/card_verdict_backfill.py` 已改成"不能原话引用就不写"。这就是 `pytest` 剩的那 1 红 | 要么手写原话，要么明确授权给"约定之前的卡"加显式豁免（＝改门禁） |
@@ -124,6 +124,10 @@ python tools/live_slot_strength_panel.py --submissions .scratch/subs.csv --snaps
 `tools/oss_anchor_triage.py:285` 饱和判据写错；`fastsim_gate.py:183` 无条件 `return 0`；
 `fastsim_g2_screen.py:37` 用 z 分位当 t；提交的 `tools/fastsim/rollout.exe` 无哈希钉与等价性测试；
 `main.py:196` `read_text()` 未带 encoding；`main.py:250-257` 磁带加载失败会静默 720 回合 PASS 且每回合重试；
-仓库**没有任何 CI**；`tools/` 里近一半脚本只活在未合并分支上（人口现查 `git ls-files tools/ | wc -l`，
-分支独有清单与清点方法见 `docs/CLOSED_AXES.md` §八），约 40 把可复用仪器（含
-`recorded_episode_ledger.py`、`market_absorption_census.py`、`closed_channel_check.py`）未合入 main。
+仓库**没有任何 CI**；`tools/` 的人口现查 `git ls-files tools/ | wc -l`，"哪些仪器只在分支上"现查
+`docs/CLOSED_AXES.md` §八（那份清单由 `tools/handover_pointer_check.py` 逐条核过，每条都注了可取到它的分支名）；
+`recorded_episode_ledger.py` 本轮已合进 main，`market_absorption_census.py` 与 `closed_channel_check.py` 仍在分支上。
+另两处本轮查到但没修的：根目录 `sub.tar.gz` 与 `dist/sub-oss-0909-isolated-56146840.tar.gz` 同哈希
+（`3a728681…`），可这个哈希不在任何被跟踪文件里（`ART-OSS-0909-ISOLATED` 行缺 `package_sha256`）
+⇒ 按现有登记它过不了 `submission_guard` 的哈希核对；以及 `tools/oss_ladder.py` 不传 `--seed-band` 时
+会静默使用它自己那份历史带，那份带在缓存里已有约 7,900 行而 `check_seed_band_free.py` 看不见（§5 已警告）。
