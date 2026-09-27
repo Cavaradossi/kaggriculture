@@ -64,7 +64,8 @@
   "960048-960143",
   "960208-960271",
 "8700-8707",
-  "8720-8727"
+  "8720-8727",
+  "8800-8811"
  ],
  "historical_reuse_audit": {
   "status": "KNOWN_METHODOLOGICAL_DEFECT",
@@ -1693,5 +1694,12 @@
  },
  "closed_blocks": [
   "5554-5569"
- ]
+ ],
+ "single_step_deviation_ceiling": {
+  "card": "CARD-SINGLE-STEP-DEVIATION-CEILING-20260927",
+  "reference_recording_band": "8800-8811",
+  "registered_before_implementation": "2026-09-27T04:04Z",
+  "freedom_scan": "tools/check_seed_band_free.py --strict --band 8800-8811 reported FREE against 253 registry copies and 60,625 structured reservations with all refs and worktree working copies scanned",
+  "reservation_status": "claimed for reference recording and simulator replays; the two paired engine re-checks named in the card budget take the first two seeds of the band and are recorded here when they run"
+ }
 }
