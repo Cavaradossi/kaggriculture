@@ -1,0 +1,304 @@
+{
+ "card_id": "CARD-FERTILIZER-SPEND-VERSUS-SELL-20260927",
+ "class": "PRODUCTION_CANDIDATE",
+ "lane": "market",
+ "decided_at": "2026-09-27T03:45:00+00:00",
+ "verdict": "DECIDED_FERTILIZER_DELIVERY_UNREACHABLE_BY_A_WRAPPER",
+ "budget": {
+  "preregistered_cap_for_G2": 256,
+  "ladder_games_on_registered_bands": 704,
+  "packages_in_those_games": 10,
+  "games_per_package": {
+   "d84bb60b0547": 128,
+   "5a158f4dba6e": 64,
+   "6411fba03fb7": 64,
+   "7f6f75b7048f": 64,
+   "a477fcff7d91": 64,
+   "ae6737cdf915": 64,
+   "b36b6025ce95_control": 64,
+   "b36b6025ce95": 64,
+   "c2b0e3d257d4": 64,
+   "d84bb60b0547_copy": 64
+  },
+  "note": "the shipped base appears twice its share because it is the reference on both bands; the extra candidate keys are the same arms rebuilt after instrument fixes",
+  "games_outside_the_ladder_cache": {
+   "total": 154,
+   "gate_G1_no_op_proof": 128,
+   "reachability_census": 16,
+   "damaged_observation_seasons": 10
+  },
+  "overrun": 602,
+  "why_it_grew": [
+   "the cap priced one screen and the card ran three arms",
+   "the gate G1 no-op proof is itself 128 seasons and the preregistration did not price it",
+   "the arm's source is hashed to name it, so each of the two instrument fixes (counters for the census, then the rule-off switch) cost a fresh 64-season pass for the affected arm"
+  ],
+  "what_was_not_touched": "no sealed band, no network, no online search, production defaults unchanged, nothing packaged",
+  "lesson_for_the_next_card": "budget the gate list, not the screen: a proof that a wrapper is inert and a counter census are engine games too"
+ },
+ "gates": {
+  "G0_bound": {
+   "verdict": "PASS_ON_THE_BOUND",
+   "coins_per_season_after_our_own_supply": {
+    "mean": 5021.7,
+    "median": 4980.5,
+    "p05": 3836.0
+   },
+   "funding_line_coins": 2000.0,
+   "detail": "g0_decision.json"
+  },
+  "G1_implementation": {
+   "verdict": "PASS",
+   "rule_off_reproduces_the_base_action_for_action_and_cash_for_cash": {
+    "cells_compared": 64,
+    "every_cell_identical": true,
+    "off_key": "3cad2316208f",
+    "disagreements": []
+   },
+   "malformed_observations": {
+    "cases": 11,
+    "cases_without_a_usable_action": [],
+    "seasons_run_on_damaged_observations": 10,
+    "every_one_finished": true
+   },
+   "side_finding": "with private or market stripped the season still runs to 720 steps but ends on the starting 3,000 coins, so those two fields carry the whole shipped policy; the wrapper stays legal, the base simply stops acting"
+  },
+  "G2_paired_screen": {
+   "arms": [
+    {
+     "arm": "replace_any",
+     "what_it_may_touch": "arm A: retarget whatever the tape chose",
+     "candidate": "b36b6025ce95",
+     "band": [
+      8740,
+      8747
+     ],
+     "games": 192,
+     "per_examiner": {
+      "ahmed_v53": {
+       "mean_gain_per_cluster": -40288.8,
+       "median_gain_per_cluster": -43325.5,
+       "standard_error": 3699.3,
+       "clusters_better_than_base": "0/8",
+       "beyond_500": true,
+       "beyond_two_standard_errors": true,
+       "floor_reading": -40288.8,
+       "floor_kind": "the candidate against a byte-identical copy of itself"
+      },
+      "melon_chassis": {
+       "mean_gain_per_cluster": -41514.8,
+       "median_gain_per_cluster": -42449.5,
+       "standard_error": 5533.5,
+       "clusters_better_than_base": "0/8",
+       "beyond_500": true,
+       "beyond_two_standard_errors": true,
+       "floor_reading": -41514.8,
+       "floor_kind": "the candidate against a byte-identical copy of itself"
+      },
+      "population_donor": {
+       "mean_gain_per_cluster": -50706.9,
+       "median_gain_per_cluster": -50495.2,
+       "standard_error": 3598.3,
+       "clusters_better_than_base": "0/8",
+       "beyond_500": true,
+       "beyond_two_standard_errors": true,
+       "floor_reading": -50706.9,
+       "floor_kind": "the candidate against a byte-identical copy of itself"
+      },
+      "shepherds_ledger": {
+       "mean_gain_per_cluster": -41339.2,
+       "median_gain_per_cluster": -42070.5,
+       "standard_error": 4888.2,
+       "clusters_better_than_base": "0/8",
+       "beyond_500": true,
+       "beyond_two_standard_errors": true,
+       "floor_reading": -41339.2,
+       "floor_kind": "the candidate against a byte-identical copy of itself"
+      }
+     },
+     "worst_mean_gain": -50706.9,
+     "best_mean_gain": -40288.8,
+     "clears_the_funding_line_on_any_edge": false
+    },
+    {
+     "arm": "idle_only",
+     "what_it_may_touch": "arm B1: only a unit the tape left with no verb, standing where it is",
+     "candidate": "7f6f75b7048f",
+     "band": [
+      8750,
+      8757
+     ],
+     "games": 192,
+     "per_examiner": {
+      "ahmed_v53": {
+       "mean_gain_per_cluster": -89.5,
+       "median_gain_per_cluster": -84.5,
+       "standard_error": 42.5,
+       "clusters_better_than_base": "2/8",
+       "beyond_500": false,
+       "beyond_two_standard_errors": true,
+       "floor_reading": 0.0,
+       "floor_kind": "the shipped base against a byte-identical copy of itself"
+      },
+      "melon_chassis": {
+       "mean_gain_per_cluster": -67.1,
+       "median_gain_per_cluster": -104.5,
+       "standard_error": 88.3,
+       "clusters_better_than_base": "2/8",
+       "beyond_500": false,
+       "beyond_two_standard_errors": false,
+       "floor_reading": 0.0,
+       "floor_kind": "the shipped base against a byte-identical copy of itself"
+      },
+      "population_donor": {
+       "mean_gain_per_cluster": -128.6,
+       "median_gain_per_cluster": -31.0,
+       "standard_error": 64.0,
+       "clusters_better_than_base": "2/8",
+       "beyond_500": false,
+       "beyond_two_standard_errors": true,
+       "floor_reading": 0.0,
+       "floor_kind": "the shipped base against a byte-identical copy of itself"
+      },
+      "shepherds_ledger": {
+       "mean_gain_per_cluster": -199.2,
+       "median_gain_per_cluster": -173.0,
+       "standard_error": 33.3,
+       "clusters_better_than_base": "0/8",
+       "beyond_500": false,
+       "beyond_two_standard_errors": true,
+       "floor_reading": 0.0,
+       "floor_kind": "the shipped base against a byte-identical copy of itself"
+      }
+     },
+     "worst_mean_gain": -199.2,
+     "best_mean_gain": -67.1,
+     "clears_the_funding_line_on_any_edge": false
+    },
+    {
+     "arm": "idle_move",
+     "what_it_may_touch": "arm B2: as B1, and an idle carrier may step onto an adjacent plant",
+     "candidate": "5a158f4dba6e",
+     "band": [
+      8750,
+      8757
+     ],
+     "games": 192,
+     "per_examiner": {
+      "ahmed_v53": {
+       "mean_gain_per_cluster": -2831.1,
+       "median_gain_per_cluster": -2638.5,
+       "standard_error": 816.9,
+       "clusters_better_than_base": "0/8",
+       "beyond_500": true,
+       "beyond_two_standard_errors": true,
+       "floor_reading": 0.0,
+       "floor_kind": "the shipped base against a byte-identical copy of itself"
+      },
+      "melon_chassis": {
+       "mean_gain_per_cluster": -1898.4,
+       "median_gain_per_cluster": -2234.5,
+       "standard_error": 1077.1,
+       "clusters_better_than_base": "1/8",
+       "beyond_500": true,
+       "beyond_two_standard_errors": false,
+       "floor_reading": 0.0,
+       "floor_kind": "the shipped base against a byte-identical copy of itself"
+      },
+      "population_donor": {
+       "mean_gain_per_cluster": -758.6,
+       "median_gain_per_cluster": -1427.5,
+       "standard_error": 2033.5,
+       "clusters_better_than_base": "3/8",
+       "beyond_500": true,
+       "beyond_two_standard_errors": false,
+       "floor_reading": 0.0,
+       "floor_kind": "the shipped base against a byte-identical copy of itself"
+      },
+      "shepherds_ledger": {
+       "mean_gain_per_cluster": -3227.6,
+       "median_gain_per_cluster": -2535.5,
+       "standard_error": 707.6,
+       "clusters_better_than_base": "0/8",
+       "beyond_500": true,
+       "beyond_two_standard_errors": true,
+       "floor_reading": 0.0,
+       "floor_kind": "the shipped base against a byte-identical copy of itself"
+      }
+     },
+     "worst_mean_gain": -3227.6,
+     "best_mean_gain": -758.6,
+     "clears_the_funding_line_on_any_edge": false
+    }
+   ],
+   "acceptance": "mean beyond 500 coins and beyond two standard errors, and at or over the 2,000 funding line",
+   "verdict": "FAIL_ON_EVERY_ARM",
+   "best_gain_on_any_cell": -67.1,
+   "cells_at_or_over_the_funding_line": 0
+  },
+  "G3_release": "not run: G2 did not clear"
+ },
+ "reachability": {
+  "why_measured_separately": "the gate asks whether the mechanism pays; this asks whether any rule that leaves the tape alone can even reach the plants the bound counted. A negative on reachability is a different ending than a negative on value and says more about what to build next.",
+  "census": [
+   {
+    "arm": "idle_only",
+    "seasons": 8,
+    "examiner": "melon_chassis",
+    "feedable_plants_seen_per_season": 194.4,
+    "fired_per_season": 3.2,
+    "walked_onto_per_season": 0.0,
+    "targets_the_tape_was_already_using_per_season": 190.2,
+    "share_of_seen_targets_reached": 0.0165,
+    "rule_errors": 0.0
+   },
+   {
+    "arm": "idle_move",
+    "seasons": 8,
+    "examiner": "melon_chassis",
+    "feedable_plants_seen_per_season": 211.0,
+    "fired_per_season": 6.9,
+    "walked_onto_per_season": 12.1,
+    "targets_the_tape_was_already_using_per_season": 201.9,
+    "share_of_seen_targets_reached": 0.09,
+    "rule_errors": 0.0
+   }
+  ],
+  "coins_per_season_the_bound_said_was_available": 4980.5,
+  "fertilizer_units_a_season_a_wrapper_can_spend": 19.0,
+  "note": "the census counts what the arm itself saw at every turn of real seasons against one frozen examiner, so it is the arm's own view of its reach, not an outside estimate"
+ },
+ "instrument_findings": {
+  "same_bytes_floor_on_this_rig": 0.0,
+  "detail": "the shipped base played against a byte-identical copy of itself returned zero gain in every cell and identical cash in all 64 seed-and-seat pairs, so with the tested package always on the same side of the pairing there is no loading-order bias to subtract. The plus-minus four hundred floor recorded by earlier panels came from a design where the tested side swapped, not from this one",
+  "readings_reproduced_across_rebuilds": "arms B1 and B2 were measured three times, once before the census counters were added and twice after, and all eight cells came back digit for digit the same, which is the proof that the added counters changed no behaviour",
+  "arm_A_ran_before_the_counters": "its staged bytes are still the ones measured, and it did not need the census, but its own control was the candidate copied rather than the base copied"
+ },
+ "reading": "Our recorded seasons show about 5,022 coins of fertilizer value a season left on the table, and the value is real: the arithmetic of a fertilized watered day is pinned by the engine and tested. What a wrapper cannot do is reach it. In eight seasons the idle arm stood on a plant worth feeding 194 times a season and was allowed to act 3 times, because in every other case the unit on that tile had a verb the tape gave it. The one arm that ignores that constraint - retargeting a chosen turn - loses 41,000 coins a cluster, and the compromise that only moves units the tape left idle still loses 760 to 3,230. So the fertilizer is not sitting unsold because nobody thought of feeding it; it is sitting unsold because in a taped policy the unit standing on the right tile is never free, and buying that tile back costs more than the bonus.",
+ "consequence": "The axis closes for reachability, not for value, and that points the next build at a specific thing: a plan that decides where each unit stands on the day a plant produces, with the fertilizer purchase and the routing in the same plan. That is a plan-generation change and cannot be an overlay on somebody else's turn list.",
+ "not_claimed": [
+  "nothing about fertilizer in general: only about delivery by wrapper on this package",
+  "the bound is read from recorded seasons, which are not paired clusters, so it sizes the mechanism and does not price a win",
+  "the per-walk cost implied by the difference between arm B1 and arm B2 is an order of magnitude from eight clusters, not a measured coefficient",
+  "no candidate, no package, no upload"
+ ],
+ "evidence": [
+  "g0_decision.json",
+  "fertilizer_headroom_bound.json",
+  "fertilizer_cycle_cap_bound.jsonl.gz",
+  "G1_noop_idle_only.json",
+  "G1_fallback_idle_only.json",
+  "G1_census_idle_only.json",
+  "G1_census_idle_move.json",
+  "G2_arm_a_paired.json",
+  "G2_idle_only_paired.json",
+  "G2_idle_move_paired.json"
+ ],
+ "band_registration": "8740-8747 for arm A and 8750-8757 for arms B1 and B2, each checked FREE with tools/check_seed_band_free.py --strict before its run and recorded in src/agent/experiments/prereg/seed_registry.json",
+ "instrument": "fertilizer_rule.py (build, selftest, census, measure) and check_g1.py (noop, fallback)",
+ "decision_of_record": {
+  "stop_condition_consumed": "G2 mean under 500 or inside two standard errors",
+  "next_card_owner": "operator",
+  "only_remaining_action_for_the_leaderboard": "which two packages occupy the slots at the deadline, which is the operator's call"
+ }
+}

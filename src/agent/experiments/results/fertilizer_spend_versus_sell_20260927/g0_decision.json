@@ -1,0 +1,44 @@
+{
+ "card_id": "CARD-FERTILIZER-SPEND-VERSUS-SELL-20260927",
+ "gate": "G0",
+ "decided_at": "2026-09-27T02:58:30+00:00",
+ "verdict": "PASS_ON_THE_BOUND",
+ "question": "Could spending our own collected fertilizer on plants rather than selling it have paid at all, on the seasons we actually played?",
+ "method": "bound_cycle_cap.py reads each recorded season's plant tiles at every dusk, splits each plant into cycles at each observed harvest, and credits only the cycles that were watered inside their production window, still short of max_yield by at least two, and not already fertilized. A cycle is worth min(events, max_yield - base - events) extra units, over the three days a unit of fertilizer covers. The bonus arithmetic is pinned by tests/t0_contract/test_fertilizer_cycle_cap.py.",
+ "evidence": {
+  "rows": "fertilizer_cycle_cap_bound.jsonl.gz, 1,847 recorded seasons, zero unreadable",
+  "report": "fertilizer_headroom_bound.json",
+  "own_seasons": 1634,
+  "top_tier_seasons": 213
+ },
+ "bound_per_own_season": {
+  "net_at_median_fertilizer_price": {"mean": 5395.6, "median": 5343.0, "p05": 4147.0, "p95": 6715.0},
+  "net_after_selling_our_own_bonus_volume_into_the_pinned_curve": {"mean": 5021.7, "median": 4980.5, "p05": 3836.0},
+  "share_of_seasons_at_or_over_the_line": 1.0,
+  "blunt_half_value_cross_check": {"mean": 970.2, "median": 1025.5, "p05": 80.5},
+  "why_the_curve_number_and_not_the_half_number": "recovering the market inventory from the posted price and selling the added quantity through market_price costs 5 percent of gross, not 50, because a season's bonus volume is 15 melon and 74 wheat units against a book of ten thousand; the half-value variant assumes a collapse the pinned curve does not produce at this size"
+ },
+ "per_crop": {
+  "MELON": {"cycles": 19783, "bonus_units": 23974, "net": 5316846, "after_own_supply": 6135871},
+  "WHEAT": {"cycles": 60932, "bonus_units": 121864, "net": 1709269, "after_own_supply": 4900329},
+  "STRAWBERRY": {"cycles": 9611, "bonus_units": 12287, "net": 1549225, "after_own_supply": 2022021},
+  "CARROT": {"cycles": 10417, "bonus_units": 10417, "net": 218330, "after_own_supply": 767715},
+  "TOMATO": {"cycles": 66, "bonus_units": 126, "net": 22711, "after_own_supply": 25403},
+  "reading": "the totals are over 1,634 seasons; per season melon is about 3,255 coins of net, wheat 1,046, strawberry 948, carrot 134, so the rule has to be crop aware and wheat is the thin part"
+ },
+ "peer_check": {
+  "top_twelve_cycles_with_spare_room_per_season": 91.1,
+  "top_twelve_fertilize_actions_per_season": 169.2,
+  "reading": "the leaders spend more units than this reader finds creditable cycles, which means part of what they buy is time - a cycle shortened enough to fit another harvest before the season ends - and this bound prices none of that. The count of ongoing cycles the season cut short is reported per season but never converted to coins.",
+  "their_own_bound": {"mean": 3900.5, "median": 3762.0}
+ },
+ "caveats_carried_forward": [
+  "no walking cost: a hand has to stand on the tile, which the bound does not charge",
+  "units are counted, not verified as harvestable before the season ends for one-shot crops",
+  "a recorded season is not a paired cluster, so the funding line is a size reference here",
+  "the bound cannot show that a rule which acts on it wins games; that is G2 against a frozen examiner"
+ ],
+ "walking_cost_caveat_checked_at": "the two G2 arms below are exactly that caveat measured: one pays no walking, the other spends idle turns walking, and the difference between them is the cost of the walk",
+ "next_gate": "G1. Write the rule as an overlay on the shipped composite at tag sub/2026-09-26-melon-chassis-population-late-takeover-56575557, built at 072d635 on exp/win/melon-contested-book-capacity, and prove that with the rule off the package reproduces the base action for action and cash for cash on the same seeds. G2 then prices it on a band registered free before the run.",
+ "not_done": "no rule written, no engine game run, nothing packaged, nothing uploaded"
+}

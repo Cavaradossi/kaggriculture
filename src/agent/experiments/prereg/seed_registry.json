@@ -13,19 +13,18 @@
   "1400-1591",
   "1600-1791",
   "2272-2471",
-  "2500-2507",
   "2472-2479",
+  "2500-2507",
   "2510-2701",
   "2710-2909",
   "2910-2973",
   "3982-4205",
-  "260906000-260906095",
   "4206-4397",
   "4400-4411",
   "4412-4603",
   "4964-4971",
-  "5100-5107",
   "5000-5007",
+  "5100-5107",
   "5200-5295",
   "5300-5331",
   "5356-5363",
@@ -61,14 +60,18 @@
   "7248-7263",
   "7264-7279",
   "7280-7295",
+  "8700-8707",
+  "8720-8727",
+  "8740-8747",
+  "8750-8757",
   "960048-960143",
   "960208-960271",
 "8700-8707",
   "8720-8727",
   "8730-8737",
-  "8800-8811"
- ],
- "historical_reuse_audit": {
+  "8800-8811",
+"260906000-260906095"
+"historical_reuse_audit": {
   "status": "KNOWN_METHODOLOGICAL_DEFECT",
   "range": "0-23",
   "affected_preregs": [
@@ -806,8 +809,18 @@
    "branch": "exp/win/oss-mechanism-telemetry",
    "purpose": "Read why v53 beats melon out of the packages' own telemetry and the engine's own coin ledger, after CARD-MELON-COUNTER-STACK-20260925 closed the module-transplant route. Also prices the standing local-versus-online contradiction: shepherds-ledger beats v53 locally by +881 (39W9L, three generations) yet reads 2057.0 on the board against v53's frozen 2306.6.",
    "bands": [
-    {"lo": 7264, "hi": 7279, "seats": 2, "use": "G1 observation, 4 pairings, no gameplay edit"},
-    {"lo": 7280, "hi": 7295, "seats": 2, "use": "G2 intervention, read only if G1 names a difference above one band scatter"}
+    {
+     "lo": 7264,
+     "hi": 7279,
+     "seats": 2,
+     "use": "G1 observation, 4 pairings, no gameplay edit"
+    },
+    {
+     "lo": 7280,
+     "hi": 7295,
+     "seats": 2,
+     "use": "G2 intervention, read only if G1 names a difference above one band scatter"
+    }
    ],
    "band_verification": "tools/check_seed_band_free.py reported FREE for both bands against 270 registry copies read from every ref and every worktree working copy, with 0 ladder-cache rows",
    "precision": "the same matchup carries a band-to-band scatter of 754 coins on 16-cluster bands, so this card claims nothing below 1,500 coins",
@@ -1696,11 +1709,21 @@
  "closed_blocks": [
   "5554-5569"
  ],
+<<<<<<< HEAD
  "single_step_deviation_ceiling": {
   "card": "CARD-SINGLE-STEP-DEVIATION-CEILING-20260927",
   "reference_recording_band": "8800-8811",
   "registered_before_implementation": "2026-09-27T04:04Z",
   "freedom_scan": "tools/check_seed_band_free.py --strict --band 8800-8811 reported FREE against 253 registry copies and 60,625 structured reservations with all refs and worktree working copies scanned",
   "reservation_status": "claimed for reference recording and simulator replays; the two paired engine re-checks named in the card budget take the first two seeds of the band and are recorded here when they run"
+=======
+ "fertilizer_spend_versus_sell": {
+  "card": "CARD-FERTILIZER-SPEND-VERSUS-SELL-20260927",
+  "g2_paired_screen": "8740-8747",
+  "reservation_status": "8740-8747 consumed by arm A (replace_any, DECIDED negative); 8750-8757 consumed by the idle-slot arms",
+  "g2_arms": {
+   "idle_only_and_idle_move": "8750-8757"
+  }
+>>>>>>> exp/win/fertilizer-spend-versus-sell
  }
 }
