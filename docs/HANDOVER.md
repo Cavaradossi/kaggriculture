@@ -85,6 +85,15 @@ STALE 重采样、capability 三态、Hot/Warm/Cold 与压缩护栏、里程碑�
 | 上传前最后一道闸 | `tools/submission_guard.py`（包哈希＋`fingerprint_v1`＋latest-two＋restore 五条件） | 秒级 |
 | 证据可引用性 | `tools/provenance_gate.py --check/--report/--seed` | 秒级；现况 **147 条声明／可引 122／不可引 25**（另 8 个零引用的不可引用件已移入 `references/uncited/`，那里只放不能引也不能回填的文件） |
 | 回放编目 | `tools/replay_catalog.py audit`＋`tools/replay_io.py` | 秒级（**空清单不再报 OK**） |
+| 第三方观察池的下载与**退出** | `tools/observe_competition.py {run,status,cleanup,parse-replay}`；`cleanup` 默认干跑，加 `--apply` 才删 | 池现 7.85 GB＝248 局 episode（7.72 GB）＋292 notebook；默认参数（保留 7 天／缓存 8 GB／磁盘下限 15 GB）下**回收 0**，收到 `--retention-days 3 --cache-gb 2 --free-gb 60` 时**可回收 87 局＝2.77 GB，保护 161 局** |
+
+**回放退出机制的正确用法**（三件工具只有第一件管这个池）：`observe_competition.py cleanup` 的保护集是
+**算出来的**——被跟踪文件引用到的 episode ＋ `state.json` 的 `own_results`（活跃提交的自家局）＋
+`pins.json` 里显式钉住的 id，其余按保留天数／缓存上限／磁盘下限裁。
+`replay_catalog.py build` 不能指向这个池（`objects/` 混放 episode 与 `kernel-metadata.json`，
+strict 发现会拒绝）；`retain_replays.py` 是按**提交台账**分 hot/warm/cold 的，指到池上会找到 0 局。
+删掉的局可按 episode id ＋日期括号从官方每日数据集重取（`kaggle datasets download -f <id>.json
+kaggle/kaggriculture-episodes-<date>`），所以现在不必为了省磁盘而删。
 
 三个必踩过的坑：**入口按位置解析**（任何 `from main import agent` 都看不见 SUB-001 那类缺陷，用
 `kaggle_environments.agent.get_last_callable`）；**`PYTHONHASHSEED=0` 必须在子进程启动前设**（函数体内设是空操作，24 个工具这么写过）；
