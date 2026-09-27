@@ -132,3 +132,6 @@ python tools/live_slot_strength_panel.py --submissions .scratch/subs.csv --snaps
 （`3a728681…`），可这个哈希不在任何被跟踪文件里（`ART-OSS-0909-ISOLATED` 行缺 `package_sha256`）
 ⇒ 按现有登记它过不了 `submission_guard` 的哈希核对；以及 `tools/oss_ladder.py` 不传 `--seed-band` 时
 会静默使用它自己那份历史带，那份带在缓存里已有约 7,900 行而 `check_seed_band_free.py` 看不见（§5 已警告）。
+**归档正文断档是制度选择不是丢记录**：`docs/EXPERIMENT_HISTORY.md` 的日期节按新在前排列，`grep -n "^### 2026-09-" docs/EXPERIMENT_HISTORY.md | head -1`
+读到的是 `### 2026-09-20`，09-21 之后没有新节，`docs/history/*` 对 09-24…27 是 0 条；这两周的判定住在 `docs/RESEARCH.md` 与 `docs/CLOSED_AXES.md`，
+逐臂产物按 §5 那条取回命令拿。Sprint regime 暂停的正是"实验历史索引"这道手续。
