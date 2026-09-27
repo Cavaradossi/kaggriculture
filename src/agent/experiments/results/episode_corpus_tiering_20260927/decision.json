@@ -1,0 +1,122 @@
+{
+ "card_id": "CARD-EPISODE-CORPUS-TIERING-20260927",
+ "class": "FOUNDATION",
+ "lane": "learning",
+ "decided_at": "2026-09-27T06:43:34+00:00",
+ "gates": {
+  "G0_instrument": {
+   "verdict": "PASS",
+   "episodes_whose_digest_was_cross_checked_with_the_catalog": 1101,
+   "calendar_join_share": 0.9991793188346327,
+   "failures": {
+    "replay_exactness_failures": [],
+    "digest_mismatches": [],
+    "positions_do_not_add_up": false
+   }
+  },
+  "G1_tiering": {
+   "named_seat_share": 1.0,
+   "floor": 0.6666666666666666,
+   "floor_met": true,
+   "coverage": {
+    "dated": 2435,
+    "distinct_days": 16,
+    "parsed": 2437,
+    "rows": 2438,
+    "unreadable": 1
+   }
+  },
+  "G2_decision": "selection rule and budget table below; no training run is authorised here"
+ },
+ "verdict": "DECIDED_CORPUS_SIZE_IS_BOUNDED_AND_INFORMATION_IS_THE_CONSTRAINT",
+ "hypotheses": {
+  "H1_calendar_ladder": {
+   "registered_prediction": "the winner's cash in a later episode is higher",
+   "winner_cash_ladder": "indistinguishable from flat",
+   "within_episode_margin_ladder": "indistinguishable from flat",
+   "raw_cash_and_date_relative_standing_agreement": 0.9856662304548172,
+   "cash_and_margin_agreement": 0.18348291415755158,
+   "verdict": "NOT SUPPORTED: the calendar does not carry decision quality"
+  },
+  "H2_information_share": {
+   "registered_prediction": "fewer than half the episodes are third-party teachers",
+   "third_party_episode_share": 0.30077964710709887,
+   "episodes_containing_one_of_our_seats": 1704,
+   "demonstration_share_of_positions": 0.9970962704600373,
+   "ambiguous_bare_default_share_of_positions": 0.0015148406510737246,
+   "verdict": "SUPPORTED",
+   "what_this_costs": "a position is only a demonstration if a seat that is not ours chose it, so the usable count is the third-party share times the demonstration share"
+  },
+  "H3_sparse_reward_profile": {
+   "registered_prediction": "cash at day 10 already ranks the season the way final cash does",
+   "rank_correlation_of_cash_with_final_at_day": {
+    "5": -0.0484,
+    "10": 0.1648,
+    "15": 0.3474,
+    "20": 0.6114,
+    "25": 0.8342
+   },
+   "median_absolute_cash_still_to_come": {
+    "5": 98769,
+    "10": 97135,
+    "15": 77335,
+    "20": 50544,
+    "25": 27974
+   },
+   "spread_of_final_cash": 33017.0,
+   "verdict": "NOT SUPPORTED: the season is decided late",
+   "why_it_matters": "if standing at day 10 does not rank the finish, a value label placed early is predicting something only weakly related to the return, and the late days carry most of the signal",
+   "day_20_correlation": 0.6114200269027817
+  }
+ },
+ "sizing": {
+  "third_party_demonstrations_per_episode_drawn": 431.9,
+  "whole_archive_step_seat_positions": 58040640,
+  "whole_archive_episodes": 40306,
+  "episodes_published_per_day_now": 596,
+  "days_until_deadline": 3.72,
+  "episodes_the_feed_can_still_add_before_the_deadline": 2216,
+  "third_party_positions_the_whole_archive_could_yield": 17406751,
+  "note": "the feed is byte-capped, so the archive is a finite pile rather than a growing one; the only quantity that grows before the deadline is about 596 episodes a day"
+ },
+ "price_list": {
+  "ceiling_before_deadline": "The feed publishes about 596 episodes a day and is shrinking; every day of slack costs about 5,900 days of the current feed for 300,000 episodes, which is why that figure cannot be an official-episode count.",
+  "price": {
+   "1M_demonstration_positions": {
+    "days_of_the_official_feed_at_596_episodes": 1.1685684490815167,
+    "episodes_at_measured_yield": 696.466795652584,
+    "gigabytes_at_measured_yield": 23.26311103290252
+   },
+   "20M_demonstration_positions": {
+    "days_of_the_official_feed_at_596_episodes": 23.371368981630336,
+    "episodes_at_measured_yield": 13929.33591305168,
+    "gigabytes_at_measured_yield": 465.2622206580504
+   },
+   "5M_demonstration_positions": {
+    "days_of_the_official_feed_at_596_episodes": 5.842842245407584,
+    "episodes_at_measured_yield": 3482.33397826292,
+    "gigabytes_at_measured_yield": 116.3155551645126
+   }
+  },
+  "whole_official_feed_dated_by_this_crawl": 11800
+ },
+ "selection_rule": {
+  "sort_key": "third_party seat (neither seat is one of our teams), then the within-episode margin, then the date-relative cash standing; never raw cash alone",
+  "why_not_raw_cash": "raw cash and date-relative standing agree almost perfectly inside our corpus, but raw cash and margin barely agree, and margin is what says one seat out-decided the other",
+  "demonstrations_per_gigabyte": 42986.51193237377,
+  "yield_measured_on_episodes": 93,
+  "yield_caveat": "the per-gigabyte figure can only be computed for episodes whose day listing was crawled far enough to name them, which biases it toward the cheapest ids; the per-episode figure carries no such bias"
+ },
+ "not_claimed": [
+  "public leaderboard score is a dynamic observation and the opponent pool turns over within weeks; nothing here ranks two teams",
+  "an episode looking strong is not the same as an action being good at the step it was taken; counterfactual value needs the paired engine gate, which this card does not run",
+  "the calendar ladder is measured on a handful of days and a mechanical prefix of each day, so it is reported with its standard error and must not be read as a trend law",
+  "no learner was trained on this corpus here, and a large consumable count is not a claim that a learner can use it"
+ ],
+ "evidence": [
+  "src/agent/experiments/results/episode_corpus_tiering_20260927/inventory.json",
+  ".research/episode_corpus_tiering_20260927/scan.jsonl",
+  ".research/episode_corpus_tiering_20260927/crawl.json"
+ ],
+ "instrument": "tools/episode_corpus_tiering.py"
+}

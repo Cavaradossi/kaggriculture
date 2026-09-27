@@ -306,7 +306,9 @@ def position_classes(replay: dict) -> tuple[Counter, dict[int, float], Counter]:
 def scan_one(path: pathlib.Path, exact: dict[int, str], brackets, catalog: dict[int, dict]) -> dict:
     episode_id = file_episode_id(path)
     day, precision = date_for(episode_id, exact, brackets)
-    record = {"path": str(path.relative_to(replay_root_of(path))), "episode_id": episode_id,
+    relative = str(path.relative_to(replay_root_of(path)))
+    record = {"path": relative, "collection": "probe" if "corpus-tiering-probe" in relative else "held",
+              "episode_id": episode_id,
               "bytes_on_disk": path.stat().st_size}
     try:
         replay = replay_io.load_episode(str(path))
@@ -516,7 +518,6 @@ def stage_report(args) -> int:
     total_positions = sum(row["positions"] for row in usable)
     demonstrations = sum(row["position_classes"]["active_with_action"] for row in usable)
     ambiguous = sum(row["position_classes"]["active_bare_default"] for row in usable)
-    downloaded_bytes = sum(feed_sizes.get(row["episode_id"], row["bytes_on_disk"]) for row in usable)
     days = defaultdict(list)
     for row in usable:
         if row.get("date"):
@@ -544,6 +545,27 @@ def stage_report(args) -> int:
                                       and all(row["teams"])) / max(1, len(usable)),
         "calendar_join_share": len(dated) / max(1, len(usable)),
     }
+    listed = [(row, feed_sizes[row["episode_id"]]) for row in usable
+              if row["episode_id"] in feed_sizes]
+    listed_demonstrations = sum(row["position_classes"]["active_with_action"] for row, _ in listed)
+    listed_bytes = sum(size for _, size in listed)
+    held_group = [row for row in usable if row.get("collection") != "probe"]
+    probe_group = [row for row in usable if row.get("collection") == "probe"]
+
+    def rate(group: list) -> dict:
+        if not group:
+            return {"episodes": 0}
+        return {"episodes": len(group),
+                "third_party_episode_share": sum(1 for row in group if row["third_party"]) / len(group),
+                "demonstrations_per_episode": sum(row["position_classes"]["active_with_action"]
+                                                  for row in group) / len(group)}
+
+    # The held corpus is 70 percent our own games because of how it was collected, so its third-party
+    # rate describes our shelf. Only the mechanically picked probe measures what a new download of a
+    # day's listing actually returns, and the price list has to be built on that one.
+    collection_split = {"held_corpus": rate(held_group), "mechanical_probe": rate(probe_group),
+                        "probe_days": sorted({row["date"] for row in probe_group if row.get("date")})}
+
     readings = {
         "R1_tier_variables": {
             "spearman_raw_money_versus_date_relative_standing": spearman(raw_money, standing),
@@ -571,27 +593,45 @@ def stage_report(args) -> int:
             "ambiguous_bare_default_positions": ambiguous,
             "demonstration_share_of_positions": demonstrations / max(1, total_positions),
             "ambiguous_share_of_positions": ambiguous / max(1, total_positions),
-            "feed_bytes": downloaded_bytes,
-            "demonstrations_per_gigabyte": demonstrations / max(1, downloaded_bytes / 1e9),
+            # Yield per gigabyte is only meaningful against the size a download costs, which is the
+            # listing's uncompressed byte count. Most held files are gzipped on disk and most ids sit
+            # past the first crawled page of their day, so mixing the two would invent a number.
+            "yield_measured_on_episodes_with_listing_bytes": len(listed),
+            "listing_bytes_in_that_subset": listed_bytes,
+            "demonstrations_per_gigabyte": listed_demonstrations / max(1e-9, listed_bytes / 1e9),
+            "demonstrations_per_episode": demonstrations / max(1, len(usable)),
+            "yield_note": "the subset is the episodes whose day listing was crawled far enough to "
+                          "contain them, which biases it toward the cheapest-to-name ids; the "
+                          "per-episode figure carries no such bias",
         },
+        "R3b_collection_split": collection_split,
         "R4_sparse_reward_profile": reward_sparsity_profile(usable),
     }
+    price_group = probe_group or usable
+    price_basis = ("mechanical probe" if probe_group else "held corpus, because the probe has not run")
+    third_party_demonstrations_per_draw = (
+        sum(row["position_classes"]["active_with_action"] for row in price_group if row["third_party"])
+        / max(1, len(price_group)))
     price = {}
     for target in (1_000_000, 5_000_000, 20_000_000):
-        yield_per_gigabyte = readings["R3_information_share"]["demonstrations_per_gigabyte"]
-        price[f"{target // 1_000_000}M_demonstration_positions"] = {
-            "gigabytes_at_measured_yield": target / max(1e-9, yield_per_gigabyte),
-            "episodes_at_measured_yield": target / max(1e-9, demonstrations / max(1, len(usable))),
-            "days_of_the_official_feed_at_596_episodes": target
-            / max(1e-9, demonstrations / max(1, len(usable)) * 596),
-        }
+        for label, per_episode in (("all_positions", demonstrations / max(1, len(usable))),
+                                   ("third_party_positions_only", third_party_demonstrations_per_draw)):
+            if not per_episode:
+                continue
+            price[f"{target // 1_000_000}M_{label}"] = {
+                "episodes_to_draw": int(target / per_episode),
+                "gigabytes_at_listing_size": target / max(1e-9, per_episode)
+                                             * (listed_bytes / max(1, len(listed))) / 1e9,
+                "days_of_the_official_feed": target / max(1e-9, per_episode) / 596.0,
+            }
     readings["R5_price_list"] = {
+        "priced_on": price_basis,
+        "third_party_demonstrations_per_episode_drawn": round(third_party_demonstrations_per_draw, 1),
         "whole_official_feed_dated_by_this_crawl": len(feed_sizes),
         "price": price,
-        "ceiling_before_deadline": "The feed publishes about 596 episodes a day and is shrinking; "
-                                  "every day of slack costs about 5,900 days of the current feed for "
-                                  "300,000 episodes, which is why that figure cannot be an "
-                                  "official-episode count.",
+        "ceiling_before_deadline": "The feed publishes about 596 episodes a day and the archive holds "
+                                   "40,306 in total, so 300,000 episodes is 7.4 times everything that "
+                                   "exists; about 2,400 more episodes can appear before the deadline.",
     }
     report = {"card_id": "CARD-EPISODE-CORPUS-TIERING-20260927", "generated_at": now_utc(),
               "coverage": {"rows": len(rows), "parsed": len(usable), "unreadable": len(rows) - len(usable),
