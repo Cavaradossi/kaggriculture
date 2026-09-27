@@ -1,0 +1,48 @@
+{
+ "card": "CARD-HERD-STOCKING-PLAN-20260927",
+ "ordinal": "第60卡",
+ "branch": "exp/win/herd-stocking-plan",
+ "class": "PRODUCTION_CANDIDATE",
+ "submission_capable": true,
+ "distance_to_upload": "one overlay in the shipped entry; release verification (G4) is the only stage between a passing G3 and an upload request",
+ "status": "PREREGISTERED",
+ "captured_at": "2026-09-27T00:55:00+00:00",
+ "amendment_before_any_run": "Registered first as build+place+feed. The stage-0 ledger below showed reference seasons at the same herd size we run, so raw structure count is not the deficit; the same ledger showed animals standing unfed. The card therefore keeps one object (spend unit-turns the shipped plan leaves idle on animal work) and stages it: arm A completes the service the plan leaves undone, arm B adds build and stocking on top. Neither arm has been run at the time of this amendment.",
+ "question": "Can a deterministic overlay that spends only the unit-turns the shipped tapes already leave on PASS raise animal product throughput enough to clear the funding line?",
+ "hypothesis": "An animal needs one FEED per day (or it escapes after the second consecutive unfed day), one CARE for the yield bonus, and a HARVEST before its holding cap. Where the tapes leave a worker idle for the rest of the day while an animal is unfed, uncared or capped, filling that turn with the missing order raises sold animal units, and because the sell and liquidation logic is untouched those units are realised at the prices the tapes already get, so paired season cash rises.",
+ "stage0_ledger": {
+  "source": ".research/herd_budget/stage0_all.txt over replay/admitted (16 episodes, 32 seats, read-only, no engine run)",
+  "engine_facts": "HARVEST on an animal tile moves yield_units into the standing worker; FEED takes 1 WHEAT from that worker and must repeat daily; CARE only converts to +1 on the next fed production day, so product per action slot is the same with or without it, while product per animal doubles; BUILD_COOP/BUILD_PASTURE are free and need a tile that is None; PLACE needs the worker standing on a matching structure with no animal; one action per worker per turn; hands are cleared at dusk and re-hired inside the day, so no position or backpack survives the day boundary; shedCapacity 100 is shared by bought animals, produce and WHEAT.",
+  "readings": "median per season: 7,164 unit-turns offered, 508 left on PASS, 287 hires, 329 FEED and 350 CARE orders, 145 animal harvests, 19 BUILD, 17 animal PLACE, 12 BUY_ANIMAL, 14 animals and 18 structures at the end, 3 escapes (max 20), 62 animal-days standing unfed (mean 4.9 per day over the last nine days), wheat peak in shed 37 units",
+  "consequence": "Herd growth is bounded by unit-turns and by WHEAT in the shed, not by land or money. Coins per unit-turn is the quantity being traded."
+ },
+ "arms": {
+  "A_service_coverage": "Only turns the tape leaves PASS may change. A worker that is idle for the rest of the day walks to the nearest animal that is unfed (if it carries WHEAT), else capped (yield_units within one of max_held), else uncared, and issues the one missing order per turn. It refills WHEAT by PICKUP from the shed when standing beside it. No market order, no planned non-PASS turn, no plan selection and no final-turn liquidation is touched.",
+  "B_coverage_plus_stocking": "arm A plus: when no service is owed, an idle worker builds a structure on a free unlocked tile and places an animal the shed already holds onto an empty structure."
+ },
+ "code_scope": "the shipped entry main.py only: one overlay function applied after repair_weeds and before the market order trim, one module-level counter dict, and two new fields on DayState. Production default stays arm-off until the gates pass.",
+ "inputs": "observation as the engine gives it (own tiles, worker positions, private shed and inventories, public prices) plus the tape rows for the rest of the current day.",
+ "outputs": "one action dict per turn, schema-identical to the shipped package.",
+ "data_splits": {
+  "screen_band": "registered seed band, checked free with tools/check_seed_band_free.py across every local ref and worktree before use",
+  "confirmation_band": "a second, disjoint registered band; no edge is reported from one band alone"
+ },
+ "metric": "paired season cash difference per cluster, cluster = (examiner, seed) with both seat orders averaged, candidate minus control at the same examiner and seed; reported as median, mean, cluster sd, se and positive/negative cluster counts.",
+ "gates": {
+  "G0_instrument_fidelity": "candidate and control byte-identical: every cluster difference exactly 0.0 and error_turns_total 0. Nothing else runs until this passes.",
+  "G1_reachability": "against a live examiner, arm A must report non-zero feed/care/harvest orders and at least 3 of 4 seasons with more animal harvests than control. If the handle does not fire, the card stops as UNREACHABLE and reports the block counters; no cash number is produced from it.",
+  "G2_funding_screen": ">=8 clusters x 2 seats over >=4 live examiners, pooled paired median >= +2,000 coins per cluster AND >=7 of 8 clusters positive AND the single-band edge > 500 coins and > 2 x SE.",
+  "G3_pool_edges": "only if G2 passes: the same paired test against every byte-identified pool member, one edge per opponent, each needing median > 500 and > 2 x SE on its own. No Bradley-Terry or total order over the pool, because the pool is cyclic.",
+  "G4_release_contract": "only if G3 passes: pytest, boundary_scan, smoke720, print_build_id, package, behaviour fingerprint, and the ten docs/SUBMIT_CHECKLIST.md items run live. Merge, tag, push and upload stay with the operator."
+ },
+ "funding_line": "+2,000 coins per cluster. Fixed. Below the line the card reports to the line and stops; the line is not moved to buy authorisation.",
+ "budget": "720 turns per season; the overlay scans 100 tiles plus at most 23 future tape rows per idle worker, so it stays in the per-turn class already measured on the shipped package (worst turn 72.8 ms).",
+ "stop_conditions": [
+  "any engine error or illegal action in any season",
+  "G1 not reached once the block counters are read",
+  "G2 pooled paired median below +2,000 coins per cluster for both arms",
+  "per-turn time regressing beyond the shipped package's measured worst turn"
+ ],
+ "deliverables": "main.py overlay, t0 contract tests for it, the stage-0 ledger script and json, G0-G2 reports under src/agent/experiments/results/herd_stocking_plan_20260927/, and a docs/RESEARCH.md entry carrying the decision and the numbers.",
+ "not_authorized_by_this_card": "counterfactual replay is attribution only, never a win-rate or promotion claim. No upload, no restore, no incumbent change, no slot change."
+}
