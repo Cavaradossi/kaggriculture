@@ -91,13 +91,20 @@ def strict_card(card: dict[str, Any], cid: str, ready_ids: set[str]) -> bool:
 
 
 def ready_card_ids(path: Path = RESEARCH_DOC) -> set[str]:
-    """Card ids docs/RESEARCH.md marks `PLAN_READY`, the only live authorization in the portfolio."""
+    """Card ids docs/RESEARCH.md marks PLAN_READY, the only live authorization in the portfolio.
+
+    A mention of the token inside backticks is prose about the token, not an index entry: the portfolio
+    section repeatedly writes ``没有 `PLAN_READY` `` next to a decided card's id to say it is not authorised,
+    and the ±3-line window used to read that as a readiness claim for whatever id happened to sit nearby.
+    """
     if not path.is_file():
         return set()
     lines = path.read_text(encoding="utf-8").splitlines()
     ready = set()
     for index, line in enumerate(lines):
         if "PLAN_READY" not in line:
+            continue
+        if line.count("`PLAN_READY`") == line.count("PLAN_READY"):
             continue
         for window in lines[max(0, index - 3):index + 4]:
             ready.update(CARD_ID_PATTERN.findall(window))
