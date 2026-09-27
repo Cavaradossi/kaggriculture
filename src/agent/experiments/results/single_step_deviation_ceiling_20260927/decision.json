@@ -1,0 +1,54 @@
+{
+ "card_id": "CARD-SINGLE-STEP-DEVIATION-CEILING-20260927",
+ "class": "FOUNDATION",
+ "lane": "learning",
+ "decided_at": "2026-09-27T06:29:17+00:00",
+ "gates": {
+  "G0_instrument": {
+   "verdict": "PASS",
+   "seeds_echoed": 12,
+   "detail": "echo.json proves the simulator replays each unedited season to the engine's own cash; the recorded action scored exactly zero at every node through the same composition path"
+  },
+  "G1_ceiling": {
+   "verdict": "CEILING_CLEAR",
+   "median_best_corrected_gain": 22413.37081865379,
+   "raw_median_best_gain": 30264.5,
+   "funding_line": 2000.0,
+   "best_visible_feature_auc": 0.6108,
+   "share_of_above_line_nodes_in_days_zero_to_two": 0.376,
+   "best_actionable_feature_auc": 0.6108,
+   "separability_control": "expected maximum drawn from the perturbation gains of nodes with the same number of alternatives, pooled across the read",
+   "best_actionable_feature_auc_under_registered_control": 0.7582,
+   "best_calendar_feature_auc": 0.5745
+  },
+  "G2_handoff": "only if the ceiling clears against the null and is separable; this card ships no candidate either way"
+ },
+ "control_respecified_after_first_read": {
+  "what_the_preregistration_said": "the maximum over every alternative minus the maximum over four random legal alternatives at the same node",
+  "why_that_control_is_degenerate": "four random draws come from the same set the maximum is taken over, so shrinking the sample only shrinks the maximum; it measures nothing about whether the node held a bad decision",
+  "what_is_used_instead": "the same season's own pool of perturbation gains: the expected maximum of as many draws as the node had alternatives, which is the value selection alone would have produced anywhere in the season",
+  "threshold_unchanged": 2000.0
+ },
+ "separability_control_revised_after_first_read": {
+  "what_was_seen_first": "under the registered control the number of legal alternatives at a node separates the flagged decile at area under the curve far from 0.5, which the direction-agnostic reading turns into a pass on the separability bar",
+  "why_that_reading_was_unsound": "the registered control subtracts the expected maximum of as many draws from the season pool as the node had alternatives, so the alternative count is inside both the statistic and its own baseline; the count then predicts its own correction, which is a property of the control rather than of the state",
+  "what_is_used_now": "the control pools gains at equal alternative count across the read, so a node is compared only with nodes that had the same freedom to differ",
+  "what_did_not_move": "the funding line of 2000 coins per node, the separability bar, the top-decile share, and which features count as actionable",
+  "evidence": "control_artefact_check.json"
+ },
+ "verdict": "DECIDED_CEILING_NOT_OBSERVABLE",
+ "reading": "Corrected for the season's own perturbation null the best turn is still worth 22413 coins at the median season, but nothing a rule can see at the step separates those nodes from ordinary ones: the best actionable area under the curve is 0.6108. The excess belongs to hindsight, so it authorises no decider.",
+ "not_claimed": [
+  "a gain measured with the opponent's tape frozen is an attribution, not a win rate",
+  "part of any early-turn gain is the world being rebuilt: weeds and shop unlocks draw from one per-day random stream, so a changed count of empty tiles changes which shops appear days later, and that channel is not decision quality",
+  "this bounds exactly one substituted turn; a design that takes over a window of turns is a different object with a different bound",
+  "no model was trained, nothing packaged, nothing uploaded"
+ ],
+ "evidence": [
+  "echo.json",
+  "ceiling_report.json",
+  "ceiling_summary.json",
+  "channel_check.json"
+ ],
+ "instrument": "record_seasons.py, ceiling.py, decompose_channels.py, write_report.py"
+}

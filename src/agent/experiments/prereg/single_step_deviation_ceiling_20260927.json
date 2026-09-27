@@ -1,0 +1,96 @@
+{
+ "kind": "research_card_preregistration",
+ "card_id": "CARD-SINGLE-STEP-DEVIATION-CEILING-20260927",
+ "topic": "single-step-deviation-ceiling",
+ "branch": "exp/win/single-step-deviation-ceiling",
+ "lane": "learning",
+ "classification_version": 1,
+ "class": "FOUNDATION",
+ "submission_capable": false,
+ "distance_to_upload": "this card ships no candidate and buys no release gate. Its only product is a ceiling number with a control. If the ceiling clears the funding line, the follow-up that builds the node decider is its own PRODUCTION_CANDIDATE card with the unchanged paired gate; if it does not, the whole family of one-node takeover designs closes with a number.",
+ "class_note": "measurement, not deployment. deployment_form below describes the shape the follow-up artifact would take if this ceiling is large, because the schema has no value for a card that ships nothing.",
+ "registered_at_utc": "2026-09-27T04:05:00Z",
+ "status": "DECIDED_CEILING_NOT_OBSERVABLE",
+ "selected_by": "the operator set the next self-research shape to a solid tape baseline plus a small fast decider at key moments trained on top-player games. Every wrapper-level axis measured so far has closed on reachability instead of value - fertilizer reached 3.2 of 194.4 feedable plants a season, tomato found 23 usable steps in 719 - and nobody has measured how much a single substituted turn is worth at all. That number decides whether to spend the last three days before the deadline building the decider or to stop and spend them on slot hygiene, so it is the bottleneck question.",
+ "authorized_by": "night unattended window: no card is currently PLAN_READY and the last decided card was a PRODUCTION_CANDIDATE, so the portfolio rule allows this selection. Registration costs zero engine games.",
+ "problem_contracts": {
+  "primary": "POLICY-01 and EVAL-01: the question is the value of a decision node in the shipped behaviour, which is the unit of work a critical-node consumer would take. PROBLEM_MAP.md keeps the closed-loop gate for promotion where it is; this card does not touch it.",
+  "dependencies": [
+   "MECH-01 for which actions are legal from an observation and what the engine does with an illegal one (silent no-op), pinned from kaggle_environments 1.32.7",
+   "the fast simulator substrate (tools/fastsim) for replaying a whole replaced stream, whose step equivalence is already on record for edited and generated streams",
+   "the takeover instrument of the fertilizer card for rebuilding the shipped composite bytes, because the existing reference traces were recorded against an older entry policy"
+  ]
+ },
+ "question": "For one season of the package actually live in a slot, if exactly one turn's emitted action is replaced by a different legal action and every other turn is left exactly as the tape emitted it, how many more coins can that single turn be worth at best, over all 719 turns - and is the best turn recognisable from what the policy can see at the time, without hindsight?",
+ "hypothesis": {
+  "statement": "A measurable share of the turns in a taped season has a one-turn replacement worth more coins than the funding line, and those turns are separable from ordinary turns by state the online code can read, so a small learned or compiled node decider has real work to do.",
+  "if_false": "If the ceiling with the luck of hindsight is below the funding line, no node-level takeover on this base can fund itself and the family closes without building it. That is the outcome this card is most likely to produce and it is a useful one.",
+  "falsifiable_by": "the controlled per-node gain distribution on the seasons measured, read against the same-position random-replacement control"
+ },
+ "method_family": "SEARCH",
+ "decision_scope": "CRITICAL_NODE",
+ "deployment_form": "COMPILED_RULES",
+ "base_policy": "the member main.py of live submission 56575557, rebuilt by takeover.py to staged payload hash d84bb60b0547, the same behaviour body the fertilizer card measured against",
+ "unique_change": "nothing in the played policy: the tape is left byte-for-byte in place and one turn is replaced only inside a simulated replay. Production entry, parameters and defaults are untouched.",
+ "fallback": "if the simulator cannot reproduce a recorded season's own final cash exactly for some seed, that seed is dropped and reported; a ceiling computed on fewer than six surviving seeds is filed as NOT MEASURABLE rather than quoted",
+ "trigger_condition": "every one of the 719 scored turns of a season is a candidate node, and every acting unit inside it is a candidate slot within that node",
+ "method_specification": {
+  "search_space": "for each turn t: the recorded action with one slot changed. A unit slot (the farmer, then each hand) may take any verb the engine would accept in the state at t that export_trace can encode, with arguments derived from that state - the four move directions, the tile it stands on for WATER, HARVEST, FERTILIZE and COLLECT_ANIMAL_PRODUCT, the crop for PLANT only when it holds that seed, PASS, and pick-up or drop of an item it carries or stands on. A market slot may drop one order, change one order's quantity, or add one sell of a product in the shed at that turn's posted price. The whole action replaced by PASS is included, which is the deletion arm.",
+  "mutation_operator": "single-node replacement: prefix turns 0 to t-1 and suffix turns t+1 to the end are copied from the recording verbatim, turn t is replaced by one alternative, and the opponent seat is left exactly as recorded",
+  "evaluator": "tools/fastsim/rollout.exe final coins for our seat, after the per-seed echo check proves the unedited recording replays to the same cash the engine reported",
+  "budget": "no paired engine screen. Reference recording is roughly one real season per seed, so 12 seeds. The ceiling pass is 12 seeds times about 719 nodes times about 40 alternatives, which at the measured 1,590 seasons per core-second is a few minutes of core time per season, plus the same again for the random-replacement control. Whole card capped at 60 minutes of wall clock and 8 workers, and the pass is written to resume by seed.",
+  "acceptance_rule": "the reported quantity is the per-season best-node gain minus the same statistic measured on random legal replacements at the same nodes, because a maximum over tens of thousands of noisy continuations is positive by construction. The card clears only if that controlled excess reaches 2,000 coins per season median; below that the family is filed closed.",
+  "deduplication": "an alternative identical to the recorded action is dropped before evaluation, and identical alternatives inside a node are collapsed to one",
+  "compiled_output": "per seed a table of node, slot, recorded action, best alternative, its coin gain, and the random-control gain at the same node, plus the separability readout described under metrics"
+ },
+ "control_design": "the maximum over about 30,000 continuations per season is a positively biased statistic on its own. The control re-runs the same maximisation over four random legal alternatives per node, which carries almost the same bias with almost none of the signal, so the difference between the two maxima is the part attributable to choosing well. Both numbers are always reported together and no conclusion rests on the raw maximum.",
+ "observability_test": "for the separability readout, each node is described only by fields the online code can see at that step (day, hour, seat cash, the recorded verbs and order count, the acting unit's standing tile kind, how many hands were idle, posted prices) and the question is whether high-gain nodes separate from ordinary ones on those fields. A ceiling that is only reachable with hindsight does not authorise a decider.",
+ "data_splits": {
+  "recording_band": "seeds 8800-8811, declared here before any run and to be checked FREE with tools/check_seed_band_free.py --strict first",
+  "note": "these seeds produce fresh reference streams only, they are not a held-out set for a trained model, because nothing is trained on this card"
+ },
+ "metrics_primary": [
+  "per season: best controlled node gain in coins, its rank inside the season's gain distribution, and the share of nodes above 500 and above 2,000",
+  "per season: the same statistic under the random-replacement control, and the excess",
+  "across seasons: median and interquartile spread of the excess, with the count of seeds surviving the echo check",
+  "separability: area under the curve for the visible-field ranking of nodes against the top-percentile gain set, reported per feature and for the feature set as a whole"
+ ],
+ "metrics_secondary": [
+  "how many of the best nodes are deletions (PASS replacing a real action) rather than substitutions, which tells whether the tape does harm or merely does less than it could",
+  "which verbs and which market operations the winning alternatives concentrate in"
+ ],
+ "gates": {
+  "G0_instrument": "before any ceiling number: record the composite's seasons on the registered band, and for each seed prove rollout.exe replays the unedited stream to the engine's own final cash for both seats, exactly. A seed that fails is a tooling defect or an encoding loss and is excluded, never averaged. Then run the full replacement pass on one seed and check that the recorded action itself reappears among the evaluated alternatives with gain zero, so the composition code cannot be silently shifting turns.",
+  "G1_ceiling": "the controlled ceiling on at least six seeds plus the separability readout, compared against the 2,000 coin funding line. Stop condition: excess below the line, filed DECIDED_SINGLE_NODE_CEILING_BELOW_FUNDING_LINE.",
+  "G2_handoff": "only if G1 clears: name the node family with the largest controlled excess and the visible fields that separate it, and write that up as the input to a separate PRODUCTION_CANDIDATE card. This card stops there; it does not build or screen the decider."
+ },
+ "budget": "engine games: about 12 real seasons to record references, and 24 paired engine games reserved to re-check three winning streams on the pinned Python engine, because a simulator ceiling must be seen to hold on the real engine at least once. Everything else runs in the simulator.",
+ "compute_memory_limits": "serial pool of at most 8 workers sized to free RAM at start because the machine is shared with other sessions; rollout.exe is a subprocess per arg-file, memory dominated by the trace text of one season",
+ "stop_conditions": [
+  "fewer than six seeds survive the G0 echo check: TOOLING, fix or report the blocker, no ceiling number is filed",
+  "the composition self-check cannot show a zero gain for the recorded action: TOOLING, because then every gain in the table is a misalignment",
+  "G1 excess below 2,000 coins a season: DECIDED_SINGLE_NODE_CEILING_BELOW_FUNDING_LINE and the one-node takeover family closes without a build",
+  "G1 clears but the visible fields do not separate high-gain nodes: the ceiling is hindsight-only, filed DECIDED_CEILING_NOT_OBSERVABLE, and it authorises nothing"
+ ],
+ "non_goals": [
+  "no training, no model, no learned policy on this card",
+  "no change to any funding line, threshold or gate, including the 2,000-coin bar",
+  "no multi-node or window takeover: this card bounds exactly one substituted turn, and a design that replaces many turns is a different object with a different bound",
+  "no online search in shipped code, no sealed band read, no package, no upload"
+ ],
+ "deliverables": [
+  "tools/fastsim_compose_stream.py or a card-local script that turns a recording plus one replacement into a legal trace file",
+  "src/agent/experiments/results/single_step_deviation_ceiling_20260927/{echo.json, ceiling_<seed>.jsonl, ceiling_report.json}",
+  "a decision.json naming this card id and the gate it stopped at, generated from the artifacts rather than retyped",
+  "a docs/RESEARCH.md section with the numbers, the control, and the separability readout"
+ ],
+ "evidence_order_note": "The simulator is trusted here only because its step equivalence is already on record for edited and generated streams, and because gate G0 re-proves it per seed on the bytes actually being measured. A ceiling from a replay where the opponent tape never reacts is an attribution, not a win rate, and is reported as such.",
+ "handoff_note": "one card, one question. After its decision this branch stops.",
+ "decided_at": "2026-09-27T06:35:00+00:00",
+ "decision_artifacts": [
+  "src/agent/experiments/results/single_step_deviation_ceiling_20260927/ceiling_summary.json",
+  "src/agent/experiments/results/single_step_deviation_ceiling_20260927/decision.json",
+  "src/agent/experiments/results/single_step_deviation_ceiling_20260927/channel_check.json",
+  "src/agent/experiments/results/single_step_deviation_ceiling_20260927/control_artefact_check.json"
+ ]
+}
