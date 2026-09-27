@@ -1263,7 +1263,7 @@ print(json.dumps({'captured_at':datetime.now(timezone.utc).isoformat(),'kind':'l
 - 常驻仪器：`tools/overage_profile.py`（实录局内逐回合计时＋关掉收集器重跑＋代际计数），
   `--fallback-probe` 模式给出坏载荷韧性表。
 
-### 4.23 late-value-learning：已批准实施，PLAN_READY（2026-09-28）
+### 4.23 late-value-learning：RUNNING（2026-09-28，先登记后实施）
 
 CARD-LATE-VALUE-LEARNING-20260928；class FOUNDATION（建造），submission_capable=false，distance_to_upload=未定。
 操作者明确授权。合同BASE-RL-01/VALUE-01及ROUTE §9；仅教师剩余现金差预测，不做θ或生产变更。

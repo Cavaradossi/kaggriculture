@@ -492,6 +492,31 @@ replay_catalog/
 
 **打包冒烟**：将 `tar.gz` 解压到空目录后，仅经根目录 `main.py` 调用 `agent()`，`actions.json` 必须在同一目录；不得有绝对路径或未声明侧车。环境注入 `observation`/`configuration` 以 pin 后契约为准。
 
+### 4.1.1 TOP 后段价值学习（offline-only）
+
+实现包 tools/late_value_learning；实施合同ROUTE §9、状态RESEARCH §4.23。依赖requirements-learning.txt，
+解释器始终使用主工作树D:/project/kaggriculture/.venv/Scripts/python.exe。以下命令在实验工作树执行；
+子进程启动前设PYTHONHASHSEED=0、CUBLAS_WORKSPACE_CONFIG=:4096:8。CPU数2，单GPU、无DataLoader子进程。
+
+```powershell
+$env:PYTHONHASHSEED='0'
+$env:CUBLAS_WORKSPACE_CONFIG=':4096:8'
+& D:/project/kaggriculture/.venv/Scripts/python.exe -m tools.late_value_learning.acquire freeze
+& D:/project/kaggriculture/.venv/Scripts/python.exe -m tools.late_value_learning.acquire collect --max-seconds 60
+& D:/project/kaggriculture/.venv/Scripts/python.exe -m tools.late_value_learning prepare
+& D:/project/kaggriculture/.venv/Scripts/python.exe -m tools.late_value_learning smoke
+& D:/project/kaggriculture/.venv/Scripts/python.exe -m tools.late_value_learning train --architecture static --seed 0 --max-seconds 60
+& D:/project/kaggriculture/.venv/Scripts/python.exe -m tools.late_value_learning evaluate
+& D:/project/kaggriculture/.venv/Scripts/python.exe -m tools.late_value_learning report
+```
+
+collect与train同命令可分段续跑；先完成collect，再prepare冻结split及train-only标准化/残差scale。
+smoke通过后，train对static/history与seed0/1/2分别续跑到COMPLETE；RESOURCE_LIMIT不是完成。
+输入/代码哈希漂移拒绝续跑，不删除检查点来掩盖漂移。evaluate先冻结tune选择，后单次validation；
+已有预测收据可恢复bootstrap，validation开始但预测未落盘则拒绝无声重跑。
+网络参数14679/17847；模型与分片住.research/late-value-learning，来源/编目/划分/审计/指标住既有results树。
+封存排除在raw读取前；复用raw必须有既有编目哈希或与官方单文件逐位核验。原始下载最多四个并发，解析一次只处理一局。
+
 ## 5. Capability 三态 + 阻塞矩阵（`capability.py` + `params/caps.json`）
 
 三态：`verified` / `version_specific` / `unresolved`；每条绑定 `env_version + source_hash + source_location`（B.3）。
@@ -703,7 +728,7 @@ EM 聚类稳定、树模型准确或 teacher fidelity 高最多到 `MODEL_VALIDA
 | E6 对手模型 | observe-only | flow tracker 已实现并校准；consumer 消融未过门禁，保持 OFF |
 | E7 市场响应 | not-promoted | market-impact / meta-control / cohort selling 均未获得稳定闭环优势 |
 | 离线 ML | research-only | main 已有选择器与吞吐审计资产；后续 BC/PPO 分支集成状态查 RESEARCH；尚无已晋级模型 |
-| TOP 后段价值模型 | specification-draft | 合同见 ROUTE §8、VALUE-01/BASE-RL-01；V 离线，线上消费者另验。G0 接点证据在独立分支（RESEARCH §4.21）；θ 评分接口、支持/切分和有效上界未就绪，不授权训练或 G2 |
+| TOP 后段价值模型 | implementation-validation | 离线教师回报训练获操作者授权，固定实施合同ROUTE §9，工具§4.1.1，状态RESEARCH §4.23；θ评分/干预仍未授权 |
 | 对手台 | infrastructure-ready / panel-refresh-required | `replay_catalog/opponent_shelf.json` 提供加载身份；G0 互异不证明现时强度或完整行为异构。新卡须冻结当前 promotion control 与新鲜异构考官，合同见 TESTING / EVAL-01 |
 | 磁带工厂 | Stage 0 ready | `tools/tape_factory.py` 录回放 16/16 过门；证据 `src/agent/experiments/results/offline_tape_factory/`；不授权搜盘、改根包或上传 |
 | 0909 败局机制 | diagnostic-ready | `tools/loss_mechanisms.py`；`CARD-0909-LOSS-MECHANISMS` 已 `DECIDED_ACCEPT_DIAGNOSTIC`；option 草稿不是搜盘授权；不改根包 |
