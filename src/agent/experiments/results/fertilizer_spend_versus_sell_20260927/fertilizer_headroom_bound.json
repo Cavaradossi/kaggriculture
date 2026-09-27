@@ -1,0 +1,600 @@
+{
+ "card_id": "CARD-FERTILIZER-SPEND-VERSUS-SELL-20260927",
+ "gate": "G0",
+ "funding_line": 2000.0,
+ "source_rows": 1847,
+ "unreadable": 0,
+ "first_unreadable": [],
+ "reader": "bound_cycle_cap.py",
+ "rows": "fertilizer_cycle_cap_bound.jsonl",
+ "pools": {
+  "own": {
+   "seasons": 1634,
+   "fertilizer_collected": {
+    "seasons": 1634,
+    "mean": 373.3,
+    "median": 374.0,
+    "p05": 309.0,
+    "p95": 386.0,
+    "max": 484.0
+   },
+   "fertilizer_applied": {
+    "seasons": 1634,
+    "mean": 93.8,
+    "median": 100.0,
+    "p05": 61.0,
+    "p95": 128.0,
+    "max": 149.0
+   },
+   "spare_units": {
+    "seasons": 1634,
+    "mean": 279.4,
+    "median": 267.5,
+    "p05": 236.0,
+    "p95": 323.0,
+    "max": 423.0
+   },
+   "cycles_with_spare_room": {
+    "seasons": 1634,
+    "mean": 127.4,
+    "median": 122.0,
+    "p05": 103.0,
+    "p95": 158.0,
+    "max": 166.0
+   },
+   "cycles_taken": {
+    "seasons": 1634,
+    "mean": 61.7,
+    "median": 58.0,
+    "p05": 40.0,
+    "p95": 91.0,
+    "max": 120.0
+   },
+   "bonus_units_taken": {
+    "seasons": 1634,
+    "mean": 103.2,
+    "median": 97.0,
+    "p05": 67.0,
+    "p95": 149.0,
+    "max": 208.0
+   },
+   "units_spent": {
+    "seasons": 1634,
+    "mean": 61.7,
+    "median": 58.0,
+    "p05": 40.0,
+    "p95": 91.0,
+    "max": 120.0
+   },
+   "gross_at_cycle_cap": {
+    "seasons": 1634,
+    "mean": 8850.8,
+    "median": 8592.0,
+    "p05": 6670.0,
+    "p95": 11613.0,
+    "max": 20212.0
+   },
+   "net_at_median_cost": {
+    "seasons": 1634,
+    "mean": 5395.6,
+    "median": 5343.0,
+    "p05": 4147.0,
+    "p95": 6715.0,
+    "max": 15748.0
+   },
+   "net_at_ceiling_cost": {
+    "seasons": 1634,
+    "mean": 11362.2,
+    "median": 11080.5,
+    "p05": 8980.0,
+    "p95": 13969.0,
+    "max": 22374.0
+   },
+   "median_fertilizer_price": {
+    "seasons": 1634,
+    "mean": 55.8,
+    "median": 55.0,
+    "p05": 52.0,
+    "p95": 65.0,
+    "max": 78.0
+   },
+   "unfinished_ongoing_cycles": {
+    "seasons": 1634,
+    "mean": 6.5,
+    "median": 4.0,
+    "p05": 4.0,
+    "p95": 14.0,
+    "max": 35.0
+   },
+   "share_at_or_over_funding_line": 1.0
+  },
+  "top_live": {
+   "seasons": 213,
+   "fertilizer_collected": {
+    "seasons": 213,
+    "mean": 390.8,
+    "median": 377.0,
+    "p05": 285.0,
+    "p95": 494.0,
+    "max": 568.0
+   },
+   "fertilizer_applied": {
+    "seasons": 213,
+    "mean": 169.2,
+    "median": 176.0,
+    "p05": 80.0,
+    "p95": 231.0,
+    "max": 255.0
+   },
+   "spare_units": {
+    "seasons": 213,
+    "mean": 221.6,
+    "median": 216.0,
+    "p05": 127.0,
+    "p95": 308.0,
+    "max": 373.0
+   },
+   "cycles_with_spare_room": {
+    "seasons": 213,
+    "mean": 91.1,
+    "median": 82.0,
+    "p05": 35.0,
+    "p95": 172.0,
+    "max": 330.0
+   },
+   "cycles_taken": {
+    "seasons": 213,
+    "mean": 42.3,
+    "median": 37.0,
+    "p05": 17.0,
+    "p95": 79.0,
+    "max": 122.0
+   },
+   "bonus_units_taken": {
+    "seasons": 213,
+    "mean": 65.5,
+    "median": 54.0,
+    "p05": 22.0,
+    "p95": 139.0,
+    "max": 202.0
+   },
+   "units_spent": {
+    "seasons": 213,
+    "mean": 42.3,
+    "median": 37.0,
+    "p05": 17.0,
+    "p95": 79.0,
+    "max": 122.0
+   },
+   "gross_at_cycle_cap": {
+    "seasons": 213,
+    "mean": 6196.6,
+    "median": 5930.0,
+    "p05": 3536.0,
+    "p95": 9873.0,
+    "max": 13053.0
+   },
+   "net_at_median_cost": {
+    "seasons": 213,
+    "mean": 3900.5,
+    "median": 3762.0,
+    "p05": 2417.0,
+    "p95": 5850.0,
+    "max": 9789.0
+   },
+   "net_at_ceiling_cost": {
+    "seasons": 213,
+    "mean": 7095.2,
+    "median": 6613.0,
+    "p05": 3877.0,
+    "p95": 11865.0,
+    "max": 13946.0
+   },
+   "median_fertilizer_price": {
+    "seasons": 213,
+    "mean": 53.8,
+    "median": 55.0,
+    "p05": 44.0,
+    "p95": 60.0,
+    "max": 67.0
+   },
+   "unfinished_ongoing_cycles": {
+    "seasons": 213,
+    "mean": 10.0,
+    "median": 9.0,
+    "p05": 0.0,
+    "p95": 22.0,
+    "max": 43.0
+   },
+   "share_at_or_over_funding_line": 0.995
+  }
+ },
+ "price_impact_sensitivity": {
+  "why": "The bound prices each bonus unit at the posted price of its own cycle, which is what the premium glut ceiling card says we cannot do: our own extra volume moves the curve. This variant re-prices every bonus unit through the pinned engine's own curve, recovering the market inventory from the posted price and selling the added quantity into it. The half-value variant is a blunt cross-check on the same question.",
+  "seasons": 1634,
+  "mean_net_after_our_own_supply": 5021.7,
+  "median_net_after_our_own_supply": 4980.5,
+  "p05_net_after_our_own_supply": 3836.0,
+  "share_at_or_over_funding_line_after_our_own_supply": 1.0,
+  "mean_net_if_bonus_units_fetch_half": 970.2,
+  "median_net_if_bonus_units_fetch_half": 1025.5,
+  "p05_net_if_bonus_units_fetch_half": 80.5,
+  "share_at_or_over_funding_line_at_half_value": 0.009
+ },
+ "our_plan_by_crop": {
+  "MELON": {
+   "cycles": 19783.0,
+   "bonus_units": 23974.0,
+   "units_spent": 19783.0,
+   "gross": 6422742.0,
+   "net": 5316846.0,
+   "gross_after_our_own_supply": 6135871.0
+  },
+  "WHEAT": {
+   "cycles": 60932.0,
+   "bonus_units": 121864.0,
+   "units_spent": 60932.0,
+   "gross": 5134046.0,
+   "net": 1709269.0,
+   "gross_after_our_own_supply": 4900329.0
+  },
+  "STRAWBERRY": {
+   "cycles": 9611.0,
+   "bonus_units": 12287.0,
+   "units_spent": 9611.0,
+   "gross": 2088901.0,
+   "net": 1549225.0,
+   "gross_after_our_own_supply": 2022021.0
+  },
+  "CARROT": {
+   "cycles": 10417.0,
+   "bonus_units": 10417.0,
+   "units_spent": 10417.0,
+   "gross": 789469.0,
+   "net": 218330.0,
+   "gross_after_our_own_supply": 767715.0
+  },
+  "TOMATO": {
+   "cycles": 66.0,
+   "bonus_units": 126.0,
+   "units_spent": 66.0,
+   "gross": 27079.0,
+   "net": 22711.0,
+   "gross_after_our_own_supply": 25403.0
+  }
+ },
+ "by_own_package": {
+  "56146840": {
+   "seasons": 225,
+   "mean_cash": 94574.7,
+   "applied": 61.0,
+   "cycles_with_spare_room": 150.1,
+   "planning_bound": {
+    "seasons": 225,
+    "mean": 5939.5,
+    "median": 5896.0,
+    "p05": 4607.0,
+    "p95": 7638.0,
+    "max": 10156.0
+   },
+   "ceiling_bound": 13167.8
+  },
+  "56445007": {
+   "seasons": 169,
+   "mean_cash": 97967.2,
+   "applied": 115.7,
+   "cycles_with_spare_room": 112.4,
+   "planning_bound": {
+    "seasons": 169,
+    "mean": 5268.2,
+    "median": 5334.0,
+    "p05": 4184.0,
+    "p95": 6104.0,
+    "max": 8372.0
+   },
+   "ceiling_bound": 10352.4
+  },
+  "56258575": {
+   "seasons": 140,
+   "mean_cash": 98201.2,
+   "applied": 109.8,
+   "cycles_with_spare_room": 119.3,
+   "planning_bound": {
+    "seasons": 140,
+    "mean": 5045.2,
+    "median": 4964.5,
+    "p05": 4138.0,
+    "p95": 6014.0,
+    "max": 6297.0
+   },
+   "ceiling_bound": 10569.0
+  },
+  "56207479": {
+   "seasons": 135,
+   "mean_cash": 99626.7,
+   "applied": 106.5,
+   "cycles_with_spare_room": 119.9,
+   "planning_bound": {
+    "seasons": 135,
+    "mean": 5155.1,
+    "median": 5183.0,
+    "p05": 4080.0,
+    "p95": 6267.0,
+    "max": 7163.0
+   },
+   "ceiling_bound": 10774.6
+  },
+  "56401279": {
+   "seasons": 125,
+   "mean_cash": 104857.4,
+   "applied": 120.0,
+   "cycles_with_spare_room": 111.7,
+   "planning_bound": {
+    "seasons": 125,
+    "mean": 5497.7,
+    "median": 5635.0,
+    "p05": 4290.0,
+    "p95": 6436.0,
+    "max": 7069.0
+   },
+   "ceiling_bound": 10639.6
+  },
+  "56176853": {
+   "seasons": 123,
+   "mean_cash": 95938.8,
+   "applied": 65.5,
+   "cycles_with_spare_room": 150.8,
+   "planning_bound": {
+    "seasons": 123,
+    "mean": 5906.9,
+    "median": 5714.0,
+    "p05": 4845.0,
+    "p95": 6982.0,
+    "max": 15748.0
+   },
+   "ceiling_bound": 13190.3
+  },
+  "56266203": {
+   "seasons": 107,
+   "mean_cash": 98975.7,
+   "applied": 112.3,
+   "cycles_with_spare_room": 116.8,
+   "planning_bound": {
+    "seasons": 107,
+    "mean": 5074.4,
+    "median": 4997.0,
+    "p05": 4070.0,
+    "p95": 6153.0,
+    "max": 6814.0
+   },
+   "ceiling_bound": 10460.6
+  },
+  "56178485": {
+   "seasons": 102,
+   "mean_cash": 99594.8,
+   "applied": 63.3,
+   "cycles_with_spare_room": 150.3,
+   "planning_bound": {
+    "seasons": 102,
+    "mean": 5709.7,
+    "median": 5686.0,
+    "p05": 4654.0,
+    "p95": 6896.0,
+    "max": 9112.0
+   },
+   "ceiling_bound": 12870.8
+  },
+  "56470272": {
+   "seasons": 99,
+   "mean_cash": 98036.5,
+   "applied": 117.5,
+   "cycles_with_spare_room": 111.2,
+   "planning_bound": {
+    "seasons": 99,
+    "mean": 5141.8,
+    "median": 5105.0,
+    "p05": 4112.0,
+    "p95": 6059.0,
+    "max": 6859.0
+   },
+   "ceiling_bound": 10133.3
+  },
+  "56289850": {
+   "seasons": 86,
+   "mean_cash": 101056.8,
+   "applied": 109.8,
+   "cycles_with_spare_room": 118.7,
+   "planning_bound": {
+    "seasons": 86,
+    "mean": 5152.9,
+    "median": 5125.5,
+    "p05": 4302.0,
+    "p95": 6067.0,
+    "max": 6489.0
+   },
+   "ceiling_bound": 10633.6
+  },
+  "56575557": {
+   "seasons": 63,
+   "mean_cash": 108754.4,
+   "applied": 110.0,
+   "cycles_with_spare_room": 114.3,
+   "planning_bound": {
+    "seasons": 63,
+    "mean": 4976.6,
+    "median": 5024.0,
+    "p05": 4149.0,
+    "p95": 5650.0,
+    "max": 6035.0
+   },
+   "ceiling_bound": 10000.6
+  },
+  "56161972": {
+   "seasons": 52,
+   "mean_cash": 96844.6,
+   "applied": 64.5,
+   "cycles_with_spare_room": 149.7,
+   "planning_bound": {
+    "seasons": 52,
+    "mean": 5980.7,
+    "median": 6056.0,
+    "p05": 4873.0,
+    "p95": 7024.0,
+    "max": 10150.0
+   },
+   "ceiling_bound": 13246.8
+  },
+  "56246289": {
+   "seasons": 39,
+   "mean_cash": 101630.0,
+   "applied": 111.8,
+   "cycles_with_spare_room": 115.7,
+   "planning_bound": {
+    "seasons": 39,
+    "mean": 5018.2,
+    "median": 5068.0,
+    "p05": 3958.0,
+    "p95": 6108.0,
+    "max": 6440.0
+   },
+   "ceiling_bound": 9957.3
+  },
+  "56073606": {
+   "seasons": 38,
+   "mean_cash": 101773.4,
+   "applied": 97.5,
+   "cycles_with_spare_room": 152.9,
+   "planning_bound": {
+    "seasons": 38,
+    "mean": 4677.1,
+    "median": 4671.0,
+    "p05": 3812.0,
+    "p95": 5308.0,
+    "max": 5908.0
+   },
+   "ceiling_bound": 11631.0
+  },
+  "56027559": {
+   "seasons": 35,
+   "mean_cash": 90088.4,
+   "applied": 59.7,
+   "cycles_with_spare_room": 106.7,
+   "planning_bound": {
+    "seasons": 35,
+    "mean": 5097.4,
+    "median": 4837.0,
+    "p05": 3090.0,
+    "p95": 7220.0,
+    "max": 7921.0
+   },
+   "ceiling_bound": 10365.0
+  },
+  "56073619": {
+   "seasons": 33,
+   "mean_cash": 87668.2,
+   "applied": 69.3,
+   "cycles_with_spare_room": 137.2,
+   "planning_bound": {
+    "seasons": 33,
+    "mean": 6119.9,
+    "median": 5920.0,
+    "p05": 4383.0,
+    "p95": 7982.0,
+    "max": 9614.0
+   },
+   "ceiling_bound": 13670.7
+  },
+  "56207467": {
+   "seasons": 32,
+   "mean_cash": 119593.8,
+   "applied": 98.3,
+   "cycles_with_spare_room": 127.3,
+   "planning_bound": {
+    "seasons": 32,
+    "mean": 4772.1,
+    "median": 4769.5,
+    "p05": 3676.0,
+    "p95": 5841.0,
+    "max": 6004.0
+   },
+   "ceiling_bound": 10053.8
+  },
+  "56069010": {
+   "seasons": 31,
+   "mean_cash": 89057.5,
+   "applied": 60.0,
+   "cycles_with_spare_room": 107.6,
+   "planning_bound": {
+    "seasons": 31,
+    "mean": 5325.3,
+    "median": 5299.0,
+    "p05": 3451.0,
+    "p95": 6584.0,
+    "max": 7005.0
+   },
+   "ceiling_bound": 10718.9
+  }
+ },
+ "decision": {
+  "g0_metric": "net at the median fertiliser price, per recorded season of our own games",
+  "g0_value": {
+   "seasons": 1634,
+   "mean": 5395.6,
+   "median": 5343.0,
+   "p05": 4147.0,
+   "p95": 6715.0,
+   "max": 15748.0
+  },
+  "clears_funding_line_on_the_mean": true,
+  "clears_funding_line_on_the_median": true,
+  "clears_funding_line_on_the_fifth_percentile": true,
+  "clears_line_after_our_own_supply": {
+   "mean": true,
+   "median": true,
+   "p05": true
+  },
+  "loosest_ceiling_for_reference": {
+   "seasons": 1634,
+   "mean": 11362.2,
+   "median": 11080.5,
+   "p05": 8980.0,
+   "p95": 13969.0,
+   "max": 22374.0
+  },
+  "top_tier_check": {
+   "seasons": 213,
+   "their_cycles_with_spare_room": {
+    "seasons": 213,
+    "mean": 91.1,
+    "median": 82.0,
+    "p05": 35.0,
+    "p95": 172.0,
+    "max": 330.0
+   },
+   "their_applied": {
+    "seasons": 213,
+    "mean": 169.2,
+    "median": 176.0,
+    "p05": 80.0,
+    "p95": 231.0,
+    "max": 255.0
+   },
+   "their_planning_bound": {
+    "seasons": 213,
+    "mean": 3900.5,
+    "median": 3762.0,
+    "p05": 2417.0,
+    "p95": 5850.0,
+    "max": 9789.0
+   },
+   "reading": "if the leaders' application count sits inside their own spare-room cycle count, the opportunities this reader finds are the same kind of thing they are already spending on"
+  },
+  "caveats": [
+   "the plan is not charged for walking: a hand has to stand on the tile, which the bound ignores",
+   "extra units are priced at the posted price of the cycle, so no price collapse from selling the extra units is charged, which the premium glut ceiling card says is the binding structural fact",
+   "ongoing cycles that the season cut short are counted, not priced, so the time value of a shortened cycle is reported as a count only",
+   "a recorded season is not a paired cluster, so the funding line is read here as a size reference"
+  ],
+  "next_gate": "G1 only if the mean, the median and the fifth percentile of the bound all clear the line; the rule is then priced against its own base on a registered band at G2"
+ }
+}
