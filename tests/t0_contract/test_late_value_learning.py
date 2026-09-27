@@ -8,7 +8,7 @@ pytest.importorskip('scipy')
 
 from tools.late_value_learning.acquire import safe_load
 from tools.late_value_learning.data import split_groups, duplicate_groups, collate, Scaler
-from tools.late_value_learning.features import encode, history, public_row, remaining_margin, PRODUCTS, ITEMS, CROPS
+from tools.late_value_learning.features import encode, history, public_row, remaining_margin, extract_episode, PRODUCTS, ITEMS, CROPS
 from tools.late_value_learning.model import ValueModel, optimizer
 from tools.late_value_learning.training import Sampler, metrics, fit_ridge, ridge_predict
 
@@ -166,3 +166,37 @@ def test_remaining_margin_exact_and_antisymmetric():
     assert remaining_margin(current,final,0)==-60.25
     assert remaining_margin(current,final,1)==60.25
     assert remaining_margin(final,final,0)==0
+
+
+def test_complete_episode_labels_and_cash_mismatch():
+    steps=[]
+    for t in range(720):
+        row=[]
+        for seat in (0,1):
+            obs=observation(t,seat)
+            obs['farms'][0]['money']=3000+t*2
+            obs['farms'][1]['money']=3000+t
+            row.append(dict(observation=obs,action={'farmer':['PASS'],'hands':[],'market':[]}))
+        steps.append(row)
+    episode=dict(steps=steps,statuses=['DONE','DONE'],configuration={},rewards=[4438,3719])
+    data,trajectory=extract_episode(episode)
+    assert data['target'][0]==239 and data['target'][1]==-239
+    assert data['meta'][0].tolist()==[20,0,0]
+    assert not any(trajectory)
+    episode['rewards'][0]+=.0001
+    with pytest.raises(ValueError,match='terminal cash'):
+        extract_episode(episode)
+
+
+def test_atomic_json_retries_windows_reader_lock(tmp_path,monkeypatch):
+    from tools.late_value_learning import common
+    original=common.os.replace
+    calls=[]
+    def intermittent(src,dst):
+        calls.append(1)
+        if len(calls)<3: raise PermissionError('transient reader lock')
+        original(src,dst)
+    monkeypatch.setattr(common.os,'replace',intermittent)
+    common.write(tmp_path/'state.json',{'cursor':12})
+    assert common.read(tmp_path/'state.json')=={'cursor':12}
+    assert len(calls)==3

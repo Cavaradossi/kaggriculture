@@ -1,0 +1,103 @@
+{
+  "captured_at": "2026-09-27T21:30:45.192310+00:00",
+  "source": "python -m tools.late_value_learning evaluate",
+  "kind": "frozen_validation_result",
+  "invocation": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe -m tools.late_value_learning evaluate",
+  "engineering": "TRAINING_VALIDATION_COMPLETE",
+  "predictive_signal": "NOT_DEMONSTRATED",
+  "selected": "static",
+  "tune_means": {
+    "static": 0.7601147984396159,
+    "history": 0.7624167768485117
+  },
+  "ensemble": {
+    "spearman": 0.6441406439297852,
+    "mae": 2690.8599635832384,
+    "episodes": 64,
+    "constant_columns": 0
+  },
+  "structured_ridge": {
+    "spearman": 0.6951601743607442,
+    "mae": 2646.936372449644,
+    "episodes": 64,
+    "constant_columns": 0
+  },
+  "clock_ridge": {
+    "spearman": 0.4528247807899331,
+    "mae": 3328.4694731585164,
+    "episodes": 64,
+    "constant_columns": 0
+  },
+  "zero": {
+    "spearman": 0.0,
+    "mae": 3569.6032986111113,
+    "episodes": 64,
+    "constant_columns": 72
+  },
+  "by_date": {
+    "2026-09-24": {
+      "spearman": 0.6202396637179246,
+      "mae": 2715.3069274598097,
+      "episodes": 22,
+      "constant_columns": 0
+    },
+    "2026-09-25": {
+      "spearman": 0.5929206769898714,
+      "mae": 3024.8193409374962,
+      "episodes": 21,
+      "constant_columns": 0
+    },
+    "2026-09-26": {
+      "spearman": 0.6287718524372807,
+      "mae": 2331.2894812154286,
+      "episodes": 21,
+      "constant_columns": 0
+    }
+  },
+  "delta_spearman": -0.05101953043095897,
+  "paired_group_bootstrap_95": [
+    -0.10505914323923041,
+    -0.0016874045915095121
+  ],
+  "bootstrap_replicates": 1000,
+  "groups": 64,
+  "missing_date_bootstrap_draws": 0,
+  "date_weights": {
+    "2026-09-25": 0.328125,
+    "2026-09-26": 0.328125,
+    "2026-09-24": 0.34375
+  },
+  "validation_teams": [
+    16623559,
+    16633132,
+    16660137,
+    16681125,
+    16718819,
+    16730524,
+    16730612,
+    16732748,
+    16758882,
+    16770421,
+    16793083,
+    16854176,
+    16862183,
+    16915014
+  ],
+  "seed_tune_spearman": {
+    "static": [
+      0.7522366663582777,
+      0.7720353785274175,
+      0.7560723504331526
+    ],
+    "history": [
+      0.7704238767449777,
+      0.7547928209225634,
+      0.7620336328779942
+    ]
+  },
+  "split_hash": "1f228ce9cf45896a259ac00c04a04177e1ea45e17dc0c812e9bf575316a96cf8",
+  "elapsed": 6.944082900008652,
+  "model_bundle": "D:\\project\\kaggriculture-wt\\late-value-learning\\.research\\late-value-learning\\frozen_ensemble.pt",
+  "model_bundle_sha256": "8c2b37f3aa1e7fe2364497db6c551b7e59be28acb6903c1f7ce3de822ddd54be",
+  "scope": "recent three-day mixed distribution; no theta effect or promotion claim"
+}

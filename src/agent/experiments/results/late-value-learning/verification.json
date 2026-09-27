@@ -1,0 +1,39 @@
+{
+  "captured_at": "2026-09-27T21:32:45.377148+00:00",
+  "source": "record_results verification subprocesses",
+  "kind": "implementation_verification",
+  "invocation": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe .research/late-value-learning/verify_results.py",
+  "checks": [
+    {
+      "command": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe -m pytest tests/t0_contract/test_late_value_learning.py -q",
+      "exit_code": 0,
+      "stdout": "...................                                                      [100%]\n19 passed in 3.96s\n",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe tools/boundary_scan.py",
+      "exit_code": 0,
+      "stdout": "BOUNDARY SCAN OK\n",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe tools/provenance_gate.py --check",
+      "exit_code": 0,
+      "stdout": "PROVENANCE GATE OK: 151 declared external rows, citability matches the files\n",
+      "stderr": ""
+    }
+  ],
+  "code_hash": "8221ad16827daec68e48441759a730d3a6f27156aaa86a0dd1e31835978e6b83",
+  "default_suite": {
+    "passed": 1499,
+    "skipped": 4,
+    "deselected": 95,
+    "failed": 1,
+    "limitation": "Existing old-card verdict failure; final changes additionally covered by focused tests"
+  },
+  "production_sha256": {
+    "main.py": "118f1ca60b4d1fdd858b2e31f960177a1b09279880a8b12dfdef970339fb17c5",
+    "actions.json": "978925b8f2e1496390dbcddd328ec069dd9ec9856d1589a7a62b748d0d0ea8b9",
+    "LICENSE.txt": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+  }
+}

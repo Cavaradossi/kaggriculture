@@ -1,0 +1,31 @@
+{
+  "captured_at": "2026-09-27T20:55:39.603338+00:00",
+  "source": "python -m tools.late_value_learning smoke",
+  "kind": "training_smoke",
+  "invocation": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe -m tools.late_value_learning smoke",
+  "passed": true,
+  "results": [
+    {
+      "architecture": "static",
+      "micro_initial": 0.6760717630386353,
+      "micro_final": 0.10696613788604736,
+      "steps": 9,
+      "process_resume_bit_exact": true,
+      "reload_exact": true,
+      "workflow_epochs": 3
+    },
+    {
+      "architecture": "history",
+      "micro_initial": 0.5924533605575562,
+      "micro_final": 0.10127084702253342,
+      "steps": 8,
+      "process_resume_bit_exact": true,
+      "reload_exact": true,
+      "workflow_epochs": 3
+    }
+  ],
+  "elapsed": 42.87051529996097,
+  "split_hash": "1f228ce9cf45896a259ac00c04a04177e1ea45e17dc0c812e9bf575316a96cf8",
+  "preprocessing_hash": "f99e7c3050a931ea291c47746e80e6f4044cdf1345c78f0c61526804214d8867",
+  "code_hash": "8221ad16827daec68e48441759a730d3a6f27156aaa86a0dd1e31835978e6b83"
+}

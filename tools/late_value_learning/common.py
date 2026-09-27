@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -33,12 +34,25 @@ def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + '.tmp')
     tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
-    os.replace(tmp, path)
+    replace(tmp,path)
+
+
+def replace(src,dst):
+    # Windows readers/virus scanners can briefly deny replacement. Keep the
+    # previous valid JSON and retry; never truncate the checkpoint in place.
+    for attempt in range(40):
+        try:
+            os.replace(src, dst)
+            break
+        except PermissionError:
+            if attempt==39:
+                raise
+            time.sleep(.05)
 
 
 def evidence(kind, source, **kwargs):
     return dict(captured_at=now(), source=source, kind=kind,
-                invocation=subprocess.list2cmdline([sys.executable, *sys.argv]), **kwargs)
+                invocation=subprocess.list2cmdline(getattr(sys,'orig_argv',[sys.executable,*sys.argv])), **kwargs)
 
 
 def code_hash():

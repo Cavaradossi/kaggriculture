@@ -11,7 +11,7 @@ import numpy as np
 import torch
 from scipy.stats import rankdata
 
-from .common import WORK, RESULTS, DATES, digest, evidence, read, write, code_hash, memory_bytes
+from .common import WORK, RESULTS, DATES, digest, evidence, read, write, code_hash, memory_bytes, replace
 from .data import Corpus, Scaler, GLOBAL_CONT, TILE_CONT, collate, matrix
 from .model import ValueModel, optimizer
 
@@ -50,7 +50,7 @@ def save_torch(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix('.tmp')
     torch.save(value, tmp)
-    os.replace(tmp, path)
+    replace(tmp, path)
 
 
 def rho_columns(y, pred, weights=None):
@@ -236,7 +236,7 @@ def train(architecture,seed,max_seconds=60,smoke=False):
         prior_resources=saved.get('resources',{})
         if saved['finished']:
             return read(report_path)
-    _,tune_y,_ = matrix(corpus,tune)
+    tune_y=np.concatenate([corpus.load(eid)['target'] for eid in tune])
     start,last_save = segment_start,time.monotonic()
     max_epochs = 3 if smoke else 100
     finished, status = False,'RUNNING'

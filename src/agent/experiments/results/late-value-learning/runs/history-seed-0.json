@@ -1,0 +1,832 @@
+{
+  "captured_at": "2026-09-27T21:18:17.585152+00:00",
+  "source": "python -m tools.late_value_learning train --architecture history --seed 0 --max-seconds 60.0",
+  "kind": "bounded_training_run",
+  "invocation": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe -m tools.late_value_learning train --architecture history --seed 0 --max-seconds 60",
+  "manifest": "1f228ce9cf45896a259ac00c04a04177e1ea45e17dc0c812e9bf575316a96cf8",
+  "preprocessing": "f99e7c3050a931ea291c47746e80e6f4044cdf1345c78f0c61526804214d8867",
+  "architecture": "history",
+  "seed": 0,
+  "smoke": false,
+  "code_hash": "8221ad16827daec68e48441759a730d3a6f27156aaa86a0dd1e31835978e6b83",
+  "elapsed": 352.08333050005604,
+  "records": [
+    {
+      "epoch": 1,
+      "loss": 0.4695282280445099,
+      "spearman": 0.16763783060312576,
+      "mae": 4380.008430367879,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 2,
+      "loss": 0.9161256551742554,
+      "spearman": 0.27613980867703486,
+      "mae": 4128.288058473548,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 3,
+      "loss": 0.8454869985580444,
+      "spearman": 0.37007877660130606,
+      "mae": 3951.0267974314174,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 4,
+      "loss": 0.3327442705631256,
+      "spearman": 0.43415279730422285,
+      "mae": 3830.0788999469173,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 5,
+      "loss": 0.7541778087615967,
+      "spearman": 0.47755815179351596,
+      "mae": 3734.3297229746045,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 6,
+      "loss": 0.7302060127258301,
+      "spearman": 0.5092841858703967,
+      "mae": 3659.836008440092,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 7,
+      "loss": 0.695894181728363,
+      "spearman": 0.5354444874124201,
+      "mae": 3568.0930963949195,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 8,
+      "loss": 0.4090242087841034,
+      "spearman": 0.5559630599632679,
+      "mae": 3492.7040500612397,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 9,
+      "loss": 0.3772580623626709,
+      "spearman": 0.563194321694011,
+      "mae": 3449.0497554602334,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 10,
+      "loss": 0.4830518066883087,
+      "spearman": 0.5722160617321037,
+      "mae": 3431.5541771320213,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 11,
+      "loss": 0.16280293464660645,
+      "spearman": 0.5844422981284149,
+      "mae": 3381.4967403400265,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 12,
+      "loss": 0.35395103693008423,
+      "spearman": 0.5925743758052239,
+      "mae": 3361.1973700724648,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 13,
+      "loss": 0.19689062237739563,
+      "spearman": 0.5998024554866925,
+      "mae": 3343.856730746998,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 14,
+      "loss": 0.6493449807167053,
+      "spearman": 0.6034928089993561,
+      "mae": 3332.699379668416,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 15,
+      "loss": 0.23257789015769958,
+      "spearman": 0.6099727025063845,
+      "mae": 3317.0361353542085,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 16,
+      "loss": 0.7143347859382629,
+      "spearman": 0.6151069619102105,
+      "mae": 3308.8694972154008,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 17,
+      "loss": 0.3253158926963806,
+      "spearman": 0.6194094123175832,
+      "mae": 3286.4610656708246,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 18,
+      "loss": 0.40420153737068176,
+      "spearman": 0.6243697356162021,
+      "mae": 3258.3340895334645,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 19,
+      "loss": 0.6203526258468628,
+      "spearman": 0.6317933686803741,
+      "mae": 3244.5512354411185,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 20,
+      "loss": 0.3809688687324524,
+      "spearman": 0.6347673330054258,
+      "mae": 3224.6396120758272,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 21,
+      "loss": 0.2722284197807312,
+      "spearman": 0.6379568828081896,
+      "mae": 3225.394554392761,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 22,
+      "loss": 0.33238691091537476,
+      "spearman": 0.6420332425177937,
+      "mae": 3204.8532150125184,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 23,
+      "loss": 0.5168113112449646,
+      "spearman": 0.6438234099028345,
+      "mae": 3212.2452491555982,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 24,
+      "loss": 0.47272536158561707,
+      "spearman": 0.6429731608080381,
+      "mae": 3196.123075593541,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 25,
+      "loss": 0.49480438232421875,
+      "spearman": 0.648146513441734,
+      "mae": 3196.475890749923,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 26,
+      "loss": 0.25332432985305786,
+      "spearman": 0.6523173225547941,
+      "mae": 3187.037825062315,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 27,
+      "loss": 0.20367467403411865,
+      "spearman": 0.6548489982433128,
+      "mae": 3185.309928004759,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 28,
+      "loss": 0.17284241318702698,
+      "spearman": 0.6611587849817866,
+      "mae": 3143.5723280702337,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 29,
+      "loss": 0.2947680950164795,
+      "spearman": 0.6625276374333049,
+      "mae": 3144.2341705928297,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 30,
+      "loss": 0.23543211817741394,
+      "spearman": 0.6648364090631945,
+      "mae": 3136.162125407822,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 31,
+      "loss": 0.371448814868927,
+      "spearman": 0.6646065149009743,
+      "mae": 3152.0908855925727,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 32,
+      "loss": 0.258372962474823,
+      "spearman": 0.6681534631263941,
+      "mae": 3125.5104476174,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 33,
+      "loss": 0.25392985343933105,
+      "spearman": 0.6705728862011717,
+      "mae": 3108.6735109061574,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 34,
+      "loss": 0.35992127656936646,
+      "spearman": 0.6739252416520459,
+      "mae": 3093.444550588116,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 35,
+      "loss": 0.2724914252758026,
+      "spearman": 0.6769965065720877,
+      "mae": 3088.110608870733,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 36,
+      "loss": 0.23612827062606812,
+      "spearman": 0.6820277357316717,
+      "mae": 3076.05992070526,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 37,
+      "loss": 0.18973152339458466,
+      "spearman": 0.6861816944314513,
+      "mae": 3050.484365014696,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 38,
+      "loss": 0.3274502158164978,
+      "spearman": 0.6881635977359678,
+      "mae": 3031.321966590515,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 39,
+      "loss": 0.5608867406845093,
+      "spearman": 0.6907604591327259,
+      "mae": 3016.034334443283,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 40,
+      "loss": 0.6494377255439758,
+      "spearman": 0.6953776913719288,
+      "mae": 3015.925419973274,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 41,
+      "loss": 0.38971853256225586,
+      "spearman": 0.699138946020983,
+      "mae": 2986.9134215396675,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 42,
+      "loss": 0.23168909549713135,
+      "spearman": 0.7023154565804942,
+      "mae": 2975.8057442828367,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 43,
+      "loss": 0.3025720715522766,
+      "spearman": 0.7052232823348135,
+      "mae": 2965.998691624858,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 44,
+      "loss": 0.18479086458683014,
+      "spearman": 0.7038089603101688,
+      "mae": 2946.5279558380394,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 45,
+      "loss": 0.1366310715675354,
+      "spearman": 0.7078567050239565,
+      "mae": 2954.3582511896966,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 46,
+      "loss": 0.2956322431564331,
+      "spearman": 0.709617624503436,
+      "mae": 2925.5491869826574,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 47,
+      "loss": 0.29408520460128784,
+      "spearman": 0.7121407080931799,
+      "mae": 2913.6454294693217,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 48,
+      "loss": 0.1680023968219757,
+      "spearman": 0.7149935278449351,
+      "mae": 2920.289632937638,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 49,
+      "loss": 0.7731127142906189,
+      "spearman": 0.7156212027598152,
+      "mae": 2898.907434433104,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 50,
+      "loss": 0.14328449964523315,
+      "spearman": 0.7174339464983065,
+      "mae": 2892.4565649804854,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 51,
+      "loss": 0.26925548911094666,
+      "spearman": 0.7179945249496039,
+      "mae": 2877.8734258452378,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 52,
+      "loss": 0.1845095008611679,
+      "spearman": 0.7194263416427579,
+      "mae": 2871.305439220547,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 53,
+      "loss": 0.2460695505142212,
+      "spearman": 0.7234973090799725,
+      "mae": 2849.4252642963547,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 54,
+      "loss": 0.1560741662979126,
+      "spearman": 0.724000335606799,
+      "mae": 2855.1650820347327,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 55,
+      "loss": 0.20045609772205353,
+      "spearman": 0.7242219592900503,
+      "mae": 2854.3851568682326,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 56,
+      "loss": 0.30426517128944397,
+      "spearman": 0.7243059019483045,
+      "mae": 2847.801326003844,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 57,
+      "loss": 0.22357918322086334,
+      "spearman": 0.727553004560036,
+      "mae": 2830.6284393294773,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 58,
+      "loss": 0.18113179504871368,
+      "spearman": 0.7302411193010825,
+      "mae": 2818.9853972234196,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 59,
+      "loss": 0.21541881561279297,
+      "spearman": 0.7332354353754629,
+      "mae": 2804.808015128895,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 60,
+      "loss": 0.35731953382492065,
+      "spearman": 0.7368297593686065,
+      "mae": 2815.591858448726,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 61,
+      "loss": 0.13860926032066345,
+      "spearman": 0.7381719090211926,
+      "mae": 2791.9999556212892,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 62,
+      "loss": 0.10016097128391266,
+      "spearman": 0.7398488823918434,
+      "mae": 2770.2937281992113,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 63,
+      "loss": 0.19840306043624878,
+      "spearman": 0.7412361824181617,
+      "mae": 2769.383538540511,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 64,
+      "loss": 0.2213672697544098,
+      "spearman": 0.7422511431628117,
+      "mae": 2772.0849434764305,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 65,
+      "loss": 0.21015453338623047,
+      "spearman": 0.7400902234769042,
+      "mae": 2771.1099607097826,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 66,
+      "loss": 0.20034582912921906,
+      "spearman": 0.7390301177491241,
+      "mae": 2780.5743566640917,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 67,
+      "loss": 0.22471004724502563,
+      "spearman": 0.7385115085904582,
+      "mae": 2776.060746299334,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 68,
+      "loss": 0.21446505188941956,
+      "spearman": 0.7413150420046565,
+      "mae": 2767.6823879017807,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 69,
+      "loss": 0.22165656089782715,
+      "spearman": 0.7447424360262429,
+      "mae": 2760.346709467933,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 70,
+      "loss": 0.4659232795238495,
+      "spearman": 0.7427624365868809,
+      "mae": 2775.358034043702,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 71,
+      "loss": 0.1431611031293869,
+      "spearman": 0.745228606403382,
+      "mae": 2759.0309537189833,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 72,
+      "loss": 0.13581204414367676,
+      "spearman": 0.7454654990845014,
+      "mae": 2731.630249126148,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 73,
+      "loss": 0.173174649477005,
+      "spearman": 0.745628617973427,
+      "mae": 2736.265770706083,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 74,
+      "loss": 0.28792718052864075,
+      "spearman": 0.7482925629194814,
+      "mae": 2720.7208784295526,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 75,
+      "loss": 0.20881274342536926,
+      "spearman": 0.749914839975903,
+      "mae": 2720.643936802271,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 76,
+      "loss": 0.43039655685424805,
+      "spearman": 0.7516868828947751,
+      "mae": 2710.6279123521203,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 77,
+      "loss": 0.1678304672241211,
+      "spearman": 0.7509724134094147,
+      "mae": 2712.534253626027,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 78,
+      "loss": 0.15538287162780762,
+      "spearman": 0.7538900971002976,
+      "mae": 2704.449315891278,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 79,
+      "loss": 0.10812465846538544,
+      "spearman": 0.7563562656245814,
+      "mae": 2681.1770405459424,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 80,
+      "loss": 0.41153189539909363,
+      "spearman": 0.7574224194801865,
+      "mae": 2684.278272626304,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 81,
+      "loss": 0.21283921599388123,
+      "spearman": 0.7556198546902243,
+      "mae": 2694.141989836547,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 82,
+      "loss": 0.16719995439052582,
+      "spearman": 0.7567282927791472,
+      "mae": 2722.985330871798,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 83,
+      "loss": 0.19235767424106598,
+      "spearman": 0.7548109339559734,
+      "mae": 2697.2850763242072,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 84,
+      "loss": 0.09446267783641815,
+      "spearman": 0.7581702832485705,
+      "mae": 2687.618534872567,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 85,
+      "loss": 0.15926621854305267,
+      "spearman": 0.7591407278541674,
+      "mae": 2681.0453355540926,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 86,
+      "loss": 0.09054997563362122,
+      "spearman": 0.7594113229451958,
+      "mae": 2680.937221426258,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 87,
+      "loss": 0.14720967411994934,
+      "spearman": 0.7628905391765071,
+      "mae": 2674.50205721494,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 88,
+      "loss": 0.316042423248291,
+      "spearman": 0.7619932266921485,
+      "mae": 2656.534578931841,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 89,
+      "loss": 0.45771324634552,
+      "spearman": 0.7625035713922653,
+      "mae": 2648.0858136764728,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 90,
+      "loss": 0.23935890197753906,
+      "spearman": 0.7634854636741779,
+      "mae": 2671.0579416953196,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 91,
+      "loss": 0.13293853402137756,
+      "spearman": 0.7623229667597765,
+      "mae": 2651.7581163987575,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 92,
+      "loss": 0.11834809929132462,
+      "spearman": 0.7630199572426173,
+      "mae": 2692.3838609413037,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 93,
+      "loss": 0.10971638560295105,
+      "spearman": 0.7639452456397743,
+      "mae": 2644.298443338588,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 94,
+      "loss": 0.21200785040855408,
+      "spearman": 0.7666619773930721,
+      "mae": 2641.7497433094413,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 95,
+      "loss": 0.09840570390224457,
+      "spearman": 0.76726262416189,
+      "mae": 2655.953834867234,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 96,
+      "loss": 0.3372940719127655,
+      "spearman": 0.7672251044597351,
+      "mae": 2639.450266346413,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 97,
+      "loss": 0.32877299189567566,
+      "spearman": 0.7697729898151289,
+      "mae": 2627.735981560351,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 98,
+      "loss": 0.13537564873695374,
+      "spearman": 0.7704238767449777,
+      "mae": 2621.4222014887105,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 99,
+      "loss": 0.1008666455745697,
+      "spearman": 0.7695958874395339,
+      "mae": 2616.2612800898078,
+      "episodes": 64,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 100,
+      "loss": 0.41322487592697144,
+      "spearman": 0.769733248395302,
+      "mae": 2617.301261199742,
+      "episodes": 64,
+      "constant_columns": 0
+    }
+  ],
+  "best": {
+    "epoch": 98,
+    "loss": 0.13537564873695374,
+    "spearman": 0.7704238767449777,
+    "mae": 2621.4222014887105,
+    "episodes": 64,
+    "constant_columns": 0
+  },
+  "finished": true,
+  "status": "COMPLETE",
+  "parameters": 17847,
+  "device": "cuda",
+  "resources": {
+    "rss": 1521811456,
+    "peak_rss": 1523773440,
+    "gpu_peak_allocated": 75145216
+  }
+}

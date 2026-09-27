@@ -103,13 +103,14 @@ def encode(obs):
                             raise ValueError('invalid plant boolean')
                     v[12+CROPS.index(tile['crop'])] = 1
                     lifespan = number(tile['max_lifespan_step'], -1)
+                    fertilizer_until=number(tile['fertilized_until_day'],-1)
                     if tile['planted_day']>day:
                         raise ValueError('future plant age')
                     v[20:27] = [(day-number(tile['planted_day']))/30, tile['watered_today'],
                                 number(tile['consecutive_unwatered'])/2, lifespan >= 0,
                                 max(0, lifespan-step)/720 if lifespan >= 0 else 0,
-                                tile['fertilized_until_day'] >= day,
-                                max(0, tile['fertilized_until_day']-day)/30]
+                                fertilizer_until >= day,
+                                max(0, fertilizer_until-day)/30]
                     m[[20, 22, 24, 26, 33]] = True
                     m[24] = lifespan >= 0
                     v[33] = number(tile['yield_units'])/10
@@ -172,6 +173,9 @@ def remaining_margin(current_money, final_money, seat):
 
 def validate_config(config):
     import importlib.util
+    import importlib.metadata
+    if importlib.metadata.version('kaggle-environments')!='1.32.7':
+        raise ValueError('environment version drift')
     spec = importlib.util.find_spec('kaggle_environments')
     folder = Path(spec.origin).parent / 'envs/kaggriculture'
     if hashlib.sha256((folder/'kaggriculture.py').read_bytes()).hexdigest() != ENGINE_HASH:

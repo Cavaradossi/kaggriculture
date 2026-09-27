@@ -1,0 +1,56 @@
+{
+  "captured_at": "2026-09-27T20:55:18.149655+00:00",
+  "source": "python -m tools.late_value_learning train --architecture static --seed 0 --max-seconds 879.4638360000099",
+  "kind": "bounded_training_run",
+  "invocation": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe -m tools.late_value_learning smoke",
+  "manifest": "1f228ce9cf45896a259ac00c04a04177e1ea45e17dc0c812e9bf575316a96cf8",
+  "preprocessing": "f99e7c3050a931ea291c47746e80e6f4044cdf1345c78f0c61526804214d8867",
+  "architecture": "static",
+  "seed": 0,
+  "smoke": true,
+  "code_hash": "8221ad16827daec68e48441759a730d3a6f27156aaa86a0dd1e31835978e6b83",
+  "elapsed": 0.8744515999569558,
+  "records": [
+    {
+      "epoch": 1,
+      "loss": 0.5764617919921875,
+      "spearman": -0.0763888888888889,
+      "mae": 4563.919909214808,
+      "episodes": 8,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 2,
+      "loss": 0.5267689228057861,
+      "spearman": -0.0667989417989418,
+      "mae": 4452.5331699541875,
+      "episodes": 8,
+      "constant_columns": 0
+    },
+    {
+      "epoch": 3,
+      "loss": 0.6641273498535156,
+      "spearman": -0.06216931216931217,
+      "mae": 4373.611754143403,
+      "episodes": 8,
+      "constant_columns": 0
+    }
+  ],
+  "best": {
+    "epoch": 3,
+    "loss": 0.6641273498535156,
+    "spearman": -0.06216931216931217,
+    "mae": 4373.611754143403,
+    "episodes": 8,
+    "constant_columns": 0
+  },
+  "finished": true,
+  "status": "COMPLETE",
+  "parameters": 14679,
+  "device": "cuda",
+  "resources": {
+    "rss": 1526530048,
+    "peak_rss": 1528479744,
+    "gpu_peak_allocated": 75809280
+  }
+}

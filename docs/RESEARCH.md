@@ -1233,6 +1233,58 @@ print(json.dumps({'captured_at':datetime.now(timezone.utc).isoformat(),'kind':'l
 远程同步未执行；若操作者决定保存此审查分支，命令为
 `git -C D:/project/kaggriculture-wt/late-value-specification push -u origin exp/win/late-value-specification`。
 
+### 4.23 late-value-learning：TRAINING_VALIDATION_COMPLETE / NOT_DEMONSTRATED（2026-09-28）
+
+CARD-LATE-VALUE-LEARNING-20260928；class FOUNDATION（建造），submission_capable=false，distance_to_upload=未定。
+操作者明确授权。合同BASE-RL-01/VALUE-01及ROUTE §9；仅教师剩余现金差预测，不做θ或生产变更。
+分支exp/win/late-value-learning从本地main c58ea3898781a52c52c1bc446c2e268126ecdb29起步（Sprint未推例外），
+选择性取回017f948已审查五文档；主工作树已有修改不动，远端同步归操作者。
+- 唯一变化：冻结静态编码器加16拍GRU；两固定架构×种子0/1/2完成真实训练验证。
+- 冻结对照：静态14679参数、结构化Ridge(alpha1)、零及时钟/margin基线；三日整组shuffle seed0共用split，ROUTE §9冻结详细配置。
+- 停止条件：先冒烟与逐位恢复；下载30GB/准备2h/磁盘60GB/冒烟15min/训练每次30min共3h/评估15min任一耗尽即停；不足384降96，再不足仅冒烟DATA_INSUFFICIENT，不降低教师标准；结束STOP_AND_REPORT。
+
+关闭轴检查：在库选带价值模型/动作学生/PPO旧失败不覆盖本次教师回报预测，不重开其收益或部署结论。
+训练前冻结名单/文件哈希/封存排除/近重复组/split；结果在src/agent/experiments/results/late-value-learning，raw/权重在忽略目录。
+本简报先于实现和结果运行；工程完成与增量预测信号分开判定。
+
+
+**结果（2026-09-27T21:30:45.192310+00:00，北京时间09-28；Sprint regime）**：
+工程交付 `TRAINING_VALIDATION_COMPLETE`，相对结构化Ridge增量预测信号 `NOT_DEMONSTRATED`。
+证据 `src/agent/experiments/results/late-value-learning/evaluation.json`，来源/目录 `sources.json`，
+数据资格与拒收 `acquisition.json`，分组 `split.json`，审计 `corpus_audit.json`，训练预处理 `preprocessing.json`，
+冒烟 `smoke.json`，六次训练 `runs/`，选择冻结 `selection.json`，运行环境 `environment.json`（均位于同一结果目录）。
+
+- 数据：官方三日各128局，共384；检查490局，106局仅因双方未同时在冻结top50被拒。冻结名单捕获时间2026-09-27T20:09:45.077168+00:00。
+  train/tune/validation=256/64/64，日期配额分别85/86/85、21/21/22、22/21/21（24/25/26日顺序）；384个组、20支队伍，validation覆盖14队。
+  不因日期或收益重新选划分；split SHA256 `1f228ce9cf45896a259ac00c04a04177e1ea45e17dc0c812e9bf575316a96cf8`。
+- 数据审计：17个封存ID在读取前排除；7份早期无既有catalog哈希缓存与官方重新下载逐位一致。
+  对13条production动作带的非PASS连续16动作shingle匹配为0/768席；这不证明所有历史我方衍生材料绝无重合。
+  近重复组规则未发现合并，不能据此声称384种独立策略；同队跨局相关仍是泛化局限。
+  116份早期抽取件在训练前修正“无限寿命植物的有限剩余寿命mask”，前后哈希在采集记录中，标签/资格/split未按结果改动。
+- 冒烟：19项定向测试通过；静态/历史微型拟合分别9/8步，loss从0.676072/0.592453降至0.106966/0.101271。
+  两模型32步连续与16+16跨进程恢复的样本/loss/权重逐位相等；各3epochs真实16train+8tune流程与重载预测相等。
+- 正式：静态种子0/1/2分别88/88/100epochs，最佳tuneρ=0.752237/0.772035/0.756072；
+  历史分别100/92/98epochs，最佳tuneρ=0.770424/0.754793/0.762034。
+  平均静态0.760115、历史0.762417，差0.002302<0.01，按预注册选静态三个best等权集成。
+- 一次最终validation：集成ρ=0.644141、MAE=2690.860；结构化Ridgeρ=0.695160、MAE=2646.936；
+  时钟/margin Ridgeρ=0.452825、MAE=3328.469；零基线ρ按常数约定记0、MAE=3569.603。
+  相对结构化Ridge增量ρ=−0.051020，1000次完整组paired bootstrap 95%区间[−0.105059,−0.001687]，不支持神经网络增量信号。
+  分日ρ=0.620240/0.592921/0.628772；不同子集的rank不能直接平均替代全体ρ。
+- 资源：下载计费17,641,727,646字节；准备墙钟2678.38秒（含源码开发/获取等待），采集活跃2223.25秒；
+  冒烟42.87秒；六次正式合计1910.64秒（约31.84分钟），单次282.68–352.08秒；最终评估6.94秒。
+  最大RSS1,527,955,456字节、GPU张量峰值75,145,216字节；磁盘保持60GB下限以上。
+  Windows临时读锁曾打断采集状态替换，已加有界原子替换重试及回归测试，原游标/预算续跑，不重选数据。
+- 可重载产物：实验工作树 `.research/late-value-learning/frozen_ensemble.pt`，SHA256
+  `8c2b37f3aa1e7fe2364497db6c551b7e59be28acb6903c1f7ce3de822ddd54be`；包含架构、三个权重、scaler、S和身份哈希。
+  权重/raw不进Git；正式命令在BLUEPRINT §4.1.1，输入与代码漂移拒绝恢复。
+
+**判定与停止**：本支任务收口 `STOP_AND_REPORT`。交付的是可复现教师回报学习流水线，非θ排序或闭环改善。
+本次固定小网络在这份冻结混合分布上未超过结构化Ridge；不关闭整个价值学习/RL方法族，不自动开架构搜索或新卡。
+当前无新 `PLAN_READY`：下一步需操作者根据本结果选择是否继续消费接口/数据覆盖工作；本支不续跑第二任务。
+未push/上传/换槽/改正式seed登记/改restore或老卡判定；production三文件字节未变。
+全仓默认回归1,499通过/4跳过/95 deselected/1失败，唯一失败仍是四旧卡人工判定缺失；本任务定向最终19通过。
+边界、打包、provenance门通过，交接指针/最终build在收口提交后复核。
+
 ## 5. 证据与维护规则
 /代码事实以 pin 和确定性测试为准；开源来源、top-tier 回放、自身回放分别记录，不混用因果与相关。
 - 外部证据缺 `captured_at`、精确 `source` 或 `kind` 时不可引用；时效窗口只查 [REPLAY_GOVERNANCE](REPLAY_GOVERNANCE.md)。
@@ -1262,17 +1314,3 @@ print(json.dumps({'captured_at':datetime.now(timezone.utc).isoformat(),'kind':'l
   说明：强度差不在运行时、不在输入供给、不在卖法与排序，而在冻结磁带没有排进去的生产量。
 - 常驻仪器：`tools/overage_profile.py`（实录局内逐回合计时＋关掉收集器重跑＋代际计数），
   `--fallback-probe` 模式给出坏载荷韧性表。
-
-### 4.23 late-value-learning：RUNNING（2026-09-28，先登记后实施）
-
-CARD-LATE-VALUE-LEARNING-20260928；class FOUNDATION（建造），submission_capable=false，distance_to_upload=未定。
-操作者明确授权。合同BASE-RL-01/VALUE-01及ROUTE §9；仅教师剩余现金差预测，不做θ或生产变更。
-分支exp/win/late-value-learning从本地main c58ea3898781a52c52c1bc446c2e268126ecdb29起步（Sprint未推例外），
-选择性取回017f948已审查五文档；主工作树已有修改不动，远端同步归操作者。
-- 唯一变化：冻结静态编码器加16拍GRU；两固定架构×种子0/1/2完成真实训练验证。
-- 冻结对照：静态14679参数、结构化Ridge(alpha1)、零及时钟/margin基线；三日整组shuffle seed0共用split，ROUTE §9冻结详细配置。
-- 停止条件：先冒烟与逐位恢复；下载30GB/准备2h/磁盘60GB/冒烟15min/训练每次30min共3h/评估15min任一耗尽即停；不足384降96，再不足仅冒烟DATA_INSUFFICIENT，不降低教师标准；结束STOP_AND_REPORT。
-
-关闭轴检查：在库选带价值模型/动作学生/PPO旧失败不覆盖本次教师回报预测，不重开其收益或部署结论。
-训练前冻结名单/文件哈希/封存排除/近重复组/split；结果在src/agent/experiments/results/late-value-learning，raw/权重在忽略目录。
-本简报先于实现和结果运行；工程完成与增量预测信号分开判定。
