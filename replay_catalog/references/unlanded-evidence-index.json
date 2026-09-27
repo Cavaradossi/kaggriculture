@@ -1,0 +1,645 @@
+{
+ "kind": "unlanded_evidence_retrieval_index",
+ "captured_at": "2026-09-27T14:05:03.398415+00:00",
+ "source": "python tools/unlanded_evidence_index.py --integration main",
+ "integration": "main",
+ "counts": {
+  "decided_landed": 110,
+  "decided_missing": 36,
+  "decided_registration_without_evidence": 0,
+  "decided_evidence_without_registration": 9
+ },
+ "rule": "Verdicts on these cards are already recorded in docs/RESEARCH.md and docs/CLOSED_AXES.md. What is not on main is the preregistration and the per-arm artefacts. An empty artefacts list means the card is missing a registration record rather than a file; a row with an empty ref means no local or remote ref holds that path, so treat the artefact as gone and re-measure only if the verdict itself is in doubt.",
+ "cards": [
+  {
+   "card_id": "CARD-0909-HIRE-FEED-TAKEOVER",
+   "status": "DECIDED_REJECT",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/own_0909_hire_feed",
+     "ref": "origin/origin/exp/win/0909-hire-feed-takeover",
+     "retrieve": "git show origin/origin/exp/win/0909-hire-feed-takeover:src/agent/experiments/results/own_0909_hire_feed"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-0909-LOSS-MECHANISMS",
+   "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+   "state": "decided_evidence_without_registration",
+   "artefacts": []
+  },
+  {
+   "card_id": "CARD-BUY32-HOLD5-OUT-OF-FAMILY-PANEL",
+   "status": "DECIDED_REJECT",
+   "state": "decided_evidence_without_registration",
+   "artefacts": []
+  },
+  {
+   "card_id": "CARD-D1-TEACHER-DISTILL",
+   "status": "DECIDED_REJECT_DAY_LOOKUP_CAPACITY",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/d1_teacher_distill",
+     "ref": "origin/origin/exp/win/d1-teacher-distill",
+     "retrieve": "git show origin/origin/exp/win/d1-teacher-distill:src/agent/experiments/results/d1_teacher_distill"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-ECON-02",
+   "status": "DECIDED_REJECT",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/econ_overlay",
+     "ref": "origin/origin/exp/win/econ-02",
+     "retrieve": "git show origin/origin/exp/win/econ-02:src/agent/experiments/results/econ_overlay"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-ENGINE-1.32.7-MILESTONE",
+   "status": "DECIDED_ACCEPT_FOUNDATION",
+   "state": "decided_evidence_without_registration",
+   "artefacts": []
+  },
+  {
+   "card_id": "CARD-EPISODE-COIN-LEDGER-20260926",
+   "status": "DECIDED",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/episode_coin_ledger_20260926.json",
+     "ref": "exp/win/episode-rule-intervention",
+     "retrieve": "git show exp/win/episode-rule-intervention:src/agent/experiments/prereg/episode_coin_ledger_20260926.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/episode_coin_ledger_20260926",
+     "ref": "exp/win/episode-rule-intervention",
+     "retrieve": "git show exp/win/episode-rule-intervention:src/agent/experiments/results/episode_coin_ledger_20260926"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-EPISODE-RULE-INTERVENTION-20260926",
+   "status": "DECIDED_INTERVENTION_ARMS_ALL_BELOW_LINE",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/episode_rule_intervention_20260926.json",
+     "ref": "exp/win/episode-rule-intervention",
+     "retrieve": "git show exp/win/episode-rule-intervention:src/agent/experiments/prereg/episode_rule_intervention_20260926.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/episode_rule_intervention_20260926",
+     "ref": "exp/win/episode-rule-intervention",
+     "retrieve": "git show exp/win/episode-rule-intervention:src/agent/experiments/results/episode_rule_intervention_20260926"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-EVAL-GATE-PROD-CONTRACT",
+   "status": "DECIDED_ACCEPT_FOUNDATION",
+   "state": "decided_evidence_without_registration",
+   "artefacts": []
+  },
+  {
+   "card_id": "CARD-FAMILY-CHAMPION-MATRIX",
+   "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/family_champion_matrix",
+     "ref": "origin/origin/exp/win/family-champion-matrix",
+     "retrieve": "git show origin/origin/exp/win/family-champion-matrix:src/agent/experiments/results/family_champion_matrix"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-FRONTIER-ORACLE-GAP-REVERIFY",
+   "status": "DECIDED_ACCEPT_D1_TEACHER_GAP",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/frontier_oracle_gap_reverify",
+     "ref": "origin/origin/exp/win/d1-teacher-distill",
+     "retrieve": "git show origin/origin/exp/win/d1-teacher-distill:src/agent/experiments/results/frontier_oracle_gap_reverify"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-GURU-ISOLATED-CHALLENGER",
+   "status": "DECIDED_ACCEPT_PACKAGE",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/guru_isolated_challenger",
+     "ref": "origin/origin/exp/win/guru-isolated-challenger",
+     "retrieve": "git show origin/origin/exp/win/guru-isolated-challenger:src/agent/experiments/results/guru_isolated_challenger"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-GURU-SKU-LAG12",
+   "status": "DECIDED_REJECT",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/guru_sku_lag12",
+     "ref": "origin/origin/exp/win/guru-sku-lag12",
+     "retrieve": "git show origin/origin/exp/win/guru-sku-lag12:src/agent/experiments/results/guru_sku_lag12"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-KING-SHELF-ARENA",
+   "status": "DECIDED_ACCEPT_DIAGNOSTIC",
+   "state": "decided_evidence_without_registration",
+   "artefacts": []
+  },
+  {
+   "card_id": "CARD-MECHANISM-CEILING-SCREEN-20260925",
+   "status": "DECIDED_SCREEN_TWO_OPEN_DOORS",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/mechanism_ceiling_screen_20260925.json",
+     "ref": "archive/win/20260926-competing-entries",
+     "retrieve": "git show archive/win/20260926-competing-entries:src/agent/experiments/prereg/mechanism_ceiling_screen_20260925.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/mechanism_ceiling_screen_20260925",
+     "ref": "archive/win/20260926-competing-entries",
+     "retrieve": "git show archive/win/20260926-competing-entries:src/agent/experiments/results/mechanism_ceiling_screen_20260925"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-OFFLINE-TAPE-FACTORY",
+   "status": "DECIDED_ACCEPT_FOUNDATION",
+   "state": "decided_evidence_without_registration",
+   "artefacts": []
+  },
+  {
+   "card_id": "CARD-OPPONENT-MARKET-LANE-SWAP-20260926",
+   "status": "DECIDED_ADOPTION_BELOW_LINE_AND_NEGATIVE",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/opponent_market_lane_swap_20260926.json",
+     "ref": "exp/win/opponent-market-lane-swap",
+     "retrieve": "git show exp/win/opponent-market-lane-swap:src/agent/experiments/prereg/opponent_market_lane_swap_20260926.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/opponent_market_lane_swap_20260926",
+     "ref": "exp/win/opponent-market-lane-swap",
+     "retrieve": "git show exp/win/opponent-market-lane-swap:src/agent/experiments/results/opponent_market_lane_swap_20260926"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-OPPONENT-SHELF",
+   "status": "DECIDED_ACCEPT_FOUNDATION",
+   "state": "decided_evidence_without_registration",
+   "artefacts": []
+  },
+  {
+   "card_id": "CARD-OPPONENT-WEAKNESS-CENSUS-20260925",
+   "status": "DECIDED_SELECTOR_NO_HEADROOM",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/opponent_weakness_census_20260925.json",
+     "ref": "archive/win/20260926-competing-entries",
+     "retrieve": "git show archive/win/20260926-competing-entries:src/agent/experiments/prereg/opponent_weakness_census_20260925.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/opponent_weakness_census_20260925",
+     "ref": "archive/win/20260926-competing-entries",
+     "retrieve": "git show archive/win/20260926-competing-entries:src/agent/experiments/results/opponent_weakness_census_20260925"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-OSS-0909-ISOLATED-ADOPT",
+   "status": "DECIDED_ACCEPT",
+   "state": "decided_evidence_without_registration",
+   "artefacts": []
+  },
+  {
+   "card_id": "CARD-OSS-ARRIVALS-SCREEN-20260926",
+   "status": "DECIDED_NO_NEW_POOL_LEADER",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/oss_arrivals_screen_20260926.json",
+     "ref": "fix/win/oss-intake-kaggle-entry",
+     "retrieve": "git show fix/win/oss-intake-kaggle-entry:src/agent/experiments/prereg/oss_arrivals_screen_20260926.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/oss_arrivals_screen_20260926",
+     "ref": "fix/win/oss-intake-kaggle-entry",
+     "retrieve": "git show fix/win/oss-intake-kaggle-entry:src/agent/experiments/results/oss_arrivals_screen_20260926"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-OSS-COMPOSE-PURCHASE-CONTROL-20260925",
+   "status": "DECIDED_COMPOSITION_NOT_CLEARED",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/oss_compose_purchase_control_20260925.json",
+     "ref": "exp/win/oss-compose-purchase-control",
+     "retrieve": "git show exp/win/oss-compose-purchase-control:src/agent/experiments/prereg/oss_compose_purchase_control_20260925.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/oss_compose_purchase_control_20260925",
+     "ref": "exp/win/oss-compose-purchase-control",
+     "retrieve": "git show exp/win/oss-compose-purchase-control:src/agent/experiments/results/oss_compose_purchase_control_20260925"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-OSS-CYCLE-ACCOUNTING-20260925",
+   "status": "DECIDED_NOT_IDENTIFIED_no_predictor_passed; the step-1 wheat lever is inert by engine identity; the ring is one ordering variable (combined purchase volume of the pairing) and not six mechanisms",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/oss_cycle_accounting_20260925.json",
+     "ref": "exp/win/oss-compose-purchase-control",
+     "retrieve": "git show exp/win/oss-compose-purchase-control:src/agent/experiments/prereg/oss_cycle_accounting_20260925.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/oss_cycle_accounting_20260925",
+     "ref": "exp/win/oss-compose-purchase-control",
+     "retrieve": "git show exp/win/oss-compose-purchase-control:src/agent/experiments/results/oss_cycle_accounting_20260925"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-OSS-MELON-CHASSIS-PUBLIC-LATE-TAKEOVER-20260926",
+   "status": "DECIDED",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/oss_melon_chassis_public_late_takeover_20260926.json",
+     "ref": "exp/win/episode-rule-intervention",
+     "retrieve": "git show exp/win/episode-rule-intervention:src/agent/experiments/prereg/oss_melon_chassis_public_late_takeover_20260926.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/oss_melon_chassis_public_late_takeover_20260926",
+     "ref": "exp/win/episode-rule-intervention",
+     "retrieve": "git show exp/win/episode-rule-intervention:src/agent/experiments/results/oss_melon_chassis_public_late_takeover_20260926"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-OSS-MELON-CONTESTED-BOOK-SPEND-20260926",
+   "status": "DECIDED",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/oss_melon_contested_book_spend_20260926.json",
+     "ref": "exp/win/episode-rule-intervention",
+     "retrieve": "git show exp/win/episode-rule-intervention:src/agent/experiments/prereg/oss_melon_contested_book_spend_20260926.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/oss_melon_contested_book_spend_20260926",
+     "ref": "exp/win/episode-rule-intervention",
+     "retrieve": "git show exp/win/episode-rule-intervention:src/agent/experiments/results/oss_melon_contested_book_spend_20260926"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-OSS-PAIRING-SELECTOR-CEILING-20260926",
+   "status": "DECIDED_CEILING_BELOW_BAR_ON_A_ZERO_GAME_REANALYSIS",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/oss_pairing_selector_ceiling_20260926.json",
+     "ref": "exp/win/oss-season-purchase-discipline",
+     "retrieve": "git show exp/win/oss-season-purchase-discipline:src/agent/experiments/prereg/oss_pairing_selector_ceiling_20260926.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/oss_pairing_selector_ceiling_20260926",
+     "ref": "exp/win/oss-season-purchase-discipline",
+     "retrieve": "git show exp/win/oss-season-purchase-discipline:src/agent/experiments/results/oss_pairing_selector_ceiling_20260926"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-OSS-SEASON-PURCHASE-DISCIPLINE-20260925",
+   "status": "DECIDED_CEILING_BELOW_RESOLUTION_FLOOR_AND_MECHANISM_SIGN_INVERTED",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/oss_season_purchase_discipline_20260925.json",
+     "ref": "exp/win/oss-season-purchase-discipline",
+     "retrieve": "git show exp/win/oss-season-purchase-discipline:src/agent/experiments/prereg/oss_season_purchase_discipline_20260925.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/oss_season_purchase_discipline_20260925",
+     "ref": "exp/win/oss-season-purchase-discipline",
+     "retrieve": "git show exp/win/oss-season-purchase-discipline:src/agent/experiments/results/oss_season_purchase_discipline_20260925"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-OSS-VERIFIED-ANCHOR-MATRIX-20260926",
+   "status": "DECIDED",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/oss_verified_anchor_matrix_20260926.json",
+     "ref": "exp/win/episode-rule-intervention",
+     "retrieve": "git show exp/win/episode-rule-intervention:src/agent/experiments/prereg/oss_verified_anchor_matrix_20260926.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/oss_verified_anchor_matrix_20260926",
+     "ref": "exp/win/episode-rule-intervention",
+     "retrieve": "git show exp/win/episode-rule-intervention:src/agent/experiments/results/oss_verified_anchor_matrix_20260926"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-OVERLAY-FORCESELL",
+   "status": "DECIDED_ACCEPT",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/overlay_window",
+     "ref": "origin/origin/exp/win/overlay-window",
+     "retrieve": "git show origin/origin/exp/win/overlay-window:src/agent/experiments/results/overlay_window"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-POINT-UNIT-PROMOTION-RERUN-20260924",
+   "status": "DECIDED_POINT_UNIT_CANDIDATE_FOUND|PLAN_READY",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/point_unit_promotion_rerun_20260924.json",
+     "ref": "exp/win/point-unit-promotion-rerun",
+     "retrieve": "git show exp/win/point-unit-promotion-rerun:src/agent/experiments/prereg/point_unit_promotion_rerun_20260924.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/point_unit_promotion_rerun_20260924",
+     "ref": "exp/win/point-unit-promotion-rerun",
+     "retrieve": "git show exp/win/point-unit-promotion-rerun:src/agent/experiments/results/point_unit_promotion_rerun_20260924"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-POLICY-P3-PORT",
+   "status": "DECIDED_ACCEPT",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/p3_port",
+     "ref": "origin/origin/exp/win/p3-port",
+     "retrieve": "git show origin/origin/exp/win/p3-port:src/agent/experiments/results/p3_port"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-PUBLIC-PACKAGE-HUNT",
+   "status": "DECIDED",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/public_package_hunt",
+     "ref": "origin/origin/exp/win/public-package-hunt-2026-09-08",
+     "retrieve": "git show origin/origin/exp/win/public-package-hunt-2026-09-08:src/agent/experiments/results/public_package_hunt"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-REAL-INTERACTION-RL-20260925",
+   "status": "DECIDED_NO_LEARNING_SIGNAL",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/real_interaction_rl_20260925.json",
+     "ref": "exp/win/real-interaction-rl",
+     "retrieve": "git show exp/win/real-interaction-rl:src/agent/experiments/prereg/real_interaction_rl_20260925.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/real_interaction_rl_20260925",
+     "ref": "exp/win/real-interaction-rl",
+     "retrieve": "git show exp/win/real-interaction-rl:src/agent/experiments/results/real_interaction_rl_20260925"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-REPLAY-SEAT-IDENTIFICATION-20260926",
+   "status": "DECIDED_NOT_A_COPY_OF_ANYTHING_WE_HOLD",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/replay_seat_identification_20260926.json",
+     "ref": "exp/win/replay-seat-identification",
+     "retrieve": "git show exp/win/replay-seat-identification:src/agent/experiments/prereg/replay_seat_identification_20260926.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/replay_seat_identification_20260926",
+     "ref": "exp/win/replay-seat-identification",
+     "retrieve": "git show exp/win/replay-seat-identification:src/agent/experiments/results/replay_seat_identification_20260926"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-SELL-ORDER-BACKLOG-20260927",
+   "status": "DECIDED_SELL_QUEUE_INERT_OR_NEGATIVE",
+   "state": "decided_evidence_without_registration",
+   "artefacts": []
+  },
+  {
+   "card_id": "CARD-SHIP-MAIN-PRODUCTION",
+   "status": "DECIDED_ACCEPT",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/ship_main_production",
+     "ref": "origin/origin/exp/win/ship-main-production",
+     "retrieve": "git show origin/origin/exp/win/ship-main-production:src/agent/experiments/results/ship_main_production"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-TOP-TEAM-FARM-STRUCTURE-DIFF-20260925",
+   "status": "DECIDED",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/top_team_farm_structure_diff_20260925.json",
+     "ref": "exp/win/top-team-farm-structure-diff",
+     "retrieve": "git show exp/win/top-team-farm-structure-diff:src/agent/experiments/prereg/top_team_farm_structure_diff_20260925.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/top_team_farm_structure_diff_20260925",
+     "ref": "exp/win/top-team-farm-structure-diff",
+     "retrieve": "git show exp/win/top-team-farm-structure-diff:src/agent/experiments/results/top_team_farm_structure_diff_20260925"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-TOP-TEAM-ORDER-SCHEDULE-GAP-20260925",
+   "status": "DECIDED",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "prereg",
+     "path": "src/agent/experiments/prereg/top_team_order_schedule_gap_20260925.json",
+     "ref": "exp/win/top-team-order-schedule-gap",
+     "retrieve": "git show exp/win/top-team-order-schedule-gap:src/agent/experiments/prereg/top_team_order_schedule_gap_20260925.json"
+    },
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/top_team_order_schedule_gap_20260925",
+     "ref": "exp/win/top-team-order-schedule-gap",
+     "retrieve": "git show exp/win/top-team-order-schedule-gap:src/agent/experiments/results/top_team_order_schedule_gap_20260925"
+    }
+   ]
+  },
+  {
+   "card_id": "CARD-V45-OFFLINE-TEACHER-INPUTS",
+   "status": "DECIDED_ACCEPT_INPUTS_REJECT_SIMPLE_VARIANTS",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/v45_offline_teacher",
+     "ref": "origin/origin/exp/win/v45-offline-teacher",
+     "retrieve": "git show origin/origin/exp/win/v45-offline-teacher:src/agent/experiments/results/v45_offline_teacher"
+    }
+   ]
+  },
+  {
+   "card_id": "CONSERVATIVE-INTENT-EVAL-CONFIRM-001",
+   "status": "DECIDED_REJECT_EVAL_YARN14",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/conservative_intent_eval_confirm",
+     "ref": "origin/origin/exp/win/conservative-intent-eval-confirm",
+     "retrieve": "git show origin/origin/exp/win/conservative-intent-eval-confirm:src/agent/experiments/results/conservative_intent_eval_confirm"
+    }
+   ]
+  },
+  {
+   "card_id": "CONSERVATIVE-INTENT-POLICY-DISTILL-001",
+   "status": "DECIDED_ACCEPT_DISTILL_NOT_UPLOADABLE",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/conservative_intent_policy_distill",
+     "ref": "origin/origin/exp/win/conservative-intent-policy-distill",
+     "retrieve": "git show origin/origin/exp/win/conservative-intent-policy-distill:src/agent/experiments/results/conservative_intent_policy_distill"
+    }
+   ]
+  },
+  {
+   "card_id": "HIGH-CAPACITY-STATE-DISTILL-002",
+   "status": "DECIDED_REJECT_DEVELOPMENT_FEASIBILITY",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/high_capacity_state_distill_v2",
+     "ref": "origin/origin/exp/win/high-capacity-state-distill-v2",
+     "retrieve": "git show origin/origin/exp/win/high-capacity-state-distill-v2:src/agent/experiments/results/high_capacity_state_distill_v2"
+    }
+   ]
+  },
+  {
+   "card_id": "YARN14-CALIBRATED-ENSEMBLE-DISTILL-001",
+   "status": "DECIDED_REJECT_OFFLINE_CALIBRATION",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/yarn14_calibrated_ensemble_distill",
+     "ref": "origin/origin/exp/win/yarn14-calibrated-ensemble",
+     "retrieve": "git show origin/origin/exp/win/yarn14-calibrated-ensemble:src/agent/experiments/results/yarn14_calibrated_ensemble_distill"
+    }
+   ]
+  },
+  {
+   "card_id": "YARN14-ENSEMBLE-CAPACITY-DISTILL-001",
+   "status": "DECIDED_REJECT_OFFLINE_MODEL_SELECTION",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/yarn14_ensemble_capacity_distill",
+     "ref": "origin/origin/exp/win/yarn14-ensemble-capacity",
+     "retrieve": "git show origin/origin/exp/win/yarn14-ensemble-capacity:src/agent/experiments/results/yarn14_ensemble_capacity_distill"
+    }
+   ]
+  },
+  {
+   "card_id": "YARN14-SAFE-RESIDUAL-DISTILL-001",
+   "status": "DECIDED_REJECT_CONFIRM_TRAIN",
+   "state": "decided_missing",
+   "artefacts": [
+    {
+     "kind": "results",
+     "path": "src/agent/experiments/results/yarn14_safe_residual_distill",
+     "ref": "origin/origin/exp/win/yarn14-safe-residual-distill",
+     "retrieve": "git show origin/origin/exp/win/yarn14-safe-residual-distill:src/agent/experiments/results/yarn14_safe_residual_distill"
+    }
+   ]
+  }
+ ]
+}

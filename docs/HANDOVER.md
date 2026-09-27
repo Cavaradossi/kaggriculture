@@ -88,6 +88,7 @@ python tools/live_slot_strength_panel.py --submissions .scratch/subs.csv --snaps
 | 上传前最后一道闸 | `tools/submission_guard.py`（包哈希＋`fingerprint_v1`＋latest-two＋restore 五条件） | 秒级 |
 | 证据可引用性 | `tools/provenance_gate.py --check` / `--report` / `--seed` | 秒级；条数由 `--report` 打印（另有一批零引用的不可引用件住在 `replay_catalog/references/uncited/`，那里只放不能引也不能回填的文件） |
 | 入口文档的指针完整性 | `tools/handover_pointer_check.py` | 秒级；把入口文档引用的每条路径分成"已提交／未提交／只在某个 ref／正文自己声明它不存在"，第一、二类之外的引用即失败，第三类会打印可用的 ref |
+| **以往实验结果在哪里**（别重做，先取回） | `tools/decided_card_landing_audit.py --integration main --include all` → `tools/unlanded_evidence_index.py` | 秒级；实测已判定 155 张卡里 **45 张**的预注册/逐臂产物不在 main，索引给每张一条 `git show <ref>:<path>`，且实测**没有一张是彻底丢失的**。清单产物 `replay_catalog/references/unlanded-evidence-index.json`（内部账，不可当证据引用） |
 | 回放编目 | `tools/replay_catalog.py audit <manifest.json> --raw-root <dir>`（**两个参数都必填**）＋`tools/replay_io.py` | 秒级（**空清单不再报 OK**） |
 | 第三方观察池的下载与**退出** | `tools/observe_competition.py {run,status,cleanup,parse-replay}`；`cleanup` 默认干跑，加 `--apply` 才删 | 体积与可回收量用 `status` 和干跑现查，**不要引用文档里的旧体积**；裁切参数见下段 |
 | 语料抽取（路线的数据面） | `tools/episode_corpus_tiering.py {crawl,probe,scan,report}` | 每日 ≈647 局／≈21.45 GB（全档案实测 40,306 局）；**抽取件住 `.research/`（gitignored），只有派生证据才提交** |

@@ -252,7 +252,16 @@
 （`fertilizer-spend-versus-sell`、`herd-stocking-plan`、`sell-order-backlog`、`nb-gap-attribution`、
 `online-loss-replay-scale`、`premium-glut-cliff`、`intake-fail-closed-indexes`），
 所以有 15 行的证据现在能按 `git ls-files` 查到；其余仍按分支算。
-本节的"分支"判定用 `git ls-files` 逐行核过，不是按卡片标题猜的。此外这一轮实测出：
+本节的"分支"判定用 `git ls-files` 逐行核过，不是按卡片标题猜的。
+
+**上面按"行"数，卡片级的账要按"卡"数，两者不可混**：现查
+`python tools/decided_card_landing_audit.py --integration main --include all` 给的是
+**已判定卡 155 张，其中 110 张的预注册与产物都在 main、45 张不在**；
+`python tools/unlanded_evidence_index.py` 再把那 45 张逐条写成可取回的命令
+（产物 `replay_catalog/references/unlanded-evidence-index.json`，每条给 `git show <ref>:<path>`），
+实测**这 45 张里 0 张的产物在任何 ref 上都找不到**——也就是说结论没有丢，只是没进主线。
+所以接手方的正确动作不是重做实验，而是：先按本文件第一节到第四节查这条轴判没判过，
+要用到逐臂原始数字时按索引 `git show` 取回，取回后再决定值不值得合进 main。此外这一轮实测出：
 
 - **可复用仪器只在分支上**（每条注明能用 `git show <分支>:<路径>` 取到的分支；这份清单由
   `tools/handover_pointer_check.py` 逐条核过，它把"只存在于别的 ref"单独成一类）：

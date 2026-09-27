@@ -435,6 +435,7 @@ replay_catalog/
 | `kaggle_cli.py` | Kaggle CLI 唯一封装（含 `NO_PROXY` 与 UTF-8 中继）；既是 API 也可当转发器 | `python tools/kaggle_cli.py competitions submissions kaggriculture --csv` |
 | `check_seed_band_free.py` | 种子带是否已被消耗（真源 `src/agent/experiments/prereg/seed_registry.json`） | `python tools/check_seed_band_free.py --strict --band <LO-HI>`（`--band` 必填） |
 | `handover_pointer_check.py` | 交接文档里每一条路径引用是否**在干净克隆里也成立**：分成已提交／未提交／只在某个 ref（打印 ref）／正文自己声明它不存在；未提交与悬空即退出码 1 | `python tools/handover_pointer_check.py`（`--docs` 换文档集，`--no-flags` 跳过命令参数探针） |
+| `decided_card_landing_audit.py` → `unlanded_evidence_index.py` | 已判定卡的产物有没有落到集成分支；前者数账，后者把没落的每张写成可执行的取回命令 | `python tools/decided_card_landing_audit.py --integration main --include all`，再 `python tools/unlanded_evidence_index.py`（落 `replay_catalog/references/unlanded-evidence-index.json`） |
 | `market_cash_recorder.py` | 逐件"成交件数 × 成交价"，替代按报价算均价（磁带会重复发未成交单） | 作为库/CLI 使用 |
 
 **新写脚本之前必须做两次检查**（本目录最大的浪费就是重复造同一把尺）：
