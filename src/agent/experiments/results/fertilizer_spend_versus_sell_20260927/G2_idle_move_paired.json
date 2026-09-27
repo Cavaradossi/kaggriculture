@@ -1,0 +1,202 @@
+{
+ "card": "CARD-FERTILIZER-SPEND-VERSUS-SELL-20260927",
+ "candidate": "5a158f4dba6e",
+ "shipped_base": "d84bb60b0547",
+ "base_copy": "d84bb60b0547_copy",
+ "seeds": [
+  8750,
+  8757
+ ],
+ "games": 192,
+ "cells": {
+  "melon_chassis": {
+   "candidate_vs_shipped_base": {
+    "clusters": 8,
+    "mean_gain": -1898.4,
+    "median_gain": -2234.5,
+    "se": 1077.1,
+    "wins": 1,
+    "losses": 7,
+    "clears_500": true,
+    "clears_two_standard_errors": false,
+    "per_cluster": {
+     "8750": -1252,
+     "8751": -6069,
+     "8752": -3217,
+     "8753": 4371,
+     "8754": -1187,
+     "8755": -3581,
+     "8756": -971,
+     "8757": -3282
+    }
+   },
+   "same_bytes_floor": {
+    "clusters": 8,
+    "mean_gain": 0.0,
+    "median_gain": 0.0,
+    "se": 0.0,
+    "wins": 0,
+    "losses": 0,
+    "clears_500": false,
+    "clears_two_standard_errors": false,
+    "per_cluster": {
+     "8750": 0,
+     "8751": 0,
+     "8752": 0,
+     "8753": 0,
+     "8754": 0,
+     "8755": 0,
+     "8756": 0,
+     "8757": 0
+    }
+   },
+   "reproducibility_check": {
+    "cells": 16,
+    "mean_gain": 0.0,
+    "max_abs_difference": 0
+   }
+  },
+  "ahmed_v53": {
+   "candidate_vs_shipped_base": {
+    "clusters": 8,
+    "mean_gain": -2831.1,
+    "median_gain": -2638.5,
+    "se": 816.9,
+    "wins": 0,
+    "losses": 8,
+    "clears_500": true,
+    "clears_two_standard_errors": true,
+    "per_cluster": {
+     "8750": -4004,
+     "8751": -5858,
+     "8752": -5499,
+     "8753": -1273,
+     "8754": -1145,
+     "8755": -546,
+     "8756": -121,
+     "8757": -4202
+    }
+   },
+   "same_bytes_floor": {
+    "clusters": 8,
+    "mean_gain": 0.0,
+    "median_gain": 0.0,
+    "se": 0.0,
+    "wins": 0,
+    "losses": 0,
+    "clears_500": false,
+    "clears_two_standard_errors": false,
+    "per_cluster": {
+     "8750": 0,
+     "8751": 0,
+     "8752": 0,
+     "8753": 0,
+     "8754": 0,
+     "8755": 0,
+     "8756": 0,
+     "8757": 0
+    }
+   },
+   "reproducibility_check": {
+    "cells": 16,
+    "mean_gain": 0.0,
+    "max_abs_difference": 0
+   }
+  },
+  "shepherds_ledger": {
+   "candidate_vs_shipped_base": {
+    "clusters": 8,
+    "mean_gain": -3227.6,
+    "median_gain": -2535.5,
+    "se": 707.6,
+    "wins": 0,
+    "losses": 8,
+    "clears_500": true,
+    "clears_two_standard_errors": true,
+    "per_cluster": {
+     "8750": -2446,
+     "8751": -4913,
+     "8752": -4757,
+     "8753": -487,
+     "8754": -1754,
+     "8755": -6583,
+     "8756": -2256,
+     "8757": -2625
+    }
+   },
+   "same_bytes_floor": {
+    "clusters": 8,
+    "mean_gain": 0.0,
+    "median_gain": 0.0,
+    "se": 0.0,
+    "wins": 0,
+    "losses": 0,
+    "clears_500": false,
+    "clears_two_standard_errors": false,
+    "per_cluster": {
+     "8750": 0,
+     "8751": 0,
+     "8752": 0,
+     "8753": 0,
+     "8754": 0,
+     "8755": 0,
+     "8756": 0,
+     "8757": 0
+    }
+   },
+   "reproducibility_check": {
+    "cells": 16,
+    "mean_gain": 0.0,
+    "max_abs_difference": 0
+   }
+  },
+  "population_donor": {
+   "candidate_vs_shipped_base": {
+    "clusters": 8,
+    "mean_gain": -758.6,
+    "median_gain": -1427.5,
+    "se": 2033.5,
+    "wins": 3,
+    "losses": 5,
+    "clears_500": true,
+    "clears_two_standard_errors": false,
+    "per_cluster": {
+     "8750": -8667,
+     "8751": -4152,
+     "8752": -246,
+     "8753": 713,
+     "8754": -4029,
+     "8755": 2176,
+     "8756": 10746,
+     "8757": -2609
+    }
+   },
+   "same_bytes_floor": {
+    "clusters": 8,
+    "mean_gain": 0.0,
+    "median_gain": 0.0,
+    "se": 0.0,
+    "wins": 0,
+    "losses": 0,
+    "clears_500": false,
+    "clears_two_standard_errors": false,
+    "per_cluster": {
+     "8750": 0,
+     "8751": 0,
+     "8752": 0,
+     "8753": 0,
+     "8754": 0,
+     "8755": 0,
+     "8756": 0,
+     "8757": 0
+    }
+   },
+   "reproducibility_check": {
+    "cells": 16,
+    "mean_gain": 0.0,
+    "max_abs_difference": 0
+   }
+  }
+ },
+ "note": "same_bytes_floor is the shipped base measured against a byte-identical copy of itself, so it is the reading this instrument gives for a change of zero; an arm only counts if its gain moves further from zero than that, by more than two standard errors of the difference"
+}
