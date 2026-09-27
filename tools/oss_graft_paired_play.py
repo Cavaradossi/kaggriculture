@@ -43,10 +43,27 @@ def load(path: Path, name: str):
             spec.loader.exec_module(module)
     finally:
         sys.modules.pop(name, None)
-    entry = getattr(module, "agent", None)
-    if not callable(entry):
-        raise RuntimeError("%s exposes no agent() entry" % path)
-    return module, entry
+    return module, entry_point(module, path)
+
+
+def entry_point(module, path):
+    """The callable Kaggle runs: an exported agent, otherwise the last thing the file defines.
+
+    Several published packages hide their entry behind another name deliberately, because the
+    platform runs the last callable in main.py. Asking for the literal name ``agent`` made this
+    runner refuse strong public agents and report them as loadable by nobody, which then reads
+    as "that package is unusable" rather than "our harness is too narrow".
+    """
+    explicit = getattr(module, "agent", None)
+    if callable(explicit):
+        return explicit
+    defined = [value for name, value in vars(module).items()
+               if not name.startswith("_")
+               and getattr(value, "__module__", None) == module.__name__
+               and callable(value)]
+    if not defined:
+        raise RuntimeError("%s defines no callable entry the platform could run" % path)
+    return defined[-1]
 
 
 def counters(module) -> dict:

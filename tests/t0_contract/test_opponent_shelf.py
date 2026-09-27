@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import base64
 import gzip
+import zlib
 import hashlib
 from copy import deepcopy
 from pathlib import Path
@@ -257,3 +258,50 @@ def test_extract_all_does_not_reuse_stale_output_when_source_is_missing(tmp_path
         "action": "not_loadable",
         "reason": "no source file produced a standalone main.py with def agent",
     }]
+
+
+def test_extract_notebook_recovers_an_agent_embedded_under_another_variable_name(tmp_path):
+    """2026-09-27: three public notebooks were reported as having no agent at all.
+
+    The shipped cell is ``source = zlib.decompress(base64.b85decode(PAYLOAD))`` with the
+    author's own ``EXPECTED_MAIN_SHA256`` check, and the entry is deliberately not named
+    ``agent`` because Kaggle runs the last callable in main.py. Both facts have to survive
+    extraction.
+    """
+    main = b"def _host(obs):\n    return {}\n\n\ndef _cx_agent(obs, cfg=None):\n    return _host(obs)\n"
+    encoded = base64.b85encode(zlib.compress(main, 9)).decode("ascii")
+    source = (
+        "import base64, hashlib, zlib\n"
+        f"EXPECTED_MAIN_SHA256 = '{hashlib.sha256(main).hexdigest()}'\n"
+        f"PAYLOAD = '{encoded}'\n"
+        "source = zlib.decompress(base64.b85decode(PAYLOAD))\n"
+        "assert hashlib.sha256(source).hexdigest() == EXPECTED_MAIN_SHA256\n"
+        "Path('main.py').write_bytes(source)\n"
+    )
+    notebook = tmp_path / "order-book.ipynb"
+    dest = tmp_path / "out"
+    _write_notebook(notebook, source)
+
+    written = shelf.extract_notebook(notebook, dest)
+
+    assert written["main.py"] == "encoded_source"
+    assert (dest / "main.py").read_bytes() == main
+
+
+def test_extract_notebook_keeps_a_route_tape_out_of_the_agent_slot(tmp_path):
+    """A decoded blob that defines nothing is data, whatever wrapper produced it."""
+    tape = json.dumps({"plans": [[["PASS"]]]}).encode("utf-8")
+    encoded = base64.b85encode(zlib.compress(tape, 9)).decode("ascii")
+    source = (
+        "import base64, zlib\n"
+        f"PAYLOAD = '{encoded}'\n"
+        "data = zlib.decompress(base64.b85decode(PAYLOAD))\n"
+        "Path('actions.json').write_bytes(data)\n"
+    )
+    notebook = tmp_path / "tape-only.ipynb"
+    dest = tmp_path / "out"
+    _write_notebook(notebook, source)
+
+    written = shelf.extract_notebook(notebook, dest)
+
+    assert "main.py" not in written

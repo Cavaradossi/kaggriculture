@@ -331,8 +331,69 @@ def _literal_source_text(node):
     return None
 
 
+DECODER_CALLS = {
+    "b85decode": base64.b85decode,
+    "a85decode": base64.a85decode,
+    "b64decode": _try_b64,
+    "b32decode": base64.b32decode,
+}
+
+
+def _decoded_payload_from_calls(tree):
+    """Find a decoder call over a string literal assigned in the same cell.
+
+    The named-source path below only recognises two variable spellings, and a notebook
+    that ships its agent as ``source = zlib.decompress(base64.b85decode(PAYLOAD))`` was
+    therefore reported as having no loadable agent at all. Deriving the variable and the
+    decoder from the call itself covers the wrappers as they are actually written.
+    """
+    assignments = {}
+    for node in tree.body:
+        if not isinstance(node, ast.Assign):
+            continue
+        names = [target.id for target in node.targets if isinstance(target, ast.Name)]
+        if names:
+            assignments[names[0]] = node.value
+    for call in ast.walk(tree):
+        if not isinstance(call, ast.Call) or not call.args:
+            continue
+        inner = call.args[0]
+        if not (isinstance(inner, ast.Call) and isinstance(inner.func, ast.Attribute)
+                and inner.func.attr in DECODER_CALLS and inner.args
+                and isinstance(inner.args[0], ast.Name)):
+            continue
+        assigned = assignments.get(inner.args[0].id)
+        encoded = _literal_source_text(assigned) if assigned is not None else None
+        if not encoded or len(encoded) < 24:
+            continue
+        try:
+            raw = DECODER_CALLS[inner.func.attr](encoded)
+        except (ValueError, TypeError, base64.binascii.Error):
+            continue
+        decoded = _maybe_decompress(raw)
+        if _declares_a_function(decoded):
+            return decoded
+    return None
+
+
+def _declares_a_function(payload):
+    """Is this decoded blob a Python module that defines something callable?
+
+    ``_looks_like_python`` asks for a function named ``agent``, and these packages define
+    their entry under another name on purpose - Kaggle runs the last callable in
+    ``main.py`` - so the name cannot be the test for "this is the agent file".
+    """
+    try:
+        text = payload.decode("utf-8")
+        tree = ast.parse(text)
+    except (UnicodeDecodeError, SyntaxError, ValueError):
+        return False
+    return any(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+               for node in tree.body)
+
+
 def _encoded_source_bytes(source, tree):
-    """Decode an explicitly declared SOURCE_B85/SOURCE_B64 payload."""
+    """Decode a declared SOURCE_B85/SOURCE_B64 payload, or any decoder call over a literal."""
     assignments = {}
     for node in tree.body:
         if not isinstance(node, ast.Assign):
@@ -349,6 +410,11 @@ def _encoded_source_bytes(source, tree):
     elif "SOURCE_B64" in assignments:
         encoded = _literal_source_text(assignments["SOURCE_B64"])
         decoder = _try_b64
+    if encoded is None and decoder is None:
+        decoded = _decoded_payload_from_calls(tree)
+        if decoded is not None:
+            return decoded
+        return None
     if encoded is None or decoder is None:
         return None
 
@@ -403,11 +469,11 @@ def _extract_encoded_source_main(source, dest):
     payload = _encoded_source_bytes(source, tree)
     if not payload:
         return False
-    try:
-        text = payload.decode("utf-8")
-    except UnicodeDecodeError:
-        return False
-    if not _looks_like_python(text):
+    # An embedded agent is not required to name its entry "agent": Kaggle runs the last
+    # callable in main.py, so several published packages hide it behind another name on
+    # purpose. The structural test is "this is a Python module that declares something
+    # callable", and the author's own hash assertion plus the paired screen verify the rest.
+    if not _declares_a_function(payload):
         return False
     (Path(dest) / "main.py").write_bytes(payload)
     return True

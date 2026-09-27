@@ -7,6 +7,7 @@ the intake dedup stage only compared the batch against itself, so nothing caught
 """
 import json
 import os
+import pathlib
 
 from tools import open_source_lineage_ingest as intake
 
@@ -30,7 +31,12 @@ def real_indexes():
 
 
 def no_shipped():
-    return {"hashes": {}, "upstream_slugs": {}}
+    """A shipped index that was read and found nothing to compare against.
+
+    Empty is not the same as missing: an index whose sources could not be read must refuse to
+    call anything new, which is what the companion test below pins.
+    """
+    return {"hashes": {"0" * 64: ["registry:ART-DECOY"]}, "upstream_slugs": {}, "sources": {}}
 
 
 def test_repulling_a_shipped_notebook_is_an_update_of_shipping_code():
@@ -129,3 +135,24 @@ def test_a_real_shipped_row_exists_for_every_submission_id_in_the_recent_ledger(
         assert row.get("member_main_sha256"), row["artifact_id"]
         assert (row.get("lineage") or {}).get("source"), "%s records no upstream slug" % row["artifact_id"]
         assert row.get("behavior_fingerprint", "").startswith("fingerprint_v1:"), row["artifact_id"]
+
+
+def test_an_unreadable_shipped_index_refuses_to_call_anything_new():
+    """Fail closed: the 2026-09-26 near-miss came from dedup that had nothing to compare."""
+    missing_registry = pathlib.Path("does/not/exist/artifacts.json")
+    missing_ledger = pathlib.Path("does/not/exist/SUBMISSIONS.md")
+    shipped = intake.shipped_identity_index(missing_registry, missing_ledger)
+    verdict = intake.novelty(capture("author/anything", "a" * 64), shipped, {})
+    assert verdict["verdict"] == "INDEX_UNREADABLE", verdict
+    assert shipped["sources"] == {str(missing_registry): False, str(missing_ledger): False}
+    summary = intake.annotate_novelty([capture("author/anything", "a" * 64)], shipped, {})
+    assert summary["dedup_computed"] is False, summary
+    assert intake._novelty_exit(summary) == 3
+
+
+def test_paths_outside_the_checkout_are_reported_not_crashed(tmp_path):
+    """--pull-root and --out routinely point at a sibling scratch directory."""
+    outside = tmp_path / "scratch" / "capture.json"
+    assert intake.display_path(outside) == str(outside)
+    inside = pathlib.Path(intake.ROOT) / "replay_catalog" / "submission_artifacts.json"
+    assert intake.display_path(inside) == "replay_catalog/submission_artifacts.json"
