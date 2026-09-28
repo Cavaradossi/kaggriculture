@@ -35,8 +35,8 @@
 1. AGENTS.md —— 全读。唯一稳定合同。末尾 Sprint regime 决定冲刺期哪些手续暂停、哪些门禁不降。
 2. docs/HANDOVER.md —— 全读本文件。唯一冷启动入口。它给出：四条先读、读数该去哪个产物取、
    三条度量红线、不归接手方的四件事；它自己的 §2 是现查命令拼写、§5 是工具与坑、§7 是不许动的动作。
-3. docs/ROUTE.md —— 全读。操作者点名的主路线规格（开源基座＋TOP 回放训练的后段决策头）：
-   15 个 RL 形式化要素、门链 G0-G3、数据合同、预算、停止条件、未定项。开工读它，不要靠对话复述。
+3. docs/ROUTE.md —— 读门链、资助线与基座身份。后段决策头已经量完，不是待执行计划。
+   当前做到哪一步看 docs/RESEARCH.md §1 与路线段最后一节，不要把 ROUTE.md 当成还没开工的计划。
 4. docs/CLOSED_AXES.md —— 只读头部"怎么用这张表"，其余按轴名 grep，禁止通读。
    开任何新任务前先查这里：带数字判负的轴，任务简报不足以重开，须操作者裁定重排组合。
 5. docs/COMPETITION_OVERVIEW.md 的 §1、§3、§4。重点是 §3.3：截止后约两周官方再做一次 Bradley-Terry
@@ -104,10 +104,11 @@ docs/SUBMISSIONS.md 是正文文件，§1 台账表按时间正序排在文件�
    `docs/CLOSED_AXES.md` §一–§四 共 **146 条判负行**（现查 `grep -c '^| ' docs/CLOSED_AXES.md` 读 183＝含 6 行表头，
    另有 §五 20 条证据治理与 §七 11 条"未判定"，那两类不是判负），覆盖生产量、市场卖法、学习件、
    开源件四条通道，资助线 ＋2,000 金币/簇以上**没有任何一条内部手柄过线**。
-3. **主路线已由操作者点名，其余路线为它让路**。路线规格＝`docs/ROUTE.md`（15 个形式化要素、门链 G0-G3、
-   算力与停止条件、数据合同与泄漏控制、未定项清单全在里面，含基座候选与其血缘互斥约束）；
-   组合合同＝`docs/PROBLEM_MAP.md` 的 `BASE-RL-01`；制度＝`AGENTS.md` 的 **Sprint regime**；
-   就绪项＝`docs/RESEARCH.md` §4.18。开工读这几处，不要靠对话复述。
+3. **后段决策头已经量完，不再是未开跑的计划。** 规格仍在 `docs/ROUTE.md`（门链、资助线下调到 +700/簇、
+   基座身份）。当前对象见 `docs/RESEARCH.md` §1：操作者已把关阀字节 `75fa1c89dde4` 上传为 `56642868`，
+   与拼接包 `56632891` 同槽；关阀对 v53／nb3／melon 本地过门或大胜，pipe18／population 未分辨。
+   §4.37 日 20 可见特征分开输簇已判 `NO_FEATURE_SEPARATES`（最近 `money_gap` 0.593 < 0.60），不造切换字节。
+   制度仍是 `AGENTS.md` 的 **Sprint regime**。不要把 `docs/ROUTE.md` 当成还没开工的计划。
 4. **开任何新任务之前先查 `docs/CLOSED_AXES.md`**。找到带数字的判负行 ⇒ 必须说明你的差异在哪一层、
    且该差异能改变结论，否则这条轴不该重开（重开须操作者裁定）。
 
@@ -197,9 +198,13 @@ mkdir -p .scratch
 逐局验证→验证通过才删原始→`replay_budget.py check`；③ 裁切参数必须**显式给**
 （`observe_competition.py cleanup --retention-days 3 --cache-gb 2 --free-gb 60`；默认 7/8/15 在本池当前体积下回收 0）。
 
-三个必踩过的坑：**入口按位置解析**（任何 `from main import agent` 都看不见 SUB-001 那类缺陷，用
+四个必踩过的坑：**入口按位置解析**（任何 `from main import agent` 都看不见 SUB-001 那类缺陷，用
 `kaggle_environments.agent.get_last_callable`）；**`PYTHONHASHSEED=0` 必须在子进程启动前设**（函数体内设是空操作，24 个工具这么写过）；
-**同名开源包的"层"不能按 `def agent` 数**（v53 真入口是 `_e363_agent`、population 是 `v15_submission_entry`）。
+**同名开源包的"层"不能按 `def agent` 数**（v53 真入口是 `_e363_agent`、population 是 `v15_submission_entry`）；
+**`ProcessPoolExecutor` 会复用同一个 worker**。2026-09-28 重放牧羊人基座时，一个 worker 打了几十局之后工作集涨到约 4 GB，
+两个 worker 合计约 9 GB，空闲内存掉到 0.18 GB，机器开始换页并崩溃。`max_workers=1` 防不住，复用的就是那一个进程。
+Python 3.11 起必须加 `max_tasks_per_child=2`，或每小批新开进程。`tools/valve_state_separation.py` 已按此写。
+长回放不要再开一串不回收的 worker。细节在 `docs/BLUEPRINT.md` §4.1。
 
 ## 6. 种子带：真源在 registry，未登记的住在这里
 

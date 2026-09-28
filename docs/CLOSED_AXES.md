@@ -188,6 +188,7 @@
 | 按剩余储备分级关部件来省时间 | `DECIDED_NOTHING_TO_DROP` | 入口稳定回合工作 **0.045 ms**（中位重复），除首回合外没有回合超 **0.26 ms** ⇒ 分级表无可关对象 | `CARD-OVERAGE-AWARE-DEGRADE-20260921` | — | `RESEARCH §6` |
 | 关掉首次磁带解析省时 | 判否（不可关） | 5.1 MB 磁带解析在 `main.py:196` 首次调用、**42.6 ms、一次性**，它就是策略本身 | `CARD-OVERAGE-AWARE-DEGRADE-20260921`（同表上一行的卡，同一次运行的另一臂） | — | `RESEARCH §6` |
 | 补坏输入的兜底漏洞 | 判否（无洞可补） | 坏 `actions.json`、缺 `town` 块、缺 `remainingOverageTime`、空观测、负储备五种输入都返回 schema 合法动作，**800 次强制调用逐条验证** | `CARD-OVERAGE-AWARE-DEGRADE-20260921`（同表上一行的卡，同一次运行的另一臂） | `fallback_probe.json` | `RESEARCH §6` |
+| 用日 20 可见标量预测关阀输簇再条件开阀 | `NO_FEATURE_SEPARATES`（不造切换字节） | 513 簇、1,026 局、0 现金错配、0 缺快照；选择 256／确认 257；九特征确认半 BA 全 < 0.60（最近 **`money_gap` 0.593**；`glut_count`／`opp_quads`／`opp_animals`＝`INERT`） | 路线 §4.37（无卡号；sprint 简报） | `results/valve-off-examiners/valve_state_judge_v53.json` | `RESEARCH §4.37` |
 
 ## 五、证据治理（禁引、撤回、口径）——这些不是实验结论，但违反它们会产出假结论
 
