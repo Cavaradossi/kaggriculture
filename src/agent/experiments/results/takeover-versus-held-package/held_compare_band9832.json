@@ -1,0 +1,92 @@
+{
+ "kind": "takeover_versus_held_package_edge_statistics",
+ "captured_at": "2026-09-28T06:37:12.944537+00:00",
+ "source": "python tools/oss_ladder.py allpairs --only d84bb60b0547_copy --right d84bb60b0547 --seed-band 9832-9847 --seeds 16 --seats 2 --workers 6 ; python tools/oss_ladder.py allpairs --only e9f4024bd018,77553883a6c9,00f90e94a71d,a449e94b172d --right d84bb60b0547 --seed-band 9832-9847 --seeds 16 --seats 2 --workers 8 ; python tools/oss_ladder.py allpairs --only e9f4024bd018 --right d84bb60b0547 --seed-band 9848-9863 --seeds 16 --seats 2 --workers 8",
+ "gate": "|per-cluster median| > 500 coins AND > 2 x standard error, docs/RESEARCH.md 4.23 stop condition 2",
+ "self_check": {
+  "cell": "d84bb60b0547_copy",
+  "median": 0.0,
+  "se": 0.0,
+  "clusters": 16,
+  "note": "same bytes staged under a second name, so the zero is the instrument, not a tie between two agents"
+ },
+ "edges": [
+  {
+   "cell": "e9f4024bd018",
+   "held": "d84bb60b0547",
+   "band": "A 9832-9847",
+   "clusters": 16,
+   "median": 979.5,
+   "cluster_sd": 8521.1,
+   "se": 2130.3,
+   "ahead": 13,
+   "clears_gate": false
+  },
+  {
+   "cell": "77553883a6c9",
+   "held": "d84bb60b0547",
+   "band": "A 9832-9847",
+   "clusters": 16,
+   "median": 979.5,
+   "cluster_sd": 8521.1,
+   "se": 2130.3,
+   "ahead": 13,
+   "clears_gate": false
+  },
+  {
+   "cell": "00f90e94a71d",
+   "held": "d84bb60b0547",
+   "band": "A 9832-9847",
+   "clusters": 16,
+   "median": 422.0,
+   "cluster_sd": 8691.6,
+   "se": 2172.9,
+   "ahead": 8,
+   "clears_gate": false
+  },
+  {
+   "cell": "a449e94b172d",
+   "held": "d84bb60b0547",
+   "band": "A 9832-9847",
+   "clusters": 16,
+   "median": 211.0,
+   "cluster_sd": 8784.4,
+   "se": 2196.1,
+   "ahead": 9,
+   "clears_gate": false
+  },
+  {
+   "cell": "d84bb60b0547_copy",
+   "held": "d84bb60b0547",
+   "band": "A 9832-9847",
+   "clusters": 16,
+   "median": 0.0,
+   "cluster_sd": 0.0,
+   "se": 0.0,
+   "ahead": 0,
+   "clears_gate": false
+  }
+ ],
+ "leading_cell": {
+  "cell": "e9f4024bd018",
+  "band_a_median": 979.5,
+  "band_b_median": 1790.0,
+  "pooled_median": 1292.5,
+  "pooled_se": 1994.1,
+  "pooled_ahead": "26/32",
+  "state": "UNRESOLVED - sign reproduces on both independent bands at 13/16 each, magnitude under 2 SE"
+ },
+ "power": {
+  "cluster_sd": 11280.5,
+  "clusters_to_resolve_500": 2036,
+  "clusters_to_resolve_observed": 509,
+  "games_note": "games = 2 x clusters; measured throughput about 60-90 games per minute at 8-12 workers on this machine"
+ },
+ "games": {
+  "band_a": 160,
+  "band_b": 32,
+  "errors": 0,
+  "illegal": 0
+ },
+ "scope": "This answers only whether a step-192 cell beats the package already occupying a slot. It is not a promotion gate: no cell reached that stage because none cleared band A."
+}
