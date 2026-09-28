@@ -130,6 +130,37 @@ def test_a_script_type_kernel_is_judged_not_called_a_pull_error(monkeypatch, tmp
     assert code == 0
 
 
+def test_staging_writes_the_hash_name_and_refuses_a_half_package(monkeypatch, tmp_path):
+    """A sidecar package staged as one file is not the agent, so it must stay unstaged."""
+    refs = ["someone/full-agent", "someone/router-plus-tape"]
+    census = write_census(tmp_path / "census.json", refs)
+    store = tmp_path / "store"
+    store.mkdir()
+    fake_network(monkeypatch, {refs[0]: NEW_BYTES, refs[1]: NEW_BYTES})
+
+    def extract_with_sidecars(notebook, workdir):
+        workdir = Path(workdir)
+        workdir.mkdir(parents=True, exist_ok=True)
+        (workdir / "main.py").write_bytes(NEW_BYTES)
+        if Path(notebook).parent.name == "someone_router-plus-tape":
+            (workdir / "actions.json").write_text("{}", encoding="utf-8")
+            return {"main.py": "cell", "actions.json": "cell"}
+        return {"main.py": "cell"}
+
+    monkeypatch.setattr(HJJ, "extract_notebook", extract_with_sidecars)
+    out = tmp_path / "join.json"
+    code = HJJ.main(["--census", str(census), "--max-rank", "100", "--stage-unheld",
+                     "--pull-root", str(tmp_path / "pulls"), "--store", str(store), "--out", str(out)])
+    document = json.loads(out.read_text(encoding="utf-8"))
+    staged = sorted(p.name for p in store.glob("*.py"))
+    expected = hashlib.sha256(NEW_BYTES).hexdigest()[:12] + ".py"
+    assert code == 0
+    assert staged == [expected], "a self-contained unheld agent must land under its own hash"
+    rows = {r["ref"]: r for r in document["rows"]}
+    assert rows[refs[0]].get("staged_now") == expected
+    assert "staged_now" not in rows[refs[1]], "the sidecar package was staged as half an agent"
+
+
 def test_a_census_without_provenance_is_refused(monkeypatch, tmp_path):
     census = tmp_path / "census.json"
     census.write_text(json.dumps({"kind": "x", "released_pool_ceiling": {}}), encoding="utf-8")
