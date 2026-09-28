@@ -17,11 +17,7 @@ A, B, C = "aaa", "bbb", "ccc"
 
 
 def write_pair(cache, first, second, seed, seat, margin):
-    """Both mirrored seats of one game, where `first` beats `second` by `margin`.
-
-    A cluster is the same seed averaged over the two mirrored seats, so a pair with one seat is not a
-    cluster at all and the reader must drop it rather than average a half-cluster.
-    """
+    """Both mirrored seats of one game, where `first` beats `second` by `margin`."""
     for play_seat in (seat, 1 - seat):
         cash = [0, 0]
         cash[play_seat] = 1000 + margin
@@ -74,3 +70,17 @@ def test_a_pair_without_shared_seeds_is_not_called_additive(tmp_path: Path):
             (tmp_path / ("%s__%s__%d__%d.json" % (A, C, seed, seat))).unlink()
     out = E.check({"a_b": (A, B), "b_c": (B, C), "a_c": (A, C)}, 1, 6, str(tmp_path), "sparse")
     assert out["verdict"] == "INSUFFICIENT_SHARED_CLUSTERS"
+
+
+def test_a_bad_row_is_dropped_not_counted_as_a_win(tmp_path: Path):
+    """One crashed game has frozen cash, so letting it through hands the opponent a large win."""
+    build(tmp_path)
+    for seat in (0, 1):
+        path = tmp_path / ("%s__%s__%d__%d.json" % (A, C, 3, seat))
+        row = json.loads(path.read_text(encoding="utf-8"))
+        row["bad"] = ["timeout"]
+        row["cash"] = [99999, 0] if seat == 0 else [0, 99999]
+        path.write_text(json.dumps(row), encoding="utf-8")
+    ac = E.margins((A, C), 1, 6, str(tmp_path))
+    assert 3 not in ac, "a seed whose both seats are bad must disappear, not become a fabricated margin"
+    assert ac == {seed: 150.0 * seed for seed in range(1, 7) if seed != 3}

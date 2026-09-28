@@ -27,36 +27,38 @@ sys.path.insert(0, str(ROOT))
 from tools import oss_ladder  # noqa: E402
 
 
+from tools import oss_ladder  # noqa: E402
+
+RESOLUTION_FLOOR_COINS = 500
+_ROWS: dict = {}
+
+
+def load_rows(cache):
+    """Every ladder cache row, read once per directory and shared by all edges.
+
+    The row list is passed to ``oss_ladder.cluster_margins`` rather than parsed here: the panel
+    instrument that produced every recorded 513-cluster edge reads the cache the same way, so a
+    hand-written reader could disagree with the record for reasons that are not the measurement.
+    """
+    key = str(Path(cache).resolve())
+    if key not in _ROWS:
+        _ROWS[key] = [json.loads(p.read_text(encoding="utf-8"))
+                      for p in sorted(Path(cache).glob("*.json"))]
+    return _ROWS[key]
+
+
 def margins(pair, lo, hi, cache):
-    """Cluster margins for one pair over seeds lo..hi, oriented as first minus second."""
+    """Cluster margins for one pair over seeds lo..hi, oriented as first minus second.
+
+    ``cluster_margins`` drops rows flagged ``bad`` (an agent that crashed part-way keeps frozen cash,
+    which hands its opponent a large win that measures the crash) and averages a seed over whatever
+    seat rows exist; both rules are the ladder's, not this tool's.
+    """
     left, right = pair
-    per_seed = {}
-    for name in os.listdir(cache):
-        if not name.endswith(".json"):
-            continue
-        parts = name.split("__")
-        if len(parts) < 4 or not parts[2].isdigit():
-            continue
-        seed = int(parts[2])
-        if not (lo <= seed <= hi):
-            continue
-        if parts[0] == left and parts[1] == right:
-            sign = 1
-        elif parts[0] == right and parts[1] == left:
-            sign = -1
-        else:
-            continue
-        row = json.loads(Path(cache, name).read_text(encoding="utf-8"))
-        if row.get("error") or "cash" not in row:
-            continue
-        seat = row.get("seat")
-        if seat not in (0, 1):
-            continue
-        # `cash` is indexed by absolute seat and the row records which seat the file's left player
-        # held, so the margin must be read through that seat rather than by list order.
-        per_seed.setdefault(seed, {})[seat] = sign * (row["cash"][seat] - row["cash"][1 - seat])
-    return {seed: statistics.mean(seats.values())
-            for seed, seats in sorted(per_seed.items()) if len(seats) == 2}
+    rows = [row for row in load_rows(cache)
+            if isinstance(row.get("seed"), int) and lo <= row["seed"] <= hi
+            and {row.get("left"), row.get("right")} == {left, right}]
+    return oss_ladder.cluster_margins(rows, left, right)
 
 
 def summary(values):
@@ -86,6 +88,7 @@ def check(triangle, lo, hi, cache, label):
     med = s.get("median", 0.0)
     return {
         "triangle": label, "band": "%d-%d" % (lo, hi), "shared_clusters": len(shared),
+        "clusters_per_edge": {"a_b": len(ab), "b_c": len(bc), "a_c": len(ac)},
         "edge_a_b": summary([ab[s] for s in shared]), "edge_b_c": summary([bc[s] for s in shared]),
         "edge_a_c": summary(actual),
         "additivity_residual": {"median_implied_minus_actual": med, "cluster_sd": s.get("cluster_sd"),
