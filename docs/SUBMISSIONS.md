@@ -391,9 +391,14 @@ canonical v1/v2/v3 `2939b35a…bc6d / 9bb445ed…4845 / 59c38bcb…8bb`，
 ＋ `python tools/submission_episode_snapshot.py --submission-id 56632891 … --out .scratch/snap_0849z.json`
 ＋ `python tools/live_slot_strength_panel.py --submissions … --snapshot … --min-public-games 20`）**：
 08:49:56Z 读到 26 场公开局、last-held **0.769（se 0.083）**、中位差 **+8,290**、攒局 **16.7 场/小时**。
-两条必须同时说的保留：① **0.769 是早期易局段的读数**——本仓 6 支包逐局实测每支第一段都在 0.77-0.95，
-只有后半段可信（见 `docs/RESEARCH.md` 与 [[live-win-rate-dec]] 记录的实测），所以现在还不能当强度；
-② 16.7 场/小时是刚上线的速率，按攒局衰减（前 4 小时 15-21 场/时，之后 2-7）几小时内就会掉下来。
+两条必须同时说的保留：① **0.769 是早期易局段的读数**——本仓 6 支包逐局实测每支第一段都在 0.77-0.95、
+最后一段 0.28-0.71，中位差同步塌到 ≈0（`docs/CLOSED_AXES.md` 的"终身/早期胜率当强度"那一行，其证据指针是 `RESEARCH §6`），
+所以现在还不能当强度；
+② 16.7 场/小时是刚上线的速率：同一支仪器在 09-27 18:24Z 读到攒了 87 场的那支只有 **2.64 场/小时**、
+434 场的那支 **4.83**；09-28 08:49Z 读到在槽两支 **2.21** 与 **4.52**、已停的 `56506970` **5.11**
+（`replay_catalog/references/live_slot_strength_panel_20260927T182412Z.json` 与
+`replay_catalog/references/live_slot_strength_panel_20260928T0849Z.json`）⇒ 早期速率会在几小时内掉一个数量级，
+"越早上传攒越多"这句老结论仍然成立，但**窗口里有谁**只由截止时刻的最后两次提交决定（`docs/ROUTE.md` §4）。
 **榜分口径**：这支当前 publicScore 1637.6 高于在槽那支 1458.2，但两者都远低于历史冻结读数（`56506970` 1923.0、
 `56445007` 2533.1），而**冻结读数与活读数不可排强弱**——终评只看截止时刻最后两次提交，现在它们是
 `56632891` 与 `56575557`，`56506987` 已被挤出且不再攒局。额度：`competitions submission-limits kaggriculture`
