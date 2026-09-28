@@ -1,0 +1,485 @@
+{
+ "kind": "takeover_strong_opener_gate_band9944",
+ "captured_at": "2026-09-28T07:29:49.365132+00:00",
+ "source": "python tools/oss_ladder.py allpairs --only e2e581a8cef8,b9a897b1aeaa,3fbaeb617ff8,35b34b574954,ab3ff0d765cb,221f62dfbbb7,eed41c952ffb,80c1b4e7432a --right 80b97ae30c0f,a46d3f67db60,98df1455ad92,20fe549dd457,d6565929be52,a4a563c66ea8 --seed-band 9944-9959 --seeds 16 --seats 2 --workers 12",
+ "gate": "docs/RESEARCH.md 4.25 stop condition 2",
+ "games": {
+  "total": 1536,
+  "errors": 0,
+  "illegal": 0
+ },
+ "cells_with_no_loss": [
+  "e2e581a8cef8",
+  "b9a897b1aeaa",
+  "3fbaeb617ff8",
+  "35b34b574954"
+ ],
+ "cells_clearing_every_edge": [],
+ "cells": [
+  {
+   "cell": "e2e581a8cef8",
+   "carrier": "20fe549dd457",
+   "donor": "80b97ae30c0f",
+   "takeover_step": 192,
+   "wins": 2,
+   "losses": 0,
+   "edges": [
+    {
+     "opponent": "80b97ae30c0f",
+     "clusters": 16,
+     "median": -104.0,
+     "se": 65.1,
+     "ahead": "3/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a46d3f67db60",
+     "clusters": 16,
+     "median": 4795.0,
+     "se": 1208.5,
+     "ahead": "16/16",
+     "verdict": "win"
+    },
+    {
+     "opponent": "98df1455ad92",
+     "clusters": 16,
+     "median": -455.0,
+     "se": 316.8,
+     "ahead": "4/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "20fe549dd457",
+     "clusters": 16,
+     "median": 539.0,
+     "se": 238.8,
+     "ahead": "13/16",
+     "verdict": "win"
+    },
+    {
+     "opponent": "d6565929be52",
+     "clusters": 16,
+     "median": -455.0,
+     "se": 316.8,
+     "ahead": "4/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a4a563c66ea8",
+     "clusters": 16,
+     "median": 125.5,
+     "se": 91.2,
+     "ahead": "10/16",
+     "verdict": "unresolved"
+    }
+   ]
+  },
+  {
+   "cell": "b9a897b1aeaa",
+   "carrier": "20fe549dd457",
+   "donor": "80b97ae30c0f",
+   "takeover_step": 384,
+   "wins": 1,
+   "losses": 0,
+   "edges": [
+    {
+     "opponent": "80b97ae30c0f",
+     "clusters": 16,
+     "median": -154.0,
+     "se": 500.2,
+     "ahead": "7/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a46d3f67db60",
+     "clusters": 16,
+     "median": 3052.5,
+     "se": 1365.9,
+     "ahead": "14/16",
+     "verdict": "win"
+    },
+    {
+     "opponent": "98df1455ad92",
+     "clusters": 16,
+     "median": -365.5,
+     "se": 551.7,
+     "ahead": "3/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "20fe549dd457",
+     "clusters": 16,
+     "median": 545.0,
+     "se": 631.6,
+     "ahead": "12/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "d6565929be52",
+     "clusters": 16,
+     "median": -365.5,
+     "se": 551.7,
+     "ahead": "3/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a4a563c66ea8",
+     "clusters": 16,
+     "median": 49.5,
+     "se": 557.2,
+     "ahead": "9/16",
+     "verdict": "unresolved"
+    }
+   ]
+  },
+  {
+   "cell": "3fbaeb617ff8",
+   "carrier": "20fe549dd457",
+   "donor": "98df1455ad92",
+   "takeover_step": 192,
+   "wins": 2,
+   "losses": 0,
+   "edges": [
+    {
+     "opponent": "80b97ae30c0f",
+     "clusters": 16,
+     "median": 294.5,
+     "se": 316.8,
+     "ahead": "11/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a46d3f67db60",
+     "clusters": 16,
+     "median": 5088.0,
+     "se": 1094.6,
+     "ahead": "16/16",
+     "verdict": "win"
+    },
+    {
+     "opponent": "98df1455ad92",
+     "clusters": 16,
+     "median": -87.0,
+     "se": 64.7,
+     "ahead": "1/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "20fe549dd457",
+     "clusters": 16,
+     "median": 831.5,
+     "se": 243.3,
+     "ahead": "13/16",
+     "verdict": "win"
+    },
+    {
+     "opponent": "d6565929be52",
+     "clusters": 16,
+     "median": -87.0,
+     "se": 64.7,
+     "ahead": "1/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a4a563c66ea8",
+     "clusters": 16,
+     "median": -13.5,
+     "se": 362.5,
+     "ahead": "8/16",
+     "verdict": "unresolved"
+    }
+   ]
+  },
+  {
+   "cell": "35b34b574954",
+   "carrier": "20fe549dd457",
+   "donor": "98df1455ad92",
+   "takeover_step": 384,
+   "wins": 0,
+   "losses": 0,
+   "edges": [
+    {
+     "opponent": "80b97ae30c0f",
+     "clusters": 16,
+     "median": -197.5,
+     "se": 564.0,
+     "ahead": "7/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a46d3f67db60",
+     "clusters": 16,
+     "median": 2416.0,
+     "se": 1388.2,
+     "ahead": "14/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "98df1455ad92",
+     "clusters": 16,
+     "median": -277.5,
+     "se": 517.4,
+     "ahead": "3/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "20fe549dd457",
+     "clusters": 16,
+     "median": 626.5,
+     "se": 640.0,
+     "ahead": "13/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "d6565929be52",
+     "clusters": 16,
+     "median": -277.5,
+     "se": 517.4,
+     "ahead": "3/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a4a563c66ea8",
+     "clusters": 16,
+     "median": 409.5,
+     "se": 632.2,
+     "ahead": "8/16",
+     "verdict": "unresolved"
+    }
+   ]
+  },
+  {
+   "cell": "ab3ff0d765cb",
+   "carrier": "a4a563c66ea8",
+   "donor": "80b97ae30c0f",
+   "takeover_step": 192,
+   "wins": 1,
+   "losses": 1,
+   "edges": [
+    {
+     "opponent": "80b97ae30c0f",
+     "clusters": 16,
+     "median": -8.0,
+     "se": 66.0,
+     "ahead": "4/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a46d3f67db60",
+     "clusters": 16,
+     "median": -15134.5,
+     "se": 1477.5,
+     "ahead": "0/16",
+     "verdict": "loss"
+    },
+    {
+     "opponent": "98df1455ad92",
+     "clusters": 16,
+     "median": -443.5,
+     "se": 315.4,
+     "ahead": "4/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "20fe549dd457",
+     "clusters": 16,
+     "median": 715.0,
+     "se": 238.8,
+     "ahead": "13/16",
+     "verdict": "win"
+    },
+    {
+     "opponent": "d6565929be52",
+     "clusters": 16,
+     "median": -443.5,
+     "se": 315.4,
+     "ahead": "4/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a4a563c66ea8",
+     "clusters": 16,
+     "median": 271.5,
+     "se": 88.7,
+     "ahead": "12/16",
+     "verdict": "unresolved"
+    }
+   ]
+  },
+  {
+   "cell": "221f62dfbbb7",
+   "carrier": "a4a563c66ea8",
+   "donor": "80b97ae30c0f",
+   "takeover_step": 384,
+   "wins": 0,
+   "losses": 1,
+   "edges": [
+    {
+     "opponent": "80b97ae30c0f",
+     "clusters": 16,
+     "median": 18.5,
+     "se": 392.1,
+     "ahead": "8/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a46d3f67db60",
+     "clusters": 16,
+     "median": -15135.0,
+     "se": 1487.3,
+     "ahead": "0/16",
+     "verdict": "loss"
+    },
+    {
+     "opponent": "98df1455ad92",
+     "clusters": 16,
+     "median": -507.5,
+     "se": 559.3,
+     "ahead": "5/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "20fe549dd457",
+     "clusters": 16,
+     "median": 690.0,
+     "se": 646.7,
+     "ahead": "11/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "d6565929be52",
+     "clusters": 16,
+     "median": -507.5,
+     "se": 559.3,
+     "ahead": "5/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a4a563c66ea8",
+     "clusters": 16,
+     "median": 280.5,
+     "se": 561.8,
+     "ahead": "14/16",
+     "verdict": "unresolved"
+    }
+   ]
+  },
+  {
+   "cell": "eed41c952ffb",
+   "carrier": "a4a563c66ea8",
+   "donor": "98df1455ad92",
+   "takeover_step": 192,
+   "wins": 1,
+   "losses": 1,
+   "edges": [
+    {
+     "opponent": "80b97ae30c0f",
+     "clusters": 16,
+     "median": 418.0,
+     "se": 319.9,
+     "ahead": "11/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a46d3f67db60",
+     "clusters": 16,
+     "median": -14386.5,
+     "se": 1451.5,
+     "ahead": "0/16",
+     "verdict": "loss"
+    },
+    {
+     "opponent": "98df1455ad92",
+     "clusters": 16,
+     "median": 21.0,
+     "se": 51.5,
+     "ahead": "9/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "20fe549dd457",
+     "clusters": 16,
+     "median": 947.0,
+     "se": 232.0,
+     "ahead": "13/16",
+     "verdict": "win"
+    },
+    {
+     "opponent": "d6565929be52",
+     "clusters": 16,
+     "median": 21.0,
+     "se": 51.5,
+     "ahead": "9/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a4a563c66ea8",
+     "clusters": 16,
+     "median": 171.0,
+     "se": 364.9,
+     "ahead": "10/16",
+     "verdict": "unresolved"
+    }
+   ]
+  },
+  {
+   "cell": "80c1b4e7432a",
+   "carrier": "a4a563c66ea8",
+   "donor": "98df1455ad92",
+   "takeover_step": 384,
+   "wins": 0,
+   "losses": 1,
+   "edges": [
+    {
+     "opponent": "80b97ae30c0f",
+     "clusters": 16,
+     "median": 8.0,
+     "se": 446.5,
+     "ahead": "8/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a46d3f67db60",
+     "clusters": 16,
+     "median": -15875.0,
+     "se": 1522.6,
+     "ahead": "0/16",
+     "verdict": "loss"
+    },
+    {
+     "opponent": "98df1455ad92",
+     "clusters": 16,
+     "median": -203.5,
+     "se": 512.4,
+     "ahead": "5/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "20fe549dd457",
+     "clusters": 16,
+     "median": 612.5,
+     "se": 648.6,
+     "ahead": "13/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "d6565929be52",
+     "clusters": 16,
+     "median": -203.5,
+     "se": 512.4,
+     "ahead": "5/16",
+     "verdict": "unresolved"
+    },
+    {
+     "opponent": "a4a563c66ea8",
+     "clusters": 16,
+     "median": 126.0,
+     "se": 617.3,
+     "ahead": "10/16",
+     "verdict": "unresolved"
+    }
+   ]
+  }
+ ],
+ "note": "population 98df1455ad92 and v15 d6565929be52 are the same agent, so 6 examiner edges cover 5 distinct objects (proved in section 4.22)."
+}
