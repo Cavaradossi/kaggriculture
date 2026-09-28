@@ -84,3 +84,18 @@ def test_a_bad_row_is_dropped_not_counted_as_a_win(tmp_path: Path):
     ac = E.margins((A, C), 1, 6, str(tmp_path))
     assert 3 not in ac, "a seed whose both seats are bad must disappear, not become a fabricated margin"
     assert ac == {seed: 150.0 * seed for seed in range(1, 7) if seed != 3}
+
+
+def test_band_agreement_separates_runs_and_reports_their_gap(tmp_path: Path):
+    """Two seed runs of the same pair are reported as two bands, with the median gap between them."""
+    for seed in range(1, 17):
+        write_pair(tmp_path, A, B, seed, seed % 2, 100.0 * (seed % 3))
+        write_pair(tmp_path, A, B, 100 + seed, seed % 2, 100.0 * (seed % 3) + 700.0)
+    assert E.contiguous_runs(set(range(1, 17)) | set(range(101, 117))) == [(1, 16), (101, 116)]
+    rows = [json.loads(p.read_text(encoding="utf-8")) for p in tmp_path.glob("*.json")]
+    got = E.band_agreement(rows, (A, B))
+    assert [b["clusters"] for b in got["bands"]] == [16, 16]
+    assert got["cross_band_gaps"][0]["median_gap"] == 700.0
+    assert got["split_half"]["first"] == 8 and got["split_half"]["second"] == 8, (
+        "a 16-seed band splits into two halves of eight, which is the shortest split reported")
+    assert got["split_half"]["gap"] == 0.0

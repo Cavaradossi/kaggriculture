@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import statistics
 import sys
@@ -104,6 +105,75 @@ def check(triangle, lo, hi, cache, label):
     }
 
 
+def contiguous_runs(seeds):
+    """[(lo, hi), ...] over sorted seed ids, split wherever the seed numbers stop being adjacent.
+
+    A run is a seed band as it was actually consumed by one campaign, so comparing medians between runs
+    is the cheapest available test of the assumption every stitched table makes: that a band is only a
+    sampling device and the same pair measured on another band gives the same answer.
+    """
+    ordered = sorted(seeds)
+    if not ordered:
+        return []
+    runs, start, prev = [], ordered[0], ordered[0]
+    for seed in ordered[1:]:
+        if seed != prev + 1:
+            runs.append((start, prev))
+            start = seed
+        prev = seed
+    runs.append((start, prev))
+    return runs
+
+
+def _spread(values):
+    med = statistics.median(values)
+    se = statistics.stdev(values) / math.sqrt(len(values)) if len(values) > 1 else 0.0
+    return len(values), med, se
+
+
+def band_agreement(rows, pair, min_clusters=16):
+    """Per-band medians for one pair, plus the split-half gap inside its largest band."""
+    left, right = pair
+    margins = oss_ladder.cluster_margins(
+        [row for row in rows if {row.get("left"), row.get("right")} == {left, right}], left, right)
+    per_band = []
+    for lo, hi in contiguous_runs(margins):
+        values = [margins[s] for s in sorted(margins) if lo <= s <= hi]
+        if len(values) < min_clusters:
+            continue
+        n, med, se = _spread(values)
+        per_band.append({"band": "%d-%d" % (lo, hi), "clusters": n,
+                         "median": round(med, 1), "standard_error": round(se, 1)})
+    split_half = None
+    if per_band:
+        big = max(per_band, key=lambda b: b["clusters"])
+        lo, hi = (int(x) for x in big["band"].split("-"))
+        mid = (lo + hi) // 2
+        first = [margins[s] for s in sorted(margins) if lo <= s <= mid]
+        second = [margins[s] for s in sorted(margins) if mid < s <= hi]
+        if len(first) >= 8 and len(second) >= 8:
+            n1, m1, s1 = _spread(first)
+            n2, m2, s2 = _spread(second)
+            pooled = math.hypot(s1, s2)
+            split_half = {"band": big["band"], "first": n1, "second": n2,
+                          "first_median": round(m1, 1), "second_median": round(m2, 1),
+                          "gap": round(m1 - m2, 1),
+                          "gap_in_combined_se": round(abs(m1 - m2) / pooled, 2) if pooled else None}
+    gaps = []
+    if len(per_band) >= 2:
+        anchor = max(per_band, key=lambda b: b["clusters"])
+        for b in per_band:
+            if b is anchor:
+                continue
+            pooled = math.hypot(b["standard_error"], anchor["standard_error"])
+            gaps.append({"band": b["band"], "against": anchor["band"],
+                         "median_gap": round(b["median"] - anchor["median"], 1),
+                         "gap_in_combined_se": round(abs(b["median"] - anchor["median"]) / pooled, 2)
+                         if pooled else None})
+    return {"identity": [left, right], "bands": per_band, "split_half": split_half,
+            "cross_band_gaps": gaps}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--cache", default=str(oss_ladder.CACHE))
@@ -115,9 +185,14 @@ def main(argv=None):
     if len(args.triangle) != len(args.band):
         raise SystemExit("each --triangle needs its own --band")
     out = []
+    rows = load_rows(args.cache)
     for spec, (lo, hi) in zip(args.triangle, args.band):
         label, a, b, c = [x.strip() for x in spec.split(",")]
-        out.append(check({"a_b": (a, b), "b_c": (b, c), "a_c": (a, c)}, lo, hi, args.cache, label))
+        entry = check({"a_b": (a, b), "b_c": (b, c), "a_c": (a, c)}, lo, hi, args.cache, label)
+        entry["band_agreement"] = {
+            "%s vs %s" % pair: band_agreement(rows, pair)
+            for pair in ((a, b), (b, c), (a, c))}
+        out.append(entry)
     document = {
         "kind": "paired_edge_additivity_check",
         "captured_at": datetime.now(timezone.utc).isoformat(),
