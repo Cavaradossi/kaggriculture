@@ -1597,10 +1597,14 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
     只有 **`36812d632b18`（flexonafft/multi-route-farming-agent，494,061 B）是新字节**。
   - 那一格对基座 **每簇中位 −654.5（se 338.4、6/16 领先）**＝没过门且方向为负；对 `nb3` **−950.0（se 417.1、5/16）**＝**`nb3` 过门打赢它**。
     ⇒ 外源没有出现更强物体，**基座仍无人能推翻**。
-- **仪器修复（本轮实测两处判词都错，已改＋加测试）**：`tools/open_source_lineage_ingest.py` 的"库内已持有"只查 22 节点的 lineage 图，
-  不扫 `payloads/` 里已量的 323 个载荷 ⇒ `ec8851db556a`（**在库**）被判 `NEW_BYTES_NOT_PREVIOUSLY_HELD`、
-  `36812d632b18`（**新字节**）因 seed-0 PASS 摘要相同被判 `ALREADY_IN_LOCAL_LIBRARY`。
-  现在库索引并入选中载荷库的内容哈希（`library_hashes_indexed` 22 → **326**），并且**字节匹配与行为匹配分成两个通道**
-  （`matched_channel=content_hash` 与 `identity_probe_digest`，后者附 `bytes_are_new: true`），
-  `tests/t0_contract/test_open_source_lineage_ingest.py` 三条新测试把这三件事钉住。
-  **一条自留提醒**：我为做哈希核对把 `36812d632b18` 落进了 `payloads/`，所以"重打分"之后它显示为在库——**筛查时刻它是新的**，两个时刻的状态都写在这里，不事后追改判词。
+- **仪器修复（本轮实测两处判词都错，已改＋加测试）**：`tools/open_source_lineage_ingest.py` 把"字节是否已在库"只查 22 节点的 lineage 图，
+  于是 `ec8851db556a`（**在库**）被判 `NEW_BYTES_NOT_PREVIOUSLY_HELD`；而 `36812d632b18` 因 seed-0 PASS 摘要与旧件相同被判
+  `ALREADY_IN_LOCAL_LIBRARY`，**读起来像"字节早已持有"，其实是"行为像旧件"**。修法分两步：
+  ① **字节匹配与行为匹配分成两个通道**（`matched_channel=content_hash` 对 `identity_probe_digest`，后者附 `bytes_are_new: true`）；
+  ② 载荷库的内容哈希作为**与判定并列的新事实** `measured_since_capture_in_payload_store` 报出来，**不参与判定本身**。
+  **第①版实现踩过线**：我先把载荷目录直接并进入定的库索引，`pytest` 立刻抓出两条 09-26 到达件的判词从"新"变成"已持有"——
+  因为那支后来被我们量过并落进了 `payloads/`。**"当时新不新"不能随库增长而漂移**，所以历史判词冻结在已提交的 lineage 图上，
+  当前库的匹配只并列上报。三条新测试把这三件事钉住（冻结性、字节通道、行为通道），`tests/t0_contract/test_open_source_intake_novelty.py`
+  那 14 条 09-26 判词表逐条不变。
+  **一条自留提醒**：我为做哈希核对把 `36812d632b18` 落进了 `payloads/`，所以现在并列事实会显示"已在库"——**筛查时刻它是新的**，
+  两个时刻的状态都写在这里，不事后追改判词。

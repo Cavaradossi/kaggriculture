@@ -243,13 +243,14 @@ def staged_payload_hashes(payload_dir: Path) -> dict:
     return found
 
 
-def library_identity_index(lineage_dag: Path = DEFAULT_LINEAGE_DAG,
-                           payload_dir: Path = DEFAULT_PAYLOAD_DIR) -> dict:
-    """Hashes and seed-0 PASS digests of public objects already held locally."""
+def library_identity_index(lineage_dag: Path = DEFAULT_LINEAGE_DAG) -> dict:
+    """Hashes and seed-0 PASS digests of public objects already held locally, as of the captured graph.
+
+    Deliberately frozen to the committed lineage graph: the payload store grows every time this
+    repository measures something, so answering "was this new" against the live directory turns a
+    historical verdict into a moving one. The current store is reported alongside, never instead.
+    """
     index = {"hashes": {}, "digests": {}}
-    for sha, references in staged_payload_hashes(payload_dir).items():
-        for reference in references:
-            _add(index["hashes"], sha, reference)
     if not lineage_dag.is_file():
         return index
     graph = json.loads(lineage_dag.read_text(encoding="utf-8"))
@@ -260,7 +261,7 @@ def library_identity_index(lineage_dag: Path = DEFAULT_LINEAGE_DAG,
     return index
 
 
-def novelty(record: dict, shipped: dict, library: dict) -> dict:
+def novelty(record: dict, shipped: dict, library: dict, payload_dir: Path = DEFAULT_PAYLOAD_DIR) -> dict:
     """Answer "is this new code" before anything is packaged, promoted, or uploaded."""
     kernel = record.get("kernel_id")
     main_sha = record.get("decoded_main_sha256")
@@ -296,8 +297,12 @@ def novelty(record: dict, shipped: dict, library: dict) -> dict:
         return {"verdict": "ALREADY_IN_LOCAL_LIBRARY", "matched_against": by_digest,
                 "matched_channel": "identity_probe_digest", "bytes_are_new": True,
                 "registry_gap": False}
+    # The capture was new against the frozen graph. Whether we have since measured it is a separate,
+    # additive fact, so the historical verdict stays reproducible.
+    now_held = [reference for reference in staged_payload_hashes(payload_dir).get(main_sha, [])
+                if main_sha] if payload_dir else []
     return {"verdict": "NEW_BYTES_NOT_PREVIOUSLY_HELD", "matched_against": [],
-            "registry_gap": False}
+            "registry_gap": False, "measured_since_capture_in_payload_store": now_held}
 
 
 UPLOAD_RULE = ("Only a capture verdicted NEW_BYTES_NOT_PREVIOUSLY_HELD may be packaged for "
