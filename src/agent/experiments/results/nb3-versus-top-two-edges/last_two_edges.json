@@ -1,0 +1,49 @@
+{
+ "kind": "nb3_last_two_edges_powered",
+ "captured_at": "2026-09-28T08:45:23.084162+00:00",
+ "source": "python tools/oss_ladder.py allpairs --only e9f4024bd018 --right 80b97ae30c0f --seed-band 10513-11025 --seeds 513 --seats 2 --workers 12 ; python tools/oss_ladder.py allpairs --only e9f4024bd018 --right 20fe549dd457 --seed-band 11026-11538 --seeds 513 --seats 2 --workers 12",
+ "gate": "|per-cluster median| > 500 coins AND > 2 x standard error",
+ "prior_16_cluster": {
+  "vs_base": 383.0,
+  "vs_base_se": 522.4,
+  "vs_v53": 152.5,
+  "vs_v53_se": 352.3,
+  "evidence": "src/agent/experiments/results/base-ridge-head-gate/takeover_gate_band9800.json"
+ },
+ "edges": {
+  "vs base 80b97ae30c0f": {
+   "clusters": 513,
+   "median": -86.0,
+   "sd": 1771.7,
+   "se": 78.2,
+   "ahead": "231/513",
+   "clears": false,
+   "ci95": [
+    -239.3,
+    67.3
+   ],
+   "p10": -2245.0,
+   "p25": -776.0,
+   "p75": 557.0,
+   "p90": 1549.0
+  },
+  "vs v53 20fe549dd457": {
+   "clusters": 513,
+   "median": 664.0,
+   "sd": 1987.1,
+   "se": 87.7,
+   "ahead": "370/513",
+   "clears": true,
+   "ci95": [
+    492.0,
+    836.0
+   ],
+   "p10": -1409.0,
+   "p25": -161.0,
+   "p75": 1181.0,
+   "p90": 1857.0
+  }
+ },
+ "errors": 0,
+ "illegal": 0
+}
