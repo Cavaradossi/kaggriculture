@@ -50,7 +50,28 @@ def authors_from_census(census: dict, max_rank: int) -> list:
     return sorted(picked, key=lambda e: int(e["best_rank"]))
 
 
-def judge(ref: str, pull_root: Path, index: dict) -> dict:
+def stage_agent(main_path: Path, sha: str, store: Path) -> dict:
+    """Write an unheld agent into the payload store under its own hash and prove the name matches.
+
+    The store is content-addressed, and 63 of 249 staged payloads have turned out to be named
+    something other than their own bytes (docs/ROUTE.md section 1). Naming without checking would
+    hand the ladder a label that lies, so the write verifies the stem against the file it wrote.
+    """
+    target = store / ("%s.py" % sha[:12])
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(main_path.read_bytes())
+    written = hashlib.sha256(target.read_bytes()).hexdigest()
+    if written != sha or target.stem != written[:12]:
+        target.unlink(missing_ok=True)
+        raise SystemExit("staged payload name does not match its bytes: %s" % ref_name(target))
+    return {"staged_as": target.name, "staged_bytes": target.stat().st_size}
+
+
+def ref_name(path: Path) -> str:
+    return path.name
+
+
+def judge(ref: str, pull_root: Path, index: dict, store: Path = None) -> dict:
     pull = pull_source(ref, pull_root)
     if pull["returncode"] != 0:
         return {"ref": ref, "verdict": "PULL_ERROR", "stderr_tail": pull["stderr"][:200]}
@@ -66,18 +87,19 @@ def judge(ref: str, pull_root: Path, index: dict) -> dict:
             return {"ref": ref, "verdict": "PULL_ERROR", "note": "no notebook and no single script"}
         agent = workdir / "main.py"
         agent.write_bytes(scripts[0].read_bytes())
-        return verdict_for(ref, workdir, agent, index, extracted={"main.py": "script"})
+        return verdict_for(ref, workdir, agent, index, extracted={"main.py": "script"}, store=store)
     extracted = extract_notebook(notebook, workdir)
-    return verdict_for(ref, workdir, workdir / "main.py", index, extracted)
+    return verdict_for(ref, workdir, workdir / "main.py", index, extracted, store=store)
 
 
-def verdict_for(ref: str, workdir: Path, main_path: Path, index: dict, extracted: dict) -> dict:
+def verdict_for(ref: str, workdir: Path, main_path: Path, index: dict, extracted: dict,
+                store: Path = None) -> dict:
     try:
         if "main.py" not in extracted or not main_path.is_file():
             return {"ref": ref, "verdict": "NO_LOADABLE_AGENT"}
         sha = sha256_file(main_path)
         sidecars = sorted(name for name in extracted if name != "main.py")
-        return {
+        row = {
             "ref": ref,
             "verdict": "HELD_BY_HASH" if sha in index else "MISSING_LOADABLE_AGENT",
             "main_sha256": sha,
@@ -85,6 +107,11 @@ def verdict_for(ref: str, workdir: Path, main_path: Path, index: dict, extracted
             "staged_as": index.get(sha),
             "sidecar_files": sidecars,
         }
+        if store is not None and row["verdict"] == "MISSING_LOADABLE_AGENT" and not sidecars:
+            # staged_as means "a file with these bytes was already here"; staged_now is this run's own write.
+            row["staged_now"] = stage_agent(main_path, sha, store)["staged_as"]
+            index[sha] = row["staged_as"] or row["staged_now"]
+        return row
     finally:
         for path in workdir.rglob("*"):
             if path.is_file():
@@ -101,6 +128,9 @@ def main(argv=None) -> int:
     ap.add_argument("--store", type=Path, default=DEFAULT_STORE)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--limit", type=int, default=0, help="judge only the first N refs (dry run)")
+    ap.add_argument("--stage-unheld", action="store_true",
+                    help="write each self-contained unheld agent into the payload store; a package "
+                         "with sidecars is never staged, because half a tape player is not the agent")
     args = ap.parse_args(argv)
 
     census_path = args.census if args.census.is_absolute() else ROOT / args.census
@@ -123,7 +153,7 @@ def main(argv=None) -> int:
     index = store_index(store)
     rows, missing = [], []
     for rank, score, team, ref in refs:
-        row = judge(ref, pull_root, index)
+        row = judge(ref, pull_root, index, store if args.stage_unheld else None)
         row.update(best_rank=rank, team_name=team, team_score=score)
         if row["verdict"] not in VERDICTS:
             raise SystemExit(f"no verdict for {ref}")

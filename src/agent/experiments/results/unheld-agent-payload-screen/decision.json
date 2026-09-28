@@ -1,0 +1,54 @@
+{
+ "kind": "experiment_decision",
+ "card": "CARD-UNHELD-AGENT-PAYLOAD-SCREEN-20260928",
+ "brief": "docs/RESEARCH.md section 4.39 (route brief 22)",
+ "branch": "exp/win/unheld-agent-payload-screen",
+ "decided_at_utc": "2026-09-28T20:22:00Z",
+ "verdict": "DECIDED_UNHELD_TOP_AUTHOR_PAYLOADS_NOT_STRONGER",
+ "stop_condition_invoked": "condition 5: none of the eighteen bytes clears the gate in its own direction, so the brief stops without adding sources, without moving thresholds, and without turning any constant in external code",
+ "seed_bands": ["16100-16101 delivery probe", "16102-16117 screen", "16200-16215 entry-rule rerun"],
+ "seed_band_registration": "recorded here only; formal registration into src/agent/experiments/prereg/seed_registry.json belongs to the operator",
+ "band_free_evidence": "check_seed_band_free.py --strict --band 16100-16131 and --band 16200-16231 both exited 0 and each reported 0 rows already in the ladder cache",
+ "games": {"delivery_probe": 72, "screen": 576, "entry_rule_rerun": 128, "total": 776},
+ "error_rows": 0,
+ "illegal_rows": 0,
+ "staging": {
+  "store_rule": "payloads/<sha256[:12]>.py, re-read after write and the stem compared against the bytes written",
+  "staged": 18,
+  "deliberately_not_staged_with_sidecars": 8,
+  "reason": "one file of a router-plus-tape package is not the agent; the earlier 25%-mismatch incident (docs/ROUTE.md section 1) came from naming without verifying"
+ },
+ "screen_edges_valve_minus_candidate": [
+  {"candidate": "588757c108e1", "author": "evelyn3976/adaptive-market-scheduler-v1", "median": 158021.5, "se": 5090.7, "pos_neg": "16/0"},
+  {"candidate": "8383514a19ab", "author": "georgymamarin/visualized-what-every-crop-pays", "median": 155651.5, "se": 6343.5, "pos_neg": "16/0"},
+  {"candidate": "9140d400eaaf", "author": "pengwang91/wide-sigma-cma-tuned", "median": 60151.5, "se": 2703.1, "pos_neg": "16/0"},
+  {"candidate": "9645060ab549", "author": "koushikrudra/preempt-h6", "median": 51582.0, "se": 3483.2, "pos_neg": "16/0"},
+  {"candidate": "997e6bfc5234", "author": "blacklions/v20-adaptive-queue", "median": 51582.0, "se": 3483.2, "pos_neg": "16/0"},
+  {"candidate": "d3826c3e9af3", "author": "evelyn3976/v21-public-market-v5", "median": 34354.5, "se": 2584.2, "pos_neg": "16/0"},
+  {"candidate": "3ad3f0b193cc", "author": "evelyn3976/kaito-v27-public-safety-v7", "median": 31165.5, "se": 3436.3, "pos_neg": "16/0"},
+  {"candidate": "9c64fdb6add0", "author": "evelyn3976/v6-limited-dynamic-v8", "median": 24100.0, "se": 2743.9, "pos_neg": "16/0"},
+  {"candidate": "2436d0c27891", "author": "evelyn3976/frontier-v156-coherent-liquidity-v6", "median": 23866.5, "se": 2750.9, "pos_neg": "16/0"},
+  {"candidate": "a959170d9847", "author": "yhay81/shop-router-0911-simple", "median": 12763.5, "se": 2817.0, "pos_neg": "16/0"},
+  {"candidate": "24cc628f529b", "author": "ahmedberatozer/v25-new-production-routes", "median": 11817.0, "se": 1944.3, "pos_neg": "16/0"},
+  {"candidate": "6c17477cbfd6", "author": "ahmedberatozer/v31-production-and-sale-priorities", "median": 9072.0, "se": 1409.2, "pos_neg": "16/0"},
+  {"candidate": "c21a146cd580", "author": "ahmedberatozer/v34-observed-market-timing", "median": 8346.0, "se": 1340.1, "pos_neg": "16/0"},
+  {"candidate": "704069d432b9", "author": "ahmedberatozer/v36-guarded-four-turn-sales", "median": 6467.5, "se": 892.6, "pos_neg": "16/0"},
+  {"candidate": "46b958c24452", "author": "ahmedberatozer/v40-plans-that-fit-the-shops", "median": 3746.5, "se": 677.1, "pos_neg": "16/0"},
+  {"candidate": "ed89be8cd96f", "author": "ahmedberatozer/v49-funded-sale-timing", "median": 1790.5, "se": 643.7, "pos_neg": "16/0"},
+  {"candidate": "c1e3590d02e4", "author": "ahmedberatozer/v51-lean-flock", "median": 864.0, "se": 335.2, "pos_neg": "16/0"},
+  {"candidate": "8045c8872406", "author": "arsgorynich/order-book-v3-response-improvement", "median": 265.0, "se": 170.8, "pos_neg": "10/6", "verdict": "UNDIFFERENTIATED"}
+ ],
+ "instrument_defect_found_and_fixed": {
+  "what": "oss_ladder.one() resolved the measured function as module.agent, while Kaggle takes the LAST callable in the file (the SUB-001 rule tools/package.py already enforces)",
+  "affected": "1 of 18 bytes: arsgorynich/order-book-v3-response-improvement (8045c8872406), whose real entry is orderbook_response_agent",
+  "proof_of_no_collateral": "the other 17 produced bit-identical terminal cash under both rules at both mirrored seats, and the byte-identical self-check arm still reads exactly 0.0 per cluster on the rerun band 16200-16215",
+  "rerun_of_the_affected_edge": "valve-off ahead by 131.5 per cluster (se 131.0, 11/5) undifferentiated; against the base -194.0 (se 58.7, 2/14), also under the 500 floor",
+  "files": "tools/oss_ladder.py plus tests/t0_contract/test_oss_ladder_entry.py"
+ },
+ "identical_readings_explained": "9645060ab549 and 997e6bfc5234 share 16-cluster median, sd and se exactly. It is not a cache collision: the v6 tuned block in the first file ends in `def _v6_entrypoint(obs): return agent(obs)`, so the author's tuned path is never reached and the two packages play the same policy",
+ "scope_limits": [
+  "This decides the 18 self-contained bytes only. The 8 sidecar packages have not been measured and cannot be, until they are staged as directories.",
+  "Nothing here authorises an upload. The in-slot bytes remain 56646184 and 56642868 as read at 2026-09-28T18:47:17Z; slot content, uploads, seed-band registration, restore_eligible and push belong to the operator.",
+  "Two consecutive PRODUCTION_CANDIDATE decisions with nothing passing the gate (§4.38 and §4.39) means the route's external-code intake is exhausted for the rank-500 publishing slice: the next action under AGENTS.md is STOP_AND_REPORT or an explicit portfolio request, not a third screen."
+ ]
+}
