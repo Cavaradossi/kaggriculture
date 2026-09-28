@@ -1,0 +1,143 @@
+{
+ "kind": "entry_corrected_screen_recheck",
+ "measured_at_utc": "2026-09-28T23:18:01.350780+00:00",
+ "source": "python src/agent/experiments/results/entry-corrected-screen-recheck/entry_recheck.py",
+ "games": 484,
+ "errors": 0,
+ "gate_for_voiding": "paired |median| > 500 coins and > 2 standard errors",
+ "pairs": [
+  {
+   "candidate": "2ee689fdc58f",
+   "entry_under_kaggle": "v57_agent",
+   "control": "80b97ae30c0f",
+   "clusters": 58,
+   "old_entry_margin": -164.0,
+   "corrected_entry_margin": -164.0,
+   "paired_delta_median": 0.0,
+   "paired_delta_se": 0.0,
+   "paired_delta_in_standard_errors": null,
+   "old_verdict_void_under_corrected_entry": false
+  },
+  {
+   "candidate": "8045c8872406",
+   "entry_under_kaggle": "orderbook_response_agent",
+   "control": "75fa1c89dde4",
+   "clusters": 34,
+   "old_entry_margin": -221.0,
+   "corrected_entry_margin": -106.0,
+   "paired_delta_median": 1.0,
+   "paired_delta_se": 12.2,
+   "paired_delta_in_standard_errors": 0.08,
+   "old_verdict_void_under_corrected_entry": false
+  },
+  {
+   "candidate": "9645060ab549",
+   "entry_under_kaggle": "_v6_entrypoint",
+   "control": "75fa1c89dde4",
+   "clusters": 18,
+   "old_entry_margin": -49842.0,
+   "corrected_entry_margin": -49842.0,
+   "paired_delta_median": 0.0,
+   "paired_delta_se": 0.0,
+   "paired_delta_in_standard_errors": null,
+   "old_verdict_void_under_corrected_entry": false
+  },
+  {
+   "candidate": "997e6bfc5234",
+   "entry_under_kaggle": "_kaggle_submission_entrypoint",
+   "control": "75fa1c89dde4",
+   "clusters": 18,
+   "old_entry_margin": -49842.0,
+   "corrected_entry_margin": -49842.0,
+   "paired_delta_median": 0.0,
+   "paired_delta_se": 0.0,
+   "paired_delta_in_standard_errors": null,
+   "old_verdict_void_under_corrected_entry": false
+  },
+  {
+   "candidate": "c1e3590d02e4",
+   "entry_under_kaggle": "_e350_agent",
+   "control": "75fa1c89dde4",
+   "clusters": 18,
+   "old_entry_margin": -877.0,
+   "corrected_entry_margin": -788.5,
+   "paired_delta_median": 0.0,
+   "paired_delta_se": 471.7,
+   "paired_delta_in_standard_errors": 0.0,
+   "old_verdict_void_under_corrected_entry": false
+  },
+  {
+   "candidate": "36812d632b18",
+   "entry_under_kaggle": "ig_agent",
+   "control": "80b97ae30c0f",
+   "clusters": 16,
+   "old_entry_margin": -654.5,
+   "corrected_entry_margin": 1051.0,
+   "paired_delta_median": 1982.5,
+   "paired_delta_se": 223.7,
+   "paired_delta_in_standard_errors": 8.86,
+   "old_verdict_void_under_corrected_entry": true
+  },
+  {
+   "candidate": "36812d632b18",
+   "entry_under_kaggle": "ig_agent",
+   "control": "e9f4024bd018",
+   "clusters": 16,
+   "old_entry_margin": -950.0,
+   "corrected_entry_margin": 1508.5,
+   "paired_delta_median": 2262.5,
+   "paired_delta_se": 336.3,
+   "paired_delta_in_standard_errors": 6.73,
+   "old_verdict_void_under_corrected_entry": true
+  },
+  {
+   "candidate": "8045c8872406",
+   "entry_under_kaggle": "orderbook_response_agent",
+   "control": "80b97ae30c0f",
+   "clusters": 16,
+   "old_entry_margin": -194.0,
+   "corrected_entry_margin": -194.0,
+   "paired_delta_median": 0.0,
+   "paired_delta_se": 0.0,
+   "paired_delta_in_standard_errors": null,
+   "old_verdict_void_under_corrected_entry": false
+  },
+  {
+   "candidate": "a99426de8571",
+   "entry_under_kaggle": "_r36_reserve",
+   "control": "80b97ae30c0f",
+   "clusters": 0,
+   "verdict": "NOT_MEASURED"
+  },
+  {
+   "candidate": "eb1829abe2a4",
+   "entry_under_kaggle": "_head_apply",
+   "control": "80b97ae30c0f",
+   "clusters": 16,
+   "old_entry_margin": 0.0,
+   "corrected_entry_margin": -179120.0,
+   "paired_delta_median": -179120.0,
+   "paired_delta_se": 6250.1,
+   "paired_delta_in_standard_errors": 28.66,
+   "old_verdict_void_under_corrected_entry": true
+  },
+  {
+   "candidate": "eb1829abe2a4",
+   "entry_under_kaggle": "_head_apply",
+   "control": "e9f4024bd018",
+   "clusters": 16,
+   "old_entry_margin": 39.5,
+   "corrected_entry_margin": -163732.0,
+   "paired_delta_median": -167863.8,
+   "paired_delta_se": 5300.2,
+   "paired_delta_in_standard_errors": 31.67,
+   "old_verdict_void_under_corrected_entry": true
+  }
+ ],
+ "voided": [
+  "36812d632b18",
+  "36812d632b18",
+  "eb1829abe2a4",
+  "eb1829abe2a4"
+ ]
+}
