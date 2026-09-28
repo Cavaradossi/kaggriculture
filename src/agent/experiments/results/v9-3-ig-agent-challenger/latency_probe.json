@@ -1,0 +1,54 @@
+{
+  "kind": "research-4.43-latency-ceiling-probe",
+  "captured_at": "2026-09-28T23:44:27Z",
+  "source": "python src/agent/experiments/results/v9-3-ig-agent-challenger/latency_probe.py",
+  "caveat": "measured while the 513-cluster panel held 12 workers on this machine; upper bound",
+  "candidate": "36812d632b18",
+  "opponent": "80b97ae30c0f",
+  "probe_seeds": [
+    19900,
+    19901,
+    19902,
+    19903
+  ],
+  "cache_rows_on_probe_seeds": {
+    "19900": 0,
+    "19901": 0,
+    "19902": 0,
+    "19903": 0
+  },
+  "episodes": [
+    {
+      "seat": 0,
+      "act_timeout_seconds": 1,
+      "calls": 719,
+      "mean_ms": 1.87,
+      "p50_ms": 1.24,
+      "p95_ms": 4.27,
+      "p99_ms": 7.63,
+      "max_ms": 127.97,
+      "sum_seconds": 1.34,
+      "over_500ms": 0,
+      "over_1000ms": 0
+    },
+    {
+      "seat": 1,
+      "act_timeout_seconds": 1,
+      "calls": 719,
+      "mean_ms": 1.36,
+      "p50_ms": 1.02,
+      "p95_ms": 3.64,
+      "p99_ms": 6.92,
+      "max_ms": 37.28,
+      "sum_seconds": 0.98,
+      "over_500ms": 0,
+      "over_1000ms": 0
+    }
+  ],
+  "cache_rows_after": {
+    "19900": 0,
+    "19901": 0,
+    "19902": 0,
+    "19903": 0
+  }
+}
