@@ -536,7 +536,8 @@
   {
    "artifact_id": "ART-OSS-V53-OPENING-SIGNATURE-20260921",
    "submission_ids": [
-    "56401279"
+    "56401279",
+    "56646184"
    ],
    "canonical_sha256": "690e61d5353bae3166c11494cbebe31d89390228fe7264d7ef49e6b21c1c3f5f",
    "canonical_sha256_v1": "0ba30ee162d62bacb3ed74abec4055b51d1646f8aa96062630c0a0943eaf678b",
@@ -551,7 +552,7 @@
    "restore_eligible": false,
    "behavior_fingerprint": "fingerprint_v1:60ae5b4bbd8b85ed:bea55e1dcdac850b",
    "evidence": ".research/v53_registry_row_draft.json + .research/community_chassis_20260921/slot_ordering_panel.json",
-   "note": "In-slot latest-two member uploaded 2026-09-20T16:33:42Z as 56401279. Direct adoption of public notebook ahmedberatozer/kaggriculture-v53-opening-signature; not a self-research result. Frozen source now clone-reproducible via the fixture path; package_commit/source_tag remain for the operator ledger pass. restore_eligible stays false until the operator names this artifact id in a restore request.",
+   "note": "In-slot latest-two member uploaded 2026-09-20T16:33:42Z as 56401279. Direct adoption of public notebook ahmedberatozer/kaggriculture-v53-opening-signature; not a self-research result. Frozen source now clone-reproducible via the fixture path; package_commit/source_tag remain for the operator ledger pass. restore_eligible stays false until the operator names this artifact id in a restore request. | Re-uploaded byte-for-bit identically on 2026-09-28T16:03:02Z as 56646184 (CLI description: reupdate). Verified this round by recomputing package hash, canonical v3 and fingerprint_v1 from dist/oss-v53-opening-signature-20260921.tar.gz: all three equal the values recorded on 2026-09-20, so this is the same artifact, not a challenger, and it evicted 56632891 from latest-two.",
    "package_commit": "696429c",
    "tag_note": "tag points at the registration commit carrying the clone-reproducible fixture bytes; package_commit is that commit, not a Kaggle build step",
    "behavior_fingerprint_v1": "fingerprint_v1:60ae5b4bbd8b85ed:bea55e1dcdac850b",
@@ -836,6 +837,25 @@
    "restore_eligible": false,
    "evidence": "docs/SUBMISSIONS.md 2026-09-28 section; src/agent/experiments/results/nb3-versus-held-powered/powered_edge.json; src/agent/experiments/results/nb3-versus-top-two-edges/last_two_edges.json; src/agent/experiments/results/base-ridge-head-gate/takeover_gate_band9800.json",
    "note": "Uploaded 2026-09-28T07:12:36Z by the operator. Melon-thin chassis a46d3f67db60 handing over to population 98df1455ad92 at step 192. The CLI message said 'base-donor family', which is wrong: the donor is population; the bytes and hashes above are the measured object. Local edges: pipe18 +19,116, population/v15 +15,920, melon chassis +3,152 (16 clusters, cleared), v53 +664 (513 clusters, cleared), held package +738 (513 clusters, cleared by 13.8 over 2SE), base -86 (513 clusters, tie within +-239). Evicted 56506987 from latest-two. restore_eligible left false: flipping it is the operator's call."
+  },
+  {
+   "artifact_id": "ART-OSS-SHEPHERDS-BASE-VALVE-CLOSED-20260928",
+   "submission_ids": [
+    "56642868"
+   ],
+   "canonical_sha256": "f52d6f4482f63a18f17fd0448ac9245737e99d59ea93acc6147eccb46a6c05d2",
+   "canonical_sha256_v1": "8bfd4008f0008808979e6863aea7023a65e0e85406bc5bf3f33957bbbc76afe5",
+   "canonical_sha256_v2": "92ff064d34dce0a2c850fb043608fb9a7bf9ce4e7b8e553ac94e278f42380d61",
+   "canonical_sha256_v3": "f52d6f4482f63a18f17fd0448ac9245737e99d59ea93acc6147eccb46a6c05d2",
+   "source_sha256": "75fa1c89dde488a97e3818b1ade6628baad83677d75220f557eec5f203580ea5",
+   "member_main_sha256": "75fa1c89dde488a97e3818b1ade6628baad83677d75220f557eec5f203580ea5",
+   "package_sha256": "e127282ac23d0c9bc1e784d84cd9c5538bc7f485646cbec64972f01989d2f549",
+   "source": "dist/candidate-valve-off-75fa1c89dde4.tar.gz",
+   "behavior_fingerprint": "fingerprint_v1:0b835113c3742e42:e96dcfcf73712276",
+   "status": "COMPLETE_OBSERVED_NOT_PROMOTED",
+   "restore_eligible": false,
+   "evidence": "src/agent/experiments/results/non-degrading-stack/; src/agent/experiments/results/valve-off-examiners/; docs/RESEARCH.md sections 4.35-4.37",
+   "note": "Shepherds base 80b97ae30c0f plus one appended line V9_RACEGATE_MARGIN = -1000; member sha256 prefix 75fa1c89dde4. Uploaded by the operator 2026-09-28T13:55:19.533Z as 56642868. Archive carries main.py only (no actions.json, no LICENSE.txt), which is how this lineage ships. Measured edges: base -17 and -54 (tie, two independent bands), nb3 body e9f4024bd018 +853 (se 73.1, 513 clusters), v53 body 20fe549dd457 +966 (se 50.8, 513 clusters), melon-thin chassis +3,974 (16 clusters); pipe18 and population unresolved. restore_eligible stays false: naming an incumbent and flipping flags belong to the operator."
   }
  ],
  "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
