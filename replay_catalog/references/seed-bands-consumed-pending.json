@@ -1,10 +1,11 @@
 {
   "kind": "internal_seed_band_pending_registration",
-  "captured_at": "2026-09-27T13:20:00+00:00",
-  "source": "session record of runs executed on branch checkout of main on 2026-09-27; bands taken from the command lines of tools/oss_ladder.py, tools/winrate_gate.py and tools/episode_corpus_tiering.py runs",
-  "purpose": "Bands that were actually consumed on 2026-09-27 but are NOT yet in src/agent/experiments/prereg/seed_registry.json. Registering them is the operator's action (AGENTS.md: seed-band registration belongs to the operator). Until it happens, any later agent must treat these as already used: tools/check_seed_band_free.py cannot see them, so a reuse here would produce a fake independent replication.",
+  "captured_at": "2026-09-28T09:59:56+00:00",
+  "source": "Band identities taken from the command lines and declarations recorded in docs/RESEARCH.md sections 4.20-4.33 and from replay_catalog/references/edge_stats_base_vs_slots_20260928T0255Z.json. Row counts are not remembered figures: they were obtained by scanning .research/oss_reproduce_20260921/ladder for filenames matching ^<12hex>__<12hex>__<seed>__<seat>(@<12hex>)?.json$ and bucketing the seed field, at 2026-09-28T09:59Z. Re-running that scan is how to refresh this file.",
+  "purpose": "Bands that carry rows on disk but are NOT in src/agent/experiments/prereg/seed_registry.json. Registering them is the operator's action (AGENTS.md: seed-band registration belongs to the operator). Until that happens every later agent must treat these as already used: tools/check_seed_band_free.py cannot see this file, so a reuse here would turn a second read of the same seeds into a fake independent replication.",
   "written_by": "agent (working store, not a registry write)",
   "retirement": "delete this file once every band below appears in seed_registry.json's do_not_reuse or consumed_allocations",
+  "verification_note": "2026-09-28T09:57Z: searched seed_registry.json (do_not_reuse, consumed_allocations, closed_blocks) by band string - none of the bands below appear in it. The registry's newest registered band is 8800-8811, so the whole 9300+ range is unregistered.",
   "bands": [
     {
       "band": "260927000-260927003",
@@ -25,6 +26,152 @@
       "band": "260927040-260927055",
       "runs": "5-node base-selection panel used for the route's base candidates",
       "games": 320
+    },
+    {
+      "band": "9300-9427",
+      "runs": "base versus the two in-slot lineages, 128 clusters x mirrored seats; cited as replay_catalog/references/edge_stats_base_vs_slots_20260928T0255Z.json (docs/RESEARCH.md around 4.20-4.21)",
+      "games": 768,
+      "pairs": 3
+    },
+    {
+      "band": "9428-9527",
+      "runs": "UNATTRIBUTED - 600 rows on the same three pairings (base-population, base-held-composite, population-held-composite) with no band string in docs/RESEARCH.md and no reference file naming it. Likely an extension of the 02:55Z comparison whose reading was never recorded.",
+      "games": 600,
+      "pairs": 3,
+      "must_not_reuse_reason": "rows exist and were played with the same anchor bytes; reusing the seeds would silently merge into any future read of this band"
+    },
+    {
+      "band": "9600-9615",
+      "runs": "docs/RESEARCH.md 4.21 ridge-head gate (16 clusters x mirrored seats), decided 2026-09-28 04:1xZ",
+      "games": 64,
+      "pairs": 2
+    },
+    {
+      "band": "9700-9715",
+      "runs": "consumed before the takeover panel; docs/RESEARCH.md 4.22 records that this band already held 1,876 rows and therefore could not serve as new evidence, which is why the panel moved to 9800+",
+      "games": 2944,
+      "pairs": 92
+    },
+    {
+      "band": "9800-9815",
+      "runs": "docs/RESEARCH.md 4.22 takeover grid, 44 cells x 6 examiners (06:2xZ decision); also the frozen 16-cluster control that 4.28 and 4.33 re-measure at power",
+      "games": 8448,
+      "pairs": 264
+    },
+    {
+      "band": "9816-9831",
+      "runs": "declared as the B band of docs/RESEARCH.md 4.22 and checked free, but never played",
+      "games": 0,
+      "not_consumed": true
+    },
+    {
+      "band": "9832-9847",
+      "runs": "docs/RESEARCH.md 4.23 selection band, four takeover cells against the in-slot composite",
+      "games": 128,
+      "pairs": 4
+    },
+    {
+      "band": "9848-9863",
+      "runs": "docs/RESEARCH.md 4.23 replication band, nb3 against the in-slot composite",
+      "games": 32,
+      "pairs": 1
+    },
+    {
+      "band": "9864-9879",
+      "runs": "docs/RESEARCH.md 4.24 band A, nb3 against the uploaded bytes of submission 56506987",
+      "games": 32,
+      "pairs": 1
+    },
+    {
+      "band": "9880-9895",
+      "runs": "docs/RESEARCH.md 4.24 band B (the independent sign replication its stop condition 1 demanded), same pairing",
+      "games": 32,
+      "pairs": 1
+    },
+    {
+      "band": "9896-9915",
+      "runs": "docs/RESEARCH.md 4.22 same-panel self-check, described there as the spare band 9900-9915: base against pipe18 (+258.5/cluster, unresolved) plus slot-rival against base. Rows actually start at 9896.",
+      "games": 64,
+      "pairs": 2
+    },
+    {
+      "band": "9944-9959",
+      "runs": "docs/RESEARCH.md 4.25 band A, 8 carrier-opened cells x 6 examiners (07:2xZ decision)",
+      "games": 1536,
+      "pairs": 48
+    },
+    {
+      "band": "9960-9975",
+      "runs": "declared as the B band of docs/RESEARCH.md 4.25 and checked free, but never played",
+      "games": 0,
+      "not_consumed": true
+    },
+    {
+      "band": "9976-9991",
+      "runs": "declared as the selection band of docs/RESEARCH.md 4.26 (handover-window sweep); the brief was closed on a transfer test before any cell ran, so zero rows",
+      "games": 0,
+      "not_consumed": true
+    },
+    {
+      "band": "9992-9999",
+      "runs": "declared as the replication band of docs/RESEARCH.md 4.26; never played. Note it overlapped the head of the 4.27 band 10000-10512 by eight seeds, which is why 4.27's own band check is the one that matters",
+      "games": 0,
+      "not_consumed": true
+    },
+    {
+      "band": "10000-10512",
+      "runs": "docs/RESEARCH.md 4.27 powered edge, nb3 against the in-slot composite, 513 clusters x mirrored seats (08:0xZ decision)",
+      "games": 1026,
+      "pairs": 1
+    },
+    {
+      "band": "10513-11025",
+      "runs": "docs/RESEARCH.md 4.28 powered edge, nb3 against the base, 513 clusters x mirrored seats",
+      "games": 1026,
+      "pairs": 1
+    },
+    {
+      "band": "11026-11538",
+      "runs": "docs/RESEARCH.md 4.28 powered edge, nb3 against v53, 513 clusters x mirrored seats",
+      "games": 1026,
+      "pairs": 1
+    },
+    {
+      "band": "11539-11554",
+      "runs": "docs/RESEARCH.md 4.29 gate, four shipped-layer variants of the base against the base and against nb3",
+      "games": 128,
+      "pairs": 4
+    },
+    {
+      "band": "11555-11570",
+      "runs": "declared as the B band of docs/RESEARCH.md 4.29 and checked free, but never played",
+      "games": 0,
+      "not_consumed": true
+    },
+    {
+      "band": "11603-11618",
+      "runs": "docs/RESEARCH.md 4.31 release-valve theta grid, ten cells against the base",
+      "games": 320,
+      "pairs": 10
+    },
+    {
+      "band": "11619-11634",
+      "runs": "opened as the B band of docs/RESEARCH.md 4.31; no cell cleared the opener so zero games ran. Listed so nobody reads a replication out of it",
+      "games": 0,
+      "not_consumed": true
+    },
+    {
+      "band": "11635-11650",
+      "runs": "docs/RESEARCH.md 4.32 arrivals screen, the one new loadable byte against the base and against nb3. The band string itself is not written in docs/RESEARCH.md - only the run is - which is the gap this entry closes",
+      "games": 64,
+      "pairs": 2
+    },
+    {
+      "band": "11651-12163",
+      "runs": "docs/RESEARCH.md 4.33 powered re-measurement of the three edges still resting on 16 clusters (melon-thin, population, pipe18), 513 clusters x mirrored seats each",
+      "games": 3078,
+      "pairs": 3,
+      "note": "Counted at 09:57Z while the run was live: population pair complete (1,026 rows), melon-thin pair in progress. 3,078 is the brief's planned total, not a finished reading - refresh the scan before citing it."
     }
   ]
 }

@@ -9,6 +9,91 @@
 > 重测黑名单（`docs/CLOSED_AXES.md`）、工具地图（`docs/BLUEPRINT.md` §4.1），**也不含任何当前读数**——
 > 读数一律现查（§2 给出命令与产物路径）。**不要再建第二份入口文档，也不要把读数抄回本文件。**
 
+## 启动提示词（操作者复制粘贴给新会话）
+
+> 本节的小标题**刻意不编号**：上面 §0–§8 的序号被 `docs/CLOSED_AXES.md` 与 `docs/RESEARCH.md` 交叉引用，
+> 插入编号会打断它们。本节内的**自引用一律写小标题的名字**（例如"见「现查命令」一节"），
+> 只有指向别的文档时才写 `文档名 §N`。裸 `§3` 这种既可能指本提示词、又可能指别的文档的写法，
+> 已经咬过人一次，不再使用。
+
+```text
+# Kaggriculture 冷启动（接手会话）
+
+目标：让 OnlyFarms（TeamId 16658365、username hoowoo；这三个值现查
+`replay_catalog/references/operator-identity.json`，显示名不等于 TeamNames，别把显示名传给 `--team`）
+成为最终官方第一。
+工作目录：D:\project\kaggriculture
+解释器：下面每条命令都按原文给出 `.venv/Scripts/python.exe`（正斜杠拼写在 Git Bash 和 PowerShell 里都成立）。
+裸 `python` 是另一个解释器、没有 kaggle_environments，`conftest.py` 会拒绝收集测试。
+
+## 起步动作
+跑「现查命令」一节里的命令，把当前读数打出来。在读完「阅读顺序」一节之前，
+不要建分支、不要改代码、不要跑实验。
+
+## 阅读顺序（按此顺序；大文档不要通读）
+体积一律现查（`wc -l -c <file>`），别照抄这里的数——这几份文档每天都在长。
+1. AGENTS.md —— 全读。唯一稳定合同。末尾 Sprint regime 决定冲刺期哪些手续暂停、哪些门禁不降。
+2. docs/HANDOVER.md —— 全读本文件。唯一冷启动入口。它给出：四条先读、读数该去哪个产物取、
+   三条度量红线、不归接手方的四件事；它自己的 §2 是现查命令拼写、§5 是工具与坑、§7 是不许动的动作。
+3. docs/ROUTE.md —— 全读。操作者点名的主路线规格（开源基座＋TOP 回放训练的后段决策头）：
+   15 个 RL 形式化要素、门链 G0-G3、数据合同、预算、停止条件、未定项。开工读它，不要靠对话复述。
+4. docs/CLOSED_AXES.md —— 只读头部"怎么用这张表"，其余按轴名 grep，禁止通读。
+   开任何新任务前先查这里：带数字判负的轴，任务简报不足以重开，须操作者裁定重排组合。
+5. docs/COMPETITION_OVERVIEW.md 的 §1、§3、§4。重点是 §3.3：截止后约两周官方再做一次 Bradley-Terry
+   锦标赛定榜 ⇒ 当前 publicScore 不是最终成绩。
+6. docs/PROBLEM_MAP.md 里的 BASE-RL-01 —— 组合合同（输入／输出／信息边界／oracle／指标／预算／依赖）。
+7. docs/RESEARCH.md —— 只读 §1、§2 与路线段的最后一节，其余按小节号 grep，禁止通读。
+   §1 说的是当前组合状态（唯一 `PLAN_READY` 卡在那一节被点名），任务简报按 `### 4.N` 递增编号、
+   最后一节＝最新一条，所以"最新"要靠 `grep -n '^### 4\.' docs/RESEARCH.md | tail -3` 现查。
+8. docs/BLUEPRINT.md 的 §4.1 —— 命令拼写的唯一住所。工具参数只信这里，别处可能抄错。
+9. 需要时再按节读：TESTING.md、SUBMIT_CHECKLIST.md、REPLAY_GOVERNANCE.md、MODELING.md、SUBMISSIONS.md。
+注：docs/STRATEGY.md 不在 AGENTS.md 的归属表里，不是当前路线来源。
+
+## 定策略的那条事实（先确认它，否则整轮会做反）
+终评＝截止后 BT 锦标赛，取最后两条 tracked 提交 ⇒ 唯一还能改官方名次的动作，是截止时刻 latest-two
+里放哪两支。上传一次＝挤掉两槽里较旧那条、保留最新那条。publicScore 只用于记账，绝不用于判断包强弱。
+
+## 现查命令（只读，约 3 分钟；禁止手写 kaggle 命令，走封装）
+mkdir -p .scratch
+.venv/Scripts/python.exe tools/kaggle_cli.py competitions submissions -c kaggriculture --csv > .scratch/subs.csv
+.venv/Scripts/python.exe tools/kaggle_cli.py competitions list -s kaggriculture --csv
+.venv/Scripts/python.exe tools/kaggle_cli.py competitions submission-limits kaggriculture --json
+.venv/Scripts/python.exe tools/kaggle_cli.py competitions leaderboard kaggriculture -d -p .scratch
+git worktree list                                  # 是否有并行会话在同一个仓上干活
+git ls-remote origin main                          # 远端权威值；不要只信本地的 origin/main
+在槽两支＝第一条命令里 date 最新的两条（latest-two 的定义）。**不要**用「文件最后两行」代替它：
+docs/SUBMISSIONS.md 是正文文件，§1 台账表按时间正序排在文件中段，表后还有 §2–§4，它只作交叉核对且分数是旧值。
+队分＝在槽这两条榜分取较大。每个数字引用时都带上 captured_at。
+
+## 决策归属：这五件事必须停下来问操作者，不许自决
+① git push；② 上传与换槽；③ src/agent/experiments/prereg/seed_registry.json 写入；
+④ restore_eligible 翻旗；⑤ 四张老卡的手写判定。只交带前后文的命令，不代为执行。
+
+## 第一份产出（读完再决定做什么）
+一段不超过十行的简报：现查读数（带 captured_at）＋当前 latest-two 与队分＋唯一杠杆＋需要操作者裁定的项。
+在操作者点头前，不开实验、不建分支、不改代码。
+
+## 预算与停止条件（先算再跑）
+一条任务＝三条简报（唯一变化／冻结对照／停止条件），先写进 docs/RESEARCH.md 的路线段再跑；一分支一任务，判定即停。
+判据：`|每簇中位| > 500 金币` 且 `> 2×SE`；资助线 `+2,000/簇`。
+**簇数没有通用常数**：`n簇 ≈ (2×sd簇/δ)²`，而 `sd簇` 按比较设计变——本路线实测的两点已差 3.7 倍：逐字节相同的一对包互打
+（零假设对照）六条带次读到带宽 sd 754 ⇒ 换算 `sd簇≈3,016`，两个近乎同一份代码的包互打 `sd簇≈11,280`（差异全在后段路径上）。
+所以每条新先跑 16 簇量自己的 `sd簇`，再决定要不要加样本；照抄别处的"分辨 500 要几条带次"一定算错。
+吞吐 ≈ 91 局/分钟 @14 worker；4 worker 峰值 ≈ 175 MB；单次调用 ≤ 400 局；长链要 `--max-seconds` 分段 ＋ 含 rng 状态的检查点。
+**上界不到 2,000/簇 不开卡。** 连续两张非生产判定之后，第三张必须是 `PRODUCTION_CANDIDATE`、`STOP_AND_REPORT`、
+或一次显式的组合批准请求（`AGENTS.md` 原文的三选一；不要用"建造"之类的口语转写）。
+
+## 红线
+- 不上传、不换槽、不 push、不打 tag、不读封存 holdout、不降任何门槛、不按分钟轮换。
+- 外部证据缺 captured_at / source / kind 三者之一 ⇒ 不可引用。文档是待核实的模型；冲突时信引擎、代码、测试。
+- 命名不出现无意义字母数字组合；不滥用 LLM 黑话。
+- 改代码前先看 git status；别人未提交的改动不删不代提交。
+- PYTHONHASHSEED=0 必须在子进程启动前设；两文件互打用 IsolatedFileAgent(reload_on_reset=True)。
+- 长跑必须能续跑（内容寻址缓存／含 rng 状态的 checkpoint），单次调用别超约 400 局；
+  worker 数按实际内存调，16 worker ≈ 3.0 GB 是安全区。
+- 进度与查询历史写 D:\project\kaggriculture\.workbuddy\memory\ 下的 YYYY-MM-DD.md，不覆盖代码／测试／结论。
+```
+
 ## 0. 四条先读（违反任何一条都会产出假结论）
 
 1. **榜分不能判断包强弱**。已判负的记录：两个在槽包的配对差只有 **8 金币/簇**，榜分却差 **311 分**
@@ -42,13 +127,20 @@
 想知道"现在第几名／槽里是哪两支／榜分多少"必须现查。取法（全部只读，一次约 3 分钟）：
 
 ```
-python tools/kaggle_cli.py competitions submissions -c kaggriculture --csv > .scratch/subs.csv
-python tools/kaggle_cli.py --timeout=180 competitions leaderboard kaggriculture -d -p .scratch
-python tools/submission_episode_snapshot.py --submission-id <id> --submission-id <id> ... --out .scratch/snap.json
-python tools/live_slot_strength_panel.py --submissions .scratch/subs.csv --snapshot .scratch/snap.json --dist D:/project/kaggriculture/dist --out replay_catalog/references/live_slot_strength_panel_<UTC>.json
+mkdir -p .scratch
+.venv/Scripts/python.exe tools/kaggle_cli.py competitions submissions -c kaggriculture --csv > .scratch/subs.csv
+.venv/Scripts/python.exe tools/kaggle_cli.py --timeout=180 competitions leaderboard kaggriculture -d -p .scratch
+.venv/Scripts/python.exe tools/submission_episode_snapshot.py --submission-id <id> --submission-id <id> ... --out .scratch/snap.json
+.venv/Scripts/python.exe tools/live_slot_strength_panel.py --submissions .scratch/subs.csv --snapshot .scratch/snap.json --dist D:/project/kaggriculture/dist --out replay_catalog/references/live_slot_strength_panel_<UTC>.json
 ```
 
-- **在槽的两支**＝`docs/SUBMISSIONS.md` 台账的最新两行；**队分**＝这两条的榜分取较大（实测与榜单行吻合）。
+- **在槽的两支**＝第一条命令输出里 `date` 最新的两条（这就是 latest-two 的定义）。**不要**用"文件末尾行"代替它：
+  `docs/SUBMISSIONS.md` 是正文文件，§1 上传台账按**时间正序**排在文件中段（现查
+  `grep -n '^## ' docs/SUBMISSIONS.md` 看 §1 与 §2 的行号），表后还有 §2–§4，"台账最新两行"
+  只在"§1 表最后两行"这个读法下成立，容易被读成"文件最后两行"（那几行是维护规则）。
+  该台账只作**交叉核对**，且它记的 publicScore 是旧值。
+- **队分**＝在槽这两条的榜分取较大（实测与榜单行吻合）。
+- `mkdir -p .scratch` 不能省：它是 gitignored 的工作区，新鲜克隆里不存在，重定向会直接失败。
 - 面板产物给：公开局数、held 胜率（最近 40 场）＋se、终身胜率、中位差、攒局速度、距最后一局的小时数。
 - **引用其中任何一条都要带上文件名里的 UTC 时刻**（`AGENTS.md` 证据时效节；缺时刻的引用不成立）。
 - 已出槽的包读数是**冻结值**，与活读数不可互排（第52卡与槽位读数陷阱各记录一次）。
@@ -61,7 +153,9 @@ python tools/live_slot_strength_panel.py --submissions .scratch/subs.csv --snaps
 
 1. **跨时刻的榜分相减没有因果含义**；唯一可信比较是**同刻 cohort**（2.45 小时复测：只有当时在槽的两包动了分，其余 43 包一分未动）。
 2. **单带次只读符号，不读幅度**。500 金币/簇是实测分辨率地板（250–500 段跨带同意率 53%＝等于猜）；
-   要把 500 金币的效应钉到 2 个标准误需约 **9 个带次（≈144 簇、每次比较≈4,600 局）**。
+   簇数按 **`n簇 ≈ (2×sd簇/δ)²`** 现算，`sd簇` 必须在该比较自己的头 16 簇里量（一条带次＝16 簇，
+   所以带宽的 sd 是 `sd簇/4`）。两个实测点：**逐字节相同**的一对包互打（＝零假设对照）`sd簇≈3,016` ⇒ 分辨 500 金币要 ≈
+   **9 个带次（144 簇、每次比较≈4,600 局）**；两个近乎同一份代码的包互打 `sd簇≈11,280` ⇒ 分辨 1,000 就要 **509 簇**。拿别处的 sd 套自己的比较，功效能差一个数量级。
 3. **胜负是后段才定的**：日 5/10/15/20/25 现金与终局现金的秩相关 **−0.048/0.165/0.347/0.611/0.834**
    ⇒ 价值标签放**日 20+**，早于日 10 的定价没有依据。
 
@@ -109,7 +203,7 @@ python tools/live_slot_strength_panel.py --submissions .scratch/subs.csv --snaps
 
 ## 6. 种子带：真源在 registry，未登记的住在这里
 
-跑前 `python tools/check_seed_band_free.py --strict --band <LO-HI>`（退出 3＝已被占）。**正式登记归操作者**
+跑前 `.venv/Scripts/python.exe tools/check_seed_band_free.py --strict --band <LO-HI>`（退出 3＝已被占）。**正式登记归操作者**
 （写进 `src/agent/experiments/prereg/seed_registry.json`）。已消费但尚未登记的带次列在
 `replay_catalog/references/seed-bands-consumed-pending.json`——`check_seed_band_free.py` 看不见那个文件，
 所以在操作者并入之前，任何接手方都必须把里面列的带当"已用过"，否则所谓"第二条独立带次复现"是假的。
