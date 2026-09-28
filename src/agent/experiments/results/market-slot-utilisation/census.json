@@ -1,0 +1,48 @@
+{
+ "kind": "market_slot_utilisation_census",
+ "captured_at": "2026-09-28T09:14:41.423579+00:00",
+ "source": "python (see docs/RESEARCH.md 4.30): turn-shape census over replay/reference/top-live/episodes (seed 9976 shuffle, 40 attempted) plus 2 engine games each for base/melon-thin/nb3 on seeds 11571,11572",
+ "gate": "docs/RESEARCH.md 4.30 stop condition: our byte streams at the 10-order cap like top winners means the slot count is not the handle",
+ "engine_max_market_orders_per_turn": 10,
+ "top_pool_episodes_used": 40,
+ "top_pool": {
+  "winner": {
+   "turns_with_orders": 443,
+   "mean_orders": 3.155,
+   "mean_sells": 1.543,
+   "share_at_cap": 0.112,
+   "share_with_sell": 0.72
+  },
+  "loser": {
+   "turns_with_orders": 413,
+   "mean_orders": 3.448,
+   "mean_sells": 1.484,
+   "share_at_cap": 0.107,
+   "share_with_sell": 0.723
+  }
+ },
+ "ours": {
+  "base": {
+   "turns_with_orders": 424,
+   "mean_orders": 2.31,
+   "mean_sells": 0.77,
+   "share_at_cap": 0.042,
+   "share_with_sell": 0.577
+  },
+  "melon-thin": {
+   "turns_with_orders": 429,
+   "mean_orders": 2.475,
+   "mean_sells": 1.145,
+   "share_at_cap": 0.049,
+   "share_with_sell": 0.641
+  },
+  "nb3": {
+   "turns_with_orders": 427,
+   "mean_orders": 2.31,
+   "mean_sells": 0.765,
+   "share_at_cap": 0.045,
+   "share_with_sell": 0.582
+  }
+ },
+ "note": "turns_with_orders counts only turns that issued at least one market order; means are per such turn"
+}
