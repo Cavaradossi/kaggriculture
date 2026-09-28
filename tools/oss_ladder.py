@@ -737,6 +737,39 @@ def cmd_allpairs(args):
 
     requested = (set(s.strip() for s in args.only.split(",") if s.strip())
                  if args.only else set(known))
+    names = sorted(resolve_set(requested, known, by_hash))
+    if len(names) != len(requested):
+        raise SystemExit("resolved set is smaller than requested; refusing to proceed")
+    right = set()
+    if args.right:
+        if not args.only:
+            raise SystemExit("--right needs an explicit --only set; the whole staged pool is not a candidate list")
+        requested_right = {s.strip() for s in args.right.split(",") if s.strip()}
+        right = resolve_set(requested_right, known, by_hash)
+        if len(right) != len(requested_right):
+            raise SystemExit("right set collapsed during resolution; refusing to proceed")
+    seeds = SEEDS[:args.seeds]
+    seats = (0, 1) if args.seats == 2 else (args.seat,)
+    if right:
+        jobs = [(a, b, seed, seat) for a in names for b in sorted(right) if a != b
+                for seed in seeds for seat in seats]
+    else:
+        jobs = [(a, b, seed, seat) for i, a in enumerate(names) for b in names[i + 1:]
+                for seed in seeds for seat in seats]
+    todo = [j for j in jobs if not any(c.exists() for c in cache_paths(*j))]
+    per_pair = len(seeds) * len(seats)
+    print(f"methods={len(names)} (requested {len(requested)}) seeds={len(seeds)} seats={list(seats)} "
+          f"pairs={len(jobs) // per_pair} games={len(jobs)} need work={len(todo)}")
+    if args.plan_only:
+        return
+    with cf.ProcessPoolExecutor(max_workers=args.workers) as pool:
+        rows = list(pool.map(one, todo))
+    print(json.dumps({"games": len(todo), "errors": sum(1 for r in rows if r.get("error")),
+                      "illegal": sum(1 for r in rows if r.get("bad"))}))
+
+
+def resolve_set(requested, known, by_hash):
+    """Names the cache can be keyed by, refusing to guess at anything ambiguous."""
     wanted, unknown = set(), []
     for name in sorted(requested):
         if name in known:
@@ -759,29 +792,16 @@ def cmd_allpairs(args):
             unknown.append(name)
     if unknown:
         raise SystemExit(f"refusing to run a silently smaller set; unknown method names: {unknown}")
-    names = sorted(wanted)
-    if len(names) != len(requested):
-        raise SystemExit("resolved set is smaller than requested; refusing to proceed")
-    seeds = SEEDS[:args.seeds]
-    seats = (0, 1) if args.seats == 2 else (args.seat,)
-    jobs = [(a, b, seed, seat) for i, a in enumerate(names) for b in names[i + 1:]
-            for seed in seeds for seat in seats]
-    todo = [j for j in jobs if not any(c.exists() for c in cache_paths(*j))]
-    per_pair = len(seeds) * len(seats)
-    print(f"methods={len(names)} (requested {len(requested)}) seeds={len(seeds)} seats={list(seats)} "
-          f"pairs={len(jobs) // per_pair} games={len(jobs)} need work={len(todo)}")
-    if args.plan_only:
-        return
-    with cf.ProcessPoolExecutor(max_workers=args.workers) as pool:
-        rows = list(pool.map(one, todo))
-    print(json.dumps({"games": len(todo), "errors": sum(1 for r in rows if r.get("error")),
-                      "illegal": sum(1 for r in rows if r.get("bad"))}))
+    return wanted
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=("a", "b", "report", "registry", "allpairs"))
     ap.add_argument("--only", default="", help="allpairs: comma list of sha12 to include")
+    ap.add_argument("--right", default="",
+                    help="allpairs: play the --only set against this comma list instead of a round "
+                         "robin, so a candidate screen does not also buy every candidate-candidate pair")
     ap.add_argument("--plan-only", action="store_true", help="allpairs: report the job count, run nothing")
     ap.add_argument("--seats", type=int, default=2, choices=(1, 2))
     ap.add_argument("--seat", type=int, default=0, choices=(0, 1))

@@ -132,6 +132,7 @@ def test_allpairs_refuses_unknown_names_instead_of_running_a_smaller_set(staged_
 
     class Args:
         only = "no-such-method-1234567890ab"
+        right = ""
         seeds = 1
         seats = 2
         seat = 0
@@ -148,6 +149,7 @@ def test_allpairs_counts_anchors_as_selectable_methods(staged_ladder):
 
     class Args:
         only = "pipe18,v53,v45"
+        right = ""
         seeds = 1
         seats = 1
         seat = 0
@@ -155,3 +157,21 @@ def test_allpairs_counts_anchors_as_selectable_methods(staged_ladder):
         plan_only = True
 
     assert module.cmd_allpairs(Args()) is None  # resolves all three anchors, runs nothing
+
+
+def test_allpairs_right_set_plays_only_across_the_two_sides(staged_ladder, capsys):
+    """A candidate screen must not buy candidate-candidate pairs it never asked for."""
+    module = staged_ladder
+
+    class Args:
+        only = "pipe18,v53"
+        right = "v45"
+        seeds = 1
+        seats = 1
+        seat = 0
+        workers = 1
+        plan_only = True
+
+    module.cmd_allpairs(Args())
+    line = [l for l in capsys.readouterr().out.splitlines() if l.startswith("methods=")][0]
+    assert "pairs=2 games=2" in line, line

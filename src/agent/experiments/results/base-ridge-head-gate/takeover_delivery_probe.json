@@ -1,0 +1,1067 @@
+{
+ "kind": "takeover_delivery_probe",
+ "captured_at": "2026-09-28T04:17:29.014757+00:00",
+ "source": "python tools/takeover_compose.py probe --payload <44 challenger hashes, manifest order, minus d84bb60b0547> --seeds 9800 --opponent 80b97ae30c0f",
+ "note": "One real episode per cell, loaded through the same in-process loader the ladder uses, and read back from the composite own telemetry. Run 2026-09-28 04:04-04:13Z; wrapped with provenance at the timestamp above. A cell is delivered when it switches at its declared step, the donor acts after that step, and no turn falls back to the safe pass.",
+ "gate": "delivered == takeover_step==declared T and donor_turns>0 and fallback_turns==0 and no load error",
+ "cells": 44,
+ "delivered": 44,
+ "episodes": [
+  {
+   "payload": "5a770798498b",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95970,
+    93071
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 192,
+   "donor_turns": 527,
+   "chassis_turns": 192,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "98df1455ad92",
+   "declared_takeover_step": 192,
+   "delivered": true
+  },
+  {
+   "payload": "21480855dbd5",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95507,
+    93051
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 384,
+   "donor_turns": 335,
+   "chassis_turns": 384,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "98df1455ad92",
+   "declared_takeover_step": 384,
+   "delivered": true
+  },
+  {
+   "payload": "9776001c03ee",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95383,
+    93736
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 480,
+   "donor_turns": 239,
+   "chassis_turns": 480,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "98df1455ad92",
+   "declared_takeover_step": 480,
+   "delivered": true
+  },
+  {
+   "payload": "f00d3307f064",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    94833,
+    94881
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 576,
+   "donor_turns": 143,
+   "chassis_turns": 576,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "98df1455ad92",
+   "declared_takeover_step": 576,
+   "delivered": true
+  },
+  {
+   "payload": "85f5366229a0",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    94433,
+    95470
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 648,
+   "donor_turns": 71,
+   "chassis_turns": 648,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "98df1455ad92",
+   "declared_takeover_step": 648,
+   "delivered": true
+  },
+  {
+   "payload": "47eba6cf5f5d",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    96346,
+    94231
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 192,
+   "donor_turns": 527,
+   "chassis_turns": 192,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "20fe549dd457",
+   "declared_takeover_step": 192,
+   "delivered": true
+  },
+  {
+   "payload": "c2ab0249ad69",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95342,
+    93688
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 384,
+   "donor_turns": 335,
+   "chassis_turns": 384,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "20fe549dd457",
+   "declared_takeover_step": 384,
+   "delivered": true
+  },
+  {
+   "payload": "00185359f76e",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95148,
+    93945
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 480,
+   "donor_turns": 239,
+   "chassis_turns": 480,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "20fe549dd457",
+   "declared_takeover_step": 480,
+   "delivered": true
+  },
+  {
+   "payload": "8c2d7e371818",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95182,
+    94916
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 576,
+   "donor_turns": 143,
+   "chassis_turns": 576,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "20fe549dd457",
+   "declared_takeover_step": 576,
+   "delivered": true
+  },
+  {
+   "payload": "e542fc2c0108",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    94427,
+    95219
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 648,
+   "donor_turns": 71,
+   "chassis_turns": 648,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "20fe549dd457",
+   "declared_takeover_step": 648,
+   "delivered": true
+  },
+  {
+   "payload": "ff462b22ed60",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95970,
+    93071
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 192,
+   "donor_turns": 527,
+   "chassis_turns": 192,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "d6565929be52",
+   "declared_takeover_step": 192,
+   "delivered": true
+  },
+  {
+   "payload": "2534b4a1923f",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95507,
+    93051
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 384,
+   "donor_turns": 335,
+   "chassis_turns": 384,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "d6565929be52",
+   "declared_takeover_step": 384,
+   "delivered": true
+  },
+  {
+   "payload": "c8e82c68e973",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95383,
+    93736
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 480,
+   "donor_turns": 239,
+   "chassis_turns": 480,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "d6565929be52",
+   "declared_takeover_step": 480,
+   "delivered": true
+  },
+  {
+   "payload": "20118a0ae499",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    94833,
+    94881
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 576,
+   "donor_turns": 143,
+   "chassis_turns": 576,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "d6565929be52",
+   "declared_takeover_step": 576,
+   "delivered": true
+  },
+  {
+   "payload": "0ffdd39d9a87",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    94433,
+    95470
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 648,
+   "donor_turns": 71,
+   "chassis_turns": 648,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "d6565929be52",
+   "declared_takeover_step": 648,
+   "delivered": true
+  },
+  {
+   "payload": "0ee7060ebadf",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    94912,
+    94716
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 192,
+   "donor_turns": 527,
+   "chassis_turns": 192,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "a4a563c66ea8",
+   "declared_takeover_step": 192,
+   "delivered": true
+  },
+  {
+   "payload": "3ff42f61aa53",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95013,
+    94524
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 384,
+   "donor_turns": 335,
+   "chassis_turns": 384,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "a4a563c66ea8",
+   "declared_takeover_step": 384,
+   "delivered": true
+  },
+  {
+   "payload": "fe19d831d9b1",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95126,
+    94789
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 480,
+   "donor_turns": 239,
+   "chassis_turns": 480,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "a4a563c66ea8",
+   "declared_takeover_step": 480,
+   "delivered": true
+  },
+  {
+   "payload": "3063074afa71",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    94769,
+    94849
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 576,
+   "donor_turns": 143,
+   "chassis_turns": 576,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "a4a563c66ea8",
+   "declared_takeover_step": 576,
+   "delivered": true
+  },
+  {
+   "payload": "45d00f66daab",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    94456,
+    95664
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 648,
+   "donor_turns": 71,
+   "chassis_turns": 648,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "80b97ae30c0f",
+   "donor": "a4a563c66ea8",
+   "declared_takeover_step": 648,
+   "delivered": true
+  },
+  {
+   "payload": "e9f4024bd018",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95851,
+    93080
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 192,
+   "donor_turns": 527,
+   "chassis_turns": 192,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "98df1455ad92",
+   "declared_takeover_step": 192,
+   "delivered": true
+  },
+  {
+   "payload": "6e9deb5f1bd4",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    97094,
+    93450
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 384,
+   "donor_turns": 335,
+   "chassis_turns": 384,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "98df1455ad92",
+   "declared_takeover_step": 384,
+   "delivered": true
+  },
+  {
+   "payload": "ce7d5b7e6dfb",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95344,
+    95424
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 576,
+   "donor_turns": 143,
+   "chassis_turns": 576,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "98df1455ad92",
+   "declared_takeover_step": 576,
+   "delivered": true
+  },
+  {
+   "payload": "eb38a4ca6e52",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95427,
+    95359
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 648,
+   "donor_turns": 71,
+   "chassis_turns": 648,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "98df1455ad92",
+   "declared_takeover_step": 648,
+   "delivered": true
+  },
+  {
+   "payload": "38bfd503fd99",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    96247,
+    94288
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 192,
+   "donor_turns": 527,
+   "chassis_turns": 192,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "20fe549dd457",
+   "declared_takeover_step": 192,
+   "delivered": true
+  },
+  {
+   "payload": "0fc2ad3f9f80",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    96309,
+    94319
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 384,
+   "donor_turns": 335,
+   "chassis_turns": 384,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "20fe549dd457",
+   "declared_takeover_step": 384,
+   "delivered": true
+  },
+  {
+   "payload": "a6d77bb1d717",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    96080,
+    94454
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 480,
+   "donor_turns": 239,
+   "chassis_turns": 480,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "20fe549dd457",
+   "declared_takeover_step": 480,
+   "delivered": true
+  },
+  {
+   "payload": "305066f04cff",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    94971,
+    95559
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 576,
+   "donor_turns": 143,
+   "chassis_turns": 576,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "20fe549dd457",
+   "declared_takeover_step": 576,
+   "delivered": true
+  },
+  {
+   "payload": "18cc81fae987",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95547,
+    95042
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 648,
+   "donor_turns": 71,
+   "chassis_turns": 648,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "20fe549dd457",
+   "declared_takeover_step": 648,
+   "delivered": true
+  },
+  {
+   "payload": "00f90e94a71d",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    94749,
+    94878
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 192,
+   "donor_turns": 527,
+   "chassis_turns": 192,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "80b97ae30c0f",
+   "declared_takeover_step": 192,
+   "delivered": true
+  },
+  {
+   "payload": "1d736b6ebe91",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95543,
+    95469
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 384,
+   "donor_turns": 335,
+   "chassis_turns": 384,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "80b97ae30c0f",
+   "declared_takeover_step": 384,
+   "delivered": true
+  },
+  {
+   "payload": "40353a83e686",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    96068,
+    94904
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 480,
+   "donor_turns": 239,
+   "chassis_turns": 480,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "80b97ae30c0f",
+   "declared_takeover_step": 480,
+   "delivered": true
+  },
+  {
+   "payload": "52f16d65299d",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95378,
+    95276
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 576,
+   "donor_turns": 143,
+   "chassis_turns": 576,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "80b97ae30c0f",
+   "declared_takeover_step": 576,
+   "delivered": true
+  },
+  {
+   "payload": "9d998b579ae7",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95485,
+    95372
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 648,
+   "donor_turns": 71,
+   "chassis_turns": 648,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "80b97ae30c0f",
+   "declared_takeover_step": 648,
+   "delivered": true
+  },
+  {
+   "payload": "77553883a6c9",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95851,
+    93080
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 192,
+   "donor_turns": 527,
+   "chassis_turns": 192,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "d6565929be52",
+   "declared_takeover_step": 192,
+   "delivered": true
+  },
+  {
+   "payload": "74c45d031e9f",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    97094,
+    93450
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 384,
+   "donor_turns": 335,
+   "chassis_turns": 384,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "d6565929be52",
+   "declared_takeover_step": 384,
+   "delivered": true
+  },
+  {
+   "payload": "a885b4c5f7c1",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    96498,
+    93981
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 480,
+   "donor_turns": 239,
+   "chassis_turns": 480,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "d6565929be52",
+   "declared_takeover_step": 480,
+   "delivered": true
+  },
+  {
+   "payload": "7e8c8cdade66",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95344,
+    95424
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 576,
+   "donor_turns": 143,
+   "chassis_turns": 576,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "d6565929be52",
+   "declared_takeover_step": 576,
+   "delivered": true
+  },
+  {
+   "payload": "09075a6b755d",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95427,
+    95359
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 648,
+   "donor_turns": 71,
+   "chassis_turns": 648,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "d6565929be52",
+   "declared_takeover_step": 648,
+   "delivered": true
+  },
+  {
+   "payload": "a449e94b172d",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    94803,
+    94732
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 192,
+   "donor_turns": 527,
+   "chassis_turns": 192,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "a4a563c66ea8",
+   "declared_takeover_step": 192,
+   "delivered": true
+  },
+  {
+   "payload": "67f651f442d3",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95602,
+    95405
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 384,
+   "donor_turns": 335,
+   "chassis_turns": 384,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "a4a563c66ea8",
+   "declared_takeover_step": 384,
+   "delivered": true
+  },
+  {
+   "payload": "5eb2f39f3fab",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    96072,
+    94888
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 480,
+   "donor_turns": 239,
+   "chassis_turns": 480,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "a4a563c66ea8",
+   "declared_takeover_step": 480,
+   "delivered": true
+  },
+  {
+   "payload": "b7718e78070f",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95275,
+    95394
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 576,
+   "donor_turns": 143,
+   "chassis_turns": 576,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "a4a563c66ea8",
+   "declared_takeover_step": 576,
+   "delivered": true
+  },
+  {
+   "payload": "fd522569fb20",
+   "opponent": "80b97ae30c0f",
+   "seed": 9800,
+   "turns": 719,
+   "cash": [
+    95480,
+    95376
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 648,
+   "donor_turns": 71,
+   "chassis_turns": 648,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a46d3f67db60",
+   "donor": "a4a563c66ea8",
+   "declared_takeover_step": 648,
+   "delivered": true
+  }
+ ]
+}
