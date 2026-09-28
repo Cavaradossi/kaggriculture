@@ -1143,6 +1143,26 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
 - **预算**：G0 ≤64 局（含同字节自检与开火统计）；G2 若开门 32 格 × 16 簇 × 2 座 ≈ 1,000 局 ≈ 12 分钟 @14 worker；
   跑前 `check_seed_band_free.py --strict --band <LO-HI>`。class 仍是 `PRODUCTION_CANDIDATE`（同一路线卡，不重开组合）。
 
+### 4.21 任务简报（路线第 3 条）：把 Ridge 装成头，量"基座＋头"能不能打赢基座和其它本地包
+
+- **唯一变化**：基座 `haideptry/the-shepherds-ledger-herd-safe-sovereign@80b97ae30c0f` 出厂字节不变，
+  在季中放行阀（`_r36_reserve`，运行期重绑 `:5839`→实现 `:3987`，窗口 `192 ≤ step < 696`）上追加一个**头**：
+  用一个**只取该拍在线可算特征的小 Ridge** 预测"剩余 margin" Ŷ，再由 Ŷ 设定放行松紧
+  （重绑模块级 `V9_RACEGATE_MARGIN`／`V9_RACEGATE_BASE`，payload `:3980`/`:3982`，
+  调用点 `:3992-3993` 以 LOAD_GLOBAL 读 ⇒ 追加式重绑即生效，不需改函数体）。
+  完整 191 特征 Ridge 只留作**离线上界参考**：基座每拍算不动它（要池化 100 格与单位集），所以它不上线。
+  小 Ridge 的特征＝`price_i/base_i`、`inv_i/I0`、`shed_i/100`、`剩余拍数/456`、`day`、`hour`、`两席现金差/1e5`；
+  标签与切分沿用 `late-value-learning` 的冻结划分（`split_hash 1f228ce9…`，train/tune/validation＝256/64/64 局），
+  拟合只用 train，阈值单调性用 tune 定，**validation 一条不读**。
+- **冻结对照**：基座原字节（＝已上线 `56506970`）；同字节候选必须逐簇精确 0.0。
+- **停止条件**：① **交付性**——头的改动必须在"引擎实际收到的 market 列表"上可见（遥测记的是 reserve 层，
+  基座有 15+ 外层在 index 0 重插 SELL 并截断到 10 单、`_cxd_reorder`/`_e334_compact` 会重排合并；
+  若交付件数为 0 ⇒ `DECIDED_HEAD_NOT_DELIVERED`，先修仪器不进门）；
+  ② 门＝`|每簇中位| > 500 且 > 2×SE` 对基座成立，且**第二条独立带次复现符号**；
+  ③ 不过门 ⇒ 就地报"基座＋ridge 头未打赢基座"并停，不加格子、不挪门槛、不再训模型。
+- **预算**：先 16 簇探交付（32 局 ≈ 半分钟），过门再 128 簇（256 局 ≈ 3 分钟，带 9500-9627 待核 FREE）；
+  对基座与对在槽两支、population 各一条边；全程 ≤600 局。
+
 ## 5. 证据与维护规则
 /代码事实以 pin 和确定性测试为准；开源来源、top-tier 回放、自身回放分别记录，不混用因果与相关。
 - 外部证据缺 `captured_at`、精确 `source` 或 `kind` 时不可引用；时效窗口只查 [REPLAY_GOVERNANCE](REPLAY_GOVERNANCE.md)。
