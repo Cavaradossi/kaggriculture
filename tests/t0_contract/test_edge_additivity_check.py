@@ -99,3 +99,28 @@ def test_band_agreement_separates_runs_and_reports_their_gap(tmp_path: Path):
     assert got["split_half"]["first"] == 8 and got["split_half"]["second"] == 8, (
         "a 16-seed band splits into two halves of eight, which is the shortest split reported")
     assert got["split_half"]["gap"] == 0.0
+
+
+def write_seated_game(cache, first, second, seed, first_at_seat0, first_at_seat1, second_cash):
+    """One game whose first player's own cash differs by seat, so a reader must average the seats."""
+    (cache / ("%s__%s__%d__0.json" % (first, second, seed))).write_text(json.dumps(
+        {"left": first, "right": second, "seed": seed, "seat": 0, "bad": [],
+         "cash": [first_at_seat0, second_cash]}), encoding="utf-8")
+    (cache / ("%s__%s__%d__1.json" % (first, second, seed))).write_text(json.dumps(
+        {"left": first, "right": second, "seed": seed, "seat": 1, "bad": [],
+         "cash": [second_cash, first_at_seat1]}), encoding="utf-8")
+
+
+def test_the_residual_splits_into_own_cash_shifts_and_the_identity_closes(tmp_path: Path):
+    """(a-b)+(b-c)-(a-c) must equal the sum of the three players' own-cash context shifts."""
+    for seed in range(1, 9):
+        write_seated_game(tmp_path, A, B, seed, 6000, 4000, 2000)      # a's own cash 5000 vs b
+        write_seated_game(tmp_path, A, C, seed, 3000, 3000, 1000)      # a's own cash 3000 vs c
+        write_seated_game(tmp_path, B, C, seed, 5000, 5000, 4000)      # b 5000 vs c 4000
+    got = E.cash_context_terms(A, B, C, 1, 8, str(tmp_path))
+    assert got["shared_seeds"] == 8
+    assert got["identity_worst_abs_error_coins"] < 1e-9
+    assert got["residual_from_margins"]["median"] == 2000.0            # 3000 + 1000 - 2000
+    assert got["a_context"]["median"] == 2000.0                        # 5000 - 3000, seat-averaged
+    assert got["b_context"]["median"] == 3000.0                        # 5000 - 2000
+    assert got["c_context"]["median"] == -3000.0                       # 1000 - 4000
