@@ -1,0 +1,27 @@
+{
+ "kind": "nb3_versus_held_package_powered",
+ "captured_at": "2026-09-28T08:10:46.875420+00:00",
+ "source": "python tools/oss_ladder.py allpairs --only e9f4024bd018 --right d84bb60b0547 --seed-band 10000-10512 --seeds 513 --seats 2 --workers 12",
+ "gate": "docs/RESEARCH.md 4.23/4.27: |per-cluster median| > 500 coins AND > 2 x standard error",
+ "clusters": 513,
+ "median": 738.0,
+ "cluster_sd": 8201.1,
+ "se": 362.1,
+ "ahead": "404/513",
+ "clears_gate": true,
+ "errors": 0,
+ "illegal": 0,
+ "quantiles": {
+  "p10": -248.0,
+  "p25": 58.0,
+  "p50": 738.0,
+  "p75": 4806.0,
+  "p90": 14736.0
+ },
+ "prior_32_cluster_read": {
+  "median": 1292.5,
+  "se": 1994.1,
+  "ahead": "26/32",
+  "evidence": "src/agent/experiments/results/takeover-versus-held-package/held_compare_band9832.json"
+ }
+}
