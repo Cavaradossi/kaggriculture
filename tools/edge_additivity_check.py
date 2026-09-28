@@ -19,6 +19,7 @@ import math
 import os
 import statistics
 import sys
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -131,6 +132,60 @@ def _spread(values):
     return len(values), med, se
 
 
+def own_cash(rows, pair, lo, hi):
+    """{stem: {seed: that player's own final cash}} for one pair, averaged over the two mirrored seats.
+
+    `cluster_margins` only returns the difference, which is enough for an edge but hides the mechanism. The
+    residual identity `(a-b)+(b-c)-(a-c) = (a|b - a|c) + (b|c - b|a) + (c|a - c|b)` needs each player's own
+    cash in each pairing, so it is read here through the same seat rule rather than inferred from margins.
+    """
+    left, right = pair
+    collected = {left: defaultdict(list), right: defaultdict(list)}
+    for row in rows:
+        if {row.get("left"), row.get("right")} != {left, right}:
+            continue
+        if row.get("bad") or row.get("error") or "cash" not in row:
+            continue
+        seed = row.get("seed")
+        if not (isinstance(seed, int) and lo <= seed <= hi):
+            continue
+        # `seat` is the absolute seat the row's left player held; `cash` is indexed by absolute seat.
+        seat_of_left = row["seat"]
+        collected[row["left"]][seed].append(row["cash"][seat_of_left])
+        collected[row["right"]][seed].append(row["cash"][1 - seat_of_left])
+    return {stem: {s: sum(v) / len(v) for s, v in sorted(seeds.items())}
+            for stem, seeds in collected.items()}
+
+
+def cash_context_terms(a, b, c, lo, hi, cache):
+    """Split the triangle residual into the three players' own-cash shifts between pairings."""
+    rows = load_rows(cache)
+    ab, bc, ac = own_cash(rows, (a, b), lo, hi), own_cash(rows, (b, c), lo, hi), own_cash(rows, (a, c), lo, hi)
+    seeds = sorted(set(ab[a]) & set(ab[b]) & set(bc[b]) & set(bc[c]) & set(ac[a]) & set(ac[c]))
+    if len(seeds) < 2:
+        return {"shared_seeds": len(seeds)}
+    terms = {
+        # how much each player's own season cash moves when its opponent changes.
+        "a_context": [ab[a][s] - ac[a][s] for s in seeds],
+        "b_context": [bc[b][s] - ab[b][s] for s in seeds],
+        "c_context": [ac[c][s] - bc[c][s] for s in seeds],
+    }
+    margin_residual = [(ab[a][s] - ab[b][s]) + (bc[b][s] - bc[c][s]) - (ac[a][s] - ac[c][s]) for s in seeds]
+    term_sum = [sum(values[i] for values in terms.values()) for i in range(len(seeds))]
+    worst = max(abs(margin_residual[i] - term_sum[i]) for i in range(len(seeds)))
+    out = {"shared_seeds": len(seeds),
+           "identity_worst_abs_error_coins": round(worst, 6),
+           "residual_from_margins": summary(margin_residual),
+           "legend": {"a_context": "a's own cash against b minus a's own cash against c",
+                      "b_context": "b's own cash against c minus b's own cash against a",
+                      "c_context": "c's own cash against a minus c's own cash against b",
+                      "sum_of_three_equals": "the triangle residual (a-b)+(b-c)-(a-c)"},
+           "players": {"a": a, "b": b, "c": c}}
+    for name, values in terms.items():
+        out[name] = summary(values)
+    return out
+
+
 def band_agreement(rows, pair, min_clusters=16):
     """Per-band medians for one pair, plus the split-half gap inside its largest band."""
     left, right = pair
@@ -189,6 +244,7 @@ def main(argv=None):
     for spec, (lo, hi) in zip(args.triangle, args.band):
         label, a, b, c = [x.strip() for x in spec.split(",")]
         entry = check({"a_b": (a, b), "b_c": (b, c), "a_c": (a, c)}, lo, hi, args.cache, label)
+        entry["cash_context_decomposition"] = cash_context_terms(a, b, c, lo, hi, args.cache)
         entry["band_agreement"] = {
             "%s vs %s" % pair: band_agreement(rows, pair)
             for pair in ((a, b), (b, c), (a, c))}

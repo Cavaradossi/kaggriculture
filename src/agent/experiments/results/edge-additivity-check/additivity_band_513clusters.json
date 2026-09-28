@@ -1,0 +1,479 @@
+{
+ "kind": "paired_edge_additivity_check",
+ "captured_at": "2026-09-28T22:01:42.099762+00:00",
+ "source": "python tools/edge_additivity_check.py --triangle T1,75fa1c89dde4,80b97ae30c0f,e9f4024bd018 --band 12260-12772 --triangle T2,75fa1c89dde4,80b97ae30c0f,20fe549dd457 --band 15000-15512 --out src/agent/experiments/results/edge-additivity-check/additivity_band_513clusters.json",
+ "clusters_are": "one seed averaged over both mirrored seats, through the ladder cache only",
+ "results": [
+  {
+   "triangle": "T1",
+   "band": "12260-12772",
+   "shared_clusters": 513,
+   "clusters_per_edge": {
+    "a_b": 513,
+    "b_c": 513,
+    "a_c": 513
+   },
+   "edge_a_b": {
+    "clusters": 513,
+    "median": -17.0,
+    "cluster_sd": 583.8,
+    "standard_error": 25.8
+   },
+   "edge_b_c": {
+    "clusters": 513,
+    "median": 20.0,
+    "cluster_sd": 1758.4,
+    "standard_error": 77.6
+   },
+   "edge_a_c": {
+    "clusters": 513,
+    "median": 853.0,
+    "cluster_sd": 1655.6,
+    "standard_error": 73.1
+   },
+   "additivity_residual": {
+    "median_implied_minus_actual": -660.0,
+    "cluster_sd": 933.0,
+    "standard_error": 41.2,
+    "significant_violation": true
+   },
+   "verdict": "NOT_ADDITIVE",
+   "note": "residual = (a-b)+(b-c)-(a-c) per cluster; a violation of the 500-coin resolution floor or more means the three edges cannot be combined into one ranking table",
+   "cash_context_decomposition": {
+    "shared_seeds": 513,
+    "identity_worst_abs_error_coins": 0.0,
+    "residual_from_margins": {
+     "clusters": 513,
+     "median": -660.0,
+     "cluster_sd": 933.0,
+     "standard_error": 41.2
+    },
+    "legend": {
+     "a_context": "a's own cash against b minus a's own cash against c",
+     "b_context": "b's own cash against c minus b's own cash against a",
+     "c_context": "c's own cash against a minus c's own cash against b",
+     "sum_of_three_equals": "the triangle residual (a-b)+(b-c)-(a-c)"
+    },
+    "players": {
+     "a": "75fa1c89dde4",
+     "b": "80b97ae30c0f",
+     "c": "e9f4024bd018"
+    },
+    "a_context": {
+     "clusters": 513,
+     "median": -331.0,
+     "cluster_sd": 4101.0,
+     "standard_error": 181.1
+    },
+    "b_context": {
+     "clusters": 513,
+     "median": 317.0,
+     "cluster_sd": 4162.7,
+     "standard_error": 183.8
+    },
+    "c_context": {
+     "clusters": 513,
+     "median": -673.0,
+     "cluster_sd": 851.1,
+     "standard_error": 37.6
+    }
+   },
+   "band_agreement": {
+    "75fa1c89dde4 vs 80b97ae30c0f": {
+     "identity": [
+      "75fa1c89dde4",
+      "80b97ae30c0f"
+     ],
+     "bands": [
+      {
+       "band": "11603-11618",
+       "clusters": 16,
+       "median": 101.5,
+       "standard_error": 194.4
+      },
+      {
+       "band": "12260-12772",
+       "clusters": 513,
+       "median": -17.0,
+       "standard_error": 25.8
+      },
+      {
+       "band": "15000-15512",
+       "clusters": 513,
+       "median": -78.0,
+       "standard_error": 27.6
+      },
+      {
+       "band": "17000-17015",
+       "clusters": 16,
+       "median": -416.5,
+       "standard_error": 120.0
+      }
+     ],
+     "split_half": {
+      "band": "12260-12772",
+      "first": 257,
+      "second": 256,
+      "first_median": -6.0,
+      "second_median": -24.0,
+      "gap": 18.0,
+      "gap_in_combined_se": 0.35
+     },
+     "cross_band_gaps": [
+      {
+       "band": "11603-11618",
+       "against": "12260-12772",
+       "median_gap": 118.5,
+       "gap_in_combined_se": 0.6
+      },
+      {
+       "band": "15000-15512",
+       "against": "12260-12772",
+       "median_gap": -61.0,
+       "gap_in_combined_se": 1.61
+      },
+      {
+       "band": "17000-17015",
+       "against": "12260-12772",
+       "median_gap": -399.5,
+       "gap_in_combined_se": 3.25
+      }
+     ]
+    },
+    "80b97ae30c0f vs e9f4024bd018": {
+     "identity": [
+      "80b97ae30c0f",
+      "e9f4024bd018"
+     ],
+     "bands": [
+      {
+       "band": "9800-9815",
+       "clusters": 16,
+       "median": -383.0,
+       "standard_error": 522.4
+      },
+      {
+       "band": "10513-11025",
+       "clusters": 513,
+       "median": 86.0,
+       "standard_error": 78.2
+      },
+      {
+       "band": "12260-12772",
+       "clusters": 513,
+       "median": 20.0,
+       "standard_error": 77.6
+      }
+     ],
+     "split_half": {
+      "band": "10513-11025",
+      "first": 257,
+      "second": 256,
+      "first_median": 57.0,
+      "second_median": 140.0,
+      "gap": -83.0,
+      "gap_in_combined_se": 0.53
+     },
+     "cross_band_gaps": [
+      {
+       "band": "9800-9815",
+       "against": "10513-11025",
+       "median_gap": -469.0,
+       "gap_in_combined_se": 0.89
+      },
+      {
+       "band": "12260-12772",
+       "against": "10513-11025",
+       "median_gap": -66.0,
+       "gap_in_combined_se": 0.6
+      }
+     ]
+    },
+    "75fa1c89dde4 vs e9f4024bd018": {
+     "identity": [
+      "75fa1c89dde4",
+      "e9f4024bd018"
+     ],
+     "bands": [
+      {
+       "band": "12164-12179",
+       "clusters": 16,
+       "median": 566.5,
+       "standard_error": 457.8
+      },
+      {
+       "band": "12196-12772",
+       "clusters": 577,
+       "median": 847.0,
+       "standard_error": 67.9
+      }
+     ],
+     "split_half": {
+      "band": "12196-12772",
+      "first": 289,
+      "second": 288,
+      "first_median": 794.0,
+      "second_median": 888.0,
+      "gap": -94.0,
+      "gap_in_combined_se": 0.69
+     },
+     "cross_band_gaps": [
+      {
+       "band": "12164-12179",
+       "against": "12196-12772",
+       "median_gap": -280.5,
+       "gap_in_combined_se": 0.61
+      }
+     ]
+    }
+   }
+  },
+  {
+   "triangle": "T2",
+   "band": "15000-15512",
+   "shared_clusters": 513,
+   "clusters_per_edge": {
+    "a_b": 513,
+    "b_c": 513,
+    "a_c": 513
+   },
+   "edge_a_b": {
+    "clusters": 513,
+    "median": -78.0,
+    "cluster_sd": 624.4,
+    "standard_error": 27.6
+   },
+   "edge_b_c": {
+    "clusters": 513,
+    "median": 536.0,
+    "cluster_sd": 1228.9,
+    "standard_error": 54.3
+   },
+   "edge_a_c": {
+    "clusters": 513,
+    "median": 966.0,
+    "cluster_sd": 1149.6,
+    "standard_error": 50.8
+   },
+   "additivity_residual": {
+    "median_implied_minus_actual": -406.0,
+    "cluster_sd": 1443.8,
+    "standard_error": 63.7,
+    "significant_violation": true
+   },
+   "verdict": "NOT_ADDITIVE",
+   "note": "residual = (a-b)+(b-c)-(a-c) per cluster; a violation of the 500-coin resolution floor or more means the three edges cannot be combined into one ranking table",
+   "cash_context_decomposition": {
+    "shared_seeds": 513,
+    "identity_worst_abs_error_coins": 0.0,
+    "residual_from_margins": {
+     "clusters": 513,
+     "median": -406.0,
+     "cluster_sd": 1443.8,
+     "standard_error": 63.7
+    },
+    "legend": {
+     "a_context": "a's own cash against b minus a's own cash against c",
+     "b_context": "b's own cash against c minus b's own cash against a",
+     "c_context": "c's own cash against a minus c's own cash against b",
+     "sum_of_three_equals": "the triangle residual (a-b)+(b-c)-(a-c)"
+    },
+    "players": {
+     "a": "75fa1c89dde4",
+     "b": "80b97ae30c0f",
+     "c": "20fe549dd457"
+    },
+    "a_context": {
+     "clusters": 513,
+     "median": -615.5,
+     "cluster_sd": 3445.5,
+     "standard_error": 152.1
+    },
+    "b_context": {
+     "clusters": 513,
+     "median": 351.0,
+     "cluster_sd": 2957.4,
+     "standard_error": 130.6
+    },
+    "c_context": {
+     "clusters": 513,
+     "median": -206.0,
+     "cluster_sd": 4023.6,
+     "standard_error": 177.6
+    }
+   },
+   "band_agreement": {
+    "75fa1c89dde4 vs 80b97ae30c0f": {
+     "identity": [
+      "75fa1c89dde4",
+      "80b97ae30c0f"
+     ],
+     "bands": [
+      {
+       "band": "11603-11618",
+       "clusters": 16,
+       "median": 101.5,
+       "standard_error": 194.4
+      },
+      {
+       "band": "12260-12772",
+       "clusters": 513,
+       "median": -17.0,
+       "standard_error": 25.8
+      },
+      {
+       "band": "15000-15512",
+       "clusters": 513,
+       "median": -78.0,
+       "standard_error": 27.6
+      },
+      {
+       "band": "17000-17015",
+       "clusters": 16,
+       "median": -416.5,
+       "standard_error": 120.0
+      }
+     ],
+     "split_half": {
+      "band": "12260-12772",
+      "first": 257,
+      "second": 256,
+      "first_median": -6.0,
+      "second_median": -24.0,
+      "gap": 18.0,
+      "gap_in_combined_se": 0.35
+     },
+     "cross_band_gaps": [
+      {
+       "band": "11603-11618",
+       "against": "12260-12772",
+       "median_gap": 118.5,
+       "gap_in_combined_se": 0.6
+      },
+      {
+       "band": "15000-15512",
+       "against": "12260-12772",
+       "median_gap": -61.0,
+       "gap_in_combined_se": 1.61
+      },
+      {
+       "band": "17000-17015",
+       "against": "12260-12772",
+       "median_gap": -399.5,
+       "gap_in_combined_se": 3.25
+      }
+     ]
+    },
+    "80b97ae30c0f vs 20fe549dd457": {
+     "identity": [
+      "80b97ae30c0f",
+      "20fe549dd457"
+     ],
+     "bands": [
+      {
+       "band": "6600-6631",
+       "clusters": 32,
+       "median": 932.0,
+       "standard_error": 177.9
+      },
+      {
+       "band": "7200-7215",
+       "clusters": 16,
+       "median": 693.5,
+       "standard_error": 288.9
+      },
+      {
+       "band": "9700-9715",
+       "clusters": 16,
+       "median": 901.0,
+       "standard_error": 174.1
+      },
+      {
+       "band": "15000-15512",
+       "clusters": 513,
+       "median": 536.0,
+       "standard_error": 54.3
+      },
+      {
+       "band": "1650400-1650415",
+       "clusters": 16,
+       "median": 894.5,
+       "standard_error": 634.6
+      },
+      {
+       "band": "260927040-260927055",
+       "clusters": 16,
+       "median": 693.5,
+       "standard_error": 195.6
+      }
+     ],
+     "split_half": {
+      "band": "15000-15512",
+      "first": 257,
+      "second": 256,
+      "first_median": 489.0,
+      "second_median": 567.5,
+      "gap": -78.5,
+      "gap_in_combined_se": 0.72
+     },
+     "cross_band_gaps": [
+      {
+       "band": "6600-6631",
+       "against": "15000-15512",
+       "median_gap": 396.0,
+       "gap_in_combined_se": 2.13
+      },
+      {
+       "band": "7200-7215",
+       "against": "15000-15512",
+       "median_gap": 157.5,
+       "gap_in_combined_se": 0.54
+      },
+      {
+       "band": "9700-9715",
+       "against": "15000-15512",
+       "median_gap": 365.0,
+       "gap_in_combined_se": 2.0
+      },
+      {
+       "band": "1650400-1650415",
+       "against": "15000-15512",
+       "median_gap": 358.5,
+       "gap_in_combined_se": 0.56
+      },
+      {
+       "band": "260927040-260927055",
+       "against": "15000-15512",
+       "median_gap": 157.5,
+       "gap_in_combined_se": 0.78
+      }
+     ]
+    },
+    "75fa1c89dde4 vs 20fe549dd457": {
+     "identity": [
+      "75fa1c89dde4",
+      "20fe549dd457"
+     ],
+     "bands": [
+      {
+       "band": "15000-15512",
+       "clusters": 513,
+       "median": 966.0,
+       "standard_error": 50.8
+      }
+     ],
+     "split_half": {
+      "band": "15000-15512",
+      "first": 257,
+      "second": 256,
+      "first_median": 936.0,
+      "second_median": 990.8,
+      "gap": -54.8,
+      "gap_in_combined_se": 0.54
+     },
+     "cross_band_gaps": []
+    }
+   }
+  }
+ ]
+}
