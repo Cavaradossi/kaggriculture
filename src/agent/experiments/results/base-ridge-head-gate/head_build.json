@@ -1,0 +1,32 @@
+{
+ "kind": "base_ridge_head_build",
+ "captured_at": "2026-09-28T03:27:05.608425+00:00",
+ "source": "python tools/base_ridge_head/build.py",
+ "base": {
+  "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\80b97ae30c0f.py",
+  "sha256_12": "80b97ae30c0f"
+ },
+ "fit": {
+  "rows": 248832,
+  "residual_sd": 6398.738627875885
+ },
+ "head_rule": "V9_RACEGATE_MARGIN = base_margin - gain * z-scored predicted remaining margin",
+ "variants": {
+  "ridge_head_g12": {
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\a99426de8571.py",
+   "sha256_12": "a99426de8571",
+   "bytes_delta": 3161
+  },
+  "ridge_head_g-12": {
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\dd4afeefa324.py",
+   "sha256_12": "dd4afeefa324",
+   "bytes_delta": 3162
+  },
+  "ridge_head_g4": {
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\e1e7b14c2738.py",
+   "sha256_12": "e1e7b14c2738",
+   "bytes_delta": 3160
+  }
+ },
+ "caveat": "The features here are re-derived inside the package from the live observation, so their scaling is the fit-time scaling only if the engine reports the same units; the gate, not this file, decides whether the head does anything."
+}

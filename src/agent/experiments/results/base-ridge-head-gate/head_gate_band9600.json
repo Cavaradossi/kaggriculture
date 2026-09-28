@@ -1,0 +1,116 @@
+{
+ "kind": "oss_panel_per_edge_statistics",
+ "captured_at": "2026-09-28T03:27:09.999694+00:00",
+ "source": "python tools/oss_panel_edge_statistics.py --band 9600-9615 --subject 80b97ae30c0f --out .scratch\\edge_gains_band9600.json",
+ "ladder_cache": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\ladder",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "card": null,
+ "seed_band": "9600-9615",
+ "clusters": 16,
+ "edges": 2,
+ "games": 64,
+ "gate": "|median margin| > 500 coins AND > 2 x standard error over the seed clusters of both mirrored seats; a pair under this line ranks nobody",
+ "resolution_floor_coins": 500,
+ "funding_line_coins_per_cluster": 2000,
+ "subjects": [
+  "80b97ae30c0f"
+ ],
+ "subject_tally": {
+  "80b97ae30c0f": {
+   "edges": 2,
+   "wins": 1,
+   "losses": 0,
+   "undifferentiated": 1,
+   "wins_against": [
+    "a99426de8571"
+   ],
+   "loses_against": [],
+   "wins_every_edge_it_resolved": true,
+   "wins_every_edge_including_undifferentiated": false
+  }
+ },
+ "cycles_of_decided_edges": [],
+ "table": [
+  {
+   "left": "80b97ae30c0f",
+   "right": "a99426de8571",
+   "identity": [
+    "80b97ae30c0f",
+    "a99426de8571"
+   ],
+   "seed_band": "9600-9615",
+   "clusters": 16,
+   "games": 32,
+   "median_margin_left_minus_right": 689.0,
+   "mean_margin_left_minus_right": 750.8,
+   "cluster_sd": 610.5,
+   "standard_error": 152.6,
+   "positive_clusters": 16,
+   "negative_clusters": 0,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": true,
+   "winner": "80b97ae30c0f",
+   "verdict": "80b97ae30c0f_wins_by_this_edge",
+   "cluster_margins": {
+    "9600": 761.0,
+    "9601": 311.0,
+    "9602": 1839.0,
+    "9603": 202.0,
+    "9604": 189.0,
+    "9605": 799.0,
+    "9606": 680.0,
+    "9607": 54.0,
+    "9608": 857.0,
+    "9609": 1844.0,
+    "9610": 313.0,
+    "9611": 698.0,
+    "9612": 978.0,
+    "9613": 1864.0,
+    "9614": 424.0,
+    "9615": 199.0
+   }
+  },
+  {
+   "left": "80b97ae30c0f",
+   "right": "eb1829abe2a4",
+   "identity": [
+    "80b97ae30c0f",
+    "eb1829abe2a4"
+   ],
+   "seed_band": "9600-9615",
+   "clusters": 16,
+   "games": 32,
+   "median_margin_left_minus_right": 0.0,
+   "mean_margin_left_minus_right": 0.0,
+   "cluster_sd": 0.0,
+   "standard_error": 0.0,
+   "positive_clusters": 0,
+   "negative_clusters": 0,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "9600": 0.0,
+    "9601": 0.0,
+    "9602": 0.0,
+    "9603": 0.0,
+    "9604": 0.0,
+    "9605": 0.0,
+    "9606": 0.0,
+    "9607": 0.0,
+    "9608": 0.0,
+    "9609": 0.0,
+    "9610": 0.0,
+    "9611": 0.0,
+    "9612": 0.0,
+    "9613": 0.0,
+    "9614": 0.0,
+    "9615": 0.0
+   }
+  }
+ ],
+ "note": "Edges are reported separately and no total order is computed from them."
+}
