@@ -134,6 +134,26 @@ def load(path, name):
             sys.path.remove(added)
     return module
 
+def kaggle_entry(path):
+    """Return the callable Kaggle would run: the LAST one in the file, not the one named `agent`.
+
+    Measured 2026-09-28 on the unheld-byte screen: `arsgorynich/order-book-v3` (`8045c8872406`) defines
+    `agent` but its real entry is `orderbook_response_agent`, so `module.agent` played a different
+    function than the uploaded package would have. The same positional rule is what `tools/package.py`
+    checks for SUB-001 and what `kaggle_environments.agent.get_last_callable` implements.
+    """
+    from kaggle_environments.agent import get_last_callable
+
+    target = Path(path)
+    if target.is_dir():
+        target = target / "main.py"
+    raw = target.read_text(encoding="utf-8")
+    entry = get_last_callable(raw, path=str(target))
+    if entry is None:
+        raise ValueError("no callable found in %s" % target)
+    return entry
+
+
 def cache_paths(left, right, seed, seat):
     """Cache filenames to try, most authoritative first, for one game.
 
@@ -164,8 +184,8 @@ def one(job):
     from kaggle_environments import make
     try:
         agents = [None, None]
-        agents[seat] = load(resolve(left), names[0]).agent
-        agents[1 - seat] = load(resolve(right), names[1]).agent
+        agents[seat] = kaggle_entry(resolve(left))
+        agents[1 - seat] = kaggle_entry(resolve(right))
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             env = make("kaggriculture", configuration={"episodeSteps": 720, "seed": seed}, debug=False)
             env.run(agents)
@@ -762,7 +782,13 @@ def cmd_allpairs(args):
           f"pairs={len(jobs) // per_pair} games={len(jobs)} need work={len(todo)}")
     if args.plan_only:
         return
-    with cf.ProcessPoolExecutor(max_workers=args.workers) as pool:
+    # A reused worker keeps every payload it has ever imported in its working set. Replaying the
+    # ~1 MB shipped base on 2026-09-28 grew one worker to about 4.7 GB and paged the machine, and
+    # max_workers does not help: the leak lives in the reused process, not in the process count.
+    pool_kwargs = {"max_workers": args.workers}
+    if sys.version_info >= (3, 11):
+        pool_kwargs["max_tasks_per_child"] = 2
+    with cf.ProcessPoolExecutor(**pool_kwargs) as pool:
         rows = list(pool.map(one, todo))
     print(json.dumps({"games": len(todo), "errors": sum(1 for r in rows if r.get("error")),
                       "illegal": sum(1 for r in rows if r.get("bad"))}))
