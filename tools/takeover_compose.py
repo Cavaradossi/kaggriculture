@@ -37,7 +37,7 @@ def encode(name: str, path: pathlib.Path) -> str:
     return '_' + name + '_BYTES = _zlib.decompress(_base64.b64decode(' + repr(blob) + '))'
 
 
-def build(carriers, donors, steps):
+def build(carriers, donors, steps, manifest=MANIFEST):
     template = TEMPLATE.read_text(encoding='utf-8')
     if not STEP_RE.search(template) or len(BLOB_RE.findall(template)) != 2:
         raise SystemExit('template shape changed: refusing to patch blindly')
@@ -67,14 +67,14 @@ def build(carriers, donors, steps):
                 made.append(dict(payload=stem, carrier=carrier, donor=donor, takeover_step=step,
                                  path=str(out), bytes=len(blob),
                                  source_package=stem in {p.stem for p in PAYLOADS.glob('*.py')}))
-    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+    manifest.parent.mkdir(parents=True, exist_ok=True)
     report = dict(kind='takeover_composites',
                   captured_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   source='python tools/takeover_compose.py build ' + ' '.join(sys.argv[2:]),
                   template=dict(payload='d84bb60b0547', path=str(TEMPLATE),
                                 sha256_12=hashlib.sha256(TEMPLATE.read_bytes()).hexdigest()[:12]),
                   composites=made)
-    MANIFEST.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
+    manifest.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(dict(count=len(made), payloads=[m['payload'] for m in made],
                           template_hash_ok=report['template']['sha256_12'] == 'd84bb60b0547'),
                      ensure_ascii=False))
@@ -153,9 +153,12 @@ def main():
     parser.add_argument('--payload', default='', help='probe: comma list of staged sha12')
     parser.add_argument('--seeds', default='9700')
     parser.add_argument('--opponent', default='80b97ae30c0f')
+    parser.add_argument('--manifest', default=str(MANIFEST),
+                        help='build: where to write the composite manifest; defaults to the first brief it was written for')
     args = parser.parse_args()
     if args.stage == 'build':
-        return build(args.carriers.split(','), args.donors.split(','), [int(v) for v in args.steps.split(',')])
+        return build(args.carriers.split(','), args.donors.split(','), [int(v) for v in args.steps.split(',')],
+                     pathlib.Path(args.manifest))
     return probe(args.payload.split(','), [int(v) for v in args.seeds.split(',')], args.opponent)
 
 

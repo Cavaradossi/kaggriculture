@@ -1,0 +1,207 @@
+{
+ "kind": "takeover_delivery_probe",
+ "captured_at": "2026-09-28T07:05:56.388798+00:00",
+ "source": "python tools/takeover_compose.py probe --carriers 20fe549dd457,a4a563c66ea8 --donors 80b97ae30c0f,98df1455ad92 --steps 192,384 --manifest src/agent/experiments/results/takeover-versus-strong-openers/takeover_composites.json",
+ "note": "One real episode per cell through the ladder in-process loader, read back from the composite own telemetry. Run 2026-09-28 07:02-07:03Z on seed 9944 against the base; wrapped with provenance at the timestamp above. Stop condition 1 of docs/RESEARCH.md 4.25: a cell that does not switch at its declared step is voided and never enters the gate.",
+ "gate": "delivered == takeover_step == declared T and donor_turns > 0 and fallback_turns == 0 and no load error",
+ "cells": 8,
+ "delivered": 8,
+ "carriers": [
+  "pipe18",
+  "v53"
+ ],
+ "episodes": [
+  {
+   "payload": "e2e581a8cef8",
+   "opponent": "80b97ae30c0f",
+   "seed": 9944,
+   "turns": 719,
+   "cash": [
+    64126,
+    64244
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 192,
+   "donor_turns": 527,
+   "chassis_turns": 192,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "20fe549dd457",
+   "donor": "80b97ae30c0f",
+   "declared_takeover_step": 192,
+   "delivered": true
+  },
+  {
+   "payload": "b9a897b1aeaa",
+   "opponent": "80b97ae30c0f",
+   "seed": 9944,
+   "turns": 719,
+   "cash": [
+    64260,
+    64000
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 384,
+   "donor_turns": 335,
+   "chassis_turns": 384,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "20fe549dd457",
+   "donor": "80b97ae30c0f",
+   "declared_takeover_step": 384,
+   "delivered": true
+  },
+  {
+   "payload": "3fbaeb617ff8",
+   "opponent": "80b97ae30c0f",
+   "seed": 9944,
+   "turns": 719,
+   "cash": [
+    64871,
+    63308
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 192,
+   "donor_turns": 527,
+   "chassis_turns": 192,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "20fe549dd457",
+   "donor": "98df1455ad92",
+   "declared_takeover_step": 192,
+   "delivered": true
+  },
+  {
+   "payload": "35b34b574954",
+   "opponent": "80b97ae30c0f",
+   "seed": 9944,
+   "turns": 719,
+   "cash": [
+    64733,
+    63518
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 384,
+   "donor_turns": 335,
+   "chassis_turns": 384,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "20fe549dd457",
+   "donor": "98df1455ad92",
+   "declared_takeover_step": 384,
+   "delivered": true
+  },
+  {
+   "payload": "ab3ff0d765cb",
+   "opponent": "80b97ae30c0f",
+   "seed": 9944,
+   "turns": 719,
+   "cash": [
+    64212,
+    64220
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 192,
+   "donor_turns": 527,
+   "chassis_turns": 192,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a4a563c66ea8",
+   "donor": "80b97ae30c0f",
+   "declared_takeover_step": 192,
+   "delivered": true
+  },
+  {
+   "payload": "221f62dfbbb7",
+   "opponent": "80b97ae30c0f",
+   "seed": 9944,
+   "turns": 719,
+   "cash": [
+    64128,
+    64138
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 384,
+   "donor_turns": 335,
+   "chassis_turns": 384,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a4a563c66ea8",
+   "donor": "80b97ae30c0f",
+   "declared_takeover_step": 384,
+   "delivered": true
+  },
+  {
+   "payload": "eed41c952ffb",
+   "opponent": "80b97ae30c0f",
+   "seed": 9944,
+   "turns": 719,
+   "cash": [
+    64957,
+    63277
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 192,
+   "donor_turns": 527,
+   "chassis_turns": 192,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a4a563c66ea8",
+   "donor": "98df1455ad92",
+   "declared_takeover_step": 192,
+   "delivered": true
+  },
+  {
+   "payload": "80c1b4e7432a",
+   "opponent": "80b97ae30c0f",
+   "seed": 9944,
+   "turns": 719,
+   "cash": [
+    64606,
+    63639
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "takeover_step": 384,
+   "donor_turns": 335,
+   "chassis_turns": 384,
+   "fallback_turns": 0,
+   "chassis_load_error": null,
+   "donor_load_error": null,
+   "carrier": "a4a563c66ea8",
+   "donor": "98df1455ad92",
+   "declared_takeover_step": 384,
+   "delivered": true
+  }
+ ]
+}
