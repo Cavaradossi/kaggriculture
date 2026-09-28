@@ -1,0 +1,108 @@
+{
+ "kind": "takeover_versus_slot_rival_edge_statistics",
+ "captured_at": "2026-09-28T06:50:48.680233+00:00",
+ "source": "python tools/oss_ladder.py allpairs --only e9f4024bd018 --right 661d35ff8512 --seed-band 9864-9879 --seeds 16 --seats 2 --workers 8 ; same with --seed-band 9880-9895 ; python tools/oss_ladder.py allpairs --only 661d35ff8512 --right 80b97ae30c0f --seed-band 9896-9911 --seeds 16 --seats 2 --workers 8",
+ "gate": "docs/RESEARCH.md 4.24 stop condition 1: |per-cluster median| > 500 coins AND > 2 x standard error, reproduced in sign on the second independent band",
+ "rival_identity": {
+  "submission": "56506987",
+  "package": "dist/sub-nb2-2965-hybrid-isolated.tar.gz",
+  "main_py_bytes": 1036486,
+  "sha256_12": "661d35ff8512",
+  "method": "tar -xzf the shipped tarball into .scratch/nb2_bytes and hash main.py; the staged payload file hashes the same"
+ },
+ "games": {
+  "band_a": 32,
+  "band_b": 32,
+  "consistency": 32,
+  "errors": 0,
+  "illegal": 0
+ },
+ "edges": [
+  {
+   "pair": [
+    "e9f4024bd018",
+    "661d35ff8512"
+   ],
+   "seed_band": "9864-9879",
+   "clusters": 16,
+   "median": 14925.0,
+   "cluster_sd": 5015.4,
+   "se": 1253.8,
+   "ahead": "16/16",
+   "clears_gate": true
+  },
+  {
+   "pair": [
+    "e9f4024bd018",
+    "661d35ff8512"
+   ],
+   "seed_band": "9880-9895",
+   "clusters": 16,
+   "median": 17944.0,
+   "cluster_sd": 5025.5,
+   "se": 1256.4,
+   "ahead": "16/16",
+   "clears_gate": true
+  },
+  {
+   "pair": [
+    "e9f4024bd018",
+    "661d35ff8512"
+   ],
+   "seed_band": "9864-9895",
+   "clusters": 32,
+   "median": 15863.0,
+   "cluster_sd": 5238.9,
+   "se": 926.1,
+   "ahead": "32/32",
+   "clears_gate": true
+  },
+  {
+   "pair": [
+    "661d35ff8512",
+    "80b97ae30c0f"
+   ],
+   "seed_band": "9896-9911",
+   "clusters": 16,
+   "median": -7.0,
+   "cluster_sd": 1406.2,
+   "se": 351.5,
+   "ahead": "5/16",
+   "clears_gate": false
+  },
+  {
+   "pair": [
+    "e9f4024bd018",
+    "80b97ae30c0f"
+   ],
+   "seed_band": "9800-9815",
+   "clusters": 16,
+   "median": 383.0,
+   "cluster_sd": 2089.4,
+   "se": 522.4,
+   "ahead": "10/16",
+   "clears_gate": false
+  },
+  {
+   "pair": [
+    "e9f4024bd018",
+    "d84bb60b0547"
+   ],
+   "seed_band": "9832-9863",
+   "clusters": 32,
+   "median": 1292.5,
+   "cluster_sd": 11280.5,
+   "se": 1994.1,
+   "ahead": "26/32",
+   "clears_gate": false
+  }
+ ],
+ "non_transitivity": {
+  "statement": "candidate ties the base (+383, se 522, gate not cleared) and the base ties the rival (-7.0, se 351.5), yet the candidate beats the rival by about 15,900 per cluster on 32 of 32 clusters",
+  "transitive_prediction": "+376",
+  "measured": "+15863.0",
+  "standard_errors_away": "about 17"
+ },
+ "live_field_caveat": "The live panel at 04:2xZ puts the rival at held win rate 0.375 over 457 games and the base at 0.338 over 291 - a difference of about one standard error, i.e. the live field also says base and rival are the same strength. That is consistent with the -7.0 local edge, and it means the candidate-vs-rival local margin cannot be read as a predicted live gain: the pool is non-transitive at 16 standard errors, so only an actual live reading of the candidate can rank it against the rival.",
+ "verdict": "gate cleared on both registered bands; release verification is the authorised next step and the upload itself belongs to the operator"
+}

@@ -60,3 +60,51 @@ def test_the_declaration_binds_a_fresh_name_because_reassignment_keeps_its_posit
     assert member.count(b"agent = kaggle_submission_agent") == 1
     assert b"\r\n" not in member
     assert member_sha == hashlib.sha256(member).hexdigest()
+
+
+INNER = 'def run(o, c=None):\n    return {"farmer": ["PLANT"], "hands": [], "market": []}'
+EMBEDDED = (
+    "import sys, types\n"
+    "def _namespace(name, source):\n"
+    "    module = types.ModuleType(name)\n"
+    "    module.__file__ = name + '.py'\n"
+    "    sys.modules[name] = module\n"
+    "    exec(compile(source, name, 'exec'), module.__dict__)\n"
+    "    return module.run\n"
+    "_half = _namespace('takeover_chassis', %r)\n"
+    "def agent(observation, configuration=None):\n"
+    "    return _half(observation, configuration)\n"
+).encode() % INNER
+
+
+def _archive(tmp_path, name, source):
+    path = tmp_path / (name + ".py")
+    path.write_bytes(source)
+    archive = tmp_path / (name + ".tar.gz")
+    package.build_file_agent_archive(archive, path)
+    return archive
+
+
+def test_a_module_executed_from_embedded_bytes_is_not_reported_as_external(tmp_path):
+    """The takeover template exec()s two packages into their own module dicts and gives each a
+    bare synthetic filename. A relative name never starts with the extraction directory, so the
+    old test flagged both halves as loaded from outside the package - it failed the package that
+    is already running online. Only a module with a real backing file outside the archive counts."""
+    res = package.smoke(_archive(tmp_path, "embedded", EMBEDDED), {}, {})
+    assert res["outside"] == []
+    assert res["ok"] and res["selected"] == "agent"
+
+
+def test_a_module_that_really_exists_outside_the_archive_is_still_reported(tmp_path):
+    """The gate must keep catching the case it was written for: a package that imports a helper
+    file which is not in the archive and therefore missing on the Kaggle side."""
+    outside = tmp_path / "outside_store"
+    outside.mkdir()
+    (outside / "kaggriculture_helper.py").write_text("VALUE = 1\n")
+    source = (b"import sys\n"
+              + ("sys.path.insert(0, %r)\n" % str(outside)).encode()
+              + b"import kaggriculture_helper\n"
+              + b"def agent(observation, configuration=None):\n"
+              + b"    return {\"farmer\": [\"PLANT\"], \"hands\": [], \"market\": []}\n")
+    res = package.smoke(_archive(tmp_path, "external", source), {}, {})
+    assert [Path(p).name for p in res["outside"]] == ["kaggriculture_helper.py"]

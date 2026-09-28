@@ -321,11 +321,17 @@ argcount = getattr(getattr(sel, "__code__", None), "co_argcount", None)
 a = sel(*[obs, cfg][:argcount]) if sel is not None and argcount is not None else None
 ok = isinstance(a, dict) and set(("farmer", "hands", "market")) <= set(a)
 empty = a == {"farmer": ["PASS"], "hands": [], "market": []}
+# Only a module with a real backing file outside the extracted directory can be an external load.
+# A package that exec()s embedded bytes registers a module whose filename is synthetic and relative,
+# which the old test flagged as "outside" because a bare name never starts with the cwd.
+def resolved(module):
+    path = os.path.abspath(getattr(module, "__file__", "") or "")
+    return path if os.path.isfile(path) else None
 ext = [m for m in sys.modules.values()
-       if getattr(m, "__file__", None)
-       and not m.__file__.startswith(sys.prefix)
-       and not m.__file__.startswith(os.getcwd())
-       and "lib/python" not in m.__file__]
+       if resolved(m)
+       and not resolved(m).startswith(sys.prefix)
+       and not resolved(m).startswith(os.getcwd())
+       and "lib/python" not in resolved(m)]
 print("__MARKER__" + json.dumps({"ok": bool(ok), "selected": name, "argcount": argcount,
                                  "empty": bool(empty),
                                  "keys": sorted(a) if isinstance(a, dict) else None,
