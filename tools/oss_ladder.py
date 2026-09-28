@@ -762,7 +762,13 @@ def cmd_allpairs(args):
           f"pairs={len(jobs) // per_pair} games={len(jobs)} need work={len(todo)}")
     if args.plan_only:
         return
-    with cf.ProcessPoolExecutor(max_workers=args.workers) as pool:
+    # A reused worker keeps every payload it has ever imported in its working set. Replaying the
+    # ~1 MB shipped base on 2026-09-28 grew one worker to about 4.7 GB and paged the machine, and
+    # max_workers does not help: the leak lives in the reused process, not in the process count.
+    pool_kwargs = {"max_workers": args.workers}
+    if sys.version_info >= (3, 11):
+        pool_kwargs["max_tasks_per_child"] = 2
+    with cf.ProcessPoolExecutor(**pool_kwargs) as pool:
         rows = list(pool.map(one, todo))
     print(json.dumps({"games": len(todo), "errors": sum(1 for r in rows if r.get("error")),
                       "illegal": sum(1 for r in rows if r.get("bad"))}))
