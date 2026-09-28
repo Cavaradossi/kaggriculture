@@ -1,0 +1,3830 @@
+{
+ "kind": "ladder_entry_audit",
+ "stage": "audit",
+ "captured_at": "2026-09-28T23:01:43.070914+00:00",
+ "source": "python tools/ladder_entry_audit.py audit --out src/agent/experiments/results/ladder-entry-provenance/entry_audit.json",
+ "payloads_checked": 366,
+ "differing_from_module_agent": [
+  {
+   "payload": "00249415a5f8",
+   "positional_entry": "_decide",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "0070f9e12590",
+   "positional_entry": "e410_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "0178d2945804",
+   "positional_entry": "_y_agent_shopherd",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "044a26601be2",
+   "positional_entry": "_e343_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "0d948c3cc04e",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "127ed3e62988",
+   "positional_entry": "ig_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "152755b99a97",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "20fe549dd457",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "27cb31139440",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "2af1e2211de6",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "2c257e8b915d",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "2ee689fdc58f",
+   "positional_entry": "v57_agent",
+   "module_agent": "_33_knock_agent"
+  },
+  {
+   "payload": "30a3dd19fd71",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "339380f594c0",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "36812d632b18",
+   "positional_entry": "ig_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "3af544b11f0f",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "4298b21792b7",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "44ec8cf2d0f4",
+   "positional_entry": "submission_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "4889137f1adf",
+   "positional_entry": "opening_liquidity_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "48eb7535e9f6",
+   "positional_entry": "_e335_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "4a5a9b5e93a2",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "4b5402888fee",
+   "positional_entry": "_e335_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "51e95337f5b1",
+   "positional_entry": "kaggle_agent_v58",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "5bd2504a2e8b",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "5fbb75c9c40e",
+   "positional_entry": "final_price_guard",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "64fe9b78fb86",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "65a6e7dc8f0e",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "6b2e615ed707",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "6f6b14510b4b",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "70757a2d7b95",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "70c9f84309a3",
+   "positional_entry": "submission_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "748b9948c926",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "76e5e637628e",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "779e99db4fa9",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "7d5777978465",
+   "positional_entry": "_e346_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "8045c8872406",
+   "positional_entry": "orderbook_response_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "80cc23c78bfa",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "83897dd5df6e",
+   "positional_entry": "submission_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "864b198f8a76",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "8c0f7d90db96",
+   "positional_entry": "_e350_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "8ec1074857b9",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "901d9b1fea38",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "90b6d3cebe4e",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "9645060ab549",
+   "positional_entry": "_v6_entrypoint",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "98df1455ad92",
+   "positional_entry": "v15_submission_entry",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "995944e32404",
+   "positional_entry": "_y_agent_shopherd",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "997e6bfc5234",
+   "positional_entry": "_kaggle_submission_entrypoint",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "9b6ca560acda",
+   "positional_entry": "_e335_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "9e1726d0c5ae",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "9f45364d2896",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "a1ad0fd1d174",
+   "positional_entry": "e410_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "a3278657d541",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "a3769684843d",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "a4aa94cb6a82",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "a5a9ac1cc6e7",
+   "positional_entry": "_kaggle_submission_entrypoint",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "a982b7250759",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "a99426de8571",
+   "positional_entry": "_r36_reserve",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "a9c14c00d597",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "aee5d44d2eaf",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "arrivals2026",
+   "positional_entry": "ig_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "arrivals2026",
+   "positional_entry": "opening_liquidity_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "arrivals2026",
+   "positional_entry": "hs4_ig_agent",
+   "module_agent": "kaggle_submission_agent"
+  },
+  {
+   "payload": "arrivals2026",
+   "positional_entry": "_v350_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "b71572a51fa2",
+   "positional_entry": "_e335_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "bfefb295152e",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "c1e3590d02e4",
+   "positional_entry": "_e350_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "c557f9d3a250",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "c633a5067cbd",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "d0439476b243",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "d047bdc97925",
+   "positional_entry": "submission_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "d63aa528a936",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "d6565929be52",
+   "positional_entry": "v15_submission_entry",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "d659d5813157",
+   "positional_entry": "_cxd_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "d68de923023a",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "d98e382b8ef9",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "dd4afeefa324",
+   "positional_entry": "_r36_reserve",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "dd7147aaa732",
+   "positional_entry": "submission_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "deb61369b3e9",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "df94325e53d2",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "e0fffa20aa79",
+   "positional_entry": "rescue_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "e1e7b14c2738",
+   "positional_entry": "_r36_reserve",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "e8813b3720e1",
+   "positional_entry": "_e336_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "eb1044d719fe",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "eb1829abe2a4",
+   "positional_entry": "_head_apply",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "eb582d9933af",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "eb8aaea2f5d6",
+   "positional_entry": "_kaggle_submission_entrypoint",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "f09034624844",
+   "positional_entry": "final_price_guard",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "f4ecd4876fde",
+   "positional_entry": "_y_agent_shopherd",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "f7a019418c5a",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "f986088871f7",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  },
+  {
+   "payload": "fce8cefd4c44",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent"
+  }
+ ],
+ "needs_human_review": [
+  {
+   "payload": "07291a7b42cd",
+   "error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")"
+  },
+  {
+   "payload": "0daff10fde40",
+   "error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'shop_overlay'\")"
+  },
+  {
+   "payload": "10f82d3a8b5c",
+   "error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")"
+  },
+  {
+   "payload": "1695a1767a69",
+   "error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")"
+  },
+  {
+   "payload": "21e4b79bbc7b",
+   "error": "InvalidArgument: Invalid raw Python: FileNotFoundError(2, 'No such file or directory')"
+  },
+  {
+   "payload": "35d78352683c",
+   "error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")"
+  },
+  {
+   "payload": "3952c357660b",
+   "error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")"
+  },
+  {
+   "payload": "4aa771451850",
+   "error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'mirror_plan'\")"
+  },
+  {
+   "payload": "7ab6fe12e44c",
+   "error": "InvalidArgument: Invalid raw Python: FileNotFoundError(2, 'No such file or directory')"
+  },
+  {
+   "payload": "7c1493b87515",
+   "error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")"
+  },
+  {
+   "payload": "82f2c3c2bbbf",
+   "error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")"
+  },
+  {
+   "payload": "acabf14aa44e",
+   "error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")"
+  },
+  {
+   "payload": "eff2b7d671e3",
+   "error": "InvalidArgument: Invalid raw Python: NameError(\"name 'make' is not defined\")"
+  },
+  {
+   "payload": "fcaa453fc605",
+   "error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")"
+  },
+  {
+   "payload": "fea22fcb6183",
+   "error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")"
+  },
+  {
+   "payload": "pending_20fe",
+   "error": "InvalidArgument: Invalid raw Python: NameError(\"name '_V9_COURIER_REPORT' is not defined\")"
+  }
+ ],
+ "counts": {
+  "differing": 91,
+  "needs_human_review": 16
+ },
+ "rows": [
+  {
+   "payload": "00185359f76e",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "00249415a5f8",
+   "positional_entry": "_decide",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "0070f9e12590",
+   "positional_entry": "e410_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "00f90e94a71d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "0178d2945804",
+   "positional_entry": "_y_agent_shopherd",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "01b0545a738b",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "044a26601be2",
+   "positional_entry": "_e343_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "07291a7b42cd",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")",
+   "exec_error": "ModuleNotFoundError: No module named 'kaggriculture'",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "072bb2ca7332",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "07e39f3d8500",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "08afd8d9d5ef",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "09075a6b755d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "0c9efde148ce",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "0d948c3cc04e",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "0daff10fde40",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'shop_overlay'\")",
+   "exec_error": "ModuleNotFoundError: No module named 'shop_overlay'",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "0e948fa5c423",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "0ee7060ebadf",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "0fc2ad3f9f80",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "0ffdd39d9a87",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "10f4982e85c0",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "10f82d3a8b5c",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")",
+   "exec_error": "ModuleNotFoundError: No module named 'kaggriculture'",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "118f1ca60b4d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "11c48739eb59",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "125c113fe74d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "127ed3e62988",
+   "positional_entry": "ig_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "13a983a78b7b",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "151061d50b3c",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "152755b99a97",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "1695a1767a69",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")",
+   "exec_error": "ModuleNotFoundError: No module named 'kaggriculture'",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "177d78bdf00a",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "17b8413e838d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "18cc81fae987",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "193f97605849",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "1a258f8e8475",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "1b1da245d739",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "1b8a3f8f207e",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "1cb28df50353",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "1d736b6ebe91",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "1f73d0ef90cf",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "1ffb90427d9d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "20118a0ae499",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "20fe549dd457",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "21480855dbd5",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "21e4b79bbc7b",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "21e4b79bbc7b",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: FileNotFoundError(2, 'No such file or directory')",
+   "exec_error": "FileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\project\\\\kaggriculture\\\\.research\\\\oss_reproduce_20260921\\\\payloads\\\\candidate",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "221f62dfbbb7",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "234bb1697857",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "2436d0c27891",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "24cc628f529b",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "2534b4a1923f",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "2536d41ed5a0",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "254eba4713f0",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "27cb31139440",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "2af1e2211de6",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "2c257e8b915d",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "2c89b0c6cac4",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "2cd2a0934249",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "2d579f59a494",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "2e2b99797ef3",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "2ee689fdc58f",
+   "positional_entry": "v57_agent",
+   "module_agent": "_33_knock_agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "305066f04cff",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "3063074afa71",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "30a3dd19fd71",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "30e1d2ccc741",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "32a04ad46aca",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "339380f594c0",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "35b34b574954",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "35b87db520d1",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "35b87db520d1",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "35d78352683c",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")",
+   "exec_error": "ModuleNotFoundError: No module named 'kaggriculture'",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "36812d632b18",
+   "positional_entry": "ig_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "37128151d939",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "379d57ead96a",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "37bb6805c877",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "38369d3e9c7b",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "38bfd503fd99",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "3952c357660b",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")",
+   "exec_error": "ModuleNotFoundError: No module named 'kaggriculture'",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "39f6eace271c",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "3a49727f9b57",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "3a6f9948ab10",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "3abd40ee2389",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "3ad3f0b193cc",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "3af544b11f0f",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "3b1cb91feb45",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "3cad2316208f",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "3eecc559b8b1",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "3eff5d86576f",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "3fbaeb617ff8",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "3ff42f61aa53",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "40353a83e686",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "4298b21792b7",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "42e090c198cd",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "441ee978e89d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "44eac6e5aa70",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "44ec8cf2d0f4",
+   "positional_entry": "submission_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "45628c719dc9",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "45d00f66daab",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "45eb8499fd62",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "46b958c24452",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "47eba6cf5f5d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "4889137f1adf",
+   "positional_entry": "opening_liquidity_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "48eb7535e9f6",
+   "positional_entry": "_e335_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "4a5a9b5e93a2",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "4a75e9b41711",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "4aa771451850",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'mirror_plan'\")",
+   "exec_error": "ModuleNotFoundError: No module named 'mirror_plan'",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "4ae69da3b7fc",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "4b5402888fee",
+   "positional_entry": "_e335_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "4f3ca95dd12d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "51e95337f5b1",
+   "positional_entry": "kaggle_agent_v58",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "527c0bee7877",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "52f16d65299d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "53a16011ef76",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "54612108800f",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "57e960cac61c",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "58170b153dec",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "588757c108e1",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "58c7998563ae",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "5977cb67b685",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "59d20067f8b5",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "5a158f4dba6e",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "5a770798498b",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "5ab39d7ce865",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "5bd2504a2e8b",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "5bfe1abe1b77",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "5d941e7a96a7",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "5eb2f39f3fab",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "5f558cd39f30",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "5f822797de60",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "5fbb75c9c40e",
+   "positional_entry": "final_price_guard",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "5fe9fa863c3a",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "60161fe85f8e",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "60b1a32efd70",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "613245d98c50",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "63bcdd0811f1",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "6411fba03fb7",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "64778e199604",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "64fe9b78fb86",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "65a6e7dc8f0e",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "661d35ff8512",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "6655bff21bc1",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "66d5dd72bf9e",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "67f651f442d3",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "6ab076b92773",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "6b2e615ed707",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "6c17477cbfd6",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "6e9deb5f1bd4",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "6f11989b9f94",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "6f6b14510b4b",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "701c0157cb5f",
+   "positional_entry": "_final_sell_block_reorder_entrypoint",
+   "module_agent": "_final_sell_block_reorder_entrypoint",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "704069d432b9",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "704fdbb535ec",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "70757a2d7b95",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "70c9f84309a3",
+   "positional_entry": "submission_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "72f9c0b2a850",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "735c370383b7",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "748b9948c926",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "74c45d031e9f",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "75fa1c89dde4",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "76915751bf38",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "76995191c6e6",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "76e5e637628e",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "77553883a6c9",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "779e99db4fa9",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "77d1a9f56e46",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "788aa0492805",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "797d9bca309d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "79832f0c7702",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "7a0fda1d5203",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "7ab6fe12e44c",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: FileNotFoundError(2, 'No such file or directory')",
+   "exec_error": "FileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\project\\\\kaggriculture\\\\.research\\\\oss_reproduce_20260921\\\\payloads\\\\7ab6fe12e",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "7c1493b87515",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")",
+   "exec_error": "ModuleNotFoundError: No module named 'kaggriculture'",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "7c821bdf746c",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "7cf201e66aad",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "7cf201e66aad",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "7d5777978465",
+   "positional_entry": "_e346_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "7e8c8cdade66",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "7f6f75b7048f",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "8045c8872406",
+   "positional_entry": "orderbook_response_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "80b97ae30c0f",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "80c1b4e7432a",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "80cc23c78bfa",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "826df1c0a48e",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "827ddf2997fa",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "82d87084a84d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "82f2c3c2bbbf",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")",
+   "exec_error": "ModuleNotFoundError: No module named 'kaggriculture'",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "8378062a839d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "8383514a19ab",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "83897dd5df6e",
+   "positional_entry": "submission_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "8502acef6ada",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "85f5366229a0",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "861df436c884",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "864b198f8a76",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "864de7d452ba",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "87142c0e6576",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "8899270239d0",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "89152b87a2c9",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "89bc17a235d4",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "8a0984af195c",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "8aeb663b45bf",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "8c0f7d90db96",
+   "positional_entry": "_e350_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "8c2d7e371818",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "8ec1074857b9",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "901d9b1fea38",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "90b6d3cebe4e",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "9140d400eaaf",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "919fc1d61050",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "931a5e47bb3c",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "95b02b9b7ca1",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "9645060ab549",
+   "positional_entry": "_v6_entrypoint",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "9776001c03ee",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "98df1455ad92",
+   "positional_entry": "v15_submission_entry",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "98f3ea0da201",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "995944e32404",
+   "positional_entry": "_y_agent_shopherd",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "997e6bfc5234",
+   "positional_entry": "_kaggle_submission_entrypoint",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "99ec3ce6a132",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "9b6ca560acda",
+   "positional_entry": "_e335_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "9bb9db0d6690",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "9c09e45ac6ca",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "9c64fdb6add0",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "9c9e8d051d03",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "9d998b579ae7",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "9e1726d0c5ae",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "9f45364d2896",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "a10f9da065d0",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a1ad0fd1d174",
+   "positional_entry": "e410_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "a27d65f96fc2",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a3278657d541",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "a3769684843d",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "a44235908334",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a449e94b172d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a46d3f67db60",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a477fcff7d91",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a4a563c66ea8",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a4aa94cb6a82",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "a52d4c4bf3f6",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a5a9ac1cc6e7",
+   "positional_entry": "_kaggle_submission_entrypoint",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "a6d77bb1d717",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a710b168c5b6",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a7612cae5a98",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a885b4c5f7c1",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a8e28686169f",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a959170d9847",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a972f5a0249d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "a982b7250759",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "a99426de8571",
+   "positional_entry": "_r36_reserve",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "a9c14c00d597",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "a9dd2963cb3d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "ab3ff0d765cb",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "ablate_no_op",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "ac38e3ec7f5d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "acabf14aa44e",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")",
+   "exec_error": "ModuleNotFoundError: No module named 'kaggriculture'",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "ae6737cdf915",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "aee5d44d2eaf",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "af03cc8381f4",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "arrivals2026",
+   "positional_entry": "ig_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "arrivals2026",
+   "positional_entry": "opening_liquidity_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "arrivals2026",
+   "positional_entry": "hs4_ig_agent",
+   "module_agent": "kaggle_submission_agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "arrivals2026",
+   "positional_entry": "_v350_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "b36b6025ce95",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "b36b6025ce95",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "b71572a51fa2",
+   "positional_entry": "_e335_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "b7386d508cc2",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "b7718e78070f",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "b8affce504f4",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "b9a897b1aeaa",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "ba323a3bc886",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "bbde5a49dddb",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "bd5edbf3974b",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "bfefb295152e",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "c1e3590d02e4",
+   "positional_entry": "_e350_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "c21a146cd580",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "c2ab0249ad69",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "c2b0e3d257d4",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "c557f9d3a250",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "c5911d64d691",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "c619c28102e1",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "c633a5067cbd",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "c7c181301b0a",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "c81e91dda00d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "c8ccd34dcad0",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "c8e82c68e973",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "c92d3346dee9",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "c983bad36ed7",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "c98580612f8f",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "cb511b00bf3d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "cd3c8ad0c80c",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "cd54eaf11241",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "ce2ae055a818",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "ce5ea20e8067",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "ce7d5b7e6dfb",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "ce9b6b5caa98",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "d0439476b243",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "d047bdc97925",
+   "positional_entry": "submission_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "d3826c3e9af3",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "d503b40c3fba",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "d5460fc2e548",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "d63aa528a936",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "d6565929be52",
+   "positional_entry": "v15_submission_entry",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "d659d5813157",
+   "positional_entry": "_cxd_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "d68de923023a",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "d763ba1cbf72",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "d82cd73ea3ea",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "d84bb60b0547",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "d84bb60b0547",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "d93baf1ffb6d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "d98e382b8ef9",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "dba707d9cb78",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "dca2122cc91d",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "dd4afeefa324",
+   "positional_entry": "_r36_reserve",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "dd7147aaa732",
+   "positional_entry": "submission_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "ddd5ab762839",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "deb61369b3e9",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "df83d8b06e6f",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "df94325e53d2",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "e0fffa20aa79",
+   "positional_entry": "rescue_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "e1c988dccf2c",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "e1e7b14c2738",
+   "positional_entry": "_r36_reserve",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "e2e581a8cef8",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "e31f849102c0",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "e32b7a8b1f4b",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "e3cd6ecdab8a",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "e4dd123ef40a",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "e542fc2c0108",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "e5a7b06b55ea",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "e75dc5bd0994",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "e77eaa6197f9",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "e8813b3720e1",
+   "positional_entry": "_e336_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "e95a9611517e",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "e9f4024bd018",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "eb1044d719fe",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "eb1829abe2a4",
+   "positional_entry": "_head_apply",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "eb38a4ca6e52",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "eb582d9933af",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "eb6cc6b1751c",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "eb8aaea2f5d6",
+   "positional_entry": "_kaggle_submission_entrypoint",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "ec4f7128b564",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "ec8851db556a",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "ed06b1fe758b",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "ed89be8cd96f",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "edea55ab3995",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "eed41c952ffb",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "eff2b7d671e3",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: NameError(\"name 'make' is not defined\")",
+   "exec_error": "NameError: name 'make' is not defined",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "f00d3307f064",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "f09034624844",
+   "positional_entry": "final_price_guard",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "f23c4b0e3d25",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "f30280521f58",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "f4a40a4eda34",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "f4ecd4876fde",
+   "positional_entry": "_y_agent_shopherd",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "f5919e0334d1",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "f7a019418c5a",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "f7bace97fed3",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "f93cee56dbb2",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "f986088871f7",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "facb08455659",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "farmer_wheat",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "fc0bfaf8f27b",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "fc1aa3ea45d3",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "fcaa453fc605",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")",
+   "exec_error": "ModuleNotFoundError: No module named 'kaggriculture'",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "fce8cefd4c44",
+   "positional_entry": "_e363_agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": true
+  },
+  {
+   "payload": "fd522569fb20",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "fe19d831d9b1",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "fea22fcb6183",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: ModuleNotFoundError(\"No module named 'kaggriculture'\")",
+   "exec_error": "ModuleNotFoundError: No module named 'kaggriculture'",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "ff462b22ed60",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "ffeb182b4dfc",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "pending_20fe",
+   "positional_entry": null,
+   "module_agent": null,
+   "status": "needs_human_review",
+   "positional_error": "InvalidArgument: Invalid raw Python: NameError(\"name '_V9_COURIER_REPORT' is not defined\")",
+   "exec_error": "NameError: name '_V9_COURIER_REPORT' is not defined",
+   "differs_from_agent": false
+  },
+  {
+   "payload": "pipe18_20260",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  },
+  {
+   "payload": "selfcheck-ba",
+   "positional_entry": "agent",
+   "module_agent": "agent",
+   "status": "ok",
+   "positional_error": null,
+   "exec_error": null,
+   "differs_from_agent": false
+  }
+ ]
+}

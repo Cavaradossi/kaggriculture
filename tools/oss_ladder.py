@@ -182,10 +182,17 @@ def one(job):
     key = paths[0]
     names = [f"L{seed}{seat}", f"R{seed}{seat}"]
     from kaggle_environments import make
+    ran = {}
     try:
         agents = [None, None]
         agents[seat] = kaggle_entry(resolve(left))
         agents[1 - seat] = kaggle_entry(resolve(right))
+        # Record which callable actually played, keyed by payload. Measured 2026-09-28: the ladder used to
+        # take `module.agent` while Kaggle runs the last module-level callable, and for v53 those are two
+        # different functions - a 513-cluster gate-passing edge turned out to measure code never uploaded.
+        # A row without this field predates the fix and must not be mixed with one that has it.
+        ran = {left: getattr(agents[seat], "__name__", "?"),
+               right: getattr(agents[1 - seat], "__name__", "?")}
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             env = make("kaggriculture", configuration={"episodeSteps": 720, "seed": seed}, debug=False)
             env.run(agents)
@@ -193,9 +200,11 @@ def one(job):
         bad = [t for t, st in enumerate(env.steps) for s in st
                if isinstance(s, dict) and s.get("status") not in (None, "ACTIVE", "DONE")]
         row = {"left": left, "right": right, "seed": seed, "seat": seat,
-               "cash": [int(farms[0]["money"]), int(farms[1]["money"])], "bad": bad}
+               "cash": [int(farms[0]["money"]), int(farms[1]["money"])], "bad": bad, "entry": ran}
     except Exception as exc:
         row = {"left": left, "right": right, "seed": seed, "seat": seat, "error": repr(exc)[:200]}
+        if ran:
+            row["entry"] = ran
     finally:
         for name in names:
             sys.modules.pop(name, None)

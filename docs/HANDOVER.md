@@ -194,7 +194,8 @@ mkdir -p .scratch
 |---|---|---|
 | 跑全量验证 | `pytest`＋`boundary_scan.py`＋`smoke720.py`＋`package.py` | 全量约 **165 秒**；**通过/失败数以你这次跑出来的为准，本文件不记**（已知的一处红见 §7 第 4 行） |
 | 配对强度判定（adopt/kill 唯一正门） | `winrate_gate.py` | 种子带**必须显式给**，默认带已删；`--allow-inconclusive` 只放松 `INCONCLUSIVE` 这一种判定（它曾把判负一起放过，`winrate_gate.py:476` 起记着这次修正），判负与判崩仍退非零 |
-| 天梯／面板 | `oss_ladder.py` → `oss_panel_edge_statistics.py` | 实测吞吐 **≈91 局/分钟 @14 worker**（14 支两两 91 对＝1,456 局跑完 16 分钟，0 错 0 非法）；**不指定带次时它用自己那份历史带**，那份带缓存里已有约 7,900 行而 `check_seed_band_free.py` 看不见 ⇒ 不能当"未见带"用 |
+| 天梯／面板 | `oss_ladder.py` → `oss_panel_edge_statistics.py` | 实测吞吐 **≈91 局/分钟 @14 worker**（14 支两两 91 对＝1,456 局跑完 16 分钟，0 错 0 非法）；**不指定带次时它用自己那份历史带**，那份带缓存里已有约 7,900 行而 `check_seed_band_free.py` 看不见 ⇒ 不能当"未见带"用；**每行现带 `entry` 字段记录实际跑的是哪个可调用体**，没有该字段的行是 2026-09-28 之前打的，不得与有字段的行混在同一比较 |
+| 入口口径审计 | `ladder_entry_audit.py` | `audit` 逐载荷比"Kaggle 会跑的最后一个可调用体 vs `module.agent`"（exec 不了的标 `needs_human_review`，不算相同）；`coverage` 数一条边的缓存行有多少带/不带 `entry` ⇒ 混带即 `mixed_band: true`。命令拼写在 `docs/BLUEPRINT.md` §4.1 |
 | 选种子带 | `check_seed_band_free.py` | 秒级；真源 `src/agent/experiments/prereg/seed_registry.json`；未登记的带见 §6 |
 | 上传前最后一道闸 | `submission_guard.py` | 秒级；包哈希＋`fingerprint_v1`＋latest-two＋restore 五条件 |
 | 证据可引用性 | `provenance_gate.py` | 秒级；条数由 `--report` 打印。另有一批零引用不可引件住在 `replay_catalog/references/uncited/`，那里只放不能引也不能回填的文件 |
