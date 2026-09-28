@@ -1,0 +1,235 @@
+{
+ "kind": "base_layer_reachability_probe",
+ "captured_at": "2026-09-28T09:07:02.859000+00:00",
+ "source": "python tools/base_layer_variants.py probe --payload <each of e31f849102c0,c5911d64d691,42e090c198cd,ce2ae055a818> --seeds 11539,11540",
+ "gate": "docs/RESEARCH.md 4.29 stop condition 1: a layer whose action rewrite count is zero is DECIDED_LAYER_INERT and never reaches a gate",
+ "games_per_variant": 2,
+ "layer_calls_per_game": 720,
+ "first_pass_defect": "the counter compared the return value while these layers mutate the action in place and return None, so an earlier run reported all three as inert; the comparison is now before-call against after-call on the same object",
+ "probes": {
+  "room_guard": {
+   "payload": "e31f849102c0",
+   "layers": {
+    "room_guard": {
+     "calls": 1440,
+     "changed_turns": 5,
+     "sell_items_touched": 5,
+     "quantity_touched": 1,
+     "farmer_changed_turns": 0,
+     "hands_changed_turns": 0,
+     "buys_touched": 0
+    },
+    "clamp_sells": {
+     "calls": 0,
+     "changed_turns": 0,
+     "sell_items_touched": 0,
+     "quantity_touched": 0,
+     "farmer_changed_turns": 0,
+     "hands_changed_turns": 0,
+     "buys_touched": 0
+    },
+    "budget_guard": {
+     "calls": 0,
+     "changed_turns": 0,
+     "sell_items_touched": 0,
+     "quantity_touched": 0,
+     "farmer_changed_turns": 0,
+     "hands_changed_turns": 0,
+     "buys_touched": 0
+    }
+   },
+   "episodes": [
+    {
+     "seed": 11539,
+     "cash": [
+      104129,
+      104129
+     ],
+     "statuses": [
+      "DONE",
+      "DONE"
+     ]
+    },
+    {
+     "seed": 11540,
+     "cash": [
+      78307,
+      77844
+     ],
+     "statuses": [
+      "DONE",
+      "DONE"
+     ]
+    }
+   ]
+  },
+  "clamp_sells": {
+   "payload": "c5911d64d691",
+   "layers": {
+    "room_guard": {
+     "calls": 0,
+     "changed_turns": 0,
+     "sell_items_touched": 0,
+     "quantity_touched": 0,
+     "farmer_changed_turns": 0,
+     "hands_changed_turns": 0,
+     "buys_touched": 0
+    },
+    "clamp_sells": {
+     "calls": 1440,
+     "changed_turns": 0,
+     "sell_items_touched": 0,
+     "quantity_touched": 0,
+     "farmer_changed_turns": 0,
+     "hands_changed_turns": 0,
+     "buys_touched": 0
+    },
+    "budget_guard": {
+     "calls": 0,
+     "changed_turns": 0,
+     "sell_items_touched": 0,
+     "quantity_touched": 0,
+     "farmer_changed_turns": 0,
+     "hands_changed_turns": 0,
+     "buys_touched": 0
+    }
+   },
+   "episodes": [
+    {
+     "seed": 11539,
+     "cash": [
+      104124,
+      104125
+     ],
+     "statuses": [
+      "DONE",
+      "DONE"
+     ]
+    },
+    {
+     "seed": 11540,
+     "cash": [
+      77935,
+      77933
+     ],
+     "statuses": [
+      "DONE",
+      "DONE"
+     ]
+    }
+   ]
+  },
+  "budget_guard": {
+   "payload": "42e090c198cd",
+   "layers": {
+    "room_guard": {
+     "calls": 0,
+     "changed_turns": 0,
+     "sell_items_touched": 0,
+     "quantity_touched": 0,
+     "farmer_changed_turns": 0,
+     "hands_changed_turns": 0,
+     "buys_touched": 0
+    },
+    "clamp_sells": {
+     "calls": 0,
+     "changed_turns": 0,
+     "sell_items_touched": 0,
+     "quantity_touched": 0,
+     "farmer_changed_turns": 0,
+     "hands_changed_turns": 0,
+     "buys_touched": 0
+    },
+    "budget_guard": {
+     "calls": 1440,
+     "changed_turns": 2,
+     "sell_items_touched": 2,
+     "quantity_touched": 0,
+     "farmer_changed_turns": 0,
+     "hands_changed_turns": 0,
+     "buys_touched": 0
+    }
+   },
+   "episodes": [
+    {
+     "seed": 11539,
+     "cash": [
+      104129,
+      104129
+     ],
+     "statuses": [
+      "DONE",
+      "DONE"
+     ]
+    },
+    {
+     "seed": 11540,
+     "cash": [
+      77941,
+      77941
+     ],
+     "statuses": [
+      "DONE",
+      "DONE"
+     ]
+    }
+   ]
+  },
+  "all-three": {
+   "payload": "ce2ae055a818",
+   "layers": {
+    "room_guard": {
+     "calls": 1438,
+     "changed_turns": 5,
+     "sell_items_touched": 5,
+     "quantity_touched": 1,
+     "farmer_changed_turns": 0,
+     "hands_changed_turns": 0,
+     "buys_touched": 0
+    },
+    "clamp_sells": {
+     "calls": 1438,
+     "changed_turns": 0,
+     "sell_items_touched": 0,
+     "quantity_touched": 0,
+     "farmer_changed_turns": 0,
+     "hands_changed_turns": 0,
+     "buys_touched": 0
+    },
+    "budget_guard": {
+     "calls": 1440,
+     "changed_turns": 2,
+     "sell_items_touched": 2,
+     "quantity_touched": 0,
+     "farmer_changed_turns": 0,
+     "hands_changed_turns": 0,
+     "buys_touched": 0
+    }
+   },
+   "episodes": [
+    {
+     "seed": 11539,
+     "cash": [
+      104124,
+      104125
+     ],
+     "statuses": [
+      "DONE",
+      "DONE"
+     ]
+    },
+    {
+     "seed": 11540,
+     "cash": [
+      78305,
+      77834
+     ],
+     "statuses": [
+      "DONE",
+      "DONE"
+     ]
+    }
+   ]
+  }
+ }
+}

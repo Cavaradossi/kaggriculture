@@ -1,0 +1,56 @@
+{
+ "kind": "base_layer_variants",
+ "captured_at": "2026-09-28T09:01:07.842228+00:00",
+ "source": "python tools/base_layer_variants.py build --flags room_guard,clamp_sells,budget_guard,all",
+ "base": {
+  "payload": "80b97ae30c0f",
+  "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\80b97ae30c0f.py"
+ },
+ "inert_by_construction": {
+  "front_run": "call site is `if cfg['front_run'] and self.opponent_plan` and the shipped factory passes no opponent plan"
+ },
+ "variants": [
+  {
+   "variant": "room_guard",
+   "layers": [
+    "room_guard"
+   ],
+   "payload": "e31f849102c0",
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\e31f849102c0.py",
+   "bytes": 1033811,
+   "delta_bytes": -1
+  },
+  {
+   "variant": "clamp_sells",
+   "layers": [
+    "clamp_sells"
+   ],
+   "payload": "c5911d64d691",
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\c5911d64d691.py",
+   "bytes": 1033811,
+   "delta_bytes": -1
+  },
+  {
+   "variant": "budget_guard",
+   "layers": [
+    "budget_guard"
+   ],
+   "payload": "42e090c198cd",
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\42e090c198cd.py",
+   "bytes": 1033811,
+   "delta_bytes": -1
+  },
+  {
+   "variant": "all-three",
+   "layers": [
+    "room_guard",
+    "clamp_sells",
+    "budget_guard"
+   ],
+   "payload": "ce2ae055a818",
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\ce2ae055a818.py",
+   "bytes": 1033809,
+   "delta_bytes": -3
+  }
+ ]
+}
