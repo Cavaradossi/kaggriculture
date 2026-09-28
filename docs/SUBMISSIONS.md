@@ -366,6 +366,39 @@ observation the submission was `PENDING`, latest-two was
   rank either candidate against the older latest-two.
 - **Live re-sample `2026-09-25T07:13Z`** (`kaggle competitions submissions -c kaggriculture -v`, source `replay_catalog/references/live-submissions-2026-09-25.json`): Pipe18 `56445007` converged to `COMPLETE` publicScore **2533.1**; Farmer Wheat `56445003` **2369.0**. The `687.1`/`PENDING` figures above were the single first-episode reads and are superseded. **Correction of record:** our highest live publicScore is Ahmed V45 `56266203` = **2703.5**, not Pipe18 (V42 2675.4 / V43 2649.1 / V44 2618.3 also rank above it), so Pipe18 is not "the strongest in the vault". PublicScore is dynamic Bradley-Terry and time-varying; out-of-slot readings freeze and must not be subtracted from in-slot ones to infer strength. Pipe18 remains a captured OSS reproduction (`nathanjacob/kaggriculture-pipe-18-six-layers`), an observation challenger that was already uploaded — re-uploading it is not a challenger action.
 
+### 2026-09-28 上传 `56632891` 的身份更正与留存观测（读数带时刻）
+
+**CLI 描述串写错了，包字节没错。** 上传时的 `-m` 文案是 `melon chassis + base-donor family takeover at step 192`，
+而 `candidate-e9f4024bd018.tar.gz` 的 donor 是 **population**（`98df1455ad92`），不是基座：
+`dist/candidate-e9f4024bd018.tar.gz` 只有 `main.py` 一个成员（1,006,745 B），
+member SHA-256 `e9f4024bd0186561c194e64abacb309173c2f7a80ab9aa272eadb3a79ccec3cb`，
+archive SHA-256 `ac0f20858fb184ea8f1136ae85e6423bb786ae0989979bd3779447704937d94d`，
+canonical v1/v2/v3 `2939b35a…bc6d / 9bb445ed…4845 / 59c38bcb…8bb`，
+行为指纹 `fingerprint_v1:fd965d2bbe8f2917:56283d19a3ec5de6`，
+`tools/submission_guard.py --role challenger` 回 `allowed: true`（reason：new challenger package and behavior fingerprint）。
+文案是我在交命令时写错的（把"population donor"写成"base-donor family"），**台账行按字节登记，不改写历史描述串**。
+
+**本地依据（同字节，跑在上传之前）**：`src/agent/experiments/results/nb3-versus-held-powered/powered_edge.json`
+（对在槽那支 513 簇中位 **+738.0**、se 362.1 ⇒ 过门，但 2SE＝724.2 只低 13.8 金币＝薄）；
+`src/agent/experiments/results/nb3-versus-top-two-edges/last_two_edges.json`
+（对 v53 **+664.0**、se 87.7、CI [+492,+836] 过门；对基座 **−86.0**、se 78.2、CI [−239,+67] 平手）；
+`src/agent/experiments/results/base-ridge-head-gate/takeover_gate_band9800.json`
+（对 melon 薄底盘 +3,152、population/v15 +15,920、pipe18 +19,116，16 簇全过门）；
+时延 719 拍均值 1.65 ms／最差 180.4 ms＝actTimeout 的 18%／整局 1.18 s
+（`src/agent/experiments/results/takeover-versus-slot-rival/candidate_latency.json`）。
+
+**线上观测（现查命令：`python tools/kaggle_cli.py competitions submissions -c kaggriculture --csv`
+＋ `python tools/submission_episode_snapshot.py --submission-id 56632891 … --out .scratch/snap_0849z.json`
+＋ `python tools/live_slot_strength_panel.py --submissions … --snapshot … --min-public-games 20`）**：
+08:49:56Z 读到 26 场公开局、last-held **0.769（se 0.083）**、中位差 **+8,290**、攒局 **16.7 场/小时**。
+两条必须同时说的保留：① **0.769 是早期易局段的读数**——本仓 6 支包逐局实测每支第一段都在 0.77-0.95，
+只有后半段可信（见 `docs/RESEARCH.md` 与 [[live-win-rate-dec]] 记录的实测），所以现在还不能当强度；
+② 16.7 场/小时是刚上线的速率，按攒局衰减（前 4 小时 15-21 场/时，之后 2-7）几小时内就会掉下来。
+**榜分口径**：这支当前 publicScore 1637.6 高于在槽那支 1458.2，但两者都远低于历史冻结读数（`56506970` 1923.0、
+`56445007` 2533.1），而**冻结读数与活读数不可排强弱**——终评只看截止时刻最后两次提交，现在它们是
+`56632891` 与 `56575557`，`56506987` 已被挤出且不再攒局。额度：`competitions submission-limits kaggriculture`
+在 08:49Z 报 **numAllowedNow 4**、numTotal 70。
+
 | 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
 |---|---:|---|---|---|---|---|---|
 | 2026-09-24 | `56506987` | `ART-OSS-NB2-2965-HYBRID` (unregistered) | observation challenger | 无本地 tag/捕获 | `sub-nb2-2965-hybrid-isolated.tar.gz`; OSS nb2 2965-hybrid isolated; canonical hash + behavior fingerprint **未本地恢复** | Uploaded **2026-09-24T00:21:16Z**; live publicScore **2148.6** COMPLETE（现读 `2026-09-25T07:13Z`，见 `replay_catalog/references/live-submissions-2026-09-25.json`）；现役 latest-two 之一 | `UNREGISTERED_POSTHOC` — 行由线上 CLI 重采补记，非事后补造预注册；身份字段缺失，**不得据此 restore/promotion** |
@@ -406,6 +439,7 @@ observation the submission was `PENDING`, latest-two was
 | 2026-09-24 | `56506970` | `ART-OSS-NB1-SHEPHERDS-LEDGER-20260924` | observation challenger | 无 `sub/` tag（tag 归操作者） | haideptry/the-shepherds-ledger-herd-safe-sovereign；member `main.py` `80b97ae3...941994a7`；package `4bde11cd...ccf3f7ff`；canonical `c5bfcda1...f0ed9299`；fingerprint_v1:070fe31bbf1c38ce:93c8f446551f1742 | 上传 **2026-09-24T00:20:27Z**；2026-09-26T19:39:04+00:00 读到 `status=COMPLETE`、publicScore **1923.0**（读数带时刻，命令见 `latest_public_observation.source`） | observation challenger；被 `56575557` 挤出 latest-two 后攒局归零 |
 | 2026-09-24 | `56506987` | `ART-OSS-NB2-2965-HYBRID-20260924` | observation challenger | 无 `sub/` tag（tag 归操作者） | haideptry/the-2965-master-hybrid-engine；member `main.py` `661d35ff...aaf6e137`；package `61e082f2...c64fe435`；canonical `3d2bb1aa...2ae3a8fd`；fingerprint_v1:77a95640ba8e8576:c0c6c50ef8aede2c | 上传 **2026-09-24T00:21:16Z**；2026-09-26T19:39:04+00:00 读到 `status=COMPLETE`、publicScore **1842.1**（读数带时刻，命令见 `latest_public_observation.source`） | observation challenger；在槽 |
 | 2026-09-26 | `56575557` | `ART-OSS-MELON-CHASSIS-POPULATION-LATE-TAKEOVER-20260926` | observation challenger | 无 `sub/` tag（tag 归操作者） | composed: goodpjw2008/kaggriculture-melon-threshold-squeeze-2749 + nihilisticneuralnet/kaggriculture-population-robust-economy；member `main.py` `d84bb60b...d4511d6c`；package `d2a7eff6...aad7c8e8`；canonical `cf049678...1f1c40a0`；fingerprint_v1:09a9e72fbc7cb743:b9fdbf95fe5a4aba | 上传 **2026-09-26T09:23:24Z**；2026-09-26T19:39:04+00:00 读到 `status=COMPLETE`、publicScore **1400.4**（读数带时刻，命令见 `latest_public_observation.source`） | 第54卡产物：四格里只赢 population donor 一格，对 v53 与 shepherds-ledger 分别 1W/7L、2W/6L，`g2_beats_every_examiner=false` ⇒ 观察性 challenger，不是晋级主张 |
+| 2026-09-28 | `56632891` | `ART-OSS-MELON-CHASSIS-POPULATION-STEP-192-TAKEOVER-20260928` | self-developed composition on frozen OSS parents (whole-package late handover) | 无 `sub/` tag（tag 归操作者） | composed: goodpjw2008/kaggriculture-melon-threshold-squeeze 底盘 `a46d3f67db60` ＋ haideptry/the-shepherds-ledger-population-robust-economy `98df1455ad92` 在第 192 拍接管；member `main.py` `e9f4024bd018...9ccec3cb`（1,006,745 B）；package `ac0f20858fb1...4937d94d`；canonical v3 `59c38bcb951d...576a8bb`；fingerprint_v1:fd965d2bbe8f2917:56283d19a3ec5de6 | 上传 **2026-09-28T07:12:36.887Z**；2026-09-28T08:49:56Z 现查 `status=COMPLETE`、publicScore **1637.6**、26 场公开局、last-held 胜率 **0.769（se 0.083）**、中位差 **+8,290**、攒局 16.7 场/小时（命令与产物见下） | observation challenger；**把 `56506987` 挤出 latest-two**，现窗口＝`56632891`＋`56575557`
 
 `56506970`、`56506987`、`56575557` 三支没有 `sub/` tag；tag 归操作者，建议名
 `sub/2026-09-24-shepherds-ledger-isolated-56506970`、`sub/2026-09-24-2965-hybrid-isolated-56506987`、
