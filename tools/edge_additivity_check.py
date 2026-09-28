@@ -24,7 +24,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(os.environ.get("KAG_OSS_LADDER_ROOT") or Path(__file__).resolve().parents[1])
-sys.path.insert(0, str(ROOT))
+# The data root comes from the environment because the ladder cache is shared across checkouts; the code
+# path must NOT. Measured 2026-09-28 22:1xZ: putting the env root on sys.path made `from tools import
+# oss_ladder` resolve to whichever branch the main checkout happens to have checked out, which silently
+# swapped in an older reader and turned two unrelated contract tests red inside a full run.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools import oss_ladder  # noqa: E402
 

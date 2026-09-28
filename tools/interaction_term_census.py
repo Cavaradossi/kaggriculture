@@ -26,7 +26,8 @@ from itertools import combinations
 from pathlib import Path
 
 ROOT = Path(os.environ.get("KAG_OSS_LADDER_ROOT") or Path(__file__).resolve().parents[1])
-sys.path.insert(0, str(ROOT))
+# Data root from the environment, code root from this file: see the note in edge_additivity_check.py.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools import oss_ladder  # noqa: E402
 
