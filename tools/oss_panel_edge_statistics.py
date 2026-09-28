@@ -34,6 +34,9 @@ if str(ROOT) not in sys.path:
 from tools import oss_ladder  # noqa: E402
 
 RESOLUTION_FLOOR_COINS = 500
+# The funding line is a label this tool reports and never applies: the gate is the floor above plus 2 x SE.
+# It read 2000 after the operator lowered the line to 700 coins per cluster on 2026-09-28 (docs/ROUTE.md section 4).
+FUNDING_LINE_COINS_PER_CLUSTER = 700
 
 
 def parse_band(text: str) -> set:
@@ -192,7 +195,7 @@ def main(argv=None) -> int:
                 "both mirrored seats; a pair under this line ranks nobody"
                 % RESOLUTION_FLOOR_COINS,
         "resolution_floor_coins": RESOLUTION_FLOOR_COINS,
-        "funding_line_coins_per_cluster": 2000,
+        "funding_line_coins_per_cluster": FUNDING_LINE_COINS_PER_CLUSTER,
         "subjects": args.subject,
         "subject_tally": subject_tally(table, args.subject),
         "cycles_of_decided_edges": cycles,

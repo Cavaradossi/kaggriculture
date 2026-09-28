@@ -1,0 +1,1005 @@
+{
+ "kind": "held_kernel_hash_join",
+ "captured_at": "2026-09-28T19:38:45.636880+00:00",
+ "source": "python tools/held_kernel_hash_join.py --census census_branch.json --max-rank 500 --out D:\\project\\kaggriculture\\src\\agent\\experiments\\results\\top-public-code-screen\\hash_join_rank500.json",
+ "census_captured_at": "2026-09-28T18:26:34.898913+00:00",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "note": "Verdicts are byte identity against the live payload store, not a ranking. A loadable agent here still has to clear the paired gate before it is a candidate. This run judged 79 of 79 requested refs.",
+ "max_rank": 500,
+ "store_files_indexed": 317,
+ "summary": {
+  "HELD_BY_HASH": 29,
+  "MISSING_LOADABLE_AGENT": 34,
+  "NO_LOADABLE_AGENT": 16,
+  "PULL_ERROR": 0
+ },
+ "rows": [
+  {
+   "ref": "aurax7/kaggriculture-reactive-router",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "a8e28686169f99b897694d8c2a0b2aa8e22da5693d56117bd58cb3cd7b305430",
+   "main_bytes": 52559,
+   "staged_as": "a8e28686169f.py",
+   "sidecar_files": [],
+   "best_rank": 34,
+   "team_name": "Attention Is All You Seed",
+   "team_score": 2735.3
+  },
+  {
+   "ref": "aurax7/kaggriculture-shop-router-reactive-v2",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "564132a81b710d79d5a4db8ea9aeaf06588028e3d23fc22c577ba07c8048fc13",
+   "main_bytes": 8990,
+   "staged_as": null,
+   "sidecar_files": [
+    "LICENSE.txt",
+    "actions.json"
+   ],
+   "best_rank": 34,
+   "team_name": "Attention Is All You Seed",
+   "team_score": 2735.3
+  },
+  {
+   "ref": "aurax7/kaggriculture-shop-router-reactive-v4",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "30e1d2ccc741828d50873692882ac30641c8b70869b53abeaf4746266c9eecfb",
+   "main_bytes": 309643,
+   "staged_as": "30e1d2ccc741.py",
+   "sidecar_files": [],
+   "best_rank": 34,
+   "team_name": "Attention Is All You Seed",
+   "team_score": 2735.3
+  },
+  {
+   "ref": "aurax7/kaggriculture-shop-router-reactive-v5",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "7c821bdf746ce1c0bb6c8c5f4af82b53232251e2e4edd51d36f265eab861e3ea",
+   "main_bytes": 342452,
+   "staged_as": "7c821bdf746c.py",
+   "sidecar_files": [],
+   "best_rank": 34,
+   "team_name": "Attention Is All You Seed",
+   "team_score": 2735.3
+  },
+  {
+   "ref": "aurax7/kaggriculture-shop-router-reactive-v6",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "0c9efde148ce84437ce1ec5c4c34a728d26fd9c70fcf5daaf1bde37d44dde0b2",
+   "main_bytes": 335668,
+   "staged_as": "0c9efde148ce.py",
+   "sidecar_files": [],
+   "best_rank": 34,
+   "team_name": "Attention Is All You Seed",
+   "team_score": 2735.3
+  },
+  {
+   "ref": "aurax7/kaggriculture-shop-router-reactive-v7",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "527c0bee7877ec2a310b0c9140c3e87e1e4eefbaee4a9aae67bd4fb96f4eb970",
+   "main_bytes": 351543,
+   "staged_as": "527c0bee7877.py",
+   "sidecar_files": [],
+   "best_rank": 34,
+   "team_name": "Attention Is All You Seed",
+   "team_score": 2735.3
+  },
+  {
+   "ref": "revanthtambisetty/kaggriculture-economy-mechanics",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 112,
+   "team_name": "Revanth Tambisetty",
+   "team_score": 2579.2
+  },
+  {
+   "ref": "revanthtambisetty/two-private-bots-beating-kaggriculture-meta",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 112,
+   "team_name": "Revanth Tambisetty",
+   "team_score": 2579.2
+  },
+  {
+   "ref": "yhay81/fieldbook-commit-for-three-days",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 253,
+   "team_name": "Yusuke Hayashi",
+   "team_score": 2398.6
+  },
+  {
+   "ref": "yhay81/public-match-history-router-rating-2929-aug-30",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 253,
+   "team_name": "Yusuke Hayashi",
+   "team_score": 2398.6
+  },
+  {
+   "ref": "yhay81/replay-public-episode-actions-across-seeds-in-c",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 253,
+   "team_name": "Yusuke Hayashi",
+   "team_score": 2398.6
+  },
+  {
+   "ref": "yhay81/shop-router-0908",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "66585d1a5dbfe11c946a3c400278592f860342bc4a8f5e5f87f2a9293348984b",
+   "main_bytes": 5935,
+   "staged_as": null,
+   "sidecar_files": [
+    "actions.json",
+    "model.json",
+    "observation.py"
+   ],
+   "best_rank": 253,
+   "team_name": "Yusuke Hayashi",
+   "team_score": 2398.6
+  },
+  {
+   "ref": "yhay81/shop-router-0909",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "f7acb3fbab058eb019500552d792d2aaa8e400aea983cfc66cb232d799fc675a",
+   "main_bytes": 9598,
+   "staged_as": null,
+   "sidecar_files": [
+    "LICENSE.txt",
+    "actions.json"
+   ],
+   "best_rank": 253,
+   "team_name": "Yusuke Hayashi",
+   "team_score": 2398.6
+  },
+  {
+   "ref": "yhay81/shop-router-0911-simple",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "a959170d984734fb5a9dbfd0c7db8af5b49461bd8a98847d415811fd13c2a0e0",
+   "main_bytes": 168903,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 253,
+   "team_name": "Yusuke Hayashi",
+   "team_score": 2398.6
+  },
+  {
+   "ref": "yhay81/shop-router-0913",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "d503b40c3fba5ecc7df7215ccd692e9f4ebcd997179353a5b5799ef04b4d31f3",
+   "main_bytes": 348028,
+   "staged_as": "d503b40c3fba.py",
+   "sidecar_files": [],
+   "best_rank": 253,
+   "team_name": "Yusuke Hayashi",
+   "team_score": 2398.6
+  },
+  {
+   "ref": "yhay81/six-day-public-state-fieldbook",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 253,
+   "team_name": "Yusuke Hayashi",
+   "team_score": 2398.6
+  },
+  {
+   "ref": "yhay81/three-day-shop-router",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "7cf201e66aadd1638cccfbfcda675b440985fc78ba1da2c48e442a77b6968d7b",
+   "main_bytes": 7781,
+   "staged_as": "7cf201e66aad.py",
+   "sidecar_files": [
+    "policy.cpp",
+    "policy_plugin_abi.hpp",
+    "runtime_types.hpp",
+    "six_day_budget_guard.hpp",
+    "submission_bridge.cpp",
+    "tape.inc"
+   ],
+   "best_rank": 253,
+   "team_name": "Yusuke Hayashi",
+   "team_score": 2398.6
+  },
+  {
+   "ref": "yhay81/when-do-daily-top-episodes-see-your-agent",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 253,
+   "team_name": "Yusuke Hayashi",
+   "team_score": 2398.6
+  },
+  {
+   "ref": "yhay81/your-seed-does-not-fix-the-town",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 253,
+   "team_name": "Yusuke Hayashi",
+   "team_score": 2398.6
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v23-adaptive-routes-smart-sales",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v25-new-production-routes-with-rea",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "24cc628f529b6692829d1486dd9d17d90bb0f71eae682e496e901f6ec47493ff",
+   "main_bytes": 72681,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v31-production-and-sale-priority",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "6c17477cbfd6bb0648d4b01ec27f870d9c23c7b03dbd1fc159390bd50773d43e",
+   "main_bytes": 236600,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v34-observed-market-timing",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "c21a146cd580b6459f5d08f90d5420536f901549b01fe194ee98b637e667af0b",
+   "main_bytes": 255945,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v35-reactive-sales-sheep-expansi",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "57e960cac61c802517b1aa7dd74cc184442f47e6639ad9be786a4cb6fcb252ee",
+   "main_bytes": 269318,
+   "staged_as": "57e960cac61c.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v36-guarded-four-turn-sales",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "704069d432b9254cf3efc392db65201bd8af0c51f8355991d03d8c1d6b4b8f08",
+   "main_bytes": 269450,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v38-smarter-feed-stronger-margins",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "6ab076b92773b69182bfbd90dc745e9a6aa2d0cf5d8a213cd6775433e14713f5",
+   "main_bytes": 301973,
+   "staged_as": "6ab076b92773.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v39-ready-before-the-rush",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "ec8851db556ae9f406af3a9a7aec49f380c0cedbcbc245ad6ab2bed84363197e",
+   "main_bytes": 314097,
+   "staged_as": "ec8851db556a.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v40-plans-that-fit-the-shops",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "46b958c244520449d69adc9c98e888f6e7b4a4fe6dc8d4f35448445bdd07b5f5",
+   "main_bytes": 288434,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v41-review-candidate",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "5f822797de60929bd88ba1f4719e782add81bff11ab5581fc8445a4d5f5655b6",
+   "main_bytes": 334782,
+   "staged_as": "5f822797de60.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v42-production-that-fits-the-marke",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "ffeb182b4dfcba9f8be87b45549a3259e6497898d37925dcfab061cb97aa81ae",
+   "main_bytes": 308813,
+   "staged_as": "ffeb182b4dfc.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v43-recovering-lost-harvests",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
+   "main_bytes": 321555,
+   "staged_as": "919fc1d61050.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "797d9bca309d481e18cdbb675ce6d6de9967d266cbafb4c2352c68fb10264e2f",
+   "main_bytes": 327314,
+   "staged_as": "797d9bca309d.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v45-first-turn-wheat-round-trip",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "2536d41ed5a00c75204b6350f1c76c54259c774cb065ba2a3a0072eedf210d94",
+   "main_bytes": 329112,
+   "staged_as": "2536d41ed5a0.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v46-first-turn-microstructure-and-s",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "735c370383b70d3bf3aac792f2c147e0afc99166fc9f253ede10e8a030acedb6",
+   "main_bytes": 333658,
+   "staged_as": "735c370383b7.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v47-reactive-market-coordination",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "f4ecd4876fde93a14e3381993283f3b6a1afa023b48dd57217f4d90794d39842",
+   "main_bytes": 354288,
+   "staged_as": "f4ecd4876fde.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v48-clear-the-queue",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "4b5402888feeb4170dce38f34bebe56788b62ca287139fce7db72df8eb89bb96",
+   "main_bytes": 357742,
+   "staged_as": "4b5402888fee.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v49-funded-sale-timing-and-worker",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "ed89be8cd96fe58ea5ca96c91bbeda28d928a5192ed926639fe6c43aea39b368",
+   "main_bytes": 437804,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v50-early-yarn-commit",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "044a26601be23816d397c51c22c4d86b938f8bac4b914f9bea1fbe38bac1e8a5",
+   "main_bytes": 453739,
+   "staged_as": "044a26601be2.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v51-lean-flock",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "c1e3590d02e42d16091c5377e87a3db16496e5a462d558dc2925887f835f9891",
+   "main_bytes": 461739,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v52-lean-flock-yarn-route",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "8c0f7d90db965a676bd0e211e0250aa9b9235d64d43ff0b4e3852a71d1ef7c24",
+   "main_bytes": 1007349,
+   "staged_as": "8c0f7d90db96.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v53-opening-signature",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+   "main_bytes": 1036778,
+   "staged_as": "20fe549dd457.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v54-productive-wheat-and-patient",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "5fbb75c9c40e6d9e26d95272ace47329b1ca319b3b2118232404de30806e7e9c",
+   "main_bytes": 1014095,
+   "staged_as": "5fbb75c9c40e.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v55-one-turn-market-race-edge",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "f09034624844da494669c4ab0e0d9a797da1a19db95eb138b875d309bd1aa01b",
+   "main_bytes": 1014183,
+   "staged_as": "f09034624844.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v56-smarter-seeds-and-fertilizer",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "a1ad0fd1d174477ee2cbdd561a812bcb7029647ce34599e79d6b79e9057eff6c",
+   "main_bytes": 1056142,
+   "staged_as": "a1ad0fd1d174.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/kaggriculture-v57-funding-order-invariant",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "2ee689fdc58f38b7bf6b80b8d3f48129d19b47201dbee51fdcbd977498a5106f",
+   "main_bytes": 1067076,
+   "staged_as": "2ee689fdc58f.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "ahmedberatozer/more-yield-smarter-labor",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "ac38e3ec7f5d567f75a0d19b03bcc17a810b4975ed3febf203535671fd5d2a05",
+   "main_bytes": 287455,
+   "staged_as": "ac38e3ec7f5d.py",
+   "sidecar_files": [],
+   "best_rank": 274,
+   "team_name": "track",
+   "team_score": 2387.5
+  },
+  {
+   "ref": "koushikrudra/kaggriculture-preempt-h6",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "9645060ab54919c66e912684f0018072eeae0e9ebddcfb33f149c33839f7923d",
+   "main_bytes": 30335,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 288,
+   "team_name": "Fried Chicken Lovers",
+   "team_score": 2377.4
+  },
+  {
+   "ref": "timmass2/the-kaggriculture-market-end-to-end",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 318,
+   "team_name": "Tagir Eminov",
+   "team_score": 2360.2
+  },
+  {
+   "ref": "arsgorynich/herd-safe-v3-experimental-risk-aware-feed",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 368,
+   "team_name": "Auto Fermers",
+   "team_score": 2330.5
+  },
+  {
+   "ref": "arsgorynich/kaggriculture-v40-challenger",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 368,
+   "team_name": "Auto Fermers",
+   "team_score": 2330.5
+  },
+  {
+   "ref": "arsgorynich/kaggriculture-v43-local-confirmed",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "919fc1d61050cd96f799979e49177ae3ac7bce98ec9835724238bea73f4a08ed",
+   "main_bytes": 321555,
+   "staged_as": "919fc1d61050.py",
+   "sidecar_files": [],
+   "best_rank": 368,
+   "team_name": "Auto Fermers",
+   "team_score": 2330.5
+  },
+  {
+   "ref": "arsgorynich/order-book-v3-response-improvement",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "8045c8872406044cb0b6bf9f80e440f07c250e325618894f4a91141af6d3b6ad",
+   "main_bytes": 1030005,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 368,
+   "team_name": "Auto Fermers",
+   "team_score": 2330.5
+  },
+  {
+   "ref": "dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "4889137f1adf1f9266b2ad5a6ac6700c40e9be6dfe3654e39db375fb55b71341",
+   "main_bytes": 1033759,
+   "staged_as": "4889137f1adf.py",
+   "sidecar_files": [
+    "LICENSE.txt",
+    "NOTICE.txt"
+   ],
+   "best_rank": 368,
+   "team_name": "Auto Fermers",
+   "team_score": 2330.5
+  },
+  {
+   "ref": "dmitriigluzdov/kaggriculture-a-smaller-market-shock",
+   "verdict": "HELD_BY_HASH",
+   "main_sha256": "d5460fc2e5488e0a340f0e4e795f2709c48b58cff7c204ced3821a4c7dae4555",
+   "main_bytes": 862940,
+   "staged_as": "d5460fc2e548.py",
+   "sidecar_files": [
+    "NOTICE.txt"
+   ],
+   "best_rank": 368,
+   "team_name": "Auto Fermers",
+   "team_score": 2330.5
+  },
+  {
+   "ref": "dmitriigluzdov/kaggriculture-more-wheat-smarter-sales",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "7ac1a2545ea285fa75b6a51b7ea0bbdb5f334f405f20e72b72f8188a1d898a35",
+   "main_bytes": 1040401,
+   "staged_as": null,
+   "sidecar_files": [
+    "LICENSE.txt",
+    "NOTICE.txt"
+   ],
+   "best_rank": 368,
+   "team_name": "Auto Fermers",
+   "team_score": 2330.5
+  },
+  {
+   "ref": "dmitriigluzdov/kaggriculture-one-more-wheat",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "10f58185b916392ca39697c83f67f455df81a74dfb6eb1aacd60fd81d50c9970",
+   "main_bytes": 1020006,
+   "staged_as": null,
+   "sidecar_files": [
+    "LICENSE.txt",
+    "NOTICE.txt"
+   ],
+   "best_rank": 368,
+   "team_name": "Auto Fermers",
+   "team_score": 2330.5
+  },
+  {
+   "ref": "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2600",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "e61ca270c3b45b8ffdda76d1c9365537095d46e89c799edca7dab30dd7d7d977",
+   "main_bytes": 1112,
+   "staged_as": null,
+   "sidecar_files": [
+    "policy.py",
+    "router.py",
+    "settings.json"
+   ],
+   "best_rank": 368,
+   "team_name": "Auto Fermers",
+   "team_score": 2330.5
+  },
+  {
+   "ref": "pengwang91/wide-sigma-cma-tuned-scenario-aware-submitted",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "9140d400eaaf4bb839294b65751a6260dd58c07770af0c8de4187135e42d02e2",
+   "main_bytes": 60564,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 394,
+   "team_name": "Peng Wang",
+   "team_score": 2317.5
+  },
+  {
+   "ref": "evelyn3976/kaggriculture-adaptive-market-scheduler-v1",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "588757c108e194f08426898b3eb6866c1637427eaab6aaabdc3eeecd3f54c50d",
+   "main_bytes": 48747,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 422,
+   "team_name": "Radiance",
+   "team_score": 2298.8
+  },
+  {
+   "ref": "evelyn3976/kaggriculture-frontier-v156-coherent-liquidity-v6",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "2436d0c27891d0dab8a08f44f4e4b6fafdfedac904f34eeaf540b2dc11797222",
+   "main_bytes": 36355,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 422,
+   "team_name": "Radiance",
+   "team_score": 2298.8
+  },
+  {
+   "ref": "evelyn3976/kaggriculture-kaito-v27-public-safety-v7",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "3ad3f0b193cc2ccc0eeeb888dc9e876b28aeba40b6668dc59cbb7cc7edd37e2b",
+   "main_bytes": 25836,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 422,
+   "team_name": "Radiance",
+   "team_score": 2298.8
+  },
+  {
+   "ref": "evelyn3976/kaggriculture-v21-public-market-v5",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "d3826c3e9af394d70ba30e38e7ad9282a6b5a2a530ae8028e9e1979e6984b196",
+   "main_bytes": 162155,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 422,
+   "team_name": "Radiance",
+   "team_score": 2298.8
+  },
+  {
+   "ref": "evelyn3976/kaggriculture-v6-limited-dynamic-v8",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "9c64fdb6add04ddf4b5097216d8b4c4efd134d27cdc3ad65113a693ae1fa5d3d",
+   "main_bytes": 60937,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 422,
+   "team_name": "Radiance",
+   "team_score": 2298.8
+  },
+  {
+   "ref": "blacklions/kaggriculture",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 424,
+   "team_name": "Blacklions.",
+   "team_score": 2297.4
+  },
+  {
+   "ref": "blacklions/kaggriculture-v1",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 424,
+   "team_name": "Blacklions.",
+   "team_score": 2297.4
+  },
+  {
+   "ref": "blacklions/kaggriculture-v11-public-experiment",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "abcb1d250a0a26178ca2948dca2c5251bb498f95069b506a70d570ec898ecf46",
+   "main_bytes": 124,
+   "staged_as": null,
+   "sidecar_files": [
+    "README.md",
+    "__init__.py",
+    "baseline_benchmark.py",
+    "lifecycle.py",
+    "manifest.json",
+    "market.py",
+    "opponent.py",
+    "parity.py",
+    "portfolio.py",
+    "safety.py",
+    "scenario_agent.py",
+    "scheduler.py",
+    "search.py",
+    "state.py"
+   ],
+   "best_rank": 424,
+   "team_name": "Blacklions.",
+   "team_score": 2297.4
+  },
+  {
+   "ref": "blacklions/kaggriculture-v12-public-experiment",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "abcb1d250a0a26178ca2948dca2c5251bb498f95069b506a70d570ec898ecf46",
+   "main_bytes": 124,
+   "staged_as": null,
+   "sidecar_files": [
+    "README.md",
+    "__init__.py",
+    "baseline_benchmark.py",
+    "lifecycle.py",
+    "manifest.json",
+    "market.py",
+    "opponent.py",
+    "parity.py",
+    "portfolio.py",
+    "safety.py",
+    "scenario_agent.py",
+    "scheduler.py",
+    "search.py",
+    "state.py"
+   ],
+   "best_rank": 424,
+   "team_name": "Blacklions.",
+   "team_score": 2297.4
+  },
+  {
+   "ref": "blacklions/kaggriculture-v14-public-experiment",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "abcb1d250a0a26178ca2948dca2c5251bb498f95069b506a70d570ec898ecf46",
+   "main_bytes": 124,
+   "staged_as": null,
+   "sidecar_files": [
+    "README.md",
+    "__init__.py",
+    "baseline_benchmark.py",
+    "lifecycle.py",
+    "manifest.json",
+    "market.py",
+    "opponent.py",
+    "parity.py",
+    "portfolio.py",
+    "safety.py",
+    "scenario_agent.py",
+    "scheduler.py",
+    "search.py",
+    "state.py"
+   ],
+   "best_rank": 424,
+   "team_name": "Blacklions.",
+   "team_score": 2297.4
+  },
+  {
+   "ref": "blacklions/kaggriculture-v15-public-experiment",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "abcb1d250a0a26178ca2948dca2c5251bb498f95069b506a70d570ec898ecf46",
+   "main_bytes": 124,
+   "staged_as": null,
+   "sidecar_files": [
+    "README.md",
+    "__init__.py",
+    "baseline_benchmark.py",
+    "lifecycle.py",
+    "manifest.json",
+    "market.py",
+    "opponent.py",
+    "parity.py",
+    "portfolio.py",
+    "safety.py",
+    "scenario_agent.py",
+    "scheduler.py",
+    "search.py",
+    "state.py"
+   ],
+   "best_rank": 424,
+   "team_name": "Blacklions.",
+   "team_score": 2297.4
+  },
+  {
+   "ref": "blacklions/kaggriculture-v16-public-experiment",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "abcb1d250a0a26178ca2948dca2c5251bb498f95069b506a70d570ec898ecf46",
+   "main_bytes": 124,
+   "staged_as": null,
+   "sidecar_files": [
+    "README.md",
+    "__init__.py",
+    "baseline_benchmark.py",
+    "lifecycle.py",
+    "manifest.json",
+    "market.py",
+    "opponent.py",
+    "parity.py",
+    "portfolio.py",
+    "safety.py",
+    "scenario_agent.py",
+    "scheduler.py",
+    "search.py",
+    "state.py"
+   ],
+   "best_rank": 424,
+   "team_name": "Blacklions.",
+   "team_score": 2297.4
+  },
+  {
+   "ref": "blacklions/kaggriculture-v17-public-experiment",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "abcb1d250a0a26178ca2948dca2c5251bb498f95069b506a70d570ec898ecf46",
+   "main_bytes": 124,
+   "staged_as": null,
+   "sidecar_files": [
+    "README.md",
+    "__init__.py",
+    "baseline_benchmark.py",
+    "lifecycle.py",
+    "manifest.json",
+    "market.py",
+    "opponent.py",
+    "parity.py",
+    "portfolio.py",
+    "safety.py",
+    "scenario_agent.py",
+    "scheduler.py",
+    "search.py",
+    "state.py"
+   ],
+   "best_rank": 424,
+   "team_name": "Blacklions.",
+   "team_score": 2297.4
+  },
+  {
+   "ref": "blacklions/kaggriculture-v18-public-experiment",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "abcb1d250a0a26178ca2948dca2c5251bb498f95069b506a70d570ec898ecf46",
+   "main_bytes": 124,
+   "staged_as": null,
+   "sidecar_files": [
+    "README.md",
+    "__init__.py",
+    "baseline_benchmark.py",
+    "lifecycle.py",
+    "manifest.json",
+    "market.py",
+    "opponent.py",
+    "parity.py",
+    "portfolio.py",
+    "safety.py",
+    "scenario_agent.py",
+    "scheduler.py",
+    "search.py",
+    "state.py"
+   ],
+   "best_rank": 424,
+   "team_name": "Blacklions.",
+   "team_score": 2297.4
+  },
+  {
+   "ref": "blacklions/kaggriculture-v19-frontier-public-experiment",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "d578211fa7940e8a57b1925ffdf02841ff3f05354c38188869750b07d7b11d5a",
+   "main_bytes": 124,
+   "staged_as": null,
+   "sidecar_files": [
+    "README.md",
+    "__init__.py",
+    "baseline_benchmark.py",
+    "frontier_agent.py",
+    "lifecycle.py",
+    "manifest.json",
+    "market.py",
+    "opponent.py",
+    "parity.py",
+    "portfolio.py",
+    "safety.py",
+    "scheduler.py",
+    "search.py",
+    "state.py"
+   ],
+   "best_rank": 424,
+   "team_name": "Blacklions.",
+   "team_score": 2297.4
+  },
+  {
+   "ref": "blacklions/kaggriculture-v20-adaptive-queue-public-experiment",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "997e6bfc5234534e246e945bc61c87858ebf997ab85b0a5c9427dd4ed710f1b6",
+   "main_bytes": 27244,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 424,
+   "team_name": "Blacklions.",
+   "team_score": 2297.4
+  },
+  {
+   "ref": "blacklions/kaggriculture-v7-public-experiment",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "abcb1d250a0a26178ca2948dca2c5251bb498f95069b506a70d570ec898ecf46",
+   "main_bytes": 124,
+   "staged_as": null,
+   "sidecar_files": [
+    "README.md",
+    "__init__.py",
+    "baseline_benchmark.py",
+    "lifecycle.py",
+    "manifest.json",
+    "market.py",
+    "opponent.py",
+    "parity.py",
+    "portfolio.py",
+    "safety.py",
+    "scenario_agent.py",
+    "scheduler.py",
+    "search.py",
+    "state.py"
+   ],
+   "best_rank": 424,
+   "team_name": "Blacklions.",
+   "team_score": 2297.4
+  },
+  {
+   "ref": "blacklions/kaggriculture-v9-public-experiment",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "abcb1d250a0a26178ca2948dca2c5251bb498f95069b506a70d570ec898ecf46",
+   "main_bytes": 124,
+   "staged_as": null,
+   "sidecar_files": [
+    "README.md",
+    "__init__.py",
+    "baseline_benchmark.py",
+    "lifecycle.py",
+    "manifest.json",
+    "market.py",
+    "opponent.py",
+    "parity.py",
+    "portfolio.py",
+    "safety.py",
+    "scenario_agent.py",
+    "scheduler.py",
+    "search.py",
+    "state.py"
+   ],
+   "best_rank": 424,
+   "team_name": "Blacklions.",
+   "team_score": 2297.4
+  },
+  {
+   "ref": "vinceybb/kaggriculture-validate-before-you-submit",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 425,
+   "team_name": "vinceybb",
+   "team_score": 2296.2
+  },
+  {
+   "ref": "georgymamarin/kaggriculture-visualized-what-every-crop-pays",
+   "verdict": "MISSING_LOADABLE_AGENT",
+   "main_sha256": "8383514a19ab69f52318dcc47dc4b7a1323249ffb9c60e16a0dea22cf74f47de",
+   "main_bytes": 3804,
+   "staged_as": null,
+   "sidecar_files": [],
+   "best_rank": 463,
+   "team_name": "Georgy Mamarin",
+   "team_score": 2275.9
+  },
+  {
+   "ref": "georgymamarin/kaggriculture-what-2600-farms-do-differently",
+   "verdict": "NO_LOADABLE_AGENT",
+   "best_rank": 463,
+   "team_name": "Georgy Mamarin",
+   "team_score": 2275.9
+  }
+ ]
+}
