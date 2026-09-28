@@ -108,12 +108,15 @@ V53 新捕获与本地冻结源码相同，已包含 V219/V233、CARROT2、PREDI
 
 规则：
 
-- “有没有新代码”必须先保存或引用带覆盖范围的目录快照。当前工具入口为
-  `python tools/audit_open_source.py --discover`，它用 Kaggle CLI
-  `kernels list --competition kaggriculture --sort-by dateRun --page-size 1000 --csv`
-  并强制 UTF-8 输出，避免 Windows 控制台编码截断。
-  单次 `page-size=1000` 不构成已遍历全库的证明；须记录返回条数、过滤条件、分页/截断状态与失败。
-  未证明分页完成时只能称“本次返回范围”，不能称全量。
+- “有没有新代码”必须先保存或引用带覆盖范围的目录快照。**2026-09-28 实测更正：本条此前写的
+  `kernels list --competition kaggriculture --sort-by dateRun --page-size 1000 --csv` 是错的命令**——
+  `kernels list` 不论 `--page-size` 给 100／200／1000／2000，**单次调用只回 100 行**（现算，非记忆），
+  所以那次“全量”扫描实际只看到 608 条里的 100 条。当前入口改为
+  `python tools/audit_open_source.py --discover`，它**逐页翻到列表尽头**、去重、
+  在 stderr 打印 `kernel listing exhausted: <pages> pages, <refs> unique refs (page size 100)`，
+  **没翻到头就报错**（`did not exhaust`），空清单也报错（`came back empty`）。
+  引用它时必须带上这行覆盖数；`page-size` 被 `clamp_page_size` 夹到 100，请求更大不会骗过终止判据。
+  穷举普查用 `python tools/top_tier_kernel_census.py`（三个排序各翻到底，`reached_end` 写进产物）。
 - `audit_open_source.py` 的内置 `SOURCES` 只是默认种子列表，不是 allowlist。
   显式 `--source owner/slug` 可拉取新公开 kernel；不能因为来源不在旧列表中就跳过。
 - 若只检查了前 N 行、某个排序、某个作者、或失败的编码输出，结论只能写作“局部快照未见”，
@@ -146,6 +149,66 @@ V53 新捕获与本地冻结源码相同，已包含 V219/V233、CARROT2、PREDI
 front-loading、survival guard 和低 spread attack 的组合，但整包优势不能归因到
 其中任何一个模块。无可提取来源不写成“无 insight”；它们继续进入方法注册和后续
 人工/资产补抓队列。无候选满足发布门，`upload` 保持为 `null`。
+
+### 2026-09-28 开源覆盖面普查与四篇方法文（读方法，未取任何 agent 代码）
+
+**普查读数**（`captured_at` 2026-09-28T18:26:34Z，证据
+`replay_catalog/references/kernel-coverage-census-2026-09-28T1825Z.json` ＋
+`leaderboard-2026-09-28T1825Z.json`；我方当时名次 2248、分 1605.3、榜 10,135 队）：
+
+- Code 页 **608 条去重内核／251 个作者**；`dateRun`／`scoreDescending`／`voteCount` 三个排序各翻 7 页、
+  `reached_end` **全 true** ⇒ **页面本身没有被漏扫**。
+- **缺的一直是"取码入库"那一步**：排在我们前面的发布者 **92 个作者**，我们 registry 里有其字节的 **26 个**
+  （registry 236 行／36 owner），未取的 **66 个**。
+- **但"再拉 66 个"不是夺冠路径**：发布者名次分布 **1-50 名只有 1 个作者**／51-250:1／251-500:11／501-1000:27／1001+:195；
+  名次最高的发布者＝第 **34** 名（2735.3，6 个内核，`aurax7`）；`ahmedberatozer` 第 **284**（2390.3），
+  我们基座 `the-shepherds-ledger-herd-safe-sovereign` 的作者 `haideptry` 第 **1109**（2024.7）。
+  ⇒ **榜头基本不公开**，本表此前多次"新到公开件打不过手里锚点"与此一致。
+- **本次普查顺带抓出并修掉的仪器错**：本文件"目录扫描纪律"一节此前写 `--page-size 1000` 当全量入口，
+  实测 `kernels list` **单次只回 100 行**（对 100／200／1000／2000 都一样）⇒ 那条被文档指使人去用的
+  "有没有新代码"命令实际只看到 608 条里的 100 条，且工具无测试。已改为翻页到尽头＋不穷举即报错
+  （`tools/audit_open_source.py --discover` 现报 `kernel listing exhausted: 7 pages, 608 unique refs`）。
+
+**四篇方法文（读正文，notebook 落在 gitignored `.scratch/oss-methods/`，重取命令见本节末）——每条都是别人的读数，标 `UNVERIFIED_COMMUNITY_CLAIM`，未我方复跑**
+
+1. `rogerrogerroger3r/test-a-public-agent-before-you-spend-a-slot`：作者当天**第 90 名**，其**公开的包**
+   提取 `main.py` 后不执行其 notebook、对固定参照 agent 打 **192 局**（奇数 seed 换座位）＝**0 胜 192 负、0 崩溃**，
+   均现金 **74,419 对 91,239**（z = −13.9）。并引 `destbreso/97-predictable-extracting-decision-trees`：
+   把该作者公开代码逐拍重放对作者自己的榜上录像，**拍 0 就分歧、719 拍里 697 拍不同**。
+   ⇒ **公开的包 ≠ 在场的包**；作者的榜分是关于作者的先验，不是关于你刚下载的那件 artifact 的测量。
+   该文另给出胜率侧的功效表：**192 局只能分辨约 60% 胜率**（真 55% 时要 p<0.01 期望需 664 配对局、要 80% 功效约 1,170 局）
+   ⇒ 与我方"判定成本换算"同形，但**单位是胜率不是金币**。
+2. `rogerrogerroger3r/the-best-player-s-tape-is-not-the-best-tape`：16 条取自评分 **2970-3074**（含当天第 1 名）的磁带，
+   编进同一公开 C++ 底盘（`yhay81`，Apache-2.0）、对同一基座磁带**各 4,000 局** ⇒ **14/16 为负**；
+   第 1 名的磁带 **−22,714**、最差一条 −85,932；唯二为正的来自集合里分数最低的 **2982／2977**；
+   评分与磁带表现 **Spearman −0.476**（n=16，置换 p=0.065 ⇒ 相关性只算提示，硬的是 14/16 的符号分布）。
+   两条把作者带偏的选择指标：**录像那局的终局现金**（12 条高现金带对基座全落在 **82,685±50**，不同文件、同一盘玩法）
+   与**看得见的评分**。⇒ 与本仓"回放学不出接管拍／13 带几乎同一布局"同向，见 `docs/CLOSED_AXES.md` §三。
+3. `dariushafshar/18-144-episodes-local-win-rate-ranks-backwards`：作者两个自家 agent 对 15 对手池各 2,880 配对局；
+   本地自打 v9 比 v8 高 **8 个百分点**，榜上 **v9 反而落后** ⇒ **本地池胜率把序排反**。
+   原因读数：**15 个对手里 9 个恰好 0.0%、3 个恰好 100.0%** ⇒ "总胜率"基本是池构成的读数。
+   方法：**两臂同种子双座 ⇒ 该用 McNemar 的 discordant pairs**，且非配对检验偏差不固定方向
+   （一例 +1.49 对 +2.89 低估；另一例非配对 z=2.69、配对后效应消失＝高估）。
+   另给"影子旋钮"最便宜诊断：**逐局银行与基线字节相同 ⇒ 参数结构性够不着**（雇工数需 Fibonacci 两道门同时开，
+   `fib(11)=89`，只挪一个不动作）。⇒ 与本仓 G0 可达性门同源；McNemar 缺口记在 `docs/CLOSED_AXES.md` §五，
+   我方已在 2026-09-28 把该检验补成 `winrate_gate` 的**并列报告字段**（判据未动）。
+4. `dariushafshar/the-engine-changed-under-us`：称 1.32.6 把 town center 消费间隔 **12 → 24 回合**、
+   删除 `TOWN_CENTER_DEMAND_SCHEDULE`（旧 1x/2x/4x 阶梯）、商店改**有放回**抽取（上限 8 实例），melon 需求 −88%。
+   **对钉住的 1.32.7 源码现核**（`sha256 bc8a5487…e653e` 与 `docs/COMPETITION_OVERVIEW.md` 的钉一致）：
+   `:734 townCenterSellInterval` 默认 **24** ✓、`TOWN_CENTER_DEMAND_SCHEDULE` **不存在** ✓、
+   `:118 MAX_SHOP_INSTANCES = 8` ✓ ⇒ 三条机制断言成立，但**我方无新事实要补**：
+   `docs/COMPETITION_OVERVIEW.md` §7.2 与 `docs/MODELING.md` 附录 B（PR #1394＝`1fa13d78`，2026-08-07）
+   早已记录，契约测 `TOWN-003` 也在。**可复用的警示是它那一句"1.32.5 之前调出来的数描述的是已经不存在的游戏"**：
+   任何引用 2026-08-07 之前外部数值的结论都要先问它跑的是哪一版引擎。
+
+**重取这些正文的命令**（只读 notebook，不入库、不执行其中代码）：
+
+```
+mkdir -p .scratch/oss-methods
+.venv/Scripts/python.exe tools/kaggle_cli.py kernels pull <owner>/<slug> -p .scratch/oss-methods/<owner>_<slug> -m
+```
+
+`.scratch/` 里的东西默认可引用性为零；本节只把**数字与结论**登记在此，引用时须重新拉取并核对时刻。
 
 ### 机制账本（2026-09-15）
 

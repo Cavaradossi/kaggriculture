@@ -246,6 +246,29 @@ Staged Frozen RL 的估计净资产胜负奖不可照搬；EcoBot 的不确认�
 - **与本卡出货侧的关系（只到这一句）**：我方 `pipe18` 对 `melon` **−10,390/轮（2/48 簇为正）**，与第 45 卡"换入口是大项"同向；
   但 `melon` 同时被 `shepherds-ledger`/`ahmed v53` 0/48 击败，**所以上线 `melon` 不是"取到最强"**。任何上线动作仍需预注册＋真对手配对，本卡不授权上传。
 
+### 2.6 2026-09-28 开源覆盖面普查（零引擎局，读数带时刻）
+
+普查 `captured_at` 2026-09-28T18:26:34Z（证据 `replay_catalog/references/kernel-coverage-census-2026-09-28T1825Z.json`
+＋ `leaderboard-2026-09-28T1825Z.json`；当时我方 **2248／1605.3**，榜 10,135 队）。三条结论：
+
+1. **页面没漏扫，漏的是取码。** Code 页 608 条去重内核／251 作者，三排序 `reached_end` 全 true。
+   排在我们前面的发布者 **92 个作者**，registry 里有其字节的 **26 个**（registry 236 行／36 owner）⇒ 未取 66 个。
+2. **"再扫一批公开件"不是路径。** 发布者名次分布 1-50:**1**／51-250:1／251-500:11／501-1000:27／1001+:195；
+   最高名次发布者＝第 34 名（2735.3）；`ahmedberatozer` 第 **284**、我方基座作者 `haideptry` 第 **1109**。
+   外部独立量到**公开的包≠在场的包**（第 90 名作者的公开包 192 局 0 胜；逐拍 697/719 不同）
+   ⇒ 本仓四次"新到公开件全负"有机制解释，不是筛得松。明细与局限：`docs/OPEN_SOURCE_COMPARISON.md`
+   的"2026-09-28 开源覆盖面普查与四篇方法文"一节；持久边界：`docs/MODELING.md` §8.5。
+3. **抓出并修掉一个会产出假结论的仪器错。** 本仓文档指使人去用的"有没有新代码"命令
+   （`audit_open_source.py --discover`）此前固定 `--page-size 1000` 且无翻页，而该 API **单次只回 100 行**
+   ⇒ 它把"看到 608 条里的 100 条"报成全量，且工具零测试。同日修好：翻到尽头＋`reached_end` 打印＋不穷举即报错，
+   现报 `kernel listing exhausted: 7 pages, 608 unique refs`；`observe_competition.py` 日常 lane 同样修
+   （此前只读两排序各一页）。`top_tier_kernel_census.py` 连 12 条测从 `exp/win/released-band-500-recruitment` 落到主线。
+   另把 **McNemar 配对检验补成 `winrate_gate` 的并列报告字段**（判据一位未动，diff 纯新增 56 行），
+   因为我们的设计是两臂同种子镜像双座，而胜率判据此前用 Wilson-on-簇数。
+
+**本节没做的**：未取那 66 个作者的代码（操作者 2026-09-28 裁定"先只读方法、不取码"）；未跑任何引擎局。
+**下一步归操作者**：是否取那 66 个作者、是否让 McNemar 从报告项升级为判据的一半（后者＝改门禁）。
+
 ### 2.4 跳出旧路线的候选比较
 本节依据 [静态可行性证据](../replay_catalog/references/insight-route-feasibility-2026-09-21.json)：
 保存代码/旧 decision 的哈希、原 OSS/论坛/回放捕获时间和独立来源、硬件清单及限制。
