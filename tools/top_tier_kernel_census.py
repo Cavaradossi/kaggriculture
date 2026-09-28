@@ -48,6 +48,21 @@ def read_leaderboard(zip_path: Path) -> list:
 
 LISTING_SORTS = ("dateRun", "scoreDescending", "voteCount")
 MAX_LISTING_PAGES = 40
+EFFECTIVE_PAGE_SIZE = 100
+"""Measured 2026-09-28: `kernels list` returns 100 rows whether `--page-size` says 100, 200, 1000
+or 2000. Asking for more does not raise -- it returns a short page, and a short page is what
+`exhaustive_listing` reads as the end. Clamped so a `--page-size 200` run cannot call 100 rows a
+census of 608."""
+
+
+def clamp_page_size(page_size):
+    """Return the page size the API will actually honour, refusing to trust a larger request."""
+    if page_size > EFFECTIVE_PAGE_SIZE:
+        print("clamping --page-size %d to the measured API cap %d; asking for more returns a "
+              "short page and would read as the end of the listing"
+              % (page_size, EFFECTIVE_PAGE_SIZE), file=sys.stderr)
+        return EFFECTIVE_PAGE_SIZE
+    return max(1, page_size)
 
 
 def listing_page(sort, page, page_size):
@@ -77,6 +92,7 @@ def exhaustive_listing(page_size, sorts=LISTING_SORTS, page_reader=listing_page,
     reading one page used to report a ceiling over a quarter of the publishing authors.
     """
     listings, coverage = {}, {}
+    page_size = clamp_page_size(page_size)
     for sort in sorts:
         rows, seen, reached_end, pages = [], set(), False, 0
         for page in range(1, max_pages + 1):
@@ -244,6 +260,11 @@ def main(argv=None) -> int:
     census = {
         "kind": "leaderboard_kernel_join_census",
         "captured_at": utc_now(),
+        # AGENTS.md rule 1 asks for one `source` naming the call that produced the file; the two
+        # component sources below name where each input came from, but neither is this command.
+        # Not sys.argv[0]: that is pytest's __main__ under a test run and `python -m ...` in a
+        # shell, so it records a command line that would not reproduce the file.
+        "source": ("python tools/top_tier_kernel_census.py " + " ".join(sys.argv[1:])),
         "leaderboard_source": ("kaggle competitions leaderboard kaggriculture --download "
                                "-p <dir>, file %s sha256 %s"
                                % (zip_path.name,

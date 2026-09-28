@@ -146,3 +146,63 @@ def test_an_author_sits_in_exactly_one_placement_band():
                               "e": {"best_rank": 4100}, "f": {"best_rank": None}})
     assert bands == {"1-50": 1, "51-250": 1, "251-500": 1, "501-1000": 1, "1001+": 1,
                      "unplaced": 1}
+
+
+def test_the_census_document_carries_the_triple_the_provenance_gate_demands(tmp_path, monkeypatch):
+    """A census nobody may cite is not evidence, so the document itself is under test.
+
+    AGENTS.md rule 1 wants `captured_at` + `source` + `kind` in the file. The version transplanted
+    from exp/win/released-band-500-recruitment wrote two component sources and no `source`, so the
+    gate read the file as external evidence missing a field and every number in it became uncitable.
+    """
+    import json
+    import sys
+
+    from tools import top_tier_kernel_census as census_tool
+
+    rows = [[str(index), str(10000000 + index), "Team %d" % index, "2026-09-28 00:00:00",
+             "%.1f" % (3000.0 - index / 10.0), "2", "solo"] for index in range(1, 601)]
+    rows[599][0] = "600"
+    rows[599][1] = "16658365"
+    rows[599][2] = "OnlyFarms"
+    rows[599][6] = "hoowoo"
+    zip_path = write_board(tmp_path, rows)
+    monkeypatch.setattr(census_tool, "exhaustive_listing", lambda page_size: (
+        {"dateRun": [{"ref": "solo/kaggriculture-agent", "title": "the agent",
+                      "lastRunTime": "2026-09-28 00:00:00.0", "totalVotes": "1"}]},
+        {"dateRun": {"pages": 1, "rows": 1, "reached_end": True}}))
+    census_out = tmp_path / "census.json"
+    argv = [sys.argv[0], "--leaderboard-zip", str(zip_path),
+            "--snapshot-out", str(tmp_path / "snapshot.json"),
+            "--census-out", str(census_out), "--top", "50", "--band", "600"]
+    monkeypatch.setattr(sys, "argv", argv)
+    assert census_tool.main(argv[1:]) == 0
+    document = json.loads(census_out.read_text(encoding="utf-8"))
+    for field in ("captured_at", "source", "kind"):
+        assert document.get(field), "the gate refuses a document missing " + field
+    assert "top_tier_kernel_census.py" in document["source"]
+    assert document["source"].split()[:2] == ["python", "tools/top_tier_kernel_census.py"], \
+        "the recorded command must be the spelling a reader can actually re-run"
+    assert document["source"].split()[2] == "--leaderboard-zip"
+    snapshot = json.loads((tmp_path / "snapshot.json").read_text(encoding="utf-8"))
+    assert all(snapshot.get(field) for field in ("captured_at", "source", "kind"))
+
+
+def test_an_oversized_page_size_is_clamped_before_it_can_fake_the_end():
+    """Ask for 200, get 100: the API does that on every page (measured 2026-09-28).
+
+    Unguarded, `len(batch) < page_size` is true on page one and the census declares a 608-ref
+    listing exhausted after reading 200 of it.
+    """
+    seen_sizes = []
+
+    def reader(sort, page, page_size):
+        seen_sizes.append(page_size)
+        if page < 3:
+            return [{"ref": "%s/p%d_r%d" % (sort, page, index)} for index in range(100)]
+        return [{"ref": "%s/tail" % sort}]
+
+    listings, coverage = exhaustive_listing(200, sorts=("dateRun",), page_reader=reader)
+    assert set(seen_sizes) == {100}, "the clamp must reach the reader, not just the report"
+    assert coverage["dateRun"] == {"pages": 3, "rows": 201, "reached_end": True}
+    assert len(listings["dateRun"]) == 201

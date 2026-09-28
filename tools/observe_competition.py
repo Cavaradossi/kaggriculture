@@ -183,6 +183,8 @@ class Observer:
         """
         sorts = tuple(sorts or self.KERNEL_LISTING_SORTS)
         max_pages = max_pages or self.MAX_LISTING_PAGES
+        from tools.top_tier_kernel_census import clamp_page_size
+        page_size = clamp_page_size(self.args.list_size)
         rows, coverage = {}, {}
         for ordering in sorts:
             before, pages, reached_end = len(rows), 0, False
@@ -190,19 +192,20 @@ class Observer:
                 pages = page
                 batch = csv_records(self.cli(["kernels", "list", "--competition", "kaggriculture",
                                               "--sort-by", ordering,
-                                              "--page-size", str(self.args.list_size),
+                                              "--page-size", str(page_size),
                                               "--page", str(page), "--csv"]), "ref")
                 for row in batch:
                     rows.setdefault(row["ref"], row)
-                if len(batch) < self.args.list_size:
+                if len(batch) < page_size:
                     reached_end = True
                     break
             coverage[ordering] = {"pages": pages, "new_refs": len(rows) - before,
+                                  "page_size_effective": page_size,
                                   "unique_refs_total": len(rows), "reached_end": reached_end}
             if not reached_end:
                 raise ValueError("%s did not exhaust within %d pages of %d rows; a truncated "
                                  "listing is not a census"
-                                 % (ordering, max_pages, self.args.list_size))
+                                 % (ordering, max_pages, page_size))
         if not rows:
             raise ValueError("every kernel listing came back empty; that is not a real answer")
         return rows, coverage

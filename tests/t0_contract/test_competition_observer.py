@@ -144,13 +144,31 @@ def test_kernel_listing_pages_each_sort_until_the_listing_runs_out():
     observer = listing_observer({("dateRun", 1): ["a/%d" % i for i in range(100)],
                                  ("dateRun", 2): ["a/extra"],
                                  ("hotness", 1): ["h/one"],
-                                 ("dateCreated", 1): ["c/one"]})
+                                 ("dateCreated", 1): ["c/one"]}, list_size=100)
     rows, coverage = observer.kernel_listing()
     assert coverage["dateRun"] == {"pages": 2, "new_refs": 101, "unique_refs_total": 101,
-                                  "reached_end": True}
+                                  "page_size_effective": 100, "reached_end": True}
     assert coverage["hotness"]["pages"] == 1 and coverage["hotness"]["reached_end"] is True
     assert len(rows) == 103, "a ref seen by two sorts must count once"
     assert [call[call.index("--page") + 1] for call in observer.calls[:3]] == ["1", "2", "1"]
+
+
+def test_kernel_listing_clamps_an_oversized_page_size_to_what_the_api_answers():
+    """The API returns 100 rows whether asked for 100, 200 or 1000 (measured 2026-09-28).
+
+    Without the clamp a `--page-size 200` run sees 100 < 200 on page one and calls that the end of
+    a 608-ref listing: the truncation would be reported as a completed census.
+    """
+    pages = {}
+    for page in (1, 2):
+        pages[("dateRun", page)] = ["a/p%d_%d" % (page, i) for i in range(100)]
+    pages[("dateRun", 3)] = ["a/tail"]
+    observer = listing_observer(pages, list_size=200)
+    _rows, coverage = observer.kernel_listing(sorts=("dateRun",))
+    assert coverage["dateRun"]["page_size_effective"] == 100
+    assert coverage["dateRun"]["pages"] == 3, "a 100-row page is not the end when 100 is the cap"
+    assert "--page-size" in observer.calls[0]
+    assert observer.calls[0][observer.calls[0].index("--page-size") + 1] == "100"
 
 
 def test_kernel_listing_refuses_a_listing_that_never_reached_its_end():

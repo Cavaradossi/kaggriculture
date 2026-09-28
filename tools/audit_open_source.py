@@ -141,28 +141,57 @@ def save_manifest(root: Path, records: list[dict]) -> Path:
     return manifest_path
 
 
-def discover_sources() -> list[str]:
-    """Return the full competition kernel listing instead of a fixed page."""
-    kaggle_exe = ROOT / ".venv" / "Scripts" / "kaggle.exe"
-    command = [
-        str(kaggle_exe if kaggle_exe.exists() else "kaggle"),
-        "kernels",
-        "list",
-        "--competition",
-        "kaggriculture",
-        "--sort-by",
-        "dateRun",
-        "--page-size",
-        "1000",
-        "--csv",
-    ]
-    env = dict(os.environ)
-    env["PYTHONIOENCODING"] = "utf-8"
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, env=env)
+EFFECTIVE_PAGE_SIZE = 100
+"""Measured 2026-09-28: `kernels list --page-size 200 / 1000 / 2000` all return 100 rows.
+The CLI help claims a maximum of 200, and asking above the real cap does not raise -- it just
+returns a short page, which any "did I reach the end" test would read as the end."""
+
+
+def discover_sources(page_reader=None, page_size=EFFECTIVE_PAGE_SIZE, max_pages=40):
+    """Page the competition kernel listing to its end and return every ref, de-duplicated.
+
+    The version this replaces asked for `--page-size 1000` once, with no page loop, and described
+    the result as "the full competition kernel listing". The API answers at most 100 rows per call,
+    so that single call saw 100 of the 608 refs listed on 2026-09-28 while the docstring and the
+    `--discover` help promised 1000. Callers use this to answer "is there new code", so a truncated
+    listing is refused rather than returned: it would print "nothing new" about a pool it never read.
+    """
+    from tools.top_tier_kernel_census import clamp_page_size
+
+    page_size = clamp_page_size(page_size)
+    reader = page_reader or _listing_page
+    refs, seen, pages, reached_end = [], set(), 0, False
+    for page in range(1, max_pages + 1):
+        pages = page
+        batch = reader(page, page_size)
+        for ref in batch:
+            if ref not in seen:
+                seen.add(ref)
+                refs.append(ref)
+        if len(batch) < page_size:
+            reached_end = True
+            break
+    if not reached_end:
+        raise RuntimeError(
+            "kernel listing did not exhaust within %d pages of %d rows (%d unique so far); "
+            "this is not a census and cannot answer 'is there new code'"
+            % (max_pages, page_size, len(refs)))
+    if not refs:
+        raise RuntimeError("kernel listing came back empty; that is not an answer to anything")
+    print("kernel listing exhausted: %d pages, %d unique refs (page size %d)"
+          % (pages, len(refs), page_size), file=sys.stderr)
+    return refs
+
+
+def _listing_page(page, page_size):
+    """One page of the competition kernel listing, as refs."""
+    command = [kaggle_executable(), "kernels", "list", "--competition", "kaggriculture",
+               "--sort-by", "dateRun", "--page-size", str(page_size), "--page", str(page), "--csv"]
+    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True,
+                            encoding="utf-8", errors="replace", env=kaggle_env())
     if result.returncode:
-        raise RuntimeError(result.stderr.decode("utf-8", "replace")[-4000:])
-    text = result.stdout.decode("utf-8", "replace")
-    return [row["ref"] for row in csv.DictReader(io.StringIO(text)) if row.get("ref")]
+        raise RuntimeError((result.stderr or "")[-4000:])
+    return [row["ref"] for row in csv.DictReader(io.StringIO(result.stdout or "")) if row.get("ref")]
 
 
 def main() -> None:
@@ -172,7 +201,8 @@ def main() -> None:
     parser.add_argument(
         "--discover",
         action="store_true",
-        help="List the complete competition kernel directory (up to 1000 rows); do not pull",
+        help="Page the competition kernel listing to its end and list every ref "
+             "(the API answers at most 100 rows per call); do not pull",
     )
     parser.add_argument("--local", action="store_true", help="Inventory existing notebooks; no network or execution")
     parser.add_argument(
