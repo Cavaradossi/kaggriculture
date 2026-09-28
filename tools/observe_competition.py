@@ -171,14 +171,46 @@ class Observer:
         self.save()
         return item
 
+    KERNEL_LISTING_SORTS = ("dateRun", "hotness", "dateCreated")
+    MAX_LISTING_PAGES = 40
+
+    def kernel_listing(self, sorts=None, max_pages=None):
+        """Page every sort to its end; return (rows by ref, coverage per sort).
+
+        One call with `--page-size 40` sees 40 of a listing that held 608 kernels on 2026-09-28,
+        so a ceiling read off it covers a sixth of the publishing authors and reports that as if it
+        were the whole pool. A listing that did not reach its end raises instead of being reported.
+        """
+        sorts = tuple(sorts or self.KERNEL_LISTING_SORTS)
+        max_pages = max_pages or self.MAX_LISTING_PAGES
+        rows, coverage = {}, {}
+        for ordering in sorts:
+            before, pages, reached_end = len(rows), 0, False
+            for page in range(1, max_pages + 1):
+                pages = page
+                batch = csv_records(self.cli(["kernels", "list", "--competition", "kaggriculture",
+                                              "--sort-by", ordering,
+                                              "--page-size", str(self.args.list_size),
+                                              "--page", str(page), "--csv"]), "ref")
+                for row in batch:
+                    rows.setdefault(row["ref"], row)
+                if len(batch) < self.args.list_size:
+                    reached_end = True
+                    break
+            coverage[ordering] = {"pages": pages, "new_refs": len(rows) - before,
+                                  "unique_refs_total": len(rows), "reached_end": reached_end}
+            if not reached_end:
+                raise ValueError("%s did not exhaust within %d pages of %d rows; a truncated "
+                                 "listing is not a census"
+                                 % (ordering, max_pages, self.args.list_size))
+        if not rows:
+            raise ValueError("every kernel listing came back empty; that is not a real answer")
+        return rows, coverage
+
     def kernels(self):
-        rows = {}
-        for ordering in ("dateRun", "hotness"):
-            text = self.cli(["kernels", "list", "--competition", "kaggriculture",
-                             "--sort-by", ordering, "--page-size", str(self.args.list_size), "--csv"])
-            for row in csv_records(text, "ref"):
-                rows[row["ref"]] = row
+        rows, coverage = self.kernel_listing()
         self.summary["kernel_listing"] = list(rows.values())
+        self.summary["kernel_listing_coverage"] = coverage
         for ref, row in rows.items():
             if not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_-]+", ref) or not row.get("lastRunTime"):
                 raise ValueError("kernel identity/update time missing")
@@ -319,7 +351,9 @@ def main():
     parser.add_argument("--timeout", type=int, default=180)
     parser.add_argument("--replays", type=int, default=24)
     parser.add_argument("--kernels", type=int, default=8)
-    parser.add_argument("--list-size", type=int, default=40)
+    parser.add_argument("--list-size", type=int, default=100,
+                        help="kernel listing page size; the CLI caps it at 200 and every sort is "
+                             "paged to its end, so this only trades calls per listing")
     parser.add_argument("--top", type=int, default=10)
     parser.add_argument("--own-per-submission", type=int, default=8)
     parser.add_argument("--top-per-team", type=int, default=2)

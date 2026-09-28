@@ -437,7 +437,8 @@ replay_catalog/
 | `run_episode.py` | 双 agent 引擎对跑（发布验证集里那条），按 seed 与步数跑一局并落逐拍结果 | `python tools/run_episode.py --p0 <agent-a> --p1 <agent-b> --seed <seed>` |
 | `replay_io.py` | **不是命令，是库**：录像行读取、`_seat_metrics`（末拍现金、步数、状态）等复用实现；写新脚本前先用它，别自己 parse JSON | `from tools import replay_io` |
 | `provenance_gate.py` | 外部证据可引用性门：`references/` 里每个对外观察文件必须有 `captured_at`/`source`/`kind`，声明与文件字节不符即失败 | `python tools/provenance_gate.py --check`（`--report` 打印条数与不可引清单，`--seed` 重建声明表） |
-| `observe_competition.py` | 第三方观察池的有界增量采集与**退出**：下载、状态、按引用集裁旧、解析单局 | `python tools/observe_competition.py {run,status,cleanup,parse-replay}`（`cleanup` 默认干跑，加 `--apply` 才删；裁切用 `--retention-days/--cache-gb/--free-gb`，默认值在大池上回收 0） |
+| `observe_competition.py` | 第三方观察池的有界增量采集与**退出**：下载、状态、按引用集裁旧、解析单局 | `python tools/observe_competition.py {run,status,cleanup,parse-replay}`（`cleanup` 默认干跑，加 `--apply` 才删；裁切用 `--retention-days/--cache-gb/--free-gb`，默认值在大池上回收 0。内核清单按 `dateRun/hotness/dateCreated` **逐排序翻到列表尽头**，`--list-size` 默认 100；没翻到头就直接报错，不把截断当扫完） |
+| `top_tier_kernel_census.py` | 把当场榜与公开内核联结：谁排在我们上面、谁真发了代码、我们已知哪些。它答"缺的是覆盖面还是强度"，不跑一局 | `python tools/top_tier_kernel_census.py --leaderboard-zip <zip> --snapshot-out <json> --census-out <json> --top 100 --band <名次带> --page-size 100`（三个路径必填；`--band` 列出该名次带内全部发布者，`--known-token` 可重复传我们已持有的 slug） |
 | `oss_panel_edge_statistics.py` | 把天梯原始行汇总成可引边与环：每条边的每簇中位、SE、反向簇数 | `python tools/oss_panel_edge_statistics.py --band <LO-HI> --subject <节点> --out <报告.json>`（`--band` 与 `--out` 必填） |
 | `live_slot_strength_panel.py` | 槽内两支与已出槽支的现读强度（公开局数、held 胜率与 se、终身胜率、中位差、攒局速度）；只给方向，不给晋级结论 | `python tools/live_slot_strength_panel.py --submissions <csv> --snapshot <json> --dist D:/project/kaggriculture/dist --out replay_catalog/references/live_slot_strength_panel_<UTC>.json` |
 | `submission_episode_snapshot.py` | 取指定提交的逐局结果与末拍现金，喂给上面那把看板 | `python tools/submission_episode_snapshot.py --submission-id <id> --submission-id <id> --out <json>` |
