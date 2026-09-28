@@ -227,7 +227,7 @@ mkdir -p .scratch
 
 | 动作 | 现状 | 需要操作者给的东西 |
 |---|---|---|
-| `git push`（领先多少：`git rev-list --count origin/main..HEAD`） | 未授权。**推之前 `origin/main` 上没有 `docs/ROUTE.md`、`docs/CLOSED_AXES.md` 和 Sprint regime**，所以任何新分支只能从本地 handover 提交（tag `baseline/handover-ready-20260927`）开，而不是从 `origin/main` 开——`AGENTS.md` 那条"从最新 fetched origin/main 建分支"在未推送期间按此执行 | 一句"push" |
+| `git push`（领先多少：`git rev-list --count origin/main..HEAD`） | 未授权。**新分支从哪开要现查，不抄本节任何一句话**：`git ls-tree --name-only origin/main docs/` 看 `ROUTE.md`/`CLOSED_AXES.md` 在不在，`git rev-list --left-right --count origin/main...main` 看本地领先多少。两者都满足时按 `AGENTS.md` 原文从最新 fetched `origin/main` 开；**只有 `origin/main` 确实缺文件时**才走"从本地 handover 提交开＋在分支首条记录里说明＋请操作者 push"这条例外 | 一句"push" |
 | 上传/换槽 | 沙箱不自动上传；面板只给方向 | 一句"传 X／不传"，命令由我给出后由操作者执行 |
 | `restore_eligible` 翻旗（latest-two 安全锚） | 现查：`grep -c '"restore_eligible": true' replay_catalog/submission_artifacts.json`；归档件的哈希逐位验证由 `tests/t0_contract/test_artifact_recoverability.py` 做 | 指定翻哪 2–3 行（我没有替你翻） |
 | 4 张老卡无判定 | `day_option_compiler`/`e6_opp`/`opening_book`/`opening_book_prefix` 的档案里**给不出可引用的判定原话**；`tools/card_verdict_backfill.py` 已改成"不能原话引用就不写"。这就是 `pytest` 剩的那 1 红 | 要么手写原话，要么明确授权给"约定之前的卡"加显式豁免（＝改门禁） |
