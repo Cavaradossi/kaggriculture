@@ -1,0 +1,149 @@
+{
+ "kind": "base_release_valve_theta_gate",
+ "captured_at": "2026-09-28T09:25:30.589498+00:00",
+ "source": "python tools/base_theta_variants.py build ; python tools/base_theta_variants.py probe --payload <each> --seed 11603 ; python tools/oss_ladder.py allpairs --only <10 cells> --right 80b97ae30c0f --seed-band 11603-11618 --seeds 16 --seats 2 --workers 12",
+ "gate": "docs/RESEARCH.md 4.31 stop condition 2: |per-cluster median| > 500 coins AND > 2 x standard error against the shipped base",
+ "games": {
+  "delivery_probe": 10,
+  "gate": 320,
+  "errors": 0,
+  "illegal": 0
+ },
+ "semantics_read_from_bytes": {
+  "window": "192 <= step < 696",
+  "glutted": "prices[i] <= V9_RACEGATE_BASE[i] + MARGIN",
+  "empty_glutted": "delegates to the parent tape reservation",
+  "large_positive": "every item glutted, so the valve body skips every item and the delegate never runs: the cell becomes a pass-through",
+  "large_negative": "nothing is ever glutted, so the valve always delegates: the cell becomes the parent reservation"
+ },
+ "duplicate_cells_behaviour_identical": [
+  60,
+  120,
+  1000
+ ],
+ "cells": [
+  {
+   "clusters": 16,
+   "median": 101.5,
+   "se": 194.4,
+   "ahead": "9/16",
+   "margin": -1000,
+   "payload": "75fa1c89dde4",
+   "valve_calls_in_one_game": 719,
+   "action_changes_in_one_game": 66,
+   "sell_units_moved": 2124,
+   "clears_gate": false
+  },
+  {
+   "clusters": 16,
+   "median": 316.5,
+   "se": 167.8,
+   "ahead": "11/16",
+   "margin": -120,
+   "payload": "e32b7a8b1f4b",
+   "valve_calls_in_one_game": 719,
+   "action_changes_in_one_game": 59,
+   "sell_units_moved": 2120,
+   "clears_gate": false
+  },
+  {
+   "clusters": 16,
+   "median": 248.5,
+   "se": 177.1,
+   "ahead": "12/16",
+   "margin": -60,
+   "payload": "9c09e45ac6ca",
+   "valve_calls_in_one_game": 719,
+   "action_changes_in_one_game": 50,
+   "sell_units_moved": 1120,
+   "clears_gate": false
+  },
+  {
+   "clusters": 16,
+   "median": -13.0,
+   "se": 102.8,
+   "ahead": "7/16",
+   "margin": -30,
+   "payload": "a27d65f96fc2",
+   "valve_calls_in_one_game": 719,
+   "action_changes_in_one_game": 43,
+   "sell_units_moved": 1124,
+   "clears_gate": false
+  },
+  {
+   "clusters": 16,
+   "median": -2.5,
+   "se": 109.9,
+   "ahead": "5/16",
+   "margin": -15,
+   "payload": "826df1c0a48e",
+   "valve_calls_in_one_game": 719,
+   "action_changes_in_one_game": 41,
+   "sell_units_moved": 1124,
+   "clears_gate": false
+  },
+  {
+   "clusters": 16,
+   "median": -101.5,
+   "se": 154.9,
+   "ahead": "6/16",
+   "margin": 15,
+   "payload": "32a04ad46aca",
+   "valve_calls_in_one_game": 719,
+   "action_changes_in_one_game": 18,
+   "sell_units_moved": 15,
+   "clears_gate": false
+  },
+  {
+   "clusters": 16,
+   "median": -87.0,
+   "se": 144.9,
+   "ahead": "5/16",
+   "margin": 30,
+   "payload": "66d5dd72bf9e",
+   "valve_calls_in_one_game": 719,
+   "action_changes_in_one_game": 1,
+   "sell_units_moved": 0,
+   "clears_gate": false
+  },
+  {
+   "clusters": 16,
+   "median": -276.5,
+   "se": 179.2,
+   "ahead": "5/16",
+   "margin": 60,
+   "payload": "11c48739eb59",
+   "valve_calls_in_one_game": 719,
+   "action_changes_in_one_game": 0,
+   "sell_units_moved": 0,
+   "clears_gate": false
+  },
+  {
+   "clusters": 16,
+   "median": -189.0,
+   "se": 160.9,
+   "ahead": "3/16",
+   "margin": 120,
+   "payload": "ddd5ab762839",
+   "valve_calls_in_one_game": 719,
+   "action_changes_in_one_game": 0,
+   "sell_units_moved": 0,
+   "clears_gate": false
+  },
+  {
+   "clusters": 16,
+   "median": -189.0,
+   "se": 160.9,
+   "ahead": "3/16",
+   "margin": 1000,
+   "payload": "c7c181301b0a",
+   "valve_calls_in_one_game": 719,
+   "action_changes_in_one_game": 0,
+   "sell_units_moved": 0,
+   "clears_gate": false
+  }
+ ],
+ "cells_clearing_gate": [],
+ "why_stopping_is_right": "the best cell is margin -120 at +316.5 (se 167.8), which is under the 500-coin floor, so even a perfectly measured effect of that size fails the gate; and the two pass-through ends, which turn the valve off, lose 189 to 277 per cluster, so the shipped MARGIN = 0 is at a local optimum rather than an unexplored dial",
+ "retroactive_note": "this completes the ordering ROUTE section 3 item 0 asked for - enumerate theta before learning V - and it is why the value-head and ridge-head results came back negative: there was no theta gain for a learned V to capture"
+}

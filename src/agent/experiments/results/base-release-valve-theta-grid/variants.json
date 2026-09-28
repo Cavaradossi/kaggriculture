@@ -1,0 +1,93 @@
+{
+ "kind": "theta_variants",
+ "captured_at": "2026-09-28T09:17:08.974100+00:00",
+ "source": "python tools/base_theta_variants.py build --margins -1000,-120,-60,-30,-15,15,30,60,120,1000",
+ "base": {
+  "payload": "80b97ae30c0f",
+  "shipped_margin_line": "V9_RACEGATE_MARGIN = 0",
+  "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\80b97ae30c0f.py"
+ },
+ "mechanism": "appended rebinding of one module global; the call site reads it as a global so no function body is edited",
+ "variants": [
+  {
+   "margin": -1000,
+   "payload": "75fa1c89dde4",
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\75fa1c89dde4.py",
+   "appended_line": "V9_RACEGATE_MARGIN = -1000",
+   "bytes": 1033839,
+   "delta_bytes": 27
+  },
+  {
+   "margin": -120,
+   "payload": "e32b7a8b1f4b",
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\e32b7a8b1f4b.py",
+   "appended_line": "V9_RACEGATE_MARGIN = -120",
+   "bytes": 1033838,
+   "delta_bytes": 26
+  },
+  {
+   "margin": -60,
+   "payload": "9c09e45ac6ca",
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\9c09e45ac6ca.py",
+   "appended_line": "V9_RACEGATE_MARGIN = -60",
+   "bytes": 1033837,
+   "delta_bytes": 25
+  },
+  {
+   "margin": -30,
+   "payload": "a27d65f96fc2",
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\a27d65f96fc2.py",
+   "appended_line": "V9_RACEGATE_MARGIN = -30",
+   "bytes": 1033837,
+   "delta_bytes": 25
+  },
+  {
+   "margin": -15,
+   "payload": "826df1c0a48e",
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\826df1c0a48e.py",
+   "appended_line": "V9_RACEGATE_MARGIN = -15",
+   "bytes": 1033837,
+   "delta_bytes": 25
+  },
+  {
+   "margin": 15,
+   "payload": "32a04ad46aca",
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\32a04ad46aca.py",
+   "appended_line": "V9_RACEGATE_MARGIN = 15",
+   "bytes": 1033836,
+   "delta_bytes": 24
+  },
+  {
+   "margin": 30,
+   "payload": "66d5dd72bf9e",
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\66d5dd72bf9e.py",
+   "appended_line": "V9_RACEGATE_MARGIN = 30",
+   "bytes": 1033836,
+   "delta_bytes": 24
+  },
+  {
+   "margin": 60,
+   "payload": "11c48739eb59",
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\11c48739eb59.py",
+   "appended_line": "V9_RACEGATE_MARGIN = 60",
+   "bytes": 1033836,
+   "delta_bytes": 24
+  },
+  {
+   "margin": 120,
+   "payload": "ddd5ab762839",
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\ddd5ab762839.py",
+   "appended_line": "V9_RACEGATE_MARGIN = 120",
+   "bytes": 1033837,
+   "delta_bytes": 25
+  },
+  {
+   "margin": 1000,
+   "payload": "c7c181301b0a",
+   "path": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\payloads\\c7c181301b0a.py",
+   "appended_line": "V9_RACEGATE_MARGIN = 1000",
+   "bytes": 1033838,
+   "delta_bytes": 26
+  }
+ ]
+}
