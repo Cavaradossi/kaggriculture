@@ -90,22 +90,57 @@ def load_replay(path):
         return json.load(handle)
 
 
+def parse_window(text):
+    """Accept `LO-HI` step bounds. Days are 24 steps, so day 23-28 is 552-720."""
+    try:
+        low, high = (int(part) for part in text.split("-", 1))
+    except ValueError:
+        raise SystemExit("--window must be LO-HI in steps, got %r" % text)
+    if not 0 <= low < high:
+        raise SystemExit("--window needs 0 <= LO < HI, got %r" % text)
+    return low, high
+
+
+def read_id_file(path):
+    """Episode ids to keep, one per line or a JSON list; blank input is an error, not 'take everything'."""
+    text = pathlib.Path(path).read_text(encoding="utf-8")
+    try:
+        loaded = json.loads(text)
+    except ValueError:
+        loaded = [line.strip() for line in text.splitlines() if line.strip()]
+    else:
+        if isinstance(loaded, dict):
+            raise SystemExit("%s must hold episode ids, one per line or a JSON list" % path)
+        loaded = loaded if isinstance(loaded, list) else [loaded]
+    ids = [str(item) for item in loaded if str(item).strip()]
+    if not ids:
+        raise SystemExit("%s lists no episode ids; refusing to read the whole glob" % path)
+    return ids
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--replay", required=True, help="glob of recorded episode files")
     parser.add_argument("--pairs", type=int, default=26, help="how many files to attempt, after shuffling")
     parser.add_argument("--seed", type=int, default=9976, help="shuffle seed for the sample, not an engine seed")
+    parser.add_argument("--window", action="append", metavar="LO-HI",
+                        help="step window to contrast, repeatable; defaults to the three season thirds")
+    parser.add_argument("--id-file", help="file of episode ids to keep, so a named subset can be read without copying it")
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
 
+    windows = [parse_window(w) for w in args.window] if args.window else list(WINDOWS)
     files = sorted(glob.glob(args.replay))
+    if args.id_file:
+        wanted = set(read_id_file(args.id_file))
+        files = [f for f in files if any(("episode-%s-" % eid) in f.replace("\\", "/") for eid in wanted)]
     random.Random(args.seed).shuffle(files)
     diffs = collections.defaultdict(list)
     used = skipped = 0
     margins = []
     for path in files[:args.pairs]:
         try:
-            contrast = paired_contrast(load_replay(path))
+            contrast = paired_contrast(load_replay(path), windows=windows)
         except Exception:
             skipped += 1
             continue
@@ -129,13 +164,16 @@ def main(argv=None) -> int:
     document = {
         "kind": "top_live_winner_loser_window_contrast",
         "captured_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "source": "python tools/window_profile_contrast.py --replay %s --pairs %d --seed %d --out %s"
-                  % (args.replay, args.pairs, args.seed, args.out),
+        "source": "python tools/window_profile_contrast.py --replay %s --pairs %d --seed %d%s%s --out %s"
+                  % (args.replay, args.pairs, args.seed,
+                     "".join(" --window %d-%d" % w for w in windows),
+                     " --id-file %s" % args.id_file if args.id_file else "", args.out),
         "replay_glob": args.replay,
+        "episode_id_file": args.id_file,
         "episodes_attempted": min(args.pairs, len(files)),
         "episodes_used": used,
         "episodes_skipped": skipped,
-        "windows": ["%d-%d" % w for w in WINDOWS],
+        "windows": ["%d-%d" % w for w in windows],
         "steps_per_day": 24,
         "winner_margin_coins": {"median": round(statistics.median(margins), 1)} if margins else None,
         "note": ("Winner minus loser within the same episode, so market, prices and opponent are shared "

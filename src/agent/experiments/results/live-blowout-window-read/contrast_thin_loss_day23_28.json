@@ -1,0 +1,172 @@
+{
+ "kind": "top_live_winner_loser_window_contrast",
+ "captured_at": "2026-09-28T10:38:43.033880+00:00",
+ "source": "python tools/window_profile_contrast.py --replay replay/56632891/submissions/56632891/episodes/episode-*-replay.json --pairs 60 --seed 9976 --window 552-720 --id-file src/agent/experiments/results/live-blowout-window-read/thin_loss_ids.txt --out src/agent/experiments/results/live-blowout-window-read/contrast_thin_loss_day23_28.json",
+ "replay_glob": "replay/56632891/submissions/56632891/episodes/episode-*-replay.json",
+ "episode_id_file": "src/agent/experiments/results/live-blowout-window-read/thin_loss_ids.txt",
+ "episodes_attempted": 7,
+ "episodes_used": 7,
+ "episodes_skipped": 0,
+ "windows": [
+  "552-720"
+ ],
+ "steps_per_day": 24,
+ "winner_margin_coins": {
+  "median": 329.0
+ },
+ "note": "Winner minus loser within the same episode, so market, prices and opponent are shared by construction. This says where actions happen, not what they would have been worth: the winning seat is the winner by definition. Nothing here is a promotion claim.",
+ "median_winner_minus_loser": {
+  "BUILD_COOP": {
+   "552-720": {
+    "median": 0,
+    "mean": 0.0,
+    "share_winner_higher": 0.0,
+    "pairs": 7
+   }
+  },
+  "BUILD_PASTURE": {
+   "552-720": {
+    "median": 0,
+    "mean": 0.0,
+    "share_winner_higher": 0.0,
+    "pairs": 7
+   }
+  },
+  "BUY_ANIMAL": {
+   "552-720": {
+    "median": 0,
+    "mean": 0.0,
+    "share_winner_higher": 0.0,
+    "pairs": 7
+   }
+  },
+  "BUY_LAND": {
+   "552-720": {
+    "median": 0,
+    "mean": 0.0,
+    "share_winner_higher": 0.0,
+    "pairs": 7
+   }
+  },
+  "BUY_PRODUCT": {
+   "552-720": {
+    "median": 1,
+    "mean": 4.4,
+    "share_winner_higher": 0.571,
+    "pairs": 7
+   }
+  },
+  "BUY_SEED": {
+   "552-720": {
+    "median": 0,
+    "mean": -0.1,
+    "share_winner_higher": 0.286,
+    "pairs": 7
+   }
+  },
+  "CARE": {
+   "552-720": {
+    "median": -1,
+    "mean": -4.6,
+    "share_winner_higher": 0.0,
+    "pairs": 7
+   }
+  },
+  "COLLECT_FERTILIZER": {
+   "552-720": {
+    "median": 2,
+    "mean": 4.6,
+    "share_winner_higher": 0.857,
+    "pairs": 7
+   }
+  },
+  "DIG": {
+   "552-720": {
+    "median": 0,
+    "mean": 0.0,
+    "share_winner_higher": 0.0,
+    "pairs": 7
+   }
+  },
+  "FEED": {
+   "552-720": {
+    "median": 0,
+    "mean": 0.0,
+    "share_winner_higher": 0.0,
+    "pairs": 7
+   }
+  },
+  "FERTILIZE": {
+   "552-720": {
+    "median": 1,
+    "mean": 1.7,
+    "share_winner_higher": 0.571,
+    "pairs": 7
+   }
+  },
+  "HARVEST": {
+   "552-720": {
+    "median": 0,
+    "mean": 0.3,
+    "share_winner_higher": 0.429,
+    "pairs": 7
+   }
+  },
+  "HIRE": {
+   "552-720": {
+    "median": 0,
+    "mean": 0.0,
+    "share_winner_higher": 0.143,
+    "pairs": 7
+   }
+  },
+  "PICKUP": {
+   "552-720": {
+    "median": 0,
+    "mean": 0.1,
+    "share_winner_higher": 0.143,
+    "pairs": 7
+   }
+  },
+  "PLACE": {
+   "552-720": {
+    "median": -2,
+    "mean": -1.9,
+    "share_winner_higher": 0.0,
+    "pairs": 7
+   }
+  },
+  "PLANT": {
+   "552-720": {
+    "median": 0,
+    "mean": 0.0,
+    "share_winner_higher": 0.0,
+    "pairs": 7
+   }
+  },
+  "SELL": {
+   "552-720": {
+    "median": -6,
+    "mean": -2.7,
+    "share_winner_higher": 0.143,
+    "pairs": 7
+   }
+  },
+  "SPEND_ALL": {
+   "552-720": {
+    "median": -1,
+    "mean": 4.3,
+    "share_winner_higher": 0.286,
+    "pairs": 7
+   }
+  },
+  "WATER": {
+   "552-720": {
+    "median": 0,
+    "mean": -0.1,
+    "share_winner_higher": 0.0,
+    "pairs": 7
+   }
+  }
+ }
+}
