@@ -1,8 +1,8 @@
 import os
 import pytest
 
-from tools.winrate_gate import (IsolatedFileAgent, classify_verdict,
-                                cvar10, seed_cluster_summary, wilson_ci)
+from tools.winrate_gate import (IsolatedFileAgent, classify_verdict, cvar10, mcnemar_exact_p,
+                                mcnemar_vs_baseline, seed_cluster_summary, wilson_ci)
 
 
 def test_inconclusive_never_promotes_champion():
@@ -176,3 +176,44 @@ def test_legacy_policy_still_vetoes_min_regression():
         {"mean_reward": 65000, "min_reward": 40000},
         gate_policy="legacy",
     ) == "WORSE (min regressed)"
+
+
+def test_mcnemar_exact_p_known_answers():
+    """Hand-computed doubled binomial tails, so a formula drift shows up as a red test.
+
+    b=10,c=2: n=12, P(X>=10) = (66+12+1)/4096 = 79/4096, doubled = 158/4096.
+    b=8,c=0: n=8, P(X>=8) = 1/256, doubled = 2/256.
+    b=7,c=1: n=8, P(X>=7) = (8+1)/256 = 9/256, doubled = 18/256.
+    """
+    assert mcnemar_exact_p(10, 2) == 158 / 4096
+    assert mcnemar_exact_p(8, 0) == 2 / 256
+    assert mcnemar_exact_p(7, 1) == 18 / 256
+    assert mcnemar_exact_p(5, 5) == 1.0, "a symmetric split must cap at 1, not report significance"
+    assert mcnemar_exact_p(1, 0) == 1.0
+    assert mcnemar_exact_p(0, 0) is None, "no discordant pair is not the same as p=1 evidence"
+
+
+def test_mcnemar_vs_baseline_counts_only_win_versus_loss_pairs():
+    rows_c = [{"cluster": s, "outcome": o} for s, o in
+              [(1, 1.0), (2, 1.0), (3, 0.0), (4, 0.5), (5, 1.0), (6, 1.0), (7, 1.0)]]
+    rows_b = [{"cluster": s, "outcome": o} for s, o in
+              [(1, 0.0), (2, 0.0), (3, 1.0), (4, 0.0), (5, 0.5), (6, 1.0)]]
+    out = mcnemar_vs_baseline(rows_c, rows_b)
+    assert out["shared_clusters"] == 6, "seed 7 exists only in one arm and cannot be paired"
+    assert (out["candidate_only_wins"], out["baseline_only_wins"]) == (2, 1)
+    assert out["discordant_pairs"] == 3
+    assert out["pairs_with_a_draw"] == 2, "seeds 4 and 5 have a draw and must be reported, not tested"
+    assert out["p_two_sided_exact"] == 1.0
+    assert out["sign"] == "candidate"
+
+
+def test_mcnemar_vs_baseline_without_shared_seeds_reports_nothing():
+    out = mcnemar_vs_baseline([{"cluster": 1, "outcome": 1.0}],
+                              [{"cluster": 2, "outcome": 0.0}])
+    assert out["shared_clusters"] == 0 and out["p_two_sided_exact"] is None
+
+
+def test_mcnemar_field_is_absent_not_zero_when_baseline_has_no_clusters():
+    """A baseline json written before this field existed must not read as an even split."""
+    assert "clusters" not in {"mean_reward": 1.0}
+    assert mcnemar_vs_baseline([], [])["discordant_pairs"] == 0

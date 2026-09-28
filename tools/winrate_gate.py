@@ -84,6 +84,50 @@ def wilson_ci(k, n, z=1.96):
     return (max(0.0, center - margin), min(1.0, center + margin))
 
 
+def mcnemar_exact_p(b, c):
+    """Two-sided exact McNemar p: twice the binomial tail at k = max(b, c) under X ~ Bin(n, 1/2).
+
+    This is the doubled-tail convention, not the "sum every outcome no more likely than the
+    observed one" convention; the two differ slightly and the choice is stated so a reader does not
+    try to reproduce the number with the other one.
+    """
+    n = b + c
+    if n == 0:
+        return None
+    k = max(b, c)
+    tail = sum(math.comb(n, i) for i in range(k, n + 1)) / 2 ** n
+    return min(1.0, 2 * tail)
+
+
+def mcnemar_vs_baseline(candidate_rows, baseline_rows):
+    """Pairwise McNemar on the shared-seed cluster outcomes, reported next to the Wilson interval.
+
+    Both arms run the identical seed set in both seatings, so the test this design implies is
+    McNemar on the discordant pairs; the Wilson interval treats clusters as independent draws and
+    is what the repository has always decided on. This is deliberately a *report* -- the verdict
+    and its thresholds are unchanged (docs/OPEN_SOURCE_COMPARISON.md records the same test in a
+    third-party harness since 2026-09-27 and nobody implemented it here).
+
+    Outcome per cluster is 1.0 win / 0.5 draw / 0.0 loss. A pair counts as discordant only when one
+    arm won and the other lost; a pair where either arm drew is returned separately, not folded into
+    the test, because "win versus draw" and "draw versus loss" are not the same amount of evidence.
+    """
+    cand = {int(row["cluster"]): float(row["outcome"]) for row in candidate_rows}
+    base = {int(row["cluster"]): float(row["outcome"]) for row in baseline_rows}
+    shared = sorted(set(cand) & set(base))
+    b = sum(1 for seed in shared if cand[seed] == 1.0 and base[seed] == 0.0)
+    c = sum(1 for seed in shared if cand[seed] == 0.0 and base[seed] == 1.0)
+    draw_pairs = sum(1 for seed in shared if 0.5 in (cand[seed], base[seed]))
+    p = mcnemar_exact_p(b, c)
+    return {"shared_clusters": len(shared), "candidate_only_wins": b, "baseline_only_wins": c,
+            "discordant_pairs": b + c, "pairs_with_a_draw": draw_pairs,
+            "p_two_sided_exact": None if p is None else round(p, 6),
+            "sign": "candidate" if b > c else "baseline" if c > b else "even",
+            "note": ("reported only; the gate stays wilson_ci on clusters plus the margin rule. "
+                     "A pair where either arm drew is excluded from the test, so b+c can be far "
+                     "below the number of shared clusters")}
+
+
 def cvar10(rewards):
     """Conditional Value at Risk at the 10% level: mean of the worst decile.
 
@@ -442,6 +486,17 @@ def main():
         if bwr is not None:
             print(f"baseline paired_score={bwr:.3f} delta={paired_score - bwr:+.3f}")
 
+    mcnemar = None
+    if baseline and baseline.get("clusters"):
+        mcnemar = mcnemar_vs_baseline(clusters["rows"], baseline["clusters"])
+        print("mcnemar (report only): shared=%d b=%d c=%d discordant=%d p=%s"
+              % (mcnemar["shared_clusters"], mcnemar["candidate_only_wins"],
+                 mcnemar["baseline_only_wins"], mcnemar["discordant_pairs"],
+                 mcnemar["p_two_sided_exact"]))
+    elif args.baseline_json:
+        print("mcnemar (report only): baseline json carries no per-cluster rows, so the paired "
+              "test cannot be computed; it is absent rather than zero")
+
     verdict = classify_verdict(ci_low, ci_high, mean_cand, min_cand,
                                crashes, baseline, gate_policy=gate_policy,
                                cvar=cvar_cand, baseline_cvar=control_cvar)
@@ -469,6 +524,7 @@ def main():
                 "crashes": crashes, "game_count": game_n,
                 "game_wins": game_wins, "game_draws": game_draws,
                 "game_losses": game_losses, "cluster_rule": CLUSTER_RULE,
+                "mcnemar_vs_baseline": mcnemar,
                 "clusters": clusters["rows"],
             }, f, indent=2)
         print(f"wrote {args.out_json}")
