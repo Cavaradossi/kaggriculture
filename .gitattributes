@@ -12,3 +12,9 @@ src/agent/experiments/results/**/*.py -text
 # text=crlf pins the checked-out bytes to exactly what was uploaded.
 actions.json text=crlf
 LICENSE.txt text=crlf
+
+# The pinned shipped-bytes fixtures exist so a fresh clone can rebuild the exact uploaded
+# package. core.autocrlf=true rewrites a 1,033,839 B LF blob into 1,040,892 B with CRLF, which
+# hashes to a different member and would rebuild a package that is not the one in the slot
+# (measured 2026-09-28: fixture blob 75fa1c89dde4, checked-out copy aa95cf893b35).
+src/agent/experiments/fixtures/shipped_bytes/* -text
