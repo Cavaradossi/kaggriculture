@@ -1697,6 +1697,67 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
     榜分与名次不进判据；槽内两支的相对次序另见 §4.38（基座对 v53 在两条独立带次上都是正 800-966/簇）。
   - 证据：`src/agent/experiments/results/unheld-agent-payload-screen/{hash_join_with_staging.json,screen_edges_band16102.json,entry_fixed_rerun_band16200.json,decision.json}`；
     带次 `16100-16131` 与 `16200-16231` 已写进本次 `decision.json`，正式登记归操作者。
+### 4.40 任务简报（路线第 23 条，卡号接并行支已占到的 §4.39 之后）：剩下 8 份"带旁挂文件的包"按目录入库，其中一份与我们现役出货入口同名
+
+- **为什么是它**：§4.39（支 `exp/win/unheld-agent-payload-screen`）把哈希 join 判出的 18 份单文件字节入库并全判负，
+  剩 **8 份唯一字节带 sidecar**，按单文件入库会把它们测成残件（这条当时就写明不在那条里）。
+  这 8 份里最该看的两份：`f7acb3fbab05` ＝ `yhay81/shop-router-0909`（作者最好名次 **253**，`main.py` 只 9,598 字节 ＋ 2 个旁挂件）
+  —— 我们的根 `main.py` 就叫 **shop-router-0909**、也是"薄路由器 ＋ 大 `actions.json`"这个形状，
+  所以这份公开件是整份未握清单里唯一可能**直接对应现役入口那一层**的对象；
+  另一份 `564132a81b71` ＝ 第 34 名 `aurax7` 唯一还没入的那版（`main.py` 8,990 字节 ＋ `actions.json` 5,485,443 字节）。
+  其余：`dmitriigluzdov` 两份 1.0 MB 级 ＋2 件、`e61ca270c3b4` 1,112 字节 ＋3 件、`blacklions` 一族 124 字节 `main.py` ＋ 14 件。
+- **仪器能力这一层是新的**：目录包的身份不是 `main.py` 的哈希——现证 `payloads/0daff10fde40/main.py` 内容哈希是 `ceff28069fb3`，
+  也就是说目录名从来不是按 `main.py` 取的；而 `blacklions` 九个不同版本共用同一份 124 字节 `main.py`、只差旁挂数据，
+  按 `main.py` 命名会把九个不同的包塞进同一个目录名。所以本次身份取**整包内容哈希**（按文件名排序的 `name:sha256` 串联再哈希），
+  写完重读目录逐文件核哈希。
+- **唯一变化**：只换入库方式与被测对象。8 份**整包**入 `payloads/<package_sha12>/`，各自对在槽关阀跑镜像双座同种子配对；
+  外部字节一个都不动（不拧常数）、不改判定线、不改簇定义。
+- **冻结对照**：`75fa1c89dde4`＝在槽 `56642868` 的本体。开门者再补 `20fe549dd457`（在槽 `56646184` 的本体）与
+  `80b97ae30c0f`（基座＝第32卡定的 promotion control），并在第二条独立带次复现符号。
+- **停止条件**：① 入库自证：写完后重读目录，每个文件的 sha256 必须等于登记值，且目录名等于整包哈希前 12 位；
+  ② 交付探每份 2 种子 × 双座，要求 `DONE`、720 步、0 非法；**跑不起来的报成"入库方式仍不足以复现"，不得当成它弱**
+  （第 49/50 卡量到过：多文件包与原生件按单文件入库会得出假缺陷）；
+  ③ 屏幕＝每份对 `75fa1c89dde4` 一条边 × 16 簇 × 双座，`|每簇中位| > 500` 且 `> 2×SE` 且**方向是外部包赢**才算开门；
+  ④ 全不开门 ⇒ 直报"带旁挂文件这一批也拿不到可晋级增益，未握集合到此量尽"并停；
+  ⑤ 一律不上传。带次 `16300-16331`：`check_seed_band_free.py --strict` 退出 0 且自带"缓存已有 0 行"。
+- **算力**：入库 8 份（拉取＋抽取＋整包哈希核验）＋交付探 32 局＋屏幕 ≤8 条边 × 32 局 ＝ **≤288 局**，`--workers 4`
+  （现读可用内存 4.27 GB／15.7 GB）≈ 10 分钟。class `PRODUCTION_CANDIDATE`；
+  上传、换槽、带次登记、`restore_eligible`、push 归操作者。
+- **契约测**：`tests/t0_contract/test_held_kernel_hash_join.py` 新增一条——同一份 124 字节 `main.py` ＋不同旁挂件必须落到**两个不同目录**，
+  且第二次跑同一批字节不得报错（幂等复用）。
+- **判定（2026-09-28T20:50Z，带次 `16300-16301` 交付探＋`16302-16317` 屏幕，224 局）**：
+  **`DECIDED_SIDECAR_PACKAGES_NOT_STRONGER_TEN_NOT_MEASURABLE`** ⇒ 停止条件④成立：能跑的都不比在槽那支强，
+  跑不起来的如实报成入库能力不足，**不上传、不拧外部常数、不加带次**。
+  - **入库对象数被仪器纠正了一次**：简报按 `main.py` 哈希写"8 份"，整包哈希实际分出 **16 个目录包**
+    （`blacklions` 十个版本共用一份 124 字节 `main.py`、只差旁挂数据 ⇒ 按 `main.py` 命名会把十个包压成一个）。
+    这条不是修辞：`payloads/0daff10fde40/main.py` 的内容哈希是 `ceff28069fb3`，证明目录名从来不是 `main.py` 哈希。
+  - **能跑的 5 份（每簇中位，正＝在槽关阀 `75fa1c89dde4` 领先）**：
+    `f23c4b0e3d25` ＝ `yhay81/shop-router-0908`（作者名次 253）**+9,132.5**（se 2,508.5、16/0）；
+    `4a75e9b41711` ＝ `aurax7/shop-router-reactive-v2`（第 34 名唯一没入的那版）**+7,884.5**（se 2,523.7、16/0）；
+    `d763ba1cbf72` ＝ `yhay81/shop-router-0909`（与我们现役入口同名）**+7,601.0**（se 2,512.2、16/0）；
+    `234bb1697857` ＝ `dmitriigluzdov/one-more-wheat`（368）+428.5（se 207.1、13/16）＝**未分辨**（在 500 地板下）；
+    `e0fffa20aa79` ＝ `dmitriigluzdov/more-wheat-smarter-sales`（368）−46.5（se 128.0、6/10）＝**未分辨**。
+    三条过门边方向都是**我方赢**，所以"外部包更强"一句不成立。那两条未分辨要说清含义：
+    这两份 368 名的公开件与在槽那支**在同一档**（±430/簇），既没打赢也不弱一个数量级——
+    但它们离资助线 `+700/簇` 的差距是负的，而且 500 以下按本仓实测就是硬币（250-500 段跨带同意率 53%），
+    所以不加带次、不写"它等于我们"。
+  - **跑不起来的 11 份，成因逐条钉死（这就是"入库能力不足"，不是包弱）**：
+    ① 10 份 `blacklions/*`：`main.py` 写的是 `from kaggriculture.agents.scenario_agent import agent`，
+      而我们的抽取器 `tools/opponent_shelf.py:482` 是 `name = Path(match.group(1)).name`——**它把 notebook 声明的相对路径压平成文件名**，
+      于是 `kaggriculture/agents/scenario_agent.py` 变成 `scenario_agent.py`，包自己引不到自己。
+      44 条错误行里 40 条是 `ModuleNotFoundError: No module named 'kaggriculture'`。
+      按该作者 `manifest.json` 写的 `source: "src/kaggriculture"`，他公开的是**源码树**而不是 Kaggle 归档根，
+      要测它得先决定归档根怎么摆（作者各不相同），这属改共享仪器的设计选择，**本轮不半改**，只把成因钉在这里。
+      随行记一条潜在缺陷（未修，因为它会改所有消费方的产物身份）：压平同名文件会**静默覆盖**——
+      两个目录里同名的件在我们库里只剩一份。
+    ② 1 份 `dmitriigluzdov/two-coins-one-sheep`（`7ab6fe12e44c`）：`main.py` 读同目录 `actions.json`，
+      而作者的 notebook 根本没公开那个文件 ⇒ 4 条 `FileNotFoundError`。这一份是**作者自己没法单包跑**。
+  - **合起来对"漏扫"这句的最终回答**：第 1–500 名公开作者、79 个 kernel 已全部判到并尽量量到——
+    29 行已握、16 行未握且没有可加载 agent、16 份自足字节全判负（§4.39）、5 份能跑的目录包不过门（本条）、
+    11 份因入库/作者缺件跑不起来（成因如上）。**没有任何一份公开字节在配对门上赢过槽内那支。**
+    榜分与名次不进判据；上传、换槽、带次登记、`restore_eligible`、push 归操作者。
+  - 证据：`src/agent/experiments/results/sidecar-package-intake/{hash_join_packs_staged.json,pack_screen_edges_band16302.json,delivery_probe_summary.json,decision.json}`；
+    带次 `16300-16331` 写进本次 `decision.json`，正式登记归操作者。
 
 
 ## 5. 证据与维护规则

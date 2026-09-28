@@ -161,6 +161,43 @@ def test_staging_writes_the_hash_name_and_refuses_a_half_package(monkeypatch, tm
     assert "staged_now" not in rows[refs[1]], "the sidecar package was staged as half an agent"
 
 
+def test_packages_with_the_same_main_file_get_their_own_directory(monkeypatch, tmp_path):
+    """Nine blacklions versions ship one 124-byte `main.py` and different sidecars."""
+    refs = ["blacklions/v11", "blacklions/v12"]
+    census = write_census(tmp_path / "census.json", refs)
+    store = tmp_path / "store"
+    store.mkdir()
+    fake_network(monkeypatch, {refs[0]: HELD_BYTES, refs[1]: HELD_BYTES})
+
+    def extract_packs(notebook, workdir):
+        workdir = Path(workdir)
+        workdir.mkdir(parents=True, exist_ok=True)
+        (workdir / "main.py").write_bytes(HELD_BYTES)
+        (workdir / "data.json").write_text("v11" if "v11" in str(notebook) else "v12", encoding="utf-8")
+        return {"main.py": "cell", "data.json": "cell"}
+
+    monkeypatch.setattr(HJJ, "extract_notebook", extract_packs)
+    out = tmp_path / "join.json"
+    code = HJJ.main(["--census", str(census), "--max-rank", "100", "--stage-unheld", "--stage-packs",
+                     "--pull-root", str(tmp_path / "pulls"), "--store", str(store), "--out", str(out)])
+    document = json.loads(out.read_text(encoding="utf-8"))
+    rows = {r["ref"]: r for r in document["rows"]}
+    packs = [rows[ref]["staged_pack"] for ref in refs]
+    assert code == 0
+    assert len(set(packs)) == 2, "identical main.py with different sidecars must not collapse into one pack"
+    for ref, pack in zip(refs, packs):
+        assert (store / pack / "main.py").read_bytes() == HELD_BYTES
+        assert rows[ref]["package_sha256"].startswith(pack)
+    # a second pass over the same bytes reuses the directory instead of failing
+    code_again = HJJ.main(["--census", str(census), "--max-rank", "100", "--stage-unheld", "--stage-packs",
+                           "--pull-root", str(tmp_path / "pulls2"), "--store", str(store),
+                           "--out", str(tmp_path / "join2.json")])
+    document_again = json.loads((tmp_path / "join2.json").read_text(encoding="utf-8"))
+    rows_again = {r["ref"]: r for r in document_again["rows"]}
+    assert code_again == 0
+    assert all(rows_again[ref].get("staged_pack") in packs for ref in refs)
+
+
 def test_a_census_without_provenance_is_refused(monkeypatch, tmp_path):
     census = tmp_path / "census.json"
     census.write_text(json.dumps({"kind": "x", "released_pool_ceiling": {}}), encoding="utf-8")

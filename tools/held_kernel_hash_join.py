@@ -71,7 +71,48 @@ def ref_name(path: Path) -> str:
     return path.name
 
 
-def judge(ref: str, pull_root: Path, index: dict, store: Path = None) -> dict:
+def package_identity(files: dict) -> str:
+    """One hash for a whole multi-file package: sorted `name:sha256` of every file it ships.
+
+    A pack directory's name is a free label, and the existing packs are not named after their own
+    `main.py` (measured: `payloads/0daff10fde40/main.py` hashes to `ceff28069fb3`). Several of the
+    unheld authors here ship a 124-byte `main.py` that stays identical across nine versions while
+    the sidecar data changes, so identity has to cover the sidecars or nine different packages
+    would be staged as one.
+    """
+    digest = hashlib.sha256()
+    for name in sorted(files):
+        digest.update("{0}:{1}\n".format(name, files[name]).encode("utf-8"))
+    return digest.hexdigest()
+
+
+IDENTITY_FILE = "pack-identity.json"
+
+
+def stage_pack(bodies: dict, store: Path) -> dict:
+    """Write a whole multi-file package into the store and verify the tree after writing it."""
+    hashes = {name: hashlib.sha256(data).hexdigest() for name, data in bodies.items()}
+    pkg = package_identity(hashes)
+    target = store / pkg[:12]
+    if target.is_dir():
+        existing = {q.name: hashlib.sha256(q.read_bytes()).hexdigest()
+                    for q in target.iterdir() if q.is_file() and q.name != IDENTITY_FILE}
+        if existing != hashes:
+            return {"pack_skipped": "directory with this package hash holds different bytes"}
+    else:
+        target.mkdir(parents=True)
+        for name, data in bodies.items():
+            (target / name).write_bytes(data)
+    written = {q.name: hashlib.sha256(q.read_bytes()).hexdigest()
+               for q in target.iterdir() if q.is_file() and q.name != IDENTITY_FILE}
+    if written != hashes:
+        raise SystemExit("pack directory does not match the bytes it was written from: %s" % target)
+    (target / IDENTITY_FILE).write_text(
+        json.dumps({"package_sha256": pkg, "files": written}, indent=1), encoding="utf-8")
+    return {"staged_pack": target.name, "package_sha256": pkg, "pack_files": sorted(written)}
+
+
+def judge(ref: str, pull_root: Path, index: dict, store: Path = None, stage_packs: bool = False) -> dict:
     pull = pull_source(ref, pull_root)
     if pull["returncode"] != 0:
         return {"ref": ref, "verdict": "PULL_ERROR", "stderr_tail": pull["stderr"][:200]}
@@ -87,13 +128,15 @@ def judge(ref: str, pull_root: Path, index: dict, store: Path = None) -> dict:
             return {"ref": ref, "verdict": "PULL_ERROR", "note": "no notebook and no single script"}
         agent = workdir / "main.py"
         agent.write_bytes(scripts[0].read_bytes())
-        return verdict_for(ref, workdir, agent, index, extracted={"main.py": "script"}, store=store)
+        return verdict_for(ref, workdir, agent, index, {"main.py": "script"}, store=store,
+                           stage_packs=stage_packs)
     extracted = extract_notebook(notebook, workdir)
-    return verdict_for(ref, workdir, workdir / "main.py", index, extracted, store=store)
+    return verdict_for(ref, workdir, workdir / "main.py", index, extracted, store=store,
+                       stage_packs=stage_packs)
 
 
 def verdict_for(ref: str, workdir: Path, main_path: Path, index: dict, extracted: dict,
-                store: Path = None) -> dict:
+                store: Path = None, stage_packs: bool = False) -> dict:
     try:
         if "main.py" not in extracted or not main_path.is_file():
             return {"ref": ref, "verdict": "NO_LOADABLE_AGENT"}
@@ -107,10 +150,18 @@ def verdict_for(ref: str, workdir: Path, main_path: Path, index: dict, extracted
             "staged_as": index.get(sha),
             "sidecar_files": sidecars,
         }
-        if store is not None and row["verdict"] == "MISSING_LOADABLE_AGENT" and not sidecars:
-            # staged_as means "a file with these bytes was already here"; staged_now is this run's own write.
-            row["staged_now"] = stage_agent(main_path, sha, store)["staged_as"]
-            index[sha] = row["staged_as"] or row["staged_now"]
+        if store is not None and row["verdict"] == "MISSING_LOADABLE_AGENT":
+            if not sidecars:
+                # staged_as means "a file with these bytes was already here"; staged_now is this run's own write.
+                row["staged_now"] = stage_agent(main_path, sha, store)["staged_as"]
+                index[sha] = row["staged_as"] or row["staged_now"]
+            elif stage_packs:
+                bodies = {"main.py": main_path.read_bytes()}
+                for extra in sidecars:
+                    path = workdir / extra
+                    if path.is_file():
+                        bodies[extra] = path.read_bytes()
+                row.update(stage_pack(bodies, store))
         return row
     finally:
         for path in workdir.rglob("*"):
@@ -128,6 +179,9 @@ def main(argv=None) -> int:
     ap.add_argument("--store", type=Path, default=DEFAULT_STORE)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--limit", type=int, default=0, help="judge only the first N refs (dry run)")
+    ap.add_argument("--stage-packs", action="store_true",
+                    help="with --stage-unheld, also write multi-file packages into the store as "
+                         "pack directories named after the hash of the whole file set")
     ap.add_argument("--stage-unheld", action="store_true",
                     help="write each self-contained unheld agent into the payload store; a package "
                          "with sidecars is never staged, because half a tape player is not the agent")
@@ -153,7 +207,8 @@ def main(argv=None) -> int:
     index = store_index(store)
     rows, missing = [], []
     for rank, score, team, ref in refs:
-        row = judge(ref, pull_root, index, store if args.stage_unheld else None)
+        row = judge(ref, pull_root, index, store if args.stage_unheld else None,
+                    stage_packs=args.stage_packs)
         row.update(best_rank=rank, team_name=team, team_score=score)
         if row["verdict"] not in VERDICTS:
             raise SystemExit(f"no verdict for {ref}")
