@@ -1,0 +1,71 @@
+{
+ "kind": "ladder_entry_resolution_defect_correction",
+ "measured_at_utc": "2026-09-28T22:47:08.668135+00:00",
+ "source": "python src/agent/experiments/results/edge-additivity-check/entry_defect_magnitude.py",
+ "defect": "oss_ladder.one() used to call module.agent; Kaggle runs the last module-level callable (kaggle_environments.agent.get_last_callable)",
+ "payloads_affected": {
+  "20fe549dd457": "_e363_agent",
+  "98df1455ad92": "v15_submission_entry",
+  "d6565929be52": "v15_submission_entry"
+ },
+ "population_wrapper_is_equivalent": "two seeds played through both callables gave byte-identical cash ([75750, 76304] and [77267, 77409]); v15_submission_entry returns agent(...), so edges against population are NOT retracted",
+ "games": {
+  "rerun": 2052,
+  "errors": 0,
+  "illegal_rows": 0,
+  "seed_bands": [
+   "15000-15512 (reused)",
+   "11026-11538 (reused)"
+  ],
+  "cache_written": ".scratch/entry_fixed_cache (shared ladder cache untouched, no new band)"
+ },
+ "edges": [
+  {
+   "edge": "valve-off vs v53",
+   "identity": [
+    "75fa1c89dde4",
+    "20fe549dd457"
+   ],
+   "band": "15000-15512",
+   "clusters": 513,
+   "recorded_median_old_entry": 966.0,
+   "recorded_se_old_entry": 50.8,
+   "corrected_median": 886.0,
+   "corrected_se": 49.0,
+   "corrected_positive_clusters": 448,
+   "paired_shift_median": -16.0,
+   "paired_shift_se": 49.8,
+   "gate_resolves_at_500_coins": true
+  },
+  {
+   "edge": "nb3 vs v53",
+   "identity": [
+    "e9f4024bd018",
+    "20fe549dd457"
+   ],
+   "band": "11026-11538",
+   "clusters": 513,
+   "recorded_median_old_entry": 664.0,
+   "recorded_se_old_entry": 87.7,
+   "corrected_median": 255.0,
+   "corrected_se": 78.1,
+   "corrected_positive_clusters": 306,
+   "paired_shift_median": -210.0,
+   "paired_shift_se": 58.7,
+   "gate_resolves_at_500_coins": false
+  }
+ ],
+ "triangle_T2_with_corrected_entry": {
+  "clusters": 513,
+  "residual_median": -299.0,
+  "residual_se": 41.4,
+  "residual_in_standard_errors": 7.22,
+  "verdict": "NOT_ADDITIVE",
+  "edges": {
+   "valve_off_minus_base": -78.0,
+   "base_minus_v53": 536.0,
+   "valve_off_minus_v53_corrected_entry": 886.0
+  }
+ },
+ "triangle_T1_unaffected": "valve-off, base and nb3 all resolve to `agent` under both rules"
+}
