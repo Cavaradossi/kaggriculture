@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -29,6 +30,9 @@ DEFAULT_EXTRACT_ROOT = DEFAULT_RESEARCH_ROOT / "extracted_agents"
 DEFAULT_ARTIFACT_REGISTRY = ROOT / "replay_catalog" / "submission_artifacts.json"
 DEFAULT_SUBMISSION_LEDGER = ROOT / "docs" / "SUBMISSIONS.md"
 DEFAULT_LINEAGE_DAG = ROOT / "replay_catalog" / "references" / "oss-lineage-dag.json"
+# The ladder stages every payload it has measured under its content hash, and that store - not the
+# lineage graph - is what "we already hold this" has to be checked against.
+DEFAULT_PAYLOAD_DIR = Path(os.environ.get("KAG_OSS_LADDER_ROOT", str(ROOT))) / ".research/oss_reproduce_20260921/payloads"
 
 HASH_PATTERN = re.compile(r"\b[0-9a-f]{64}\b")
 SUBMISSION_ID_PATTERN = re.compile(r"\b56\d{6}\b")
@@ -222,9 +226,30 @@ def shipped_identity_index(artifact_registry: Path = DEFAULT_ARTIFACT_REGISTRY,
     return index
 
 
-def library_identity_index(lineage_dag: Path = DEFAULT_LINEAGE_DAG) -> dict:
+def staged_payload_hashes(payload_dir: Path) -> dict:
+    """Content hashes of every payload this repository has already measured.
+
+    The lineage graph only knows objects that were merged into it, so a notebook re-published
+    under a new slug but byte-identical to something already on the ladder used to be reported
+    as new code, while a genuinely new file whose seed-0 PASS digest matched an old agent was
+    reported as already held. Both verdicts were wrong in the same run on 2026-09-28, so the
+    byte comparison now reads the payload store itself.
+    """
+    found = {}
+    if not payload_dir.is_dir():
+        return found
+    for path in sorted(payload_dir.glob("*.py")):
+        _add(found, hashlib.sha256(path.read_bytes()).hexdigest(), "payloads/%s" % path.name)
+    return found
+
+
+def library_identity_index(lineage_dag: Path = DEFAULT_LINEAGE_DAG,
+                           payload_dir: Path = DEFAULT_PAYLOAD_DIR) -> dict:
     """Hashes and seed-0 PASS digests of public objects already held locally."""
     index = {"hashes": {}, "digests": {}}
+    for sha, references in staged_payload_hashes(payload_dir).items():
+        for reference in references:
+            _add(index["hashes"], sha, reference)
     if not lineage_dag.is_file():
         return index
     graph = json.loads(lineage_dag.read_text(encoding="utf-8"))
@@ -260,11 +285,16 @@ def novelty(record: dict, shipped: dict, library: dict) -> dict:
     if upstream_matches:
         return {"verdict": "UPDATED_VERSION_OF_SHIPPED", "matched_against": upstream_matches,
                 "registry_gap": not any(item.startswith("registry:") for item in upstream_matches)}
-    held = [item for item in library["hashes"].get(main_sha, []) if item != own_node]
-    if digest:
-        held += [item for item in library["digests"].get(digest, []) if item != own_node]
-    if held:
-        return {"verdict": "ALREADY_IN_LOCAL_LIBRARY", "matched_against": held,
+    by_hash = [item for item in library["hashes"].get(main_sha, []) if item != own_node]
+    if by_hash:
+        return {"verdict": "ALREADY_IN_LOCAL_LIBRARY", "matched_against": by_hash,
+                "matched_channel": "content_hash", "bytes_are_new": False, "registry_gap": False}
+    by_digest = [item for item in library["digests"].get(digest, []) if item != own_node] if digest else []
+    if by_digest:
+        # Same seed-0 PASS behaviour, different bytes. Not the same claim as a byte match, and a
+        # reader has to be able to tell them apart: only the byte match means we already hold it.
+        return {"verdict": "ALREADY_IN_LOCAL_LIBRARY", "matched_against": by_digest,
+                "matched_channel": "identity_probe_digest", "bytes_are_new": True,
                 "registry_gap": False}
     return {"verdict": "NEW_BYTES_NOT_PREVIOUSLY_HELD", "matched_against": [],
             "registry_gap": False}

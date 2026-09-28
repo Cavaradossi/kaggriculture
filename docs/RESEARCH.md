@@ -1590,3 +1590,17 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
   - **这条把路线 §3 第⓪项补完了**（先枚举 θ 再学 `V`）：**θ 本身没有可晋级档位**，
     这反过来解释了 §4.21 的 Ridge 头与更早的价值头为什么都是负的——**没有 θ 增益可让学出来的 `V` 去拿**。
   - 证据：`src/agent/experiments/results/base-release-valve-theta-grid/`（`variants.json` 十格字节、`gate_band11603.json` 含语义与逐格分布）。
+- **判定（2026-09-28 09:3xZ，6 个最新笔记本抓取＋1 个新可加载 agent、64 局筛查，0 error／0 非法）**：
+  **停止条件③：09-28 的公开件里没有能推翻基座的东西。**
+  - 六个最新笔记本（按 `lastRunTime`，含 09-28 当天两个）里 **4 个 `NO_LOADABLE_AGENT`**（抽不出可加载 agent），
+    1 个字节与在库载荷逐位相同（`ec8851db556a`＝guruprasaathas v53e01，早已量过），
+    只有 **`36812d632b18`（flexonafft/multi-route-farming-agent，494,061 B）是新字节**。
+  - 那一格对基座 **每簇中位 −654.5（se 338.4、6/16 领先）**＝没过门且方向为负；对 `nb3` **−950.0（se 417.1、5/16）**＝**`nb3` 过门打赢它**。
+    ⇒ 外源没有出现更强物体，**基座仍无人能推翻**。
+- **仪器修复（本轮实测两处判词都错，已改＋加测试）**：`tools/open_source_lineage_ingest.py` 的"库内已持有"只查 22 节点的 lineage 图，
+  不扫 `payloads/` 里已量的 323 个载荷 ⇒ `ec8851db556a`（**在库**）被判 `NEW_BYTES_NOT_PREVIOUSLY_HELD`、
+  `36812d632b18`（**新字节**）因 seed-0 PASS 摘要相同被判 `ALREADY_IN_LOCAL_LIBRARY`。
+  现在库索引并入选中载荷库的内容哈希（`library_hashes_indexed` 22 → **326**），并且**字节匹配与行为匹配分成两个通道**
+  （`matched_channel=content_hash` 与 `identity_probe_digest`，后者附 `bytes_are_new: true`），
+  `tests/t0_contract/test_open_source_lineage_ingest.py` 三条新测试把这三件事钉住。
+  **一条自留提醒**：我为做哈希核对把 `36812d632b18` 落进了 `payloads/`，所以"重打分"之后它显示为在库——**筛查时刻它是新的**，两个时刻的状态都写在这里，不事后追改判词。
