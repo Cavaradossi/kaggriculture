@@ -1614,6 +1614,39 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
   上传、换槽、带次登记、`restore_eligible`、push 归操作者。
 - **契约测**：`tests/t0_contract/test_held_kernel_hash_join.py` 新增一条——同一份 124 字节 `main.py` ＋不同旁挂件必须落到**两个不同目录**，
   且第二次跑同一批字节不得报错（幂等复用）。
+- **判定（2026-09-28T20:50Z，带次 `16300-16301` 交付探＋`16302-16317` 屏幕，224 局）**：
+  **`DECIDED_SIDECAR_PACKAGES_NOT_STRONGER_TEN_NOT_MEASURABLE`** ⇒ 停止条件④成立：能跑的都不比在槽那支强，
+  跑不起来的如实报成入库能力不足，**不上传、不拧外部常数、不加带次**。
+  - **入库对象数被仪器纠正了一次**：简报按 `main.py` 哈希写"8 份"，整包哈希实际分出 **16 个目录包**
+    （`blacklions` 十个版本共用一份 124 字节 `main.py`、只差旁挂数据 ⇒ 按 `main.py` 命名会把十个包压成一个）。
+    这条不是修辞：`payloads/0daff10fde40/main.py` 的内容哈希是 `ceff28069fb3`，证明目录名从来不是 `main.py` 哈希。
+  - **能跑的 5 份（每簇中位，正＝在槽关阀 `75fa1c89dde4` 领先）**：
+    `f23c4b0e3d25` ＝ `yhay81/shop-router-0908`（作者名次 253）**+9,132.5**（se 2,508.5、16/0）；
+    `4a75e9b41711` ＝ `aurax7/shop-router-reactive-v2`（第 34 名唯一没入的那版）**+7,884.5**（se 2,523.7、16/0）；
+    `d763ba1cbf72` ＝ `yhay81/shop-router-0909`（与我们现役入口同名）**+7,601.0**（se 2,512.2、16/0）；
+    `234bb1697857` ＝ `dmitriigluzdov/one-more-wheat`（368）+428.5（se 207.1、13/16）＝**未分辨**（在 500 地板下）；
+    `e0fffa20aa79` ＝ `dmitriigluzdov/more-wheat-smarter-sales`（368）−46.5（se 128.0、6/10）＝**未分辨**。
+    三条过门边方向都是**我方赢**，所以"外部包更强"一句不成立。那两条未分辨要说清含义：
+    这两份 368 名的公开件与在槽那支**在同一档**（±430/簇），既没打赢也不弱一个数量级——
+    但它们离资助线 `+700/簇` 的差距是负的，而且 500 以下按本仓实测就是硬币（250-500 段跨带同意率 53%），
+    所以不加带次、不写"它等于我们"。
+  - **跑不起来的 11 份，成因逐条钉死（这就是"入库能力不足"，不是包弱）**：
+    ① 10 份 `blacklions/*`：`main.py` 写的是 `from kaggriculture.agents.scenario_agent import agent`，
+      而我们的抽取器 `tools/opponent_shelf.py:482` 是 `name = Path(match.group(1)).name`——**它把 notebook 声明的相对路径压平成文件名**，
+      于是 `kaggriculture/agents/scenario_agent.py` 变成 `scenario_agent.py`，包自己引不到自己。
+      44 条错误行里 40 条是 `ModuleNotFoundError: No module named 'kaggriculture'`。
+      按该作者 `manifest.json` 写的 `source: "src/kaggriculture"`，他公开的是**源码树**而不是 Kaggle 归档根，
+      要测它得先决定归档根怎么摆（作者各不相同），这属改共享仪器的设计选择，**本轮不半改**，只把成因钉在这里。
+      随行记一条潜在缺陷（未修，因为它会改所有消费方的产物身份）：压平同名文件会**静默覆盖**——
+      两个目录里同名的件在我们库里只剩一份。
+    ② 1 份 `dmitriigluzdov/two-coins-one-sheep`（`7ab6fe12e44c`）：`main.py` 读同目录 `actions.json`，
+      而作者的 notebook 根本没公开那个文件 ⇒ 4 条 `FileNotFoundError`。这一份是**作者自己没法单包跑**。
+  - **合起来对"漏扫"这句的最终回答**：第 1–500 名公开作者、79 个 kernel 已全部判到并尽量量到——
+    29 行已握、16 行未握且没有可加载 agent、16 份自足字节全判负（§4.39）、5 份能跑的目录包不过门（本条）、
+    11 份因入库/作者缺件跑不起来（成因如上）。**没有任何一份公开字节在配对门上赢过槽内那支。**
+    榜分与名次不进判据；上传、换槽、带次登记、`restore_eligible`、push 归操作者。
+  - 证据：`src/agent/experiments/results/sidecar-package-intake/{hash_join_packs_staged.json,pack_screen_edges_band16302.json,delivery_probe_summary.json,decision.json}`；
+    带次 `16300-16331` 写进本次 `decision.json`，正式登记归操作者。
 
 
 ## 5. 证据与维护规则

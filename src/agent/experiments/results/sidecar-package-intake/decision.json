@@ -1,0 +1,31 @@
+{
+ "kind": "experiment_decision",
+ "card": "CARD-SIDECAR-PACKAGE-INTAKE-20260928",
+ "brief": "docs/RESEARCH.md section 4.40 (route brief 23)",
+ "branch": "exp/win/sidecar-package-intake",
+ "decided_at_utc": "2026-09-28T20:50:00Z",
+ "verdict": "DECIDED_SIDECAR_PACKAGES_NOT_STRONGER_TEN_NOT_MEASURABLE",
+ "stop_condition_invoked": "condition 4: none of the five packages that could run clears the gate in its own direction, so the brief stops; the eleven that could not run are reported as an intake limitation with a pinned cause, not as weak packages",
+ "seed_bands": ["16300-16301 delivery probe", "16302-16317 screen"],
+ "seed_band_registration": "recorded here only; formal registration into src/agent/experiments/prereg/seed_registry.json belongs to the operator",
+ "band_free_evidence": "check_seed_band_free.py --strict --band 16300-16331 exited 0 and reported 0 rows already in the ladder cache",
+ "games": {"delivery_probe": 64, "screen": 160, "total": 224},
+ "screen_error_rows": 0,
+ "screen_illegal_rows": 0,
+ "object_count_corrected_by_the_instrument": "the brief counted 8 unique bytes by main.py hash; whole-package hashing produced 16 pack directories, because ten blacklions versions share one 124-byte main.py and differ only in sidecar data. Proof that a pack directory is not named after main.py: payloads/0daff10fde40/main.py hashes to ceff28069fb3",
+ "edges_valve_minus_pack": [
+  {"pack": "f23c4b0e3d25", "object": "yhay81/shop-router-0908", "author_best_rank": 253, "median": 9132.5, "se": 2508.5, "pos_neg": "16/0", "verdict": "gate clears, our byte wins"},
+  {"pack": "4a75e9b41711", "object": "aurax7/kaggriculture-shop-router-reactive-v2", "author_best_rank": 34, "median": 7884.5, "se": 2523.7, "pos_neg": "16/0", "verdict": "gate clears, our byte wins"},
+  {"pack": "d763ba1cbf72", "object": "yhay81/shop-router-0909, the same shape as our own shipping entry", "author_best_rank": 253, "median": 7601.0, "se": 2512.2, "pos_neg": "16/0", "verdict": "gate clears, our byte wins"},
+  {"pack": "234bb1697857", "object": "dmitriigluzdov/one-more-wheat", "author_best_rank": 368, "median": 428.5, "se": 207.1, "pos_neg": "13/3", "verdict": "UNDIFFERENTIATED, under the 500-coin floor; not treated as equal strength and not chased with more clusters"},
+  {"pack": "e0fffa20aa79", "object": "dmitriigluzdov/more-wheat-smarter-sales", "author_best_rank": 368, "median": -46.5, "se": 128.0, "pos_neg": "6/10", "verdict": "UNDIFFERENTIATED"}
+ ],
+ "packages_that_could_not_run": {
+  "count": 11,
+  "cause_blacklions_ten_packs": "their main.py imports kaggriculture.agents.scenario_agent while tools/opponent_shelf.py:482 writes extracted files as Path(match.group(1)).name, flattening the directory the author declared, so the package cannot import itself. 40 of the 44 error rows read ModuleNotFoundError: No module named 'kaggriculture'. The author's manifest declares source: src/kaggriculture, i.e. he published a source tree rather than a Kaggle archive root, so measuring them needs a per-author archive-root rule - a design change to a shared instrument, deliberately not half-done here",
+  "cause_two_coins_one_sheep": "dmitriigluzdov/two-coins-one-sheep reads actions.json next to main.py, and the author never published that file (4 rows FileNotFoundError) - the published package cannot run by itself",
+  "latent_defect_recorded_not_fixed": "flattening also means two different files that share a basename silently overwrite each other, so a published package could lose a module in our library without any error; fixing it changes the identity of every extracted artifact downstream, so it is reported rather than patched mid-card"
+ },
+ "answer_to_the_scanning_question": "For publishing authors ranked 500 or better: 79 kernels judged, 29 rows held by content hash, 16 rows with no loadable agent, 16 self-contained bytes all screened and losing (card 4.39), 5 runnable packs screened and none stronger (this card), 11 packs not runnable for the pinned reasons above. No public byte in this slice beats the in-slot package on the paired gate.",
+ "next_action_rule": "This is the third consecutive decided card in the external-code lane with nothing passing the gate, so under AGENTS.md the next action is STOP_AND_REPORT or an explicit portfolio request, not a fourth screen. Upload, slot content, seed-band registration, restore_eligible and push belong to the operator."
+}

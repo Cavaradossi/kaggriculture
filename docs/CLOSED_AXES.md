@@ -189,6 +189,9 @@
 | 关掉首次磁带解析省时 | 判否（不可关） | 5.1 MB 磁带解析在 `main.py:196` 首次调用、**42.6 ms、一次性**，它就是策略本身 | `CARD-OVERAGE-AWARE-DEGRADE-20260921`（同表上一行的卡，同一次运行的另一臂） | — | `RESEARCH §6` |
 | 补坏输入的兜底漏洞 | 判否（无洞可补） | 坏 `actions.json`、缺 `town` 块、缺 `remainingOverageTime`、空观测、负储备五种输入都返回 schema 合法动作，**800 次强制调用逐条验证** | `CARD-OVERAGE-AWARE-DEGRADE-20260921`（同表上一行的卡，同一次运行的另一臂） | `fallback_probe.json` | `RESEARCH §6` |
 
+| 带旁挂文件的公开目录包（整包换，不改它一个常数） | `DECIDED_SIDECAR_PACKAGES_NOT_STRONGER_TEN_NOT_MEASURABLE` | 5 份能跑的对在槽关阀 `75fa1c89dde4`（每簇中位，正＝我方赢，带次 `16302-16317`、160 局、0 error／0 非法）：`yhay81/shop-router-0908` **+9,132.5**（se 2,508.5、16/0）、`aurax7/shop-router-reactive-v2`（第 34 名作者唯一没入的那版）**+7,884.5**（se 2,523.7、16/0）、`yhay81/shop-router-0909`（与我们现役入口同名）**+7,601.0**（se 2,512.2、16/0）；另两份 368 名的 `dmitriigluzdov` 是 **+428.5**（se 207.1、13/16）与 **−46.5**（se 128.0、6/10）＝未分辨（在 500 地板下，既没赢也不等于我们，不追加带次赌它）。**没有一条边是外部包赢** | `CARD-SIDECAR-PACKAGE-INTAKE-20260928` | `src/agent/experiments/results/sidecar-package-intake/` | `RESEARCH §4.40` |
+| 抽取器把 notebook 声明的相对路径**压平成文件名** | 仪器缺陷，成因钉死、本轮**故意未修** | `tools/opponent_shelf.py:482` 用 `Path(match.group(1)).name` 落盘 ⇒ `blacklions` 十个目录包里 `main.py` 要的 `kaggriculture.agents.scenario_agent` 变成顶层 `scenario_agent.py`，交付探 44 条错误行里 **40 条 `ModuleNotFoundError: No module named 'kaggriculture'`**。该改的是"每个作者的归档根怎么摆"（他 `manifest.json` 写 `source: src/kaggriculture`＝公开的是源码树不是归档根），这是共享仪器的设计选择，不在一张卡里半改。**随行一条未修的潜在静默错误**：不同目录里的同名文件在压平时互相覆盖，一个公开包可以在我们库里少一个模块而不报任何错。另 1 份 `dmitriigluzdov/two-coins-one-sheep` 是**作者自己没公开 `actions.json`**（4 条 `FileNotFoundError`），不是我们入库的问题 | `CARD-SIDECAR-PACKAGE-INTAKE-20260928` | `.../delivery_probe_summary.json` | `RESEARCH §4.40` |
+
 ## 五、证据治理（禁引、撤回、口径）——这些不是实验结论，但违反它们会产出假结论
 
 | 条目 | 状态 | 依据（原文数字） | `RESEARCH §6` |
