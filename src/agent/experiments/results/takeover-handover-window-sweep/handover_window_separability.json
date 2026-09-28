@@ -1,0 +1,80 @@
+{
+ "kind": "handover_window_separability_g0",
+ "captured_at": "2026-09-28T07:50:47.749659+00:00",
+ "source": "python tools/window_profile_contrast.py (score components) plus melon-thin a46d3f67db60 vs population 98df1455ad92 on seeds 9976-9979 through the pinned engine",
+ "windows": [
+  [
+   0,
+   144
+  ],
+  [
+   144,
+   288
+  ],
+  [
+   288,
+   720
+  ]
+ ],
+ "score_components": [
+  [
+   "SELL",
+   1
+  ],
+  [
+   "HIRE",
+   1
+  ],
+  [
+   "PICKUP",
+   1
+  ],
+  [
+   "WATER",
+   1
+  ],
+  [
+   "BUY_PRODUCT",
+   -1
+  ]
+ ],
+ "games": [
+  {
+   "seed": 9976,
+   "melon_score": 320,
+   "population_score": 329,
+   "shape_lead": "population",
+   "game_winner": "melon-thin",
+   "margin": 11312
+  },
+  {
+   "seed": 9977,
+   "melon_score": 326,
+   "population_score": 329,
+   "shape_lead": "population",
+   "game_winner": "melon-thin",
+   "margin": 17283
+  },
+  {
+   "seed": 9978,
+   "melon_score": 326,
+   "population_score": 329,
+   "shape_lead": "population",
+   "game_winner": "melon-thin",
+   "margin": 21083
+  },
+  {
+   "seed": 9979,
+   "melon_score": 326,
+   "population_score": 329,
+   "shape_lead": "population",
+   "game_winner": "melon-thin",
+   "margin": 11365
+  }
+ ],
+ "shape_picks_game_winner": "0/4",
+ "top_pool_reference_score_144_288": 11.5,
+ "top_pool_episodes": 40,
+ "verdict": "DECIDED_WINDOW_NOT_SEPARABLE",
+ "note": "The recorded top-pool winner shape (more sell orders, fewer market input buys, more watering and pickup in the same window) does not pick which of our two halves wins the same window: it favours the seat that lost the pairing. So the handover step cannot be chosen from this read, and stage G1 is not run."
+}

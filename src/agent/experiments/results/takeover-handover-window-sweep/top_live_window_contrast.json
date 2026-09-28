@@ -1,0 +1,401 @@
+{
+ "kind": "top_live_winner_loser_window_contrast",
+ "captured_at": "2026-09-28T07:49:04.327871+00:00",
+ "source": "python tools/window_profile_contrast.py --replay replay/reference/top-live/episodes/*.json* --pairs 40 --seed 9976 --out src/agent/experiments/results/takeover-handover-window-sweep/top_live_window_contrast.json",
+ "replay_glob": "replay/reference/top-live/episodes/*.json*",
+ "episodes_attempted": 40,
+ "episodes_used": 40,
+ "episodes_skipped": 0,
+ "windows": [
+  "0-144",
+  "144-288",
+  "288-720"
+ ],
+ "steps_per_day": 24,
+ "winner_margin_coins": {
+  "median": 4255.5
+ },
+ "note": "Winner minus loser within the same episode, so market, prices and opponent are shared by construction. This says where actions happen, not what they would have been worth: the winning seat is the winner by definition. Nothing here is a promotion claim.",
+ "median_winner_minus_loser": {
+  "BUILD_COOP": {
+   "0-144": {
+    "median": 0.0,
+    "mean": 0.0,
+    "share_winner_higher": 0.05,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 0.0,
+    "mean": 0.2,
+    "share_winner_higher": 0.375,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": 0.0,
+    "mean": -0.2,
+    "share_winner_higher": 0.1,
+    "pairs": 40
+   }
+  },
+  "BUILD_PASTURE": {
+   "0-144": {
+    "median": 0.0,
+    "mean": 0.0,
+    "share_winner_higher": 0.45,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": -0.5,
+    "mean": -0.3,
+    "share_winner_higher": 0.3,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": 0.0,
+    "mean": -0.3,
+    "share_winner_higher": 0.15,
+    "pairs": 40
+   }
+  },
+  "BUY_ANIMAL": {
+   "0-144": {
+    "median": 0.0,
+    "mean": 0.6,
+    "share_winner_higher": 0.2,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 0.0,
+    "mean": 0.1,
+    "share_winner_higher": 0.375,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": 0.0,
+    "mean": -0.1,
+    "share_winner_higher": 0.2,
+    "pairs": 40
+   }
+  },
+  "BUY_LAND": {
+   "0-144": {
+    "median": 0.0,
+    "mean": -0.3,
+    "share_winner_higher": 0.075,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 0.0,
+    "mean": 0.1,
+    "share_winner_higher": 0.275,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": 0.0,
+    "mean": -0.1,
+    "share_winner_higher": 0.0,
+    "pairs": 40
+   }
+  },
+  "BUY_PRODUCT": {
+   "0-144": {
+    "median": 0.0,
+    "mean": -13.8,
+    "share_winner_higher": 0.45,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": -0.5,
+    "mean": -31.3,
+    "share_winner_higher": 0.375,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": -1.0,
+    "mean": -91.0,
+    "share_winner_higher": 0.35,
+    "pairs": 40
+   }
+  },
+  "BUY_SEED": {
+   "0-144": {
+    "median": 1.0,
+    "mean": 2.5,
+    "share_winner_higher": 0.6,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 0.0,
+    "mean": 1.4,
+    "share_winner_higher": 0.4,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": 0.0,
+    "mean": 16.1,
+    "share_winner_higher": 0.45,
+    "pairs": 40
+   }
+  },
+  "CARE": {
+   "0-144": {
+    "median": 0.0,
+    "mean": 0.1,
+    "share_winner_higher": 0.45,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 1.5,
+    "mean": 2.1,
+    "share_winner_higher": 0.525,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": 0.0,
+    "mean": -3.4,
+    "share_winner_higher": 0.475,
+    "pairs": 40
+   }
+  },
+  "COLLECT_FERTILIZER": {
+   "0-144": {
+    "median": 0.0,
+    "mean": 0.0,
+    "share_winner_higher": 0.3,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 0.0,
+    "mean": 1.3,
+    "share_winner_higher": 0.375,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": -5.0,
+    "mean": -0.8,
+    "share_winner_higher": 0.4,
+    "pairs": 40
+   }
+  },
+  "DIG": {
+   "0-144": {
+    "median": 0.0,
+    "mean": 0.1,
+    "share_winner_higher": 0.2,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 0.0,
+    "mean": 0.1,
+    "share_winner_higher": 0.3,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": 0.5,
+    "mean": 0.4,
+    "share_winner_higher": 0.5,
+    "pairs": 40
+   }
+  },
+  "FEED": {
+   "0-144": {
+    "median": 0.0,
+    "mean": 0.3,
+    "share_winner_higher": 0.45,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 0.0,
+    "mean": 1.8,
+    "share_winner_higher": 0.45,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": -20.0,
+    "mean": -9.3,
+    "share_winner_higher": 0.4,
+    "pairs": 40
+   }
+  },
+  "FERTILIZE": {
+   "0-144": {
+    "median": 0.0,
+    "mean": 0.0,
+    "share_winner_higher": 0.0,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 0.0,
+    "mean": -0.2,
+    "share_winner_higher": 0.175,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": 11.5,
+    "mean": 12.6,
+    "share_winner_higher": 0.675,
+    "pairs": 40
+   }
+  },
+  "HARVEST": {
+   "0-144": {
+    "median": 0.0,
+    "mean": -0.9,
+    "share_winner_higher": 0.375,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 0.0,
+    "mean": -1.4,
+    "share_winner_higher": 0.4,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": -1.5,
+    "mean": 1.5,
+    "share_winner_higher": 0.45,
+    "pairs": 40
+   }
+  },
+  "HIRE": {
+   "0-144": {
+    "median": 1.0,
+    "mean": 2.1,
+    "share_winner_higher": 0.525,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 1.5,
+    "mean": 1.7,
+    "share_winner_higher": 0.575,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": 1.5,
+    "mean": -0.3,
+    "share_winner_higher": 0.575,
+    "pairs": 40
+   }
+  },
+  "PICKUP": {
+   "0-144": {
+    "median": 0.0,
+    "mean": 1.4,
+    "share_winner_higher": 0.45,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 3.0,
+    "mean": 4.3,
+    "share_winner_higher": 0.575,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": 1.0,
+    "mean": -1.6,
+    "share_winner_higher": 0.55,
+    "pairs": 40
+   }
+  },
+  "PLACE": {
+   "0-144": {
+    "median": 1.0,
+    "mean": 4.1,
+    "share_winner_higher": 0.525,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 2.0,
+    "mean": 6.7,
+    "share_winner_higher": 0.65,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": 0.0,
+    "mean": 0.9,
+    "share_winner_higher": 0.45,
+    "pairs": 40
+   }
+  },
+  "PLANT": {
+   "0-144": {
+    "median": 0.0,
+    "mean": -0.6,
+    "share_winner_higher": 0.375,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 0.0,
+    "mean": -2.9,
+    "share_winner_higher": 0.35,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": 0.0,
+    "mean": 3.5,
+    "share_winner_higher": 0.45,
+    "pairs": 40
+   }
+  },
+  "SELL": {
+   "0-144": {
+    "median": 4.0,
+    "mean": 30.3,
+    "share_winner_higher": 0.625,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 4.0,
+    "mean": 20.4,
+    "share_winner_higher": 0.65,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": 15.5,
+    "mean": 69.8,
+    "share_winner_higher": 0.5,
+    "pairs": 40
+   }
+  },
+  "SPEND_ALL": {
+   "0-144": {
+    "median": 1.5,
+    "mean": -9.0,
+    "share_winner_higher": 0.55,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": -1.0,
+    "mean": -28.0,
+    "share_winner_higher": 0.475,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": 2.0,
+    "mean": -75.3,
+    "share_winner_higher": 0.55,
+    "pairs": 40
+   }
+  },
+  "WATER": {
+   "0-144": {
+    "median": 2.0,
+    "mean": 3.4,
+    "share_winner_higher": 0.55,
+    "pairs": 40
+   },
+   "144-288": {
+    "median": 2.5,
+    "mean": -0.8,
+    "share_winner_higher": 0.55,
+    "pairs": 40
+   },
+   "288-720": {
+    "median": -5.5,
+    "mean": -11.5,
+    "share_winner_higher": 0.4,
+    "pairs": 40
+   }
+  }
+ }
+}
