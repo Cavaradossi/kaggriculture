@@ -1,0 +1,190 @@
+{
+ "kind": "holding-and-lot-size",
+ "captured_at": "2026-09-29T09:00:18Z",
+ "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe tools/holding_and_lot_size.py --episode-list .scratch/own_all.txt --windows 1-9,10-15,15-21,21-25,25-30 --out src/agent/experiments/results/action-divergence-in-thin-losses/holding_and_lot_size_own.json",
+ "games": 190,
+ "decisive_games": 178,
+ "windows": "1-9,10-15,15-21,21-25,25-30",
+ "by_window": {
+  "days_1_9": {
+   "winner": {
+    "games": 178,
+    "mean_units_held": 13.1,
+    "median_lot_units": 4.0,
+    "sell_orders_per_game": 1.45,
+    "units_posted_per_game": 5.2,
+    "units_posted_per_item_per_game": {
+     "FERTILIZER": 4.7,
+     "WHEAT": 0.4,
+     "WOOL": 0.1,
+     "EGG": 0.0
+    }
+   },
+   "loser": {
+    "games": 178,
+    "mean_units_held": 13.5,
+    "median_lot_units": 4.0,
+    "sell_orders_per_game": 1.53,
+    "units_posted_per_game": 5.3,
+    "units_posted_per_item_per_game": {
+     "FERTILIZER": 4.8,
+     "WHEAT": 0.4,
+     "WOOL": 0.2,
+     "EGG": 0.0,
+     "CARROT": 0.0
+    }
+   }
+  },
+  "days_10_15": {
+   "winner": {
+    "games": 178,
+    "mean_units_held": 49.0,
+    "median_lot_units": 5.0,
+    "sell_orders_per_game": 0.76,
+    "units_posted_per_game": 4.2,
+    "units_posted_per_item_per_game": {
+     "FERTILIZER": 1.7,
+     "WHEAT": 1.1,
+     "EGG": 0.5,
+     "WOOL": 0.4,
+     "MELON": 0.2,
+     "MILK": 0.1,
+     "CARROT": 0.1,
+     "STRAWBERRY": 0.0
+    }
+   },
+   "loser": {
+    "games": 178,
+    "mean_units_held": 49.7,
+    "median_lot_units": 5.0,
+    "sell_orders_per_game": 0.84,
+    "units_posted_per_game": 4.1,
+    "units_posted_per_item_per_game": {
+     "FERTILIZER": 1.9,
+     "WHEAT": 0.6,
+     "MILK": 0.5,
+     "WOOL": 0.5,
+     "MELON": 0.3,
+     "EGG": 0.3
+    }
+   }
+  },
+  "days_15_21": {
+   "winner": {
+    "games": 178,
+    "mean_units_held": 68.3,
+    "median_lot_units": 7.0,
+    "sell_orders_per_game": 4.71,
+    "units_posted_per_game": 768.3,
+    "units_posted_per_item_per_game": {
+     "STRAWBERRY": 140.1,
+     "WHEAT": 126.4,
+     "FERTILIZER": 124.8,
+     "WOOL": 64.7,
+     "EGG": 63.2,
+     "MILK": 63.1,
+     "CARROT": 62.2,
+     "MELON": 61.9,
+     "TOMATO": 61.8
+    }
+   },
+   "loser": {
+    "games": 178,
+    "mean_units_held": 67.9,
+    "median_lot_units": 7,
+    "sell_orders_per_game": 5.11,
+    "units_posted_per_game": 1037.3,
+    "units_posted_per_item_per_game": {
+     "STRAWBERRY": 184.2,
+     "WHEAT": 170.5,
+     "FERTILIZER": 170.2,
+     "WOOL": 87.1,
+     "MILK": 86.3,
+     "EGG": 85.8,
+     "MELON": 84.5,
+     "CARROT": 84.3,
+     "TOMATO": 84.3
+    }
+   }
+  },
+  "days_21_25": {
+   "winner": {
+    "games": 178,
+    "mean_units_held": 85.0,
+    "median_lot_units": 4,
+    "sell_orders_per_game": 4.57,
+    "units_posted_per_game": 33.7,
+    "units_posted_per_item_per_game": {
+     "WOOL": 13.2,
+     "WHEAT": 8.1,
+     "STRAWBERRY": 7.2,
+     "MILK": 2.4,
+     "FERTILIZER": 1.4,
+     "EGG": 0.8,
+     "CARROT": 0.5,
+     "TOMATO": 0.1
+    }
+   },
+   "loser": {
+    "games": 178,
+    "mean_units_held": 86.2,
+    "median_lot_units": 4.0,
+    "sell_orders_per_game": 4.66,
+    "units_posted_per_game": 34.9,
+    "units_posted_per_item_per_game": {
+     "WOOL": 14.4,
+     "WHEAT": 8.3,
+     "STRAWBERRY": 6.8,
+     "MILK": 2.6,
+     "FERTILIZER": 1.7,
+     "EGG": 0.7,
+     "CARROT": 0.1,
+     "MELON": 0.1
+    }
+   }
+  },
+  "days_25_30": {
+   "winner": {
+    "games": 178,
+    "mean_units_held": 82.7,
+    "median_lot_units": 4.0,
+    "sell_orders_per_game": 8.17,
+    "units_posted_per_game": 1898.7,
+    "units_posted_per_item_per_game": {
+     "FERTILIZER": 831.1,
+     "EGG": 265.3,
+     "CARROT": 263.3,
+     "MILK": 258.9,
+     "WHEAT": 254.8,
+     "WOOL": 21.3,
+     "TOMATO": 2.8,
+     "STRAWBERRY": 0.6,
+     "MELON": 0.5
+    }
+   },
+   "loser": {
+    "games": 178,
+    "mean_units_held": 83.7,
+    "median_lot_units": 5.0,
+    "sell_orders_per_game": 8.58,
+    "units_posted_per_game": 3152.4,
+    "units_posted_per_item_per_game": {
+     "FERTILIZER": 1555.6,
+     "WHEAT": 394.1,
+     "CARROT": 391.4,
+     "EGG": 376.5,
+     "MILK": 371.4,
+     "WOOL": 38.7,
+     "TOMATO": 12.9,
+     "STRAWBERRY": 6.2,
+     "MELON": 5.6
+    }
+   }
+  }
+ },
+ "caveats": [
+  "holdings are read from each seat's own private view at the last step of a day, so goods sold during that day are already gone from the number",
+  "a lot's size is what the order asked for, not what filled: refusals are counted at the posted size, which is the behaviour a programme controls",
+  "winner and loser are labelled by the result of the same game, so this is a paired comparison inside a game, not a comparison between opponents"
+ ]
+}
