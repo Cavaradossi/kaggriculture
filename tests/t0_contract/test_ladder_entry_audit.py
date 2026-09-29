@@ -51,6 +51,26 @@ def test_stems_filter_limits_the_audit(tmp_path: Path):
     assert [r["payload"] for r in got] == ["aaa111111111"]
 
 
+def test_payloads_sharing_a_name_prefix_stay_distinguishable(tmp_path: Path):
+    """Known answer for the 09-29 defect: four payloads staged on 09-26 all begin `arrivals2026`,
+    and the audit keyed rows by `stem[:12]`, so four files became one indistinguishable key that no
+    cache row could be joined back to. The key is the ladder's own handle - the full stem - and the
+    content hash rides beside it so byte-identical copies are still visible."""
+    (tmp_path / "arrivals20260926_alpha.py").write_text(AGENT_LAST, encoding="utf-8")
+    (tmp_path / "arrivals20260926_beta.py").write_text(TWO_CALLABLES, encoding="utf-8")
+    rows = {r["payload"]: r for r in A.audit(str(tmp_path))}
+    assert set(rows) == {"arrivals20260926_alpha", "arrivals20260926_beta"}
+    assert rows["arrivals20260926_alpha"]["differs_from_agent"] is False
+    assert rows["arrivals20260926_beta"]["differs_from_agent"] is True
+    assert len({r["content_sha12"] for r in rows.values()}) == 2
+    copy = tmp_path / "arrivals20260926_gamma.py"
+    copy.write_text((tmp_path / "arrivals20260926_alpha.py").read_text(encoding="utf-8"),
+                    encoding="utf-8")
+    again = {r["payload"]: r for r in A.audit(str(tmp_path))}
+    assert (again["arrivals20260926_gamma"]["content_sha12"]
+            == again["arrivals20260926_alpha"]["content_sha12"])
+
+
 def write_row(cache, left, right, seed, seat, entry=None):
     row = {"left": left, "right": right, "seed": seed, "seat": seat, "cash": [1000, 900], "bad": []}
     if entry:
