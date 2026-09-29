@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 REGISTRY = "src/agent/experiments/prereg/seed_registry.json"
+PENDING_LIST = "replay_catalog/references/seed-bands-consumed-pending.json"
 BAND = re.compile(r"^(\d{3,10})-(\d{3,10})$")
 
 
@@ -92,7 +93,29 @@ def cache_rows(lo: int, hi: int, root=None):
     return hits
 
 
-def band_verdict(foreign: int, own: int, strict: bool, played=None) -> str:
+def load_pending(path: Path):
+    """Read the band strings out of the pending-consumption list, ignoring its prose.
+
+    That file is a working store written by agents for the operator: it lists bands whose seeds have
+    already produced games but that are not in `seed_registry.json` yet, because registering a band
+    belongs to the operator. A probe that leaves no ladder rows is invisible to `cache_rows`, so this
+    list is the only record those seeds were burned.
+    """
+    if not Path(path).exists():
+        return []
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return []
+    bands = []
+    for row in doc.get("bands", []):
+        match = BAND.match(str(row.get("band", "")))
+        if match:
+            bands.append(tuple(int(x) for x in match.groups()))
+    return bands
+
+
+def band_verdict(foreign: int, own: int, strict: bool, played=None, pending_rows=0) -> str:
     """FREE only means no copy anywhere claimed it; a claim by this checkout is its own state.
 
     Reporting a band this checkout already reserved as plain FREE let a second card in the
@@ -102,15 +125,23 @@ def band_verdict(foreign: int, own: int, strict: bool, played=None) -> str:
     FREE with exit 0 on a band holding 3,078 already-played rows, and the same on an unreachable
     cache ("unknown"). Under `--strict` a band is only free if nothing was played in it, so both of
     those now refuse. Without `--strict` the row count stays informational, as before.
+
+    Measured again 2026-09-29, because that last sentence was the remaining hole: without `--strict`
+    the tool printed `FREE | rows already in the ladder cache: 168` and exited 0 on seeds that had
+    produced 168 games. Consumed seeds are an observation, not a policy the caller opts into, so
+    `SEEDS_ALREADY_PLAYED` and `PENDING_CONSUMED` now refuse either way. `CACHE_UNREADABLE` stays
+    `--strict`-only: a missing instrument is not evidence that the band was used.
     """
     if foreign:
         return "BLOCKED"
     if own:
         return "CLAIMED_HERE_ONLY"
+    if played:
+        return "SEEDS_ALREADY_PLAYED"
+    if pending_rows:
+        return "PENDING_CONSUMED"
     if strict and played is None:
         return "CACHE_UNREADABLE"
-    if strict and played:
-        return "SEEDS_ALREADY_PLAYED"
     return "FREE"
 
 
@@ -156,7 +187,9 @@ def main(argv=None) -> int:
         parsed += 1
         harvest(doc, who, claims)
     claims = [c for c in claims if c[1] - c[0] <= args.max_span]
+    pending = load_pending((args.root or Path(__file__).resolve().parents[1]) / PENDING_LIST)
     print(f"read {parsed} registry copies, {len(claims)} structured reservations; "
+          f"{len(pending)} bands listed as consumed and awaiting operator registration; "
           f"this checkout is {sorted(mine)}")
 
     bad = 0
@@ -175,7 +208,9 @@ def main(argv=None) -> int:
                 owners.append(owner)
         foreign = {k: v for k, v in groups.items() if not all(is_here(o) for o in v)}
         played = cache_rows(lo, hi, args.root)
-        verdict = band_verdict(len(foreign), len(groups) - len(foreign), args.strict, played)
+        burned = [f"{a}-{b}" for (a, b) in pending if not (b < lo or a > hi)]
+        verdict = band_verdict(len(foreign), len(groups) - len(foreign), args.strict, played,
+                               pending_rows=len(burned))
         print(f"\nband {lo}-{hi}: {verdict} | rows already in the ladder cache: "
               f"{'unknown (set KAG_OSS_LADDER_ROOT)' if played is None else played}")
         for (a, b, where) in sorted(set(groups) - set(foreign)):
@@ -184,7 +219,10 @@ def main(argv=None) -> int:
             shown = ", ".join(owners[:3]) + (f" (+{len(owners) - 3} more copies)"
                                              if len(owners) > 3 else "")
             print(f"  {a}-{b} at {where}\n      claimed by: {shown}")
-        if verdict in ("BLOCKED", "CACHE_UNREADABLE", "SEEDS_ALREADY_PLAYED"):
+        for label in burned:
+            print(f"  listed as consumed but not yet registered: {label}"
+                  f" (operator action: add to {REGISTRY})")
+        if verdict in ("BLOCKED", "CACHE_UNREADABLE", "SEEDS_ALREADY_PLAYED", "PENDING_CONSUMED"):
             bad += 1
         own_only += (not foreign) and bool(groups)
     if bad:
