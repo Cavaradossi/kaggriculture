@@ -76,8 +76,10 @@ def test_the_loader_refuses_an_entry_that_is_not_the_shipped_package_shape(tmp_p
     """The default entry is this branch's root main.py, which is not the deployed agent on every line.
 
     The first reading of the card timed the legacy policy standing at that path on one integration
-    line and reported it as the deployed entry's cost. The shipped package always carries
-    actions.json beside main.py, so that is the discriminator the loader can check by itself.
+    line and reported it as the deployed entry's cost. The production package carries actions.json beside
+    main.py; the submitted file-agent archives of the current lineage carry main.py alone, so that file
+    can no longer be the only discriminator - an unknown shape is still refused, and the caller has to
+    name the shape it is measuring.
     """
     from tools.decision_budget_measure import load_entry
 
@@ -91,5 +93,7 @@ def test_the_loader_refuses_an_entry_that_is_not_the_shipped_package_shape(tmp_p
         raise AssertionError("an entry with no tape beside it must not be measured")
 
     (tmp_path / "actions.json").write_text("{}", encoding="utf-8")
-    module, cold_start_ms = load_entry(stub)
+    module, chosen, cold_start_ms, shape, name = load_entry(stub)
     assert callable(module.agent) and cold_start_ms >= 0.0
+    assert (name, shape) == ("agent", "root-with-actions")
+    assert chosen is module.agent
