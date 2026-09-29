@@ -54,11 +54,11 @@ def test_panel_orders_by_held_rate_and_drops_records_without_enough_games():
 
     assert [row["submission_id"] for row in ranked] == ["200", "100"]
     assert ranked[0]["win_rate_held"] == 1.0
-    assert ranked[0]["on_leaderboard_trajectory"] == "climbing"
+    assert ranked[0]["win_rate_trend"] == "unknown"
     assert ranked[0]["artifact_id"] == "ART-B"
     assert ranked[0]["package_on_disk"] is True
     assert ranked[1]["win_rate_held"] == 0.25
-    assert ranked[1]["on_leaderboard_trajectory"] == "falling"
+    assert ranked[1]["win_rate_trend"] == "declining"
     assert ranked[1]["package_on_disk"] is False
     assert ranked[1]["playing_now"] is False
 
@@ -75,7 +75,7 @@ def test_a_submission_that_just_played_reads_as_live_and_a_validation_game_is_no
     assert ranked[0]["playing_now"] is True
     assert ranked[0]["hours_since_last_episode"] == 0.5
     assert ranked[0]["public_games"] == CONVERGED_WINDOW
-    assert ranked[0]["on_leaderboard_trajectory"] == "climbing"
+    assert ranked[0]["win_rate_held"] == 1.0 and ranked[0]["win_rate_trend"] == "unknown"
 
 
 def test_the_held_flag_follows_a_tarball_stored_below_the_dist_directory(tmp_path):
@@ -97,3 +97,33 @@ def test_document_written_by_the_tool_keeps_the_capture_time_of_its_snapshot(tmp
     ranked = build_panel(snapshot, listed, {}, tmp_path, CAPTURED, 12.0, CONVERGED_WINDOW)
     out.write_text(json.dumps({"captured_at": snapshot["captured_at"], "ranked": ranked}), encoding="utf-8")
     assert json.loads(out.read_text(encoding="utf-8"))["captured_at"] == CAPTURED.isoformat()
+
+
+def test_a_worse_recent_window_is_reported_as_a_decline_not_as_a_level():
+    """The field used to be called `on_leaderboard_trajectory` while encoding `win_rate > 0.5`.
+
+    Read as a direction, that told the reader a package holding 0.55 was "climbing" when its last 40
+    games were worse than the 40 before them - which is exactly the shape of the 2026-09-29 live read
+    (v53: life 0.545, last 60 0.483, last 40 0.400, last 20 0.300). A trend has to compare two windows,
+    so the panel now emits the previous window and the delta, and the 0.5 threshold is gone from the
+    row entirely.
+    """
+    stats = submission_stats(_episodes(["W"] * 40 + ["L"] * 40), "2026-09-20 00:00:00", CAPTURED)
+    assert stats["win_rate_previous_window"] == 1.0
+    assert stats["trend_delta_held_minus_previous"] == -1.0
+    assert stats["win_rate_trend"] == "declining"
+
+
+def test_a_short_record_has_no_trend_instead_of_a_made_one():
+    stats = submission_stats(_episodes(["W"] * 40), "2026-09-20 00:00:00", CAPTURED)
+    assert stats["win_rate_previous_window"] is None
+    assert stats["win_rate_trend"] == "unknown"
+
+
+def test_no_panel_field_claims_a_direction_it_did_not_measure():
+    row = build_panel({"submissions": {"100": {"rows": _episodes(["W"] * 40)}}},
+                      {"100": {"file_name": "pkg.tar.gz", "uploaded_at": "2026-09-20 00:00:00",
+                               "public_score": 2000.0, "status": "COMPLETE"}},
+                      {}, Path(tempfile.mkdtemp()), CAPTURED, 12.0, CONVERGED_WINDOW)[0]
+    assert not [key for key in row if "trajectory" in key], sorted(row)
+    assert row["win_rate_trend"] == "unknown"

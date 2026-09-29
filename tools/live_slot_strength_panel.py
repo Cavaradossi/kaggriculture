@@ -118,6 +118,23 @@ def submission_stats(rows, uploaded_at, captured_at) -> dict:
     life, _ = win_rate(public)
     tail = public[-CONVERGED_WINDOW:]
     tail_rate, tail_games = win_rate(tail)
+    previous = public[-2 * CONVERGED_WINDOW:-CONVERGED_WINDOW]
+    previous_rate, previous_games = win_rate(previous)
+    # The label follows the repository's own 2xSE rule instead of a fixed band, because the two windows
+    # are rarely the same size: a package with 77 public games has a 40-game held window and a 37-game
+    # previous one, and calling a fixed 0.05 meaningful there would be a guess about the sample.
+    trend = "unknown"
+    trend_standard_error = None
+    if tail_rate is not None and previous_rate is not None and previous_games:
+        trend_standard_error = math.sqrt(tail_rate * (1 - tail_rate) / tail_games
+                                         + previous_rate * (1 - previous_rate) / previous_games)
+        delta = tail_rate - previous_rate
+        if delta == 0.0 or trend_standard_error == 0.0:
+            trend = "level" if delta == 0.0 else ("improving" if delta > 0 else "declining")
+        elif abs(delta) > 2 * trend_standard_error:
+            trend = "improving" if delta > 0 else "declining"
+        else:
+            trend = "level"
     times = [time for time in (parse_time(row.get("create_time")) for row in public) if time]
     games_per_hour = last_episode = hours_since = span_start = None
     if times:
@@ -132,6 +149,13 @@ def submission_stats(rows, uploaded_at, captured_at) -> dict:
         "win_rate_life": life,
         "win_rate_held": tail_rate,
         "held_games": tail_games,
+        "win_rate_previous_window": previous_rate,
+        "previous_window_games": previous_games,
+        "trend_delta_held_minus_previous": (round(tail_rate - previous_rate, 4)
+                                            if tail_rate is not None and previous_rate is not None
+                                            else None),
+        "win_rate_trend": trend,
+        "trend_standard_error": (round(trend_standard_error, 4) if trend_standard_error is not None else None),
         "held_standard_error": (math.sqrt(tail_rate * (1 - tail_rate) / tail_games)
                                 if tail_rate is not None and tail_games > 1 else None),
         "median_margin_held": statistics.median(margins) if margins else None,
@@ -164,9 +188,6 @@ def build_panel(snapshot: dict, listed: dict, registry: dict, dist: Path, captur
             "public_score_now": meta.get("public_score"),
             "playing_now": stats["hours_since_last_episode"] is not None
                            and stats["hours_since_last_episode"] <= live_within_hours,
-            "on_leaderboard_trajectory": (None if stats["win_rate_held"] is None
-                                          else "climbing" if stats["win_rate_held"] > 0.5
-                                          else "falling" if stats["win_rate_held"] < 0.5 else "level"),
             **stats,
             **held,
             "package_on_disk": package_on_disk(recorded, dist),
@@ -223,6 +244,13 @@ def main() -> int:
                              "between the submission's current score and the strength the pool accepts, so "
                              "above 0.5 means the score is still climbing and below 0.5 means it is falling.",
             "win_rate_life": "reported for reference only: a fresh package is matched easy in its first hours",
+            "win_rate_previous_window": f"the {CONVERGED_WINDOW} public games before the held window, or null when "
+                                        "the record is too short to have one",
+            "win_rate_trend": "held minus previous window, labelled improving/declining when that difference "
+                              "exceeds 2x its own standard error (both windows reported with their game counts), "
+                              "level when it does not, 'unknown' when there is no previous window. This replaces a "
+                              "field named on_leaderboard_trajectory that only tested win_rate_held against 0.5, "
+                              "which is a level read dressed as a direction",
             "playing_now": f"true when the last public episode is within {args.live_within_hours} hours of captured_at",
             "package_on_disk": f"the tarball named in the registry (or the uploaded file name) exists under {args.dist}; "
                                "an actionability flag, not an identity proof",
@@ -240,7 +268,7 @@ def main() -> int:
     print(f"captured_at={document['captured_at']} ranked={len(ranked)} submissions "
           f"(minimum {args.min_public_games} public games)")
     print(f"{'submission':9} {'games':>5} {'held_wr':>8} {'se':>6} {'life_wr':>8} {'med_mgn':>8} "
-          f"{'score':>7} {'g/h':>5} live traj held package")
+          f"{'score':>7} {'g/h':>5} live trend held package")
     for row in ranked:
         se = f"{row['held_standard_error']:.3f}" if row["held_standard_error"] else "  -  "
         score = f"{row['public_score_now']:.1f}" if row["public_score_now"] is not None else "-"
@@ -248,7 +276,7 @@ def main() -> int:
         print(f"{row['submission_id']:9} {row['public_games']:5d} {row['win_rate_held']:8.3f} {se:>6} "
               f"{row['win_rate_life']:8.3f} {row['median_margin_held']:8.0f} {score:>7} "
               f"{row['games_per_hour']:5.1f} {'YES' if row['playing_now'] else '  . '} "
-              f"{row['on_leaderboard_trajectory']:>8} {on_disk:>3}  {row['label'][:30]}")
+              f"{row['win_rate_trend']:>8} {on_disk:>3}  {row['label'][:30]}")
     print(f"\nwrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
     return 0
 
