@@ -17,15 +17,18 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BUILTIN_AGENTS = ("pass", "random", "starter")
 
 
-def load_agent(spec):
+def load_agent(spec, expect_entry="agent"):
     """spec: 'pass' | 'random' | 'starter' | <path>.py
 
     Resolves the entry point the way the platform resolves it, not the way a
     developer guesses. Reading ``namespace["agent"]`` is the name-based lookup that
     let submission 55397849 run 720 turns of default PASS while every test stayed
     green (see the SUB-001 note in ``tools/package.py``), so this uses the pinned
-    loader's own ``get_last_callable`` and then asserts the winner really is a
-    two-argument ``agent``.
+    loader's own ``get_last_callable`` and then asserts the winner really takes two
+    arguments. The *name* is asserted against ``expect_entry`` because the platform
+    binds the last module-level callable whatever it is called: the shipped lineage
+    resolves to ``ig_agent``, and refusing it outright made the documented release
+    command unable to run the bytes we actually upload.
     """
     if spec in BUILTIN_AGENTS:
         return spec
@@ -35,10 +38,10 @@ def load_agent(spec):
     target = get_last_callable(raw, path=path)
     name = getattr(target, "__name__", repr(target))
     argcount = getattr(getattr(target, "__code__", None), "co_argcount", None)
-    if name != "agent" or argcount != 2:
+    if name != expect_entry or argcount != 2:
         raise SystemExit(
             f"{path}: the platform would call '{name}' with {argcount} "
-            "argument(s), not a 2-argument 'agent' (SUB-001)")
+            f"argument(s), not a 2-argument '{expect_entry}' (SUB-001)")
     return target
 
 
@@ -50,6 +53,9 @@ def main():
     parser.add_argument("--p0", default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "main.py"))
     parser.add_argument("--p1", default="pass")
     parser.add_argument("--cfg", default="")   # optional JSON overrides
+    parser.add_argument("--expect-entry", default="agent",
+                        help="name of the callable the platform will bind for any path argument; "
+                             "the signature check (two arguments) always applies")
     args = parser.parse_args()
 
     configuration = {"seed": args.seed}
@@ -57,7 +63,8 @@ def main():
         configuration.update(json.loads(args.cfg))
 
     env = make("kaggriculture", configuration=configuration)
-    agents = [load_agent(args.p0), load_agent(args.p1)]
+    agents = [load_agent(args.p0, expect_entry=args.expect_entry),
+              load_agent(args.p1, expect_entry=args.expect_entry)]
     t0 = time.perf_counter()
     env.run(agents)
     elapsed = time.perf_counter() - t0
