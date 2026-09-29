@@ -1,0 +1,92 @@
+{
+ "kind": "guard_layer_gate_clamps_sell_room_guard",
+ "captured_at": "2026-09-29T15:22:38.537698+00:00",
+ "source": "tools/oss_ladder.py allpairs --only arm_clamp_sells_on,arm_room_guard_on --right 36812d632b18 --seed-band 36128-36255 --seeds 128; then --only arm_clamp_sells_on,36812d632b18 --right 80b97ae30c0f --seed-band 36256-36383; 1024 games, 0 errors, 0 illegal",
+ "operator_authorisation": "re-open of clamp_sells and room_guard granted 2026-09-29 14:5xZ",
+ "gate": "|median|>500 coins and >2*se; funding line +700/cluster",
+ "verdict": "DECIDED_CLAMP_SELLS_AND_ROOM_GUARD_DO_NOT_PAY_ON_THIS_CHASSIS",
+ "metric_conflict_note": "clamp_sells head-to-head win rate 0.789 with CI clear of 0.5 while its median coin margin is +13.5: the repository gate reads coins, the official rating reads win/loss/tie only. Not promoted because the 0.789 is against our own bytes, the tier is a measured cycle (non-transitive), and nothing shows a 13-coin edge survives against other pool opponents.",
+ "do_not_add_margins": "the two edges against the neutral base are independent readings; subtracting +727 from +943 is forbidden by docs/RESEARCH.md paired-margin non-additivity",
+ "edges": [
+  {
+   "left": "arm_clamp_sells_on",
+   "right": "36812d632b18",
+   "clusters": 128,
+   "median": 13.5,
+   "mean": 56.8,
+   "sd": 115.7,
+   "se": 10.2,
+   "two_se": 20.5,
+   "positive": 101,
+   "negative": 22,
+   "ties": 5,
+   "exact_zero_clusters": 5,
+   "win_rate": 0.7891,
+   "ci95": [
+    0.7105,
+    0.8508
+   ],
+   "band": "36128-36255"
+  },
+  {
+   "left": "arm_room_guard_on",
+   "right": "36812d632b18",
+   "clusters": 128,
+   "median": 0.0,
+   "mean": 29.4,
+   "sd": 181.4,
+   "se": 16.0,
+   "two_se": 32.1,
+   "positive": 37,
+   "negative": 26,
+   "ties": 65,
+   "exact_zero_clusters": 65,
+   "win_rate": 0.2891,
+   "ci95": [
+    0.2176,
+    0.3728
+   ],
+   "band": "36128-36255"
+  },
+  {
+   "left": "arm_clamp_sells_on",
+   "right": "80b97ae30c0f",
+   "clusters": 128,
+   "median": 727.5,
+   "mean": 814.0,
+   "sd": 1247.7,
+   "se": 110.3,
+   "two_se": 220.6,
+   "positive": 107,
+   "negative": 21,
+   "ties": 0,
+   "exact_zero_clusters": 0,
+   "win_rate": 0.8359,
+   "ci95": [
+    0.7622,
+    0.8901
+   ],
+   "band": "36128-36255"
+  },
+  {
+   "left": "36812d632b18",
+   "right": "80b97ae30c0f",
+   "clusters": 657,
+   "median": 943.0,
+   "mean": 1045.9,
+   "sd": 1599.0,
+   "se": 62.4,
+   "two_se": 124.8,
+   "positive": 553,
+   "negative": 104,
+   "ties": 0,
+   "exact_zero_clusters": 0,
+   "win_rate": 0.8417,
+   "ci95": [
+    0.8118,
+    0.8676
+   ],
+   "band": "prior edges, 657 clusters"
+  }
+ ]
+}
