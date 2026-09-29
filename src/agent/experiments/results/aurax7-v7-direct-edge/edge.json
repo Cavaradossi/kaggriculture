@@ -1,0 +1,28 @@
+{
+ "subject": "aurax7/kaggriculture-shop-router-reactive-v7@527c0bee7877",
+ "reference": "live 36812d632b18 (submission 56662072)",
+ "seed_band": "33000-33512",
+ "clusters": 513,
+ "games": 1026,
+ "errors": 0,
+ "median_margin_coins": -3574.0,
+ "sd": 3871.7,
+ "se": 170.9,
+ "two_se": 341.9,
+ "positive_clusters": 9,
+ "negative_clusters": 504,
+ "ties": 0,
+ "max_cluster": 1098.0,
+ "win_rate": 0.0175,
+ "ci95": [
+  0.0093,
+  0.033
+ ],
+ "gate": "|median|>500 and >2*se",
+ "gate_passed": true,
+ "direction": "reference (our live byte) wins",
+ "verdict": "DECIDED_PUBLIC_TOP40_BYTE_DOES_NOT_BEAT_LIVE_PACKAGE",
+ "captured_at": "2026-09-29T13:34:15.965531+00:00",
+ "source": "KAG_OSS_LADDER_ROOT=D:/project/kaggriculture python -c ... oss_ladder.cluster_margins over ladder/527c0bee7877__36812d632b18__*.json",
+ "note": "cluster = mean of two mirrored-seat games; 9.5% of seat-paired clusters in the whole cache disagree (docs/RESEARCH.md 4.54), so a cluster averages two near draws, not one game measured twice"
+}
