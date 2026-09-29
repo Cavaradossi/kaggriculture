@@ -1,0 +1,69 @@
+{
+ "kind": "oss_panel_per_edge_statistics",
+ "captured_at": "2026-09-28T13:27:15.302849+00:00",
+ "source": "python tools/oss_panel_edge_statistics.py --band 15000-15036 --subject 75fa1c89dde4 --out src\\agent\\experiments\\results\\valve-off-examiners\\v53_prefix_band15000.json",
+ "ladder_cache": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\ladder",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "card": null,
+ "seed_band": "15000-15036",
+ "clusters": 37,
+ "edges": 1,
+ "games": 74,
+ "gate": "|median margin| > 500 coins AND > 2 x standard error over the seed clusters of both mirrored seats; a pair under this line ranks nobody",
+ "resolution_floor_coins": 500,
+ "funding_line_coins_per_cluster": 2000,
+ "subjects": [
+  "75fa1c89dde4"
+ ],
+ "subject_tally": {
+  "75fa1c89dde4": {
+   "edges": 1,
+   "wins": 1,
+   "losses": 0,
+   "undifferentiated": 0,
+   "wins_against": [
+    "20fe549dd457"
+   ],
+   "loses_against": [],
+   "wins_every_edge_it_resolved": true,
+   "wins_every_edge_including_undifferentiated": true
+  }
+ },
+ "cycles_of_decided_edges": [],
+ "table": [
+  {
+   "left": "20fe549dd457",
+   "right": "75fa1c89dde4",
+   "identity": [
+    "20fe549dd457",
+    "75fa1c89dde4"
+   ],
+   "seed_band": "15000-15036",
+   "clusters": 9,
+   "games": 74,
+   "median_margin_left_minus_right": -955.0,
+   "mean_margin_left_minus_right": -1100.7,
+   "cluster_sd": 1063.3,
+   "standard_error": 354.4,
+   "positive_clusters": 1,
+   "negative_clusters": 8,
+   "illegal_rows": 0,
+   "error_rows": 61,
+   "resolves_at_floor": true,
+   "winner": "75fa1c89dde4",
+   "verdict": "75fa1c89dde4_wins_by_this_edge",
+   "cluster_margins": {
+    "15000": -955.0,
+    "15001": -1306.0,
+    "15002": -1059.0,
+    "15003": -3340.0,
+    "15004": -470.5,
+    "15005": -1733.0,
+    "15034": 635.0,
+    "15035": -742.0,
+    "15036": -936.0
+   }
+  }
+ ],
+ "note": "Edges are reported separately and no total order is computed from them."
+}

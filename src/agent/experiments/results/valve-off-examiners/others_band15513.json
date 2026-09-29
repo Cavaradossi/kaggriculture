@@ -1,0 +1,156 @@
+{
+ "kind": "oss_panel_per_edge_statistics",
+ "captured_at": "2026-09-28T13:42:07.650769+00:00",
+ "source": "python tools/oss_panel_edge_statistics.py --band 15513-15528 --subject 75fa1c89dde4 --out src\\agent\\experiments\\results\\valve-off-examiners\\others_band15513.json",
+ "ladder_cache": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\ladder",
+ "engine_pin": "kaggle-environments==1.32.7",
+ "card": null,
+ "seed_band": "15513-15528",
+ "clusters": 16,
+ "edges": 3,
+ "games": 96,
+ "gate": "|median margin| > 500 coins AND > 2 x standard error over the seed clusters of both mirrored seats; a pair under this line ranks nobody",
+ "resolution_floor_coins": 500,
+ "funding_line_coins_per_cluster": 2000,
+ "subjects": [
+  "75fa1c89dde4"
+ ],
+ "subject_tally": {
+  "75fa1c89dde4": {
+   "edges": 3,
+   "wins": 1,
+   "losses": 0,
+   "undifferentiated": 2,
+   "wins_against": [
+    "a46d3f67db60"
+   ],
+   "loses_against": [],
+   "wins_every_edge_it_resolved": true,
+   "wins_every_edge_including_undifferentiated": false
+  }
+ },
+ "cycles_of_decided_edges": [],
+ "table": [
+  {
+   "left": "75fa1c89dde4",
+   "right": "98df1455ad92",
+   "identity": [
+    "75fa1c89dde4",
+    "98df1455ad92"
+   ],
+   "seed_band": "15513-15528",
+   "clusters": 16,
+   "games": 32,
+   "median_margin_left_minus_right": 160.5,
+   "mean_margin_left_minus_right": 88.2,
+   "cluster_sd": 934.1,
+   "standard_error": 233.5,
+   "positive_clusters": 11,
+   "negative_clusters": 5,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "15513": 1232.0,
+    "15514": -188.0,
+    "15515": 276.0,
+    "15516": 56.0,
+    "15517": 1472.0,
+    "15518": 224.0,
+    "15519": 726.0,
+    "15520": 496.0,
+    "15521": 951.0,
+    "15522": -1001.0,
+    "15523": 97.0,
+    "15524": 46.0,
+    "15525": -65.0,
+    "15526": -694.0,
+    "15527": -2474.0,
+    "15528": 258.0
+   }
+  },
+  {
+   "left": "75fa1c89dde4",
+   "right": "a46d3f67db60",
+   "identity": [
+    "75fa1c89dde4",
+    "a46d3f67db60"
+   ],
+   "seed_band": "15513-15528",
+   "clusters": 16,
+   "games": 32,
+   "median_margin_left_minus_right": 3974.5,
+   "mean_margin_left_minus_right": 5595.9,
+   "cluster_sd": 4978.5,
+   "standard_error": 1244.6,
+   "positive_clusters": 15,
+   "negative_clusters": 1,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": true,
+   "winner": "75fa1c89dde4",
+   "verdict": "75fa1c89dde4_wins_by_this_edge",
+   "cluster_margins": {
+    "15513": 9633.0,
+    "15514": 1206.0,
+    "15515": 3354.0,
+    "15516": 12588.0,
+    "15517": 12257.0,
+    "15518": 3375.0,
+    "15519": 10111.0,
+    "15520": 6058.0,
+    "15521": 4618.0,
+    "15522": 3017.0,
+    "15523": 15547.0,
+    "15524": 2194.0,
+    "15525": 4574.0,
+    "15526": -1930.0,
+    "15527": 370.0,
+    "15528": 2563.0
+   }
+  },
+  {
+   "left": "75fa1c89dde4",
+   "right": "a4a563c66ea8",
+   "identity": [
+    "75fa1c89dde4",
+    "a4a563c66ea8"
+   ],
+   "seed_band": "15513-15528",
+   "clusters": 16,
+   "games": 32,
+   "median_margin_left_minus_right": 279.5,
+   "mean_margin_left_minus_right": 522.1,
+   "cluster_sd": 1313.0,
+   "standard_error": 328.2,
+   "positive_clusters": 10,
+   "negative_clusters": 6,
+   "illegal_rows": 0,
+   "error_rows": 0,
+   "resolves_at_floor": false,
+   "winner": null,
+   "verdict": "UNDIFFERENTIATED_BY_THIS_PANEL",
+   "cluster_margins": {
+    "15513": -163.0,
+    "15514": -22.0,
+    "15515": 215.0,
+    "15516": 657.0,
+    "15517": 461.0,
+    "15518": 328.0,
+    "15519": 1692.0,
+    "15520": 231.0,
+    "15521": -31.0,
+    "15522": 881.0,
+    "15523": 4922.0,
+    "15524": -688.0,
+    "15525": 360.0,
+    "15526": -818.0,
+    "15527": 439.0,
+    "15528": -110.0
+   }
+  }
+ ],
+ "note": "Edges are reported separately and no total order is computed from them."
+}

@@ -464,7 +464,7 @@ replay_catalog/
    这些副本与权威口径的差异（是否按 seed 聚、是否把双座位当两次 Bernoulli、平局记 0.5 还是不算）
    就是本仓库最主要的错数来源，不是风格问题。
 
-**三条最容易踩的执行事实**（都踩过，写在代码注释里也要保留在这里）：
+**四条最容易踩的执行事实**（都踩过，写在代码注释里也要保留在这里）：
 
 - 入口按**位置**解析：`kaggle_environments.agent.get_last_callable` 取模块最后一个 callable 再按 `co_argcount`
   截参；任何"按名字 `from main import agent`"的测试对 SUB-001 那类缺陷完全不可见。
@@ -472,6 +472,13 @@ replay_catalog/
   （清点时 24 个工具这么写）。跨包 H2H 的边际结论若未钉 hashseed，一律存疑。
 - 种子带登记是唯一真源：跑任何 outcome-bearing 面板前先 `check_seed_band_free.py --strict --band <LO-HI>`；
   探针用的 seed 必须避开登记带（曾有一次冒烟 seed 混进正式带，把 8 簇读成 9 簇）。
+- **进程池复用 worker，内存会随局数涨。** `concurrent.futures.ProcessPoolExecutor` 默认把后续任务塞进同一个子进程。
+  2026-09-28 重放 `75fa1c89dde4`（约 1 MB 的基座）对 v53：一个 worker 打了几十局后工作集约 **4.7 GB**，
+  另一个约 **3.9 GB**，合计约 **9 GB**；当时空闲物理内存 **0.18 GB**，机器换页后崩溃。
+  把 `max_workers` 改成 1 **不能**解决，因为泄漏在那个被复用的进程里，不在进程个数里。
+  Python 3.11 起用 `max_tasks_per_child=2`（每两局换一个新进程），或每小批单独起一次解释器。
+  `tools/valve_state_separation.py` 的 `play` 已这样写。早先「16 worker ≈ 3 GB」是不泄漏时的峰值，
+  不能拿来给会复用 worker 的长回放开预算。
 
 
 **边界规则**（~几十行检查，非重框架）：

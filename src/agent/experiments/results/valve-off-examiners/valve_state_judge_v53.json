@@ -1,0 +1,85 @@
+{
+ "labeled_clusters": 513,
+ "ties_excluded": 0,
+ "missing_features": 0,
+ "selection_clusters": 256,
+ "confirm_clusters": 257,
+ "selection_losses": 23,
+ "confirm_losses": 22,
+ "features": [
+  {
+   "name": "glut_count",
+   "selection_median_loss": 4.0,
+   "selection_median_win": 4.0,
+   "status": "INERT"
+  },
+  {
+   "name": "min_price_gap",
+   "selection_median_loss": -155.0,
+   "selection_median_win": -159.0,
+   "threshold": -157.0,
+   "loss_if_low": false,
+   "confirm_balanced_accuracy": 0.4811411992263056,
+   "status": "FAIL"
+  },
+  {
+   "name": "mean_price_gap",
+   "selection_median_loss": -43.333333333333336,
+   "selection_median_win": -43.0,
+   "threshold": -43.16666666666667,
+   "loss_if_low": true,
+   "confirm_balanced_accuracy": 0.4094777562862669,
+   "status": "FAIL"
+  },
+  {
+   "name": "market_inv_sum",
+   "selection_median_loss": 89956.0,
+   "selection_median_win": 89923.0,
+   "threshold": 89939.5,
+   "loss_if_low": false,
+   "confirm_balanced_accuracy": 0.47117988394584137,
+   "status": "FAIL"
+  },
+  {
+   "name": "money_gap",
+   "selection_median_loss": 35.0,
+   "selection_median_win": 357.0,
+   "threshold": 196.0,
+   "loss_if_low": true,
+   "confirm_balanced_accuracy": 0.5932301740812379,
+   "status": "FAIL"
+  },
+  {
+   "name": "opp_money",
+   "selection_median_loss": 47101.0,
+   "selection_median_win": 47809.0,
+   "threshold": 47455.0,
+   "loss_if_low": true,
+   "confirm_balanced_accuracy": 0.4762088974854932,
+   "status": "FAIL"
+  },
+  {
+   "name": "opp_quads",
+   "selection_median_loss": 3.0,
+   "selection_median_win": 3.0,
+   "status": "INERT"
+  },
+  {
+   "name": "opp_animals",
+   "selection_median_loss": 0.0,
+   "selection_median_win": 0.0,
+   "status": "INERT"
+  },
+  {
+   "name": "our_money",
+   "selection_median_loss": 46769.0,
+   "selection_median_win": 48774.0,
+   "threshold": 47771.5,
+   "loss_if_low": true,
+   "confirm_balanced_accuracy": 0.47833655705996125,
+   "status": "FAIL"
+  }
+ ],
+ "passed": false,
+ "verdict": "NO_FEATURE_SEPARATES"
+}

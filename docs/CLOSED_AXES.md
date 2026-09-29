@@ -196,6 +196,7 @@
 | 按剩余储备分级关部件来省时间 | `DECIDED_NOTHING_TO_DROP` | 入口稳定回合工作 **0.045 ms**（中位重复），除首回合外没有回合超 **0.26 ms** ⇒ 分级表无可关对象 | `CARD-OVERAGE-AWARE-DEGRADE-20260921` | — | `RESEARCH §6` |
 | 关掉首次磁带解析省时 | 判否（不可关） | 5.1 MB 磁带解析在 `main.py:196` 首次调用、**42.6 ms、一次性**，它就是策略本身 | `CARD-OVERAGE-AWARE-DEGRADE-20260921`（同表上一行的卡，同一次运行的另一臂） | — | `RESEARCH §6` |
 | 补坏输入的兜底漏洞 | 判否（无洞可补） | 坏 `actions.json`、缺 `town` 块、缺 `remainingOverageTime`、空观测、负储备五种输入都返回 schema 合法动作，**800 次强制调用逐条验证** | `CARD-OVERAGE-AWARE-DEGRADE-20260921`（同表上一行的卡，同一次运行的另一臂） | `fallback_probe.json` | `RESEARCH §6` |
+| 用日 20 可见标量预测关阀输簇再条件开阀 | `NO_FEATURE_SEPARATES`（不造切换字节） | 513 簇、1,026 局、0 现金错配、0 缺快照；选择 256／确认 257；九特征确认半 BA 全 < 0.60（最近 **`money_gap` 0.593**；`glut_count`／`opp_quads`／`opp_animals`＝`INERT`） | 路线 §4.37（无卡号；sprint 简报） | `results/valve-off-examiners/valve_state_judge_v53.json` | `RESEARCH §4.37` |
 
 | 第 34 名公开作者的 5 份可加载字节，整包换 | `DECIDED_TOP_PUBLISHING_AUTHOR_BYTES_LOSE_TO_ALL_CONTROLS` | 带次 `16000-16031`、576 局、0 error／0 非法。15 条边**全部判负**（每簇中位，负＝该公开字节输）：对基座 `80b97ae30c0f` −2,660…−8,325、对在槽 v53 本体 `20fe549dd457` −2,919…−8,280、对在槽关阀 `75fa1c89dde4` −2,820…−6,863，se 408-1,368、逐簇 0/16 或 1/15；同字节自检臂逐簇**精确 0.0** | `CARD-TOP-PUBLIC-CODE-SCREEN-20260928` | 分支 `exp/win/top-public-code-screen` 上的 `src/agent/experiments/results/top-public-code-screen/` | `分支 exp/win/top-public-code-screen` |
 | 第 1–500 名公开作者里"内容哈希判明确实没握"的 18 份自足字节，整包换 | `DECIDED_UNHELD_TOP_AUTHOR_PAYLOADS_NOT_STRONGER` | 带次 `16102-16117`、576 局、0 error／0 非法。18 条边对在槽关阀：17 条判负（我方领先 864…158,021 每簇中位、se 171-6,343、逐簇 16/0 一致），1 条未分辨（`8045c8872406` 我方仅领先 265.0、se 170.8、10/6）。改正入口规则后在带次 `16200-16215` 重打那条边：我方领先 131.5（se 131.0、11/5）仍未分辨 | `CARD-UNHELD-AGENT-PAYLOAD-SCREEN-20260928` | `src/agent/experiments/results/unheld-agent-payload-screen/` | `RESEARCH §4.39` |
@@ -255,6 +256,7 @@
 | 净买入／产能扩张类 | **仪器不适用**，从未判负 | 固定对手动作流的反事实重放不能诚实定价"改变世界状态"的臂 ⇒ 只能上活对手配对门；`harvest_animal_on_pass` −59/局、`care_on_pass` 精确 0 是这条限制的旁证 | `RESEARCH §6` |
 | 建造这条线 | **一局引擎都没跑过** | 番茄产线（对方 2 株、那季卖 80 件番茄、每件 193 金币＝**15,443 金币**）与小麦件数每季约少 **100 件**；`CARD-PRODUCTION-VOLUME-CONSTRUCTION` 收口时未测这条产线 | `RESEARCH §4.12` |
 | 双方农场结构差 | 普查**有效**，未被否证 | 163 对 158 小麦、31 对 36 胡萝卜、33 对 33 草莓、12 对 12 甜瓜、雇 265 对 275 手、都买 7 牛 8 羊 2 鹅，**唯一结构差是番茄** | `RESEARCH §4.12` |
+| 放宽 v53 内置番茄守卫（价格门＋商店门） | `DECIDED_TOMATO_GATE_LOOSENING_NEGATIVE`（**判负，轴关闭**） | 守卫插桩 4 局：`_v219_qualifies` 只被调用 **4 次（每局 1 次）**、**0 次通过**；拦截构成＝番茄价格门 **3**、商店门 **1**，现金/象限/持有门均 0。仅去价格门 ⇒ 番茄动作仍 **0**、终局现金**逐位不变**；再放宽商店门 3→1 ⇒ 番茄动作 **82 次**（PLANT 30／SELL 22／PLACE 27／BUY_SEED 3），但 4 局里 3 局变差：**−857→−4,506、−210→−4,730、+4,758→+3,755**，1 局不变 ⇒ 番茄占地占工挤掉更高价值作物。**横截面「顶级选手种番茄」再次 0/N；原作者把守卫设严是有意的，不是遗漏** | 无卡号（2026-09-28 sprint 简报） | `.scratch/tomato_trigger_census.py`、`tomato_gate_probe.py` | `RESEARCH §4.12` |
 | 把最后一天的量前挪到日 25–28 低谷 | **这一形状仍未测**；只是首次零局上界作废 | 要做须逐件数成交，工具已合线，达不到千金币级就不开卡 | `RESEARCH §4.12` |
 | 其余三层跨底盘移植 | 未判定（无候选臂） | 在场矩阵 0 局；那 5 组缺口都是 `_e346_funded` | `RESEARCH §4.12` |
 | 到货件 vs 在槽件 `56575557` | 未判定 | −2,638、se 4,856、3/8 | `RESEARCH §4.12` |

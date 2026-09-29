@@ -258,7 +258,11 @@ mkdir -p .scratch
 
 三个必踩过的坑：**入口按位置解析**（任何 `from main import agent` 都看不见 SUB-001 那类缺陷，用
 `kaggle_environments.agent.get_last_callable`）；**`PYTHONHASHSEED=0` 必须在子进程启动前设**（函数体内设是空操作，24 个工具这么写过）；
-**同名开源包的"层"不能按 `def agent` 数**（v53 真入口是 `_e363_agent`、population 是 `v15_submission_entry`）。
+**同名开源包的"层"不能按 `def agent` 数**（v53 真入口是 `_e363_agent`、population 是 `v15_submission_entry`）；
+**`ProcessPoolExecutor` 会复用同一个 worker**。2026-09-28 重放牧羊人基座时，一个 worker 打了几十局之后工作集涨到约 4 GB，
+两个 worker 合计约 9 GB，空闲内存掉到 0.18 GB，机器开始换页并崩溃；`max_workers=1` 防不住，复用的就是那一个进程。
+Python 3.11 起必须加 `max_tasks_per_child=2`，或每小批新开进程——`tools/valve_state_separation.py` 已按此写。
+长回放不要再开一串不回收的 worker，细节在 `docs/BLUEPRINT.md` §4.1。
 
 ## 6. 种子带：真源在 registry，未登记的住在这里，两者检查器都读
 
