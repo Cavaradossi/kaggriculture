@@ -1,0 +1,177 @@
+{
+  "kind": "purchase-order-preservation-source-audit-counterexamples",
+  "captured_at": "2026-09-29T04:33:34.586220+00:00",
+  "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe -X utf8 src/agent/experiments/results/purchase-order-preservation/source_audit.py --out src/agent/experiments/results/purchase-order-preservation/source_audit.json",
+  "source_cwd": "C:\\Users\\86185\\.codex\\worktrees\\base-head-intervention\\kaggriculture",
+  "required_launch_environment": {
+    "PYTHONHASHSEED": "0"
+  },
+  "script_sha256": "1fcf75a8ab600fff935eb2a1180cb44a8a45295b25660fa97040c90aebb81ca0",
+  "parent_path": "C:\\Users\\86185\\.codex\\worktrees\\base-head-intervention\\kaggriculture\\src\\agent\\experiments\\fixtures\\measured_bytes\\v9_3_layer_stack_main.py",
+  "parent_sha256": "36812d632b181fee7e0f249fa3a1eb364e0d373d6e4211f4e49803e8dd3582aa",
+  "engine_path": "D:\\project\\kaggriculture\\.venv\\Lib\\site-packages\\kaggle_environments\\envs\\kaggriculture\\kaggriculture.py",
+  "engine_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+  "full_games_in_this_script": 0,
+  "task_plan_changed": false,
+  "candidate_changed": false,
+  "purpose": "Preserve already discovered implementation counterexamples; neither benefit claims nor new candidate selection.",
+  "modelpx": {
+    "status": "KNOWN_SOURCE_COUNTEREXAMPLE_REPRODUCED",
+    "source_functions": [
+      "_mpx_draw_units",
+      "_mpx_apply"
+    ],
+    "observation_scope": "synthetic schema-correct input; trajectory reachability not established",
+    "input": {
+      "step": 588,
+      "day": 24,
+      "hour": 12,
+      "shops": [
+        "SMOOTHIE_SHOP",
+        "SMOOTHIE_SHOP",
+        "SMOOTHIE_SHOP",
+        "SMOOTHIE_SHOP",
+        "SMOOTHIE_SHOP",
+        "SMOOTHIE_SHOP"
+      ],
+      "shed": {
+        "MILK": 6
+      },
+      "milk_market_inventory": 9900,
+      "milk_quote": 247,
+      "native_route": 0,
+      "parent_action": {
+        "farmer": [
+          "PASS"
+        ],
+        "hands": [],
+        "market": []
+      }
+    },
+    "source_model_milk_draw": 1,
+    "engine_town_phase_draw": {
+      "MILK": 6,
+      "STRAWBERRY": 6,
+      "WOOL": 0
+    },
+    "existing_source_helper_matches_engine": true,
+    "original_action": {
+      "farmer": [
+        "PASS"
+      ],
+      "hands": [],
+      "market": [
+        [
+          "SELL",
+          "MILK",
+          3
+        ]
+      ]
+    },
+    "correct_consumption_component_action": {
+      "farmer": [
+        "PASS"
+      ],
+      "hands": [],
+      "market": []
+    },
+    "cause": "The source ignores actual shop types and multiplicities when inferring rival flow and predicting prices.",
+    "limit": "Only this consumption calculation is substituted in memory. This is not an engine continuation, profitable-action label, or submitted candidate."
+  },
+  "buydip": {
+    "status": "KNOWN_SOURCE_COUNTEREXAMPLE_REPRODUCED",
+    "source_function": "_bd_apply",
+    "state_before": {
+      "hist": [
+        [
+          100,
+          10
+        ],
+        [
+          105,
+          10
+        ]
+      ],
+      "pending": 8,
+      "since": 100
+    },
+    "observation": {
+      "step": 106,
+      "player": 0,
+      "market": {
+        "prices": {
+          "WHEAT": 20
+        }
+      }
+    },
+    "parent_action": {
+      "farmer": [
+        "PASS"
+      ],
+      "hands": [],
+      "market": []
+    },
+    "final_action": {
+      "farmer": [
+        "PASS"
+      ],
+      "hands": [],
+      "market": [
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          4
+        ]
+      ]
+    },
+    "state_after": {
+      "hist": [
+        [
+          100,
+          10
+        ],
+        [
+          105,
+          10
+        ],
+        [
+          106,
+          20
+        ]
+      ],
+      "pending": 4,
+      "since": 106
+    },
+    "telemetry": {
+      "bd_split": 1,
+      "bd_pending_units": 4,
+      "bd_released": 8,
+      "bd_errors": 0
+    },
+    "cause": "An overdue release is appended, then the same loop treats it as a new expensive purchase, halves it, and restarts its deadline.",
+    "limit": "Synthetic function state, not a demonstrated live trajectory. bd_released counts a pre-rewrite request; no purchase has been executed by this probe."
+  },
+  "prior_manual_regression_disclosure": {
+    "status": "REGRESSION_DIAGNOSTIC",
+    "preregistration": "UNREGISTERED_POSTHOC",
+    "promotable": false,
+    "full_games": 1,
+    "seed": 424242,
+    "opponent": "pass",
+    "entry": "ig_agent",
+    "statuses": [
+      "DONE",
+      "DONE"
+    ],
+    "source": "Earlier in-memory instrumentation in this conversation, before this script; no full trajectory artifact retained.",
+    "observations": {
+      "mpx_fires": 10,
+      "mpx_units": 27,
+      "bd_split": 0,
+      "bd_released": 0,
+      "nonzero_internal_error_counters": {}
+    },
+    "evidence_limit": "Retrospective disclosure of the extra correctness run, not independently auditable episode evidence. These telemetry values are not recomputed here and cannot support efficacy or promotion."
+  },
+  "decision": "SOURCE_DEFECTS_REPRODUCED_BENEFIT_UNMEASURED"
+}

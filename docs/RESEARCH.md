@@ -2545,3 +2545,15 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
 **预算与数据**：严格种子检查已读 297 registry copies/73375 reservations，260929300-260929435 FREE。G0=260929300-303（最多12局，含重复/OFF）；A=260929308-371，B=260929372-435。每带候选/对照×两考官×64seed×双座=512局，分 <=256局调用、60秒局间检查点。若A/B通过，直接两槽门另开已登记独立种子，不在本条自动追加预算。研究上限1036局、墙钟2小时、4 workers起步最高8、单次<=400、D盘空闲>=60GB。`PYTHONHASHSEED=0`在子进程前；双方 `IsolatedFileAgent(reload_on_reset=True, entry_rule='positional')`；逐局记录代码/引擎/输入sha、选择入口、动作/状态摘要、错误及telemetry；内容寻址队列局间恢复，输入漂移拒绝。没有网络下载。
 
 **指标/结论**：同seed镜像平均margin的候选减对照（同考官），报告中位、SD/SE、符号、逐局W/D/L及翻胜/翻负；同seed跨考官不扩独立n。资助线采用操作者已裁定的700，不沿用CLOSED头部旧2000。两带及严格发布门不豁免；源码修复若不提分只保留反例，不包装成可发布提升。
+
+**判定（2026-09-29T04:48:43Z）**：`INTERVENTION_NOT_SUPPORTED`，本分支停止，不跑 B 或发布核验。G0 12 局通过；A 512 局（每名考官 64 个独立 seed、镜像双座、候选及父包分别对战）中，候选相对父包对 v53 的改善中位 **−2.0、SD 20.234、SE 2.529，17 正/37 负/10 零簇**；对关阀为 **−6.0、SD 9.335、SE 1.167，11 正/38 负/15 零簇**。256 个同考官/seed/座位的候选—对照比较，**0 翻胜、0 翻负**。这两条边都低于 500 地板和 700 资助线，不能把微小负值称为可辨的性能退化。v53 一侧父包/候选均 128W/0L，属饱和诊断；关阀一侧两者均 74W/54L。无晋级结论。
+
+**源码结论与范围**：`_mg_apply` 确实把采购屏障两侧的同品订单并到首处。官方单拍反例可让两次本可成交的买种变为一次；route2/step649 有实际 `SELL FERTILIZER → BUY FERTILIZER → SELL FERTILIZER` 形状。但恢复该层依赖没有带来本次面板上的实用增益，不能把局部成交反例算作整季损失。外层 `_ig_close_queue` 仍可跨 BUY 填 SELL 空槽，因此本修复也不等于整个出货动作序列恢复父计划语义。`crossing_turns` 还包含相邻重复 BUY，不得把其全部计数称作有害依赖。
+
+**验证与证据**：23 项专项测试、8 个官方单拍用例；G0 的原件/审计件/重载重复双方动作摘要、状态摘要及终局现金逐位一致（状态哈希排除运行时预算字段），真实候选改变最终动作；全 524 局无外部错误/异常状态、现金恒等式残差为零。G0 各层异常计数为零；A 只保证已暴露异常计数为零，原有 `ChainMap` 的同名键覆盖不能证明所有隐层均被审计。G0 后补依赖哈希守卫，保留旧 manifest 及工具源码还原链，未声称旧 G0 已预先冻结这些依赖。全部证据位于 `src/agent/experiments/results/purchase-order-preservation/decision.json`、`g0-report.json`、`a-report.json`、`instrument_revision.json` 与 `independent_review.json`；不是完整发布验证。
+
+**其它已复现源码问题（非效果结论）**：`source_audit.json` 保存 MODELPX 忽略实际商店类型/重数的需求反例，以及 BUYDIP 超时释放 8 件后在同函数重拆为本拍 4 件、剩余 4 件重新计时的反例；均未据此宣称盈利。`independent_review.json` 验证 `min(48,max(44,lead+12))` 在现有 lead 可达范围内恒为 44，修 rival-flow 估计不能通过这一 consumer 改变行为。这排除了一个看似可调、实际常量的改动方向。
+
+**带次与交接**：实际使用 G0 `260929300–260929301`、A `260929308–260929371`；原预算行的缩写端点分别表示 `260929303/260929371/260929435`。`260929302–260929303` 和 B `260929372–260929435` 未用。已追加本分支 pending 台账，正式 registry 未写；跨工作树接手在合入前必须按本记录排除已用带。下一步为 `STOP_AND_REPORT`；独立的 `town-demand-model` 已另分支预登记，本卡不为它改参数或补样本。当前 §4.49 编号在并行 main 也有新增，合入时按 topic 和标题定位，勿仅按节号拼接。
+
+只读复核（本工作树）：`D:/project/kaggriculture/.venv/Scripts/python.exe tools/purchase_order_report.py a`；专项验证：`D:/project/kaggriculture/.venv/Scripts/python.exe -m pytest -q tests/t0_contract/test_purchase_order_preservation.py`，启动前设 `PYTHONHASHSEED=0`。若操作者需要远端备份，只由操作者执行 `git -C C:/Users/86185/.codex/worktrees/base-head-intervention/kaggriculture push origin exp/win/purchase-order-preservation`；该命令不合入 main，也不修改线上包。

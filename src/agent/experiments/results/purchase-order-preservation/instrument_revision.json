@@ -1,0 +1,273 @@
+{
+  "kind": "purchase-order-preservation-instrument-revision-audit",
+  "captured_at": "2026-09-29T04:39:07.676704+00:00",
+  "source": "D:/project/kaggriculture/.venv/Scripts/python.exe - (read g0-manifest.json and manifest.json; reverse documented metadata/guard/stdout edits; SHA-256 verify reconstructed sources; compare exact function source; verify 12 G0 content-address keys)",
+  "verdict": "VERIFIED_NO_CANDIDATE_ENGINE_OR_PLAY_CHANGE",
+  "old_manifest": {
+    "path": "src/agent/experiments/results/purchase-order-preservation/g0-manifest.json",
+    "sha256": "df5987c33099e4685cd68eee8f54c557e6356a5e3a1c01cc83e41460bffb8633",
+    "captured_at": "2026-09-29T04:30:35.723979+00:00"
+  },
+  "new_manifest": {
+    "path": "src/agent/experiments/results/purchase-order-preservation/manifest.json",
+    "sha256": "fb8ad32c7c3cad1e32cfa56da9bbd58653d84078bb535e420c332c080518093a",
+    "captured_at": "2026-09-29T04:33:16.731858+00:00"
+  },
+  "unchanged_manifest_fields": [
+    "kind",
+    "source",
+    "parent_sha256",
+    "paths",
+    "hashes",
+    "engine_sha256",
+    "engine_version",
+    "seed_bands",
+    "entry_rule",
+    "hashseed",
+    "reload_on_reset",
+    "checkpoint_boundary",
+    "queue_rng_state"
+  ],
+  "changed_manifest_fields": [
+    "captured_at",
+    "runner_sha256",
+    "builder_sha256"
+  ],
+  "new_manifest_fields": [
+    "dependencies"
+  ],
+  "candidate_sha256": "54c886bdde65c59527dfe733ac8c0f6eeb870cf2e0bb59c3f1d76a6c5ca6f22c",
+  "engine_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+  "old_tools": {
+    "runner_sha256": "5d585e607dd07aecb4b8b6ef249792d02b3b5c4c09ec9812121893fb57cd8f2a",
+    "builder_sha256": "a52155174ac53d93786bd41d426ac0df7e1d6296d2e81ba5e7c1352a8c840332"
+  },
+  "new_tools": {
+    "runner_sha256": "7feb9b0a6001f8fbce92a53753172746f852b3f650e143388d2fcc9d34d9f04e",
+    "builder_sha256": "a869e157dc4aefa33d4abe8565d51924803563d34e3476b56721888374a1efe3"
+  },
+  "exact_function_checks": {
+    "play": {
+      "source_identical": true,
+      "sha256": "d413708a06f6c879558089748750af22503444cac0d914545a95d8ac4845e13b"
+    },
+    "stable": {
+      "source_identical": true,
+      "sha256": "8de20720d13b72ae689749064983733800965c26a995ad504ff7974949e9e693"
+    },
+    "instrument": {
+      "source_identical": true,
+      "sha256": "efe5e3a4e8a42c11fcc8ba510080eca4d2169216ae1852bcd8be0459ca30f3f4"
+    },
+    "sha": {
+      "source_identical": true,
+      "sha256": "c989b6adfc22cd15923df959361c4c4b20c84b0bc1c88b39f0779db41d92460c"
+    },
+    "write": {
+      "source_identical": true,
+      "sha256": "49adb83cb4c9e6c339103594393eb421cebfc3136f35ed6c06518c8676d2c439"
+    },
+    "provenance": {
+      "source_identical": true,
+      "sha256": "a2ed5f987933729c21ad8c0ee0597da015ea0312abad98b41c5be5f3c403d690"
+    },
+    "builder.build_source": {
+      "source_identical": true,
+      "sha256": "cc424da4f9b70d2f365af2b84ac100548269549eee0171e86e7b7e754a2697c0"
+    },
+    "builder.build": {
+      "source_identical": true,
+      "sha256": "060e97949e30b75f410f6d23c8ffd1c363b3b36a19278fc44ddb547f56619451"
+    },
+    "builder.load_compactor": {
+      "source_identical": true,
+      "sha256": "c2cb8a3c1be051f9775eca95580b27cb5921d568012901cb29975a999c608c02"
+    },
+    "builder.market_case": {
+      "source_identical": true,
+      "sha256": "6ff3a45ee6cd4da628cc1237751c9c1d2ace52832a8b2415c7b8a3320962f0e2"
+    }
+  },
+  "revision_explanation": {
+    "builder": "Only the microcheck report source string gained actual executable, full script path, hashseed, and output argument. build_source and all candidate construction code are byte-identical.",
+    "runner": "Added engine and runtime-dependency hash verification and G0/A stage gates before dispatch. initialize now records dependency hashes. CLI init prints only the manifest path instead of the full manifest. play, stable, instrument, provenance, sha, and write are byte-identical.",
+    "timing": "G0 completed under the retained old manifest; A began only after the new manifest was frozen. Prior G0 caches retain old runner keys and are explicitly associated with g0-manifest.json here; they must not be relabeled as new-runner games."
+  },
+  "g0_games": [
+    {
+      "path": "src/agent/experiments/results/purchase-order-preservation/g0/22e700d5e34958a030687cdc917a2ea4d68d11246752bbe906801e93f8daa058.json",
+      "sha256": "e46dff7b494e840a7869cc522d741f5a43e09fe10970700e88519af9d82f1887",
+      "cell": [
+        "parent_audit",
+        "v53",
+        260929301,
+        0,
+        0
+      ],
+      "captured_at": "2026-09-29T04:30:55.910365+00:00",
+      "cache_key_verified": true
+    },
+    {
+      "path": "src/agent/experiments/results/purchase-order-preservation/g0/2d766d6b4d5574d101c2119daed985684be5f03d1fc27ba45c19f30cccfda21d.json",
+      "sha256": "cb43908ebf5149ba5ebc5e15d6f4a6072487d281cab492c4fcb821309ea55b49",
+      "cell": [
+        "candidate_audit",
+        "v53",
+        260929300,
+        1,
+        0
+      ],
+      "captured_at": "2026-09-29T04:30:46.573537+00:00",
+      "cache_key_verified": true
+    },
+    {
+      "path": "src/agent/experiments/results/purchase-order-preservation/g0/2d914bd319e602c06fc10ada54de1cf6535529ebbd71a7ca6149fa642a0565aa.json",
+      "sha256": "583e6f967b6684950c15b530588f94629ab181c2f111eaa8a6936eb2597a722b",
+      "cell": [
+        "candidate_audit",
+        "v53",
+        260929300,
+        0,
+        0
+      ],
+      "captured_at": "2026-09-29T04:30:46.570408+00:00",
+      "cache_key_verified": true
+    },
+    {
+      "path": "src/agent/experiments/results/purchase-order-preservation/g0/306a1f6b8aa1d827fd95270a3cfbc20ba730b26caabe62873f94f274d0d5f079.json",
+      "sha256": "43afb43ac78c945d34b1586b7f7e64d10a6b7ceb29220cfc19fc5eb52a3e2738",
+      "cell": [
+        "parent",
+        "v53",
+        260929300,
+        0,
+        1
+      ],
+      "captured_at": "2026-09-29T04:31:05.713665+00:00",
+      "cache_key_verified": true
+    },
+    {
+      "path": "src/agent/experiments/results/purchase-order-preservation/g0/36464e9e346390f387ae13ab91287dd465729b32c54b5e3b63e000bc6f92cb03.json",
+      "sha256": "caff7df6caf0885ce2c40b9ddf172aab2b7ce5e3ef57f4bf40282d80bab1cfda",
+      "cell": [
+        "candidate_audit",
+        "v53",
+        260929301,
+        1,
+        0
+      ],
+      "captured_at": "2026-09-29T04:30:55.914390+00:00",
+      "cache_key_verified": true
+    },
+    {
+      "path": "src/agent/experiments/results/purchase-order-preservation/g0/4c2a906c33c4df13f94572c46f02afea555a5e07ff1f67956980f94ebc201d51.json",
+      "sha256": "92ce062633b5d8b29887b06c5012e12944e4573d4b578b9a5992da9c81d0272c",
+      "cell": [
+        "parent_audit",
+        "v53",
+        260929300,
+        0,
+        1
+      ],
+      "captured_at": "2026-09-29T04:31:05.715922+00:00",
+      "cache_key_verified": true
+    },
+    {
+      "path": "src/agent/experiments/results/purchase-order-preservation/g0/53b8de0dab7395c7294dc72cf8436da7f2c72c556d7e79e3e1b9d35f7c4f0785.json",
+      "sha256": "740e59a2c13af2c0a9aa7bc29958eb8cdfbabf2433d21238c6964fa75e023ba6",
+      "cell": [
+        "parent_audit",
+        "v53",
+        260929300,
+        0,
+        0
+      ],
+      "captured_at": "2026-09-29T04:30:46.568583+00:00",
+      "cache_key_verified": true
+    },
+    {
+      "path": "src/agent/experiments/results/purchase-order-preservation/g0/59fa1358b865e972a3736044c0f46a041afa962326e4bf840790cc9f9dcc91b3.json",
+      "sha256": "d92cfd07a5bceb7f39e74202aae73caabab7c026a6ede855cec30fdeb4f73e04",
+      "cell": [
+        "parent",
+        "v53",
+        260929300,
+        1,
+        1
+      ],
+      "captured_at": "2026-09-29T04:31:05.714819+00:00",
+      "cache_key_verified": true
+    },
+    {
+      "path": "src/agent/experiments/results/purchase-order-preservation/g0/796039ba608fa17d93f20d012c905997ee4235f1639977882e4d9578dd21a1c0.json",
+      "sha256": "acbf7029bc457583aa4e857f1cd0862cdc0dd10360512ad5f8322a106e1fd9ae",
+      "cell": [
+        "parent_audit",
+        "v53",
+        260929300,
+        1,
+        0
+      ],
+      "captured_at": "2026-09-29T04:30:46.571658+00:00",
+      "cache_key_verified": true
+    },
+    {
+      "path": "src/agent/experiments/results/purchase-order-preservation/g0/88fa9d24bb832bc94bfc278e5da7a71b178080009d398738eecad77ea2c487b2.json",
+      "sha256": "bb7af139a8667194350978e39bb70b3e428b8fdcc293f086ad8e748a1ef1954a",
+      "cell": [
+        "parent_audit",
+        "v53",
+        260929300,
+        1,
+        1
+      ],
+      "captured_at": "2026-09-29T04:31:05.717440+00:00",
+      "cache_key_verified": true
+    },
+    {
+      "path": "src/agent/experiments/results/purchase-order-preservation/g0/cf33478c3423d956d2fa0610ed5510d91f099a781c58a756c196124856225bba.json",
+      "sha256": "aee6d28bd650c0966f6d6c9af1a855ff4e6483112711728b40d297ac690df4c3",
+      "cell": [
+        "parent_audit",
+        "v53",
+        260929301,
+        1,
+        0
+      ],
+      "captured_at": "2026-09-29T04:30:55.913271+00:00",
+      "cache_key_verified": true
+    },
+    {
+      "path": "src/agent/experiments/results/purchase-order-preservation/g0/d560cb96117aceee4c37c72f7b9acb2a5d3178624dd7026a2b959968dc753ffa.json",
+      "sha256": "7d6a4a417722d5e42b4c2ef7447ba89ad531269c34fa01710cf3eb4e35e26a5c",
+      "cell": [
+        "candidate_audit",
+        "v53",
+        260929301,
+        0,
+        0
+      ],
+      "captured_at": "2026-09-29T04:30:55.912196+00:00",
+      "cache_key_verified": true
+    }
+  ],
+  "g0_count": 12,
+  "microcheck": {
+    "path": "src/agent/experiments/results/purchase-order-preservation/microcheck.json",
+    "sha256": "8f18236236367ec7c9aef3961acdf1b46131a80619cd2657e6ebc71199121dae",
+    "preserved": true
+  },
+  "reconstructable_g0_source": {
+    "tools/purchase_order_probe.py": "\"\"\"Bounded, isolated source-repair probe; raw games never authorize promotion.\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport random\nimport shutil\nimport sys\nimport time\nfrom datetime import datetime, timezone\nfrom concurrent.futures import ProcessPoolExecutor\n\nROOT = Path(__file__).resolve().parents[1]\nsys.path.insert(0, str(ROOT))\nRESULT = ROOT / 'src/agent/experiments/results/purchase-order-preservation'\nDATA = Path('D:/project/kaggriculture/.research/purchase-order-preservation')\nPARENT = ROOT / 'src/agent/experiments/fixtures/measured_bytes/v9_3_layer_stack_main.py'\n\n\ndef sha(path):\n    return hashlib.sha256(Path(path).read_bytes()).hexdigest()\n\n\ndef write(path, value):\n    path = Path(path)\n    path.parent.mkdir(parents=True, exist_ok=True)\n    temp = path.with_suffix(path.suffix + '.tmp')\n    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\\n', encoding='utf-8')\n    temp.replace(path)\n\n\ndef provenance(kind):\n    return dict(kind=kind, captured_at=datetime.now(timezone.utc).isoformat(),\n                source='D:/project/kaggriculture/.venv/Scripts/python.exe ' + ' '.join(sys.argv))\n\n\nAUDIT = '''\n_ORDER_PROBE = dict(calls=0, crossing_turns=0, events=[])\ndef _order_probe(observation, action):\n    if int(observation.get('step', 0)) == 0:\n        _ORDER_PROBE.update(calls=0, crossing_turns=0, events=[])\n    _ORDER_PROBE['calls'] += 1\n    market = action.get('market', []) if isinstance(action, dict) else []\n    seen = {}; barriers = 0; crossing = False\n    for i, o in enumerate(market):\n        if not o: continue\n        if o[0] in ('BUY_PRODUCT','BUY_SEED','BUY_ANIMAL','HIRE','BUY_LAND'):\n            barriers += 1\n        if len(o) >= 3 and o[0] in ('SELL','BUY_PRODUCT','BUY_SEED'):\n            key = (o[0],o[1])\n            if key in seen and seen[key] < barriers: crossing = True\n            seen[key] = barriers\n    if crossing:\n        _ORDER_PROBE['crossing_turns'] += 1\n        if len(_ORDER_PROBE['events']) < 16:\n            _ORDER_PROBE['events'].append(dict(step=int(observation['step']),\n                player=int(observation['player']), market=copy.deepcopy(market),\n                money=observation['farms'][int(observation['player'])]['money'],\n                shed=dict(observation['private']['shed'])))\n'''\n\n\ndef instrument(source):\n    token = 'def _mg_apply(observation, action):\\n'\n    if source.count(token) != 1:\n        raise ValueError('merge hook changed')\n    source = source.replace(token, AUDIT + '\\n' + token + '    _order_probe(observation, action)\\n', 1)\n    source += \"\\nig_agent.telemetry = {'order_probe': _ORDER_PROBE, 'layers': {k:v for k,v in list(globals().items()) if k.endswith('_REPORT') and isinstance(v, dict)}}\\n\"\n    return source\n\n\ndef initialize():\n    from tools.purchase_order_preservation import build_source\n    import kaggle_environments.envs.kaggriculture.kaggriculture as engine\n    DATA.mkdir(parents=True, exist_ok=True)\n    payload = DATA / 'payloads'\n    payload.mkdir(exist_ok=True)\n    # Use the exact upload bytes and preserve its source file without normalizing newlines.\n    (payload / 'parent.py').write_bytes(PARENT.read_bytes())\n    source = PARENT.read_text(encoding='utf-8')\n    repaired = build_source(PARENT.read_bytes()).decode('utf-8')\n    (payload / 'candidate.py').write_text(repaired, encoding='utf-8', newline='\\n')\n    for name, text in [('parent',source), ('candidate',repaired)]:\n        (payload / (name + '_audit.py')).write_text(instrument(text), encoding='utf-8', newline='\\n')\n    v53 = ROOT / 'tests/fixtures/opponents/oss-v53-opening-signature/main.py'\n    valve = Path('D:/project/kaggriculture/.research/oss_reproduce_20260921/payloads/75fa1c89dde4.py')\n    for name, path, prefix in [('v53',v53,'20fe549dd457'),('valve',valve,'75fa1c89dde4')]:\n        if not sha(path).startswith(prefix): raise ValueError('opponent bytes changed: '+name)\n        shutil.copyfile(path, payload / (name+'.py'))\n    paths = {p.stem:str(p) for p in payload.glob('*.py')}\n    manifest = {**provenance('purchase-order-preservation-manifest'),\n        'parent_sha256':sha(PARENT), 'paths':paths,\n        'hashes':{k:sha(v) for k,v in paths.items()}, 'engine_sha256':sha(engine.__file__),\n        'engine_version':'1.32.7', 'runner_sha256':sha(__file__),\n        'builder_sha256':sha(ROOT/'tools/purchase_order_preservation.py'),\n        'seed_bands':{'g0':[260929300,260929303],'a':[260929308,260929371], 'b':[260929372,260929435]},\n        'entry_rule':'positional', 'hashseed':'0', 'reload_on_reset':True,\n        'checkpoint_boundary':'whole games; each next game starts from seed and reloaded agents',\n        'queue_rng_state':random.Random(0).getstate()}\n    write(RESULT/'manifest.json',manifest)\n    return manifest\n\n\ndef stable(value):\n    if isinstance(value,dict):\n        return {k:stable(v) for k,v in value.items() if k not in ('duration','remainingOverageTime')}\n    if isinstance(value,(list,tuple)): return [stable(v) for v in value]\n    return value\n\n\ndef play(job):\n    from kaggle_environments import make\n    from tools.isolated_file_agent import IsolatedFileAgent\n    from tools.market_cash_recorder import recording\n    m, name, opponent, seed, seat, repeat = job\n    start = time.monotonic()\n    row = dict(left=name,right=opponent,seed=seed,seat=seat,repeat=repeat)\n    try:\n        with IsolatedFileAgent(m['paths'][name],reload_on_reset=True,entry_rule='positional') as left, \\\n             IsolatedFileAgent(m['paths'][opponent],reload_on_reset=True,entry_rule='positional') as right:\n            left.reset(); right.reset()\n            agents=[None,None]; agents[seat]=left; agents[1-seat]=right\n            env=make('kaggriculture', configuration={'episodeSteps':720,'seed':seed},debug=False)\n            with recording() as cash_rows: env.run(agents)\n            row['entry']={name:left.entry_name,opponent:right.entry_name}\n            row['telemetry']=dict(left.telemetry())\n            row['cash']=[int(f['money']) for f in env.steps[-1][0]['observation']['farms']]\n            row['steps']=len(env.steps)\n            row['bad']=[(t,i,s.get('status')) for t,states in enumerate(env.steps) for i,s in enumerate(states)\n                        if s.get('status') not in ('ACTIVE','DONE')]\n            row['actions_sha256']=hashlib.sha256(json.dumps([[s.get('action') for s in states] for states in env.steps],sort_keys=True).encode()).hexdigest()\n            row['states_sha256']=hashlib.sha256(json.dumps(stable(env.steps),sort_keys=True).encode()).hexdigest()\n            row['cash_identity_residual']=[row['cash'][i]-env.steps[0][i]['observation']['farms'][i]['money']-\n                sum(r[4] for r in cash_rows if r[1]==i) for i in (0,1)]\n    except Exception as exc:\n        import traceback\n        row['error']=repr(exc); row['traceback']=traceback.format_exc()\n    row['seconds']=time.monotonic()-start\n    return row\n\n\ndef run(stage, max_seconds, workers):\n    m=json.loads((RESULT/'manifest.json').read_text(encoding='utf-8'))\n    if sha(__file__)!=m['runner_sha256']: raise ValueError('runner drift')\n    if sha(ROOT/'tools/purchase_order_preservation.py')!=m['builder_sha256']: raise ValueError('builder drift')\n    for name,path in m['paths'].items():\n        if sha(path)!=m['hashes'][name]: raise ValueError('input drift: '+name)\n    if os.environ.get('PYTHONHASHSEED')!='0': raise ValueError('set PYTHONHASHSEED before startup')\n    if shutil.disk_usage(DATA).free < 60 * 1024**3: raise RuntimeError('disk below 60 GiB')\n    if stage=='g0':\n        cells=[(name,'v53',seed,seat,0) for seed in (260929300,260929301) for seat in (0,1)\n               for name in ('parent_audit','candidate_audit')]\n        cells += [(name,'v53',260929300,seat,1) for name in ('parent','parent_audit') for seat in (0,1)]\n    else:\n        lo,hi=m['seed_bands'][stage]\n        cells=[(name,op,seed,seat,0) for seed in range(lo,hi+1) for op in ('v53','valve')\n               for seat in (0,1) for name in ('parent','candidate')]\n    cache=RESULT/stage; cache.mkdir(exist_ok=True)\n    pending=[]\n    for cell in cells:\n        identity=hashlib.sha256(json.dumps([m['hashes'],m['engine_sha256'],m['runner_sha256'],cell],sort_keys=True).encode()).hexdigest()\n        path=cache/(identity+'.json')\n        if not path.exists(): pending.append((cell,path))\n    deadline=time.monotonic()+max_seconds; completed=0\n    with ProcessPoolExecutor(max_workers=workers) as pool:\n        for i in range(0,min(len(pending),256),workers):\n            if time.monotonic()>=deadline: break\n            batch=pending[i:i+workers]\n            rows=list(pool.map(play,[(m,*cell) for cell,path in batch]))\n            for ((cell,path),row) in zip(batch,rows):\n                write(path,{**provenance('purchase-order-preservation-game'),**row})\n                completed+=1\n                print(json.dumps({'cell':cell,'cash':row.get('cash'),'error':row.get('error'),'seconds':round(row['seconds'],2)}),flush=True)\n            write(RESULT/(stage+'-checkpoint.json'),{**provenance('whole-game-checkpoint'),\n                'manifest_sha256':sha(RESULT/'manifest.json'),'queue_rng_state':m['queue_rng_state'],\n                'completed':len(cells)-len(pending)+completed,'total':len(cells),\n                'pending_cells':[cell for cell,path in pending if not path.exists()]})\n    return {'new_games':completed,'total':len(cells),'remaining':len(pending)-completed}\n\n\nif __name__=='__main__':\n    parser=argparse.ArgumentParser()\n    parser.add_argument('stage',choices=('init','g0','a','b'))\n    parser.add_argument('--max-seconds',type=float,default=60)\n    parser.add_argument('--workers',type=int,default=4)\n    args=parser.parse_args()\n    print(json.dumps(initialize() if args.stage=='init' else run(args.stage,args.max_seconds,args.workers),ensure_ascii=False))\n",
+    "tools/purchase_order_preservation.py": "\"\"\"Build and locally verify the preregistered v9/3 order-dependency repair.\n\nThis tool never runs a full episode or treats one-turn cash as policy improvement.\nThe submitted parent is frozen; only its existing _mg_apply body is changed.\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport ast\nimport copy\nimport hashlib\nimport json\nimport sys\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nfrom types import SimpleNamespace\n\nROOT = Path(__file__).resolve().parents[1]\nif str(ROOT) not in sys.path:\n    sys.path.insert(0, str(ROOT))\nDEFAULT_PARENT = ROOT / \"src/agent/experiments/fixtures/measured_bytes/v9_3_layer_stack_main.py\"\nPARENT_SHA256 = \"36812d632b181fee7e0f249fa3a1eb364e0d373d6e4211f4e49803e8dd3582aa\"\nENGINE_SHA256 = \"bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e\"\n_OLD = '        if o and len(o) >= 3 and o[0] in (\"SELL\", \"BUY_PRODUCT\", \"BUY_SEED\"):\\n'\n_NEW = ('        if o and (str(o[0]).startswith(\"BUY_\") or o[0] == \"HIRE\"):\\n'\n        '            seen.clear()\\n'\n        '        if o and len(o) >= 3 and o[0] == \"SELL\":\\n')\n\n\ndef build_source(parent_source: bytes, enabled: bool = True) -> bytes:\n    \"\"\"Return exact OFF bytes or the single, hash-pinned function edit.\"\"\"\n    actual = hashlib.sha256(parent_source).hexdigest()\n    if actual != PARENT_SHA256:\n        raise ValueError(f\"parent input drift: expected {PARENT_SHA256}, got {actual}\")\n    if not enabled:\n        return parent_source\n    source = parent_source.decode(\"utf-8\")\n    functions = [node for node in ast.parse(source).body\n                 if isinstance(node, ast.FunctionDef) and node.name == \"_mg_apply\"]\n    if len(functions) != 1:\n        raise ValueError(\"expected exactly one _mg_apply\")\n    node = functions[0]\n    lines = source.splitlines(keepends=True)\n    body = \"\".join(lines[node.lineno - 1:node.end_lineno])\n    if body.count(_OLD) != 1:\n        raise ValueError(\"frozen compactor body did not match\")\n    lines[node.lineno - 1:node.end_lineno] = [body.replace(_OLD, _NEW, 1)]\n    result = \"\".join(lines).encode(\"utf-8\")\n    ast.parse(result)\n    return result\n\n\ndef build(parent_path: Path | str, output_path: Path | str,\n          enabled: bool = True) -> dict:\n    parent_path, output_path = Path(parent_path), Path(output_path)\n    if parent_path.resolve() == output_path.resolve():\n        raise ValueError(\"cannot overwrite the frozen parent\")\n    source = build_source(parent_path.read_bytes(), enabled)\n    output_path.parent.mkdir(parents=True, exist_ok=True)\n    output_path.write_bytes(source)\n    return {\"kind\": \"purchase-order-preservation-build\",\n            \"captured_at\": datetime.now(timezone.utc).isoformat(),\n            \"source\": \"tools/purchase_order_preservation.py build\",\n            \"parent\": str(parent_path), \"parent_sha256\": PARENT_SHA256,\n            \"output\": str(output_path), \"enabled\": bool(enabled),\n            \"main_sha256\": hashlib.sha256(source).hexdigest(),\n            \"bytes\": len(source), \"expected_entry\": \"ig_agent\"}\n\n\ndef load_compactor(source: bytes):\n    \"\"\"Execute the actual function AST, avoiding unrelated module initialization.\"\"\"\n    tree = ast.parse(source)\n    nodes = [node for node in tree.body\n             if isinstance(node, ast.FunctionDef) and node.name == \"_mg_apply\"]\n    if len(nodes) != 1:\n        raise ValueError(\"expected one actual _mg_apply function\")\n    namespace = {\"_MG_REPORT\": {\"mg_turns\": 0, \"mg_merged\": 0, \"mg_errors\": 0}}\n    exec(compile(ast.Module(body=nodes, type_ignores=[]), \"<actual _mg_apply>\", \"exec\"), namespace)\n    return namespace[\"_mg_apply\"]\n\n\ndef market_case(engine, orders, *, cash, shed, seeds=None, inventory=None, seat=0,\n                opponent_orders=None):\n    \"\"\"Pinned official market execution; no projected or linear price surrogate.\"\"\"\n    farms = [engine._new_farm(10, 10000), engine._new_farm(10, 10000)]\n    farms[seat][\"money\"] = cash\n    private = [engine._new_private(), engine._new_private()]\n    private[seat][\"shed\"].update(shed)\n    private[seat][\"seeds\"].update(seeds or {})\n    market = engine._new_market()\n    if inventory:\n        market[\"inventory\"].update(inventory)\n        engine._refresh_prices(market)\n    observations = [SimpleNamespace(market=market, farms=farms, private=p) for p in private]\n    queues = [copy.deepcopy(opponent_orders or []), copy.deepcopy(opponent_orders or [])]\n    queues[seat] = copy.deepcopy(orders)\n    states = [SimpleNamespace(observation=o, action={\"market\": q})\n              for o, q in zip(observations, queues)]\n    engine._process_market(states, SimpleNamespace(configuration={}))\n    return {\"cash\": farms[seat][\"money\"],\n            \"shed\": {k: v for k, v in private[seat][\"shed\"].items() if v},\n            \"seeds\": {k: v for k, v in private[seat][\"seeds\"].items() if v},\n            \"market_inventory\": dict(market[\"inventory\"]),\n            \"hands\": len(farms[seat][\"hands\"]),\n            \"unlocked_quadrants\": farms[seat][\"unlocked_quadrants\"]}\n\n\ndef microcheck(parent_path: Path | str = DEFAULT_PARENT,\n               out_path: Path | str | None = None) -> dict:\n    \"\"\"Verify synthetic dependency failures, byte identity, and real tape shape.\"\"\"\n    from tools.sell_price_calibration import load_engine_module\n    parent_path = Path(parent_path)\n    parent_source = parent_path.read_bytes()\n    candidate_source = build_source(parent_source)\n    parent = load_compactor(parent_source)\n    candidate = load_compactor(candidate_source)\n    engine, engine_path = load_engine_module()\n    engine_sha = hashlib.sha256(Path(engine_path).read_bytes()).hexdigest()\n    if engine_sha != ENGINE_SHA256:\n        raise ValueError(f\"engine input drift: {engine_sha}\")\n    namespace = {\"__name__\": \"purchase_order_microcheck\", \"__file__\": str(parent_path)}\n    exec(compile(parent_source, str(parent_path), \"exec\"), namespace)\n    native = copy.deepcopy(namespace[\"_IMPL\"].chassis.routes[2][649][\"market\"])\n    specs = [\n        (\"purchase_crosses_funding_sale\",\n         [[\"BUY_SEED\", \"WHEAT\", 1], [\"SELL\", \"CARROT\", 1], [\"BUY_SEED\", \"WHEAT\", 1]],\n         dict(cash=10, shed={\"CARROT\": 1})),\n        (\"sale_crosses_purchase\",\n         [[\"SELL\", \"WHEAT\", 1], [\"BUY_PRODUCT\", \"WHEAT\", 1], [\"SELL\", \"WHEAT\", 1]],\n         dict(cash=100, shed={\"WHEAT\": 1})),\n        (\"purchase_crosses_shed_release\",\n         [[\"BUY_PRODUCT\", \"WHEAT\", 1], [\"SELL\", \"CARROT\", 1], [\"BUY_PRODUCT\", \"WHEAT\", 1]],\n         dict(cash=10000, shed={\"CARROT\": 99})),\n        (\"native_route_2_step_649\", native,\n         dict(cash=10000, shed={\"FERTILIZER\": 18, \"WOOL\": 7, \"EGG\": 2, \"WHEAT\": 6})),\n    ]\n    cases = []\n    for name, orders, inputs in specs:\n        for seat in (0, 1):\n            original_action = {\"market\": copy.deepcopy(orders)}\n            old = parent({}, copy.deepcopy(original_action))[\"market\"]\n            new = candidate({}, copy.deepcopy(original_action))[\"market\"]\n            expected = market_case(engine, orders, seat=seat, **inputs)\n            actual = market_case(engine, new, seat=seat, **inputs)\n            previous = market_case(engine, old, seat=seat, **inputs)\n            cases.append({\"name\": name, \"seat\": seat, \"input\": inputs,\n                          \"parent_input_orders\": orders, \"parent_compacted_orders\": old,\n                          \"candidate_orders\": new, \"uncompacted_engine\": expected,\n                          \"parent_engine\": previous, \"candidate_engine\": actual,\n                          \"candidate_preserves_this_execution\": actual == expected,\n                          \"parent_changes_this_execution\": previous != expected})\n    from kaggle_environments.agent import get_last_callable\n    entry = get_last_callable(candidate_source.decode(\"utf-8\"))\n    passed = (all(c[\"candidate_preserves_this_execution\"] and c[\"parent_changes_this_execution\"]\n                  for c in cases) and entry.__name__ == \"ig_agent\"\n              and build_source(parent_source, enabled=False) == parent_source)\n    result = {\"kind\": \"purchase-order-preservation-official-engine-microcheck\",\n              \"captured_at\": datetime.now(timezone.utc).isoformat(),\n              \"source\": f\"tools/purchase_order_preservation.py microcheck --parent {parent_path}\",\n              \"parent_sha256\": PARENT_SHA256,\n              \"candidate_sha256\": hashlib.sha256(candidate_source).hexdigest(),\n              \"engine_sha256\": engine_sha, \"official_entry\": entry.__name__,\n              \"off_source_byte_identity\": build_source(parent_source, False) == parent_source,\n              \"cases\": cases, \"verdict\": \"PASS\" if passed else \"FAIL\",\n              \"full_episodes\": 0,\n              \"limits\": \"Synthetic official-engine counterexamples and a real tape order shape; no natural incidence, terminal gain, or promotion claim. The repair preserves tested purchase dependencies, not all opponent-dependent order-index effects.\"}\n    if out_path:\n        destination = Path(out_path)\n        destination.parent.mkdir(parents=True, exist_ok=True)\n        destination.write_text(json.dumps(result, ensure_ascii=False, indent=2) + \"\\n\", encoding=\"utf-8\")\n    return result\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    subs = parser.add_subparsers(dest=\"command\", required=True)\n    build_parser = subs.add_parser(\"build\")\n    build_parser.add_argument(\"--parent\", type=Path, default=DEFAULT_PARENT)\n    build_parser.add_argument(\"--out\", type=Path, required=True)\n    build_parser.add_argument(\"--off\", action=\"store_true\")\n    check_parser = subs.add_parser(\"microcheck\")\n    check_parser.add_argument(\"--parent\", type=Path, default=DEFAULT_PARENT)\n    check_parser.add_argument(\"--out\", type=Path, required=True)\n    args = parser.parse_args()\n    result = (build(args.parent, args.out, not args.off) if args.command == \"build\"\n              else microcheck(args.parent, args.out))\n    print(json.dumps(result, ensure_ascii=False))\n    return int(result.get(\"verdict\") == \"FAIL\")\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+  },
+  "diffs": {
+    "runner": "--- G0 runner\n+++ A runner\n@@ -18,6 +18,7 @@\n RESULT = ROOT / 'src/agent/experiments/results/purchase-order-preservation'\n DATA = Path('D:/project/kaggriculture/.research/purchase-order-preservation')\n PARENT = ROOT / 'src/agent/experiments/fixtures/measured_bytes/v9_3_layer_stack_main.py'\n+DEPENDENCIES = ('tools/isolated_file_agent.py', 'tools/obs_codec.py', 'tools/market_cash_recorder.py')\n \n \n def sha(path):\n@@ -96,6 +97,7 @@\n         'hashes':{k:sha(v) for k,v in paths.items()}, 'engine_sha256':sha(engine.__file__),\n         'engine_version':'1.32.7', 'runner_sha256':sha(__file__),\n         'builder_sha256':sha(ROOT/'tools/purchase_order_preservation.py'),\n+        'dependencies':{p:sha(ROOT/p) for p in DEPENDENCIES},\n         'seed_bands':{'g0':[260929300,260929303],'a':[260929308,260929371], 'b':[260929372,260929435]},\n         'entry_rule':'positional', 'hashseed':'0', 'reload_on_reset':True,\n         'checkpoint_boundary':'whole games; each next game starts from seed and reloaded agents',\n@@ -143,9 +145,18 @@\n \n \n def run(stage, max_seconds, workers):\n+    import kaggle_environments.envs.kaggriculture.kaggriculture as engine\n     m=json.loads((RESULT/'manifest.json').read_text(encoding='utf-8'))\n     if sha(__file__)!=m['runner_sha256']: raise ValueError('runner drift')\n     if sha(ROOT/'tools/purchase_order_preservation.py')!=m['builder_sha256']: raise ValueError('builder drift')\n+    if sha(engine.__file__)!=m['engine_sha256']: raise ValueError('engine drift')\n+    for path,expected in m['dependencies'].items():\n+        if sha(ROOT/path)!=expected: raise ValueError('dependency drift: '+path)\n+    if stage in ('a','b'):\n+        g0=json.loads((RESULT/'g0-report.json').read_text(encoding='utf-8'))\n+        if not g0['pass']: raise ValueError('G0 failed')\n+        if stage=='b' and not json.loads((RESULT/'a-report.json').read_text(encoding='utf-8'))['pass']:\n+            raise ValueError('A failed')\n     for name,path in m['paths'].items():\n         if sha(path)!=m['hashes'][name]: raise ValueError('input drift: '+name)\n     if os.environ.get('PYTHONHASHSEED')!='0': raise ValueError('set PYTHONHASHSEED before startup')\n@@ -187,4 +198,8 @@\n     parser.add_argument('--max-seconds',type=float,default=60)\n     parser.add_argument('--workers',type=int,default=4)\n     args=parser.parse_args()\n-    print(json.dumps(initialize() if args.stage=='init' else run(args.stage,args.max_seconds,args.workers),ensure_ascii=False))\n+    if args.stage=='init':\n+        initialize()\n+        print(json.dumps({'manifest':str(RESULT/'manifest.json')}))\n+    else:\n+        print(json.dumps(run(args.stage,args.max_seconds,args.workers),ensure_ascii=False))\n",
+    "builder": "--- G0 builder\n+++ A builder\n@@ -156,7 +156,9 @@\n               and build_source(parent_source, enabled=False) == parent_source)\n     result = {\"kind\": \"purchase-order-preservation-official-engine-microcheck\",\n               \"captured_at\": datetime.now(timezone.utc).isoformat(),\n-              \"source\": f\"tools/purchase_order_preservation.py microcheck --parent {parent_path}\",\n+              \"source\": (f'PYTHONHASHSEED=0 \"{sys.executable}\" \"{Path(__file__).resolve()}\" '\n+                         f'microcheck --parent \"{parent_path}\"'\n+                         + (f' --out \"{Path(out_path)}\"' if out_path else \"\")),\n               \"parent_sha256\": PARENT_SHA256,\n               \"candidate_sha256\": hashlib.sha256(candidate_source).hexdigest(),\n               \"engine_sha256\": engine_sha, \"official_entry\": entry.__name__,\n"
+  },
+  "limits": [
+    "G0 did not freeze dependency hashes. New A manifest does. This audit verifies current dependency files against A manifest, not retrospectively measured G0 in-memory dependency bytes.",
+    "No outcome rows, candidate bytes, engine source, runner, or builder were rewritten during this audit.",
+    "Source equality proves the game execution implementation was unchanged; it does not convert G0 diagnostics into efficacy evidence."
+  ]
+}

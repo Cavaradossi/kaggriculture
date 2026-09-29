@@ -1,0 +1,57 @@
+{
+  "kind": "purchase-order-preservation-decision",
+  "captured_at": "2026-09-29T04:48:43.251654+00:00",
+  "source": "D:/project/kaggriculture/.venv/Scripts/python.exe src/agent/experiments/results/purchase-order-preservation/record_decision.py",
+  "status": "INTERVENTION_NOT_SUPPORTED",
+  "next": "STOP_AND_REPORT",
+  "parent_sha256": "36812d632b181fee7e0f249fa3a1eb364e0d373d6e4211f4e49803e8dd3582aa",
+  "candidate_sha256": "54c886bdde65c59527dfe733ac8c0f6eeb870cf2e0bb59c3f1d76a6c5ca6f22c",
+  "g0_games": 12,
+  "a_games": 512,
+  "b_games": 0,
+  "full_games_total": 524,
+  "nonzero_exposed_error_counters": [],
+  "telemetry_limit": "A contains existing final-entry telemetry; overlapping generic keys in ChainMap cannot audit every hidden layer. G0 records separate layer dictionaries. MG-specific counters remain individually exposed.",
+  "effects": [
+    {
+      "opponent": "v53",
+      "clusters": 64,
+      "median": -2.0,
+      "se": 2.529264903253681,
+      "positive": 17,
+      "negative": 37,
+      "outcome_changes": {
+        "better": 0,
+        "same": 128,
+        "worse": 0
+      }
+    },
+    {
+      "opponent": "valve",
+      "clusters": 64,
+      "median": -6.0,
+      "se": 1.1668725902450017,
+      "positive": 11,
+      "negative": 38,
+      "outcome_changes": {
+        "better": 0,
+        "same": 128,
+        "worse": 0
+      }
+    }
+  ],
+  "no_promotion": true,
+  "scope": "this MG repair on frozen v9/3; neither closes source-causal improvement nor licenses a market-family reopening",
+  "consumed_bands": [
+    "260929300-260929301",
+    "260929308-260929371"
+  ],
+  "unconsumed_reserved_bands": [
+    "260929302-260929303",
+    "260929372-260929435"
+  ],
+  "registry_written": false,
+  "uploaded": false,
+  "additional_source_findings": "source_audit.json and independent_review.json; MPX/BUYDIP examples are not performance evidence",
+  "validation": "23 focused tests; 8 official single-turn cases; G0 OFF/reset parity. Full release suite not started after A failure."
+}

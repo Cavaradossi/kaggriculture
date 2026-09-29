@@ -1,7 +1,7 @@
 {
   "kind": "internal_seed_band_pending_registration",
-  "captured_at": "2026-09-29T04:11:26Z",
-  "source": "Band identities taken from the command lines and declarations recorded in docs/RESEARCH.md sections 4.20-4.33 and from replay_catalog/references/edge_stats_base_vs_slots_20260928T0255Z.json. Row counts are not remembered figures: they were obtained by scanning .research/oss_reproduce_20260921/ladder for filenames matching ^<12hex>__<12hex>__<seed>__<seat>(@<12hex>)?.json$ and bucketing the seed field, at 2026-09-28T09:59Z. Re-running that scan is how to refresh this file.",
+  "captured_at": "2026-09-29T04:48:43.251654+00:00",
+  "source": "Band identities taken from the command lines and declarations recorded in docs/RESEARCH.md sections 4.20-4.33 and from replay_catalog/references/edge_stats_base_vs_slots_20260928T0255Z.json. Row counts are not remembered figures: they were obtained by scanning .research/oss_reproduce_20260921/ladder for filenames matching ^<12hex>__<12hex>__<seed>__<seat>(@<12hex>)?.json$ and bucketing the seed field, at 2026-09-28T09:59Z. Re-running that scan is how to refresh this file.; D:/project/kaggriculture/.venv/Scripts/python.exe src/agent/experiments/results/purchase-order-preservation/record_decision.py appends the two bands from the complete task cache; no formal registry write",
   "purpose": "Bands that carry rows on disk but are NOT in src/agent/experiments/prereg/seed_registry.json. Registering them is the operator's action (AGENTS.md: seed-band registration belongs to the operator). Until that happens every later agent must treat these as already used: tools/check_seed_band_free.py cannot see this file, so a reuse here would turn a second read of the same seeds into a fake independent replication.",
   "written_by": "agent (working store, not a registry write)",
   "retirement": "delete this file once every band below appears in seed_registry.json's do_not_reuse or consumed_allocations",
@@ -364,6 +364,18 @@
       "seeds_with_rows": 16,
       "pairs": null,
       "note": "machine-derived at 2026-09-29T04:11:26Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "260929300-260929301",
+      "games": 12,
+      "runs": "purchase-order-preservation; positional IsolatedFileAgent, full-game cache in experiment results",
+      "evidence": "src/agent/experiments/results/purchase-order-preservation/decision.json"
+    },
+    {
+      "band": "260929308-260929371",
+      "games": 512,
+      "runs": "purchase-order-preservation; positional IsolatedFileAgent, full-game cache in experiment results",
+      "evidence": "src/agent/experiments/results/purchase-order-preservation/decision.json"
     }
   ]
 }

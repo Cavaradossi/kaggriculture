@@ -1,0 +1,593 @@
+{
+  "kind": "purchase-order-preservation-independent-source-review",
+  "captured_at": "2026-09-29T04:43:56.727418+00:00",
+  "source": "$env:PYTHONHASHSEED = '0'\n& 'D:/project/kaggriculture/.venv/Scripts/python.exe' -X utf8 'C:/Users/86185/.codex/worktrees/base-head-intervention/kaggriculture/.scratch/purchase-order-preservation-independent-review.py'",
+  "source_cwd": "C:\\Users\\86185\\.codex\\worktrees\\base-head-intervention\\kaggriculture",
+  "reviewer_role": "independent read-only subagent",
+  "full_games_executed_by_this_review": 0,
+  "candidate_or_runner_modified": false,
+  "verification_script_sha256": "fab7c2bb80e09a964e3c310f46950504e90b1f3f4a9e631f6faabb6729305599",
+  "verification_script": "\"\"\"Read-only source checks and existing G0 verification; no full games.\"\"\"\nfrom __future__ import annotations\nimport ast\nimport copy\nimport hashlib\nimport importlib\nimport json\nimport os\nfrom pathlib import Path\nimport runpy\nimport sys\nfrom datetime import datetime, timezone\nfrom types import SimpleNamespace\n\nROOT = Path(__file__).resolve().parents[1]\nRESULT = ROOT / 'src/agent/experiments/results/purchase-order-preservation'\nPARENT = ROOT / 'src/agent/experiments/fixtures/measured_bytes/v9_3_layer_stack_main.py'\nEXPECTED_PARENT = '36812d632b181fee7e0f249fa3a1eb364e0d373d6e4211f4e49803e8dd3582aa'\nEXPECTED_ENGINE = 'bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e'\n\ndef sha(p):\n    return hashlib.sha256(Path(p).read_bytes()).hexdigest()\n\ndef read(p):\n    return json.loads(Path(p).read_text(encoding='utf-8'))\n\ndef require(condition, message):\n    if not condition:\n        raise RuntimeError(message)\n\ndef isolated_function(source, name, namespace):\n    nodes = [n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == name]\n    require(len(nodes) == 1, 'ambiguous function ' + name)\n    exec(compile(ast.Module(body=nodes, type_ignores=[]), '<frozen source AST>', 'exec'), namespace)\n    return namespace[name]\n\ndef main():\n    require(os.environ.get('PYTHONHASHSEED') == '0', 'launch with PYTHONHASHSEED=0')\n    require(sha(PARENT) == EXPECTED_PARENT, 'parent drift')\n    source = PARENT.read_text(encoding='utf-8')\n    tree = ast.parse(source)\n    manifest = read(RESULT/'manifest.json')\n    old_manifest = read(RESULT/'g0-manifest.json')\n    source_audit = read(RESULT/'source_audit.json')\n    functions = {n.name: {'start':n.lineno,'end':n.end_lineno} for n in tree.body if isinstance(n,ast.FunctionDef)}\n\n    constants = {}\n    assignments = []\n    names = {'V9_RACE_DEFAULT','V9_RACE_MAX','V9_RACE_MARGIN','V9_RACE_WINDOW'}\n    for node in tree.body:\n        if isinstance(node,ast.Assign):\n            for target in node.targets:\n                if isinstance(target,ast.Name) and target.id in names:\n                    constants[target.id] = ast.literal_eval(node.value)\n                    assignments.append({'name':target.id,'line':node.lineno,'value':constants[target.id]})\n    require(len(assignments)==4, 'race constant assignment changed')\n    planned_ns = dict(constants)\n    planned = isolated_function(source, '_v9_planned_sells', planned_ns)\n    tape = [{'market':[['SELL','MILK',1]]} for _ in range(720)]\n    max_distance = max(s-t for t in range(720) for s in planned(tape,'MILK',t) if s>=t)\n    possible_leads = [-constants['V9_RACE_MARGIN'], *range(max_distance+1)]\n    horizons = sorted({min(constants['V9_RACE_MAX'], max(constants['V9_RACE_DEFAULT'],lead+constants['V9_RACE_MARGIN'])) for lead in possible_leads})\n    require(max_distance==30 and horizons==[44], 'constant race horizon proof failed')\n\n    old_ns = {'_MG_REPORT':dict(mg_turns=0,mg_merged=0,mg_errors=0)}\n    new_ns = {'_MG_REPORT':dict(mg_turns=0,mg_merged=0,mg_errors=0)}\n    old_mg = isolated_function(source,'_mg_apply',old_ns)\n    candidate_path = Path(manifest['paths']['candidate'])\n    require(sha(candidate_path)==manifest['hashes']['candidate'], 'candidate drift')\n    candidate_source = candidate_path.read_text(encoding='utf-8')\n    new_mg = isolated_function(candidate_source,'_mg_apply',new_ns)\n    cases = {\n        'buy_funding_sale':[['BUY_SEED','CARROT',1],['SELL','MILK',1],['BUY_SEED','CARROT',1]],\n        'sale_cross_buy_product':[['SELL','MILK',1],['BUY_PRODUCT','WHEAT',1],['SELL','MILK',1]],\n        'sale_cross_hire':[['SELL','MILK',1],['HIRE'],['SELL','MILK',1]],\n        'sale_cross_buy_animal':[['SELL','MILK',1],['BUY_ANIMAL','COW',1],['SELL','MILK',1]],\n        'sale_cross_buy_land':[['SELL','MILK',1],['BUY_LAND'],['SELL','MILK',1]],\n        'pure_sales':[['SELL','MILK',1],['SELL','EGG',1],['SELL','MILK',1]],\n    }\n    compactor = []\n    for name,orders in cases.items():\n        before = old_mg({}, {'market':copy.deepcopy(orders)})['market']\n        after = new_mg({}, {'market':copy.deepcopy(orders)})['market']\n        require((before==after) if name=='pure_sales' else (after==orders and before!=after), 'compactor check failed '+name)\n        compactor.append({'case':name,'input':orders,'parent':before,'candidate':after})\n    ig_ns = {'_IG_CASH':frozenset(('CARROT','TOMATO','STRAWBERRY','MELON','EGG','MILK','WOOL')),\n             '_IG_REPORT':dict(queue_changed_turns=0,zeroed_orders=0,pulled_orders=0,pulled_slots=0,errors=0),\n             'FarmView':lambda obs:obs, 'projected_shed':lambda action,farm:{'MILK':2}}\n    ig = isolated_function(source,'_ig_close_queue',ig_ns)\n    ig_input = [[],['BUY_PRODUCT','WHEAT',1],['SELL','MILK',1]]\n    ig_output = ig({},new_mg({}, {'market':copy.deepcopy(ig_input)}))['market']\n    require(ig_output==[['SELL','MILK',1],['BUY_PRODUCT','WHEAT',1],[]], 'IG counterexample changed')\n\n    g0_files = sorted((RESULT/'g0').glob('*.json'))\n    rows = [read(p) for p in g0_files]\n    require(len(rows)==12,'G0 count differs from 12')\n    require(all(r.get('steps')==720 and not r.get('error') and r.get('bad')==[] and r.get('cash_identity_residual')==[0,0] for r in rows),'G0 failed basic checks')\n    require(all(r['entry'][r['left']]=='ig_agent' and r['entry']['v53']=='_e363_agent' for r in rows),'G0 entry mismatch')\n    require(all(not value for r in rows for layer in r.get('telemetry',{}).get('layers',{}).values() for key,value in layer.items() if 'error' in key),'G0 internal error')\n    cache_matches = []\n    for p,r in zip(g0_files,rows):\n        cell=[r['left'],r['right'],r['seed'],r['seat'],r['repeat']]\n        identity=hashlib.sha256(json.dumps([old_manifest['hashes'],old_manifest['engine_sha256'],old_manifest['runner_sha256'],cell],sort_keys=True).encode()).hexdigest()\n        cache_matches.append(p.stem==identity)\n    require(all(cache_matches),'G0 cache identity differs from preserved manifest')\n    off_checks=[]\n    for seat in (0,1):\n        same=[r for r in rows if r['seed']==260929300 and r['seat']==seat and r['left'] in ('parent','parent_audit')]\n        ok = len(same)==3 and all(len({json.dumps(r[k],sort_keys=True) for r in same})==1 for k in ('cash','actions_sha256','states_sha256'))\n        require(ok,'OFF/reset mismatch')\n        off_checks.append({'seat':seat,'three_runs_cash_actions_states_identical':ok})\n    contrasts=[]\n    for seed in (260929300,260929301):\n        for seat in (0,1):\n            parent=next(r for r in rows if (r['left'],r['seed'],r['seat'],r['repeat'])==('parent_audit',seed,seat,0))\n            candidate=next(r for r in rows if (r['left'],r['seed'],r['seat'],r['repeat'])==('candidate_audit',seed,seat,0))\n            delta=(candidate['cash'][seat]-candidate['cash'][1-seat])-(parent['cash'][seat]-parent['cash'][1-seat])\n            contrasts.append({'seed':seed,'seat':seat,'margin_delta':delta,'final_action_changed':parent['actions_sha256']!=candidate['actions_sha256'],\n                              'raw_crossing_turns':candidate['telemetry']['order_probe']['crossing_turns']})\n\n    engine = importlib.import_module('kaggle_environments.envs.kaggriculture.kaggriculture')\n    require(sha(engine.__file__)==EXPECTED_ENGINE==manifest['engine_sha256'],'engine drift')\n    require(all(sha(path)==manifest['hashes'][name] for name,path in manifest['paths'].items()),'manifest payload drift')\n    require(all(sha(ROOT/p)==h for p,h in manifest['dependencies'].items()),'dependency drift')\n    require(sha(ROOT/'tools/purchase_order_probe.py')==manifest['runner_sha256'],'runner drift')\n    require(sha(ROOT/'tools/purchase_order_preservation.py')==manifest['builder_sha256'],'builder drift')\n    runner=(ROOT/'tools/purchase_order_probe.py').read_text(encoding='utf-8')\n    require(\"if sha(engine.__file__)!=m['engine_sha256']\" in runner and \"for path,expected in m['dependencies'].items()\" in runner,'revised runner drift gates missing')\n    require(\"if not g0['pass']: raise ValueError('G0 failed')\" in runner,'revised G0 gate missing')\n\n    audit_script=RESULT/'source_audit.py'\n    require(sha(audit_script)==source_audit['script_sha256'],'source audit script drift')\n    audit=runpy.run_path(str(audit_script))\n    loaded=runpy.run_path(str(PARENT))\n    globals_=loaded['ig_agent'].__globals__\n    modelpx=audit['modelpx_counterexample'](globals_,engine)\n    buydip=audit['buydip_counterexample'](globals_)\n    require(json.loads(json.dumps(modelpx))==source_audit['modelpx'],'MODELPX reproduction differs')\n    require(json.loads(json.dumps(buydip))==source_audit['buydip'],'BUYDIP reproduction differs')\n    from kaggle_environments import make\n    consumption_checks=[]\n    for step,shops in [(588,[]),(588,['SMOOTHIE_SHOP']*6),(588,['YARN_STORE']),(589,['SMOOTHIE_SHOP']*6)]:\n        env=make('kaggriculture',configuration={'seed':424242})\n        env.reset(num_agents=2)\n        obs=copy.deepcopy(env.state[0].observation)\n        obs['town']['unlocked_shops']=shops\n        before=dict(obs['market']['inventory'])\n        engine._town_consume(SimpleNamespace(configuration=env.configuration),[SimpleNamespace(observation=obs)],step)\n        actual={item:int(before[item]-obs['market']['inventory'][item]) for item in ('MILK','STRAWBERRY','WOOL')}\n        estimated={item:globals_['_mpx_draw_units'](item,step) for item in actual}\n        helper=globals_['_v9_town_draw'](shops,step)\n        require(all(helper[item]==actual[item] for item in actual),'engine/helper mismatch')\n        consumption_checks.append({'step':step,'shops':shops,'actual_engine_draw':actual,'source_model_draw':estimated})\n\n    script=Path(__file__).resolve()\n    report={\n        'kind':'purchase-order-preservation-independent-source-review',\n        'captured_at':datetime.now(timezone.utc).isoformat(),\n        'source':\"$env:PYTHONHASHSEED = '0'\\n& 'D:/project/kaggriculture/.venv/Scripts/python.exe' -X utf8 '\"+script.as_posix()+\"'\",\n        'source_cwd':str(ROOT),'reviewer_role':'independent read-only subagent',\n        'full_games_executed_by_this_review':0,'candidate_or_runner_modified':False,\n        'verification_script_sha256':sha(script),'verification_script':script.read_text(encoding='utf-8'),\n        'parent_path':str(PARENT),'parent_sha256':sha(PARENT),'candidate_sha256':sha(candidate_path),'engine_sha256':sha(engine.__file__),\n        'source_functions':{name:functions[name] for name in ('_v9_planned_sells','_v9_race_update','_mg_apply','_ig_close_queue','_mpx_draw_units','_mpx_apply','_bd_apply')},\n        'race_horizon':{'constant_assignments':assignments,'initial_lead':-12,'lead_update_line':3507,'horizon_consumer_line':3524,\n                        'actual_function_exhaustive_steps':720,'maximum_nonnegative_planned_distance':max_distance,\n                        'lead_values_checked':possible_leads,'horizon_values':horizons,'conclusion':'This consumer is constant 44; correcting its rival-sales estimate alone cannot change this horizon. No claim that every other race layer is inert.'},\n        'mg_scope':{'checks':compactor,'conclusion':'Only MG cross-purchase compaction is repaired. BUY_* and HIRE clear the SELL merge map; purchase orders remain separate; SELL compaction remains within each barrier-free segment.',\n                    'remaining_limit':'Preserved segment SELL compaction can still change absolute order indices against the opponent. This is not complete parent-action semantic equivalence.'},\n        'ig_counterexample':{'input':ig_input,'output':ig_output,'mocked_dependencies':{'FarmView':'identity','projected_shed':{'MILK':2}},\n                             'scope':'Exact source function with controlled stock projection; synthetic function-level counterexample, not demonstrated live-game incidence.',\n                             'conclusion':'The outer IG layer can move a cash SELL across a purchase into an earlier hole. MG repair does not remove this inherited behavior.'},\n        'g0':{'files':{p.name:sha(p) for p in g0_files},'preserved_manifest_sha256':sha(RESULT/'g0-manifest.json'),\n              'games_verified':len(rows),'all_cache_keys_match_preserved_manifest':all(cache_matches),'all_720':True,'all_bad_status_lists_empty':True,\n              'all_cash_identity_residuals_zero':True,'all_recorded_internal_errors_zero':True,'actual_entries':['ig_agent','_e363_agent'],\n              'off_reset_checks':off_checks,'contrasts':contrasts,\n              'counter_limit':'Raw crossing_turns also counts adjacent repeated BUY orders; do not describe every count as a harmful resource dependency. Step 649 contains actual SELL/BUY/SELL ordering.',\n              'completion_limit':'Existing rows do not retain final statuses/rewards independently. No additional reward-equality claim is made.',\n              'scope':'Correctness and reachability only; two seeds do not provide effect or promotion evidence.'},\n        'current_runner':{'manifest_sha256':sha(RESULT/'manifest.json'),'runner_sha256':sha(ROOT/'tools/purchase_order_probe.py'),\n                          'engine_and_dependency_drift_guards_present':True,'a_requires_g0_pass':True,'all_current_manifest_hashes_match':True,\n                          'prior_g0_manifest_preserved':True,'instrument_revision_sha256':sha(RESULT/'instrument_revision.json')},\n        'source_audit_review':{'script_sha256':sha(audit_script),'result_sha256':sha(RESULT/'source_audit.json'),\n                               'modelpx_reproduced_exactly':True,'buydip_reproduced_exactly':True,'independent_engine_consumption_checks':consumption_checks,\n                               'conclusion':'MODELPX ignores known shop type and multiplicity in its consumption term; the recorded function-level action counterexample is reproducible. BUYDIP release/resplit counterexample is reproducible.',\n                               'limits':'No full continuation, natural frequency, or profitable correction is established. The separate prior manual-game disclosure is not used as independently verified evidence.'},\n        'verdict':'SOURCE_CHECKS_AND_EXISTING_G0_VERIFIED_NO_BENEFIT_CLAIM'}\n    out=RESULT/'independent_review.json'\n    out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')\n    print(json.dumps({'out':str(out),'verdict':report['verdict'],'full_games':0,'g0_games_verified':12}))\n\nif __name__=='__main__':\n    main()\n",
+  "parent_path": "C:\\Users\\86185\\.codex\\worktrees\\base-head-intervention\\kaggriculture\\src\\agent\\experiments\\fixtures\\measured_bytes\\v9_3_layer_stack_main.py",
+  "parent_sha256": "36812d632b181fee7e0f249fa3a1eb364e0d373d6e4211f4e49803e8dd3582aa",
+  "candidate_sha256": "54c886bdde65c59527dfe733ac8c0f6eeb870cf2e0bb59c3f1d76a6c5ca6f22c",
+  "engine_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+  "source_functions": {
+    "_v9_planned_sells": {
+      "start": 3470,
+      "end": 3477
+    },
+    "_v9_race_update": {
+      "start": 3480,
+      "end": 3508
+    },
+    "_mg_apply": {
+      "start": 7371,
+      "end": 7393
+    },
+    "_ig_close_queue": {
+      "start": 7419,
+      "end": 7464
+    },
+    "_mpx_draw_units": {
+      "start": 6986,
+      "end": 6993
+    },
+    "_mpx_apply": {
+      "start": 6996,
+      "end": 7057
+    },
+    "_bd_apply": {
+      "start": 6911,
+      "end": 6953
+    }
+  },
+  "race_horizon": {
+    "constant_assignments": [
+      {
+        "name": "V9_RACE_DEFAULT",
+        "line": 3438,
+        "value": 44
+      },
+      {
+        "name": "V9_RACE_MAX",
+        "line": 3439,
+        "value": 48
+      },
+      {
+        "name": "V9_RACE_MARGIN",
+        "line": 3440,
+        "value": 12
+      },
+      {
+        "name": "V9_RACE_WINDOW",
+        "line": 3442,
+        "value": 30
+      }
+    ],
+    "initial_lead": -12,
+    "lead_update_line": 3507,
+    "horizon_consumer_line": 3524,
+    "actual_function_exhaustive_steps": 720,
+    "maximum_nonnegative_planned_distance": 30,
+    "lead_values_checked": [
+      -12,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "horizon_values": [
+      44
+    ],
+    "conclusion": "This consumer is constant 44; correcting its rival-sales estimate alone cannot change this horizon. No claim that every other race layer is inert."
+  },
+  "mg_scope": {
+    "checks": [
+      {
+        "case": "buy_funding_sale",
+        "input": [
+          [
+            "BUY_SEED",
+            "CARROT",
+            1
+          ],
+          [
+            "SELL",
+            "MILK",
+            1
+          ],
+          [
+            "BUY_SEED",
+            "CARROT",
+            1
+          ]
+        ],
+        "parent": [
+          [
+            "BUY_SEED",
+            "CARROT",
+            2
+          ],
+          [
+            "SELL",
+            "MILK",
+            1
+          ]
+        ],
+        "candidate": [
+          [
+            "BUY_SEED",
+            "CARROT",
+            1
+          ],
+          [
+            "SELL",
+            "MILK",
+            1
+          ],
+          [
+            "BUY_SEED",
+            "CARROT",
+            1
+          ]
+        ]
+      },
+      {
+        "case": "sale_cross_buy_product",
+        "input": [
+          [
+            "SELL",
+            "MILK",
+            1
+          ],
+          [
+            "BUY_PRODUCT",
+            "WHEAT",
+            1
+          ],
+          [
+            "SELL",
+            "MILK",
+            1
+          ]
+        ],
+        "parent": [
+          [
+            "SELL",
+            "MILK",
+            2
+          ],
+          [
+            "BUY_PRODUCT",
+            "WHEAT",
+            1
+          ]
+        ],
+        "candidate": [
+          [
+            "SELL",
+            "MILK",
+            1
+          ],
+          [
+            "BUY_PRODUCT",
+            "WHEAT",
+            1
+          ],
+          [
+            "SELL",
+            "MILK",
+            1
+          ]
+        ]
+      },
+      {
+        "case": "sale_cross_hire",
+        "input": [
+          [
+            "SELL",
+            "MILK",
+            1
+          ],
+          [
+            "HIRE"
+          ],
+          [
+            "SELL",
+            "MILK",
+            1
+          ]
+        ],
+        "parent": [
+          [
+            "SELL",
+            "MILK",
+            2
+          ],
+          [
+            "HIRE"
+          ]
+        ],
+        "candidate": [
+          [
+            "SELL",
+            "MILK",
+            1
+          ],
+          [
+            "HIRE"
+          ],
+          [
+            "SELL",
+            "MILK",
+            1
+          ]
+        ]
+      },
+      {
+        "case": "sale_cross_buy_animal",
+        "input": [
+          [
+            "SELL",
+            "MILK",
+            1
+          ],
+          [
+            "BUY_ANIMAL",
+            "COW",
+            1
+          ],
+          [
+            "SELL",
+            "MILK",
+            1
+          ]
+        ],
+        "parent": [
+          [
+            "SELL",
+            "MILK",
+            2
+          ],
+          [
+            "BUY_ANIMAL",
+            "COW",
+            1
+          ]
+        ],
+        "candidate": [
+          [
+            "SELL",
+            "MILK",
+            1
+          ],
+          [
+            "BUY_ANIMAL",
+            "COW",
+            1
+          ],
+          [
+            "SELL",
+            "MILK",
+            1
+          ]
+        ]
+      },
+      {
+        "case": "sale_cross_buy_land",
+        "input": [
+          [
+            "SELL",
+            "MILK",
+            1
+          ],
+          [
+            "BUY_LAND"
+          ],
+          [
+            "SELL",
+            "MILK",
+            1
+          ]
+        ],
+        "parent": [
+          [
+            "SELL",
+            "MILK",
+            2
+          ],
+          [
+            "BUY_LAND"
+          ]
+        ],
+        "candidate": [
+          [
+            "SELL",
+            "MILK",
+            1
+          ],
+          [
+            "BUY_LAND"
+          ],
+          [
+            "SELL",
+            "MILK",
+            1
+          ]
+        ]
+      },
+      {
+        "case": "pure_sales",
+        "input": [
+          [
+            "SELL",
+            "MILK",
+            1
+          ],
+          [
+            "SELL",
+            "EGG",
+            1
+          ],
+          [
+            "SELL",
+            "MILK",
+            1
+          ]
+        ],
+        "parent": [
+          [
+            "SELL",
+            "MILK",
+            2
+          ],
+          [
+            "SELL",
+            "EGG",
+            1
+          ]
+        ],
+        "candidate": [
+          [
+            "SELL",
+            "MILK",
+            2
+          ],
+          [
+            "SELL",
+            "EGG",
+            1
+          ]
+        ]
+      }
+    ],
+    "conclusion": "Only MG cross-purchase compaction is repaired. BUY_* and HIRE clear the SELL merge map; purchase orders remain separate; SELL compaction remains within each barrier-free segment.",
+    "remaining_limit": "Preserved segment SELL compaction can still change absolute order indices against the opponent. This is not complete parent-action semantic equivalence."
+  },
+  "ig_counterexample": {
+    "input": [
+      [],
+      [
+        "BUY_PRODUCT",
+        "WHEAT",
+        1
+      ],
+      [
+        "SELL",
+        "MILK",
+        1
+      ]
+    ],
+    "output": [
+      [
+        "SELL",
+        "MILK",
+        1
+      ],
+      [
+        "BUY_PRODUCT",
+        "WHEAT",
+        1
+      ],
+      []
+    ],
+    "mocked_dependencies": {
+      "FarmView": "identity",
+      "projected_shed": {
+        "MILK": 2
+      }
+    },
+    "scope": "Exact source function with controlled stock projection; synthetic function-level counterexample, not demonstrated live-game incidence.",
+    "conclusion": "The outer IG layer can move a cash SELL across a purchase into an earlier hole. MG repair does not remove this inherited behavior."
+  },
+  "g0": {
+    "files": {
+      "22e700d5e34958a030687cdc917a2ea4d68d11246752bbe906801e93f8daa058.json": "e46dff7b494e840a7869cc522d741f5a43e09fe10970700e88519af9d82f1887",
+      "2d766d6b4d5574d101c2119daed985684be5f03d1fc27ba45c19f30cccfda21d.json": "cb43908ebf5149ba5ebc5e15d6f4a6072487d281cab492c4fcb821309ea55b49",
+      "2d914bd319e602c06fc10ada54de1cf6535529ebbd71a7ca6149fa642a0565aa.json": "583e6f967b6684950c15b530588f94629ab181c2f111eaa8a6936eb2597a722b",
+      "306a1f6b8aa1d827fd95270a3cfbc20ba730b26caabe62873f94f274d0d5f079.json": "43afb43ac78c945d34b1586b7f7e64d10a6b7ceb29220cfc19fc5eb52a3e2738",
+      "36464e9e346390f387ae13ab91287dd465729b32c54b5e3b63e000bc6f92cb03.json": "caff7df6caf0885ce2c40b9ddf172aab2b7ce5e3ef57f4bf40282d80bab1cfda",
+      "4c2a906c33c4df13f94572c46f02afea555a5e07ff1f67956980f94ebc201d51.json": "92ce062633b5d8b29887b06c5012e12944e4573d4b578b9a5992da9c81d0272c",
+      "53b8de0dab7395c7294dc72cf8436da7f2c72c556d7e79e3e1b9d35f7c4f0785.json": "740e59a2c13af2c0a9aa7bc29958eb8cdfbabf2433d21238c6964fa75e023ba6",
+      "59fa1358b865e972a3736044c0f46a041afa962326e4bf840790cc9f9dcc91b3.json": "d92cfd07a5bceb7f39e74202aae73caabab7c026a6ede855cec30fdeb4f73e04",
+      "796039ba608fa17d93f20d012c905997ee4235f1639977882e4d9578dd21a1c0.json": "acbf7029bc457583aa4e857f1cd0862cdc0dd10360512ad5f8322a106e1fd9ae",
+      "88fa9d24bb832bc94bfc278e5da7a71b178080009d398738eecad77ea2c487b2.json": "bb7af139a8667194350978e39bb70b3e428b8fdcc293f086ad8e748a1ef1954a",
+      "cf33478c3423d956d2fa0610ed5510d91f099a781c58a756c196124856225bba.json": "aee6d28bd650c0966f6d6c9af1a855ff4e6483112711728b40d297ac690df4c3",
+      "d560cb96117aceee4c37c72f7b9acb2a5d3178624dd7026a2b959968dc753ffa.json": "7d6a4a417722d5e42b4c2ef7447ba89ad531269c34fa01710cf3eb4e35e26a5c"
+    },
+    "preserved_manifest_sha256": "df5987c33099e4685cd68eee8f54c557e6356a5e3a1c01cc83e41460bffb8633",
+    "games_verified": 12,
+    "all_cache_keys_match_preserved_manifest": true,
+    "all_720": true,
+    "all_bad_status_lists_empty": true,
+    "all_cash_identity_residuals_zero": true,
+    "all_recorded_internal_errors_zero": true,
+    "actual_entries": [
+      "ig_agent",
+      "_e363_agent"
+    ],
+    "off_reset_checks": [
+      {
+        "seat": 0,
+        "three_runs_cash_actions_states_identical": true
+      },
+      {
+        "seat": 1,
+        "three_runs_cash_actions_states_identical": true
+      }
+    ],
+    "contrasts": [
+      {
+        "seed": 260929300,
+        "seat": 0,
+        "margin_delta": -4,
+        "final_action_changed": true,
+        "raw_crossing_turns": 4
+      },
+      {
+        "seed": 260929300,
+        "seat": 1,
+        "margin_delta": -4,
+        "final_action_changed": true,
+        "raw_crossing_turns": 4
+      },
+      {
+        "seed": 260929301,
+        "seat": 0,
+        "margin_delta": -6,
+        "final_action_changed": true,
+        "raw_crossing_turns": 3
+      },
+      {
+        "seed": 260929301,
+        "seat": 1,
+        "margin_delta": -6,
+        "final_action_changed": true,
+        "raw_crossing_turns": 3
+      }
+    ],
+    "counter_limit": "Raw crossing_turns also counts adjacent repeated BUY orders; do not describe every count as a harmful resource dependency. Step 649 contains actual SELL/BUY/SELL ordering.",
+    "completion_limit": "Existing rows do not retain final statuses/rewards independently. No additional reward-equality claim is made.",
+    "scope": "Correctness and reachability only; two seeds do not provide effect or promotion evidence."
+  },
+  "current_runner": {
+    "manifest_sha256": "fb8ad32c7c3cad1e32cfa56da9bbd58653d84078bb535e420c332c080518093a",
+    "runner_sha256": "7feb9b0a6001f8fbce92a53753172746f852b3f650e143388d2fcc9d34d9f04e",
+    "engine_and_dependency_drift_guards_present": true,
+    "a_requires_g0_pass": true,
+    "all_current_manifest_hashes_match": true,
+    "prior_g0_manifest_preserved": true,
+    "instrument_revision_sha256": "972732dde760dfc64d24e5b4d91fe3670c771f8f615275b2658c53bdb24bc24d"
+  },
+  "source_audit_review": {
+    "script_sha256": "1fcf75a8ab600fff935eb2a1180cb44a8a45295b25660fa97040c90aebb81ca0",
+    "result_sha256": "5e5207e26f5e34aae89e3ebb8e5c64c3d259d5ac8c878ec451fd638103782025",
+    "modelpx_reproduced_exactly": true,
+    "buydip_reproduced_exactly": true,
+    "independent_engine_consumption_checks": [
+      {
+        "step": 588,
+        "shops": [],
+        "actual_engine_draw": {
+          "MILK": 0,
+          "STRAWBERRY": 0,
+          "WOOL": 0
+        },
+        "source_model_draw": {
+          "MILK": 1,
+          "STRAWBERRY": 1,
+          "WOOL": 1
+        }
+      },
+      {
+        "step": 588,
+        "shops": [
+          "SMOOTHIE_SHOP",
+          "SMOOTHIE_SHOP",
+          "SMOOTHIE_SHOP",
+          "SMOOTHIE_SHOP",
+          "SMOOTHIE_SHOP",
+          "SMOOTHIE_SHOP"
+        ],
+        "actual_engine_draw": {
+          "MILK": 6,
+          "STRAWBERRY": 6,
+          "WOOL": 0
+        },
+        "source_model_draw": {
+          "MILK": 1,
+          "STRAWBERRY": 1,
+          "WOOL": 1
+        }
+      },
+      {
+        "step": 588,
+        "shops": [
+          "YARN_STORE"
+        ],
+        "actual_engine_draw": {
+          "MILK": 0,
+          "STRAWBERRY": 0,
+          "WOOL": 2
+        },
+        "source_model_draw": {
+          "MILK": 1,
+          "STRAWBERRY": 1,
+          "WOOL": 1
+        }
+      },
+      {
+        "step": 589,
+        "shops": [
+          "SMOOTHIE_SHOP",
+          "SMOOTHIE_SHOP",
+          "SMOOTHIE_SHOP",
+          "SMOOTHIE_SHOP",
+          "SMOOTHIE_SHOP",
+          "SMOOTHIE_SHOP"
+        ],
+        "actual_engine_draw": {
+          "MILK": 0,
+          "STRAWBERRY": 0,
+          "WOOL": 0
+        },
+        "source_model_draw": {
+          "MILK": 0,
+          "STRAWBERRY": 0,
+          "WOOL": 0
+        }
+      }
+    ],
+    "conclusion": "MODELPX ignores known shop type and multiplicity in its consumption term; the recorded function-level action counterexample is reproducible. BUYDIP release/resplit counterexample is reproducible.",
+    "limits": "No full continuation, natural frequency, or profitable correction is established. The separate prior manual-game disclosure is not used as independently verified evidence."
+  },
+  "verdict": "SOURCE_CHECKS_AND_EXISTING_G0_VERIFIED_NO_BENEFIT_CLAIM"
+}

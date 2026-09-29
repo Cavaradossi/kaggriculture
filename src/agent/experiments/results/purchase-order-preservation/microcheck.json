@@ -1,0 +1,1113 @@
+{
+  "kind": "purchase-order-preservation-official-engine-microcheck",
+  "captured_at": "2026-09-29T04:31:18.902057+00:00",
+  "source": "PYTHONHASHSEED=0 \"D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe\" \"C:\\Users\\86185\\.codex\\worktrees\\base-head-intervention\\kaggriculture\\tools\\purchase_order_preservation.py\" microcheck --parent \"C:\\Users\\86185\\.codex\\worktrees\\base-head-intervention\\kaggriculture\\src\\agent\\experiments\\fixtures\\measured_bytes\\v9_3_layer_stack_main.py\" --out \"src\\agent\\experiments\\results\\purchase-order-preservation\\microcheck.json\"",
+  "parent_sha256": "36812d632b181fee7e0f249fa3a1eb364e0d373d6e4211f4e49803e8dd3582aa",
+  "candidate_sha256": "54c886bdde65c59527dfe733ac8c0f6eeb870cf2e0bb59c3f1d76a6c5ca6f22c",
+  "engine_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+  "official_entry": "ig_agent",
+  "off_source_byte_identity": true,
+  "cases": [
+    {
+      "name": "purchase_crosses_funding_sale",
+      "seat": 0,
+      "input": {
+        "cash": 10,
+        "shed": {
+          "CARROT": 1
+        }
+      },
+      "parent_input_orders": [
+        [
+          "BUY_SEED",
+          "WHEAT",
+          1
+        ],
+        [
+          "SELL",
+          "CARROT",
+          1
+        ],
+        [
+          "BUY_SEED",
+          "WHEAT",
+          1
+        ]
+      ],
+      "parent_compacted_orders": [
+        [
+          "BUY_SEED",
+          "WHEAT",
+          2
+        ],
+        [
+          "SELL",
+          "CARROT",
+          1
+        ]
+      ],
+      "candidate_orders": [
+        [
+          "BUY_SEED",
+          "WHEAT",
+          1
+        ],
+        [
+          "SELL",
+          "CARROT",
+          1
+        ],
+        [
+          "BUY_SEED",
+          "WHEAT",
+          1
+        ]
+      ],
+      "uncompacted_engine": {
+        "cash": 25,
+        "shed": {},
+        "seeds": {
+          "WHEAT": 2
+        },
+        "market_inventory": {
+          "WHEAT": 10000,
+          "CARROT": 10001,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "parent_engine": {
+        "cash": 35,
+        "shed": {},
+        "seeds": {
+          "WHEAT": 1
+        },
+        "market_inventory": {
+          "WHEAT": 10000,
+          "CARROT": 10001,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_engine": {
+        "cash": 25,
+        "shed": {},
+        "seeds": {
+          "WHEAT": 2
+        },
+        "market_inventory": {
+          "WHEAT": 10000,
+          "CARROT": 10001,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_preserves_this_execution": true,
+      "parent_changes_this_execution": true
+    },
+    {
+      "name": "purchase_crosses_funding_sale",
+      "seat": 1,
+      "input": {
+        "cash": 10,
+        "shed": {
+          "CARROT": 1
+        }
+      },
+      "parent_input_orders": [
+        [
+          "BUY_SEED",
+          "WHEAT",
+          1
+        ],
+        [
+          "SELL",
+          "CARROT",
+          1
+        ],
+        [
+          "BUY_SEED",
+          "WHEAT",
+          1
+        ]
+      ],
+      "parent_compacted_orders": [
+        [
+          "BUY_SEED",
+          "WHEAT",
+          2
+        ],
+        [
+          "SELL",
+          "CARROT",
+          1
+        ]
+      ],
+      "candidate_orders": [
+        [
+          "BUY_SEED",
+          "WHEAT",
+          1
+        ],
+        [
+          "SELL",
+          "CARROT",
+          1
+        ],
+        [
+          "BUY_SEED",
+          "WHEAT",
+          1
+        ]
+      ],
+      "uncompacted_engine": {
+        "cash": 25,
+        "shed": {},
+        "seeds": {
+          "WHEAT": 2
+        },
+        "market_inventory": {
+          "WHEAT": 10000,
+          "CARROT": 10001,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "parent_engine": {
+        "cash": 35,
+        "shed": {},
+        "seeds": {
+          "WHEAT": 1
+        },
+        "market_inventory": {
+          "WHEAT": 10000,
+          "CARROT": 10001,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_engine": {
+        "cash": 25,
+        "shed": {},
+        "seeds": {
+          "WHEAT": 2
+        },
+        "market_inventory": {
+          "WHEAT": 10000,
+          "CARROT": 10001,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_preserves_this_execution": true,
+      "parent_changes_this_execution": true
+    },
+    {
+      "name": "sale_crosses_purchase",
+      "seat": 0,
+      "input": {
+        "cash": 100,
+        "shed": {
+          "WHEAT": 1
+        }
+      },
+      "parent_input_orders": [
+        [
+          "SELL",
+          "WHEAT",
+          1
+        ],
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          1
+        ],
+        [
+          "SELL",
+          "WHEAT",
+          1
+        ]
+      ],
+      "parent_compacted_orders": [
+        [
+          "SELL",
+          "WHEAT",
+          2
+        ],
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          1
+        ]
+      ],
+      "candidate_orders": [
+        [
+          "SELL",
+          "WHEAT",
+          1
+        ],
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          1
+        ],
+        [
+          "SELL",
+          "WHEAT",
+          1
+        ]
+      ],
+      "uncompacted_engine": {
+        "cash": 125,
+        "shed": {},
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 10001,
+          "CARROT": 10000,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "parent_engine": {
+        "cash": 100,
+        "shed": {
+          "WHEAT": 1
+        },
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 10000,
+          "CARROT": 10000,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_engine": {
+        "cash": 125,
+        "shed": {},
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 10001,
+          "CARROT": 10000,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_preserves_this_execution": true,
+      "parent_changes_this_execution": true
+    },
+    {
+      "name": "sale_crosses_purchase",
+      "seat": 1,
+      "input": {
+        "cash": 100,
+        "shed": {
+          "WHEAT": 1
+        }
+      },
+      "parent_input_orders": [
+        [
+          "SELL",
+          "WHEAT",
+          1
+        ],
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          1
+        ],
+        [
+          "SELL",
+          "WHEAT",
+          1
+        ]
+      ],
+      "parent_compacted_orders": [
+        [
+          "SELL",
+          "WHEAT",
+          2
+        ],
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          1
+        ]
+      ],
+      "candidate_orders": [
+        [
+          "SELL",
+          "WHEAT",
+          1
+        ],
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          1
+        ],
+        [
+          "SELL",
+          "WHEAT",
+          1
+        ]
+      ],
+      "uncompacted_engine": {
+        "cash": 125,
+        "shed": {},
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 10001,
+          "CARROT": 10000,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "parent_engine": {
+        "cash": 100,
+        "shed": {
+          "WHEAT": 1
+        },
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 10000,
+          "CARROT": 10000,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_engine": {
+        "cash": 125,
+        "shed": {},
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 10001,
+          "CARROT": 10000,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_preserves_this_execution": true,
+      "parent_changes_this_execution": true
+    },
+    {
+      "name": "purchase_crosses_shed_release",
+      "seat": 0,
+      "input": {
+        "cash": 10000,
+        "shed": {
+          "CARROT": 99
+        }
+      },
+      "parent_input_orders": [
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          1
+        ],
+        [
+          "SELL",
+          "CARROT",
+          1
+        ],
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          1
+        ]
+      ],
+      "parent_compacted_orders": [
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          2
+        ],
+        [
+          "SELL",
+          "CARROT",
+          1
+        ]
+      ],
+      "candidate_orders": [
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          1
+        ],
+        [
+          "SELL",
+          "CARROT",
+          1
+        ],
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          1
+        ]
+      ],
+      "uncompacted_engine": {
+        "cash": 9983,
+        "shed": {
+          "WHEAT": 2,
+          "CARROT": 98
+        },
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 9998,
+          "CARROT": 10001,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "parent_engine": {
+        "cash": 10009,
+        "shed": {
+          "WHEAT": 1,
+          "CARROT": 98
+        },
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 9999,
+          "CARROT": 10001,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_engine": {
+        "cash": 9983,
+        "shed": {
+          "WHEAT": 2,
+          "CARROT": 98
+        },
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 9998,
+          "CARROT": 10001,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_preserves_this_execution": true,
+      "parent_changes_this_execution": true
+    },
+    {
+      "name": "purchase_crosses_shed_release",
+      "seat": 1,
+      "input": {
+        "cash": 10000,
+        "shed": {
+          "CARROT": 99
+        }
+      },
+      "parent_input_orders": [
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          1
+        ],
+        [
+          "SELL",
+          "CARROT",
+          1
+        ],
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          1
+        ]
+      ],
+      "parent_compacted_orders": [
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          2
+        ],
+        [
+          "SELL",
+          "CARROT",
+          1
+        ]
+      ],
+      "candidate_orders": [
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          1
+        ],
+        [
+          "SELL",
+          "CARROT",
+          1
+        ],
+        [
+          "BUY_PRODUCT",
+          "WHEAT",
+          1
+        ]
+      ],
+      "uncompacted_engine": {
+        "cash": 9983,
+        "shed": {
+          "WHEAT": 2,
+          "CARROT": 98
+        },
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 9998,
+          "CARROT": 10001,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "parent_engine": {
+        "cash": 10009,
+        "shed": {
+          "WHEAT": 1,
+          "CARROT": 98
+        },
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 9999,
+          "CARROT": 10001,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_engine": {
+        "cash": 9983,
+        "shed": {
+          "WHEAT": 2,
+          "CARROT": 98
+        },
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 9998,
+          "CARROT": 10001,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10000,
+          "MILK": 10000,
+          "WOOL": 10000,
+          "FERTILIZER": 10000
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_preserves_this_execution": true,
+      "parent_changes_this_execution": true
+    },
+    {
+      "name": "native_route_2_step_649",
+      "seat": 0,
+      "input": {
+        "cash": 10000,
+        "shed": {
+          "FERTILIZER": 18,
+          "WOOL": 7,
+          "EGG": 2,
+          "WHEAT": 6
+        }
+      },
+      "parent_input_orders": [
+        [
+          "SELL",
+          "FERTILIZER",
+          18
+        ],
+        [
+          "SELL",
+          "WOOL",
+          7
+        ],
+        [
+          "SELL",
+          "EGG",
+          2
+        ],
+        [],
+        [],
+        [
+          "BUY_PRODUCT",
+          "FERTILIZER",
+          2
+        ],
+        [
+          "SELL",
+          "WHEAT",
+          6
+        ],
+        [
+          "SELL",
+          "FERTILIZER",
+          1
+        ]
+      ],
+      "parent_compacted_orders": [
+        [
+          "SELL",
+          "FERTILIZER",
+          19
+        ],
+        [
+          "SELL",
+          "WOOL",
+          7
+        ],
+        [
+          "SELL",
+          "EGG",
+          2
+        ],
+        [],
+        [],
+        [
+          "BUY_PRODUCT",
+          "FERTILIZER",
+          2
+        ],
+        [
+          "SELL",
+          "WHEAT",
+          6
+        ]
+      ],
+      "candidate_orders": [
+        [
+          "SELL",
+          "FERTILIZER",
+          18
+        ],
+        [
+          "SELL",
+          "WOOL",
+          7
+        ],
+        [
+          "SELL",
+          "EGG",
+          2
+        ],
+        [],
+        [],
+        [
+          "BUY_PRODUCT",
+          "FERTILIZER",
+          2
+        ],
+        [
+          "SELL",
+          "WHEAT",
+          6
+        ],
+        [
+          "SELL",
+          "FERTILIZER",
+          1
+        ]
+      ],
+      "uncompacted_engine": {
+        "cash": 13312,
+        "shed": {
+          "FERTILIZER": 1
+        },
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 10006,
+          "CARROT": 10000,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10002,
+          "MILK": 10000,
+          "WOOL": 10007,
+          "FERTILIZER": 10017
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "parent_engine": {
+        "cash": 13215,
+        "shed": {
+          "FERTILIZER": 2
+        },
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 10006,
+          "CARROT": 10000,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10002,
+          "MILK": 10000,
+          "WOOL": 10007,
+          "FERTILIZER": 10016
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_engine": {
+        "cash": 13312,
+        "shed": {
+          "FERTILIZER": 1
+        },
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 10006,
+          "CARROT": 10000,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10002,
+          "MILK": 10000,
+          "WOOL": 10007,
+          "FERTILIZER": 10017
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_preserves_this_execution": true,
+      "parent_changes_this_execution": true
+    },
+    {
+      "name": "native_route_2_step_649",
+      "seat": 1,
+      "input": {
+        "cash": 10000,
+        "shed": {
+          "FERTILIZER": 18,
+          "WOOL": 7,
+          "EGG": 2,
+          "WHEAT": 6
+        }
+      },
+      "parent_input_orders": [
+        [
+          "SELL",
+          "FERTILIZER",
+          18
+        ],
+        [
+          "SELL",
+          "WOOL",
+          7
+        ],
+        [
+          "SELL",
+          "EGG",
+          2
+        ],
+        [],
+        [],
+        [
+          "BUY_PRODUCT",
+          "FERTILIZER",
+          2
+        ],
+        [
+          "SELL",
+          "WHEAT",
+          6
+        ],
+        [
+          "SELL",
+          "FERTILIZER",
+          1
+        ]
+      ],
+      "parent_compacted_orders": [
+        [
+          "SELL",
+          "FERTILIZER",
+          19
+        ],
+        [
+          "SELL",
+          "WOOL",
+          7
+        ],
+        [
+          "SELL",
+          "EGG",
+          2
+        ],
+        [],
+        [],
+        [
+          "BUY_PRODUCT",
+          "FERTILIZER",
+          2
+        ],
+        [
+          "SELL",
+          "WHEAT",
+          6
+        ]
+      ],
+      "candidate_orders": [
+        [
+          "SELL",
+          "FERTILIZER",
+          18
+        ],
+        [
+          "SELL",
+          "WOOL",
+          7
+        ],
+        [
+          "SELL",
+          "EGG",
+          2
+        ],
+        [],
+        [],
+        [
+          "BUY_PRODUCT",
+          "FERTILIZER",
+          2
+        ],
+        [
+          "SELL",
+          "WHEAT",
+          6
+        ],
+        [
+          "SELL",
+          "FERTILIZER",
+          1
+        ]
+      ],
+      "uncompacted_engine": {
+        "cash": 13312,
+        "shed": {
+          "FERTILIZER": 1
+        },
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 10006,
+          "CARROT": 10000,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10002,
+          "MILK": 10000,
+          "WOOL": 10007,
+          "FERTILIZER": 10017
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "parent_engine": {
+        "cash": 13215,
+        "shed": {
+          "FERTILIZER": 2
+        },
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 10006,
+          "CARROT": 10000,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10002,
+          "MILK": 10000,
+          "WOOL": 10007,
+          "FERTILIZER": 10016
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_engine": {
+        "cash": 13312,
+        "shed": {
+          "FERTILIZER": 1
+        },
+        "seeds": {},
+        "market_inventory": {
+          "WHEAT": 10006,
+          "CARROT": 10000,
+          "TOMATO": 10000,
+          "STRAWBERRY": 10000,
+          "MELON": 10000,
+          "EGG": 10002,
+          "MILK": 10000,
+          "WOOL": 10007,
+          "FERTILIZER": 10017
+        },
+        "hands": 0,
+        "unlocked_quadrants": [
+          "NW"
+        ]
+      },
+      "candidate_preserves_this_execution": true,
+      "parent_changes_this_execution": true
+    }
+  ],
+  "verdict": "PASS",
+  "full_episodes": 0,
+  "limits": "Synthetic official-engine counterexamples and a real tape order shape; no natural incidence, terminal gain, or promotion claim. The repair preserves tested purchase dependencies, not all opponent-dependent order-index effects."
+}
