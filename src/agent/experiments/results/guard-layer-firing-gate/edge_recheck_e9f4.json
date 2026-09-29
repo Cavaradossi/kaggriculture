@@ -9,10 +9,10 @@
  "se": 149.7,
  "two_se": 299.4,
  "clusters_favouring_e9f4": 6,
- "win_rate_e9f4": 0.0469,
+ "win_rate_e9f4": 0.047,
  "ci95": [
-  0.0217,
-  0.0985
+  0.022,
+  0.098
  ],
  "band_history": [
   {
@@ -53,6 +53,6 @@
   "his_clusters": 8,
   "his_diff": 1558.0,
   "his_sd": 1129.0,
-  "note": "same magnitude, opposite sign; 7 of 8 clusters against a 0.097 per-cluster rate is ~3.5e-6, so this is not sampling; no 929x rows exist in any local cache"
+  "note": "same magnitude, opposite sign; 7 of 8 clusters against the measured 0.047 per-cluster rate is about 1e-7, so sampling cannot explain it. Local sampling correction recorded in RESEARCH 4.59: my first read used a glob that cut seeds at 37099 and reported 100 clusters; the artifact number is the full 128."
  }
 }
