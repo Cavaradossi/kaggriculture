@@ -5,10 +5,11 @@ prints the means, which invites reading a 63-episode mean as a fact. This pass a
 item, the spread across episodes and the standard error — and separates the two pair types, because "a top-10 team
 against a top-10 team" and "a top-10 team against the field" are different comparisons.
 
-Scope that must travel with any number here: `margin_split` is built on `ledger.seats[i].sold`, so these terms
-decompose **sales revenue only**. The rest of a seat's cash gap (seed and animal purchases, wages, land, feeding)
-lives in `bought`/`flows` and is not in this table. A per-item revenue sum is therefore not expected to equal the
-episode cash gap.
+Scope that must travel with any number here: `margin_split` is built on `ledger.seats[i].sold`, so the item table
+decomposes **sales revenue only**. The other side of a seat's cash is what it paid out (seed, animal, hire, land,
+product purchases), which the driver now records per seat as `tier_spend`/`field_spend`. `cash_gap_reconciliation`
+below is the check that the two sides really do add up to the cash gap; if its residual is not ~0 the item table is
+missing a channel and no term in it may be quoted as the reason a seat won.
 """
 
 import argparse
@@ -42,16 +43,21 @@ def summarise(values):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--tier", default="top10", choices=("top10", "ours"))
+    ap.add_argument("--tier", default="top10",
+                    choices=("top10", "ours", "top10rest"),
+                    help="top10 = the 63 held episodes with any top-10 seat; top10rest = the 129 downloaded "
+                         "episodes where exactly one seat is top-10, which is the class that resembles our games")
     ap.add_argument("--min-episodes", type=int, default=10)
     ap.add_argument("--only-pair-type", default="all",
                     choices=("all", "tier_vs_field", "tier_vs_tier"),
                     help="a top-10 seat against a non-top-10 field is the class that resembles our own games; "
                          "mixing it with top-vs-top episodes answers a different question")
+    ap.add_argument("--checkpoint", type=Path,
+                    help="a driver checkpoint file; defaults to .scratch/checkpoint_<tier>.json")
     args = ap.parse_args()
 
     worktree_root = HERE.parents[4]
-    checkpoint = worktree_root / ".scratch" / ("checkpoint_%s.json" % args.tier)
+    checkpoint = args.checkpoint or (worktree_root / ".scratch" / ("checkpoint_%s.json" % args.tier))
     if not checkpoint.is_file():
         print("no checkpoint at %s - run item_gap_decomposition.py --which %s first"
               % (checkpoint, args.tier))
@@ -105,6 +111,49 @@ def main():
     for item, bucket in sorted(per_item.items()):
         table = {term: summarise(values) for term, values in bucket.items()}
         out["items"][item] = table
+
+    # Where does the cash gap sit: the side that sold more, or the side that bought less?
+    measured = [r for r in rows if "tier_spend" in r]
+    out["rows_without_outflow"] = len(rows) - len(measured)
+    if out["rows_without_outflow"]:
+        print("WARNING %d rows carry no tier_spend (older checkpoint) - excluded from the reconciliation"
+              % out["rows_without_outflow"])
+    revenue_gaps = [r["tier_revenue"] - r["field_revenue"] for r in measured]
+    outflow_gaps = [r["tier_spend"]["total"] - r["field_spend"]["total"] for r in measured]
+    residuals = [r["gap"] - ((r["tier_revenue"] - r["field_revenue"])
+                             - (r["tier_spend"]["total"] - r["field_spend"]["total"])) for r in measured]
+    verb_gaps = {}
+    key_gaps = {}
+    for row in measured:
+        for verb in set(row["tier_spend"]["by_verb"]) | set(row["field_spend"]["by_verb"]):
+            tier = int((row["tier_spend"]["by_verb"].get(verb) or {}).get("coins") or 0)
+            field = int((row["field_spend"]["by_verb"].get(verb) or {}).get("coins") or 0)
+            verb_gaps.setdefault(verb, []).append(tier - field)
+        for key in set(row["tier_spend"].get("by_key") or {}) | set(row["field_spend"].get("by_key") or {}):
+            tier = int((row["tier_spend"].get("by_key", {}).get(key) or {}).get("coins") or 0)
+            field = int((row["field_spend"].get("by_key", {}).get(key) or {}).get("coins") or 0)
+            key_gaps.setdefault(key, []).append(tier - field)
+    out["cash_gap_reconciliation"] = {
+        "identity": "episode cash gap = (tier sold revenue - field sold revenue) - (tier outflow - field outflow)",
+        "episodes": len(measured),
+        "revenue_gap": summarise(revenue_gaps),
+        "outflow_gap": summarise(outflow_gaps),
+        "residual": summarise(residuals),
+        "share_of_cash_gap_from_revenue": (round(statistics.fmean(revenue_gaps)
+                                                 / statistics.fmean([r["gap"] for r in measured]), 3)
+                                           if measured else None),
+        "outflow_by_verb_gap": {verb: summarise(values) for verb, values in sorted(verb_gaps.items())},
+        "outflow_by_key_gap": {key: summarise(values) for key, values in sorted(
+            key_gaps.items(), key=lambda kv: -abs(statistics.fmean(kv[1])))},
+        "revenue_per_outflow_coin": {
+            "tier": round(sum(r["tier_revenue"] for r in measured)
+                          / max(1, sum(r["tier_spend"]["total"] for r in measured)), 3),
+            "field": round(sum(r["field_revenue"] for r in measured)
+                           / max(1, sum(r["field_spend"]["total"] for r in measured)), 3),
+            "note": "total sold coins divided by total coins paid out over the whole class; a ratio of pooled "
+                    "totals, so it is an order-of-magnitude comparison of input efficiency, not a per-episode mean",
+        },
+    }
     ranked = sorted(out["items"].items(),
                     key=lambda kv: -abs((kv[1]["gap"].get("mean_over_se") or 0)))
 
@@ -126,6 +175,12 @@ def main():
             "tier_rank": group[0].get("tier_rank"),
             "episodes": len(group),
             "cash_gap_mean": round(statistics.fmean([r["gap"] for r in group]), 1),
+            "revenue_gap_mean": (round(statistics.fmean([r["tier_revenue"] - r["field_revenue"]
+                                                         for r in group if "tier_spend" in r]), 1)
+                                 if any("tier_spend" in r for r in group) else None),
+            "outflow_gap_mean": (round(statistics.fmean([r["tier_spend"]["total"] - r["field_spend"]["total"]
+                                                         for r in group if "tier_spend" in r]), 1)
+                                 if any("tier_spend" in r for r in group) else None),
             "wins_against_field": sum(1 for r in group if r["gap"] > 0),
             "win_fraction": round(sum(1 for r in group if r["gap"] > 0) / len(group), 3),
             "median_abs_gap": round(statistics.median([abs(r["gap"]) for r in group]), 1),
@@ -150,6 +205,19 @@ def main():
     print("episodes %d (%s) | episode CASH gap mean %s se %s (n %s)" % (
         out["episodes"], out["pair_types"], out["episode_cash_gap"].get("mean"),
         out["episode_cash_gap"].get("se"), out["episode_cash_gap"].get("n")))
+    rec = out["cash_gap_reconciliation"]
+    if rec["episodes"]:
+        print("cash gap %+.0f = revenue gap %+.0f (se %s) - outflow gap %+.0f (se %s) | residual mean %+.1f max %s"
+              % (statistics.fmean([r["gap"] for r in measured]), rec["revenue_gap"]["mean"],
+                 rec["revenue_gap"]["se"], rec["outflow_gap"]["mean"], rec["outflow_gap"]["se"],
+                 rec["residual"]["mean"], max(abs(r) for r in residuals)))
+        print("outflow gap by verb: " + ", ".join(
+            "%s %+.0f" % (verb, s["mean"]) for verb, s in rec["outflow_by_verb_gap"].items()))
+        print("largest outflow gaps by purchase: " + ", ".join(
+            "%s %+.0f (se %.0f, n %d)" % (key, s["mean"], s["se"], s["n"])
+            for key, s in list(rec["outflow_by_key_gap"].items())[:8]))
+        ratio = rec["revenue_per_outflow_coin"]
+        print("sold coins per coin paid out: tier %.2f  field %.2f" % (ratio["tier"], ratio["field"]))
     print("\n%-12s %6s %9s %8s %7s | %9s %9s %9s" % (
         "item", "n", "gap/ep", "se", "gap/se", "units", "price", "inter"))
     for item, table in ranked:

@@ -1,6 +1,6 @@
 {
   "kind": "research-4.44-within-episode-item-decomposition",
-  "captured_at": "2026-09-29T00:44:58Z",
+  "captured_at": "2026-09-29T02:12:20Z",
   "source": "python src/agent/experiments/results/top-tier-cash-decomposition/item_gap_decomposition.py --which top10",
   "which_tier": "top10",
   "episodes_decomposed": 63,
@@ -16,6 +16,54 @@
     "not_reproducing": 0,
     "no_tier_seat_in_episode": 0,
     "errors": 0
+  },
+  "closure": {
+    "episodes": 63,
+    "identity": "gap = (tier revenue - field revenue) - (tier outflow - field outflow), outflow positive",
+    "residual_mean": 0.0,
+    "residual_max_abs": 0.0,
+    "residual_ok_within_rounding": true,
+    "mean_revenue_gap": -12385.2,
+    "revenue_gap_se": 7807.0,
+    "mean_outflow_gap": -14163.7,
+    "outflow_gap_se": 7821.1,
+    "outflow_by_verb_per_episode": {
+      "BUY_PRODUCT": {
+        "tier": 13758,
+        "field": 27608,
+        "gap": -13849,
+        "tier_units": 390.6,
+        "field_units": 787.0
+      },
+      "BUY_ANIMAL": {
+        "tier": 8229,
+        "field": 8100,
+        "gap": 129,
+        "tier_units": 20.9,
+        "field_units": 20.3
+      },
+      "BUY_SEED": {
+        "tier": 6996,
+        "field": 7218,
+        "gap": -222,
+        "tier_units": 267.4,
+        "field_units": 270.3
+      },
+      "HIRE": {
+        "tier": 5464,
+        "field": 5431,
+        "gap": 33,
+        "tier_units": 285.8,
+        "field_units": 283.9
+      },
+      "BUY_LAND": {
+        "tier": 3571,
+        "field": 3825,
+        "gap": -254,
+        "tier_units": 2.1,
+        "field_units": 2.2
+      }
+    }
   },
   "mean_paired_gap": 1779,
   "median_paired_gap": 1168,

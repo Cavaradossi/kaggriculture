@@ -14,6 +14,7 @@ Resumable: pass --checkpoint and --max-seconds, rerun with the same flags to con
 
 import argparse
 import json
+import math
 import statistics
 import sys
 import time
@@ -101,6 +102,75 @@ def aggregate(rows):
     return sorted(table, key=lambda r: -abs(r["gap_total"]))
 
 
+def seat_spend(seat_ledger):
+    """Coins this seat actually paid out - seed, product, animal, land, wages - as positive expenditure.
+
+    The engine's closure identity (`docs/MODELING.md` 现金必须闭合: 终局现金 = 开局 + 成交收入 - 采购 - 雇工 - 买地)
+    means the outflow can be read here directly instead of inferred as `revenue - cash`, and the three
+    numbers then check each other: `closure` reports the residual per episode, and a non-zero one means a
+    channel is missing. The money recorder stores each purchase as the change it made to the seat's cash,
+    so its rows carry negative coins; the sign is flipped here because every table in this card answers
+    "how many coins went out".
+    """
+    by_verb = {}
+    by_key = {}
+    for key, value in (seat_ledger.get("bought") or {}).items():
+        coins = -int(value.get("coins") or 0)
+        units = int(value.get("units") or 0)
+        for name, bucket in ((str(key).split(":")[0], by_verb), (str(key), by_key)):
+            hit = bucket.setdefault(name, {"coins": 0, "units": 0})
+            hit["coins"] += coins
+            hit["units"] += units
+    return {"total": sum(v["coins"] for v in by_verb.values()), "by_verb": by_verb, "by_key": by_key}
+
+
+def closure(rows):
+    """Does revenue minus outflow reproduce the cash gap, seat pair by seat pair?
+
+    The engine's closure identity says it must. A non-zero residual means a money channel is
+    missing from what this driver reads, and then every term below it is wrong in a way the
+    ledger itself cannot see - so the residual is reported before any of them is quoted.
+    """
+    residuals, revenue_gaps, spend_gaps = [], [], []
+    by_verb = {}
+    for row in rows:
+        revenue_gap = row["tier_revenue"] - row["field_revenue"]
+        spend_gap = row["tier_spend"]["total"] - row["field_spend"]["total"]
+        residuals.append(row["gap"] - (revenue_gap - spend_gap))
+        revenue_gaps.append(revenue_gap)
+        spend_gaps.append(spend_gap)
+        verbs = set(row["tier_spend"]["by_verb"]) | set(row["field_spend"]["by_verb"])
+        for verb in verbs:
+            hit = by_verb.setdefault(verb, {"tier": 0, "field": 0, "tier_units": 0, "field_units": 0})
+            hit["tier"] += int((row["tier_spend"]["by_verb"].get(verb) or {}).get("coins") or 0)
+            hit["field"] += int((row["field_spend"]["by_verb"].get(verb) or {}).get("coins") or 0)
+            hit["tier_units"] += int((row["tier_spend"]["by_verb"].get(verb) or {}).get("units") or 0)
+            hit["field_units"] += int((row["field_spend"]["by_verb"].get(verb) or {}).get("units") or 0)
+    n = max(1, len(rows))
+    worst = max((abs(r) for r in residuals), default=0.0)
+    return {
+        "episodes": len(rows),
+        "identity": "gap = (tier revenue - field revenue) - (tier outflow - field outflow), outflow positive",
+        "residual_mean": round(statistics.fmean(residuals), 1) if residuals else None,
+        "residual_max_abs": round(worst, 1),
+        # Both sides are read from separately rounded ledger buckets (one per item, one per purchase
+        # class), so the identity can only be checked to the size of that rounding.
+        "residual_ok_within_rounding": worst < 20.0,
+        "mean_revenue_gap": round(statistics.fmean(revenue_gaps), 1) if revenue_gaps else None,
+        "revenue_gap_se": (round(statistics.stdev(revenue_gaps) / math.sqrt(len(revenue_gaps)), 1)
+                           if len(revenue_gaps) > 1 else None),
+        "mean_outflow_gap": round(statistics.fmean(spend_gaps), 1) if spend_gaps else None,
+        "outflow_gap_se": (round(statistics.stdev(spend_gaps) / math.sqrt(len(spend_gaps)), 1)
+                           if len(spend_gaps) > 1 else None),
+        "outflow_by_verb_per_episode": {
+            verb: {"tier": round(v["tier"] / n), "field": round(v["field"] / n),
+                   "gap": round((v["tier"] - v["field"]) / n),
+                   "tier_units": round(v["tier_units"] / n, 1),
+                   "field_units": round(v["field_units"] / n, 1)}
+            for verb, v in sorted(by_verb.items(), key=lambda kv: -(kv[1]["tier"] + kv[1]["field"]))},
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--which", default="top10", choices=("top10", "ours"))
@@ -138,6 +208,11 @@ def main():
     results = []
     if done_path and done_path.exists():
         results = json.loads(done_path.read_text(encoding="utf-8")).get("episodes", [])
+        if any("tier_spend" not in r for r in results):
+            # A checkpoint written before the outflow fields exist would mix two row shapes into one
+            # mean, and the closure check would then read the old rows as zero outflow.
+            raise SystemExit("checkpoint %s has rows without tier_spend: start a new checkpoint file"
+                             % done_path)
         finished = {r.get("episode_id") for r in results}
         todo = [i for i in todo if i not in finished]
     start = time.perf_counter()
@@ -163,6 +238,10 @@ def main():
             skipped["no_tier_seat_in_episode"] += 1
             continue
         tier_index, field_index, pair_type = seats
+        # Built here rather than reusing result["margin_split"], which is anchored to whichever seat the
+        # ledger tool guessed was "ours" (seat 0 in a third-party episode), not to the tier seat.
+        split_rows = margin_split(result["ledger"]["seats"][field_index],
+                                  result["ledger"]["seats"][tier_index])
         row = {
             "episode_id": episode_id,
             "pair_type": pair_type,
@@ -176,8 +255,11 @@ def main():
                    - result["proofs"]["recorded_reward"][field_index],
             "seed": result.get("seed"),
             "seconds": result.get("seconds"),
-            "split": margin_split(result["ledger"]["seats"][field_index],
-                                  result["ledger"]["seats"][tier_index]),
+            "split": split_rows,
+            "tier_spend": seat_spend(result["ledger"]["seats"][tier_index]),
+            "field_spend": seat_spend(result["ledger"]["seats"][field_index]),
+            "tier_revenue": sum(c["their_coins"] for c in split_rows),
+            "field_revenue": sum(c["our_coins"] for c in split_rows),
         }
         results.append(row)
         print("[%s] ep %s gap %+9.0f (%s over %s) %d items elapsed=%.0fs" % (
@@ -204,6 +286,7 @@ def main():
                    if any(r["pair_type"] == kind for r in results) else None)
             for kind in ("tier_vs_field", "tier_vs_tier")},
         "skipped": skipped,
+        "closure": closure(results),
         "mean_paired_gap": round(statistics.fmean([r["gap"] for r in results])) if results else None,
         "median_paired_gap": round(statistics.median([r["gap"] for r in results])) if results else None,
         "per_item": aggregate(results),
@@ -212,6 +295,16 @@ def main():
     }
     print("\nmean paired gap {} over {} episodes | skipped {}".format(
         "{:+,.0f}".format(out["mean_paired_gap"] or 0), len(results), skipped))
+    rec = out["closure"]
+    print("closure over {} episodes: revenue gap {:+,.1f} (se {}) - outflow gap {:+,.1f} (se {})"
+          " | residual max {:.1f} ok={}".format(
+              rec["episodes"], rec["mean_revenue_gap"] or 0.0, rec["revenue_gap_se"],
+              rec["mean_outflow_gap"] or 0.0, rec["outflow_gap_se"],
+              rec["residual_max_abs"], rec["residual_ok_within_rounding"]))
+    for verb, values in rec["outflow_by_verb_per_episode"].items():
+        print("  outflow %-12s tier %7d field %7d gap %+7d | units tier %6.1f field %6.1f" % (
+            verb, values["tier"], values["field"], values["gap"],
+            values["tier_units"], values["field_units"]))
     print("%-12s %9s %9s %9s %9s %8s %8s" % ("item", "gap/ep", "units", "price", "interact",
                                              "tierU", "fieldU"))
     for row in out["per_item"][:10]:

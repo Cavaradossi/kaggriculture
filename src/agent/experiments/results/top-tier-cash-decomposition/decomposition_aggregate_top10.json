@@ -1,23 +1,28 @@
 {
   "kind": "research-4.44-decomposition-aggregate",
-  "captured_at": "2026-09-29T00:49:22Z",
+  "captured_at": "2026-09-29T02:13:01Z",
   "source": "python src/agent/experiments/results/top-tier-cash-decomposition/aggregate_decomposition.py --tier top10",
   "tier": "top10",
-  "episodes": 16,
+  "episodes": 63,
   "pair_types": {
     "tier_vs_field": 16,
-    "tier_vs_tier": 0
+    "tier_vs_tier": 47
   },
-  "sales_revenue_only": true,
-  "episode_gap": {
-    "n": 16,
-    "mean": 2941.0,
-    "median": 2668.5,
-    "sd": 7224.2,
-    "se": 1806.0,
-    "mean_over_se": 1.63
+  "quantity_definitions": {
+    "episode_cash_gap": "recorded end cash of the tier seat minus the field seat (total money, the thing the game is decided on; not revenue)",
+    "item_gap": "sold-revenue only, from ledger.seats[i].sold, split by margin_split into units_term / price_term / interaction",
+    "why_they_do_not_add_up": "the cash gap also contains seed and animal purchases, wages, land and feeding, which are not in the item table"
   },
-  "episode_gap_by_pair_type": {
+  "sales_revenue_only_for_items": true,
+  "episode_cash_gap": {
+    "n": 63,
+    "mean": 1778.5,
+    "median": 1168.0,
+    "sd": 5237.8,
+    "se": 659.9,
+    "mean_over_se": 2.7
+  },
+  "episode_cash_gap_by_pair_type": {
     "tier_vs_field": {
       "n": 16,
       "mean": 2941.0,
@@ -27,642 +32,900 @@
       "mean_over_se": 1.63
     },
     "tier_vs_tier": {
-      "n": 0
+      "n": 47,
+      "mean": 1382.8,
+      "median": 1089.0,
+      "sd": 4396.5,
+      "se": 641.3,
+      "mean_over_se": 2.16
     }
   },
   "items": {
     "CARROT": {
       "gap": {
-        "n": 16,
-        "mean": -1293.9,
-        "median": -892.0,
-        "sd": 2481.8,
-        "se": 620.5,
-        "mean_over_se": -2.09
+        "n": 63,
+        "mean": -313.1,
+        "median": 95,
+        "sd": 2436.7,
+        "se": 307.0,
+        "mean_over_se": -1.02
       },
       "units": {
-        "n": 16,
-        "mean": -1313.5,
-        "median": -905.0,
-        "sd": 2310.9,
-        "se": 577.7,
-        "mean_over_se": -2.27
+        "n": 63,
+        "mean": -341.2,
+        "median": 246,
+        "sd": 2367.7,
+        "se": 298.3,
+        "mean_over_se": -1.14
       },
       "price": {
-        "n": 16,
-        "mean": -30.1,
-        "median": -22.5,
-        "sd": 331.2,
-        "se": 82.8,
-        "mean_over_se": -0.36
+        "n": 63,
+        "mean": 2.0,
+        "median": -6,
+        "sd": 299.3,
+        "se": 37.7,
+        "mean_over_se": 0.05
       },
       "interaction": {
-        "n": 16,
-        "mean": 49.8,
-        "median": 14.0,
-        "sd": 114.2,
-        "se": 28.5,
-        "mean_over_se": 1.74
+        "n": 63,
+        "mean": 26.1,
+        "median": 7,
+        "sd": 100.8,
+        "se": 12.7,
+        "mean_over_se": 2.06
       },
       "tier_units": {
-        "n": 16,
-        "mean": 127.9,
-        "median": 116.5,
-        "sd": 96.7,
-        "se": 24.2,
-        "mean_over_se": 5.29
+        "n": 63,
+        "mean": 160.7,
+        "median": 133,
+        "sd": 104.6,
+        "se": 13.2,
+        "mean_over_se": 12.19
       },
       "field_units": {
-        "n": 16,
-        "mean": 159.4,
-        "median": 119.5,
-        "sd": 108.8,
-        "se": 27.2,
-        "mean_over_se": 5.86
+        "n": 63,
+        "mean": 169.9,
+        "median": 153,
+        "sd": 100.9,
+        "se": 12.7,
+        "mean_over_se": 13.36
       },
       "tier_price": {
-        "n": 16,
-        "mean": 41.9,
-        "median": 38.2,
-        "sd": 11.5,
-        "se": 2.9,
-        "mean_over_se": 14.55
+        "n": 63,
+        "mean": 41.2,
+        "median": 40.6,
+        "sd": 7.7,
+        "se": 1.0,
+        "mean_over_se": 42.6
       },
       "field_price": {
-        "n": 16,
-        "mean": 41.7,
-        "median": 38.5,
-        "sd": 12.2,
-        "se": 3.0,
-        "mean_over_se": 13.73
+        "n": 63,
+        "mean": 41.0,
+        "median": 39.8,
+        "sd": 7.9,
+        "se": 1.0,
+        "mean_over_se": 41.05
       }
     },
     "EGG": {
       "gap": {
-        "n": 16,
-        "mean": 4472.4,
-        "median": 2886.5,
-        "sd": 6576.2,
-        "se": 1644.0,
-        "mean_over_se": 2.72
+        "n": 63,
+        "mean": 1273.8,
+        "median": 537,
+        "sd": 4463.8,
+        "se": 562.4,
+        "mean_over_se": 2.27
       },
       "units": {
-        "n": 16,
-        "mean": 961.4,
-        "median": 893.5,
-        "sd": 3193.1,
-        "se": 798.3,
-        "mean_over_se": 1.2
+        "n": 63,
+        "mean": 414.0,
+        "median": 258,
+        "sd": 2946.6,
+        "se": 371.2,
+        "mean_over_se": 1.12
       },
       "price": {
-        "n": 16,
-        "mean": 10.9,
-        "median": 24.5,
-        "sd": 79.2,
-        "se": 19.8,
-        "mean_over_se": 0.55
+        "n": 63,
+        "mean": -203.6,
+        "median": -24,
+        "sd": 1256.5,
+        "se": 158.3,
+        "mean_over_se": -1.29
       },
       "interaction": {
-        "n": 16,
-        "mean": 3500.1,
-        "median": 12.0,
-        "sd": 6349.0,
-        "se": 1587.3,
-        "mean_over_se": 2.21
+        "n": 63,
+        "mean": 1063.3,
+        "median": -1,
+        "sd": 3657.1,
+        "se": 460.7,
+        "mean_over_se": 2.31
       },
       "tier_units": {
-        "n": 16,
-        "mean": 241.8,
-        "median": 239.5,
-        "sd": 86.5,
-        "se": 21.6,
-        "mean_over_se": 11.19
+        "n": 63,
+        "mean": 248.6,
+        "median": 254,
+        "sd": 104.9,
+        "se": 13.2,
+        "mean_over_se": 18.81
       },
       "field_units": {
-        "n": 16,
-        "mean": 150.6,
-        "median": 123.5,
-        "sd": 122.6,
-        "se": 30.7,
-        "mean_over_se": 4.91
+        "n": 63,
+        "mean": 221.6,
+        "median": 205,
+        "sd": 123.8,
+        "se": 15.6,
+        "mean_over_se": 14.21
       },
       "tier_price": {
-        "n": 16,
-        "mean": 45.9,
-        "median": 44.5,
-        "sd": 4.2,
-        "se": 1.0,
-        "mean_over_se": 43.71
+        "n": 61,
+        "mean": 43.9,
+        "median": 42.8,
+        "sd": 3.0,
+        "se": 0.4,
+        "mean_over_se": 114.19
       },
       "field_price": {
-        "n": 12,
-        "mean": 44.1,
-        "median": 43.4,
+        "n": 59,
+        "mean": 43.9,
+        "median": 43.1,
         "sd": 2.9,
-        "se": 0.8,
-        "mean_over_se": 52.19
+        "se": 0.4,
+        "mean_over_se": 117.74
       }
     },
     "FERTILIZER": {
       "gap": {
-        "n": 16,
-        "mean": -4083.6,
-        "median": 349.5,
-        "sd": 10303.8,
-        "se": 2576.0,
-        "mean_over_se": -1.59
+        "n": 63,
+        "mean": -2591.4,
+        "median": -134,
+        "sd": 13449.3,
+        "se": 1694.4,
+        "mean_over_se": -1.53
       },
       "units": {
-        "n": 16,
-        "mean": -5544.5,
-        "median": -1360.5,
-        "sd": 11010.5,
-        "se": 2752.6,
-        "mean_over_se": -2.01
+        "n": 63,
+        "mean": -2712.6,
+        "median": -541,
+        "sd": 15431.3,
+        "se": 1944.2,
+        "mean_over_se": -1.4
       },
       "price": {
-        "n": 16,
-        "mean": 2939.1,
-        "median": 1495.5,
-        "sd": 3719.6,
-        "se": 929.9,
-        "mean_over_se": 3.16
+        "n": 63,
+        "mean": 2059.4,
+        "median": 429,
+        "sd": 4808.1,
+        "se": 605.8,
+        "mean_over_se": 3.4
       },
       "interaction": {
-        "n": 16,
-        "mean": -1478.2,
-        "median": -117.0,
-        "sd": 2872.0,
-        "se": 718.0,
-        "mean_over_se": -2.06
+        "n": 63,
+        "mean": -1938.1,
+        "median": -167,
+        "sd": 3688.2,
+        "se": 464.7,
+        "mean_over_se": -4.17
       },
       "tier_units": {
-        "n": 16,
-        "mean": 236.0,
-        "median": 247.0,
-        "sd": 50.5,
-        "se": 12.6,
-        "mean_over_se": 18.71
+        "n": 63,
+        "mean": 288.4,
+        "median": 239,
+        "sd": 181.7,
+        "se": 22.9,
+        "mean_over_se": 12.59
       },
       "field_units": {
-        "n": 16,
-        "mean": 370.2,
-        "median": 256.0,
-        "sd": 279.6,
-        "se": 69.9,
-        "mean_over_se": 5.3
+        "n": 63,
+        "mean": 371.6,
+        "median": 239,
+        "sd": 297.7,
+        "se": 37.5,
+        "mean_over_se": 9.91
       },
       "tier_price": {
-        "n": 16,
-        "mean": 56.1,
-        "median": 55.6,
-        "sd": 8.5,
-        "se": 2.1,
-        "mean_over_se": 26.36
+        "n": 63,
+        "mean": 52.9,
+        "median": 53.2,
+        "sd": 7.2,
+        "se": 0.9,
+        "mean_over_se": 58.01
       },
       "field_price": {
-        "n": 16,
-        "mean": 50.3,
+        "n": 63,
+        "mean": 50.9,
         "median": 52.5,
-        "sd": 11.0,
-        "se": 2.8,
-        "mean_over_se": 18.26
+        "sd": 8.9,
+        "se": 1.1,
+        "mean_over_se": 45.11
       }
     },
     "MELON": {
       "gap": {
-        "n": 16,
-        "mean": 205.1,
-        "median": 359.0,
-        "sd": 1861.0,
-        "se": 465.2,
-        "mean_over_se": 0.44
+        "n": 63,
+        "mean": -64.1,
+        "median": 0,
+        "sd": 1362.4,
+        "se": 171.6,
+        "mean_over_se": -0.37
       },
       "units": {
-        "n": 16,
-        "mean": 445.7,
-        "median": 619.5,
-        "sd": 2226.3,
-        "se": 556.6,
-        "mean_over_se": 0.8
+        "n": 63,
+        "mean": -16.7,
+        "median": 0,
+        "sd": 1821.3,
+        "se": 229.5,
+        "mean_over_se": -0.07
       },
       "price": {
-        "n": 16,
-        "mean": -78.4,
-        "median": -448.0,
-        "sd": 1878.2,
-        "se": 469.5,
-        "mean_over_se": -0.17
+        "n": 63,
+        "mean": 48.2,
+        "median": -18,
+        "sd": 1159.6,
+        "se": 146.1,
+        "mean_over_se": 0.33
       },
       "interaction": {
-        "n": 16,
-        "mean": -162.1,
-        "median": -197.5,
-        "sd": 173.1,
-        "se": 43.3,
-        "mean_over_se": -3.75
+        "n": 63,
+        "mean": -95.7,
+        "median": -29,
+        "sd": 162.0,
+        "se": 20.4,
+        "mean_over_se": -4.69
       },
       "tier_units": {
-        "n": 16,
-        "mean": 71.9,
-        "median": 72.0,
-        "sd": 5.7,
-        "se": 1.4,
-        "mean_over_se": 50.2
+        "n": 63,
+        "mean": 72.0,
+        "median": 72,
+        "sd": 5.8,
+        "se": 0.7,
+        "mean_over_se": 98.91
       },
       "field_units": {
-        "n": 16,
-        "mean": 70.4,
-        "median": 66.0,
-        "sd": 11.0,
-        "se": 2.7,
-        "mean_over_se": 25.64
+        "n": 63,
+        "mean": 72.4,
+        "median": 72,
+        "sd": 7.7,
+        "se": 1.0,
+        "mean_over_se": 74.27
       },
       "tier_price": {
-        "n": 16,
-        "mean": 200.8,
-        "median": 203.4,
-        "sd": 12.2,
-        "se": 3.0,
-        "mean_over_se": 65.91
+        "n": 63,
+        "mean": 201.3,
+        "median": 202.2,
+        "sd": 10.2,
+        "se": 1.3,
+        "mean_over_se": 156.69
       },
       "field_price": {
-        "n": 16,
-        "mean": 204.2,
-        "median": 211.1,
-        "sd": 19.3,
-        "se": 4.8,
-        "mean_over_se": 42.24
+        "n": 63,
+        "mean": 201.6,
+        "median": 201.8,
+        "sd": 12.2,
+        "se": 1.5,
+        "mean_over_se": 131.08
       }
     },
     "MILK": {
       "gap": {
-        "n": 16,
-        "mean": -129.3,
-        "median": 315.5,
-        "sd": 5674.1,
-        "se": 1418.5,
-        "mean_over_se": -0.09
+        "n": 63,
+        "mean": 320.3,
+        "median": 96,
+        "sd": 3347.2,
+        "se": 421.7,
+        "mean_over_se": 0.76
       },
       "units": {
-        "n": 16,
-        "mean": -1283.1,
-        "median": 23.0,
-        "sd": 5082.6,
-        "se": 1270.7,
-        "mean_over_se": -1.01
+        "n": 63,
+        "mean": -175.7,
+        "median": -106,
+        "sd": 3160.8,
+        "se": 398.2,
+        "mean_over_se": -0.44
       },
       "price": {
-        "n": 16,
-        "mean": 1123.9,
-        "median": 1163.0,
-        "sd": 1738.9,
-        "se": 434.7,
-        "mean_over_se": 2.59
+        "n": 63,
+        "mean": 515.3,
+        "median": 340,
+        "sd": 1263.8,
+        "se": 159.2,
+        "mean_over_se": 3.24
       },
       "interaction": {
-        "n": 16,
-        "mean": 29.9,
-        "median": 18.5,
-        "sd": 180.5,
-        "se": 45.1,
-        "mean_over_se": 0.66
+        "n": 63,
+        "mean": -19.3,
+        "median": -1,
+        "sd": 176.6,
+        "se": 22.3,
+        "mean_over_se": -0.87
       },
       "tier_units": {
-        "n": 16,
-        "mean": 206.2,
-        "median": 204.5,
-        "sd": 58.7,
-        "se": 14.7,
-        "mean_over_se": 14.04
+        "n": 63,
+        "mean": 198.6,
+        "median": 196,
+        "sd": 64.9,
+        "se": 8.2,
+        "mean_over_se": 24.3
       },
       "field_units": {
-        "n": 16,
-        "mean": 212.9,
-        "median": 229.5,
-        "sd": 67.7,
-        "se": 16.9,
-        "mean_over_se": 12.57
+        "n": 63,
+        "mean": 199.8,
+        "median": 198,
+        "sd": 62.0,
+        "se": 7.8,
+        "mean_over_se": 25.59
       },
       "tier_price": {
-        "n": 16,
-        "mean": 107.1,
-        "median": 106.6,
-        "sd": 40.3,
-        "se": 10.1,
-        "mean_over_se": 10.64
+        "n": 63,
+        "mean": 101.6,
+        "median": 100.5,
+        "sd": 27.6,
+        "se": 3.5,
+        "mean_over_se": 29.2
       },
       "field_price": {
-        "n": 16,
-        "mean": 101.9,
-        "median": 102.1,
-        "sd": 38.4,
-        "se": 9.6,
-        "mean_over_se": 10.63
+        "n": 63,
+        "mean": 99.1,
+        "median": 97.7,
+        "sd": 27.9,
+        "se": 3.5,
+        "mean_over_se": 28.13
       }
     },
     "STRAWBERRY": {
       "gap": {
-        "n": 16,
-        "mean": -2109.2,
-        "median": -1076.5,
-        "sd": 5250.8,
-        "se": 1312.7,
-        "mean_over_se": -1.61
+        "n": 63,
+        "mean": -175.9,
+        "median": -63,
+        "sd": 3701.9,
+        "se": 466.4,
+        "mean_over_se": -0.38
       },
       "units": {
-        "n": 16,
-        "mean": -2447.6,
-        "median": -1993.0,
-        "sd": 5003.6,
-        "se": 1250.9,
-        "mean_over_se": -1.96
+        "n": 63,
+        "mean": -384.9,
+        "median": -190,
+        "sd": 3371.0,
+        "se": 424.7,
+        "mean_over_se": -0.91
       },
       "price": {
-        "n": 16,
-        "mean": 394.4,
-        "median": 899.5,
-        "sd": 2410.0,
-        "se": 602.5,
-        "mean_over_se": 0.65
+        "n": 63,
+        "mean": 217.2,
+        "median": 375,
+        "sd": 1669.2,
+        "se": 210.3,
+        "mean_over_se": 1.03
       },
       "interaction": {
-        "n": 16,
-        "mean": -55.9,
-        "median": -91.5,
-        "sd": 314.3,
-        "se": 78.6,
-        "mean_over_se": -0.71
+        "n": 63,
+        "mean": -8.2,
+        "median": 0,
+        "sd": 189.1,
+        "se": 23.8,
+        "mean_over_se": -0.34
       },
       "tier_units": {
-        "n": 16,
-        "mean": 218.9,
-        "median": 205.5,
-        "sd": 69.1,
-        "se": 17.3,
-        "mean_over_se": 12.67
+        "n": 63,
+        "mean": 217.7,
+        "median": 214,
+        "sd": 73.4,
+        "se": 9.2,
+        "mean_over_se": 23.53
       },
       "field_units": {
-        "n": 16,
-        "mean": 239.3,
-        "median": 239.5,
-        "sd": 69.3,
-        "se": 17.3,
-        "mean_over_se": 13.81
+        "n": 63,
+        "mean": 221.7,
+        "median": 231,
+        "sd": 72.0,
+        "se": 9.1,
+        "mean_over_se": 24.42
       },
       "tier_price": {
-        "n": 16,
-        "mean": 132.9,
-        "median": 143.7,
-        "sd": 43.3,
-        "se": 10.8,
-        "mean_over_se": 12.28
+        "n": 63,
+        "mean": 130.6,
+        "median": 134.9,
+        "sd": 39.1,
+        "se": 4.9,
+        "mean_over_se": 26.5
       },
       "field_price": {
-        "n": 16,
-        "mean": 132.5,
-        "median": 141.1,
-        "sd": 41.6,
-        "se": 10.4,
-        "mean_over_se": 12.74
+        "n": 63,
+        "mean": 129.9,
+        "median": 131.8,
+        "sd": 39.6,
+        "se": 5.0,
+        "mean_over_se": 26.05
       }
     },
     "TOMATO": {
       "gap": {
-        "n": 13,
-        "mean": -4380.7,
-        "median": -3622,
-        "sd": 9394.7,
-        "se": 2605.6,
-        "mean_over_se": -1.68
+        "n": 47,
+        "mean": -1777.1,
+        "median": -2746,
+        "sd": 9359.6,
+        "se": 1365.2,
+        "mean_over_se": -1.3
       },
       "units": {
-        "n": 13,
-        "mean": -4430.2,
-        "median": -3622,
-        "sd": 9345.1,
-        "se": 2591.9,
-        "mean_over_se": -1.71
+        "n": 47,
+        "mean": -2798.4,
+        "median": -2483,
+        "sd": 8442.3,
+        "se": 1231.4,
+        "mean_over_se": -2.27
       },
       "price": {
-        "n": 13,
-        "mean": -4746.2,
-        "median": -798,
-        "sd": 7090.4,
-        "se": 1966.5,
-        "mean_over_se": -2.41
+        "n": 47,
+        "mean": -3889.7,
+        "median": -601,
+        "sd": 6367.1,
+        "se": 928.7,
+        "mean_over_se": -4.19
       },
       "interaction": {
-        "n": 13,
-        "mean": 4795.5,
-        "median": 1055,
-        "sd": 7057.5,
-        "se": 1957.4,
-        "mean_over_se": 2.45
+        "n": 47,
+        "mean": 4911.0,
+        "median": 2351,
+        "sd": 6537.9,
+        "se": 953.7,
+        "mean_over_se": 5.15
       },
       "tier_units": {
-        "n": 13,
-        "mean": 44.4,
-        "median": 16,
-        "sd": 55.2,
-        "se": 15.3,
-        "mean_over_se": 2.9
+        "n": 47,
+        "mean": 62.3,
+        "median": 21,
+        "sd": 75.7,
+        "se": 11.0,
+        "mean_over_se": 5.64
       },
       "field_units": {
-        "n": 13,
-        "mean": 117.2,
-        "median": 119,
-        "sd": 78.8,
-        "se": 21.9,
-        "mean_over_se": 5.36
+        "n": 47,
+        "mean": 84.7,
+        "median": 69,
+        "sd": 76.1,
+        "se": 11.1,
+        "mean_over_se": 7.63
       },
       "tier_price": {
-        "n": 7,
-        "mean": 105.7,
-        "median": 68.0,
-        "sd": 89.7,
-        "se": 33.9,
-        "mean_over_se": 3.12
+        "n": 26,
+        "mean": 84.3,
+        "median": 76.8,
+        "sd": 47.6,
+        "se": 9.3,
+        "mean_over_se": 9.02
       },
       "field_price": {
-        "n": 12,
-        "mean": 90.4,
-        "median": 69.7,
-        "sd": 69.4,
-        "se": 20.0,
-        "mean_over_se": 4.51
+        "n": 39,
+        "mean": 85.9,
+        "median": 76.2,
+        "sd": 43.4,
+        "se": 6.9,
+        "mean_over_se": 12.37
       }
     },
     "WHEAT": {
       "gap": {
-        "n": 16,
-        "mean": -9209.8,
-        "median": 35.5,
-        "sd": 22900.0,
-        "se": 5725.0,
-        "mean_over_se": -1.61
+        "n": 63,
+        "mean": -9924.9,
+        "median": 310,
+        "sd": 49732.4,
+        "se": 6265.7,
+        "mean_over_se": -1.58
       },
       "units": {
-        "n": 16,
-        "mean": -9034.6,
-        "median": -253.5,
-        "sd": 21969.7,
-        "se": 5492.4,
-        "mean_over_se": -1.64
+        "n": 63,
+        "mean": -10383.3,
+        "median": 0,
+        "sd": 47809.1,
+        "se": 6023.4,
+        "mean_over_se": -1.72
       },
       "price": {
-        "n": 16,
-        "mean": -1461.6,
-        "median": 116.5,
-        "sd": 3437.9,
-        "se": 859.5,
-        "mean_over_se": -1.7
+        "n": 63,
+        "mean": -1624.0,
+        "median": 50,
+        "sd": 4461.2,
+        "se": 562.1,
+        "mean_over_se": -2.89
       },
       "interaction": {
-        "n": 16,
-        "mean": 1286.4,
-        "median": 11.5,
-        "sd": 2551.6,
-        "se": 637.9,
-        "mean_over_se": 2.02
+        "n": 63,
+        "mean": 2082.4,
+        "median": 23,
+        "sd": 4017.7,
+        "se": 506.2,
+        "mean_over_se": 4.11
       },
       "tier_units": {
-        "n": 16,
-        "mean": 472.2,
-        "median": 463.5,
-        "sd": 110.0,
-        "se": 27.5,
-        "mean_over_se": 17.17
+        "n": 63,
+        "mean": 709.1,
+        "median": 522,
+        "sd": 706.0,
+        "se": 88.9,
+        "mean_over_se": 7.97
       },
       "field_units": {
-        "n": 16,
-        "mean": 800.6,
-        "median": 452.5,
-        "sd": 805.5,
-        "se": 201.4,
-        "mean_over_se": 3.98
+        "n": 63,
+        "mean": 986.3,
+        "median": 496,
+        "sd": 1115.1,
+        "se": 140.5,
+        "mean_over_se": 7.02
       },
       "tier_price": {
-        "n": 16,
-        "mean": 34.0,
-        "median": 33.8,
-        "sd": 6.5,
-        "se": 1.6,
-        "mean_over_se": 20.87
+        "n": 63,
+        "mean": 33.0,
+        "median": 32.8,
+        "sd": 5.3,
+        "se": 0.7,
+        "mean_over_se": 49.6
       },
       "field_price": {
-        "n": 16,
-        "mean": 34.3,
-        "median": 33.5,
-        "sd": 5.1,
-        "se": 1.3,
-        "mean_over_se": 26.9
+        "n": 63,
+        "mean": 33.3,
+        "median": 33.1,
+        "sd": 4.7,
+        "se": 0.6,
+        "mean_over_se": 55.72
       }
     },
     "WOOL": {
       "gap": {
-        "n": 16,
-        "mean": -405.0,
-        "median": -465.5,
-        "sd": 1801.6,
-        "se": 450.4,
-        "mean_over_se": -0.9
+        "n": 63,
+        "mean": 415.9,
+        "median": 53,
+        "sd": 2731.5,
+        "se": 344.1,
+        "mean_over_se": 1.21
       },
       "units": {
-        "n": 16,
-        "mean": -1034.6,
-        "median": -715.0,
-        "sd": 2573.3,
-        "se": 643.3,
-        "mean_over_se": -1.61
+        "n": 63,
+        "mean": 48.6,
+        "median": 0,
+        "sd": 2693.7,
+        "se": 339.4,
+        "mean_over_se": 0.14
       },
       "price": {
-        "n": 16,
-        "mean": 1138.5,
-        "median": 892.5,
-        "sd": 2413.6,
-        "se": 603.4,
-        "mean_over_se": 1.89
+        "n": 63,
+        "mean": 613.0,
+        "median": 238,
+        "sd": 1955.4,
+        "se": 246.4,
+        "mean_over_se": 2.49
       },
       "interaction": {
-        "n": 16,
-        "mean": -508.8,
-        "median": -132.0,
-        "sd": 699.3,
-        "se": 174.8,
-        "mean_over_se": -2.91
+        "n": 63,
+        "mean": -245.6,
+        "median": -59,
+        "sd": 663.1,
+        "se": 83.5,
+        "mean_over_se": -2.94
       },
       "tier_units": {
-        "n": 16,
-        "mean": 105.9,
-        "median": 76.5,
-        "sd": 104.8,
-        "se": 26.2,
-        "mean_over_se": 4.04
+        "n": 63,
+        "mean": 121.2,
+        "median": 85,
+        "sd": 92.2,
+        "se": 11.6,
+        "mean_over_se": 10.44
       },
       "field_units": {
-        "n": 16,
-        "mean": 118.8,
-        "median": 76.0,
-        "sd": 107.3,
-        "se": 26.8,
-        "mean_over_se": 4.43
+        "n": 63,
+        "mean": 123.0,
+        "median": 92,
+        "sd": 89.9,
+        "se": 11.3,
+        "mean_over_se": 10.87
       },
       "tier_price": {
-        "n": 16,
-        "mean": 116.1,
-        "median": 117.4,
-        "sd": 36.6,
-        "se": 9.2,
-        "mean_over_se": 12.68
+        "n": 63,
+        "mean": 124.2,
+        "median": 120.6,
+        "sd": 31.3,
+        "se": 3.9,
+        "mean_over_se": 31.49
       },
       "field_price": {
-        "n": 16,
-        "mean": 108.9,
-        "median": 105.6,
-        "sd": 35.0,
-        "se": 8.8,
-        "mean_over_se": 12.44
+        "n": 63,
+        "mean": 119.8,
+        "median": 116.0,
+        "sd": 32.2,
+        "se": 4.1,
+        "mean_over_se": 29.54
       }
     }
   },
-  "by_tier_team": {
-    "Vadim Vasilenko": {
-      "tier_rank": 2,
-      "episodes": 6,
-      "revenue_gap_mean": 6359.2,
-      "item_gap_means": {
-        "EGG": 3544.2,
-        "WHEAT": -10397.2,
-        "CARROT": 278.5,
-        "TOMATO": 658.6,
-        "STRAWBERRY": 58.8,
-        "MILK": 1010.8,
-        "WOOL": -1206.7,
-        "MELON": -581.0,
-        "FERTILIZER": -3627.7
+  "rows_without_outflow": 0,
+  "cash_gap_reconciliation": {
+    "identity": "episode cash gap = (tier sold revenue - field sold revenue) - (tier outflow - field outflow)",
+    "episodes": 63,
+    "revenue_gap": {
+      "n": 63,
+      "mean": -12385.2,
+      "median": 225,
+      "sd": 61966.2,
+      "se": 7807.0,
+      "mean_over_se": -1.59
+    },
+    "outflow_gap": {
+      "n": 63,
+      "mean": -14163.7,
+      "median": -710,
+      "sd": 62077.9,
+      "se": 7821.1,
+      "mean_over_se": -1.81
+    },
+    "residual": {
+      "n": 63,
+      "mean": 0.0,
+      "median": 0.0,
+      "sd": 0.0,
+      "se": 0.0,
+      "mean_over_se": null
+    },
+    "share_of_cash_gap_from_revenue": -6.964,
+    "outflow_by_verb_gap": {
+      "BUY_ANIMAL": {
+        "n": 63,
+        "mean": 128.6,
+        "median": 0,
+        "sd": 972.9,
+        "se": 122.6,
+        "mean_over_se": 1.05
+      },
+      "BUY_LAND": {
+        "n": 63,
+        "mean": -254.0,
+        "median": 0,
+        "sd": 2368.9,
+        "se": 298.5,
+        "mean_over_se": -0.85
+      },
+      "BUY_PRODUCT": {
+        "n": 63,
+        "mean": -13849.3,
+        "median": -595,
+        "sd": 62218.0,
+        "se": 7838.7,
+        "mean_over_se": -1.77
+      },
+      "BUY_SEED": {
+        "n": 63,
+        "mean": -222.4,
+        "median": -80,
+        "sd": 943.2,
+        "se": 118.8,
+        "mean_over_se": -1.87
+      },
+      "HIRE": {
+        "n": 63,
+        "mean": 33.4,
+        "median": 13,
+        "sd": 1720.8,
+        "se": 216.8,
+        "mean_over_se": 0.15
       }
     },
+    "outflow_by_key_gap": {
+      "BUY_PRODUCT:WHEAT": {
+        "n": 63,
+        "mean": -10786.0,
+        "median": -595,
+        "sd": 49372.1,
+        "se": 6220.3,
+        "mean_over_se": -1.73
+      },
+      "BUY_PRODUCT:FERTILIZER": {
+        "n": 27,
+        "mean": -7147.8,
+        "median": -1776,
+        "sd": 19884.3,
+        "se": 3826.7,
+        "mean_over_se": -1.87
+      },
+      "BUY_ANIMAL:GOOSE": {
+        "n": 63,
+        "mean": 257.1,
+        "median": 0,
+        "sd": 851.7,
+        "se": 107.3,
+        "mean_over_se": 2.4
+      },
+      "BUY_LAND:": {
+        "n": 63,
+        "mean": -254.0,
+        "median": 0,
+        "sd": 2368.9,
+        "se": 298.5,
+        "mean_over_se": -0.85
+      },
+      "BUY_ANIMAL:SHEEP": {
+        "n": 63,
+        "mean": -166.7,
+        "median": 0,
+        "sd": 678.0,
+        "se": 85.4,
+        "mean_over_se": -1.95
+      },
+      "BUY_SEED:TOMATO": {
+        "n": 48,
+        "mean": -158.3,
+        "median": -250.0,
+        "sd": 746.5,
+        "se": 107.7,
+        "mean_over_se": -1.47
+      },
+      "BUY_SEED:CARROT": {
+        "n": 63,
+        "mean": -80.3,
+        "median": 0,
+        "sd": 390.8,
+        "se": 49.2,
+        "mean_over_se": -1.63
+      },
+      "BUY_SEED:STRAWBERRY": {
+        "n": 63,
+        "mean": -54.0,
+        "median": 0,
+        "sd": 311.0,
+        "se": 39.2,
+        "mean_over_se": -1.38
+      },
+      "BUY_SEED:WHEAT": {
+        "n": 63,
+        "mean": 41.4,
+        "median": 50,
+        "sd": 315.5,
+        "se": 39.7,
+        "mean_over_se": 1.04
+      },
+      "BUY_ANIMAL:COW": {
+        "n": 63,
+        "mean": 38.1,
+        "median": 0,
+        "sd": 516.6,
+        "se": 65.1,
+        "mean_over_se": 0.59
+      },
+      "HIRE:": {
+        "n": 63,
+        "mean": 33.4,
+        "median": 13,
+        "sd": 1720.8,
+        "se": 216.8,
+        "mean_over_se": 0.15
+      },
+      "BUY_SEED:MELON": {
+        "n": 63,
+        "mean": -8.9,
+        "median": 0,
+        "sd": 121.2,
+        "se": 15.3,
+        "mean_over_se": -0.58
+      }
+    },
+    "revenue_per_outflow_coin": {
+      "tier": 3.742,
+      "field": 2.963,
+      "note": "total sold coins divided by total coins paid out over the whole class; a ratio of pooled totals, so it is an order-of-magnitude comparison of input efficiency, not a per-episode mean"
+    }
+  },
+  "by_tier_team": {
     "M & M & P & Q": {
       "tier_rank": 1,
-      "episodes": 4,
-      "revenue_gap_mean": 2816.8,
+      "episodes": 21,
+      "cash_gap_mean": 2309.1,
+      "revenue_gap_mean": -9385.9,
+      "outflow_gap_mean": -11695.0,
+      "wins_against_field": 15,
+      "win_fraction": 0.714,
+      "median_abs_gap": 4071.0,
       "item_gap_means": {
-        "EGG": 7748.5,
-        "WHEAT": -21005.2,
-        "CARROT": -3534.8,
-        "TOMATO": -11856.0,
-        "STRAWBERRY": -7430.2,
-        "MILK": -877.5,
-        "WOOL": 929.0,
-        "MELON": 74.0,
-        "FERTILIZER": -11111.8
+        "EGG": 513.0,
+        "WHEAT": -7315.7,
+        "CARROT": -755.0,
+        "TOMATO": 3282.7,
+        "STRAWBERRY": -1392.3,
+        "MILK": 278.6,
+        "WOOL": 489.0,
+        "MELON": -60.7,
+        "FERTILIZER": -3800.2
+      }
+    },
+    "Vadim Vasilenko": {
+      "tier_rank": 2,
+      "episodes": 16,
+      "cash_gap_mean": 2778.1,
+      "revenue_gap_mean": -10612.6,
+      "outflow_gap_mean": -13390.7,
+      "wins_against_field": 11,
+      "win_fraction": 0.688,
+      "median_abs_gap": 2659.0,
+      "item_gap_means": {
+        "EGG": 1897.6,
+        "WHEAT": -9478.2,
+        "CARROT": 237.9,
+        "TOMATO": -2228.2,
+        "STRAWBERRY": 757.7,
+        "MILK": 468.2,
+        "WOOL": -429.1,
+        "MELON": -141.7,
+        "FERTILIZER": -2253.9
+      }
+    },
+    "DECEM": {
+      "tier_rank": 3,
+      "episodes": 12,
+      "cash_gap_mean": 774.0,
+      "revenue_gap_mean": -80622.7,
+      "outflow_gap_mean": -81396.7,
+      "wins_against_field": 7,
+      "win_fraction": 0.583,
+      "median_abs_gap": 2121.5,
+      "item_gap_means": {
+        "EGG": 1196.8,
+        "WHEAT": -63477.9,
+        "CARROT": -330.9,
+        "TOMATO": -7999.3,
+        "STRAWBERRY": 1393.8,
+        "MILK": 468.2,
+        "WOOL": -108.4,
+        "MELON": -901.2,
+        "FERTILIZER": -14863.3
+      }
+    },
+    "Boey": {
+      "tier_rank": 4,
+      "episodes": 5,
+      "cash_gap_mean": -1073.8,
+      "revenue_gap_mean": 111370.4,
+      "outflow_gap_mean": 112444.2,
+      "wins_against_field": 1,
+      "win_fraction": 0.2,
+      "median_abs_gap": 2138.0,
+      "item_gap_means": {
+        "EGG": 409.6,
+        "WHEAT": 89457.0,
+        "CARROT": 387.6,
+        "TOMATO": -8760.3,
+        "STRAWBERRY": -1466.2,
+        "MILK": 1.8,
+        "WOOL": 1840.8,
+        "MELON": 664.2,
+        "FERTILIZER": 25331.8
+      }
+    },
+    "DSM": {
+      "tier_rank": 5,
+      "episodes": 3,
+      "cash_gap_mean": 6397.3,
+      "revenue_gap_mean": 6865.0,
+      "outflow_gap_mean": 467.7,
+      "wins_against_field": 3,
+      "win_fraction": 1.0,
+      "median_abs_gap": 6393.0,
+      "item_gap_means": {
+        "EGG": 4171.0,
+        "WHEAT": -5673.3,
+        "CARROT": -1028.0,
+        "TOMATO": 1380.7,
+        "STRAWBERRY": -387.0,
+        "MILK": 1501.7,
+        "WOOL": 6237.7,
+        "MELON": -354.3,
+        "FERTILIZER": 1016.7
       }
     },
     "Majkel1337": {
       "tier_rank": 9,
       "episodes": 3,
-      "revenue_gap_mean": -7133.0,
+      "cash_gap_mean": -7133.0,
+      "revenue_gap_mean": -8910.0,
+      "outflow_gap_mean": -1777.0,
+      "wins_against_field": 0,
+      "win_fraction": 0.0,
+      "median_abs_gap": 5731.0,
       "item_gap_means": {
         "EGG": 2201.3,
         "WHEAT": 1058.7,
@@ -675,26 +938,36 @@
         "FERTILIZER": -463.0
       }
     },
-    "DSM": {
-      "tier_rank": 5,
-      "episodes": 1,
-      "revenue_gap_mean": 6393.0,
+    "Victor @ Tufa Labs": {
+      "tier_rank": 6,
+      "episodes": 2,
+      "cash_gap_mean": 3706.0,
+      "revenue_gap_mean": 576.5,
+      "outflow_gap_mean": -3129.5,
+      "wins_against_field": 2,
+      "win_fraction": 1.0,
+      "median_abs_gap": 3706.0,
       "item_gap_means": {
-        "EGG": 11477.0,
-        "WHEAT": -12547.0,
-        "CARROT": -4606.0,
-        "TOMATO": 1055.0,
-        "STRAWBERRY": 3472.0,
-        "MILK": -556.0,
-        "WOOL": 840.0,
-        "MELON": -1633.0,
-        "FERTILIZER": 492.0
+        "EGG": 1705.0,
+        "WHEAT": 4645.0,
+        "CARROT": 996.5,
+        "TOMATO": -13739.0,
+        "STRAWBERRY": 2968.0,
+        "MILK": 2887.5,
+        "WOOL": -670.0,
+        "MELON": 1168.0,
+        "FERTILIZER": 615.5
       }
     },
     "Unknown Mother-Goose": {
       "tier_rank": 10,
       "episodes": 1,
-      "revenue_gap_mean": 9981.0,
+      "cash_gap_mean": 9981.0,
+      "revenue_gap_mean": 2239.0,
+      "outflow_gap_mean": -7742.0,
+      "wins_against_field": 1,
+      "win_fraction": 1.0,
+      "median_abs_gap": 9981.0,
       "item_gap_means": {
         "EGG": 178.0,
         "WHEAT": -982.0,
@@ -706,30 +979,22 @@
         "MELON": 503.0,
         "FERTILIZER": 1418.0
       }
-    },
-    "Victor @ Tufa Labs": {
-      "tier_rank": 6,
-      "episodes": 1,
-      "revenue_gap_mean": 2659.0,
-      "item_gap_means": {
-        "EGG": 1040.0,
-        "WHEAT": 9401.0,
-        "CARROT": 926.0,
-        "TOMATO": -22606.0,
-        "STRAWBERRY": 285.0,
-        "MILK": 5003.0,
-        "WOOL": -1318.0,
-        "MELON": 2381.0,
-        "FERTILIZER": 355.0
-      }
     }
   },
+  "how_close_are_the_games": {
+    "episodes": 63,
+    "median_abs_cash_gap": 3109.0,
+    "share_decided_by_under_500": 0.048,
+    "share_decided_by_under_1000": 0.143,
+    "share_decided_by_under_2000": 0.302,
+    "note": "rating moves on win/loss/tie only, so the share of games decided by a small margin is the size of the opportunity: a lever only has to be bigger than the margin it wants to flip"
+  },
   "across_tier_teams": {
-    "n": 6,
-    "mean": 3512.7,
-    "median": 4588.0,
-    "sd": 5878.5,
-    "se": 2399.9,
-    "mean_over_se": 1.46
+    "n": 8,
+    "mean": 2217.3,
+    "median": 2543.6,
+    "sd": 5079.8,
+    "se": 1796.0,
+    "mean_over_se": 1.23
   }
 }

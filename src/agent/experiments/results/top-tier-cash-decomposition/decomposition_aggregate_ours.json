@@ -1,6 +1,6 @@
 {
   "kind": "research-4.44-decomposition-aggregate",
-  "captured_at": "2026-09-29T01:02:28Z",
+  "captured_at": "2026-09-29T01:53:52Z",
   "source": "python src/agent/experiments/results/top-tier-cash-decomposition/aggregate_decomposition.py --tier ours",
   "tier": "ours",
   "episodes": 175,
@@ -631,11 +631,188 @@
       }
     }
   },
+  "rows_without_outflow": 0,
+  "cash_gap_reconciliation": {
+    "identity": "episode cash gap = (tier sold revenue - field sold revenue) - (tier outflow - field outflow)",
+    "episodes": 175,
+    "revenue_gap": {
+      "n": 175,
+      "mean": -2818.0,
+      "median": 0,
+      "sd": 23415.0,
+      "se": 1770.0,
+      "mean_over_se": -1.59
+    },
+    "outflow_gap": {
+      "n": 175,
+      "mean": -2049.6,
+      "median": 266,
+      "sd": 21053.7,
+      "se": 1591.5,
+      "mean_over_se": -1.29
+    },
+    "residual": {
+      "n": 175,
+      "mean": 0.0,
+      "median": 0.0,
+      "sd": 0.0,
+      "se": 0.0,
+      "mean_over_se": null
+    },
+    "share_of_cash_gap_from_revenue": 3.667,
+    "outflow_by_verb_gap": {
+      "BUY_ANIMAL": {
+        "n": 175,
+        "mean": -58.3,
+        "median": 0,
+        "sd": 498.9,
+        "se": 37.7,
+        "mean_over_se": -1.55
+      },
+      "BUY_LAND": {
+        "n": 175,
+        "mean": -22.9,
+        "median": 0,
+        "sd": 677.7,
+        "se": 51.2,
+        "mean_over_se": -0.45
+      },
+      "BUY_PRODUCT": {
+        "n": 175,
+        "mean": -1766.9,
+        "median": 322,
+        "sd": 20934.1,
+        "se": 1582.5,
+        "mean_over_se": -1.12
+      },
+      "BUY_SEED": {
+        "n": 175,
+        "mean": -9.1,
+        "median": 0,
+        "sd": 212.6,
+        "se": 16.1,
+        "mean_over_se": -0.57
+      },
+      "HIRE": {
+        "n": 175,
+        "mean": -192.5,
+        "median": 0,
+        "sd": 906.9,
+        "se": 68.6,
+        "mean_over_se": -2.81
+      }
+    },
+    "outflow_by_key_gap": {
+      "BUY_PRODUCT:WHEAT": {
+        "n": 175,
+        "mean": -1692.0,
+        "median": 291,
+        "sd": 20595.8,
+        "se": 1556.9,
+        "mean_over_se": -1.09
+      },
+      "BUY_SEED:TOMATO": {
+        "n": 28,
+        "mean": -271.4,
+        "median": 0.0,
+        "sd": 488.7,
+        "se": 92.3,
+        "mean_over_se": -2.94
+      },
+      "HIRE:": {
+        "n": 175,
+        "mean": -192.5,
+        "median": 0,
+        "sd": 906.9,
+        "se": 68.6,
+        "mean_over_se": -2.81
+      },
+      "BUY_PRODUCT:FERTILIZER": {
+        "n": 175,
+        "mean": -74.9,
+        "median": 1,
+        "sd": 1819.5,
+        "se": 137.5,
+        "mean_over_se": -0.54
+      },
+      "BUY_ANIMAL:COW": {
+        "n": 175,
+        "mean": -59.4,
+        "median": 0,
+        "sd": 383.7,
+        "se": 29.0,
+        "mean_over_se": -2.05
+      },
+      "BUY_SEED:STRAWBERRY": {
+        "n": 175,
+        "mean": 34.3,
+        "median": 0,
+        "sd": 289.8,
+        "se": 21.9,
+        "mean_over_se": 1.57
+      },
+      "BUY_LAND:": {
+        "n": 175,
+        "mean": -22.9,
+        "median": 0,
+        "sd": 677.7,
+        "se": 51.2,
+        "mean_over_se": -0.45
+      },
+      "BUY_SEED:CARROT": {
+        "n": 175,
+        "mean": 4.0,
+        "median": 0,
+        "sd": 241.1,
+        "se": 18.2,
+        "mean_over_se": 0.22
+      },
+      "BUY_SEED:WHEAT": {
+        "n": 175,
+        "mean": -3.0,
+        "median": 0,
+        "sd": 129.5,
+        "se": 9.8,
+        "mean_over_se": -0.31
+      },
+      "BUY_ANIMAL:SHEEP": {
+        "n": 175,
+        "mean": 2.9,
+        "median": 0,
+        "sd": 406.5,
+        "se": 30.7,
+        "mean_over_se": 0.09
+      },
+      "BUY_ANIMAL:GOOSE": {
+        "n": 128,
+        "mean": -2.3,
+        "median": 0.0,
+        "sd": 444.6,
+        "se": 39.3,
+        "mean_over_se": -0.06
+      },
+      "BUY_SEED:MELON": {
+        "n": 175,
+        "mean": -0.9,
+        "median": 0,
+        "sd": 46.2,
+        "se": 3.5,
+        "mean_over_se": -0.26
+      }
+    },
+    "revenue_per_outflow_coin": {
+      "tier": 3.555,
+      "field": 3.44,
+      "note": "total sold coins divided by total coins paid out over the whole class; a ratio of pooled totals, so it is an order-of-magnitude comparison of input efficiency, not a per-episode mean"
+    }
+  },
   "by_tier_team": {
     "OnlyFarms": {
       "tier_rank": null,
       "episodes": 175,
       "cash_gap_mean": -768.4,
+      "revenue_gap_mean": -2818.0,
+      "outflow_gap_mean": -2049.6,
       "wins_against_field": 75,
       "win_fraction": 0.429,
       "median_abs_gap": 1331.0,
