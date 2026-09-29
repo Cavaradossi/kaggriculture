@@ -96,4 +96,7 @@ def test_the_loader_refuses_an_entry_that_is_not_the_shipped_package_shape(tmp_p
     module, chosen, cold_start_ms, shape, name = load_entry(stub)
     assert callable(module.agent) and cold_start_ms >= 0.0
     assert (name, shape) == ("agent", "root-with-actions")
-    assert chosen is module.agent
+    # get_last_callable compiles its own copy of the source, so identity with the module attribute is the
+    # wrong claim; the claim that matters is that the same named entry is bound and it produces the action.
+    assert chosen.__name__ == module.agent.__name__ == "agent"
+    assert chosen({}, {}) == {}
