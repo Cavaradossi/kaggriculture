@@ -1,0 +1,130 @@
+{
+ "kind": "buydip-release-rehold-paired-ab",
+ "captured_at": "2026-09-29T05:28:25Z",
+ "source": "python src/agent/experiments/results/buydip-release-reachability/release_rehold_ab.py --seeds 16",
+ "candidate": "36812d632b18.py",
+ "opponent": "80b97ae30c0f.py",
+ "band": "19000-19015",
+ "single_change": "the split block may not take back the order the release block appended in the same call",
+ "clusters": 16,
+ "mean_delta_coins": 8.4,
+ "median_delta_coins": 0.0,
+ "standard_error": 9.3,
+ "median_over_se": 0.0,
+ "games_where_the_fix_changes_the_outcome": 3,
+ "rows": [
+  {
+   "seed": 19000,
+   "candidate_seat": 0,
+   "margin_as_is": 961,
+   "margin_release_preserved": 961,
+   "delta_fixed_minus_as_is": 0
+  },
+  {
+   "seed": 19001,
+   "candidate_seat": 1,
+   "margin_as_is": 672,
+   "margin_release_preserved": 672,
+   "delta_fixed_minus_as_is": 0
+  },
+  {
+   "seed": 19002,
+   "candidate_seat": 0,
+   "margin_as_is": 1269,
+   "margin_release_preserved": 1269,
+   "delta_fixed_minus_as_is": 0
+  },
+  {
+   "seed": 19003,
+   "candidate_seat": 1,
+   "margin_as_is": 132,
+   "margin_release_preserved": 132,
+   "delta_fixed_minus_as_is": 0
+  },
+  {
+   "seed": 19004,
+   "candidate_seat": 0,
+   "margin_as_is": -2154,
+   "margin_release_preserved": -2154,
+   "delta_fixed_minus_as_is": 0
+  },
+  {
+   "seed": 19005,
+   "candidate_seat": 1,
+   "margin_as_is": -1219,
+   "margin_release_preserved": -1219,
+   "delta_fixed_minus_as_is": 0
+  },
+  {
+   "seed": 19006,
+   "candidate_seat": 0,
+   "margin_as_is": 670,
+   "margin_release_preserved": 670,
+   "delta_fixed_minus_as_is": 0
+  },
+  {
+   "seed": 19007,
+   "candidate_seat": 1,
+   "margin_as_is": 809,
+   "margin_release_preserved": 809,
+   "delta_fixed_minus_as_is": 0
+  },
+  {
+   "seed": 19008,
+   "candidate_seat": 0,
+   "margin_as_is": 696,
+   "margin_release_preserved": 696,
+   "delta_fixed_minus_as_is": 0
+  },
+  {
+   "seed": 19009,
+   "candidate_seat": 1,
+   "margin_as_is": 401,
+   "margin_release_preserved": 401,
+   "delta_fixed_minus_as_is": 0
+  },
+  {
+   "seed": 19010,
+   "candidate_seat": 0,
+   "margin_as_is": 1634,
+   "margin_release_preserved": 1634,
+   "delta_fixed_minus_as_is": 0
+  },
+  {
+   "seed": 19011,
+   "candidate_seat": 1,
+   "margin_as_is": 1067,
+   "margin_release_preserved": 1067,
+   "delta_fixed_minus_as_is": 0
+  },
+  {
+   "seed": 19012,
+   "candidate_seat": 0,
+   "margin_as_is": 616,
+   "margin_release_preserved": 763,
+   "delta_fixed_minus_as_is": 147
+  },
+  {
+   "seed": 19013,
+   "candidate_seat": 1,
+   "margin_as_is": 931,
+   "margin_release_preserved": 929,
+   "delta_fixed_minus_as_is": -2
+  },
+  {
+   "seed": 19014,
+   "candidate_seat": 0,
+   "margin_as_is": 1426,
+   "margin_release_preserved": 1416,
+   "delta_fixed_minus_as_is": -10
+  },
+  {
+   "seed": 19015,
+   "candidate_seat": 1,
+   "margin_as_is": -158,
+   "margin_release_preserved": -158,
+   "delta_fixed_minus_as_is": 0
+  }
+ ],
+ "caveat": "16 clusters is a screen; the >500 resolution floor and the +700 funding line are quoted only at >=64 clusters, and this arm is an offline measurement, not a candidate package"
+}
