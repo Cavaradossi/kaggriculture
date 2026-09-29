@@ -273,3 +273,71 @@ def test_two_packages_too_close_in_games_are_labelled_undifferentiated_not_order
                             {"win_rate_held": 0.625, "held_games": 40}) == "different"
     assert rates_comparable({"win_rate_held": 0.625, "held_games": 40},
                             {"win_rate_held": 0.625, "held_games": 40}) == "same"
+
+
+def test_a_wider_held_window_is_asked_for_and_the_default_stays_the_old_one():
+    """The deadline comparison needs a window as wide as the record, not a hard-coded 40.
+
+    The two live bytes accumulate public games while they stay in the slots, so by the deadline each
+    has a record several times longer than 40. Known answers: on 100 wins then 100 losses the last 40
+    games are all losses (0.0) and the last 200 are a coin flip (0.5); the default call must keep
+    reading the 40-game window exactly as before, or every panel committed under it stops being
+    reproducible.
+    """
+    rows = _episodes(["W"] * 100 + ["L"] * 100)
+    default = submission_stats(rows, "2026-09-20 00:00:00", CAPTURED)
+    wide = submission_stats(rows, "2026-09-20 00:00:00", CAPTURED, held_window=200)
+    assert default["held_games"] == CONVERGED_WINDOW == 40
+    assert default["win_rate_held"] == 0.0
+    assert wide["held_games"] == 200
+    assert wide["win_rate_held"] == 0.5
+
+
+def test_every_row_reports_the_resolution_its_own_window_buys():
+    """A win rate without its own 2xSE width invites a reader to rank rows on noise.
+
+    Known answers for a 0.5 rate: 2 x sqrt(0.25/40) = 0.158 over 40 games and
+    2 x sqrt(0.25/200) = 0.0707 over 200 games, so widening the window is what makes the two live
+    bytes rankable, and the width has to travel with the row rather than being re-derived by hand.
+    """
+    narrow = submission_stats(_episodes(["W"] * 20 + ["L"] * 20), "2026-09-20 00:00:00", CAPTURED)
+    wide = submission_stats(_episodes(["W"] * 100 + ["L"] * 100), "2026-09-20 00:00:00", CAPTURED,
+                            held_window=200)
+    assert narrow["held_win_rate_two_se"] == pytest.approx(0.158, abs=0.001)
+    assert wide["held_win_rate_two_se"] == pytest.approx(0.071, abs=0.001)
+    assert submission_stats([], "2026-09-20 00:00:00", CAPTURED)["held_win_rate_two_se"] is None
+
+
+def test_the_held_window_is_a_documented_flag_and_says_so_in_the_written_document(tmp_path):
+    """`--held-window` must be runnable and self-describing, because the width is the point of it.
+
+    A reader who sees `win_rate_held` 0.625 against 0.450 needs the window and its width in the same
+    file to know whether that gap is an ordering; the statistic block already carries the definition,
+    so the number of games actually asked for has to be written down next to it.
+    """
+    snapshot = tmp_path / "snap.json"
+    snapshot.write_text(json.dumps({
+        "captured_at": CAPTURED.isoformat(),
+        "source": "python tools/submission_episode_snapshot.py --submission-id 500 --out snap.json",
+        "submissions": {"500": {"rows": _episodes(["W"] * 40 + ["L"] * 60),
+                                "summary": {"public_games": 100}}},
+    }), encoding="utf-8")
+    listed = tmp_path / "subs.csv"
+    listed.write_text("ref,fileName,date,description,status,publicScore\n"
+                      "500,pkg-500.tar.gz,2026-09-20 00:00:00,x,SubmissionStatus.COMPLETE,2100.0\n",
+                      encoding="utf-8")
+    out = tmp_path / "panel.json"
+    done = subprocess.run([sys.executable, str(ROOT / "tools" / "live_slot_strength_panel.py"),
+                           "--submissions", str(listed), "--snapshot", str(snapshot),
+                           "--dist", str(tmp_path), "--registry", str(tmp_path / "absent.json"),
+                           "--held-window", "100", "--min-public-games", "100",
+                           "--out", str(out)], capture_output=True, text=True)
+    assert done.returncode == 0, done.stdout + done.stderr
+    document = json.loads(out.read_text(encoding="utf-8"))
+    assert document["held_window"] == 100
+    row = document["ranked"][0]
+    assert row["held_games"] == 100 and row["win_rate_held"] == 0.4
+    assert document["statistic"]["held_win_rate_two_se"]
+    help_text = subprocess.run([sys.executable, str(ROOT / "tools" / "live_slot_strength_panel.py"),
+                                "--help"], capture_output=True, text=True).stdout
+    assert "--held-window" in help_text

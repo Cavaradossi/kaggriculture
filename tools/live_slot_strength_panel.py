@@ -187,15 +187,21 @@ def rates_comparable(left: dict, right: dict) -> str:
     return "different" if abs(first - second) > 2 * standard_error else "undifferentiated"
 
 
-def submission_stats(rows, uploaded_at, captured_at) -> dict:
-    """One submission's public-game record: lifetime rate, held rate, and how fresh it is."""
+def submission_stats(rows, uploaded_at, captured_at, held_window=CONVERGED_WINDOW) -> dict:
+    """One submission's public-game record: lifetime rate, held rate, and how fresh it is.
+
+    `held_window` is a parameter rather than the constant because the record keeps growing while a
+    package stays in a slot: the same 40-game window that was all of a challenger's life is a narrow
+    slice of a byte that has been live for two days, and the width of the window decides how small a
+    win-rate gap it can separate.
+    """
     public = sorted((row for row in rows
                      if row.get("episode_type") == "public" and row.get("outcome") in ("W", "D", "L")),
                     key=lambda row: row.get("create_time") or "")
     life, _ = win_rate(public)
-    tail = public[-CONVERGED_WINDOW:]
+    tail = public[-held_window:]
     tail_rate, tail_games = win_rate(tail)
-    previous = public[-2 * CONVERGED_WINDOW:-CONVERGED_WINDOW]
+    previous = public[-2 * held_window:-held_window]
     previous_rate, previous_games = win_rate(previous)
     # The label follows the repository's own 2xSE rule instead of a fixed band, because the two windows
     # are rarely the same size: a package with 77 public games has a 40-game held window and a 37-game
@@ -222,6 +228,8 @@ def submission_stats(rows, uploaded_at, captured_at) -> dict:
         games_per_hour = len(public) / max((last_episode - first).total_seconds() / 3600.0, 1e-9)
     margins = [row["margin"] for row in tail if row.get("margin") is not None]
     held_pool = pool_summary(tail)
+    held_se = (math.sqrt(tail_rate * (1 - tail_rate) / tail_games)
+               if tail_rate is not None and tail_games > 1 else None)
     return {
         "public_games": len(public),
         "win_rate_life": life,
@@ -234,8 +242,8 @@ def submission_stats(rows, uploaded_at, captured_at) -> dict:
                                             else None),
         "win_rate_trend": trend,
         "trend_standard_error": (round(trend_standard_error, 4) if trend_standard_error is not None else None),
-        "held_standard_error": (math.sqrt(tail_rate * (1 - tail_rate) / tail_games)
-                                if tail_rate is not None and tail_games > 1 else None),
+        "held_standard_error": held_se,
+        "held_win_rate_two_se": (round(2 * held_se, 4) if held_se is not None else None),
         "median_margin_held": statistics.median(margins) if margins else None,
         "median_opponent_coins_held": held_pool["median_opponent_coins"],
         "opponent_pool_standard_error_held": held_pool["median_standard_error"],
@@ -248,7 +256,8 @@ def submission_stats(rows, uploaded_at, captured_at) -> dict:
 
 
 def build_panel(snapshot: dict, listed: dict, registry: dict, dist: Path, captured_at,
-                live_within_hours: float, min_public_games: int) -> list:
+                live_within_hours: float, min_public_games: int, *,
+                held_window: int = CONVERGED_WINDOW) -> list:
     panel = []
     joined = 0
     for raw_id, block in snapshot["submissions"].items():
@@ -257,7 +266,8 @@ def build_panel(snapshot: dict, listed: dict, registry: dict, dist: Path, captur
         submission_id = "".join(character for character in str(raw_id) if character.isdigit())
         meta = listed.get(submission_id, {})
         joined += 1 if meta else 0
-        stats = submission_stats(block["rows"], meta.get("uploaded_at"), captured_at)
+        stats = submission_stats(block["rows"], meta.get("uploaded_at"), captured_at,
+                                 held_window=held_window)
         held = registry.get(submission_id, {})
         recorded = held.get("package_source") or meta.get("file_name") or ""
         panel.append({
@@ -320,6 +330,10 @@ def main() -> int:
                         help="directory holding the uploaded tarballs; point it at the main checkout when "
                              "running from a linked worktree, whose own dist/ is empty")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--held-window", type=int, default=CONVERGED_WINDOW,
+                        help=f"number of trailing public games each rate is measured over "
+                             f"(default {CONVERGED_WINDOW}); the wider it is, the smaller a win-rate "
+                             f"gap the panel can separate, and the shorter the record it can still read")
     parser.add_argument("--min-public-games", type=int, default=CONVERGED_WINDOW)
     parser.add_argument("--live-within-hours", type=float, default=12.0)
     args = parser.parse_args()
@@ -333,7 +347,7 @@ def main() -> int:
     captured_at = parse_time(snapshot.get("captured_at")) or datetime.now(timezone.utc)
     ranked = build_panel(snapshot, read_submission_list(resolve(args.submissions)),
                          read_registry(resolve(args.registry)), resolve(args.dist), captured_at,
-                         args.live_within_hours, args.min_public_games)
+                         args.live_within_hours, args.min_public_games, held_window=args.held_window)
 
     # AGENTS.md rule 1 makes `source` the exact command. The two strings that produced this field
     # before were both wrong: the snapshot command was summarised as "(all own submissions)" however
@@ -354,7 +368,7 @@ def main() -> int:
         "team_name": snapshot.get("team_name"),
         "statistic": {
             "panel_built_at": "when this document was assembled from the snapshot",
-            "win_rate_held": f"win rate over the last {CONVERGED_WINDOW} public games of that submission "
+            "win_rate_held": f"win rate over the last {args.held_window} public games of that submission "
                              "(draw counts as half). Rating-based matchmaking means this measures the gap "
                              "between the submission's current score and the strength the pool accepts, so "
                              "above 0.5 means the score is still climbing and below 0.5 means it is falling.",
@@ -362,11 +376,18 @@ def main() -> int:
                              "\"matched easy in its first hours\"; on 2026-09-29 that was measured against "
                              "the opponents' final cash and was not supported (docs/RESEARCH.md 4.64), so "
                              "the sentence is gone and the cause of the decay is an open question",
-            "win_rate_verdict_vs_rank1": "`same` / `different` / `undifferentiated` for the gap between this "
-                                         "row's held win rate and the top row's, by the 2xSE rule on two "
-                                         "proportions. A 40-game window resolves about 0.22 of win-rate "
-                                         "difference between two packages, so `undifferentiated` is the "
-                                         "expected answer for our own bytes and the row order is not a ranking",
+            "held_win_rate_two_se": "twice the standard error of this row's own held win rate, "
+                                    "2 x sqrt(p(1-p)/held_games): the smallest gap this row's window can "
+                                    "separate from a coin flip. Two rows are compared by adding their "
+                                    "widths in quadrature, which is what the verdict column does for the "
+                                    "top row",
+            "win_rate_verdict_vs_rank1": f"`same` / `different` / `undifferentiated` for the gap between this "
+                                         f"row's held win rate and the top row's, by the 2xSE rule on two "
+                                         f"proportions. Two {args.held_window}-game windows separate about "
+                                         f"{2 * math.sqrt(0.5 / args.held_window):.3f} of win-rate difference "
+                                         f"between two packages, so `undifferentiated` is the expected answer "
+                                         f"for our own bytes at the default window and the row order is not a "
+                                         f"ranking",
             "median_opponent_coins_held": "the median final cash of the opponents inside the held window, which is "
                                           "the pool that win rate was earned against. Both seats share one market, so "
                                           "a weaker pool raises our cash and our win rate together; ranking two "
@@ -377,7 +398,7 @@ def main() -> int:
                                                  f"medians differ by more than 2x that combined error and "
                                                  f"`unmeasured` when either window has fewer than "
                                                  f"{POOL_MIN_GAMES} games with a recorded opponent cash",
-            "win_rate_previous_window": f"the {CONVERGED_WINDOW} public games before the held window, or null when "
+            "win_rate_previous_window": f"the {args.held_window} public games before the held window, or null when "
                                         "the record is too short to have one",
             "win_rate_trend": "held minus previous window, labelled improving/declining when that difference "
                               "exceeds 2x its own standard error (both windows reported with their game counts), "
@@ -395,6 +416,7 @@ def main() -> int:
                             "the local paired fixtures, which the 2026-09-23 panel card showed do not track the "
                             "live board",
         },
+        "held_window": args.held_window,
         "min_public_games": args.min_public_games,
         "ranked": ranked,
     }

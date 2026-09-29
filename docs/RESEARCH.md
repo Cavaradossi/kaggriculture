@@ -919,6 +919,28 @@ reason 原文 `restore requires registry current_incumbent_artifact_id`**。
    ⇒ 与上一段"没有可赢的换法"一致；但这条现在带着自己刚被否证的解释，**只作为读数引用，不作为机制引用**。
 - 边界：本卡是 DIAGNOSTIC，不产候选、不上传、不动注册表；判负的是**一句解释**，不是任何一条策略轴。
 
+### 4.65 任务简报（sprint 三行，DIAGNOSTIC，0 引擎局）：把线上尺子的窗口做成参数，并让它自报能分辨多小的差（2026-09-29T21:0xZ）
+
+- **单一改动**：`tools/live_slot_strength_panel.py` 的 held 窗口长度从写死的 `CONVERGED_WINDOW = 40` 改成
+  `--held-window` 参数（默认仍是 40），每行加一列 `held_win_rate_two_se = 2 × √(p(1−p)/held_games)`，
+  产物里加 `held_window` 与"两条等长窗口大约能分辨 `2√(0.5/n)` 的胜率差"那句话。任何一列的算法都没动。
+- **冻结对照**：`replay_catalog/references/live_slot_strength_panel_2026-09-29T2054Z.json`（同一批字节、默认窗口）。
+  回归自证（不是结论，是仪器没变的证据）：把 `git show main:` 那版与本版同时跑
+  `.research/snapshot_20260926.json` 里 **50** 支包的逐支统计 ⇒ 除新增列外**逐字段相等，mismatches 0**；
+  已知答案同时落在真实数据上：累计 49 场那支的 40 场窗口 p=0.5 ⇒ `held_win_rate_two_se` 读到 **0.1581**。
+- **功效（第 1 条 b）**：要分辨的目标差 **0.10** 胜率（在槽两支 20:54Z 的行读数只差 **0.05**，
+  而 §4.64 第 3 点量到 n=40 时两条窗口合并 2se ≈ **0.22**）。由 `n ≥ (1.414/0.10)²` ⇒ **每支约 200 场**；
+  截止前能攒到多少场用现查的 `games_per_hour × 剩余小时`，不心算。
+- **停止条件**：把窗口拉到该支全部公开局仍读 `undifferentiated` ⇒ 就地写"线上尺子到截止也排不出这两支"，
+  槽位决定只回到本地配对门（513 簇）那把尺子，此后不再用线上 held 胜率给自家字节排序；
+  只有拉宽后读 `different`，线上读数才允许参与两槽比较。
+- 查过：`docs/CLOSED_AXES.md` 第五节 09-29 新加的"把线上 held 胜率的行序当强弱排序"判负行、
+  `docs/RESEARCH.md` §4.64 第 3 点（0.22 与"分辨 0.10 需约 200 场"就是本卡的来源）。
+  本卡 class `DIAGNOSTIC`、`submission_capable=false`、不产候选、不上传、不动注册表。
+- **契约测试**：`tests/t0_contract/test_live_slot_strength_panel.py` 加 3 条。已知答案：默认窗口仍只取最后 40 场
+  （负段读到 0.0）／200 场窗口读到 0.5；p=0.5 时 2se 在 n=40 为 **0.158**、n=200 为 **0.071**；无场次时为 `null`；
+  `--held-window` 出现在 `--help` 且写进产物 `held_window`。先红（`TypeError` ×2、`unrecognized arguments`）后绿。
+
 ### 4.0 第66卡登记（卡号暂定，并行会话会重排）：一拍只改一个动作，理论上最多能挣多少（`CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`，lane `learning`，分支 `exp/win/single-step-deviation-ceiling`）
 
 
