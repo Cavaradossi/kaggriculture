@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from tools.live_slot_strength_panel import (CONVERGED_WINDOW, build_panel, pools_comparable,
-                                                pool_summary, submission_stats)
+                                                pool_summary, rates_comparable, submission_stats)
 
 ROOT = Path(__file__).resolve().parents[2]
 CAPTURED = datetime(2026, 9, 25, 12, 0, tzinfo=timezone.utc)
@@ -257,3 +257,19 @@ def test_the_panel_labels_which_packages_were_measured_against_the_same_pool_as_
     assert by_id["100"]["opponent_pool_verdict_vs_rank1"] == "rank1"
     assert by_id["200"]["opponent_pool_verdict_vs_rank1"] == "different"
     assert by_id["200"]["opponent_coins_minus_rank1"] > 90_000.0
+
+
+def test_two_packages_too_close_in_games_are_labelled_undifferentiated_not_ordered():
+    """A 40-game held window resolves a win rate to about 0.08, so small gaps are not an ordering.
+
+    Known answer: 0.625 vs 0.450 over 40 games each gives a difference standard error of
+    sqrt(0.0768^2 + 0.0779^2) = 0.110, and 2x that is 0.220, which is bigger than the 0.175 gap.
+    The panel therefore has to say the two readings are not separated, otherwise a reader ranks
+    bytes on noise - the mistake this repository made once already on 2026-09-25.
+    """
+    row = {"win_rate_held": 0.45, "held_games": 40}
+    assert rates_comparable({"win_rate_held": 0.625, "held_games": 40}, row) == "undifferentiated"
+    assert rates_comparable({"win_rate_held": 0.275, "held_games": 40},
+                            {"win_rate_held": 0.625, "held_games": 40}) == "different"
+    assert rates_comparable({"win_rate_held": 0.625, "held_games": 40},
+                            {"win_rate_held": 0.625, "held_games": 40}) == "same"

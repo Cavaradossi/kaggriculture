@@ -6,8 +6,11 @@ the episodes the last-two submissions collect after the deadline (docs/COMPETITI
 sections 1 and 4). So the number that informs a slot choice is not a frozen score reading but the
 win rate a package is holding against the pool it is currently matched into. Under rating-based
 matchmaking a package that wins more than half its games is rated below its strength and will climb,
-and one that wins less than half will fall; the whole-life win rate is biased upward because a fresh
-package is matched easy at first, so it is reported only as a reference.
+and one that wins less than half will fall. The whole-life win rate is reported only as a reference:
+the sentence this file used to carry ("a fresh package is matched easy at first") was measured on
+2026-09-29 against the opponents' final cash and came back unsupported - the fresh copy met a pool
+that was not weaker than the mature copy of the same bytes, so what decays in a fresh package's win
+rate is not explained by opponent cash level (docs/RESEARCH.md 4.64).
 
 Inputs are two files produced by read-only Kaggle calls:
   * the CSV dump of `kaggle competitions submissions --competition=kaggriculture --csv`
@@ -167,6 +170,23 @@ def pools_comparable(left: dict, right: dict) -> str:
     return "different" if abs(difference) > 2 * standard_error else "comparable"
 
 
+def rates_comparable(left: dict, right: dict) -> str:
+    """`same`, `different` or `undifferentiated` for two held win rates, by the same 2xSE rule.
+
+    A 40-game held window resolves a win rate to about 0.08, so two packages 0.175 apart are not
+    separated by it. Without this verdict the panel's sort order invites the reader to rank bytes
+    on noise, which this repository did once already on 2026-09-25.
+    """
+    first, second = left.get("win_rate_held"), right.get("win_rate_held")
+    games = (left.get("held_games") or 0, right.get("held_games") or 0)
+    if first is None or second is None or min(games) < 2:
+        return "unmeasured"
+    if first == second:
+        return "same"
+    standard_error = math.sqrt(first * (1 - first) / games[0] + second * (1 - second) / games[1])
+    return "different" if abs(first - second) > 2 * standard_error else "undifferentiated"
+
+
 def submission_stats(rows, uploaded_at, captured_at) -> dict:
     """One submission's public-game record: lifetime rate, held rate, and how fresh it is."""
     public = sorted((row for row in rows
@@ -287,6 +307,8 @@ def attach_pool_verdicts(rows: list) -> None:
             round(pool["median_opponent_coins"] - reference["median_opponent_coins"], 2) if both else None)
         row["opponent_pool_verdict_vs_rank1"] = (
             "rank1" if index == 0 else pools_comparable(pool, reference))
+        row["win_rate_verdict_vs_rank1"] = (
+            "rank1" if index == 0 else rates_comparable(row, rows[0]))
 
 
 def main() -> int:
@@ -336,9 +358,15 @@ def main() -> int:
                              "(draw counts as half). Rating-based matchmaking means this measures the gap "
                              "between the submission's current score and the strength the pool accepts, so "
                              "above 0.5 means the score is still climbing and below 0.5 means it is falling.",
-            "win_rate_life": "reported for reference only: the standing reading has been that a fresh package is "
-                             "matched easy in its first hours, and median_opponent_coins_held is the column that "
-                             "tests that claim instead of assuming it",
+            "win_rate_life": "reported for reference only. This file used to claim a fresh package is "
+                             "\"matched easy in its first hours\"; on 2026-09-29 that was measured against "
+                             "the opponents' final cash and was not supported (docs/RESEARCH.md 4.64), so "
+                             "the sentence is gone and the cause of the decay is an open question",
+            "win_rate_verdict_vs_rank1": "`same` / `different` / `undifferentiated` for the gap between this "
+                                         "row's held win rate and the top row's, by the 2xSE rule on two "
+                                         "proportions. A 40-game window resolves about 0.22 of win-rate "
+                                         "difference between two packages, so `undifferentiated` is the "
+                                         "expected answer for our own bytes and the row order is not a ranking",
             "median_opponent_coins_held": "the median final cash of the opponents inside the held window, which is "
                                           "the pool that win rate was earned against. Both seats share one market, so "
                                           "a weaker pool raises our cash and our win rate together; ranking two "
@@ -376,7 +404,7 @@ def main() -> int:
     print(f"captured_at={document['captured_at']} built_at={document['panel_built_at']} "
           f"ranked={len(ranked)} submissions (minimum {args.min_public_games} public games)")
     print(f"{'submission':9} {'games':>5} {'held_wr':>8} {'se':>6} {'life_wr':>8} {'med_mgn':>8} "
-          f"{'opp_cash':>9} {'pool_vs_1':>10} {'score':>7} {'g/h':>5} live trend held package")
+          f"{'opp_cash':>9} {'pool_vs_1':>10} {'wr_vs_1':>15} {'score':>7} {'g/h':>5} live trend held package")
     for row in ranked:
         se = f"{row['held_standard_error']:.3f}" if row["held_standard_error"] else "  -  "
         score = f"{row['public_score_now']:.1f}" if row["public_score_now"] is not None else "-"
@@ -385,7 +413,7 @@ def main() -> int:
         on_disk = {True: "pkg", False: "--", None: "  ?"}[row["package_on_disk"]]
         print(f"{row['submission_id']:9} {row['public_games']:5d} {row['win_rate_held']:8.3f} {se:>6} "
               f"{row['win_rate_life']:8.3f} {row['median_margin_held']:8.0f} {pool} "
-              f"{row['opponent_pool_verdict_vs_rank1']:>10} {score:>7} "
+              f"{row['opponent_pool_verdict_vs_rank1']:>10} {row['win_rate_verdict_vs_rank1']:>15} {score:>7} "
               f"{row['games_per_hour']:5.1f} {'YES' if row['playing_now'] else '  . '} "
               f"{row['win_rate_trend']:>8} {on_disk:>3}  {row['label'][:30]}")
     print(f"\nwrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
