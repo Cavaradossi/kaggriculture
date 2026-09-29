@@ -27,7 +27,11 @@ recording, and the funding-line decision is taken only where the two that bracke
 * `solo_walk_gain` - the price curve walked at +1 per unit from the inventory our first quote
   actually saw, summed over the steps whose recorded prices are explained by a two-player walk.
   Steps where a shop moved the same good inside the phase are counted as refusals and dropped,
-  so this total can run short but never long: it is the floor the funding line is tested against.
+  so this total can run short but never long.
+* `reachable_solo_walk_gain` - the part of that floor sitting in a slot we could have got ahead of.
+  The engine only pays a shared walk for two orders in the SAME slot of the two queues, and no slot
+  is in front of slot 0, so a collision at slot 0 is not a lever: it is what the queue can already
+  do. This partition is the floor the funding line is tested against.
 
 This is an offline instrument: it reads the engine's private bookkeeping through
 `tools/market_cash_recorder.py`, so nothing derived from it is a legal online input.
@@ -137,6 +141,100 @@ def opponent_flow_by_step_from_rows(rows, seat):
     return flows
 
 
+MAX_MARKET_ORDERS = 10
+
+
+def sell_order_slots(market_actions, max_orders=MAX_MARKET_ORDERS):
+    """{item: [slot, ...]} of every live SELL of each good in one seat's queue for one turn.
+
+    A seat may list the same good twice, and the engine iterates the two orders in two different
+    slots, so all positions are kept: a collision sits at whichever slot both seats stand in.
+
+    Mirrors the pinned engine: the queue is truncated to `maxMarketOrdersPerTurn` before it is
+    iterated, and an order whose quantity is missing or not positive is dropped by `_parse_order`
+    yet still holds its slot, pushing everything behind it to a later index.
+    """
+    out = {}
+    if not isinstance(market_actions, list):
+        return out
+    for index, order in enumerate(market_actions[:max_orders]):
+        if not isinstance(order, list) or len(order) < 3 or str(order[0]) != "SELL":
+            continue
+        try:
+            quantity = int(order[2])
+        except (TypeError, ValueError):
+            continue
+        if quantity <= 0:
+            continue
+        out.setdefault(str(order[1]), []).append(index)
+    return out
+
+
+def queue_geometry(replay_dict, seat):
+    """{(recorder label, item): {"ours", "theirs"}} from both seats' recorded action arrays.
+
+    The label t is driven by replay row t, read off this corpus rather than assumed: across three
+    episodes every filled (label, item) had its SELL order on row t and none had it only on row
+    t-1. `order_array_alignment` re-checks that mapping on every run.
+    """
+    out = {}
+    for label, row in enumerate(replay_dict["steps"]):
+        ours = sell_order_slots(((row[seat] or {}).get("action") or {}).get("market"))
+        theirs = sell_order_slots(((row[1 - seat] or {}).get("action") or {}).get("market"))
+        for item in set(ours) | set(theirs):
+            out[(label, item)] = {"ours": ours.get(item, []), "theirs": theirs.get(item, [])}
+    return out
+
+
+def order_array_alignment(ours, geometry):
+    """Count our filled labels against the row the geometry reads, so a lag shows up as a failure.
+
+    A filled (label, item) with no SELL order for that good on its mapped row means the two halves
+    of the instrument are looking at different turns, which would silently scramble the reachability
+    partition, so the run reports it as a control instead of pricing it.
+    """
+    missing = sum(1 for key in ours if not (geometry.get(key) or {}).get("ours"))
+    return {"labels": len(ours), "labels_without_our_order": missing}
+
+
+def reachable_partition(gain, geometry):
+    """Split one episode's `solo_walk_gain` by whether a slot in front of the collision exists.
+
+    A positive walk gain means both seats were quoted at the same falling walk, which the engine
+    only does for orders sitting in the SAME slot of the two queues. So the collision is what a
+    reorder can act on, and the only move it has is putting our order in a strictly earlier slot:
+    slot 0 has nothing in front of it, so a collision whose earliest shared slot is 0 is
+    unreachable however we reorder, while one at slot i>=1 has i slots we could take instead. A
+    banked gain whose two orders share no slot is not a collision at all - reading the five worked
+    examples, those coins come from our own BUY orders sitting in earlier slots of the same turn,
+    which lift the base our later sell walks from - so it is reported as its own bucket and its size
+    bounds how much of the reachable figure the partition could have missed. A banked gain whose
+    opponent placed no order for that good is a mapping error and stays a control failure.
+    """
+    reachable = blocked = unshared_gain = 0.0
+    no_order = unshared = 0
+    for row in gain["rows"]:
+        if float(row["solo_walk_gain"]) <= 0.0:
+            continue
+        place = geometry.get((int(row["step"]), str(row["item"]))) or {}
+        ours, theirs = place.get("ours") or [], place.get("theirs") or []
+        shared = sorted(set(ours) & set(theirs))
+        if not theirs:
+            no_order += 1
+        elif not shared:
+            unshared += 1
+            unshared_gain += float(row["solo_walk_gain"])
+        elif shared[0] == 0:
+            blocked += float(row["solo_walk_gain"])
+        else:
+            reachable += float(row["solo_walk_gain"])
+    return {"reachable_gain": round(reachable, 2),
+            "blocked_no_earlier_slot_gain": round(blocked, 2),
+            "unshared_slot_gain": round(unshared_gain, 2),
+            "gain_without_opponent_order_rows": no_order,
+            "gain_without_a_shared_slot_rows": unshared}
+
+
 def slot_order_gain(ours, theirs, pooled, inventories):
     """One season's three bounds plus the counters that say which of them can be trusted.
 
@@ -234,10 +332,14 @@ def run_episode(path):
     environment, rows, _seconds = replay(replay_dict)
     recorded = [float(x) for x in replay_dict["rewards"]]
     engine = [float(s.reward or 0.0) for s in environment.state]
-    out = slot_order_gain(sells_by_step_from_rows(rows, ours),
+    our_sells = sells_by_step_from_rows(rows, ours)
+    out = slot_order_gain(our_sells,
                           sells_by_step_from_rows(rows, 1 - ours),
                           sells_by_step_from_rows(rows),
                           inventories_before_phase(replay_dict, ours))
+    geometry = queue_geometry(replay_dict, ours)
+    out.update(reachable_partition(out, geometry))
+    out.update(order_array_alignment(our_sells, geometry))
     return {"episode": str(path), "episode_id": (replay_dict.get("info") or {}).get("EpisodeId"),
             "seed": (replay_dict.get("info") or {}).get("seed"), "our_seat": ours,
             "teams": names, "reproduces": bool(all(abs(recorded[i] - engine[i]) < 0.5
@@ -249,17 +351,17 @@ def run_episode(path):
 def decide(bounds, controls, funding_line):
     """The two brackets must agree before anything is called closed or funded.
 
-    `solo_walk_gain` is the floor because every step it sums over is a step where the recorded
-    prices are explained by a two-player walk, so its curve ceiling for that step is reachable by
-    our own queue order; steps it refuses only ever add, so the total can be short but never long.
-    `union_top_gain` is the ceiling because it can hand us a price the recording shows was shared.
-    `position_swap_gain` is kept as a diagnostic: it is the value of the much narrower move of
-    swapping our tail unit for the opponent's head unit at the same step, and it shows how often
-    we are already paired rather than behind.
+    The floor is `reachable_solo_walk_gain`: the walk ceiling of a step is only ours if some slot
+    ahead of the opponent's same-good order exists, because slot 0 has nothing in front of it.
+    `solo_walk_gain` is kept beside it so the partition is auditable, and `union_top_gain` is the
+    ceiling because it can hand us a price the recording shows was shared. `position_swap_gain` is
+    a diagnostic: the value of the much narrower move of swapping our tail unit for the opponent's
+    head unit at the same step, showing how often we are already paired rather than behind.
     """
-    floor = bounds["solo_walk_gain"]["mean"]
+    floor = bounds["reachable_solo_walk_gain"]["mean"]
     ceiling = bounds["union_top_gain"]["mean"]
-    if controls["unresolved_steps_total"]:
+    if any(controls[name] for name in ("unresolved_steps_total", "labels_without_our_order",
+                                       "gain_without_opponent_order_rows")):
         return "CONTROLS_FAILED_INSTRUMENT_NOT_TRUSTWORTHY"
     if ceiling < funding_line:
         return "BOTH_BOUNDS_BELOW_FUNDING_LINE_CLOSE_AXIS"
@@ -291,11 +393,23 @@ def main(argv=None):
     usable = [item for item in results if item["reproduces"]]
     bounds = {name: season_summary([item[name] for item in usable], args.funding_line)
               for name in ("position_swap_gain", "union_top_gain", "solo_walk_gain")}
+    bounds["reachable_solo_walk_gain"] = season_summary(
+        [item["reachable_gain"] for item in usable], args.funding_line)
+    bounds["blocked_solo_walk_gain"] = season_summary(
+        [item["blocked_no_earlier_slot_gain"] for item in usable], args.funding_line)
+    bounds["unshared_slot_gain"] = season_summary(
+        [item["unshared_slot_gain"] for item in usable], args.funding_line)
     controls = {
         "episodes_read": len(results), "usable": len(usable), "failures": len(failures),
         "contested_steps_total": sum(item["contested_steps"] for item in results),
         "walk_model_refusals_total": sum(item["walk_model_refusals"] for item in results),
         "unresolved_steps_total": sum(item["unresolved_steps"] for item in results),
+        "labels_without_our_order": sum(item["labels_without_our_order"] for item in usable),
+        "our_filled_sell_labels_total": sum(item["labels"] for item in usable),
+        "gain_without_opponent_order_rows": sum(item["gain_without_opponent_order_rows"]
+                                                for item in usable),
+        "gain_without_a_shared_slot_rows": sum(item["gain_without_a_shared_slot_rows"]
+                                                  for item in usable),
         "units_in_gain_rows_total": sum(row["units"] for item in results for row in item["rows"])}
     verdict = decide(bounds, controls, args.funding_line) if usable else "NO_USABLE_EPISODES"
     payload = {

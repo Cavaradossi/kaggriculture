@@ -6,6 +6,11 @@ both players commit at that same inventory, so two players selling the same good
 slots are paid identical falling prices, and a player whose same-good order sits behind the
 opponent's pays the tail of that fall. The bounds are tested against those three facts, and the
 go/no-go rule that refuses to close an axis while the brackets disagree is tested too.
+
+A bound is only a lever if some legal action reaches it. The queue is drained by position, and no
+position is earlier than slot 0, so a step where the opponent parked that good at slot 0 cannot be
+got ahead of at all however we reorder our own array. Those steps are partitioned out and the
+funding line is tested against what is left.
 """
 import pytest
 
@@ -14,8 +19,12 @@ from tools.sell_slot_order_bound import (
     base_inventory_for_quote,
     decide,
     ideal_sell_revenue,
+    order_array_alignment,
+    queue_geometry,
+    reachable_partition,
     season_summary,
     sells_by_step_from_rows,
+    sell_order_slots,
     slot_order_gain,
 )
 
@@ -128,20 +137,129 @@ def test_a_missing_inventory_reading_is_refused_instead_of_priced_at_zero():
 
 
 def test_the_verdict_brackets_with_the_walk_floor_and_the_union_ceiling():
-    bounds = {"solo_walk_gain": {"mean": 10.0}, "union_top_gain": {"mean": 900.0},
-              "position_swap_gain": {"mean": 0.0}}
-    controls = {"unresolved_steps_total": 0}
+    bounds = {"solo_walk_gain": {"mean": 10.0}, "reachable_solo_walk_gain": {"mean": 10.0},
+              "union_top_gain": {"mean": 900.0}, "position_swap_gain": {"mean": 0.0}}
+    controls = {"unresolved_steps_total": 0, "labels_without_our_order": 0,
+                "gain_without_opponent_order_rows": 0,
+                "gain_without_a_shared_slot_rows": 0}
     assert decide(bounds, controls, 700.0) == "BRACKETS_STRADDLE_THE_LINE_UNRESOLVED"
-    tight = {"solo_walk_gain": {"mean": 20.0}, "union_top_gain": {"mean": 699.0},
-             "position_swap_gain": {"mean": 0.0}}
+    tight = {"solo_walk_gain": {"mean": 20.0}, "reachable_solo_walk_gain": {"mean": 20.0},
+             "union_top_gain": {"mean": 699.0}, "position_swap_gain": {"mean": 0.0}}
     assert decide(tight, controls, 700.0) == "BOTH_BOUNDS_BELOW_FUNDING_LINE_CLOSE_AXIS"
-    funded = {"solo_walk_gain": {"mean": 701.0}, "union_top_gain": {"mean": 1_900.0},
-              "position_swap_gain": {"mean": 24.0}}
+    funded = {"solo_walk_gain": {"mean": 2_068.0}, "reachable_solo_walk_gain": {"mean": 701.0},
+              "union_top_gain": {"mean": 1_900.0}, "position_swap_gain": {"mean": 24.0}}
     assert decide(funded, controls, 700.0) == "AT_OR_ABOVE_FUNDING_LINE_CARD_ALLOWED"
-    broken = {"solo_walk_gain": {"mean": 0.0}, "union_top_gain": {"mean": 0.0},
-              "position_swap_gain": {"mean": 0.0}}
-    assert decide(broken, {"unresolved_steps_total": 3}, 700.0) == \
+    broken = {"solo_walk_gain": {"mean": 0.0}, "reachable_solo_walk_gain": {"mean": 0.0},
+              "union_top_gain": {"mean": 0.0}, "position_swap_gain": {"mean": 0.0}}
+    assert decide(broken, {**controls, "unresolved_steps_total": 3}, 700.0) == \
         "CONTROLS_FAILED_INSTRUMENT_NOT_TRUSTWORTHY"
+
+
+def test_an_unreachable_walk_floor_does_not_fund_a_card_even_when_the_raw_floor_clears():
+    """The whole +2,068 measured on the recorded corpus sat at slot 0 would fund nothing."""
+    bounds = {"solo_walk_gain": {"mean": 2_068.0}, "reachable_solo_walk_gain": {"mean": 31.0},
+              "union_top_gain": {"mean": 3_606.0}, "position_swap_gain": {"mean": 124.0}}
+    controls = {"unresolved_steps_total": 0, "labels_without_our_order": 0,
+                "gain_without_opponent_order_rows": 0,
+                "gain_without_a_shared_slot_rows": 0}
+    assert decide(bounds, controls, 700.0) == "BRACKETS_STRADDLE_THE_LINE_UNRESOLVED"
+
+
+def test_a_gain_we_cannot_explain_by_the_opponent_ordering_is_a_control_failure():
+    bounds = {"solo_walk_gain": {"mean": 5_000.0}, "reachable_solo_walk_gain": {"mean": 5_000.0},
+              "union_top_gain": {"mean": 9_000.0}, "position_swap_gain": {"mean": 0.0}}
+    controls = {"unresolved_steps_total": 0, "labels_without_our_order": 0,
+                "gain_without_opponent_order_rows": 4,
+                "gain_without_a_shared_slot_rows": 0}
+    assert decide(bounds, controls, 700.0) == "CONTROLS_FAILED_INSTRUMENT_NOT_TRUSTWORTHY"
+    lagged = {**controls, "labels_without_our_order": 3}
+    assert decide(bounds, lagged, 700.0) == "CONTROLS_FAILED_INSTRUMENT_NOT_TRUSTWORTHY"
+
+
+def paired_step(start=10_000):
+    """Our three units and their four units quoted alike at one step: the paired walk."""
+    ours = {(5, "MILK"): make_row([market_price("MILK", start + 2 * k) for k in range(3)])}
+    theirs = {(5, "MILK"): make_row([market_price("MILK", start + 2 * k) for k in range(4)])}
+    pooled = {(5, "MILK"): make_row(ours[(5, "MILK")]["prices"] + theirs[(5, "MILK")]["prices"])}
+    out = slot_order_gain(ours, theirs, pooled, inventories({(5, "MILK"): start}))
+    assert out["solo_walk_gain"] > 0.0
+    return out
+
+
+def test_the_queue_position_is_the_slot_index_the_engine_iterates_at():
+    assert sell_order_slots([]) == {}
+    assert sell_order_slots([["HIRE"], ["SELL", "MILK", 3], ["SELL", "WHEAT", 2]]) == \
+        {"MILK": [1], "WHEAT": [2]}
+    assert sell_order_slots([["SELL", "MILK", 1], ["SELL", "MILK", 4]]) == {"MILK": [0, 1]}
+
+
+def test_a_dead_slot_still_holds_the_later_orders_where_they_are():
+    assert sell_order_slots([["SELL", "MILK", 0], ["SELL", "EGG"], ["SELL", "WOOL", 2]]) == \
+        {"WOOL": [2]}
+
+
+def test_orders_past_the_per_turn_cap_are_never_iterated_so_they_have_no_position():
+    padded = [["PASS"] for _ in range(10)] + [["SELL", "MILK", 2]]
+    assert sell_order_slots(padded) == {}
+    assert sell_order_slots([["SELL", "MILK", 2]] + padded) == {"MILK": [0]}
+
+
+def test_geometry_reads_the_row_whose_actions_drove_the_phase_not_the_row_before_it():
+    """Pinned against the recording: label t is driven by replay row t.
+
+    Measured on three episodes of this corpus (326+252+331 filled step-good labels): every one of
+    them had its SELL order on row t, and none had it only on row t-1, so the one-row-early reading
+    this instrument originally assumed would have looked one row late for 100% of the orders.
+    """
+    replay_dict = {"steps": [
+        [{"action": {"market": [["SELL", "MILK", 5]]}},
+         {"action": {"market": [["HIRE"], ["SELL", "MILK", 2]]}}],
+        [{"action": {"market": []}},
+         {"action": {"market": [["SELL", "WHEAT", 1]]}}],
+        [{"action": {"market": []}}, {"action": {"market": []}}],
+    ]}
+    out = queue_geometry(replay_dict, 0)
+    assert out[(0, "MILK")] == {"ours": [0], "theirs": [1]}
+    assert out[(1, "WHEAT")] == {"ours": [], "theirs": [0]}
+
+
+def test_a_filled_label_with_no_order_on_its_mapped_row_is_a_control_failure():
+    """The mapping above is checked on every run instead of being trusted from a probe."""
+    fills = {(3, "MILK"): make_row([90.0]), (4, "WOOL"): make_row([80.0, 80.0])}
+    geometry = {(3, "MILK"): {"ours": [0], "theirs": [0]}}
+    assert order_array_alignment(fills, geometry) == {"labels": 2, "labels_without_our_order": 1}
+
+
+def test_a_gain_the_opponent_parked_at_slot_zero_is_not_reachable_by_our_queue_order():
+    out = reachable_partition(paired_step(), {(5, "MILK"): {"ours": [0], "theirs": [0]}})
+    assert out["blocked_no_earlier_slot_gain"] == pytest.approx(
+        paired_step()["solo_walk_gain"], abs=0.001)
+    assert out["reachable_gain"] == 0.0
+    assert out["gain_without_opponent_order_rows"] == 0
+    assert out["gain_without_a_shared_slot_rows"] == 0
+
+
+def test_a_collision_at_slot_two_or_later_has_slots_in_front_of_it_that_we_can_take():
+    out = reachable_partition(paired_step(), {(5, "MILK"): {"ours": [2], "theirs": [2]}})
+    assert out["reachable_gain"] == pytest.approx(paired_step()["solo_walk_gain"], abs=0.001)
+    assert out["blocked_no_earlier_slot_gain"] == 0.0
+
+
+def test_a_gain_banked_where_the_two_orders_did_not_share_a_slot_is_counted_not_kept():
+    """No shared slot means no collision, so those coins are not the reorder's to win."""
+    out = reachable_partition(paired_step(), {(5, "MILK"): {"ours": [0], "theirs": [4]}})
+    assert out["gain_without_a_shared_slot_rows"] == 1
+    assert out["unshared_slot_gain"] == pytest.approx(paired_step()["solo_walk_gain"], abs=0.001)
+    assert out["reachable_gain"] == 0.0
+    assert out["blocked_no_earlier_slot_gain"] == 0.0
+
+
+def test_a_gain_banked_with_no_opponent_order_for_that_good_is_counted_as_a_defect():
+    out = reachable_partition(paired_step(), {(5, "MILK"): {"ours": 0, "theirs": None}})
+    assert out["gain_without_opponent_order_rows"] == 1
+    assert out["reachable_gain"] == 0.0
+    assert out["blocked_no_earlier_slot_gain"] == 0.0
+
 
 
 def test_season_summary_reports_the_shape_around_the_funding_line_not_just_a_mean():
@@ -152,3 +270,12 @@ def test_season_summary_reports_the_shape_around_the_funding_line_not_just_a_mea
     assert out["episodes_over_line"] == 1
     assert out["share_over_line"] == pytest.approx(0.25, abs=0.001)
     assert out["se"] == pytest.approx(out["sd"] / 2.0, abs=0.001)
+
+
+def test_a_second_order_for_the_same_good_can_hold_the_collision_at_a_later_slot():
+    """A seat may list one good twice, so the collision sits at whichever slot both stand in."""
+    early = reachable_partition(paired_step(), {(5, "MILK"): {"ours": [0], "theirs": [0, 3]}})
+    assert early["blocked_no_earlier_slot_gain"] > 0.0
+    assert early["gain_without_a_shared_slot_rows"] == 0
+    later = reachable_partition(paired_step(), {(5, "MILK"): {"ours": [3, 6], "theirs": [3]}})
+    assert later["reachable_gain"] == pytest.approx(paired_step()["solo_walk_gain"], abs=0.001)
