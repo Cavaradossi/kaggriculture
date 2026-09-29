@@ -1,0 +1,58 @@
+{
+ "kind": "edge_recheck_e9f4024bd018_vs_live",
+ "captured_at": "2026-09-29T17:02:34.785876+00:00",
+ "source": "KAG_OSS_LADDER_ROOT=D:/project/kaggriculture tools/oss_ladder.py allpairs --only e9f4024bd018 --right 36812d632b18 --seed-band 37000-37127 --seeds 128 --workers 8",
+ "band": "37000-37127",
+ "games": 256,
+ "clusters": 128,
+ "median_e9f4_minus_live": -1303.0,
+ "se": 149.7,
+ "two_se": 299.4,
+ "clusters_favouring_e9f4": 6,
+ "win_rate_e9f4": 0.0469,
+ "ci95": [
+  0.0217,
+  0.0985
+ ],
+ "band_history": [
+  {
+   "band": "17800-18312",
+   "clusters": 513,
+   "median_e9f4_minus_live": -1427.0
+  },
+  {
+   "band": "30000-30512",
+   "clusters": 513,
+   "median_e9f4_minus_live": -1311.0
+  },
+  {
+   "band": "37000-37127",
+   "clusters": 128,
+   "median_e9f4_minus_live": -1303.0
+  }
+ ],
+ "byte_identity": {
+  "e9f4024bd018": "payload file hashes to its own name (unique)",
+  "36812d632b18": "hashes to its own name; 5f9b7c1a0d23.py is a second name for the same bytes"
+ },
+ "entry_fields_recorded": {
+  "36812d632b18": "ig_agent",
+  "e9f4024bd018": "agent"
+ },
+ "sign_worked_example": {
+  "file": "e9f4024bd018__36812d632b18__37000__0.json",
+  "cash": [
+   126928,
+   128178
+  ],
+  "left": "e9f4024bd018",
+  "left_minus_right": -1250
+ },
+ "conflict_with_operator_reading": {
+  "his_band": "9290-9297",
+  "his_clusters": 8,
+  "his_diff": 1558.0,
+  "his_sd": 1129.0,
+  "note": "same magnitude, opposite sign; 7 of 8 clusters against a 0.097 per-cluster rate is ~3.5e-6, so this is not sampling; no 929x rows exist in any local cache"
+ }
+}

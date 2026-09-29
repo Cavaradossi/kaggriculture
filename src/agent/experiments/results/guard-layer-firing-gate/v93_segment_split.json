@@ -1,0 +1,560 @@
+{
+ "kind": "v93_sell_split_by_window",
+ "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe src\\agent\\experiments\\results\\guard-layer-firing-gate\\v93_segment_split.py",
+ "episodes_read": 92,
+ "usable_games": 91,
+ "self_play_excluded": 1,
+ "dropped_for_proof": 0,
+ "cohort_sizes": {
+  "win": 40,
+  "loss": 32,
+  "tie": 19
+ },
+ "mean_margin": {
+  "win": 9303.4,
+  "loss": -914.7,
+  "tie": 0.0
+ },
+ "by_window": {
+  "win": {
+   "FERTILIZER": {
+    "days1-19": {
+     "our_units": 7306,
+     "our_coins": 494455.0,
+     "their_units": 6908,
+     "their_coins": 465557.0,
+     "our_units_per_game": 182.7,
+     "their_units_per_game": 172.7,
+     "our_price": 67.68,
+     "their_price": 67.39
+    },
+    "days20-29": {
+     "our_units": 6080,
+     "our_coins": 106472.0,
+     "their_units": 5697,
+     "their_coins": 94675.0,
+     "our_units_per_game": 152.0,
+     "their_units_per_game": 142.4,
+     "our_price": 17.51,
+     "their_price": 16.62
+    }
+   },
+   "WHEAT": {
+    "days1-19": {
+     "our_units": 9247,
+     "our_coins": 378254.0,
+     "their_units": 7748,
+     "their_coins": 312524.0,
+     "our_units_per_game": 231.2,
+     "their_units_per_game": 193.7,
+     "our_price": 40.91,
+     "their_price": 40.34
+    },
+    "days20-29": {
+     "our_units": 17780,
+     "our_coins": 730528.0,
+     "their_units": 15704,
+     "their_coins": 634840.0,
+     "our_units_per_game": 444.5,
+     "their_units_per_game": 392.6,
+     "our_price": 41.09,
+     "their_price": 40.43
+    }
+   },
+   "WOOL": {
+    "days1-19": {
+     "our_units": 3315,
+     "our_coins": 550920.0,
+     "their_units": 3138,
+     "their_coins": 502807.0,
+     "our_units_per_game": 82.9,
+     "their_units_per_game": 78.5,
+     "our_price": 166.19,
+     "their_price": 160.23
+    },
+    "days20-29": {
+     "our_units": 4099,
+     "our_coins": 476067.0,
+     "their_units": 3980,
+     "their_coins": 414312.0,
+     "our_units_per_game": 102.5,
+     "their_units_per_game": 99.5,
+     "our_price": 116.14,
+     "their_price": 104.1
+    }
+   },
+   "MILK": {
+    "days1-19": {
+     "our_units": 3634,
+     "our_coins": 464041.0,
+     "their_units": 3491,
+     "their_coins": 428149.0,
+     "our_units_per_game": 90.8,
+     "their_units_per_game": 87.3,
+     "our_price": 127.69,
+     "their_price": 122.64
+    },
+    "days20-29": {
+     "our_units": 4048,
+     "our_coins": 302240.0,
+     "their_units": 4236,
+     "their_coins": 286788.0,
+     "our_units_per_game": 101.2,
+     "their_units_per_game": 105.9,
+     "our_price": 74.66,
+     "their_price": 67.7
+    }
+   },
+   "MELON": {
+    "days1-19": {
+     "our_units": 2880,
+     "our_coins": 587478.0,
+     "their_units": 2748,
+     "their_coins": 533417.0,
+     "our_units_per_game": 72.0,
+     "their_units_per_game": 68.7,
+     "our_price": 203.99,
+     "their_price": 194.11
+    },
+    "days20-29": {
+     "our_units": 0,
+     "our_coins": 0,
+     "their_units": 361,
+     "their_coins": 36073.0,
+     "our_units_per_game": 0.0,
+     "their_units_per_game": 9.0,
+     "our_price": null,
+     "their_price": 99.93
+    }
+   },
+   "EGG": {
+    "days1-19": {
+     "our_units": 816,
+     "our_coins": 43794.0,
+     "their_units": 646,
+     "their_coins": 34946.0,
+     "our_units_per_game": 20.4,
+     "their_units_per_game": 16.1,
+     "our_price": 53.67,
+     "their_price": 54.1
+    },
+    "days20-29": {
+     "our_units": 1781,
+     "our_coins": 95281.0,
+     "their_units": 1492,
+     "their_coins": 78865.0,
+     "our_units_per_game": 44.5,
+     "their_units_per_game": 37.3,
+     "our_price": 53.5,
+     "their_price": 52.86
+    }
+   },
+   "STRAWBERRY": {
+    "days1-19": {
+     "our_units": 2324,
+     "our_coins": 401199.0,
+     "their_units": 2191,
+     "their_coins": 385619.0,
+     "our_units_per_game": 58.1,
+     "their_units_per_game": 54.8,
+     "our_price": 172.63,
+     "their_price": 176.0
+    },
+    "days20-29": {
+     "our_units": 7564,
+     "our_coins": 586198.0,
+     "their_units": 7881,
+     "their_coins": 603003.0,
+     "our_units_per_game": 189.1,
+     "their_units_per_game": 197.0,
+     "our_price": 77.5,
+     "their_price": 76.51
+    }
+   },
+   "CARROT": {
+    "days20-29": {
+     "our_units": 5470,
+     "our_coins": 287477.0,
+     "their_units": 4035,
+     "their_coins": 203808.0,
+     "our_units_per_game": 136.8,
+     "their_units_per_game": 100.9,
+     "our_price": 52.56,
+     "their_price": 50.51
+    },
+    "days1-19": {
+     "our_units": 59,
+     "our_coins": 3111.0,
+     "their_units": 61,
+     "their_coins": 2688.0,
+     "our_units_per_game": 1.5,
+     "their_units_per_game": 1.5,
+     "our_price": 52.73,
+     "their_price": 44.07
+    }
+   },
+   "TOMATO": {
+    "days20-29": {
+     "our_units": 239,
+     "our_coins": 56330.0,
+     "their_units": 158,
+     "their_coins": 28866.0,
+     "our_units_per_game": 6.0,
+     "their_units_per_game": 4.0,
+     "our_price": 235.69,
+     "their_price": 182.7
+    }
+   }
+  },
+  "loss": {
+   "FERTILIZER": {
+    "days1-19": {
+     "our_units": 5884,
+     "our_coins": 394575.0,
+     "their_units": 5951,
+     "their_coins": 398861.0,
+     "our_units_per_game": 183.9,
+     "their_units_per_game": 186.0,
+     "our_price": 67.06,
+     "their_price": 67.02
+    },
+    "days20-29": {
+     "our_units": 4845,
+     "our_coins": 84683.0,
+     "their_units": 4831,
+     "their_coins": 84997.0,
+     "our_units_per_game": 151.4,
+     "their_units_per_game": 151.0,
+     "our_price": 17.48,
+     "their_price": 17.59
+    }
+   },
+   "WHEAT": {
+    "days1-19": {
+     "our_units": 9152,
+     "our_coins": 370807.0,
+     "their_units": 10069,
+     "their_coins": 401024.0,
+     "our_units_per_game": 286.0,
+     "their_units_per_game": 314.7,
+     "our_price": 40.52,
+     "their_price": 39.83
+    },
+    "days20-29": {
+     "our_units": 12255,
+     "our_coins": 491217.0,
+     "their_units": 14034,
+     "their_coins": 566249.0,
+     "our_units_per_game": 383.0,
+     "their_units_per_game": 438.6,
+     "our_price": 40.08,
+     "their_price": 40.35
+    }
+   },
+   "WOOL": {
+    "days1-19": {
+     "our_units": 2364,
+     "our_coins": 335052.0,
+     "their_units": 2324,
+     "their_coins": 329934.0,
+     "our_units_per_game": 73.9,
+     "their_units_per_game": 72.6,
+     "our_price": 141.73,
+     "their_price": 141.97
+    },
+    "days20-29": {
+     "our_units": 2533,
+     "our_coins": 238842.0,
+     "their_units": 2504,
+     "their_coins": 238356.0,
+     "our_units_per_game": 79.2,
+     "their_units_per_game": 78.2,
+     "our_price": 94.29,
+     "their_price": 95.19
+    }
+   },
+   "MILK": {
+    "days1-19": {
+     "our_units": 3022,
+     "our_coins": 404163.0,
+     "their_units": 3024,
+     "their_coins": 403594.0,
+     "our_units_per_game": 94.4,
+     "their_units_per_game": 94.5,
+     "our_price": 133.74,
+     "their_price": 133.46
+    },
+    "days20-29": {
+     "our_units": 3626,
+     "our_coins": 303556.0,
+     "their_units": 3630,
+     "their_coins": 308922.0,
+     "our_units_per_game": 113.3,
+     "their_units_per_game": 113.4,
+     "our_price": 83.72,
+     "their_price": 85.1
+    }
+   },
+   "MELON": {
+    "days1-19": {
+     "our_units": 2304,
+     "our_coins": 457425.0,
+     "their_units": 2304,
+     "their_coins": 455888.0,
+     "our_units_per_game": 72.0,
+     "their_units_per_game": 72.0,
+     "our_price": 198.54,
+     "their_price": 197.87
+    }
+   },
+   "STRAWBERRY": {
+    "days1-19": {
+     "our_units": 1844,
+     "our_coins": 344589.0,
+     "their_units": 1864,
+     "their_coins": 348748.0,
+     "our_units_per_game": 57.6,
+     "their_units_per_game": 58.2,
+     "our_price": 186.87,
+     "their_price": 187.1
+    },
+    "days20-29": {
+     "our_units": 6077,
+     "our_coins": 634772.0,
+     "their_units": 6101,
+     "their_coins": 643425.0,
+     "our_units_per_game": 189.9,
+     "their_units_per_game": 190.7,
+     "our_price": 104.45,
+     "their_price": 105.46
+    }
+   },
+   "CARROT": {
+    "days20-29": {
+     "our_units": 4344,
+     "our_coins": 216898.0,
+     "their_units": 4177,
+     "their_coins": 208491.0,
+     "our_units_per_game": 135.8,
+     "their_units_per_game": 130.5,
+     "our_price": 49.93,
+     "their_price": 49.91
+    },
+    "days1-19": {
+     "our_units": 19,
+     "our_coins": 1126.0,
+     "their_units": 24,
+     "their_coins": 1154.0,
+     "our_units_per_game": 0.6,
+     "their_units_per_game": 0.8,
+     "our_price": 59.26,
+     "their_price": 48.08
+    }
+   },
+   "EGG": {
+    "days1-19": {
+     "our_units": 720,
+     "our_coins": 37603.0,
+     "their_units": 820,
+     "their_coins": 42418.0,
+     "our_units_per_game": 22.5,
+     "their_units_per_game": 25.6,
+     "our_price": 52.23,
+     "their_price": 51.73
+    },
+    "days20-29": {
+     "our_units": 1686,
+     "our_coins": 84403.0,
+     "their_units": 1875,
+     "their_coins": 92320.0,
+     "our_units_per_game": 52.7,
+     "their_units_per_game": 58.6,
+     "our_price": 50.06,
+     "their_price": 49.24
+    }
+   },
+   "TOMATO": {
+    "days20-29": {
+     "our_units": 400,
+     "our_coins": 64873.0,
+     "their_units": 480,
+     "their_coins": 75434.0,
+     "our_units_per_game": 12.5,
+     "their_units_per_game": 15.0,
+     "our_price": 162.18,
+     "their_price": 157.15
+    }
+   }
+  },
+  "tie": {
+   "FERTILIZER": {
+    "days1-19": {
+     "our_units": 3515,
+     "our_coins": 235376.0,
+     "their_units": 3515,
+     "their_coins": 235376.0,
+     "our_units_per_game": 185.0,
+     "their_units_per_game": 185.0,
+     "our_price": 66.96,
+     "their_price": 66.96
+    },
+    "days20-29": {
+     "our_units": 2936,
+     "our_coins": 48537.0,
+     "their_units": 2936,
+     "their_coins": 48537.0,
+     "our_units_per_game": 154.5,
+     "their_units_per_game": 154.5,
+     "our_price": 16.53,
+     "their_price": 16.53
+    }
+   },
+   "WHEAT": {
+    "days1-19": {
+     "our_units": 3437,
+     "our_coins": 136860.0,
+     "their_units": 3437,
+     "their_coins": 136860.0,
+     "our_units_per_game": 180.9,
+     "their_units_per_game": 180.9,
+     "our_price": 39.82,
+     "their_price": 39.82
+    },
+    "days20-29": {
+     "our_units": 6475,
+     "our_coins": 265425.0,
+     "their_units": 6475,
+     "their_coins": 265425.0,
+     "our_units_per_game": 340.8,
+     "their_units_per_game": 340.8,
+     "our_price": 40.99,
+     "their_price": 40.99
+    }
+   },
+   "WOOL": {
+    "days1-19": {
+     "our_units": 1528,
+     "our_coins": 249385.0,
+     "their_units": 1528,
+     "their_coins": 249385.0,
+     "our_units_per_game": 80.4,
+     "their_units_per_game": 80.4,
+     "our_price": 163.21,
+     "their_price": 163.21
+    },
+    "days20-29": {
+     "our_units": 1840,
+     "our_coins": 196210.0,
+     "their_units": 1840,
+     "their_coins": 196210.0,
+     "our_units_per_game": 96.8,
+     "their_units_per_game": 96.8,
+     "our_price": 106.64,
+     "their_price": 106.64
+    }
+   },
+   "MILK": {
+    "days1-19": {
+     "our_units": 1820,
+     "our_coins": 250210.0,
+     "their_units": 1820,
+     "their_coins": 250210.0,
+     "our_units_per_game": 95.8,
+     "their_units_per_game": 95.8,
+     "our_price": 137.48,
+     "their_price": 137.48
+    },
+    "days20-29": {
+     "our_units": 2152,
+     "our_coins": 180427.0,
+     "their_units": 2152,
+     "their_coins": 180427.0,
+     "our_units_per_game": 113.3,
+     "their_units_per_game": 113.3,
+     "our_price": 83.84,
+     "their_price": 83.84
+    }
+   },
+   "MELON": {
+    "days1-19": {
+     "our_units": 1368,
+     "our_coins": 271073.0,
+     "their_units": 1368,
+     "their_coins": 271073.0,
+     "our_units_per_game": 72.0,
+     "their_units_per_game": 72.0,
+     "our_price": 198.15,
+     "their_price": 198.15
+    }
+   },
+   "EGG": {
+    "days1-19": {
+     "our_units": 385,
+     "our_coins": 20673.0,
+     "their_units": 385,
+     "their_coins": 20673.0,
+     "our_units_per_game": 20.3,
+     "their_units_per_game": 20.3,
+     "our_price": 53.7,
+     "their_price": 53.7
+    },
+    "days20-29": {
+     "our_units": 885,
+     "our_coins": 47226.0,
+     "their_units": 885,
+     "their_coins": 47226.0,
+     "our_units_per_game": 46.6,
+     "their_units_per_game": 46.6,
+     "our_price": 53.36,
+     "their_price": 53.36
+    }
+   },
+   "STRAWBERRY": {
+    "days1-19": {
+     "our_units": 1096,
+     "our_coins": 191706.0,
+     "their_units": 1096,
+     "their_coins": 191706.0,
+     "our_units_per_game": 57.7,
+     "their_units_per_game": 57.7,
+     "our_price": 174.91,
+     "their_price": 174.91
+    },
+    "days20-29": {
+     "our_units": 3610,
+     "our_coins": 278973.0,
+     "their_units": 3610,
+     "their_coins": 278973.0,
+     "our_units_per_game": 190.0,
+     "their_units_per_game": 190.0,
+     "our_price": 77.28,
+     "their_price": 77.28
+    }
+   },
+   "CARROT": {
+    "days20-29": {
+     "our_units": 2489,
+     "our_coins": 115491.0,
+     "their_units": 2489,
+     "their_coins": 115491.0,
+     "our_units_per_game": 131.0,
+     "their_units_per_game": 131.0,
+     "our_price": 46.4,
+     "their_price": 46.4
+    }
+   },
+   "TOMATO": {
+    "days20-29": {
+     "our_units": 160,
+     "our_coins": 19228.0,
+     "their_units": 160,
+     "their_coins": 19228.0,
+     "our_units_per_game": 8.4,
+     "their_units_per_game": 8.4,
+     "our_price": 120.17,
+     "their_price": 120.17
+    }
+   }
+  }
+ }
+}
