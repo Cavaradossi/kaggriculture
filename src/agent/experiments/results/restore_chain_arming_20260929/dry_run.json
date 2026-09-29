@@ -1,0 +1,15 @@
+{
+ "artifact_id": "ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929",
+ "registry": "D:\\project\\kaggriculture-wt\\restore-chain-arming-tool\\replay_catalog\\submission_artifacts.json",
+ "fields_before": {
+  "current_incumbent_artifact_id": null,
+  "restore_eligible": false
+ },
+ "fields_after": {
+  "current_incumbent_artifact_id": "ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929",
+  "restore_eligible": true
+ },
+ "written": false,
+ "guard_command": "python tools/submission_guard.py D:/project/kaggriculture/dist/candidate-v9-3-36812d632b18.tar.gz --role incumbent_restore --artifact-id ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929 --incumbent-id ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929 --incumbent-sha256 5aba3cf0e37b945b70ee8319b4ffc5a848b52ed5ec978aec880aa39b6afb93cb --incumbent-sha256-version v3 --behavior-fingerprint fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f --latest-two 56683565 56682503 --confirm-restore   # the irreversible step is the upload this authorises, not this check",
+ "note": "dry run: nothing was written. Re-run with --apply to arm the restore chain."
+}

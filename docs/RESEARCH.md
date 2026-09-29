@@ -1156,6 +1156,85 @@ reason 原文 `restore requires registry current_incumbent_artifact_id`**。
 §4.66（后程接管两向皆负）与本卡是连续两张否定 ⇒ **下一张只能是 `PRODUCTION_CANDIDATE` 或 `STOP_AND_REPORT`**，
 而当前没有任何已量出正上界的把手（见 §4.66 与本卡），所以本轮交 `STOP_AND_REPORT`，动分动作与归属见交接报告。
 
+### 4.68 任务简报＋判定（sprint 三行，FOUNDATION，零引擎局，2026-09-29T23:2xZ，分支 `exp/win/restore-chain-arming-tool`）
+
+`CARD-RESTORE-CHAIN-ARMING-20260929`；查过：`docs/CLOSED_AXES.md`（"restore／恢复"命中 **2** 行——
+第 183 行判的是"把在槽包换回可恢复的父包"这个**动作**值不值，第 226 行写"**不得再引用**更早的
+V53/V50 可恢复"，理由是 23 行 `source` 指向 `dist/`、其中 **21 行既不在工作树也未提交**；
+两行都没量"arming 该怎么做"，本卡不是它们的重复）、本文件 §4.63（同主题前一次体检，命中 6 处）、
+`git log --all --oneline -- tools/arm_restore_chain.py`（**0** 个提交）。
+
+- **单一改动**：新增 `tools/arm_restore_chain.py`，把 §4.63 里那一次**手工在 `.scratch` 副本上**验证过的
+  两字段赋值做成有契约测试的工具：只改注册表顶层 `current_incumbent_artifact_id` 与被点名那一行的
+  `restore_eligible`，其余字节不动；默认 dry run，并打印 armed 之后唯一解锁的那条
+  `submission_guard.py --role incumbent_restore` 命令行（哈希与指纹从该行现取，不带 `--num-allowed-now`，
+  让 guard 自己现查额度）。
+- **冻结对照**：`git show main:replay_catalog/submission_artifacts.json` 的现读形态 ⇒
+  36 行、`current_incumbent_artifact_id = null`、`restore_eligible` 为 `true` 的行 **0** 个、
+  `package_sha256` 缺失的行 **13** 个。第 1 条测试把这个"死"钉成断言：未 armed 的注册表必须让
+  **真的** `submission_guard.submission_plan` 返回原文 `restore requires registry current_incumbent_artifact_id`。
+- **停止条件**：armed 后真 `submission_plan` 若仍不放行 ⇒ 就地记 `DECIDED_ARMING_INSUFFICIENT` 并停。
+  本卡 class `FOUNDATION`、`submission_capable=false`、不产生策略候选、不上传、不动生产默认值、零引擎局。
+
+**为什么现在做**：§4.67 的交接报告把剩下的动作分成三条，前两条（截止时放哪两支字节、每天 5 次额度怎么花）
+归操作者，第三条"我这边还剩工程与发布链"归我——本卡就是那一条。它挣的不是榜分，是**把一扇单向门拆掉**：
+现在若有任何一次上传把 v9-3 挤出 latest-two，仓库里**没有任何一条命令**能把 v9-3 恢复回去，
+因为 guard 的 `incumbent_restore` 第一步就读那个 `null` 字段（`tools/submission_guard.py:114`）。
+
+| 读数（身份：n＝**11** 条 t0 契约测试，全部先红后绿，`tests/t0_contract/test_arm_restore_chain.py`） | 值 |
+| --- | --- |
+| armed 后真 guard 的判定 | `allowed: true`，reason `operator-confirmed restore of registry current incumbent` |
+| armed 触碰的行数 | **1 行**（测试断言第 2 行与原注册表逐字节相同） |
+| 重复 armed 第二次 | `changed: false` ⇒ 幂等，可安全重跑 |
+| 拒收：不在注册表的 id / 无 `package_sha256` / `RETIRED_LEGACY` | 三条各有 1 条测试，均 `SystemExit`，不写文件 |
+| dry run 是否碰注册表 | **否**（`written: false`，且测试断言不带 `--apply` 时文件解析回来与原注册表相等） |
+| 全套 `pytest -q`（2026-09-29T23:33Z 在本支） | **1764 passed / 4 skipped / 95 deselected，179.40 s** |
+
+**现查（捕获 2026-09-29T23:21Z，引用前重看现查）**：latest-two ＝ `56683565`（v9-3，publicScore **1589.2**）
+＋ `56682503`（e9f4，**1493.5**），队分取较大者；额度 `numToday 4 / numAllowedNow 1 / numTotal 76`。
+最终提交截止 **2026-09-30 23:59 UTC**（`docs/COMPETITION_OVERVIEW.md` 第 40 行），
+23:22:54Z 实测剩余 **24 h 36 m**，下一次 UTC 00:00 重置在 **37 分钟**后 ⇒
+**截止前可用的上传次数 ＝ 今日剩 1 ＋ 明日 5 ＝ 6**。第 3 条槽内字节 `56681645`（clamp-sells，**1610.0**）
+读数是**出槽后的冻结值**，与上面两个活读数不同时刻不同窗口，**不得相减、不得据此排序**（红线一／红线四）。
+
+**这一行为什么比 `docs/CLOSED_AXES.md` 第 226 行那 21 行能恢复**：那行的拦点是 `source` 指向的
+`dist/` 档案**根本不存在**（`dist/` 被 gitignore）。本卡点名的这一行现查在
+`D:/project/kaggriculture/dist/candidate-v9-3-36812d632b18.tar.gz`，**178,240 字节，2026-09-29 10:38**，
+且 §4.63 已把它现算的 v3 canonical（`5aba3cf0e37b945b…afb93cb`）与文档记录对上 ⇒ armed 之后那条
+guard 命令有真档案可校验，不是开一扇对着空路径的门。工具因此带 `--archive`：注册表里的 `dist/…`
+是相对路径，只在**建它的那个检出**里解析得到，dry run 把操作员给的绝对路径原样写进命令行。
+
+**交出去的命令（第 1 条只读；写注册表那一步归操作者，第 17 条）**：
+
+```bash
+# (1) dry run：只读注册表，打印将被改的两个字段和 armed 后解锁的那条 guard 命令。不写任何文件。
+cd D:/project/kaggriculture-wt/landing-20260928 && D:/project/kaggriculture/.venv/Scripts/python.exe \
+  tools/arm_restore_chain.py \
+    --artifact-id ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929 \
+    --archive D:/project/kaggriculture/dist/candidate-v9-3-36812d632b18.tar.gz \
+    --latest-two 56683565 56682503      # 这两个号必须现查，别抄本行：kaggle competitions submissions
+
+# (2) 同一条命令加 --apply 才写。改的就是那两个字段；不打包、不上传、不动 dist/。
+#     不可逆之处：注册表写入后，以后每次 guard 都会承认 v9-3 是可恢复 incumbent（第 226 行那种
+#     "不得再引用"的过期声称不会因此复活——它只对没有档案的那 21 行仍然成立）。
+```
+
+**落地（合进 main，全套绿写在同一条命令里）**：
+
+```bash
+cd D:/project/kaggriculture-wt/landing-20260928 && D:/project/kaggriculture/.venv/Scripts/python.exe -m pytest -q \
+  && git merge --no-ff exp/win/restore-chain-arming-tool -m "merge: land the restore-chain arming tool"
+```
+
+**判定（`DECIDED_RESTORE_CHAIN_ARMABLE_IN_ONE_LINE`，判完即停）**：停止条件未触发，
+armed 后真 `submission_plan` 放行 ⇒ §4.63 的结论从"补完就放行（在 `.scratch` 副本上手工验的）"升级为
+**"一条带测试的命令就补完"**。恢复链上现在唯一缺的是操作者那一次 `--apply` 决定，不再缺工具。
+
+证据：`src/agent/experiments/results/restore_chain_arming_20260929/dry_run.json`（23:29Z 对**真实**注册表
+的 dry run，含 `fields_before` / `fields_after` 与完整 guard 命令行）。
+非空洞性自证：把 `tools.arm_restore_chain.armed_registry` 换成空操作后，
+armed→放行 与 未 armed→被拒 两条同时变红 ⇒ 测试咬的是这件工具，不是 fixture。
+
 ### 4.0 第66卡登记（卡号暂定，并行会话会重排）：一拍只改一个动作，理论上最多能挣多少（`CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`，lane `learning`，分支 `exp/win/single-step-deviation-ceiling`）
 
 | 卡 | 状态 | class | method_family | decision_scope | deployment_form | 预算 |
