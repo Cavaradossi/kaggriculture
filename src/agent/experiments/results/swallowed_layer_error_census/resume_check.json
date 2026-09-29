@@ -1,0 +1,36 @@
+{
+ "kind": "swallowed_layer_census_resume_check",
+ "captured_at": "2026-09-29T23:06:27Z",
+ "source": "compared census.json (run 1, from scratch) with census_run_2.json (resumed from census_checkpoint.json)",
+ "reproduce": "run tools/swallowed_layer_census.py twice with the same --checkpoint; the second run must not recompute any episode",
+ "fields_compared": [
+  "episodes_done",
+  "seasons_censused",
+  "seasons_refused",
+  "agreement_median",
+  "min_seat_agreement",
+  "zero_output_turns",
+  "whole_turn_pass_upper_bound_turns_per_season",
+  "whole_turn_pass_upper_bound_coins_per_season",
+  "turns_per_season_to_reach_funding_line",
+  "upper_bound_zeroed_turns_per_season_by_class",
+  "per_counter",
+  "seasons",
+  "g0_reader_controls",
+  "exception_handler_static",
+  "package",
+  "sha12",
+  "episodes_dir",
+  "team"
+ ],
+ "all_fields_identical": true,
+ "sha256_12": {
+  "census.json": "dc071e635da1",
+  "census_run_2.json": "2d60b2ea711f"
+ },
+ "bytes": {
+  "census.json": 596146,
+  "census_run_2.json": 596146
+ },
+ "note": "the two reports differ only in captured_at/source; census_run_2.json itself is not committed to keep the ledger single-copy"
+}
