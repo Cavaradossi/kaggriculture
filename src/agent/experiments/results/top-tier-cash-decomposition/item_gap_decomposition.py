@@ -103,19 +103,31 @@ def main():
     ap.add_argument("--max-seconds", type=float, default=600.0)
     ap.add_argument("--checkpoint", type=Path)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--manifest", type=Path,
+                    help="downloaded_episodes.json: decompose those episodes, whose tier seat index is known")
     args = ap.parse_args()
 
     selection = json.loads(SELECTION.read_text(encoding="utf-8"))
-    paths = index_by_id()
     leaderboard = json.loads((CODE_ROOT / "replay_catalog/references/leaderboard-2026-09-28T1825Z.json")
                              .read_text(encoding="utf-8"))
     rank_of = {row["TeamName"]: int(row["Rank"]) for row in leaderboard["rows"]}
-    if args.which == "top10":
+    seat_hint = {}
+    if args.manifest:
+        downloaded = json.loads(args.manifest.read_text(encoding="utf-8"))
+        paths = {int(row["episode_id"]): Path(row["path"]) for row in downloaded["files"]
+                 if Path(row["path"]).is_file()}
+        seat_hint = {int(row["episode_id"]): int(row["tier_seat"]) for row in downloaded["files"]}
+        ids = sorted(paths)
+        tier_teams = {row["tier_team"] for row in downloaded["files"]}
+        print("manifest %s: %d episodes on disk" % (args.manifest.name, len(ids)))
+    elif args.which == "top10":
         ids = selection["tiers"]["rank_1_10"]["episode_ids"]
         tier_teams = {name for name, rank in rank_of.items() if rank <= 10}
     else:
         ids = selection["tiers"]["our_episodes"]["episode_ids"]
         tier_teams = {OUR_TEAM}
+    if not args.manifest:
+        paths = index_by_id()
     todo = [i for i in ids if i in paths][:args.max_episodes]
     done_path = args.checkpoint
     results = []
@@ -137,6 +149,11 @@ def main():
             print("[%s] ep %s DOES NOT REPRODUCE -> dropped" % (time.strftime("%H:%M:%S"), episode_id), flush=True)
             continue
         seats = tier_seat_of(result, tier_teams, rank_of)
+        if episode_id in seat_hint and result["teams"][seat_hint[episode_id]] in tier_teams:
+            # The manifest recorded which seat holds the tier team when it downloaded the episode,
+            # so a name-based guess is not needed and cannot mis-pick a same-named team.
+            index = seat_hint[episode_id]
+            seats = (index, 1 - index, seats[2] if seats else "tier_vs_field")
         if seats is None:
             skipped["no_tier_seat_in_episode"] += 1
             continue
