@@ -279,6 +279,50 @@ def spearman(xs, ys, permutations=20000, seed=20260929):
             "permutations": permutations}
 
 
+def own_results(state):
+    """episode id -> (submission id, outcome) from the observer state.
+
+    A replay file carries no record of which of our packages played it, so grouping by package has to
+    come from the observer's own-results index.
+    """
+    joined = {}
+    for submission_id, episodes in (state.get("own_results") or {}).items():
+        for episode_id, outcome in (episodes or {}).items():
+            joined[int(episode_id)] = (str(submission_id), outcome)
+    return joined
+
+
+def _stats(members):
+    if not members:
+        return {"n": 0}
+    agreements = sorted(r["agreement_overall"] for r in members)
+    middle = len(agreements) // 2
+    median = agreements[middle] if len(agreements) % 2 else (agreements[middle - 1] + agreements[middle]) / 2.0
+    pooled = Counter()
+    for row in members:
+        pooled.update(row["divergence_classes"])
+    return {
+        "n": len(members),
+        "mean_agreement": round(sum(agreements) / len(agreements), 4),
+        "median_agreement": round(median, 4),
+        "clone_games_agreement_1": sum(1 for a in agreements if a == 1.0),
+        "mean_agreement_by_day": _agreement_curve(members),
+        "divergent_steps_per_game_days_1_21": class_composition(members, 1, 21),
+        "divergent_steps_per_game_days_22_28": class_composition(members, 22, 28),
+        "divergent_steps_touched_per_game_by_class":
+            {key: round(value / len(members), 1) for key, value in
+             sorted(pooled.items(), key=lambda kv: (-kv[1], kv[0]))},
+    }
+
+
+def package_summary(rows):
+    """Rows grouped by the package that played them, so a pooled claim can be checked per package."""
+    groups = {}
+    for row in rows:
+        groups.setdefault(row.get("submission_id") or "unknown", []).append(row)
+    return {key: _stats(groups[key]) for key in sorted(groups)}
+
+
 def bucket_summary(rows):
     """Rows are the scored ones. Groups are decided by the sign and size of the coin gap, not by rank.
 
@@ -291,31 +335,7 @@ def bucket_summary(rows):
         "loss_thin_le_2000": [r for r in rows if -2000 <= r["gap_ours_minus_theirs"] < 0],
         "loss_wide_gt_2000": [r for r in rows if r["gap_ours_minus_theirs"] < -2000],
     }
-    out = {}
-    for name, members in groups.items():
-        if not members:
-            out[name] = {"n": 0}
-            continue
-        agreements = sorted(r["agreement_overall"] for r in members)
-        middle = len(agreements) // 2
-        median = agreements[middle] if len(agreements) % 2 else (agreements[middle - 1] + agreements[middle]) / 2.0
-        pooled = Counter()
-        for r in members:
-            pooled.update(r["divergence_classes"])
-        curve = _agreement_curve(members)
-        out[name] = {
-            "n": len(members),
-            "mean_agreement": round(sum(agreements) / len(agreements), 4),
-            "median_agreement": round(median, 4),
-            "clone_games_agreement_1": sum(1 for a in agreements if a == 1.0),
-            "mean_agreement_by_day": curve,
-            "divergent_steps_per_game_days_1_21": class_composition(members, 1, 21),
-            "divergent_steps_per_game_days_22_28": class_composition(members, 22, 28),
-            "divergent_steps_touched_per_game_by_class":
-                {key: round(value / len(members), 1) for key, value in
-                 sorted(pooled.items(), key=lambda kv: (-kv[1], kv[0]))},
-        }
-    return out
+    return {name: _stats(members) for name, members in groups.items()}
 
 
 def _agreement_curve(members):
@@ -335,6 +355,8 @@ def main():
     parser.add_argument("--episode-list", default=None,
                         help="file of episode paths, one per line (spaces and carriage returns stripped)")
     parser.add_argument("--our-team", default="OnlyFarms")
+    parser.add_argument("--own-results", default=None,
+                        help="observer state.json; joins each episode to the package of ours that played it")
     parser.add_argument("--out", default=str(ROOT / "src/agent/experiments/results/action-divergence-in-thin-losses/divergence.json"))
     args = parser.parse_args()
 
@@ -344,6 +366,10 @@ def main():
                   pathlib.Path(args.episode_list).read_text(encoding="utf-8").splitlines() if line.strip()]
     if not paths:
         raise SystemExit("no episode files given")
+
+    joined = {}
+    if args.own_results:
+        joined = own_results(json.loads(pathlib.Path(args.own_results).read_text(encoding="utf-8")))
 
     controls = self_test()
     print("self-test:", json.dumps(controls))
@@ -367,7 +393,12 @@ def main():
         result = measure(episode, our_seat=our_seat)
         rewards = episode.get("rewards") or [None, None]
         gap = (rewards[our_seat] - rewards[1 - our_seat]) if rewards[0] is not None else None
-        rows.append({"file": pathlib.Path(path).name, "episode_id": episode.get("id"),
+        number = episode_label(path, episode)
+        package = joined.get(int(number)) if number.isdigit() else None
+        rows.append({"file": pathlib.Path(path).name, "episode_number": number,
+                     "replay_uuid": episode.get("id"),
+                     "submission_id": package[0] if package else None,
+                     "recorded_outcome": package[1] if package else None,
                      "teams": names, "our_seat": our_seat, "gap_ours_minus_theirs": gap,
                      "steps": len(episode["steps"]), **result})
         row = rows[-1]
@@ -391,6 +422,7 @@ def main():
         "episodes_read": len(scored), "episodes_failed": len(rows) - len(scored),
         "episodes_with_a_seat_that_never_acted": [episode_label(r["file"], r) for r in dead_seats],
         "by_outcome": bucket_summary(scored),
+        "by_package": package_summary(scored),
         "correlation_agreement_vs_abs_gap": spearman([-abs(r["gap_ours_minus_theirs"]) for r in scored],
                                                      [r["agreement_overall"] for r in scored]),
         "rows": rows,
@@ -413,6 +445,10 @@ def main():
               % (name, stats["n"], stats.get("mean_agreement"),
                  json.dumps(stats.get("divergent_steps_touched_per_game_by_class", {}))), flush=True)
     print("correlation of agreement with |gap|:", json.dumps(document["correlation_agreement_vs_abs_gap"]))
+    for package, stats in document["by_package"].items():
+        print("  package %-10s n=%-4s mean agreement %s | clones %s | day22-28 divergent steps %s"
+              % (package, stats["n"], stats.get("mean_agreement"), stats.get("clone_games_agreement_1"),
+                 json.dumps(stats.get("divergent_steps_per_game_days_22_28", {}))), flush=True)
     print("wrote", out)
 
 

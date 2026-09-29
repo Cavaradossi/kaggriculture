@@ -178,6 +178,32 @@ def test_our_own_action_census_is_kept_separate_from_the_difference():
     assert result["their_actions_per_day_by_class"][0] == {"farm_work": 24}
 
 
+def test_own_results_join_maps_episode_id_to_the_package_that_played_it():
+    """The replay itself carries no submission id, so grouping by package comes from the observer."""
+    state = {"own_results": {"56662072": {"115095223": "W", "115106761": "L"},
+                             "56646184": {"114000001": "D"}}}
+    joined = div.own_results(state)
+    assert joined[115095223] == ("56662072", "W")
+    assert joined[115106761] == ("56662072", "L")
+    assert joined[114000001] == ("56646184", "D")
+
+
+def test_package_summary_reports_each_package_separately():
+    rows = [{"episode_id": 1, "submission_id": "A", "agreement_overall": 0.4, "gap_ours_minus_theirs": 100,
+             "divergence_classes": {}, "classes_by_day": [],
+             "days": [{"day": 0, "steps": 24, "agreeing": 12}]},
+            {"episode_id": 2, "submission_id": "A", "agreement_overall": 0.6, "gap_ours_minus_theirs": -50,
+             "divergence_classes": {}, "classes_by_day": [],
+             "days": [{"day": 0, "steps": 24, "agreeing": 18}]},
+            {"episode_id": 3, "submission_id": "B", "agreement_overall": 1.0, "gap_ours_minus_theirs": 0,
+             "divergence_classes": {}, "classes_by_day": [],
+             "days": [{"day": 0, "steps": 24, "agreeing": 24}]}]
+    out = div.package_summary(rows)
+    assert out["A"]["n"] == 2 and out["A"]["mean_agreement"] == 0.5
+    assert out["A"]["mean_agreement_by_day"] == [0.625]
+    assert out["B"]["n"] == 1 and out["B"]["clone_games_agreement_1"] == 1
+
+
 def _row(gap, agreement, classes):
     return {"gap_ours_minus_theirs": gap, "agreement_overall": agreement, "divergence_classes": classes}
 
