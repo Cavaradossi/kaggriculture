@@ -1994,7 +1994,7 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
   先用一把只读录像的普查定"空转动词到底有多少"，才是那条 ledger 值不值三天的判据。
 
 
-###  4.54 简报（注册于 2026-09-29T13:10Z，**在任何跑局之前**；`DIAGNOSTIC`，一条边，判完即停）
+### 4.54 简报（注册于 2026-09-29T13:10Z，**在任何跑局之前**；`DIAGNOSTIC`，一条边，判完即停）
 
 本支从**本地** main（`5d2211c`）起，不是从 `origin/main`：本地 main 领先远端，该规则此刻无法满足，已在此声明并另求 push。
 
@@ -2053,7 +2053,7 @@ Kaggle-format actions；The chassis replays the tape chosen by a caller-supplied
 （先钉这一条是因为本仓已记过两次"事后换变量把负读数说成未分辨"。）
 
 
-###  4.55 简报（注册于 2026-09-29T13:35Z，**在任何跑局之前**；`DIAGNOSTIC`＝假设发生器，判完即停）
+### 4.55 简报（注册于 2026-09-29T13:35Z，**在任何跑局之前**；`DIAGNOSTIC`＝假设发生器，判完即停）
 
 操作者 13:3xZ 点名：**"现役那支是我们手上最强的字节"不是进度**，榜面 1,900 名就是它的实际水平；
 要把"如何迭代出更强提交"当正事。他给出两类败局与两条要问的问题（原文要点见下方"本节要回答的两问"）。
@@ -2084,7 +2084,7 @@ Kaggle-format actions；The chassis replays the tape chosen by a caller-supplied
      动作流取 `steps[i][seat].action`（i 从 1 起），截断集必须钳到末拍并标 `truncated`（不许 IndexError）。
 
 
-###  4.56 简报（注册于 2026-09-29T14:29Z，即本支 `prereg` 提交 `ee62ab7` 的时刻，**早于本卡任何跑局**；一条旋钮，判完即停）
+### 4.56 简报（注册于 2026-09-29T14:29Z，即本支 `prereg` 提交 `ee62ab7` 的时刻，**早于本卡任何跑局**；一条旋钮，判完即停）
 
 本支从**本地** main（`3e3973f`）起（本地领先远端 ⇒ "从最新 origin/main 起支"此刻无法满足，在分支首记录声明并另求 push）。
 
@@ -2120,7 +2120,7 @@ Kaggle-format actions；The chassis replays the tape chosen by a caller-supplied
 ⑤ 预算：发火 7×8＝56 局 ＋ 门 ≤2×256＝512 局 ⇒ **≤568 局**，8 worker（本机 32 逻辑核、14:1xZ 实测空闲 6.1 GB）。
 
 
-###  4.57 判定（2026-09-29T15:0xZ，操作者 14:5xZ **批准重开** `clamp_sells`／`room_guard` 两条闭轴；`PRODUCTION_CANDIDATE`，判完即停）
+### 4.57 判定（2026-09-29T15:0xZ，操作者 14:5xZ **批准重开** `clamp_sells`／`room_guard` 两条闭轴；`PRODUCTION_CANDIDATE`，判完即停）
 
 **跑量**：门 512 局（两臂各 128 簇 × 镜像双座，带次 `36128-36255` 现读 FREE）
 ＋ 中性对手转移检验 512 局（带次 `36256-36383` FREE）＝**1,024 局，0 error／0 非法回合**。
@@ -2148,7 +2148,7 @@ Kaggle-format actions；The chassis replays the tape chosen by a caller-supplied
    还是维持金币地板。证据 `src/agent/experiments/results/guard-layer-firing-gate/gate_clamps_room.json`。
 
 
-###  4.56 判定（2026-09-29T14:39Z，`PRODUCTION_CANDIDATE`，判完即停：**没有一臂可采纳，但建造成果是拿到了靶子**）
+### 4.56 判定（2026-09-29T14:39Z，`PRODUCTION_CANDIDATE`，判完即停：**没有一臂可采纳，但建造成果是拿到了靶子**）
 
 **先自证仪器**：同一条字节对同一个 pass 对手、同种子跑两遍 ⇒ **动作流与现金逐位相同（IDENTICAL）**；
 六个臂各与对照**同座位同种子**比动作流（不是"两席互打"——两席在同一局里位置不同，动作流天然不同，
@@ -2196,7 +2196,7 @@ Kaggle-format actions；The chassis replays the tape chosen by a caller-supplied
 `arm_dead_stock_on 32dc60dc20ef`／`arm_room_guard_on caf225a1ffb5`／`arm_terminal_liquidation_on 02c640c6a64a`。
 
 
-###  4.55 判定（2026-09-29T14:3xZ，普查跑完即判，`DIAGNOSTIC`＝假设发生器，判完即停）
+### 4.55 判定（2026-09-29T14:3xZ，普查跑完即判，`DIAGNOSTIC`＝假设发生器，判完即停）
 
 **普查跑完了**：364 个可加载入库件 × 4 种子（带次 34000-34003）对 `pass` ＝ **1,456 局**，
 **17 个条目一局都没跑成**（`failed_entries`，报错即记，不当数用）。已知答案自检通过：
@@ -2243,7 +2243,7 @@ Kaggle-format actions；The chassis replays the tape chosen by a caller-supplied
 先跑可达性（96 局），发火且不在闭轴上的才进门（≤864 局）。
 
 
-###  4.54 判定（2026-09-29T13:33Z，`DIAGNOSTIC`，一条边，判完即停）
+### 4.54 判定（2026-09-29T13:33Z，`DIAGNOSTIC`，一条边，判完即停）
 
 **量到了**（带次 `33000-33512`，513 簇 × 镜像双座＝1,026 局，**0 error／0 非法回合**）：
 
@@ -2267,7 +2267,7 @@ Kaggle-format actions；The chassis replays the tape chosen by a caller-supplied
 `tools/oss_panel_edge_statistics.py` 的全缓存版读数太慢（要扫 3,604 条有向边），未列入证据。
 
 
-###  4.53 判定（2026-09-29T12:49Z，`DIAGNOSTIC`，判完即停）
+### 4.53 判定（2026-09-29T12:49Z，`DIAGNOSTIC`，判完即停）
 
 先记一次**自己的前提错误**（已就地更正在上文）：本卡注册时说"v9-3 对 nb3 这条边没人量过"是错的，
 §4.43 在 00:15Z 已用带次 `17800-18312` 量过四条同族边。⇒ 本作业的真实身份＝**跨带次复现 ＋ 两条新边**。
@@ -2310,7 +2310,7 @@ Kaggle-format actions；The chassis replays the tape chosen by a caller-supplied
 - **制度状态**：本卡 class `DIAGNOSTIC`、`submission_capable=false`、0 引擎局以外的算力＝5,130 局配对复现（已完成），
 判定即停。下一张按冲刺制度仍必须是 `PRODUCTION_CANDIDATE`／`STOP_AND_REPORT`／请操作者重排组合。
 
-###  4.52 判定（2026-09-29T11:5xZ，`DIAGNOSTIC`，判完即停：**逐拍 ledger 不获资助**）
+### 4.52 判定（2026-09-29T11:5xZ，`DIAGNOSTIC`，判完即停：**逐拍 ledger 不获资助**）
 
 
 
@@ -2408,7 +2408,7 @@ Kaggle-format actions；The chassis replays the tape chosen by a caller-supplied
   解析是逐拍读 `steps[].action`，单机顺序，预计每场 <2 秒。
 - **证据去向**：`src/agent/experiments/results/action-divergence-in-thin-losses/`。
 
-###  4.51 判定（2026-09-29T07:47Z，`DIAGNOSTIC`，判完即停）
+### 4.51 判定（2026-09-29T07:47Z，`DIAGNOSTIC`，判完即停）
 
 跑的是 v9-3 在缓存里的**全部 22 场**自家局（每场 720 拍逐拍比），**0 引擎局**。尺子两条正对照都过
 （同流→1.0 无分歧点；第 11 拍改一个动词→首次分歧精确落在 11）。逐字段取自
@@ -2448,7 +2448,7 @@ Kaggle-format actions；The chassis replays the tape chosen by a caller-supplied
 `python tools/action_stream_divergence.py --episode-list <每行一个 episode-<id>-replay.json 路径>`
 （工具已进 main；`--out` 指到证据目录）。**本分支到此为止。**
 
-###  4.51 追加：同一把尺子跑到 n=179，上面第 3 条的"日 22 塌陷"**被推翻**（2026-09-29T08:10Z）
+### 4.51 追加：同一把尺子跑到 n=179，上面第 3 条的"日 22 塌陷"**被推翻**（2026-09-29T08:10Z）
 
 不用新下载：观测器缓存里**自家局的完整录像本来就有 179 场**（9 支自家包；我上午只筛了 v9-3 那 22 场）。
 一次跑完 179/179 场、**0 场失败、0 场"某席全程没动作"**，证据
@@ -2479,7 +2479,7 @@ Kaggle-format actions；The chassis replays the tape chosen by a caller-supplied
   现在败局侧 n=60，**已判**，判的是**推翻上午那条形状断言**。三张 DIAGNOSTIC 的状态不变，
   下一步仍然只能是 `STOP_AND_REPORT`／请求重排。
 
-###  4.51 追加二：操作者点名的对手补齐了 11 场，其中**一场 A/A 局把"薄负"这件事直接量出来了**（2026-09-29T08:25Z）
+### 4.51 追加二：操作者点名的对手补齐了 11 场，其中**一场 A/A 局把"薄负"这件事直接量出来了**（2026-09-29T08:25Z）
 
 操作者 08:20Z 让我重试下载。`kaggle competitions replay <id>` 这条路**是通的**：
 v9-3 未缓存的 22 场里 **11 场下到**（含他点名的 5 场败局＋Nightingale＋Ryan Shan），
@@ -2519,7 +2519,7 @@ v9-3 未缓存的 22 场里 **11 场下到**（含他点名的 5 场败局＋Nig
   手工命令 `kaggle competitions replay <id> -p "D:\project\kaggriculture\.research\manual-replays"`
   （文件名会自己落成 `episode-<id>-replay.json`，尺子直接吃这个目录）。
 
-###  4.51 追加三：克隆局当 A/A 锚，把"金币差"翻译成"改了多少拍"（2026-09-29T08:30Z）
+### 4.51 追加三：克隆局当 A/A 锚，把"金币差"翻译成"改了多少拍"（2026-09-29T08:30Z）
 
 新仪器 `tools/divergence_price_per_step.py`（5 条契约测试；0 引擎局、不碰网络），
 吃上面两份产物、按 episode 去重后 **190 场**：
@@ -2554,7 +2554,7 @@ v9-3 未缓存的 22 场里 **11 场下到**（含他点名的 5 场败局＋Nig
   （换程序会同时让两者变大），工具里 `CAVEATS` 四条已把这两点写死在产物里。
 - **对制度的影响**：本条仍是 §4.51 的同一把尺子在扩样本，**不是新卡**；三张 DIAGNOSTIC 的状态不变。
 
-###  4.51 追加四：把"什么时候分开"和"谁在末段倒货"一次量清（2026-09-29T09:01Z，0 引擎局）
+### 4.51 追加四：把"什么时候分开"和"谁在末段倒货"一次量清（2026-09-29T09:01Z，0 引擎局）
 
 两件新仪器（各自先写测试）：`tools/episode_cash_trajectory.py`（逐季日现金边界，
 **190 场自家局＋69 场第三方局全部通过"边界现金＝录像结果"的已知答案对照，0 场被拒**）、
@@ -2623,7 +2623,7 @@ v9-3 未缓存的 22 场里 **11 场下到**（含他点名的 5 场败局＋Nig
 而顶层池的分离集中在日 15-21 与 25-30，那么**奖励信号应当取"日 15-30 的实现现金"，不是赛季总额**——
 按赛季总额训练会把 14 天噪声当成绩学进去。这条与 §4.30 的独立结论一致（价值标签放日 20+）。
 
-###  4.51 追加五：外部情报对上了一句；另起一台仪器量"开局差距"——差距是真的，但它不是"第一手怎么走"（2026-09-29T09:24Z）
+### 4.51 追加五：外部情报对上了一句；另起一台仪器量"开局差距"——差距是真的，但它不是"第一手怎么走"（2026-09-29T09:24Z）
 
 **情报已按门禁入档**：`replay_catalog/references/top-team-statement-deepios-2026-09-29.json`
 （并在 `replay_catalog/external-evidence.json` 声明，`kind=top_team_statement_on_why_games_look_alike`）。
@@ -2689,7 +2689,7 @@ v9-3 未缓存的 22 场里 **11 场下到**（含他点名的 5 场败局＋Nig
    那是另一种程序形状（条件触发 + 可重试），**不是同一条轴**；但"是否算重开一条已关闭的轴"归操作者裁定，
    **我不自行重开**。
 
-###  4.51 追加六：把金币拆成"卖了多少 − 花了多少"之后，两个池子的赢家是**相反**的那种人（2026-09-29T10:06Z，0 引擎局）
+### 4.51 追加六：把金币拆成"卖了多少 − 花了多少"之后，两个池子的赢家是**相反**的那种人（2026-09-29T10:06Z，0 引擎局）
 
 仪器 `tools/filled_sell_volumes.py` 的买入侧与流量侧（`filled_volumes_own.json` 190 场、
 `filled_volumes_top.json` 69 场；**两份都 0 场被拒、`implied_start_cash_per_game` 与录像开局 3,000 逐位相符**）。
@@ -2710,7 +2710,7 @@ v9-3 未缓存的 22 场里 **11 场下到**（含他点名的 5 场败局＋Nig
 ⇒ 自家池日 1-9 两席的支出构成几乎逐条相同（赢方 10,178 对 负方 10,121，`BUY_LAND` 双方都是 1.0 件 1,000 金币），
   ⇒ 又一次印证追加四/追加五：**开局那一周不决定任何事**。
 
-###  4.51 追加七：两个池子的输赢差，85-86% 都落在**同一个行项目**上，而符号相反（2026-09-29T10:22Z，0 引擎局）
+### 4.51 追加七：两个池子的输赢差，85-86% 都落在**同一个行项目**上，而符号相反（2026-09-29T10:22Z，0 引擎局）
 
 把追加六的支出差**按行项目拆开**（日 9 到日 30 四个窗口合计，金币/局；证据仍是
 `filled_volumes_top.json`、`filled_volumes_own.json`，差额由脚本算）：
@@ -2753,7 +2753,7 @@ v9-3 未缓存的 22 场里 **11 场下到**（含他点名的 5 场败局＋Nig
 
 
 
-###  4.51 追加八：按席位拆完之后，我们与顶层的差落在"劳力怎么用"上，而这条与本仓一条已判负的结论**正面冲突**（2026-09-29T10:42Z，0 引擎局）
+### 4.51 追加八：按席位拆完之后，我们与顶层的差落在"劳力怎么用"上，而这条与本仓一条已判负的结论**正面冲突**（2026-09-29T10:42Z，0 引擎局）
 
 仪器 `tools/filled_sell_volumes.py --group-by team`（11 条契约测试；**190 场全认得出我方席位、0 场被拒、
 恒等式 `implied_start = 录像开局 = 3,000`**）与 `tools/hand_labour_census.py`（逐拍数每席所有工人单元
@@ -2810,7 +2810,7 @@ v9-3 未缓存的 22 场里 **11 场下到**（含他点名的 5 场败局＋Nig
   我这轮做的是**先把"我们的闲置手 450 步/局、顶层 280 步/局"这条新数登记，并复查机会计数仪器是否漏计**。
 
 
-###  4.51 追加九：肥料那条轴"够不着"的真正原因是谁站在哪、手里有什么，不是"没有空闲手"（读数 2026-09-29T10:58Z，**11:3xZ 按正确配对与三段计数全部重算**，0 引擎局）
+### 4.51 追加九：肥料那条轴"够不着"的真正原因是谁站在哪、手里有什么，不是"没有空闲手"（读数 2026-09-29T10:58Z，**11:3xZ 按正确配对与三段计数全部重算**，0 引擎局）
 
 新仪器 `tools/fertiliser_substitution_census.py`（13 条契约测试，先写测试再写仪器；
 口径全部按 pin 源码读出来：L292 `private["inventories"] == [main_farmer, *hands]`、
@@ -2870,7 +2870,7 @@ L286-289 位置分别在 `farm["farmer"]` 与 `farm["hands"][i]`、L475-481 `FER
 **认罪的不是我，是产物里并排打印的"原始动词计数"**——两数差 190 倍才暴露。修完之后两条仪器互相印证：
 本普查给出施肥次数比 **1.79×**，独立的 `tools/hand_labour_census.py` 给出 **1.77×**。
 
-###  4.51 追加十：操作者 10:0xZ 报的"day 4, turn 21 才开始分歧"，机器版量出来是另一回事（读数 2026-09-29T10:10Z、登记 10:44Z、**11:2xZ 按有序比较重算**，0 引擎局）
+### 4.51 追加十：操作者 10:0xZ 报的"day 4, turn 21 才开始分歧"，机器版量出来是另一回事（读数 2026-09-29T10:10Z、登记 10:44Z、**11:2xZ 按有序比较重算**，0 引擎局）
 
 操作者手工下了 16 场最新局（`D:\project\kaggriculture\.research\manual-replays\`），点名
 `Ryan Shan`(codegold) 平局"双方动作完全镜像"，另有 `AI After Hours`/`anto`/`Aguacates`/`Taeyang`/
