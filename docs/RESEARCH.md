@@ -1235,6 +1235,73 @@ armed 后真 `submission_plan` 放行 ⇒ §4.63 的结论从"补完就放行（
 非空洞性自证：把 `tools.arm_restore_chain.armed_registry` 换成空操作后，
 armed→放行 与 未 armed→被拒 两条同时变红 ⇒ 测试咬的是这件工具，不是 fixture。
 
+### 4.69 任务简报＋读数（sprint 三行，DIAGNOSTIC，零引擎局，2026-09-29T23:4xZ，分支 `exp/win/full-field-leaderboard-snapshot`）
+
+`CARD-FULL-FIELD-LEADERBOARD-SNAPSHOT-20260929`。
+
+- **单一改动**：按 AGENTS.md 第 6 条"写差距主张前先重采榜"，在截止前 24 小时这个时点再取一次**全量公开榜**，
+  落一份带 `captured_at/source/kind` 的紧凑读数（我方行＋分位＋分档门槛＋第 1–20 名），
+  并把"我方在第几档、到第 1 名差多少分"第一次写成**同时刻同接口**的数。
+- **冻结对照**：`replay_catalog/references/leaderboard-full-2026-09-29T0539Z.json`
+  （`kind = full_leaderboard_snapshot_for_opponent_rank_join`，`row_count` **10,145**，`captured_at` 05:40:12Z，
+  `our_row` ＝ Rank **2090** / Score **1646.3**）——**同一接口同一天的 18 小时前那份全量读数**。
+  本卡不重复它的用途（那一份存全量行用于对手名次连接），只存今天这次的位置读数，两行并列不相连。
+- **停止条件**：取不到全量 ⇒ `NOT MEASURABLE` 并停。本卡 class `DIAGNOSTIC`、`submission_capable=false`、
+  不开候选、不上传、零引擎局。
+
+**读数（分母＝全量公开榜 10,178 行，捕获 2026-09-29T23:41:26Z；引用前重看现查）**
+
+| 量 | 值 | 身份 |
+| --- | --- | --- |
+| 我方名次 / 队分 | **第 2,112 名 / 1,590.2**（全场第 **20.75** 百分位） | `Rank`／`Score` 列，TeamId 16658365；`SubmissionCount` ＝ **2** |
+| 第 1 名 | **3,048.7**（M & M & P & Q，末次提交 09-29 15:42Z） | 同一次抓取 |
+| 分档门槛 | 第 10 名 **2,829.4** ／ 第 100 名 **2,531.5** ／ 第 500 名 **2,155.5** ／ 第 1,000 名 **1,923.4** | 按 `Rank` 升序取该行 |
+| 全场分位（百分位） | 10 分位 **271.6** ／ 50 分位 **750.5** ／ 80 分位 **1,613.2** ／ 90 分位 **1,915.2** | `statistics.quantiles(n=10)` 的第 1/5/8/9 刀；我方 **1,590.2** 落在 70 分位 1,282.7 与 80 分位 1,613.2 之间 |
+| 我方与前列的**评分差** | 到第 1 名 **+1,458.5** ／ 到第 10 名 **+1,239.2** ／ 到第 100 名 **+941.3** | 同刻同接口内相减（红线一只禁跨时刻／跨接口） |
+| 拿奖段 | 第 1–10 名各 USD 5,000 ＝ 10,178 支里的前 **0.1%** | `docs/COMPETITION_OVERVIEW.md` 第 35–36 行 |
+| 场上提交数分布 | 1 次 **913** 队 ／ 2 次 **9,263** 队 ／ 3 次 1 队 ／ 4 次 1 队 | 与"只跟踪最新 2 条"一致 |
+
+**同日两次全量读数并列（描述漂移用，不得读成强弱）**：05:40:12Z 我方 Rank 2090 / Score **1646.3**，
+第 1 名 3064.8，全场 10,145 支；23:41:26Z 我方 Rank 2112 / Score **1590.2**，第 1 名 3048.7，全场 10,178 支。
+中间 **18 h 01 m**：名次 −22 位、队分 −56.1、第 1 名 −16.1、全场 +33 支。
+**这五个差都是跨时刻读数，只描述"榜自己会动"，不得用作强弱的证据**（红线一／红线四）；
+仓库里同类的先例是 `docs/SUBMISSIONS.md:685`——同一份包 8 小时自己漂了 8.8 分，因此 8.2 分的榜差当时就判为不可判。
+
+**评分差不得换算成胜率**：`docs/COMPETITION_OVERVIEW.md` §3.4 已写明公开接口不给 rating 初值、更新系数与置信度，
+所以 **+1,458.5 分是一个没有公开换算表的距离**，本卡不报"要赢多少局才能到第 10"。
+
+**这条读数改变什么判断**：目标写作"官方第一"，而 `docs/COMPETITION_OVERVIEW.md` §3.4 第 1–2 条
+（2026-09-29T00:51:29Z 官方 Evaluation 原文钉死的）说唯一能涨名次的动作是
+"放进一支**严格强于当前最强 bot** 的字节"，换第二槽不涨。手里没有这样的字节：
+§4.43 v9-3 对基座 **+975/簇（过门）**＝现役即最强、§4.66 后程接管两向皆负、§4.67 兜底层 **0 次开火**、
+§4.68 只补恢复链。**所以本轮新增可用提交 ＝ 0，原因不是没做，是"更强那份字节"不存在。**
+
+**本轮浪费（第 11 条，两条都算在我头上）**：
+① 开卡前我只查了 `docs/CLOSED_AXES.md` 与本文件近期判定段，**没先查 `docs/COMPETITION_OVERVIEW.md` §3.4**，
+于是重跑了一遍 Evaluation 页面并写下一份逐字引文产物——那份与文档第 **100–112 行**（09-29T00:51:29Z 现读）
+完全重复，**已删除并撤回声明**（`external-evidence.json` 声明数 179 → **178**）。本卡因此**不含任何新规则事实**。
+② 我先按"全量榜从未落过盘"立了冻结对照（拿 09-26 那份 20 行页首当对照），
+随后 `git ls-tree main replay_catalog/references/` 查到 **今天 05:40Z 已有一份 10,145 行全量读数** ⇒
+对照与"第一次"两句都已就地改成本节上面的写法。**教训：查产物要 `git ls-tree`＋逐字段读 `kind`／`row_count`，
+不能按文件名日期猜有没有。**
+
+**证据**：`replay_catalog/references/leaderboard-2026-09-29T2341Z-fullfield.json`
+（`kind = public_leaderboard_field_position_summary`；字段 `ours / top_20 / score_at_rank / score_deciles /
+teams_at_or_above_ours / our_percentile_of_field / rating_gap_ours_to / submission_count_distribution /
+earlier_read_same_interface / caveats`；`stored_rows` 一栏明写"只存前 20 行，全量行在同接口 05:40Z 那份里，不重复入库"）。
+已在 `replay_catalog/external-evidence.json` 声明 `citable: true`；
+`tools/provenance_gate.py` 现读 **178 declared external rows, citability matches the files**。
+
+**下一步（制度三选一）**：`STOP_AND_REPORT`。剩余 **24 h 18 m**（23:41:26Z 现算到 2026-09-30 23:59Z），
+上传额度今日剩 1 ＋ 明日 5 ＝ **6 次**。**能动分的动作与归属**：
+(a) 截止时 latest-two 放哪两支——**归操作者**；现读 `56683565` v9-3 ＋ `56682503` e9f4，
+按 §3.4 第 1–2 条换第二槽不涨名次，除非拿出不含 v9-3 的更强字节；
+(b) 恢复链 armed（`--apply`）——**归操作者**，命令在 §4.68；
+(c) push 本地 main（`6f9a12c` 及本支合并后的提交）——**归操作者**；
+(d) 我这边剩一件不改策略的活：对**已在槽那份字节**再跑一遍全套发布验证
+（`pytest -q`／`boundary_scan.py`／`smoke720.py`／`package.py`／`print_build_id.py`），
+它护的是"别掉成 Error 状态"这条底线——本卡第 1 行那 1,458.5 分说明涨分无望，但**丢掉在槽字节是当场可避免的**。
+
 ### 4.0 第66卡登记（卡号暂定，并行会话会重排）：一拍只改一个动作，理论上最多能挣多少（`CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`，lane `learning`，分支 `exp/win/single-step-deviation-ceiling`）
 
 | 卡 | 状态 | class | method_family | decision_scope | deployment_form | 预算 |
