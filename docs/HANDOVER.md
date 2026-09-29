@@ -249,7 +249,7 @@ mkdir -p .scratch
 | `git push`（领先多少：`git rev-list --count origin/main..HEAD`） | 未授权。**新分支从哪开要现查，不抄本节任何一句话**：`git ls-tree --name-only origin/main docs/` 看 `ROUTE.md`/`CLOSED_AXES.md` 在不在，`git rev-list --left-right --count origin/main...main` 看本地领先多少。两者都满足时按 `AGENTS.md` 原文从最新 fetched `origin/main` 开；**只有 `origin/main` 确实缺文件时**才走"从本地 handover 提交开＋在分支首条记录里说明＋请操作者 push"这条例外 | 一句"push" |
 | 上传/换槽 | 沙箱不自动上传；面板只给方向 | 一句"传 X／不传"，命令由我给出后由操作者执行 |
 | `restore_eligible` 翻旗（latest-two 安全锚） | 现查：`grep -c '"restore_eligible": true' replay_catalog/submission_artifacts.json`；归档件的哈希逐位验证由 `tests/t0_contract/test_artifact_recoverability.py` 做 | 指定翻哪 2–3 行（我没有替你翻） |
-| 4 张老卡无判定 | `day_option_compiler`/`e6_opp`/`opening_book`/`opening_book_prefix` 的档案里**给不出可引用的判定原话**；`tools/card_verdict_backfill.py` 已改成"不能原话引用就不写"。这就是 `pytest` 剩的那 1 红 | 要么手写原话，要么明确授权给"约定之前的卡"加显式豁免（＝改门禁） |
+| 4 张老卡无判定 → **2026-09-29 已闭合** | 四张卡现在都带**可逐字引用**的判定，出处各不相同：`day_option_compiler` ← `results/day_option_compiler_001.json` 的 `status`（旧解析器只找不带 `_001` 的同名文件）；`opening_book` ← `results/e1_rescue/decision.json` 里的 `FAIL_HOLDOUT`；`opening_book_prefix` ← 它自己点名的 `prereg/opening_book_retirement_gate.json` 的 `status: DRAFT`；`e6_opp` ← `docs/history/foundation.md` 的 E6 行原话 `ablation closed`（该档案把这条的判定写在表格里，旧提取器只认 ``- **决策**：`TOKEN``` 形状）。顺带修掉表里一处不实：`e6_opp` 那行原来挂的理由其实是另一条线（MELON 压力消费者 0W/20D/0L）。**门禁没有下调**：工具依旧"引用不到原话就不写"，只是额外承认"能在点名该卡的档案条目里逐字找到的标签" | 无（不再是待办）。复验：`python tools/card_verdict_backfill.py --check` 与 `pytest -q tests/t0_contract/test_prereg_status_writeback.py` |
 
 ## 8. 已知未修（不阻断，但别让它重新被发现）
 

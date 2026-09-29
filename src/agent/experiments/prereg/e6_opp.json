@@ -9,5 +9,10 @@
     "width_narrowing_factor": 0.5,
     "p99_update_budget_ms": 1.0
   },
-  "note": "Interval tracking only (no unique buy/sell decomposition); at price floor switch to balance-equation primary (BLUEPRINT §5)."
+  "note": "Interval tracking only (no unique buy/sell decomposition); at price floor switch to balance-equation primary (BLUEPRINT §5).",
+  "status": "ablation closed",
+  "decision": {"status": "ablation closed", "summary": "E6 行（同一份档案，`experiments/prereg/e6_opp.json` + 84 局）：经验规则未通过\"每类对手有正收益、无负配对\"的晋级门禁；tracker 保留观测，消费者生产默认关闭", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "docs/history/foundation.md",
+  "status_backfilled_at_utc": "2026-09-29T02:03:44.208394+00:00",
+  "status_backfilled_from": "archive docs/history/foundation.md"
 }

@@ -38,5 +38,10 @@
     "day_boundary_p99_seconds": 0.1,
     "cold_start_seconds": 0.5
   },
-  "upload_policy": "No upload is authorized by this preregistration. Even a passing local candidate requires latest-2 to contain a frozen champion, full release checks, artifact audit, and explicit online authorization."
+  "upload_policy": "No upload is authorized by this preregistration. Even a passing local candidate requires latest-2 to contain a frozen champion, full release checks, artifact audit, and explicit online authorization.",
+  "status": "FAIL_HOLDOUT",
+  "decision": {"status": "FAIL_HOLDOUT", "summary": "candidates.opening_book_false.holdout.cvar_prereg: the executable Wilson gate passed on train/validation/holdout but E1's prereg CVaR10 clause failed on holdout (33929.0 vs control 45562.0), so the record decides \"NO_PROMOTE. ... Production opening_book stays true.\"", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/results/e1_rescue/decision.json",
+  "status_backfilled_at_utc": "2026-09-29T02:03:44.208715+00:00",
+  "status_backfilled_from": "archive src/agent/experiments/results/e1_rescue/decision.json"
 }

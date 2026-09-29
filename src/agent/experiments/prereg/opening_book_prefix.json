@@ -24,5 +24,10 @@
     "validation": "one locked candidate on seeds 8..15; require the same strict gate against current production",
     "holdout": "read exactly once only if train and validation pass; do not tune from holdout"
   },
-  "upload_policy": "No upload is authorized by this preregistration. Latest-2 safety, full release checks, and explicit online authorization remain mandatory."
+  "upload_policy": "No upload is authorized by this preregistration. Latest-2 safety, full release checks, and explicit online authorization remain mandatory.",
+  "status": "DRAFT",
+  "decision": {"status": "DRAFT", "summary": "the gate card this lane names as its prior evidence still reads status=DRAFT, so the retirement was never decided; E1 (`results/e1_rescue/decision.json`) leaves production opening_book true", "recorded_without_a_run_by_this_card": true},
+  "decision_ref": "src/agent/experiments/prereg/opening_book_retirement_gate.json",
+  "status_backfilled_at_utc": "2026-09-29T02:03:44.209014+00:00",
+  "status_backfilled_from": "archive src/agent/experiments/prereg/opening_book_retirement_gate.json"
 }
