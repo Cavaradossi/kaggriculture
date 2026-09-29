@@ -979,8 +979,39 @@ reason 原文 `restore requires registry current_incumbent_artifact_id`**。
   对手池列同时读到：40 场窗口里 `56662072` 的池与榜首差 **−10,961.5** 金币读 `different`（该池 se **4,486.69**），
   其余读 `comparable` ⇒ 第 27 条的对照在两种窗口下都在工作。
 
-### 4.0 第66卡登记（卡号暂定，并行会话会重排）：一拍只改一个动作，理论上最多能挣多少（`CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`，lane `learning`，分支 `exp/win/single-step-deviation-ceiling`）
+### 4.66 任务简报（sprint 三行，PRODUCTION_CANDIDATE，屏幕 64 局）：后程那 239 拍该交给哪一整个行为体（2026-09-29T21:4xZ，分支 `exp/win/late-window-actor`）
 
+- **单一改动**：整包接管网格里唯一没建的那一行——把我们最强的字节 `36812d632b18`（v9-3）同时放到"前段载体"与"后段供体"两个位置上。
+  仪器是常驻的 `tools/takeover_compose.py`（模板＝已上线过的 `d84bb60b0547`，两个 zlib blob ＋ `step >= _TAKEOVER_STEP` 分派）：
+  `c37c3e515131` ＝ v9-3 前段 → 基座 `80b97ae30c0f` 后段；`a7cf2d2f321e` ＝ 基座前段 → v9-3 后段；接管点 **step 480**。
+  为什么是 480：一季 719 拍 ⇒ 480 拍＝日 18.7，正是实测崩盘窗口（日 22-28，6/6 局同向）与 melon 开缝（day 20）的起点，
+  不是扫出来的最好看的那个点。清单产物 `src/agent/experiments/results/late_window_actor_20260929/composites.json`。
+- **三行必答**：①改的是**每回合动作面**（后 239 拍里"谁在做决定"整包换人），不是净流量，也不动任何常数/阈值/开关 ⇒ 第 9 条不适用。
+  ②与已判负行差在哪一层：不是"基座内部阈值微调"（第 47/48/49 卡关闭的移植族）、不是"嫁接件"（`NO_MEASURED_GAIN`）、
+  不是"单拍节点接管件"（§4.0 第66卡 `DECIDED_CEILING_NOT_OBSERVABLE`，且那判的是可观察性）；
+  本族已有 5 个时点 × 5 个供体 × 2 个载体测过（`.../base-ridge-head-gate/takeover_composites.json`，16 簇 264 条边），
+  **v9-3 从来没进过这张表**——它是有史以来我们最强、也最可能"后段比基座更好/更差"的那一整个行为体。
+  ③上界（现算）：被换掉的窗口占整季 239/719 ＝ **33%**，而 v9-3 对基座的整季边是 **+975/簇（513 簇，已过 2×se 564）**；
+  把这条边**全部**归因给后段就是最大可能 ⇒ 本卡效应上界 **|≤ 975|/簇**，在资助线 700 之上（等号那侧刚够）。
+- **冻结对照**：`36812d632b18`（现役最强，在槽）＋跨族考官 `20fe549dd457`（v53 本体）；带次 **9800-9815**（该带已登记、已被同族 16 簇 264 边用过，
+  而这 4 条新边在该带缓存行数 **0** ⇒ 复现带次、量新边，不是第三次量同一条边）。
+- **功效（第 1 条 b）**：散布取实测边 `36812d632b18 × 80b97ae30c0f` ⇒ **sd 1524.7/簇（1,170 簇）**；
+  `pair_provenance_gate.py` 自报"要 2×SE ≤ 700 需 **19 簇**"。本轮第一段 **8 簇**、整屏 **16 簇＝128 局**（镜像双座），
+  16 簇的 2se ＝ 1524.7/√16×2 ≈ **762 > 700** ⇒ 这一屏只可能给三种答案：
+  **过门（需 ≥ 762 且同号 ≥ 12/16）／未分辨／负**，**不得写"已排除"**；要判到 700 线上必须续到 ≥19 簇。
+- **停止条件**：任一候选对两个对照都过门 ⇒ 才谈打包与上传（上传、换槽归操作者）；两条边都 ≤0 或都未分辨 ⇒ 记
+  `DECIDED_LATE_WINDOW_ACTOR_NO_GAIN`，本族连同这一格一起关线，不上传。
+- **闸门状态照实记**：`pair_provenance_gate.py --left c37c3e515131 --right 36812d632b18 --planned-clusters 64
+  --sd-from-edge 36812d632b18:80b97ae30c0f` 返回 **BLOCKED**，唯一理由是"近 30 节里这两个哈希出现 24 次"；
+  分开数：**两条新字节在 main 的 RESEARCH 里 0 次、在 ladder 缓存里 0 行**，那 24 次全部来自锚点 v9-3（全文 50 次）。
+  ⇒ 这条字面规则（任一非零即不许开卡）等价于**禁止任何以 v9-3 为对照的新边**，与第 3 条"同两名已有 ≥64 簇读数才算重复"不一致；
+  **是否把判据改成"两名同现于同一节才算这条边已报"归操作者，本卡不改闸门。**
+- **顺序如实记**：简报与第一段屏幕在 21:49Z 同一轮下发，启动前无任何结果读数；屏幕的判定文字待跑完再写，本段不回填。
+- 边界：`class PRODUCTION_CANDIDATE`、`submission_capable=true`（只有两条边都过门才谈上传）；不改生产默认值、不动注册表旗标；
+  G0 可达性自证：`takeover_compose.py probe --payload a7cf2d2f321e --seed 9700` ⇒ `chassis_turns 480 / donor_turns 239 /
+  fallback_turns 0`、两侧加载无错（`.../late_window_actor_20260929/seam_probe_9700.json`）⇒ 接管缝真的按拍生效。
+
+### 4.0 第66卡登记（卡号暂定，并行会话会重排）：一拍只改一个动作，理论上最多能挣多少（`CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`，lane `learning`，分支 `exp/win/single-step-deviation-ceiling`）
 
 | 卡 | 状态 | class | method_family | decision_scope | deployment_form | 预算 |
 |---|---|---|---|---|---|---|
