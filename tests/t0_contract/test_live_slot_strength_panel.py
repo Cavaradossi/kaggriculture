@@ -1,10 +1,13 @@
 import json
+import subprocess
+import sys
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
 from tools.live_slot_strength_panel import CONVERGED_WINDOW, build_panel, submission_stats
 
+ROOT = Path(__file__).resolve().parents[2]
 CAPTURED = datetime(2026, 9, 25, 12, 0, tzinfo=timezone.utc)
 
 
@@ -97,6 +100,39 @@ def test_document_written_by_the_tool_keeps_the_capture_time_of_its_snapshot(tmp
     ranked = build_panel(snapshot, listed, {}, tmp_path, CAPTURED, 12.0, CONVERGED_WINDOW)
     out.write_text(json.dumps({"captured_at": snapshot["captured_at"], "ranked": ranked}), encoding="utf-8")
     assert json.loads(out.read_text(encoding="utf-8"))["captured_at"] == CAPTURED.isoformat()
+
+
+def test_the_written_document_names_both_the_data_time_and_the_time_it_was_built(tmp_path):
+    """`captured_at` is the snapshot's time, so a panel rebuilt from an old snapshot keeps the old stamp.
+
+    That is the right choice for the data, and it already bit once: the file named
+    `..._2026-09-29T045543Z.json` carries `captured_at` 04:26:53Z because the 04:55Z run reused the
+    04:26Z snapshot. A reader who trusts the file name reads a 29-minute-old window as a fresh one.
+    So the document must state both times, and the file must be produced by the tool itself rather
+    than assembled by the test.
+    """
+    snapshot = tmp_path / "snap.json"
+    snapshot.write_text(json.dumps({
+        "captured_at": CAPTURED.isoformat(),
+        "source": "python tools/submission_episode_snapshot.py --submission-id 500 --out snap.json",
+        "team_id": 16658365, "team_name": "OnlyFarms",
+        "submissions": {"500": {"rows": _episodes(["W"] * 40), "summary": {"public_games": 40}}},
+    }), encoding="utf-8")
+    listed = tmp_path / "subs.csv"
+    listed.write_text("ref,fileName,date,description,status,publicScore\n"
+                      "500,pkg-500.tar.gz,2026-09-20 00:00:00,x,SubmissionStatus.COMPLETE,2100.0\n",
+                      encoding="utf-8")
+    out = tmp_path / "panel.json"
+    done = subprocess.run([sys.executable, str(ROOT / "tools" / "live_slot_strength_panel.py"),
+                           "--submissions", str(listed), "--snapshot", str(snapshot),
+                           "--dist", str(tmp_path), "--registry", str(tmp_path / "absent.json"),
+                           "--out", str(out)], capture_output=True, text=True)
+    assert done.returncode == 0, done.stdout + done.stderr
+    document = json.loads(out.read_text(encoding="utf-8"))
+    assert document["captured_at"] == CAPTURED.isoformat()
+    built = datetime.fromisoformat(document["panel_built_at"])
+    assert built.tzinfo is not None and built > CAPTURED
+    assert document["statistic"]["panel_built_at"] == "when this document was assembled from the snapshot"
 
 
 def test_a_worse_recent_window_is_reported_as_a_decline_not_as_a_level():

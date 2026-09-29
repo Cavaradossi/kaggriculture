@@ -13,7 +13,8 @@ Inputs are two files produced by read-only Kaggle calls:
   * the CSV dump of `kaggle competitions submissions --competition=kaggriculture --csv`
   * a snapshot from tools/submission_episode_snapshot.py (public episodes, own-seat games excluded)
 
-Outputs one JSON document carrying captured_at, source and kind, plus a table on stdout. This tool
+Outputs one JSON document carrying captured_at (the snapshot's time), panel_built_at (this run's
+time), source and kind, plus a table on stdout. This tool
 never touches the network and decides nothing: the slot choice belongs to the operator.
 
 Run:  python tools/live_slot_strength_panel.py --submissions <list.csv> --snapshot <snapshot.json>
@@ -235,10 +236,12 @@ def main() -> int:
         "schema_version": 1,
         "kind": "live_slot_strength_panel",
         "captured_at": snapshot.get("captured_at"),
+        "panel_built_at": datetime.now(timezone.utc).isoformat(),
         "source": f"{snapshot_command} ; then " + " ".join(["python", shown] + sys.argv[1:]),
         "team_id": snapshot.get("team_id"),
         "team_name": snapshot.get("team_name"),
         "statistic": {
+            "panel_built_at": "when this document was assembled from the snapshot",
             "win_rate_held": f"win rate over the last {CONVERGED_WINDOW} public games of that submission "
                              "(draw counts as half). Rating-based matchmaking means this measures the gap "
                              "between the submission's current score and the strength the pool accepts, so "
@@ -265,8 +268,8 @@ def main() -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(document, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    print(f"captured_at={document['captured_at']} ranked={len(ranked)} submissions "
-          f"(minimum {args.min_public_games} public games)")
+    print(f"captured_at={document['captured_at']} built_at={document['panel_built_at']} "
+          f"ranked={len(ranked)} submissions (minimum {args.min_public_games} public games)")
     print(f"{'submission':9} {'games':>5} {'held_wr':>8} {'se':>6} {'life_wr':>8} {'med_mgn':>8} "
           f"{'score':>7} {'g/h':>5} live trend held package")
     for row in ranked:
