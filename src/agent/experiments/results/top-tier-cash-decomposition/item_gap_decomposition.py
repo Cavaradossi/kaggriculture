@@ -23,6 +23,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CODE_ROOT = HERE.parents[4]
 sys.path.insert(0, str(CODE_ROOT))
+try:
+    # Team names in this corpus carry emoji and Cyrillic; printing one used to kill a batch job on a GBK console.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except (AttributeError, ValueError):
+    pass
 
 from tools.recorded_episode_ledger import margin_split, run_one  # noqa: E402
 

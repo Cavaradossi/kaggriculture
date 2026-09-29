@@ -1,6 +1,6 @@
 {
   "kind": "research-4.44-decomposition-aggregate",
-  "captured_at": "2026-09-29T00:46:55Z",
+  "captured_at": "2026-09-29T00:49:22Z",
   "source": "python src/agent/experiments/results/top-tier-cash-decomposition/aggregate_decomposition.py --tier top10",
   "tier": "top10",
   "episodes": 16,
@@ -625,5 +625,111 @@
         "mean_over_se": 12.44
       }
     }
+  },
+  "by_tier_team": {
+    "Vadim Vasilenko": {
+      "tier_rank": 2,
+      "episodes": 6,
+      "revenue_gap_mean": 6359.2,
+      "item_gap_means": {
+        "EGG": 3544.2,
+        "WHEAT": -10397.2,
+        "CARROT": 278.5,
+        "TOMATO": 658.6,
+        "STRAWBERRY": 58.8,
+        "MILK": 1010.8,
+        "WOOL": -1206.7,
+        "MELON": -581.0,
+        "FERTILIZER": -3627.7
+      }
+    },
+    "M & M & P & Q": {
+      "tier_rank": 1,
+      "episodes": 4,
+      "revenue_gap_mean": 2816.8,
+      "item_gap_means": {
+        "EGG": 7748.5,
+        "WHEAT": -21005.2,
+        "CARROT": -3534.8,
+        "TOMATO": -11856.0,
+        "STRAWBERRY": -7430.2,
+        "MILK": -877.5,
+        "WOOL": 929.0,
+        "MELON": 74.0,
+        "FERTILIZER": -11111.8
+      }
+    },
+    "Majkel1337": {
+      "tier_rank": 9,
+      "episodes": 3,
+      "revenue_gap_mean": -7133.0,
+      "item_gap_means": {
+        "EGG": 2201.3,
+        "WHEAT": 1058.7,
+        "CARROT": -2130.7,
+        "TOMATO": -2592.3,
+        "STRAWBERRY": -2817.0,
+        "MILK": -4678.0,
+        "WOOL": -1229.0,
+        "MELON": 1740.0,
+        "FERTILIZER": -463.0
+      }
+    },
+    "DSM": {
+      "tier_rank": 5,
+      "episodes": 1,
+      "revenue_gap_mean": 6393.0,
+      "item_gap_means": {
+        "EGG": 11477.0,
+        "WHEAT": -12547.0,
+        "CARROT": -4606.0,
+        "TOMATO": 1055.0,
+        "STRAWBERRY": 3472.0,
+        "MILK": -556.0,
+        "WOOL": 840.0,
+        "MELON": -1633.0,
+        "FERTILIZER": 492.0
+      }
+    },
+    "Unknown Mother-Goose": {
+      "tier_rank": 10,
+      "episodes": 1,
+      "revenue_gap_mean": 9981.0,
+      "item_gap_means": {
+        "EGG": 178.0,
+        "WHEAT": -982.0,
+        "CARROT": 1837.0,
+        "TOMATO": -7202.0,
+        "STRAWBERRY": 315.0,
+        "MILK": 4963.0,
+        "WOOL": 1209.0,
+        "MELON": 503.0,
+        "FERTILIZER": 1418.0
+      }
+    },
+    "Victor @ Tufa Labs": {
+      "tier_rank": 6,
+      "episodes": 1,
+      "revenue_gap_mean": 2659.0,
+      "item_gap_means": {
+        "EGG": 1040.0,
+        "WHEAT": 9401.0,
+        "CARROT": 926.0,
+        "TOMATO": -22606.0,
+        "STRAWBERRY": 285.0,
+        "MILK": 5003.0,
+        "WOOL": -1318.0,
+        "MELON": 2381.0,
+        "FERTILIZER": 355.0
+      }
+    }
+  },
+  "across_tier_teams": {
+    "n": 6,
+    "mean": 3512.7,
+    "median": 4588.0,
+    "sd": 5878.5,
+    "se": 2399.9,
+    "mean_over_se": 1.46
   }
 }

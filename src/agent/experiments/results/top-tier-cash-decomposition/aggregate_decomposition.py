@@ -20,6 +20,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+try:
+    # Opponent names in this competition include emoji and Cyrillic; a GBK console killed a batch job
+    # over exactly that once, after it had already written a row of the log.
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except (AttributeError, ValueError):
+    pass
 
 
 def summarise(values):
@@ -93,6 +99,33 @@ def main():
         out["items"][item] = table
     ranked = sorted(out["items"].items(),
                     key=lambda kv: -abs((kv[1]["gap"].get("mean_over_se") or 0)))
+
+    # The cluster here is the TEAM, not the episode: 145 episodes of this class come from eight teams
+    # (35/35/29/21/14/8/2/1 as measured at 00:48Z), and episodes sharing a tier team share its policy and
+    # often its opponent, so an episode-level SE overstates the evidence by roughly the square root of
+    # episodes-per-team. Team means are printed and the spread across them is the honest error bar.
+    teams = {}
+    for row in rows:
+        teams.setdefault(row["tier_team"], []).append(row)
+    out["by_tier_team"] = {}
+    for team, group in sorted(teams.items(), key=lambda kv: -len(kv[1])):
+        item_means = {}
+        for cell_item in ("EGG", "WHEAT", "CARROT", "TOMATO", "STRAWBERRY", "MILK", "WOOL", "MELON", "FERTILIZER"):
+            values = [c["gap"] for r in group for c in r["split"] if c["item"] == cell_item]
+            if values:
+                item_means[cell_item] = round(statistics.fmean(values), 1)
+        out["by_tier_team"][team] = {
+            "tier_rank": group[0].get("tier_rank"),
+            "episodes": len(group),
+            "revenue_gap_mean": round(statistics.fmean([r["gap"] for r in group]), 1),
+            "item_gap_means": item_means,
+        }
+    team_means = [b["revenue_gap_mean"] for b in out["by_tier_team"].values()]
+    out["across_tier_teams"] = summarise(team_means)
+    print("\nacross %d tier teams: revenue gap mean %s, spread min %s max %s"
+          " (episodes are not independent; the team is the cluster)" % (
+              len(team_means), out["across_tier_teams"].get("mean"),
+              min(team_means) if team_means else None, max(team_means) if team_means else None))
     print("episodes %d (%s) | episode sales-revenue gap mean %s se %s (n %s)" % (
         out["episodes"], out["pair_types"], out["episode_gap"].get("mean"),
         out["episode_gap"].get("se"), out["episode_gap"].get("n")))
