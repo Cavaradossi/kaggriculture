@@ -59,6 +59,11 @@
   所以要把现读最强的两支（关阀 0.550／nb3 0.525，都 climbing）放回窗口，唯一办法是让**这两支成为最后两次上传**。
   两支都是**已在册字节的确切重传**（盘上有包：`dist/candidate-valve-off-75fa1c89dde4.tar.gz`、
   `dist/candidate-e9f4024bd018.tar.gz`，`package_on_disk` 两项在面板里都是 `true`），
+  **本轮现算过这两个 tar 的 sha256 与 registry 行逐位相同**（`e127282ac23d0c9b…`／`ac0f20858fb184ea…`），
+  且两支的 member 字节现在都钉在 `src/agent/experiments/fixtures/shipped_bytes/`
+  （`valve_off_base_main.py`＝`75fa1c89dde4`、`melon_chassis_population_step192_takeover_main.py`＝`e9f4024bd018`，
+  后者本轮补钉，之前只有本机 `dist/` 里的那一份，一次清理就会把可重传性清掉）
+  ⇒ **重传这两支不需要任何构建步骤，也不依赖未被跟踪的目录**。
   因此要先解 `submission_guard` 的"exact package was already submitted"，而这需要操作者点名
   `current_incumbent_artifact_id` 并把这两行的 `restore_eligible` 翻 true（**现在都是 false**，
   `replay_catalog/submission_artifacts.json` 现查 `grep -c '"restore_eligible": true'`）。
