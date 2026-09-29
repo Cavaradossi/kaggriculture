@@ -108,3 +108,37 @@ def test_a_module_that_really_exists_outside_the_archive_is_still_reported(tmp_p
               + b"    return {\"farmer\": [\"PLANT\"], \"hands\": [], \"market\": []}\n")
     res = package.smoke(_archive(tmp_path, "external", source), {}, {})
     assert [Path(p).name for p in res["outside"]] == ["kaggriculture_helper.py"]
+
+
+THIRD_PARTY = (b"def ig_agent(observation, configuration=None):\n"
+               b"    return {\"farmer\": [\"PLANT\"], \"hands\": [], \"market\": []}\n")
+
+# The SUB-001 shape: something is bound to `agent` AFTER the entry that was measured, so the
+# callable Kaggle selects is `agent` and the old name test passes while the shipped behaviour is
+# not the one the edges were read on.
+WRONG_CALLABLE = (b"def ig_agent(observation, configuration=None):\n"
+                  b"    return {\"farmer\": [\"PLANT\"], \"hands\": [], \"market\": []}\n"
+                  b"\n"
+                  b"_parent = ig_agent\n"
+                  b"def agent(observation, configuration=None):\n"
+                  b"    return {\"farmer\": [\"HARVEST\"], \"hands\": [], \"market\": []}\n"
+                  b"\n"
+                  b"del _parent\n")
+
+
+def test_a_third_party_entry_passes_only_when_it_is_the_declared_one(tmp_path):
+    """The loader binds the LAST callable whatever it is called, so `agent` is not a platform
+    requirement - our own live v53 package enters through `_e363_agent`. The check has to compare
+    against the entry the package was measured through, and the default must stay `agent` so a
+    production package cannot dodge it."""
+    declared = _archive(tmp_path, "third_party", THIRD_PARTY)
+    assert package.check_packaged_agent(declared) is False
+    assert package.check_packaged_agent(declared, "ig_agent") is True
+
+
+def test_declaring_the_entry_catches_the_wrapper_that_the_name_test_passed(tmp_path):
+    archive = _archive(tmp_path, "wrong_callable", WRONG_CALLABLE)
+    res = package.smoke(archive, {}, {})
+    assert res["selected"] == "agent"
+    # Old rule: `selected == "agent"` was enough, so this package shipped the wrong behaviour.
+    assert package.check_packaged_agent(archive, "ig_agent") is False

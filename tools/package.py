@@ -373,12 +373,21 @@ def smoke(archive, observation, configuration, python=None, no_site=True):
                        % (out.stdout, out.stderr))
 
 
-def check_packaged_agent(archive):
+def check_packaged_agent(archive, expect_entry="agent"):
     """Run the archive through the pinned loader and apply the fail-closed package rules.
 
-    Returns True only when Kaggle would call `agent(observation, configuration)` and that call
-    produced a non-empty action: a schema-valid default PASS also satisfies the schema, which is
-    how 720 no-op turns once scored as a green package.
+    Returns True only when Kaggle would call the entry this package declares, with the
+    two-argument signature, and that call produced a non-empty action: a schema-valid default PASS
+    also satisfies the schema, which is how 720 no-op turns once scored as a green package.
+
+    The comparison is against a *declared* entry rather than the literal name `agent`, because the
+    loader binds the LAST callable in the module namespace regardless of its name
+    (`docs/MODELING.md` §8.5). Our own live packages prove the platform calls non-`agent` entries:
+    the v53 body in a slot right now enters through `_e363_agent`, and the population package
+    through `v15_submission_entry`. Naming the expected entry is also strictly stronger than the
+    old name test, which the SUB-001 trap could satisfy: a wrapper that captures the parent and
+    rebinds `agent` passes `selected == "agent"` while shipping the wrong behaviour, but it fails
+    here because the declared third-party entry is no longer the callable that got selected.
     """
     sys.path.insert(0, ROOT)
     from kaggle_environments import make
@@ -387,17 +396,18 @@ def check_packaged_agent(archive):
     cfg = json.loads(json.dumps(env.configuration))
     res = smoke(archive, obs, cfg)
     print("smoke (-S, empty dir) : ok=%s keys=%s" % (res["ok"], res["keys"]))
-    print("kaggle-selected callable : %s/%s" % (res["selected"], res["argcount"]))
+    print("kaggle-selected callable : %s/%s (expected entry %s)"
+          % (res["selected"], res["argcount"], expect_entry))
     if res["outside"]:
         print("FAIL: modules loaded from outside the package: %s" % res["outside"])
         return False
     # SUB-001: Kaggle takes the LAST callable in main.py's globals and truncates
-    # the args to its co_argcount. Anything other than `agent` taking exactly
+    # the args to its co_argcount. Anything other than the declared entry taking exactly
     # (observation, configuration) means the submission will run something else.
-    if res["selected"] != "agent" or res["argcount"] != 2:
-        print("FAIL: Kaggle would call %r with %s arg(s), not agent(observation, "
-              "configuration). `agent` must be the LAST callable bound in main.py."
-              % (res["selected"], res["argcount"]))
+    if res["selected"] != expect_entry or res["argcount"] != 2:
+        print("FAIL: Kaggle would call %r with %s arg(s), not %s(observation, "
+              "configuration). The LAST callable bound in main.py must be the entry this "
+              "package was measured through." % (res["selected"], res["argcount"], expect_entry))
         return False
     if not res["ok"]:
         print("FAIL: packaged agent did not return a valid action")
@@ -451,7 +461,12 @@ def main():
     ap.add_argument("--file-agent", metavar="MAIN_PY",
                     help="package one standalone main.py as an isolated file-agent archive")
     ap.add_argument("--declare-agent-name", action="store_true",
-                    help="with --file-agent: append the agent name declaration the Kaggle loader needs")
+                    help="with --file-agent: append a name binding so the last callable is `agent`; "
+                         "the Kaggle loader does not require it (it binds the LAST callable whatever "
+                         "it is called), this only makes the default --expect-entry check apply")
+    ap.add_argument("--expect-entry", default="agent",
+                    help="name of the callable this package was measured through; the loader must "
+                         "select that one with the two-argument signature")
     args = ap.parse_args()
 
     if args.file_agent:
@@ -491,7 +506,7 @@ def main():
             print("FAIL: production package must carry %s beside main.py" % ", ".join(missing))
             return 1
 
-    return 0 if check_packaged_agent(args.out) else 1
+    return 0 if check_packaged_agent(args.out, args.expect_entry) else 1
 
 
 if __name__ == "__main__":
