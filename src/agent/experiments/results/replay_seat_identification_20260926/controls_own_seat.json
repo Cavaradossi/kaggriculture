@@ -1,0 +1,294 @@
+{
+ "kind": "replay_seat_identification",
+ "captured_at": "2026-09-26T10:04:05.847666+00:00",
+ "source": "python tools/replay_seat_identification.py --replay D:\\project\\Kaggriculture.candidate-release-audit\\.research\\live_56575557\\episode-113645812-replay.json --seat 0 --library .research\\seat_id",
+ "replay": "D:\\project\\Kaggriculture.candidate-release-audit\\.research\\live_56575557\\episode-113645812-replay.json",
+ "replay_sha256": "c2a1716c36b3d5fa6c96df64ac69f069bdd647c45e08795ab467003872ec1cfe",
+ "teams": [
+  "OnlyFarms",
+  "Rairo Mukamuri"
+ ],
+ "seat": 0,
+ "seat_reward": 84814.0,
+ "comparable_steps": 719,
+ "controls": {
+  "known_answer": {
+   "main": ".research\\seat_id\\main.py",
+   "compared_steps": 719,
+   "mismatch_count": 0,
+   "mismatch_rate": 0.0,
+   "first_mismatch_step": null,
+   "verb_of_first_mismatches": {},
+   "first_mismatches": [],
+   "error": null,
+   "seconds": 1.3
+  },
+  "mutation": {
+   "main": "D:\\project\\kaggriculture\\.research\\open_source\\controls_20260921_run1\\v53\\main.py",
+   "compared_steps": 719,
+   "mismatch_count": 155,
+   "mismatch_rate": 0.2156,
+   "first_mismatch_step": 0,
+   "verb_of_first_mismatches": {
+    "farmer:PASS": 2,
+    "market:BUY_PRODUCT": 5,
+    "market:SELL": 49,
+    "farmer:NORTH": 4,
+    "market:HIRE": 29,
+    "market:BUY_ANIMAL": 2,
+    "farmer:SOUTH": 2,
+    "hands:PICKUP": 26,
+    "hands:PASS": 18,
+    "hands:NORTH": 49,
+    "farmer:PLANT|STRAWBERRY": 1,
+    "hands:PLANT": 13,
+    "hands:WATER": 60,
+    "hands:WEST": 42,
+    "farmer:FEED": 4,
+    "hands:DROP": 7,
+    "hands:PLACE": 3,
+    "hands:EAST": 33,
+    "hands:COLLECT_FERTILIZER": 19,
+    "hands:FEED": 14,
+    "farmer:HARVEST": 6,
+    "hands:SOUTH": 26,
+    "hands:CARE": 19,
+    "market:BUY_SEED": 10,
+    "farmer:WATER": 5,
+    "farmer:PICKUP|WHEAT|4": 1,
+    "farmer:WEST": 3,
+    "hands:FERTILIZE": 9,
+    "hands:HARVEST": 24,
+    "farmer:EAST": 4,
+    "farmer:COLLECT_FERTILIZER": 3,
+    "farmer:CARE": 3,
+    "farmer:PLANT|WHEAT": 1,
+    "market:[]": 2,
+    "farmer:PICKUP|WHEAT|5": 1
+   },
+   "first_mismatches": [
+    {
+     "step": 0,
+     "recorded": "{\"farmer\":[\"PASS\"],\"hands\":[],\"market\":[[\"BUY_PRODUCT\",\"WHEAT\",10],[\"SELL\",\"WHEAT\",10]]}",
+     "candidate": "{\"farmer\":[\"PASS\"],\"hands\":[],\"market\":[[\"BUY_PRODUCT\",\"WHEAT\",7],[\"SELL\",\"WHEAT\",2]]}",
+     "recorded_verbs": {
+      "farmer:PASS": 1,
+      "market:BUY_PRODUCT": 1,
+      "market:SELL": 1
+     },
+     "candidate_verbs": {
+      "farmer:PASS": 1,
+      "market:BUY_PRODUCT": 1,
+      "market:SELL": 1
+     }
+    },
+    {
+     "step": 1,
+     "recorded": "{\"farmer\":[\"NORTH\"],\"hands\":[],\"market\":[[\"BUY_PRODUCT\",\"WHEAT\",90],[\"SELL\",\"WHEAT\",90],[\"BUY_PRODUCT\",\"WHEAT\",5],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"BUY_ANIMAL\",\"COW\",2],[\"BUY_ANIMAL\",\"SHEEP\",2]]}",
+     "candidate": "{\"farmer\":[\"NORTH\"],\"hands\":[],\"market\":[[\"BUY_PRODUCT\",\"WHEAT\",30],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"BUY_ANIMAL\",\"COW\",2],[\"BUY_ANIMAL\",\"SHEEP\",2]]}",
+     "recorded_verbs": {
+      "farmer:NORTH": 1,
+      "market:BUY_PRODUCT": 2,
+      "market:SELL": 1,
+      "market:HIRE": 5,
+      "market:BUY_ANIMAL": 2
+     },
+     "candidate_verbs": {
+      "farmer:NORTH": 1,
+      "market:BUY_PRODUCT": 1,
+      "market:HIRE": 5,
+      "market:BUY_ANIMAL": 2
+     }
+    },
+    {
+     "step": 2,
+     "recorded": "{\"farmer\":[\"SOUTH\"],\"hands\":[[\"PICKUP\",\"COW\"],[\"PASS\"],[\"NORTH\"],[\"NORTH\"],[\"PICKUP\",\"COW\"]],\"market\":[]}",
+     "candidate": "{\"farmer\":[\"SOUTH\"],\"hands\":[[\"PICKUP\",\"COW\"],[\"PASS\"],[\"NORTH\"],[\"NORTH\"],[\"PICKUP\",\"COW\"]],\"market\":[[\"SELL\",\"WHEAT\",30]]}",
+     "recorded_verbs": {
+      "farmer:SOUTH": 1,
+      "hands:PICKUP": 2,
+      "hands:PASS": 1,
+      "hands:NORTH": 2
+     },
+     "candidate_verbs": {
+      "farmer:SOUTH": 1,
+      "hands:PICKUP": 2,
+      "hands:PASS": 1,
+      "hands:NORTH": 2,
+      "market:SELL": 1
+     }
+    },
+    {
+     "step": 163,
+     "recorded": "{\"farmer\":[\"PLANT\",\"STRAWBERRY\"],\"hands\":[[\"PLANT\",\"STRAWBERRY\"],[\"PLANT\",\"WHEAT\"],[\"WATER\"],[\"WATER\"],[\"WEST\"],[\"PLANT\",\"WHEAT\"],[\"PLANT\",\"STRAWBERRY\"]],\"market\":[[\"SELL\",\"WOOL\",2]]}",
+     "candidate": "{\"farmer\":[\"PLANT\",\"STRAWBERRY\"],\"hands\":[[\"PLANT\",\"STRAWBERRY\"],[\"PLANT\",\"WHEAT\"],[\"WATER\"],[\"WATER\"],[\"WEST\"],[\"PLANT\",\"WHEAT\"],[\"PLANT\",\"STRAWBERRY\"]],\"market\":[]}",
+     "recorded_verbs": {
+      "farmer:PLANT|STRAWBERRY": 1,
+      "hands:PLANT": 4,
+      "hands:WATER": 2,
+      "hands:WEST": 1,
+      "market:SELL": 1
+     },
+     "candidate_verbs": {
+      "farmer:PLANT|STRAWBERRY": 1,
+      "hands:PLANT": 4,
+      "hands:WATER": 2,
+      "hands:WEST": 1
+     }
+    },
+    {
+     "step": 223,
+     "recorded": "{\"farmer\":[\"FEED\"],\"hands\":[[\"WATER\"],[\"DROP\"],[\"PLACE\",\"FERTILIZER\"],[\"EAST\"],[\"COLLECT_FERTILIZER\"],[\"NORTH\"],[\"EAST\"],[\"FEED\"]],\"market\":[[\"SELL\",\"FERTILIZER\",1],[\"SELL\",\"WOOL\",4]]}",
+     "candidate": "{\"farmer\":[\"FEED\"],\"hands\":[[\"WATER\"],[\"DROP\"],[\"PLACE\",\"FERTILIZER\"],[\"EAST\"],[\"COLLECT_FERTILIZER\"],[\"NORTH\"],[\"EAST\"],[\"FEED\"]],\"market\":[[\"SELL\",\"WOOL\",4],[\"SELL\",\"FERTILIZER\",1]]}",
+     "recorded_verbs": {
+      "farmer:FEED": 1,
+      "hands:WATER": 1,
+      "hands:DROP": 1,
+      "hands:PLACE": 1,
+      "hands:EAST": 2,
+      "hands:COLLECT_FERTILIZER": 1,
+      "hands:NORTH": 1,
+      "hands:FEED": 1,
+      "market:SELL": 2
+     },
+     "candidate_verbs": {
+      "farmer:FEED": 1,
+      "hands:WATER": 1,
+      "hands:DROP": 1,
+      "hands:PLACE": 1,
+      "hands:EAST": 2,
+      "hands:COLLECT_FERTILIZER": 1,
+      "hands:NORTH": 1,
+      "hands:FEED": 1,
+      "market:SELL": 2
+     }
+    },
+    {
+     "step": 253,
+     "recorded": "{\"farmer\":[\"HARVEST\"],\"hands\":[[\"PICKUP\",\"WHEAT\"],[\"NORTH\"],[\"PICKUP\",\"GOOSE\"],[\"SOUTH\"],[\"NORTH\"],[\"WEST\"],[\"WEST\"],[\"COLLECT_FERTILIZER\"],[\"CARE\"],[\"FEED\"],[\"PLACE\",\"MELON\",6]],\"market\":[[\"SELL\",\"MELON\",6],[\"SELL\",\"MILK\",3]]}",
+     "candidate": "{\"farmer\":[\"HARVEST\"],\"hands\":[[\"PICKUP\",\"WHEAT\"],[\"NORTH\"],[\"PICKUP\",\"GOOSE\"],[\"SOUTH\"],[\"NORTH\"],[\"WEST\"],[\"WEST\"],[\"COLLECT_FERTILIZER\"],[\"CARE\"],[\"FEED\"],[\"PLACE\",\"MELON\",6]],\"market\":[[\"SELL\",\"MELON\",6],[]]}",
+     "recorded_verbs": {
+      "farmer:HARVEST": 1,
+      "hands:PICKUP": 2,
+      "hands:NORTH": 2,
+      "hands:SOUTH": 1,
+      "hands:WEST": 2,
+      "hands:COLLECT_FERTILIZER": 1,
+      "hands:CARE": 1,
+      "hands:FEED": 1,
+      "hands:PLACE": 1,
+      "market:SELL": 2
+     },
+     "candidate_verbs": {
+      "farmer:HARVEST": 1,
+      "hands:PICKUP": 2,
+      "hands:NORTH": 2,
+      "hands:SOUTH": 1,
+      "hands:WEST": 2,
+      "hands:COLLECT_FERTILIZER": 1,
+      "hands:CARE": 1,
+      "hands:FEED": 1,
+      "hands:PLACE": 1,
+      "market:SELL": 1,
+      "market:[]": 1
+     }
+    },
+    {
+     "step": 355,
+     "recorded": "{\"farmer\":[\"NORTH\"],\"hands\":[[\"WATER\"],[\"SOUTH\"],[\"WATER\"],[\"WATER\"],[\"COLLECT_FERTILIZER\"],[\"EAST\"],[\"WEST\"],[\"WATER\"],[\"COLLECT_FERTILIZER\"]],\"market\":[[\"SELL\",\"WOOL\",3],[\"BUY_SEED\",\"WHEAT\",2]]}",
+     "candidate": "{\"farmer\":[\"NORTH\"],\"hands\":[[\"WATER\"],[\"SOUTH\"],[\"WATER\"],[\"WATER\"],[\"COLLECT_FERTILIZER\"],[\"EAST\"],[\"WEST\"],[\"WATER\"],[\"COLLECT_FERTILIZER\"]],\"market\":[[\"BUY_SEED\",\"WHEAT\",2]]}",
+     "recorded_verbs": {
+      "farmer:NORTH": 1,
+      "hands:WATER": 4,
+      "hands:SOUTH": 1,
+      "hands:COLLECT_FERTILIZER": 2,
+      "hands:EAST": 1,
+      "hands:WEST": 1,
+      "market:SELL": 1,
+      "market:BUY_SEED": 1
+     },
+     "candidate_verbs": {
+      "farmer:NORTH": 1,
+      "hands:WATER": 4,
+      "hands:SOUTH": 1,
+      "hands:COLLECT_FERTILIZER": 2,
+      "hands:EAST": 1,
+      "hands:WEST": 1,
+      "market:BUY_SEED": 1
+     }
+    },
+    {
+     "step": 356,
+     "recorded": "{\"farmer\":[\"WATER\"],\"hands\":[[\"EAST\"],[\"WATER\"],[\"EAST\"],[\"NORTH\"],[\"WEST\"],[\"WATER\"],[\"WATER\"],[\"SOUTH\"],[\"SOUTH\"]],\"market\":[[\"SELL\",\"MILK\",3]]}",
+     "candidate": "{\"farmer\":[\"WATER\"],\"hands\":[[\"EAST\"],[\"WATER\"],[\"EAST\"],[\"NORTH\"],[\"WEST\"],[\"WATER\"],[\"WATER\"],[\"SOUTH\"],[\"SOUTH\"]],\"market\":[]}",
+     "recorded_verbs": {
+      "farmer:WATER": 1,
+      "hands:EAST": 2,
+      "hands:WATER": 3,
+      "hands:NORTH": 1,
+      "hands:WEST": 1,
+      "hands:SOUTH": 2,
+      "market:SELL": 1
+     },
+     "candidate_verbs": {
+      "farmer:WATER": 1,
+      "hands:EAST": 2,
+      "hands:WATER": 3,
+      "hands:NORTH": 1,
+      "hands:WEST": 1,
+      "hands:SOUTH": 2
+     }
+    },
+    {
+     "step": 359,
+     "recorded": "{\"farmer\":[\"WATER\"],\"hands\":[[\"WATER\"],[\"WATER\"],[\"WATER\"],[\"WATER\"],[\"COLLECT_FERTILIZER\"],[\"WATER\"],[\"WATER\"],[\"WATER\"],[\"COLLECT_FERTILIZER\"]],\"market\":[[\"SELL\",\"FERTILIZER\",7],[\"SELL\",\"WOOL\",3]]}",
+     "candidate": "{\"farmer\":[\"WATER\"],\"hands\":[[\"WATER\"],[\"WATER\"],[\"WATER\"],[\"WATER\"],[\"COLLECT_FERTILIZER\"],[\"WATER\"],[\"WATER\"],[\"WATER\"],[\"COLLECT_FERTILIZER\"]],\"market\":[[\"SELL\",\"FERTILIZER\",7],[]]}",
+     "recorded_verbs": {
+      "farmer:WATER": 1,
+      "hands:WATER": 7,
+      "hands:COLLECT_FERTILIZER": 2,
+      "market:SELL": 2
+     },
+     "candidate_verbs": {
+      "farmer:WATER": 1,
+      "hands:WATER": 7,
+      "hands:COLLECT_FERTILIZER": 2,
+      "market:SELL": 1,
+      "market:[]": 1
+     }
+    },
+    {
+     "step": 360,
+     "recorded": "{\"farmer\":[\"PICKUP\",\"WHEAT\",4],\"hands\":[],\"market\":[[\"SELL\",\"MILK\",9],[\"SELL\",\"EGG\",4],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"]]}",
+     "candidate": "{\"farmer\":[\"PICKUP\",\"WHEAT\",4],\"hands\":[],\"market\":[[\"SELL\",\"MILK\",6],[\"SELL\",\"EGG\",4],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"],[\"HIRE\"]]}",
+     "recorded_verbs": {
+      "farmer:PICKUP|WHEAT|4": 1,
+      "market:SELL": 2,
+      "market:HIRE": 8
+     },
+     "candidate_verbs": {
+      "farmer:PICKUP|WHEAT|4": 1,
+      "market:SELL": 2,
+      "market:HIRE": 8
+     }
+    }
+   ],
+   "error": null,
+   "seconds": 1.4
+  }
+ },
+ "candidates": [
+  {
+   "compared_steps": 719,
+   "mismatch_count": 0,
+   "mismatch_rate": 0.0,
+   "first_mismatch_step": null,
+   "error": null,
+   "seconds": 1.3,
+   "sha256": "d84bb60b0547b48debb2bde5fc80a0449e35b885fb1a06bb55c23e2fd4511d6c",
+   "identical_copies": 1,
+   "label": "seat_id"
+  }
+ ],
+ "verdict": "COPY_OF:['seat_id']"
+}
