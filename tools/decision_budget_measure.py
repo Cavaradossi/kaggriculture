@@ -20,6 +20,8 @@ from __future__ import annotations
 
 import argparse
 import copy
+
+from kaggle_environments.agent import get_last_callable
 import datetime as dt
 import hashlib
 import importlib.util
@@ -41,7 +43,28 @@ TURNS = 719
 VARIANTS = ("none", "copy", "table", "edit")
 
 
-def load_entry(path):
+def shape_of(package_dir, declared="auto"):
+    """Which shipped package shape this directory is. The submitted file-agent archives of the current
+    lineage contain exactly one member (`main.py`, no actions.json), so requiring actions.json made this
+    instrument unable to price the bytes we actually upload; an unknown shape is still refused.
+    """
+    if (Path(package_dir) / "actions.json").exists():
+        return "root-with-actions"
+    if declared == "file-agent":
+        return "file-agent-single-member"
+    raise RuntimeError("%s has no actions.json beside it and no --declared-entry-shape was given, so "
+                       "its shape is unknown and its cost must not be reported as the entry's"
+                       % package_dir)
+
+
+def load_entry(path, declared="auto"):
+    """Return (module, chosen_callable, cold_start_ms, shape, chosen_name).
+
+    The callable is resolved the way the platform resolves it - the LAST module-level callable - because
+    the shipped head rebinds the name `agent` many times inside its own wrappers while the entry Kaggle
+    binds is `ig_agent`. Timing `module.agent` therefore priced a different function than the one that
+    runs online, which is the same class of mistake this file already documents for the ladder.
+    """
     """Import the submission entry the way the online runner would, in this fresh process.
 
     Refuses anything that is not the shipped package shape. The default entry is the branch's own
@@ -50,15 +73,19 @@ def load_entry(path):
     without anything in the report saying which file it had been.
     """
     package = Path(path).resolve().parent
-    if not (package / "actions.json").exists():
-        raise RuntimeError("%s has no actions.json beside it, so it is not the deployed package "
-                           "shape and its cost must not be reported as the entry's" % path)
+    shape = shape_of(package, declared)
     started = time.perf_counter()
     spec = importlib.util.spec_from_file_location("deployed_entry", path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
-    return module, (time.perf_counter() - started) * 1000.0
+    raw = Path(path).read_text(encoding="utf-8")
+    chosen = get_last_callable(raw, path=str(path))
+    name = getattr(chosen, "__name__", repr(chosen))
+    argcount = getattr(getattr(chosen, "__code__", None), "co_argcount", None)
+    if argcount != 2:
+        raise RuntimeError("%s binds %r with %s arguments, not 2 (SUB-001)" % (path, name, argcount))
+    return module, chosen, (time.perf_counter() - started) * 1000.0, shape, name
 
 
 PRODUCTS = ("WHEAT", "CARROT", "TOMATO", "STRAWBERRY", "MELON", "EGG", "MILK", "WOOL",
@@ -117,14 +144,14 @@ def digest(actions):
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
 
 
-def timed_episode(seed, entry_path, opponent_path, variant, turns=TURNS):
+def timed_episode(seed, entry_path, opponent_path, variant, turns=TURNS, declared="auto"):
     """Play one episode and return per-turn milliseconds, the action digest and the terminal cash."""
     from kaggle_environments import make
-    entry, cold_start_ms = load_entry(entry_path)
+    _module, chosen, cold_start_ms, entry_shape, entry_name = load_entry(entry_path, declared)
     durations = []
     actions = []
 
-    wrapped = wrap(entry.agent, variant)
+    wrapped = wrap(chosen, variant)
 
     def instrumented(observation, configuration):
         started = time.perf_counter()
@@ -142,7 +169,8 @@ def timed_episode(seed, entry_path, opponent_path, variant, turns=TURNS):
         raise RuntimeError("the timed run issued %d of %d turns, so a wrapper raised and the "
                            "engine swallowed it" % (len(durations), turns))
     final = env.steps[-1]
-    return {"seed": seed, "variant": variant, "cold_start_ms": round(cold_start_ms, 3),
+    return {"seed": seed, "variant": variant, "entry_name": entry_name, "entry_shape": entry_shape,
+            "cold_start_ms": round(cold_start_ms, 3),
             "turns": len(durations), "turn_ms": [round(value, 4) for value in durations],
             "action_digest": digest(actions),
             "cash_seat0": final[0].reward, "cash_seat1": final[1].reward,
@@ -159,8 +187,8 @@ def corrupt_observations():
              "town": {"unlocked_shops": ["NOT_A_SHOP"]}}]
 
 
-def fallback_timed(entry_path, repetitions=200):
-    agent, cold_start_ms = load_entry(entry_path)
+def fallback_timed(entry_path, repetitions=200, declared="auto"):
+    _module, agent, cold_start_ms, _shape, _name = load_entry(entry_path, declared)
     cases = corrupt_observations()
     durations = []
     valid = 0
@@ -168,7 +196,7 @@ def fallback_timed(entry_path, repetitions=200):
         for case in cases:
             started = time.perf_counter()
             try:
-                action = agent.agent(copy.deepcopy(case), {})
+                action = agent(copy.deepcopy(case), {})
             except Exception as error:                                    # noqa: BLE001
                 durations.append((time.perf_counter() - started) * 1000.0)
                 return {"error": "%s: %s" % (type(error).__name__, error), "cold_start_ms":
@@ -207,14 +235,43 @@ def describe(child):
 
 
 def run_child(args):
-    report = timed_episode(args.seed, args.entry, args.opponent, args.variant, args.turns)
+    report = timed_episode(args.seed, args.entry, args.opponent, args.variant, args.turns,
+                           declared=args.declared_entry_shape)
     destination = Path(args.out)
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(report), encoding="utf-8")
     return 0
 
 
+def extract_package(archive, scratch):
+    """Unpack a submitted archive and return (entry path, sha256, member names)."""
+    import tarfile
+    archive = Path(archive)
+    sha = hashlib.sha256(archive.read_bytes()).hexdigest()
+    target = Path(scratch) / ("pkg_" + sha[:12])
+    target.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(archive, "r:gz") as handle:
+        names = handle.getnames()
+        for member in handle.getmembers():
+            if not member.isfile():
+                continue
+            if member.name.startswith(("/", "..")) or "/" in member.name:
+                raise RuntimeError("refusing to extract a non-flat member: %s" % member.name)
+            source = handle.extractfile(member)
+            (target / Path(member.name).name).write_bytes(source.read())
+    return str(target / "main.py"), sha, names
+
+
 def run_parent(args):
+    package = None
+    if args.package:
+        args.entry, package_sha, members = extract_package(args.package, args.scratch)
+        package = {"archive_sha256": package_sha, "members": members,
+                   "shape": "file-agent-single-member" if "actions.json" not in members
+                            else "root-with-actions"}
+        declared = "file-agent" if "actions.json" not in members else "auto"
+    else:
+        declared = args.declared_entry_shape
     children = []
     for variant in VARIANTS:
         for seed in args.seeds:
@@ -224,7 +281,7 @@ def run_parent(args):
                 command = [sys.executable, str(Path(__file__).resolve()), "--child",
                            "--seed", str(seed), "--variant", variant, "--entry", str(args.entry),
                            "--opponent", str(args.opponent), "--out", str(out),
-                           "--turns", str(args.turns)]
+                           "--turns", str(args.turns), "--declared-entry-shape", declared]
                 if attempt == 1:
                     command.append("--include-fallback")
                 subprocess.run(command, check=True, cwd=str(ROOT), timeout=args.timeout)
@@ -242,8 +299,10 @@ def run_parent(args):
         "engine_pin": {"act_timeout_seconds": ACT_TIMEOUT_SECONDS,
                        "episode_reserve_seconds": EPISODE_RESERVE_SECONDS},
         "entry_sha256": hashlib.sha256(Path(args.entry).read_bytes()).hexdigest(),
-        "tape_sha256": hashlib.sha256(
-            (Path(args.entry).resolve().parent / "actions.json").read_bytes()).hexdigest(),
+        "tape_sha256": (hashlib.sha256(
+            (Path(args.entry).resolve().parent / "actions.json").read_bytes()).hexdigest()
+            if (Path(args.entry).resolve().parent / "actions.json").exists() else None),
+        "submitted_package": package,
         "equivalence": equivalence,
         "runs": described,
         "fallback": [child.get("fallback") for child in children if child.get("fallback")][:1],
@@ -268,6 +327,9 @@ def check_equivalence(described):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--child", action="store_true")
+    parser.add_argument("--declared-entry-shape", default="auto", choices=("auto", "file-agent"),
+                        help="file-agent: the submitted single-member archive shape (main.py alone)")
+    parser.add_argument("--package", default="", help="parent: a built .tar.gz to extract and time")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--seeds", type=int, nargs="+", default=[1652000, 1652001])
     parser.add_argument("--variant", choices=VARIANTS, default="none")
@@ -284,7 +346,7 @@ def main():
         if args.include_fallback:
             path = Path(args.out)
             payload = json.loads(path.read_text(encoding="utf-8"))
-            payload["fallback"] = fallback_timed(args.entry)
+            payload["fallback"] = fallback_timed(args.entry, declared=args.declared_entry_shape)
             path.write_text(json.dumps(payload), encoding="utf-8")
         return code
     return run_parent(args)

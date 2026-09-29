@@ -2120,6 +2120,51 @@ Kaggle-format actions；The chassis replays the tape chosen by a caller-supplied
 ⑤ 预算：发火 7×8＝56 局 ＋ 门 ≤2×256＝512 局 ⇒ **≤568 局**，8 worker（本机 32 逻辑核、14:1xZ 实测空闲 6.1 GB）。
 
 
+### 4.58 打包与发布验证（2026-09-30T00:0xZ，操作者裁定"按官方口径赌这一支，打包到 dist 我手动上传"）
+
+**出货字节**：`dist/candidate-clamp-sells-guarded-3a7dd74daeae.tar.gz`
+- 归档 sha256 `11029ee286fbab97ea16012bf1a705a8f5c1e8e4a57c02b49660a4d4f91b7667`
+- canonical v1/v2/v3 `826036672620…` / `4f3420c34231…` / `1578b6c7dc1b…`
+- 成员＝**只有 `main.py`**（与现役 `candidate-v9-3-36812d632b18.tar.gz` 结构一致，已 `tar -tzf` 两边核过）
+- 加载器实绑 **`release_agent/2`**，`PACKAGE OK`，smoke 在空目录 `-S` 下返回合法动作键
+
+**这份字节 = 现役字节的两步可证改动**：
+① `_SETTINGS` 里 **一行**：`clamp_sells` `False → True`（`build_arms.py` 断言"与出货字节只差第 949 行"）；
+② 追加一层**发布兜底壳**（把模块最后一个可调用变成返回合法 `PASS` 的 try/except）。
+**加这层的理由是实测缺陷，不是装饰**：`decision_budget_measure --include-fallback` 在
+**现役归档上同样复现** `KeyError: 'step'`（`ig_agent` 直接索引 `observation['step']`，无兜底）
+⇒ 违反 AGENTS.md 运行规则第 3 条（畸形输入必须回合法兜底），且**不是我这一改引入的**（两边逐例并排打过）。
+**壳的惰性用三条同时证**：同一指纹 `fingerprint_v1:15b387f1849f93d5:530388bd5438f5d1`；
+**256 场门局重跑，终局现金逐场相同**；**128 簇边距逐簇与未包壳版相同**。
+
+**发布验证（候选专属那几项，全部打在真绑定的入口上）**：
+- **逐拍预算**：修好工具后（见下）量到 **最坏一拍 80.5 ms、中位 0.72 ms，整局耗掉 act 预算 1.4–1.5%**，
+  8 次运行状态全 `DONE`。此前那次报 1.1% 的读数是**无效**的——工具当时量的是 `module.agent`，
+  而平台绑的是最后一个模块级可调用（`ig_agent`），两者不是同一个函数。
+- **配对门**（§4.57）：中位 **+13.5 金币/簇（se 10.2）＝不过 500 地板、不及 +700 资助线**；
+  直读**胜率 0.789 [0.710, 0.851]**（101 正／22 负／5 平）。**本支是按官方"只看胜/负/平"的口径上传的赌注，
+  不是过门晋升**，这条已在 `docs/CLOSED_AXES.md` 第二节与 §4.57 写明。
+- **`submission_guard.py`＝`allowed: true`**（role challenger，canonical v3 对得上、指纹为 `fingerprint_v1` 语法）。
+  途中踩到一条**登记时序**规矩：先在 registry 写了 `status=PENDING` 的行，护栏就把这份包判成
+  "exact package was already submitted"（它按归档哈希匹配既有行）。登记行只能在**真实上传之后**写，
+  预备行已挪到 `src/agent/experiments/results/guard-layer-firing-gate/pending_artifact_row.json`，registry 回到 35 行。
+
+**本轮修掉的三处仪器缺陷**（都不下调门禁）：`run_episode.py` 硬绑字面 `agent` ⇒ 加 `--expect-entry`（+4 条契约测）；
+`decision_budget_measure.py` 要求 `actions.json` 且量 `module.agent` ⇒ 改为按平台方式解析最后可调用、
+承认单成员 file-agent 归档（+5 条契约测，含"名字不是 agent 也要绑最后一个""参数不为 2 必须拒"）；
+`fallback_timed` 仍按 `module.agent` 调用 ⇒ 一并修。
+
+**给操作者的上传命令**（上传/换槽归他）：
+```bash
+cd D:/project/kaggriculture
+.venv/Scripts/python.exe tools/kaggle_cli.py competitions submit kaggriculture \
+  -f dist/candidate-clamp-sells-guarded-3a7dd74daeae.tar.gz \
+  -m "clamp_sells on + release fallback guard (proven inert), head-to-head 0.789 vs 56662072"
+```
+上传后 latest-two 变成 这份 ＋ `56662072`，被挤出的是 `56646184`（v53，现读胜率 0.400 且朝下）。
+上传请回来告诉我 submission id，我再写 `docs/SUBMISSIONS.md` 那一行与 registry 行（哈希/指纹都已备好）。
+
+
 ### 4.57 判定（2026-09-29T15:0xZ，操作者 14:5xZ **批准重开** `clamp_sells`／`room_guard` 两条闭轴；`PRODUCTION_CANDIDATE`，判完即停）
 
 **跑量**：门 512 局（两臂各 128 簇 × 镜像双座，带次 `36128-36255` 现读 FREE）

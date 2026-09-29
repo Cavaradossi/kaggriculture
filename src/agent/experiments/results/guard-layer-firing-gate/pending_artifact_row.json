@@ -1,0 +1,18 @@
+{
+ "artifact_id": "ART-CLAMPS-SELLS-GUARDED-3A7DD74DAEAE-20260929",
+ "submission_ids": [],
+ "status": "PENDING",
+ "canonical_sha256": "1578b6c7dc1b44f2e3c3493897aff5ff6157dc10cf545d95093dbca4dc5990f3",
+ "canonical_sha256_v1": "8260366726207157a68bdd808b28d9bc8238e51d0821dcca6a4c3f8902749bf6",
+ "canonical_sha256_v2": "4f3420c342314d1a87afd5b977619ca5b7aefb874145775b45ca6c72712f6344",
+ "canonical_sha256_v3": "1578b6c7dc1b44f2e3c3493897aff5ff6157dc10cf545d95093dbca4dc5990f3",
+ "package_sha256": "11029ee286fbab97ea16012bf1a705a8f5c1e8e4a57c02b49660a4d4f91b7667",
+ "source_sha256": "3a7dd74daeae413c3a1b2b090ed3e93ddf41dfb974a1df94d1a04cc1de0a66ef",
+ "member_main_sha256": "3a7dd74daeae413c3a1b2b090ed3e93ddf41dfb974a1df94d1a04cc1de0a66ef",
+ "behavior_fingerprint": "fingerprint_v1:15b387f1849f93d5:530388bd5438f5d1",
+ "source": "dist/candidate-clamp-sells-guarded-3a7dd74daeae.tar.gz",
+ "restore_eligible": false,
+ "evidence": "src/agent/experiments/results/guard-layer-firing-gate/",
+ "note": "Challenger built from the live 56662072 head by two provable steps. (1) One settings line flips: _SETTINGS clamp_sells False -> True, verified to differ on exactly line 949 of the shipped bytes. (2) A release guard is appended so the module's last callable (the entry the platform binds) returns a schema-valid PASS action on observations the shipped head raises on: the head's ig_agent indexes observation['step'] without a guard and raises KeyError on a step-less observation, which is a pre-existing violation of the online-code fallback rule and is reproduced identically by the incumbent archive, so it was not introduced here. The guard is proven inert: same fingerprint as the unguarded bytes, 256 replayed gate games reproduce the same terminal cash game for game, and all 128 cluster margins are identical. Paired gate vs the incumbent, 128 mirrored clusters, 0 errors and 0 illegal turns: median +13.5 coins/cluster with se 10.2, which FAILS the 500-coin floor and the +700 funding line, while the head-to-head score rate is 0.789 [0.710, 0.851] (101 positive, 22 negative, 5 ties). Carried as a challenger only on the operator decision of 2026-09-29 to promote under the official win/loss/tie metric rather than the coin gate; see docs/RESEARCH.md 4.57 and 4.58. Performance on the bound entry: worst turn 80.5 ms, median 0.72 ms, episode act cost 1.4-1.5% of the budget over 8 timing runs, all statuses DONE.",
+ "why_draft": "docs/SUBMISSIONS.md and this registry take one row only after an actual upload; a PENDING row makes tools/submission_guard.py report 'exact package was already submitted' for the bytes it describes, so the prepared row lives here until the operator uploads and names the id."
+}
