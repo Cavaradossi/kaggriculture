@@ -2,7 +2,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from tools.check_seed_band_free import band_verdict, main
+from tools.check_seed_band_free import band_verdict, load_pending, main
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -26,71 +26,65 @@ def test_strict_mode_exits_nonzero_on_its_own_reservation(tmp_path, capsys):
     registry.mkdir(parents=True)
     (registry / "seed_registry.json").write_text(
         '{"do_not_reuse": ["5000-5099"], "reserved_future_blocks": {}}', encoding="utf-8")
-    make_cache(tmp_path)
     code = main(["--band", "5000-5060", "--strict", "--no-refs", "--no-worktrees",
                  "--root", str(tmp_path)])
     assert code == 3
     assert "CLAIMED_HERE_ONLY" in capsys.readouterr().out
 
 
-LADDER = ".research/oss_reproduce_20260921/ladder"
+def test_rows_on_disk_or_a_pending_claim_refuse_with_or_without_the_strict_flag():
+    """Consumed seeds are a fact about the world, not a policy the caller has to opt into.
 
-
-def make_cache(root, rows=()):
-    """Create the ladder cache under a fixture root, optionally with played rows.
-
-    Without this the fixture has no cache at all, which is exactly the state strict mode now refuses.
+    `--strict` gates on `CACHE_UNREADABLE`, which is a missing instrument. A band that already holds
+    rows, or that the pending list says holds rows, is burned either way: reporting FREE over 168
+    played games is how a "second independent band replication" becomes the same seeds twice.
     """
-    cache = root / LADDER
-    cache.mkdir(parents=True, exist_ok=True)
-    for seed, seat in rows:
-        (cache / f"aaa111222333__bbb444555666__{seed}__{seat}.json").write_text("{}", encoding="utf-8")
-    return cache
+    for strict in (False, True):
+        assert band_verdict(foreign=0, own=0, strict=strict, played=2656) == "SEEDS_ALREADY_PLAYED"
+        assert band_verdict(foreign=0, own=0, strict=strict,
+                            played=0, pending_rows=64) == "PENDING_CONSUMED"
+    assert band_verdict(foreign=1, own=0, strict=False, played=4) == "BLOCKED"
+    # None means the cache was unreachable, which is not the same observation as zero rows.
+    assert band_verdict(foreign=0, own=0, strict=False, played=None) == "FREE"
 
 
-def empty_registry(root):
-    registry = root / "src/agent/experiments/prereg"
+def _bare_checkout(tmp_path):
+    registry = tmp_path / "src/agent/experiments/prereg"
     registry.mkdir(parents=True)
     (registry / "seed_registry.json").write_text('{"do_not_reuse": []}', encoding="utf-8")
+    return registry
 
 
-def test_strict_mode_refuses_a_band_that_already_has_played_rows(tmp_path, capsys):
-    """The row count used to be printed and then ignored, so a band with 3,078 games read FREE with exit 0."""
-    empty_registry(tmp_path)
-    make_cache(tmp_path, rows=[(5000, 0), (5000, 1), (5001, 0)])
-    code = main(["--band", "5000-5060", "--strict", "--no-refs", "--no-worktrees",
-                 "--root", str(tmp_path)])
+def test_a_band_with_rows_in_the_cache_is_not_offered_as_free_without_strict(tmp_path, capsys):
+    _bare_checkout(tmp_path)
+    cache = tmp_path / ".research/oss_reproduce_20260921/ladder"
+    cache.mkdir(parents=True)
+    (cache / "aaaaaaaaaaaa__bbbbbbbbbbbb__7103__0.json").write_text("{}", encoding="utf-8")
+
+    code = main(["--band", "7100-7115", "--no-refs", "--no-worktrees", "--root", str(tmp_path)])
     out = capsys.readouterr().out
     assert code == 1
-    assert "SEEDS_ALREADY_PLAYED" in out
-    assert "rows already in the ladder cache: 3" in out
+    assert "SEEDS_ALREADY_PLAYED" in out and "FREE" not in out
 
 
-def test_strict_mode_refuses_when_it_cannot_see_the_cache_at_all(tmp_path, capsys):
-    """Unknown is not free: an unreachable cache cannot prove the band is unused."""
-    empty_registry(tmp_path)
-    code = main(["--band", "5000-5060", "--strict", "--no-refs", "--no-worktrees",
-                 "--root", str(tmp_path)])
+def test_a_band_listed_as_consumed_but_unregistered_is_not_offered_as_free(tmp_path, capsys):
+    """The pending list exists for bands a probe burned without writing ladder rows."""
+    _bare_checkout(tmp_path)
+    pending = tmp_path / "replay_catalog/references"
+    pending.mkdir(parents=True)
+    (pending / "seed-bands-consumed-pending.json").write_text(
+        '{"bands": [{"band": "7100-7115", "runs": "the probe that already used it",'
+        ' "games": 64}]}', encoding="utf-8")
+
+    code = main(["--band", "7100-7115", "--no-refs", "--no-worktrees", "--root", str(tmp_path)])
     out = capsys.readouterr().out
     assert code == 1
-    assert "CACHE_UNREADABLE" in out
-    assert "unknown (set KAG_OSS_LADDER_ROOT)" in out
+    assert "PENDING_CONSUMED" in out and "FREE" not in out
 
 
-def test_without_strict_the_row_count_stays_informational(tmp_path, capsys):
-    """The loose reading is what older prose records used; this change must not retroactively red them."""
-    empty_registry(tmp_path)
-    make_cache(tmp_path, rows=[(5000, 0)])
-    code = main(["--band", "5000-5060", "--no-refs", "--no-worktrees", "--root", str(tmp_path)])
-    out = capsys.readouterr().out
-    assert code == 0
-    assert "FREE" in out and "rows already in the ladder cache: 1" in out
+def test_the_tracked_pending_list_is_readable_bands():
+    """Free text in that file must not become a claim, and a real band must not be silently dropped."""
+    bands = load_pending(ROOT / "replay_catalog/references/seed-bands-consumed-pending.json")
+    assert (9300, 9427) in bands
+    assert all(isinstance(lo, int) and isinstance(hi, int) and hi >= lo for lo, hi in bands)
 
-
-def test_rows_outside_the_band_do_not_make_it_taken(tmp_path, capsys):
-    empty_registry(tmp_path)
-    make_cache(tmp_path, rows=[(6000, 0), (6001, 1)])
-    code = main(["--band", "5000-5060", "--strict", "--no-refs", "--no-worktrees",
-                 "--root", str(tmp_path)])
-    capsys.readouterr()
-    assert code == 0

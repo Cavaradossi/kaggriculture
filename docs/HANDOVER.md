@@ -212,7 +212,7 @@ mkdir -p .scratch
 |---|---|---|
 | 跑全量验证 | `pytest`＋`boundary_scan.py`＋`smoke720.py`＋`package.py` | 全量约 **165 秒**；**通过/失败数以你这次跑出来的为准，本文件不记**（已知的一处红见 §7 第 4 行） |
 | 配对强度判定（adopt/kill 唯一正门） | `winrate_gate.py` | 种子带**必须显式给**，默认带已删；`--allow-inconclusive` 只放松 `INCONCLUSIVE` 这一种判定（它曾把判负一起放过，`winrate_gate.py:476` 起记着这次修正），判负与判崩仍退非零 |
-| 天梯／面板 | `oss_ladder.py` → `oss_panel_edge_statistics.py` | 实测吞吐 **≈91 局/分钟 @14 worker**（14 支两两 91 对＝1,456 局跑完 16 分钟，0 错 0 非法）；**不指定带次时它用自己那份历史带**，那份带缓存里已有约 7,900 行而 `check_seed_band_free.py` 看不见 ⇒ 不能当"未见带"用；**每行现带 `entry` 字段记录实际跑的是哪个可调用体**，没有该字段的行是 2026-09-28 之前打的，不得与有字段的行混在同一比较 |
+| 天梯／面板 | `oss_ladder.py` → `oss_panel_edge_statistics.py` | 实测吞吐 **≈91 局/分钟 @14 worker**（14 支两两 91 对＝1,456 局跑完 16 分钟，0 错 0 非法）；**不指定带次时它用自己那份历史带**，那份带缓存里已有约 7,900 行，设了 `KAG_OSS_LADDER_ROOT` 时检查器会数到它们并判 `SEEDS_ALREADY_PLAYED`，没设就只报 `CACHE_UNREADABLE` ⇒ 不能当"未见带"用（§6）；**每行现带 `entry` 字段记录实际跑的是哪个可调用体**，没有该字段的行是 2026-09-28 之前打的，不得与有字段的行混在同一比较 |
 | 入口口径审计 | `ladder_entry_audit.py` | `audit` 逐载荷比"Kaggle 会跑的最后一个可调用体 vs `module.agent`"（exec 不了的标 `needs_human_review`，不算相同）；`coverage` 数一条边的缓存行有多少带/不带 `entry` ⇒ 混带即 `mixed_band: true`。命令拼写在 `docs/BLUEPRINT.md` §4.1 |
 | 选种子带 | `check_seed_band_free.py` | 秒级；真源 `src/agent/experiments/prereg/seed_registry.json`；未登记的带见 §6 |
 | 上传前最后一道闸 | `submission_guard.py` | 秒级；包哈希＋`fingerprint_v1`＋latest-two＋restore 五条件 |
@@ -234,12 +234,15 @@ mkdir -p .scratch
 `kaggle_environments.agent.get_last_callable`）；**`PYTHONHASHSEED=0` 必须在子进程启动前设**（函数体内设是空操作，24 个工具这么写过）；
 **同名开源包的"层"不能按 `def agent` 数**（v53 真入口是 `_e363_agent`、population 是 `v15_submission_entry`）。
 
-## 6. 种子带：真源在 registry，未登记的住在这里
+## 6. 种子带：真源在 registry，未登记的住在这里，两者检查器都读
 
-跑前 `.venv/Scripts/python.exe tools/check_seed_band_free.py --strict --band <LO-HI>`（退出 3＝已被占）。**正式登记归操作者**
-（写进 `src/agent/experiments/prereg/seed_registry.json`）。已消费但尚未登记的带次列在
-`replay_catalog/references/seed-bands-consumed-pending.json`——`check_seed_band_free.py` 看不见那个文件，
-所以在操作者并入之前，任何接手方都必须把里面列的带当"已用过"，否则所谓"第二条独立带次复现"是假的。
+跑前带次要给全：`KAG_OSS_LADDER_ROOT=D:/project/kaggriculture .venv/Scripts/python.exe tools/check_seed_band_free.py --strict --band <LO-HI>`。
+**正式登记归操作者**（写进 `src/agent/experiments/prereg/seed_registry.json`）。已消费但尚未登记的带次列在
+`replay_catalog/references/seed-bands-consumed-pending.json`，检查器现在**既读那个文件**（判 `PENDING_CONSUMED`），
+**也数缓存里已有的行**（判 `SEEDS_ALREADY_PLAYED`）——2026-09-29 实测 51 条待登记带次全部可见。
+退出码含义：**0＝FREE**；**1＝BLOCKED／SEEDS_ALREADY_PLAYED／PENDING_CONSUMED**（带次已被消费，与有没有加 `--strict` 无关）；
+`--strict` 下另有 **3＝CLAIMED_HERE_ONLY**（本检出自己占的）和 **1＝CACHE_UNREADABLE**（没设 `KAG_OSS_LADDER_ROOT`，
+读不到缓存就不能宣布"没打过"）。把带次已被消费的种子当"第二条独立带次复现"是假的。
 探针 seed 一律避开登记带；曾有冒烟 seed 混进正式带，把 8 簇读成 9 簇。
 
 ## 7. 不归接手方的四件事（缺一句就别动）
@@ -267,7 +270,9 @@ mkdir -p .scratch
 另两处本轮查到但没修的：根目录 `sub.tar.gz` 与 `dist/sub-oss-0909-isolated-56146840.tar.gz` 同哈希
 （`3a728681…`），可这个哈希不在任何被跟踪文件里（`ART-OSS-0909-ISOLATED` 行缺 `package_sha256`）
 ⇒ 按现有登记它过不了 `submission_guard` 的哈希核对；以及 `tools/oss_ladder.py` 不传 `--seed-band` 时
-会静默使用它自己那份历史带，那份带在缓存里已有约 7,900 行而 `check_seed_band_free.py` 看不见（§5 已警告）。
+会静默使用它自己那份历史带（那份带在缓存里约 7,900 行）。后半句已在 2026-09-29 改掉一半：带次若被这样默认掉，
+`check_seed_band_free.py` 现在会把缓存里的行数出来并判 `SEEDS_ALREADY_PLAYED`（前提是 `KAG_OSS_LADDER_ROOT`
+指向那个检出，§6），但**`oss_ladder.py` 自己仍然不要求显式带次**，所以默认带这件事仍归下一次修。
 **归档正文断档是制度选择不是丢记录**：`docs/EXPERIMENT_HISTORY.md` 的日期节按新在前排列，`grep -n "^### 2026-09-" docs/EXPERIMENT_HISTORY.md | head -1`
 读到的是 `### 2026-09-20`，09-21 之后没有新节，`docs/history/*` 对 09-24…27 是 0 条；这两周的判定住在 `docs/RESEARCH.md` 与 `docs/CLOSED_AXES.md`，
 逐臂产物按 §5 那条取回命令拿。Sprint regime 暂停的正是"实验历史索引"这道手续。
