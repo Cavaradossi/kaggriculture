@@ -1,0 +1,181 @@
+{
+  "kind": "research-4.44-within-episode-item-decomposition",
+  "captured_at": "2026-09-29T01:39:10Z",
+  "source": "python src/agent/experiments/results/top-tier-cash-decomposition/item_gap_decomposition.py --which top10",
+  "which_tier": "top10",
+  "episodes_decomposed": 129,
+  "pair_types": {
+    "tier_vs_field": 129,
+    "tier_vs_tier": 0
+  },
+  "mean_paired_gap_by_pair_type": {
+    "tier_vs_field": 4562,
+    "tier_vs_tier": null
+  },
+  "skipped": {
+    "not_reproducing": 0,
+    "no_tier_seat_in_episode": 0,
+    "errors": 0
+  },
+  "closure": {
+    "episodes": 129,
+    "identity": "gap = (tier revenue - field revenue) - (tier outflow - field outflow), outflow positive",
+    "residual_mean": 0.0,
+    "residual_max_abs": 0.0,
+    "residual_ok_within_rounding": true,
+    "mean_revenue_gap": -470.2,
+    "revenue_gap_se": 2842.6,
+    "mean_outflow_gap": -5032.4,
+    "outflow_gap_se": 2738.3,
+    "outflow_by_verb_per_episode": {
+      "BUY_PRODUCT": {
+        "tier": 9035,
+        "field": 14043,
+        "gap": -5008,
+        "tier_units": 242.6,
+        "field_units": 384.4
+      },
+      "BUY_ANIMAL": {
+        "tier": 7746,
+        "field": 7850,
+        "gap": -104,
+        "tier_units": 18.6,
+        "field_units": 18.6
+      },
+      "BUY_SEED": {
+        "tier": 7208,
+        "field": 7173,
+        "gap": 35,
+        "tier_units": 274.2,
+        "field_units": 259.8
+      },
+      "HIRE": {
+        "tier": 5230,
+        "field": 5371,
+        "gap": -141,
+        "tier_units": 285.3,
+        "field_units": 282.8
+      },
+      "BUY_LAND": {
+        "tier": 3713,
+        "field": 3527,
+        "gap": 186,
+        "tier_units": 2.2,
+        "field_units": 2.1
+      }
+    }
+  },
+  "mean_paired_gap": 4562,
+  "median_paired_gap": 4700,
+  "per_item": [
+    {
+      "item": "WHEAT",
+      "episodes": 129,
+      "gap_total": -2508,
+      "units_term_total": -2900,
+      "price_term_total": -259,
+      "interaction_total": 650,
+      "tier_units_per_episode": 524.3,
+      "field_units_per_episode": 619.1,
+      "tier_median_price": 35.8,
+      "field_median_price": 34.7
+    },
+    {
+      "item": "FERTILIZER",
+      "episodes": 129,
+      "gap_total": -1783,
+      "units_term_total": -2397,
+      "price_term_total": 1079,
+      "interaction_total": -465,
+      "tier_units_per_episode": 231.2,
+      "field_units_per_episode": 279.2,
+      "tier_median_price": 58.0,
+      "field_median_price": 53.7
+    },
+    {
+      "item": "STRAWBERRY",
+      "episodes": 129,
+      "gap_total": 1285,
+      "units_term_total": 158,
+      "price_term_total": 1260,
+      "interaction_total": -133,
+      "tier_units_per_episode": 212.8,
+      "field_units_per_episode": 211.9,
+      "tier_median_price": 136.0,
+      "field_median_price": 131.4
+    },
+    {
+      "item": "EGG",
+      "episodes": 115,
+      "gap_total": 1168,
+      "units_term_total": -722,
+      "price_term_total": -567,
+      "interaction_total": 2457,
+      "tier_units_per_episode": 116.3,
+      "field_units_per_episode": 94.4,
+      "tier_median_price": 51.05,
+      "field_median_price": 49.6
+    },
+    {
+      "item": "WOOL",
+      "episodes": 129,
+      "gap_total": 1041,
+      "units_term_total": -61,
+      "price_term_total": 1279,
+      "interaction_total": -177,
+      "tier_units_per_episode": 144.9,
+      "field_units_per_episode": 145.7,
+      "tier_median_price": 125.2,
+      "field_median_price": 110.4
+    },
+    {
+      "item": "MELON",
+      "episodes": 129,
+      "gap_total": -680,
+      "units_term_total": -931,
+      "price_term_total": 764,
+      "interaction_total": -513,
+      "tier_units_per_episode": 71.7,
+      "field_units_per_episode": 77.9,
+      "tier_median_price": 201.2,
+      "field_median_price": 198.2
+    },
+    {
+      "item": "TOMATO",
+      "episodes": 124,
+      "gap_total": 446,
+      "units_term_total": -1248,
+      "price_term_total": -342,
+      "interaction_total": 2036,
+      "tier_units_per_episode": 71.0,
+      "field_units_per_episode": 66.5,
+      "tier_median_price": 70.75,
+      "field_median_price": 70.15
+    },
+    {
+      "item": "CARROT",
+      "episodes": 128,
+      "gap_total": 290,
+      "units_term_total": 85,
+      "price_term_total": -25,
+      "interaction_total": 230,
+      "tier_units_per_episode": 146.9,
+      "field_units_per_episode": 143.6,
+      "tier_median_price": 40.9,
+      "field_median_price": 40.7
+    },
+    {
+      "item": "MILK",
+      "episodes": 129,
+      "gap_total": 272,
+      "units_term_total": -187,
+      "price_term_total": 570,
+      "interaction_total": -111,
+      "tier_units_per_episode": 193.8,
+      "field_units_per_episode": 197.8,
+      "tier_median_price": 106.0,
+      "field_median_price": 97.2
+    }
+  ],
+  "note": "gap terms are per episode and already averaged; units_term uses the FIELD seat's realised price, price_term uses the FIELD seat's units, so the two plus interaction sum to the item's gap"
+}

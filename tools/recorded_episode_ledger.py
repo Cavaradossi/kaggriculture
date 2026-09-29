@@ -17,9 +17,12 @@ Offline tooling. It reads the engine's private bookkeeping, so nothing derived f
 is a legal online input.
 
 Usage:
-  python tools/recorded_episode_ledger.py <episode.json> [--ours OnlyFarms] [--json OUT]
+  python tools/recorded_episode_ledger.py <episode.json> [--json OUT]
   python tools/recorded_episode_ledger.py --batch DIR --out census.json \
       --max-seconds 900 --checkpoint done.json [--corrupt-control]
+
+Our seat is recognised from the team names (`tools/operator_identity.py`), not asked for on the
+command line; a driver that needs an arbitrary seat compares them by index.
 """
 from __future__ import annotations
 

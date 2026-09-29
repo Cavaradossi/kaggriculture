@@ -92,11 +92,35 @@ print(run_kaggle("competitions", "submission-limits", "kaggriculture", "--json")
 
 ### 3.4 评分机制的证据边界
 
-可以确认的链条是：validation episode 只检查运行错误；通过后以默认 rating
-加入相近 rating 的匹配池；后续 episode 按胜/负/平更新在线分数；截止后继续运行
+可以确认的链条是：validation episode 只检查运行错误；通过后以默认 rating 加入相近 rating 的匹配池；后续 episode 按胜/负/平更新在线分数；截止后继续运行
 并将 episode 统一放入 Bradley–Terry tournament。Bradley–Terry 是官方明确的
 终评聚合模型，不等于已公开的实时 ladder 更新公式。当前没有公开接口提供完整
 rating 历史、置信度或配对权重，因此只能用胜负、对手分层和 replay 做近似分析。
+
+**官方 Evaluation 原文（2026-09-29T00:51:29Z 现读 `<https://www.kaggle.com/competitions/kaggriculture/overview/evaluation>`，页面渲染后逐字抄）：**
+
+> "Each submission will play Episodes (games) against other bots on the ladder that have a similar skill rating. Over time, skill ratings will go up with wins
+> or down with losses, and even out with ties. To reduce the number of bots playing and ensure high-quality matching, **only the latest 2 submissions are
+> tracked. The latest 2 submissions are also used for final leaderboard evaluation.**"
+>
+> "Every bot submitted will continue to play episodes until the end of the competition, with **newer bots playing a much more frequent number of episodes**.
+> **On the leaderboard, only your best-scoring bot will be shown**, but you can track the progress of all of your submissions on your Submissions page."
+>
+> "**The actual coin difference in a match does not affect the rating change—only the win, loss, or tie outcome matters.**"
+>
+> "At the submission deadline, additional submissions will be locked. Games will continue to run for approximately two weeks to continue to reduce
+> uncertainty, especially for new agents. **A final Bradley-Terry tournament will be run on those episodes to produce the final leaderboard.**"
+
+由此钉死三件此前只靠观测推断的事，和一条仍然留着的余地：
+
+1. **队分口径＝两条里较强那条 bot**（"only your best-scoring bot will be shown"），不是两包合池。此前 §1 与台账里"取较大"的写法是观测，现在是官方语句。
+2. ⇒ **把弱槽换成一支与强槽同水平的字节，对名次没有增量**（max 不变）；唯一能涨的动作是**放进一支严格强于当前最强 bot 的字节**。
+   这条直接否掉了"用挑战者替掉 v53 本体槽位"这类安排的收益（`docs/RESEARCH.md` §4.43 的判定段已就地订正）。
+3. **"新 bot 攒局快得多"**是官方说法，与我们实测的攒局衰减（前 4 小时 15-21 局/时、之后 2-7 局/时）同向。
+4. **仍然留着的余地**：Final Evaluation 那句只说"在这些 episode 上跑一次 BT 锦标赛"，没有重复"取较强 bot"，所以**"终评按 bot 估分再取较大"是最有力、但非排他的读法**。
+   即便如此，两种读法下的行动结论这次是一致的：弱槽不加分（max 读法）或加分很少（合池读法里换强一点也只是把负贡献变小），
+   而**"金币差与评分变化无关、只看胜/负/平"**这条把目标从"每局多赚"明确改写成"**把薄负翻成胜**"。
+
 
 具体 submission 分数、排名和 latest-two 状态属于动态观测，不在本文维护；实际操作前通过 CLI 查询，并将真实上传记录写入 `SUBMISSIONS.md`。
 

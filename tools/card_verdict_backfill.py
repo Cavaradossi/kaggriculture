@@ -97,9 +97,10 @@ ARCHIVE_VERDICTS = {
         "train gate not passed 2026-09-03; branch executed, may not be re-run, thresholds may not be retuned",
     ),
     "e6_opp": (
-        "DECIDED_REJECT_TRAIN_GATE",
+        "ablation closed",
         "docs/history/foundation.md",
-        "second MELON pressure consumer produced no closed-loop behavioural difference; 0W/20D/0L against control",
+        "E6 行（同一份档案，`experiments/prereg/e6_opp.json` + 84 局）：经验规则未通过\"每类对手有正收益、无负配对\"的晋级门禁；"
+        "tracker 保留观测，消费者生产默认关闭",
     ),
     "reverify_survivor": (
         "DECIDED_NO_SURVIVOR_NO_WRONGLY_KILLED_CANDIDATE",
@@ -116,20 +117,18 @@ ARCHIVE_VERDICTS = {
         "docs/history/planning.md",
         "repaired harness recorded own+opp reward and stated incumbent head-to-head as the authoritative read; not run at decision time",
     ),
-    "day_option_compiler": (
-        "DECIDED_ACCEPT_FOUNDATION_PASS",
-        "docs/history/planning.md",
-        "results/day_option_compiler_001.json = FOUNDATION_PASS; production default unchanged",
-    ),
     "opening_book": (
-        "DECIDED_NO_PROMOTE_PRODUCTION_LAYER_STAYS_ON",
+        "FAIL_HOLDOUT",
         "src/agent/experiments/results/e1_rescue/decision.json",
-        "executable Wilson gate passed for opening_book=false but E1 prereg CVaR10 failed on holdout (33929 vs 45552)",
+        "candidates.opening_book_false.holdout.cvar_prereg: the executable Wilson gate passed on train/validation/holdout "
+        "but E1's prereg CVaR10 clause failed on holdout (33929.0 vs control 45562.0), so the record decides "
+        "\"NO_PROMOTE. ... Production opening_book stays true.\"",
     ),
     "opening_book_prefix": (
-        "DECIDED_NO_PROMOTE_PRODUCTION_LAYER_STAYS_ON",
-        "src/agent/experiments/results/e1_rescue/decision.json",
-        "prior evidence named by prereg/opening_book_retirement_gate.json; production opening_book stays true",
+        "DRAFT",
+        "src/agent/experiments/prereg/opening_book_retirement_gate.json",
+        "the gate card this lane names as its prior evidence still reads status=DRAFT, so the retirement was never decided; "
+        "E1 (`results/e1_rescue/decision.json`) leaves production opening_book true",
     ),
 }
 
@@ -172,6 +171,24 @@ def archive_verbatim_verdict(md_ref, card):
             return tokens[0]
     return None
 
+
+
+def entry_names_the_card(md_ref, card, label):
+    """Is `label` written byte-for-byte in an archive entry that names this card?
+
+    `verbatim_in_source` asks the same question later; this is the version that runs while a
+    verdict is still being chosen. The e6_opp case needs it: the archive records that lane's
+    disposition in a table row, so the token extractor in `archive_verbatim_verdict` has nothing
+    to find, and without this fallback a card whose conclusion is plainly on the page would be
+    stamped `UNRESOLVED_NO_RECORD`.
+    """
+    path = ROOT / md_ref
+    if not path.is_file():
+        return False
+    body = path.read_text(encoding="utf-8")
+    hyphen = card.replace("_", "-")
+    return any(label in entry for entry in ENTRY_BLOCK.findall(body)
+               if "prereg/%s.json" % card in entry or "prereg/%s.json" % hyphen in entry)
 
 
 def detect_indent(text: str) -> int:
@@ -406,10 +423,11 @@ def reference_evidence(name: str) -> list[Path]:
 def resolve(name: str, doc: dict):
     """Resolve one card's verdict. Returns (status, decision_ref, source, summary) or None.
 
-    Priority: `results/<name>.json` -> `results/<dir>/decision.json` (including the renamed
-    directories in `RESULT_DIR_ALIASES`) -> `ARCHIVE_VERDICTS` -> captured-evidence records
-    under `replay_catalog/references/` -> a decision-bearing field already inside the card.
-    Archive beats the evidence records so that no already-recorded conclusion changes.
+    Priority: `results/<name>.json` -> `results/<name>_NNN.json` -> `results/<dir>/decision.json`
+    (including the renamed directories in `RESULT_DIR_ALIASES`) -> `ARCHIVE_VERDICTS` ->
+    captured-evidence records under `replay_catalog/references/` -> a decision-bearing field
+    already inside the card. Archive beats the evidence records so that no already-recorded
+    conclusion changes.
     """
     flat = RESULTS / f"{name}.json"
     if flat.exists():
@@ -421,6 +439,21 @@ def resolve(name: str, doc: dict):
                 value if isinstance(value, str) else summarise(value, 120),
                 str(flat.relative_to(ROOT)).replace("\\", "/"),
                 f"results/{name}.json field `{field}`",
+                evidence_summary(record),
+            )
+
+    # Numbered result files (`<card>_001.json`) are the same card: measured on
+    # `day_option_compiler`, whose `FOUNDATION_PASS` sits in `results/day_option_compiler_001.json`
+    # while this resolver only looked for `results/day_option_compiler.json`.
+    for numbered in sorted(RESULTS.glob("%s_[0-9][0-9][0-9].json" % name)):
+        record = read_json(numbered)
+        found = verdict_in(record)
+        if found:
+            field, value = found
+            return (
+                value if isinstance(value, str) else summarise(value, 120),
+                str(numbered.relative_to(ROOT)).replace("\\", "/"),
+                "results/%s field `%s`" % (numbered.name, field),
                 evidence_summary(record),
             )
 
@@ -444,6 +477,11 @@ def resolve(name: str, doc: dict):
         status, source, summary = ARCHIVE_VERDICTS[name]
         if source.endswith(".md"):
             verbatim = archive_verbatim_verdict(source, name)
+            if verbatim is None and entry_names_the_card(source, name, status):
+                # The archive records its dispositions in table prose rather than in a backticked
+                # 决策 line, so the token extractor finds nothing. A label quoted byte-for-byte from
+                # the entry that names this card is still a quote, not a restyling.
+                verbatim = status
             if verbatim is None:
                 return (
                     UNRESOLVED_VERDICT, source,
