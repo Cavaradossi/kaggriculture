@@ -7,12 +7,18 @@ losses diverged from the first turn. That is a testable shape claim, and it is a
 from everything this repository has measured before: section 4.26 closed choosing a takeover moment by
 replay *shape score*, which is about value, not about where two policies part company.
 
-What is compared per step is the **choice multiset**: the farmer's action, the action of each worker
+What is compared per step is the **choice sequence**: the farmer's action, the action of each worker
 unit, and the market orders with item and quantity - each taken from that seat's own action record, so no
 action is ever interpreted across seats (docs/MODELING.md 8.4.2 item 4: field verbs act on the tile under
 the unit and moves are absolute directions, so a transplanted stream is a different program). Because of
 that this is a choice-divergence ruler, not a path-geometry ruler: identical farm layouts are not assumed,
 and "the same verb on a different tile" still counts as agreement.
+
+Order is part of the choice, not noise in it. The engine fills one turn's market block in sequence and
+re-prices after every fill, so swapped orders are different decisions; the first version of this ruler
+compared multisets and therefore reported a real 100-coin loss as "identical play". `agreement_overall`
+is sequence-exact, `agreement_ignoring_order_overall` and `order_only_steps` keep the old, looser signal
+visible so a difference in ordering can be told apart from a difference in content.
 
 The ruler proves itself before it speaks. Two synthetic controls run first, on every invocation:
 identical streams must agree everywhere with no divergence step, and one changed verb at step k must
@@ -67,9 +73,20 @@ def action_records(record):
     return out
 
 
+def sequence(record):
+    """What this seat chose this step, **in the order the engine was handed it**.
+
+    This is the comparison, not the multiset: a turn's market block is filled in sequence and the price
+    is refreshed after each fill, so `[SELL FERTILIZER 9, SELL WOOL 11]` and the same two orders swapped
+    are two different decisions. The first version of this ruler compared multisets, which is how a
+    100-coin loss got reported as "identical play" - five of that game's rows differ in exactly this way.
+    """
+    return tuple("%s:%s" % (channel, "|".join(tokens)) for channel, tokens in action_records(record))
+
+
 def choice_signature(record):
-    """Canonical multiset of what this seat chose this step, read from its own action record."""
-    return Counter("%s:%s" % (channel, "|".join(tokens)) for channel, tokens in action_records(record))
+    """The same choices ignoring their order. Kept because it separates 'reordered' from 'changed'."""
+    return Counter(sequence(record))
 
 
 def _verb_multiset(record):
@@ -77,6 +94,10 @@ def _verb_multiset(record):
 
 
 def same_choice(left, right):
+    return sequence(left) == sequence(right)
+
+
+def same_choice_ignoring_order(left, right):
     return choice_signature(left) == choice_signature(right)
 
 
@@ -120,6 +141,8 @@ def _step_classes(left, right):
     """
     left_verbs, right_verbs = _verb_multiset(left), _verb_multiset(right)
     if left_verbs == right_verbs:
+        if choice_signature(left) == choice_signature(right):
+            return {"order_only"}
         return {"same_verb_different_arguments"}
     touched = set()
     for (channel, verb) in (left_verbs - right_verbs) + (right_verbs - left_verbs):
@@ -199,8 +222,15 @@ def measure(episode, our_seat=0):
     pooled = Counter()
     for day in day_classes:
         pooled.update(day["classes"])
+    order_only = sum(1 for index in range(steps)
+                     if same_choice_ignoring_order(left[index], right[index])
+                     and not same_choice(left[index], right[index]))
     return {"steps_compared": steps,
             "agreement_overall": round(sum(1 for ok in agreement if ok) / steps, 6) if steps else None,
+            "agreement_ignoring_order_overall":
+                round(sum(1 for index in range(steps)
+                          if same_choice_ignoring_order(left[index], right[index])) / steps, 6) if steps else None,
+            "order_only_steps": order_only,
             "first_divergence_step": first,
             "first_divergence_day": (first // STEPS_PER_DAY + 1) if first is not None else None,
             "first_divergence_hour_in_day": (first % STEPS_PER_DAY) if first is not None else None,

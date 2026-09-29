@@ -1,23 +1,31 @@
 {
  "kind": "fertiliser-substitution-chances",
+ "captured_at": "2026-09-29T11:31:53Z",
+ "source": "fertiliser_substitution_census.py --episode-list .scratch/own_all.txt --ours-only --out src/agent/experiments/results/action-divergence-in-thin-losses/fertiliser_chances_ours.json",
  "games": 190,
  "seat_games": 190,
  "ours_only": true,
  "refused": 0,
- "chances_per_seat_game": 711.1,
- "fertilize_actions_per_seat_game": 112.0,
- "fertilize_taken_under_lapsed_cover_per_seat_game": 0.9,
+ "chances_per_seat_game": 599.4,
+ "chances_on_lapsed_tile_per_seat_game": 443.4,
+ "chances_on_still_covered_tile_per_seat_game": 156.0,
+ "gratis_chances_per_seat_game": 118.8,
+ "fertilize_attempted_per_seat_game": 113.2,
+ "fertilize_executed_per_seat_game": 112.2,
+ "fertilize_effective_per_seat_game": 111.8,
+ "fertilize_taken_under_lapsed_cover_per_seat_game": 112.5,
  "chance_verbs_per_seat_game": {
-  "EAST": 88.9,
-  "HARVEST": 30.5,
-  "IDLE": 5.7,
-  "NORTH": 134.4,
-  "PICKUP": 11.4,
+  "DIG": 4.0,
+  "DROP": 0.0,
+  "EAST": 53.9,
+  "HARVEST": 69.7,
+  "IDLE": 8.5,
+  "NORTH": 78.9,
   "PLACE": 0.8,
-  "PLANT": 54.4,
-  "SOUTH": 77.2,
-  "WATER": 191.6,
-  "WEST": 116.3
+  "PLANT": 0.9,
+  "SOUTH": 66.6,
+  "WATER": 238.4,
+  "WEST": 77.7
  },
  "per_game": [
   {
@@ -28,19 +36,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 380,
-     "fertilize_actions": 99,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 282,
+     "gratis_chances": 241,
+     "fertilize_attempted": 99,
+     "fertilize_executed": 98,
+     "fertilize_effective": 98,
+     "fertilize_actions_taken_under_lapsed_cover": 99,
+     "chances_on_lapsed_tile": 207,
+     "chances_on_still_covered_tile": 75,
      "chance_verbs": {
-      "NORTH": 81,
-      "WEST": 60,
-      "WATER": 78,
-      "EAST": 68,
-      "PLANT": 18,
-      "IDLE": 6,
-      "SOUTH": 50,
-      "PICKUP": 9,
-      "HARVEST": 10
+      "EAST": 38,
+      "WATER": 95,
+      "WEST": 34,
+      "NORTH": 38,
+      "HARVEST": 23,
+      "SOUTH": 34,
+      "IDLE": 16,
+      "DIG": 4
      }
     }
    }
@@ -53,19 +65,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 427,
-     "fertilize_actions": 98,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 329,
+     "gratis_chances": 244,
+     "fertilize_attempted": 98,
+     "fertilize_executed": 98,
+     "fertilize_effective": 98,
+     "fertilize_actions_taken_under_lapsed_cover": 98,
+     "chances_on_lapsed_tile": 252,
+     "chances_on_still_covered_tile": 77,
      "chance_verbs": {
-      "NORTH": 90,
-      "WEST": 85,
-      "WATER": 82,
-      "EAST": 61,
-      "PLANT": 20,
-      "IDLE": 14,
-      "SOUTH": 57,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 25,
+      "WATER": 104,
+      "WEST": 33,
+      "NORTH": 58,
+      "HARVEST": 22,
+      "SOUTH": 60,
+      "IDLE": 23,
+      "DIG": 4
      }
     }
    }
@@ -78,19 +94,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 366,
-     "fertilize_actions": 94,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 274,
+     "gratis_chances": 191,
+     "fertilize_attempted": 94,
+     "fertilize_executed": 92,
+     "fertilize_effective": 92,
+     "fertilize_actions_taken_under_lapsed_cover": 93,
+     "chances_on_lapsed_tile": 211,
+     "chances_on_still_covered_tile": 63,
      "chance_verbs": {
-      "NORTH": 75,
-      "WEST": 51,
-      "WATER": 74,
-      "EAST": 71,
-      "PLANT": 19,
-      "IDLE": 10,
-      "SOUTH": 48,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 34,
+      "WATER": 96,
+      "WEST": 31,
+      "NORTH": 33,
+      "HARVEST": 24,
+      "SOUTH": 31,
+      "IDLE": 21,
+      "DIG": 4
      }
     }
    }
@@ -103,20 +123,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 829,
-     "fertilize_actions": 107,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 724,
+     "gratis_chances": 79,
+     "fertilize_attempted": 107,
+     "fertilize_executed": 105,
+     "fertilize_effective": 105,
+     "fertilize_actions_taken_under_lapsed_cover": 106,
+     "chances_on_lapsed_tile": 569,
+     "chances_on_still_covered_tile": 155,
      "chance_verbs": {
-      "NORTH": 149,
-      "WEST": 132,
-      "WATER": 241,
-      "EAST": 94,
-      "PLANT": 66,
-      "IDLE": 7,
-      "SOUTH": 91,
-      "HARVEST": 37,
+      "EAST": 65,
+      "WATER": 299,
+      "WEST": 91,
+      "NORTH": 88,
+      "HARVEST": 86,
+      "SOUTH": 79,
+      "IDLE": 9,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -129,20 +154,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 853,
-     "fertilize_actions": 112,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 742,
+     "gratis_chances": 78,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 111,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 581,
+     "chances_on_still_covered_tile": 161,
      "chance_verbs": {
-      "NORTH": 157,
-      "WEST": 138,
-      "WATER": 243,
-      "EAST": 100,
-      "PLANT": 66,
-      "IDLE": 7,
-      "SOUTH": 91,
-      "HARVEST": 39,
+      "EAST": 67,
+      "WATER": 303,
+      "WEST": 96,
+      "NORTH": 93,
+      "HARVEST": 88,
+      "SOUTH": 79,
+      "IDLE": 9,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -155,20 +185,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 858,
-     "fertilize_actions": 119,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 739,
+     "gratis_chances": 77,
+     "fertilize_attempted": 119,
+     "fertilize_executed": 119,
+     "fertilize_effective": 119,
+     "fertilize_actions_taken_under_lapsed_cover": 119,
+     "chances_on_lapsed_tile": 573,
+     "chances_on_still_covered_tile": 166,
      "chance_verbs": {
-      "NORTH": 150,
-      "WEST": 134,
-      "WATER": 242,
-      "EAST": 109,
-      "PLANT": 66,
-      "IDLE": 5,
-      "SOUTH": 101,
-      "HARVEST": 39,
+      "EAST": 68,
+      "WATER": 301,
+      "WEST": 92,
+      "NORTH": 90,
+      "HARVEST": 88,
+      "SOUTH": 86,
+      "IDLE": 7,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -181,20 +216,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 854,
-     "fertilize_actions": 110,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 744,
+     "gratis_chances": 110,
+     "fertilize_attempted": 110,
+     "fertilize_executed": 110,
+     "fertilize_effective": 110,
+     "fertilize_actions_taken_under_lapsed_cover": 110,
+     "chances_on_lapsed_tile": 610,
+     "chances_on_still_covered_tile": 134,
      "chance_verbs": {
-      "NORTH": 150,
-      "WEST": 118,
-      "WATER": 262,
-      "EAST": 110,
-      "PLANT": 66,
-      "IDLE": 7,
-      "SOUTH": 86,
-      "HARVEST": 39,
+      "EAST": 70,
+      "WATER": 324,
+      "WEST": 82,
+      "NORTH": 88,
+      "HARVEST": 88,
+      "SOUTH": 76,
+      "IDLE": 9,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 15
+      "DIG": 4
      }
     }
    }
@@ -207,20 +247,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 854,
-     "fertilize_actions": 113,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 741,
+     "gratis_chances": 79,
+     "fertilize_attempted": 113,
+     "fertilize_executed": 113,
+     "fertilize_effective": 113,
+     "fertilize_actions_taken_under_lapsed_cover": 113,
+     "chances_on_lapsed_tile": 572,
+     "chances_on_still_covered_tile": 169,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 134,
-      "WATER": 243,
-      "EAST": 104,
-      "PLANT": 66,
-      "IDLE": 7,
-      "SOUTH": 97,
-      "HARVEST": 39,
+      "EAST": 68,
+      "WATER": 304,
+      "WEST": 92,
+      "NORTH": 90,
+      "HARVEST": 88,
+      "SOUTH": 83,
+      "IDLE": 9,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -233,19 +278,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 332,
-     "fertilize_actions": 68,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 264,
+     "gratis_chances": 245,
+     "fertilize_attempted": 68,
+     "fertilize_executed": 68,
+     "fertilize_effective": 68,
+     "fertilize_actions_taken_under_lapsed_cover": 68,
+     "chances_on_lapsed_tile": 214,
+     "chances_on_still_covered_tile": 50,
      "chance_verbs": {
-      "NORTH": 73,
-      "WEST": 38,
-      "WATER": 78,
-      "EAST": 63,
-      "PLANT": 18,
-      "IDLE": 8,
-      "SOUTH": 37,
-      "PICKUP": 7,
-      "HARVEST": 10
+      "EAST": 37,
+      "WATER": 98,
+      "WEST": 23,
+      "NORTH": 35,
+      "HARVEST": 23,
+      "SOUTH": 27,
+      "IDLE": 17,
+      "DIG": 4
      }
     }
    }
@@ -258,19 +307,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 379,
-     "fertilize_actions": 99,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 281,
+     "gratis_chances": 201,
+     "fertilize_attempted": 99,
+     "fertilize_executed": 98,
+     "fertilize_effective": 98,
+     "fertilize_actions_taken_under_lapsed_cover": 99,
+     "chances_on_lapsed_tile": 207,
+     "chances_on_still_covered_tile": 74,
      "chance_verbs": {
-      "NORTH": 79,
-      "WEST": 59,
-      "WATER": 78,
-      "EAST": 68,
-      "PLANT": 18,
-      "IDLE": 8,
-      "SOUTH": 50,
-      "PICKUP": 9,
-      "HARVEST": 10
+      "EAST": 38,
+      "WATER": 96,
+      "WEST": 33,
+      "NORTH": 39,
+      "HARVEST": 23,
+      "SOUTH": 31,
+      "IDLE": 17,
+      "DIG": 4
      }
     }
    }
@@ -283,20 +336,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 851,
-     "fertilize_actions": 125,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 729,
+     "gratis_chances": 141,
+     "fertilize_attempted": 125,
+     "fertilize_executed": 124,
+     "fertilize_effective": 122,
+     "fertilize_actions_taken_under_lapsed_cover": 123,
+     "chances_on_lapsed_tile": 553,
+     "chances_on_still_covered_tile": 176,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 123,
-      "WATER": 252,
-      "EAST": 121,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 87,
-      "HARVEST": 36,
+      "EAST": 72,
+      "WATER": 309,
+      "WEST": 87,
+      "NORTH": 90,
+      "HARVEST": 85,
+      "SOUTH": 73,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 16
+      "DIG": 4
      }
     }
    }
@@ -309,20 +367,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 820,
-     "fertilize_actions": 123,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 700,
+     "gratis_chances": 79,
+     "fertilize_attempted": 123,
+     "fertilize_executed": 122,
+     "fertilize_effective": 120,
+     "fertilize_actions_taken_under_lapsed_cover": 121,
+     "chances_on_lapsed_tile": 514,
+     "chances_on_still_covered_tile": 186,
      "chance_verbs": {
-      "NORTH": 155,
-      "WEST": 137,
-      "WATER": 226,
-      "EAST": 98,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 63,
+      "WATER": 280,
+      "WEST": 98,
+      "NORTH": 91,
+      "HARVEST": 85,
+      "SOUTH": 70,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -335,20 +398,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 856,
-     "fertilize_actions": 120,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 737,
+     "gratis_chances": 76,
+     "fertilize_attempted": 120,
+     "fertilize_executed": 119,
+     "fertilize_effective": 119,
+     "fertilize_actions_taken_under_lapsed_cover": 120,
+     "chances_on_lapsed_tile": 576,
+     "chances_on_still_covered_tile": 161,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 139,
-      "WATER": 239,
-      "EAST": 105,
-      "PLANT": 66,
-      "IDLE": 7,
-      "SOUTH": 97,
-      "HARVEST": 39,
+      "EAST": 64,
+      "WATER": 299,
+      "WEST": 98,
+      "NORTH": 91,
+      "HARVEST": 88,
+      "SOUTH": 81,
+      "IDLE": 9,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -361,20 +429,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 842,
-     "fertilize_actions": 105,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 737,
+     "gratis_chances": 77,
+     "fertilize_attempted": 105,
+     "fertilize_executed": 105,
+     "fertilize_effective": 105,
+     "fertilize_actions_taken_under_lapsed_cover": 105,
+     "chances_on_lapsed_tile": 572,
+     "chances_on_still_covered_tile": 165,
      "chance_verbs": {
-      "NORTH": 156,
-      "WEST": 134,
-      "WATER": 243,
-      "EAST": 98,
-      "PLANT": 66,
-      "IDLE": 7,
-      "SOUTH": 87,
-      "HARVEST": 39,
+      "EAST": 67,
+      "WATER": 304,
+      "WEST": 92,
+      "NORTH": 92,
+      "HARVEST": 88,
+      "SOUTH": 78,
+      "IDLE": 9,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -387,19 +460,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 330,
-     "fertilize_actions": 68,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 262,
+     "gratis_chances": 250,
+     "fertilize_attempted": 68,
+     "fertilize_executed": 68,
+     "fertilize_effective": 68,
+     "fertilize_actions_taken_under_lapsed_cover": 68,
+     "chances_on_lapsed_tile": 212,
+     "chances_on_still_covered_tile": 50,
      "chance_verbs": {
-      "NORTH": 73,
-      "WEST": 37,
-      "WATER": 78,
-      "EAST": 62,
-      "PLANT": 18,
-      "IDLE": 8,
-      "SOUTH": 37,
-      "PICKUP": 7,
-      "HARVEST": 10
+      "EAST": 37,
+      "WATER": 98,
+      "WEST": 23,
+      "NORTH": 35,
+      "HARVEST": 23,
+      "SOUTH": 25,
+      "IDLE": 17,
+      "DIG": 4
      }
     }
    }
@@ -412,20 +489,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 842,
-     "fertilize_actions": 121,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 725,
+     "gratis_chances": 80,
+     "fertilize_attempted": 121,
+     "fertilize_executed": 120,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 544,
+     "chances_on_still_covered_tile": 181,
      "chance_verbs": {
-      "NORTH": 157,
-      "WEST": 137,
-      "WATER": 237,
-      "EAST": 102,
-      "PLANT": 65,
-      "IDLE": 5,
-      "SOUTH": 88,
-      "HARVEST": 37,
+      "EAST": 65,
+      "WATER": 294,
+      "WEST": 101,
+      "NORTH": 93,
+      "HARVEST": 87,
+      "SOUTH": 72,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -438,19 +520,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 328,
-     "fertilize_actions": 61,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 267,
+     "gratis_chances": 245,
+     "fertilize_attempted": 61,
+     "fertilize_executed": 61,
+     "fertilize_effective": 61,
+     "fertilize_actions_taken_under_lapsed_cover": 61,
+     "chances_on_lapsed_tile": 217,
+     "chances_on_still_covered_tile": 50,
      "chance_verbs": {
-      "NORTH": 71,
-      "WEST": 39,
-      "WATER": 80,
-      "EAST": 59,
-      "PLANT": 18,
-      "IDLE": 8,
-      "SOUTH": 36,
-      "PICKUP": 7,
-      "HARVEST": 10
+      "EAST": 37,
+      "WATER": 100,
+      "WEST": 23,
+      "NORTH": 35,
+      "HARVEST": 23,
+      "SOUTH": 27,
+      "IDLE": 18,
+      "DIG": 4
      }
     }
    }
@@ -463,19 +549,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 326,
-     "fertilize_actions": 61,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 265,
+     "gratis_chances": 250,
+     "fertilize_attempted": 61,
+     "fertilize_executed": 61,
+     "fertilize_effective": 61,
+     "fertilize_actions_taken_under_lapsed_cover": 61,
+     "chances_on_lapsed_tile": 215,
+     "chances_on_still_covered_tile": 50,
      "chance_verbs": {
-      "NORTH": 71,
-      "WEST": 38,
-      "WATER": 80,
-      "EAST": 58,
-      "PLANT": 18,
-      "IDLE": 8,
-      "SOUTH": 36,
-      "PICKUP": 7,
-      "HARVEST": 10
+      "EAST": 37,
+      "WATER": 100,
+      "WEST": 23,
+      "NORTH": 35,
+      "HARVEST": 23,
+      "SOUTH": 25,
+      "IDLE": 18,
+      "DIG": 4
      }
     }
    }
@@ -488,19 +578,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 390,
-     "fertilize_actions": 99,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 291,
+     "gratis_chances": 226,
+     "fertilize_attempted": 99,
+     "fertilize_executed": 99,
+     "fertilize_effective": 99,
+     "fertilize_actions_taken_under_lapsed_cover": 99,
+     "chances_on_lapsed_tile": 216,
+     "chances_on_still_covered_tile": 75,
      "chance_verbs": {
-      "NORTH": 82,
-      "WEST": 59,
-      "WATER": 82,
-      "EAST": 69,
-      "PLANT": 18,
-      "IDLE": 8,
-      "SOUTH": 53,
-      "PICKUP": 9,
-      "HARVEST": 10
+      "EAST": 39,
+      "WATER": 101,
+      "WEST": 34,
+      "NORTH": 40,
+      "HARVEST": 23,
+      "SOUTH": 33,
+      "IDLE": 17,
+      "DIG": 4
      }
     }
    }
@@ -513,20 +607,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 820,
-     "fertilize_actions": 123,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 700,
+     "gratis_chances": 79,
+     "fertilize_attempted": 123,
+     "fertilize_executed": 122,
+     "fertilize_effective": 120,
+     "fertilize_actions_taken_under_lapsed_cover": 121,
+     "chances_on_lapsed_tile": 514,
+     "chances_on_still_covered_tile": 186,
      "chance_verbs": {
-      "NORTH": 155,
-      "WEST": 137,
-      "WATER": 226,
-      "EAST": 98,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 63,
+      "WATER": 280,
+      "WEST": 98,
+      "NORTH": 91,
+      "HARVEST": 85,
+      "SOUTH": 70,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -539,20 +638,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 822,
-     "fertilize_actions": 95,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 727,
+     "gratis_chances": 77,
+     "fertilize_attempted": 95,
+     "fertilize_executed": 95,
+     "fertilize_effective": 95,
+     "fertilize_actions_taken_under_lapsed_cover": 95,
+     "chances_on_lapsed_tile": 595,
+     "chances_on_still_covered_tile": 132,
      "chance_verbs": {
-      "NORTH": 138,
-      "WEST": 124,
-      "WATER": 242,
-      "EAST": 100,
-      "PLANT": 66,
-      "IDLE": 7,
-      "SOUTH": 95,
-      "HARVEST": 39,
+      "EAST": 64,
+      "WATER": 304,
+      "WEST": 84,
+      "NORTH": 87,
+      "HARVEST": 88,
+      "SOUTH": 84,
+      "IDLE": 9,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -565,20 +669,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 822,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 708,
+     "gratis_chances": 79,
+     "fertilize_attempted": 117,
+     "fertilize_executed": 116,
+     "fertilize_effective": 114,
+     "fertilize_actions_taken_under_lapsed_cover": 115,
+     "chances_on_lapsed_tile": 531,
+     "chances_on_still_covered_tile": 177,
      "chance_verbs": {
-      "NORTH": 153,
-      "WEST": 136,
-      "WATER": 230,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 64,
+      "WATER": 285,
+      "WEST": 98,
+      "NORTH": 92,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -591,20 +700,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 815,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 701,
+     "gratis_chances": 77,
+     "fertilize_attempted": 117,
+     "fertilize_executed": 116,
+     "fertilize_effective": 114,
+     "fertilize_actions_taken_under_lapsed_cover": 115,
+     "chances_on_lapsed_tile": 523,
+     "chances_on_still_covered_tile": 178,
      "chance_verbs": {
-      "NORTH": 148,
-      "WEST": 133,
-      "WATER": 226,
-      "EAST": 103,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 87,
-      "HARVEST": 36,
+      "EAST": 62,
+      "WATER": 284,
+      "WEST": 96,
+      "NORTH": 89,
+      "HARVEST": 85,
+      "SOUTH": 72,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -617,19 +731,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 385,
-     "fertilize_actions": 92,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 293,
+     "gratis_chances": 226,
+     "fertilize_attempted": 92,
+     "fertilize_executed": 92,
+     "fertilize_effective": 92,
+     "fertilize_actions_taken_under_lapsed_cover": 92,
+     "chances_on_lapsed_tile": 218,
+     "chances_on_still_covered_tile": 75,
      "chance_verbs": {
-      "NORTH": 83,
-      "WEST": 57,
-      "WATER": 83,
-      "EAST": 68,
-      "PLANT": 18,
-      "IDLE": 8,
-      "SOUTH": 49,
-      "PICKUP": 9,
-      "HARVEST": 10
+      "EAST": 39,
+      "WATER": 102,
+      "WEST": 34,
+      "NORTH": 40,
+      "HARVEST": 23,
+      "SOUTH": 33,
+      "IDLE": 18,
+      "DIG": 4
      }
     }
    }
@@ -642,20 +760,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 859,
-     "fertilize_actions": 120,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 740,
+     "gratis_chances": 77,
+     "fertilize_attempted": 120,
+     "fertilize_executed": 119,
+     "fertilize_effective": 119,
+     "fertilize_actions_taken_under_lapsed_cover": 120,
+     "chances_on_lapsed_tile": 566,
+     "chances_on_still_covered_tile": 174,
      "chance_verbs": {
-      "NORTH": 153,
-      "WEST": 139,
-      "WATER": 242,
-      "EAST": 103,
-      "PLANT": 66,
-      "IDLE": 5,
-      "SOUTH": 99,
-      "HARVEST": 39,
+      "EAST": 68,
+      "WATER": 300,
+      "WEST": 96,
+      "NORTH": 91,
+      "HARVEST": 88,
+      "SOUTH": 83,
+      "IDLE": 7,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -668,20 +791,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 848,
-     "fertilize_actions": 108,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 740,
+     "gratis_chances": 79,
+     "fertilize_attempted": 108,
+     "fertilize_executed": 108,
+     "fertilize_effective": 108,
+     "fertilize_actions_taken_under_lapsed_cover": 108,
+     "chances_on_lapsed_tile": 594,
+     "chances_on_still_covered_tile": 146,
      "chance_verbs": {
-      "NORTH": 149,
-      "WEST": 134,
-      "WATER": 244,
-      "EAST": 101,
-      "PLANT": 66,
-      "IDLE": 7,
-      "SOUTH": 96,
-      "HARVEST": 39,
+      "EAST": 67,
+      "WATER": 304,
+      "WEST": 93,
+      "NORTH": 90,
+      "HARVEST": 88,
+      "SOUTH": 82,
+      "IDLE": 9,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -694,19 +822,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 432,
-     "fertilize_actions": 104,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 328,
+     "gratis_chances": 244,
+     "fertilize_attempted": 104,
+     "fertilize_executed": 104,
+     "fertilize_effective": 104,
+     "fertilize_actions_taken_under_lapsed_cover": 104,
+     "chances_on_lapsed_tile": 248,
+     "chances_on_still_covered_tile": 80,
      "chance_verbs": {
-      "NORTH": 92,
-      "WEST": 88,
-      "WATER": 81,
-      "EAST": 60,
-      "PLANT": 20,
-      "IDLE": 14,
-      "SOUTH": 58,
-      "PICKUP": 9,
-      "HARVEST": 10
+      "EAST": 25,
+      "WATER": 103,
+      "WEST": 34,
+      "NORTH": 59,
+      "HARVEST": 21,
+      "SOUTH": 59,
+      "IDLE": 23,
+      "DIG": 4
      }
     }
    }
@@ -719,20 +851,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 881,
-     "fertilize_actions": 127,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 754,
+     "gratis_chances": 110,
+     "fertilize_attempted": 127,
+     "fertilize_executed": 127,
+     "fertilize_effective": 127,
+     "fertilize_actions_taken_under_lapsed_cover": 123,
+     "chances_on_lapsed_tile": 599,
+     "chances_on_still_covered_tile": 155,
      "chance_verbs": {
-      "NORTH": 147,
-      "WEST": 127,
-      "WATER": 258,
-      "EAST": 120,
-      "PLANT": 66,
-      "IDLE": 9,
-      "SOUTH": 96,
-      "HARVEST": 39,
+      "EAST": 73,
+      "WATER": 320,
+      "WEST": 85,
+      "NORTH": 89,
+      "HARVEST": 88,
+      "SOUTH": 80,
+      "IDLE": 12,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 18
+      "DIG": 4
      }
     }
    }
@@ -745,20 +882,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 820,
-     "fertilize_actions": 123,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 700,
+     "gratis_chances": 79,
+     "fertilize_attempted": 123,
+     "fertilize_executed": 122,
+     "fertilize_effective": 120,
+     "fertilize_actions_taken_under_lapsed_cover": 121,
+     "chances_on_lapsed_tile": 514,
+     "chances_on_still_covered_tile": 186,
      "chance_verbs": {
-      "NORTH": 155,
-      "WEST": 137,
-      "WATER": 226,
-      "EAST": 98,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 63,
+      "WATER": 280,
+      "WEST": 98,
+      "NORTH": 91,
+      "HARVEST": 85,
+      "SOUTH": 70,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -771,20 +913,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 864,
-     "fertilize_actions": 123,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 741,
+     "gratis_chances": 75,
+     "fertilize_attempted": 123,
+     "fertilize_executed": 123,
+     "fertilize_effective": 123,
+     "fertilize_actions_taken_under_lapsed_cover": 123,
+     "chances_on_lapsed_tile": 560,
+     "chances_on_still_covered_tile": 181,
      "chance_verbs": {
-      "NORTH": 162,
-      "WEST": 137,
-      "WATER": 241,
-      "EAST": 104,
-      "PLANT": 66,
-      "IDLE": 7,
-      "SOUTH": 96,
-      "HARVEST": 39,
+      "EAST": 66,
+      "WATER": 300,
+      "WEST": 97,
+      "NORTH": 91,
+      "HARVEST": 88,
+      "SOUTH": 83,
+      "IDLE": 9,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -797,20 +944,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 841,
-     "fertilize_actions": 105,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 737,
+     "gratis_chances": 78,
+     "fertilize_attempted": 105,
+     "fertilize_executed": 104,
+     "fertilize_effective": 104,
+     "fertilize_actions_taken_under_lapsed_cover": 105,
+     "chances_on_lapsed_tile": 578,
+     "chances_on_still_covered_tile": 159,
      "chance_verbs": {
-      "NORTH": 156,
-      "WEST": 134,
-      "WATER": 243,
-      "EAST": 98,
-      "PLANT": 66,
-      "IDLE": 7,
-      "SOUTH": 87,
-      "HARVEST": 39,
+      "EAST": 67,
+      "WATER": 304,
+      "WEST": 92,
+      "NORTH": 92,
+      "HARVEST": 88,
+      "SOUTH": 78,
+      "IDLE": 9,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -823,20 +975,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 810,
-     "fertilize_actions": 116,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 697,
+     "gratis_chances": 77,
+     "fertilize_attempted": 116,
+     "fertilize_executed": 115,
+     "fertilize_effective": 113,
+     "fertilize_actions_taken_under_lapsed_cover": 114,
+     "chances_on_lapsed_tile": 523,
+     "chances_on_still_covered_tile": 174,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 128,
-      "WATER": 227,
-      "EAST": 103,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 88,
-      "HARVEST": 36,
+      "EAST": 62,
+      "WATER": 286,
+      "WEST": 91,
+      "NORTH": 89,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -849,19 +1006,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 398,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 287,
+     "gratis_chances": 245,
+     "fertilize_attempted": 111,
+     "fertilize_executed": 111,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 111,
+     "chances_on_lapsed_tile": 207,
+     "chances_on_still_covered_tile": 80,
      "chance_verbs": {
-      "NORTH": 85,
-      "WEST": 66,
-      "WATER": 78,
-      "EAST": 69,
-      "PLANT": 18,
-      "IDLE": 8,
-      "SOUTH": 55,
-      "PICKUP": 9,
-      "HARVEST": 10
+      "EAST": 39,
+      "WATER": 96,
+      "WEST": 39,
+      "NORTH": 39,
+      "HARVEST": 23,
+      "SOUTH": 30,
+      "IDLE": 17,
+      "DIG": 4
      }
     }
    }
@@ -874,20 +1035,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 822,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 708,
+     "gratis_chances": 79,
+     "fertilize_attempted": 117,
+     "fertilize_executed": 116,
+     "fertilize_effective": 114,
+     "fertilize_actions_taken_under_lapsed_cover": 115,
+     "chances_on_lapsed_tile": 531,
+     "chances_on_still_covered_tile": 177,
      "chance_verbs": {
-      "NORTH": 153,
-      "WEST": 136,
-      "WATER": 230,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 64,
+      "WATER": 285,
+      "WEST": 98,
+      "NORTH": 92,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -900,19 +1066,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 366,
-     "fertilize_actions": 69,
-     "fertilize_actions_taken_under_lapsed_cover": 5,
+     "chances": 303,
+     "gratis_chances": 129,
+     "fertilize_attempted": 69,
+     "fertilize_executed": 63,
+     "fertilize_effective": 63,
+     "fertilize_actions_taken_under_lapsed_cover": 68,
+     "chances_on_lapsed_tile": 249,
+     "chances_on_still_covered_tile": 54,
      "chance_verbs": {
-      "NORTH": 79,
-      "WEST": 55,
-      "WATER": 84,
-      "EAST": 58,
-      "PLANT": 17,
-      "IDLE": 6,
-      "SOUTH": 50,
-      "PICKUP": 5,
-      "HARVEST": 12
+      "EAST": 31,
+      "WATER": 106,
+      "WEST": 22,
+      "NORTH": 48,
+      "HARVEST": 24,
+      "SOUTH": 52,
+      "IDLE": 14,
+      "DROP": 1,
+      "PLANT": 1,
+      "DIG": 4
      }
     }
    }
@@ -925,20 +1097,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 820,
-     "fertilize_actions": 123,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 700,
+     "gratis_chances": 79,
+     "fertilize_attempted": 123,
+     "fertilize_executed": 122,
+     "fertilize_effective": 120,
+     "fertilize_actions_taken_under_lapsed_cover": 121,
+     "chances_on_lapsed_tile": 514,
+     "chances_on_still_covered_tile": 186,
      "chance_verbs": {
-      "NORTH": 155,
-      "WEST": 137,
-      "WATER": 226,
-      "EAST": 98,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 63,
+      "WATER": 280,
+      "WEST": 98,
+      "NORTH": 91,
+      "HARVEST": 85,
+      "SOUTH": 70,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -951,20 +1128,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 835,
-     "fertilize_actions": 121,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 715,
+     "gratis_chances": 74,
+     "fertilize_attempted": 121,
+     "fertilize_executed": 121,
+     "fertilize_effective": 120,
+     "fertilize_actions_taken_under_lapsed_cover": 117,
+     "chances_on_lapsed_tile": 533,
+     "chances_on_still_covered_tile": 182,
      "chance_verbs": {
-      "NORTH": 158,
-      "WEST": 134,
-      "WATER": 231,
-      "EAST": 102,
-      "PLANT": 65,
-      "IDLE": 7,
-      "SOUTH": 91,
-      "HARVEST": 34,
+      "EAST": 61,
+      "WATER": 290,
+      "WEST": 93,
+      "NORTH": 93,
+      "HARVEST": 83,
+      "SOUTH": 79,
+      "IDLE": 9,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -977,20 +1159,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 860,
-     "fertilize_actions": 120,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 740,
+     "gratis_chances": 77,
+     "fertilize_attempted": 120,
+     "fertilize_executed": 120,
+     "fertilize_effective": 120,
+     "fertilize_actions_taken_under_lapsed_cover": 120,
+     "chances_on_lapsed_tile": 561,
+     "chances_on_still_covered_tile": 179,
      "chance_verbs": {
-      "NORTH": 153,
-      "WEST": 140,
-      "WATER": 242,
-      "EAST": 103,
-      "PLANT": 66,
-      "IDLE": 5,
-      "SOUTH": 99,
-      "HARVEST": 39,
+      "EAST": 68,
+      "WATER": 300,
+      "WEST": 96,
+      "NORTH": 91,
+      "HARVEST": 88,
+      "SOUTH": 83,
+      "IDLE": 7,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1003,20 +1190,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 830,
-     "fertilize_actions": 125,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 702,
+     "gratis_chances": 78,
+     "fertilize_attempted": 129,
+     "fertilize_executed": 128,
+     "fertilize_effective": 128,
+     "fertilize_actions_taken_under_lapsed_cover": 125,
+     "chances_on_lapsed_tile": 508,
+     "chances_on_still_covered_tile": 194,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 136,
-      "WATER": 230,
-      "EAST": 100,
-      "PLANT": 64,
-      "IDLE": 6,
-      "SOUTH": 89,
-      "HARVEST": 40,
+      "EAST": 66,
+      "WATER": 285,
+      "WEST": 89,
+      "NORTH": 89,
+      "HARVEST": 88,
+      "SOUTH": 71,
+      "IDLE": 8,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1029,20 +1221,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 864,
-     "fertilize_actions": 119,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 745,
+     "gratis_chances": 78,
+     "fertilize_attempted": 119,
+     "fertilize_executed": 119,
+     "fertilize_effective": 119,
+     "fertilize_actions_taken_under_lapsed_cover": 119,
+     "chances_on_lapsed_tile": 577,
+     "chances_on_still_covered_tile": 168,
      "chance_verbs": {
-      "NORTH": 157,
-      "WEST": 142,
-      "WATER": 243,
-      "EAST": 103,
-      "PLANT": 66,
-      "IDLE": 7,
-      "SOUTH": 95,
-      "HARVEST": 39,
+      "EAST": 67,
+      "WATER": 302,
+      "WEST": 99,
+      "NORTH": 93,
+      "HARVEST": 88,
+      "SOUTH": 80,
+      "IDLE": 9,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -1055,20 +1252,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 828,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 708,
+     "gratis_chances": 79,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 123,
+     "fertilize_effective": 120,
+     "fertilize_actions_taken_under_lapsed_cover": 121,
+     "chances_on_lapsed_tile": 515,
+     "chances_on_still_covered_tile": 193,
      "chance_verbs": {
-      "NORTH": 156,
-      "WEST": 136,
-      "WATER": 230,
-      "EAST": 101,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 86,
-      "HARVEST": 36,
+      "EAST": 64,
+      "WATER": 285,
+      "WEST": 98,
+      "NORTH": 92,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -1081,19 +1283,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 424,
-     "fertilize_actions": 100,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 324,
+     "gratis_chances": 244,
+     "fertilize_attempted": 100,
+     "fertilize_executed": 100,
+     "fertilize_effective": 100,
+     "fertilize_actions_taken_under_lapsed_cover": 100,
+     "chances_on_lapsed_tile": 254,
+     "chances_on_still_covered_tile": 70,
      "chance_verbs": {
-      "NORTH": 89,
-      "WEST": 83,
-      "WATER": 82,
-      "EAST": 63,
-      "PLANT": 20,
-      "IDLE": 14,
-      "SOUTH": 54,
-      "PICKUP": 9,
-      "HARVEST": 10
+      "EAST": 25,
+      "WATER": 104,
+      "WEST": 34,
+      "NORTH": 56,
+      "HARVEST": 22,
+      "SOUTH": 56,
+      "IDLE": 23,
+      "DIG": 4
      }
     }
    }
@@ -1106,20 +1312,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 811,
-     "fertilize_actions": 110,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 703,
+     "gratis_chances": 79,
+     "fertilize_attempted": 110,
+     "fertilize_executed": 110,
+     "fertilize_effective": 108,
+     "fertilize_actions_taken_under_lapsed_cover": 108,
+     "chances_on_lapsed_tile": 520,
+     "chances_on_still_covered_tile": 183,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 133,
-      "WATER": 230,
-      "EAST": 97,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 81,
-      "HARVEST": 36,
+      "EAST": 64,
+      "WATER": 286,
+      "WEST": 94,
+      "NORTH": 91,
+      "HARVEST": 85,
+      "SOUTH": 70,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1132,19 +1343,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 328,
-     "fertilize_actions": 61,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 267,
+     "gratis_chances": 230,
+     "fertilize_attempted": 61,
+     "fertilize_executed": 61,
+     "fertilize_effective": 61,
+     "fertilize_actions_taken_under_lapsed_cover": 61,
+     "chances_on_lapsed_tile": 217,
+     "chances_on_still_covered_tile": 50,
      "chance_verbs": {
-      "NORTH": 71,
-      "WEST": 39,
-      "WATER": 80,
-      "EAST": 59,
-      "PLANT": 18,
-      "IDLE": 8,
-      "SOUTH": 36,
-      "PICKUP": 7,
-      "HARVEST": 10
+      "EAST": 37,
+      "WATER": 100,
+      "WEST": 23,
+      "NORTH": 35,
+      "HARVEST": 23,
+      "SOUTH": 27,
+      "IDLE": 18,
+      "DIG": 4
      }
     }
    }
@@ -1157,20 +1372,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 815,
-     "fertilize_actions": 112,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 699,
+     "gratis_chances": 79,
+     "fertilize_attempted": 116,
+     "fertilize_executed": 116,
+     "fertilize_effective": 116,
+     "fertilize_actions_taken_under_lapsed_cover": 116,
+     "chances_on_lapsed_tile": 507,
+     "chances_on_still_covered_tile": 192,
      "chance_verbs": {
-      "NORTH": 150,
-      "WEST": 130,
-      "WATER": 231,
-      "EAST": 98,
-      "PLANT": 64,
-      "IDLE": 6,
-      "SOUTH": 85,
-      "HARVEST": 40,
+      "EAST": 67,
+      "WATER": 286,
+      "WEST": 86,
+      "NORTH": 88,
+      "HARVEST": 88,
+      "SOUTH": 70,
+      "IDLE": 8,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -1183,20 +1403,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 858,
-     "fertilize_actions": 128,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 732,
+     "gratis_chances": 157,
+     "fertilize_attempted": 128,
+     "fertilize_executed": 127,
+     "fertilize_effective": 126,
+     "fertilize_actions_taken_under_lapsed_cover": 127,
+     "chances_on_lapsed_tile": 548,
+     "chances_on_still_covered_tile": 184,
      "chance_verbs": {
-      "NORTH": 148,
-      "WEST": 128,
-      "WATER": 253,
-      "EAST": 120,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 86,
-      "HARVEST": 36,
+      "EAST": 72,
+      "WATER": 310,
+      "WEST": 88,
+      "NORTH": 91,
+      "HARVEST": 85,
+      "SOUTH": 73,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 17
+      "DIG": 4
      }
     }
    }
@@ -1209,20 +1434,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 854,
-     "fertilize_actions": 119,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 732,
+     "gratis_chances": 77,
+     "fertilize_attempted": 122,
+     "fertilize_executed": 122,
+     "fertilize_effective": 122,
+     "fertilize_actions_taken_under_lapsed_cover": 122,
+     "chances_on_lapsed_tile": 542,
+     "chances_on_still_covered_tile": 190,
      "chance_verbs": {
-      "NORTH": 163,
-      "WEST": 128,
-      "WATER": 242,
-      "EAST": 100,
-      "PLANT": 66,
-      "IDLE": 7,
-      "SOUTH": 97,
-      "HARVEST": 39,
+      "EAST": 65,
+      "WATER": 300,
+      "WEST": 87,
+      "NORTH": 92,
+      "HARVEST": 88,
+      "SOUTH": 84,
+      "IDLE": 9,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -1235,20 +1465,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 822,
-     "fertilize_actions": 121,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 704,
+     "gratis_chances": 75,
+     "fertilize_attempted": 121,
+     "fertilize_executed": 120,
+     "fertilize_effective": 118,
+     "fertilize_actions_taken_under_lapsed_cover": 119,
+     "chances_on_lapsed_tile": 526,
+     "chances_on_still_covered_tile": 178,
      "chance_verbs": {
-      "NORTH": 148,
-      "WEST": 136,
-      "WATER": 226,
-      "EAST": 105,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 89,
-      "HARVEST": 36,
+      "EAST": 62,
+      "WATER": 284,
+      "WEST": 98,
+      "NORTH": 89,
+      "HARVEST": 85,
+      "SOUTH": 73,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1261,20 +1496,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 804,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 681,
+     "gratis_chances": 80,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 123,
+     "fertilize_effective": 123,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 489,
+     "chances_on_still_covered_tile": 192,
      "chance_verbs": {
-      "NORTH": 153,
-      "WEST": 134,
-      "WATER": 219,
-      "EAST": 96,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 97,
+      "NORTH": 89,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -1287,20 +1527,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 838,
-     "fertilize_actions": 138,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 701,
+     "gratis_chances": 55,
+     "fertilize_attempted": 139,
+     "fertilize_executed": 137,
+     "fertilize_effective": 137,
+     "fertilize_actions_taken_under_lapsed_cover": 138,
+     "chances_on_lapsed_tile": 517,
+     "chances_on_still_covered_tile": 184,
      "chance_verbs": {
-      "NORTH": 165,
-      "WEST": 136,
-      "WATER": 223,
-      "EAST": 87,
-      "PLANT": 71,
-      "IDLE": 7,
-      "SOUTH": 103,
-      "HARVEST": 32,
+      "EAST": 55,
+      "WATER": 277,
+      "WEST": 88,
+      "NORTH": 98,
+      "HARVEST": 79,
+      "SOUTH": 87,
+      "IDLE": 10,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -1313,20 +1558,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 799,
-     "fertilize_actions": 116,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 684,
+     "gratis_chances": 92,
+     "fertilize_attempted": 116,
+     "fertilize_executed": 115,
+     "fertilize_effective": 115,
+     "fertilize_actions_taken_under_lapsed_cover": 116,
+     "chances_on_lapsed_tile": 502,
+     "chances_on_still_covered_tile": 182,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 131,
-      "WATER": 221,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 86,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 276,
+      "WEST": 93,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 72,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1339,20 +1589,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 801,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 684,
+     "gratis_chances": 77,
+     "fertilize_attempted": 117,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 117,
+     "chances_on_lapsed_tile": 501,
+     "chances_on_still_covered_tile": 183,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 131,
-      "WATER": 221,
-      "EAST": 100,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 87,
-      "HARVEST": 36,
+      "EAST": 61,
+      "WATER": 276,
+      "WEST": 92,
+      "NORTH": 89,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1365,20 +1620,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 794,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 677,
+     "gratis_chances": 95,
+     "fertilize_attempted": 117,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 117,
+     "chances_on_lapsed_tile": 482,
+     "chances_on_still_covered_tile": 195,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 130,
-      "WATER": 219,
-      "EAST": 95,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 82,
-      "HARVEST": 36,
+      "EAST": 61,
+      "WATER": 274,
+      "WEST": 93,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1391,20 +1651,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 777,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 656,
+     "gratis_chances": 80,
+     "fertilize_attempted": 122,
+     "fertilize_executed": 121,
+     "fertilize_effective": 121,
+     "fertilize_actions_taken_under_lapsed_cover": 122,
+     "chances_on_lapsed_tile": 472,
+     "chances_on_still_covered_tile": 184,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 129,
-      "WATER": 215,
-      "EAST": 90,
-      "PLANT": 63,
-      "IDLE": 6,
-      "SOUTH": 81,
-      "HARVEST": 36,
+      "EAST": 57,
+      "WATER": 266,
+      "WEST": 85,
+      "NORTH": 85,
+      "HARVEST": 81,
+      "SOUTH": 69,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -1417,20 +1682,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 800,
-     "fertilize_actions": 118,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 682,
+     "gratis_chances": 80,
+     "fertilize_attempted": 118,
+     "fertilize_executed": 118,
+     "fertilize_effective": 118,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 503,
+     "chances_on_still_covered_tile": 179,
      "chance_verbs": {
-      "NORTH": 150,
-      "WEST": 134,
-      "WATER": 219,
-      "EAST": 95,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 61,
+      "WATER": 273,
+      "WEST": 97,
+      "NORTH": 89,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -1443,20 +1713,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 794,
-     "fertilize_actions": 112,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 682,
+     "gratis_chances": 79,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 112,
+     "fertilize_effective": 112,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 499,
+     "chances_on_still_covered_tile": 183,
      "chance_verbs": {
-      "NORTH": 147,
-      "WEST": 128,
-      "WATER": 221,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 83,
-      "HARVEST": 36,
+      "EAST": 61,
+      "WATER": 276,
+      "WEST": 91,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1469,20 +1744,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 767,
-     "fertilize_actions": 100,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 667,
+     "gratis_chances": 80,
+     "fertilize_attempted": 100,
+     "fertilize_executed": 100,
+     "fertilize_effective": 100,
+     "fertilize_actions_taken_under_lapsed_cover": 100,
+     "chances_on_lapsed_tile": 494,
+     "chances_on_still_covered_tile": 173,
      "chance_verbs": {
-      "NORTH": 143,
-      "WEST": 119,
-      "WATER": 220,
-      "EAST": 93,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 77,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 86,
+      "NORTH": 86,
+      "HARVEST": 82,
+      "SOUTH": 68,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -1495,20 +1775,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 798,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 674,
+     "gratis_chances": 80,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 124,
+     "fertilize_effective": 124,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 486,
+     "chances_on_still_covered_tile": 188,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 135,
-      "WATER": 215,
-      "EAST": 94,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 268,
+      "WEST": 97,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -1521,20 +1806,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 786,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 669,
+     "gratis_chances": 80,
+     "fertilize_attempted": 117,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 117,
+     "chances_on_lapsed_tile": 481,
+     "chances_on_still_covered_tile": 188,
      "chance_verbs": {
-      "NORTH": 151,
-      "WEST": 131,
-      "WATER": 215,
-      "EAST": 92,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 81,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 269,
+      "WEST": 93,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 68,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1547,19 +1837,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 375,
-     "fertilize_actions": 108,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 267,
+     "gratis_chances": 261,
+     "fertilize_attempted": 108,
+     "fertilize_executed": 108,
+     "fertilize_effective": 108,
+     "fertilize_actions_taken_under_lapsed_cover": 108,
+     "chances_on_lapsed_tile": 193,
+     "chances_on_still_covered_tile": 74,
      "chance_verbs": {
-      "NORTH": 85,
-      "WEST": 68,
-      "WATER": 68,
-      "EAST": 62,
-      "PLANT": 18,
-      "IDLE": 6,
-      "SOUTH": 49,
-      "PICKUP": 9,
-      "HARVEST": 10
+      "EAST": 30,
+      "WATER": 84,
+      "WEST": 35,
+      "NORTH": 41,
+      "HARVEST": 20,
+      "SOUTH": 39,
+      "IDLE": 14,
+      "DIG": 4
      }
     }
    }
@@ -1572,20 +1866,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 787,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 676,
+     "gratis_chances": 80,
+     "fertilize_attempted": 111,
+     "fertilize_executed": 111,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 111,
+     "chances_on_lapsed_tile": 497,
+     "chances_on_still_covered_tile": 179,
      "chance_verbs": {
-      "NORTH": 149,
-      "WEST": 130,
-      "WATER": 219,
-      "EAST": 93,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 80,
-      "HARVEST": 36,
+      "EAST": 61,
+      "WATER": 274,
+      "WEST": 93,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1598,20 +1897,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 792,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 681,
+     "gratis_chances": 84,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 111,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 495,
+     "chances_on_still_covered_tile": 186,
      "chance_verbs": {
-      "NORTH": 144,
-      "WEST": 129,
-      "WATER": 221,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 82,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 92,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 70,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1624,20 +1928,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 820,
-     "fertilize_actions": 119,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 698,
+     "gratis_chances": 78,
+     "fertilize_attempted": 122,
+     "fertilize_executed": 122,
+     "fertilize_effective": 122,
+     "fertilize_actions_taken_under_lapsed_cover": 122,
+     "chances_on_lapsed_tile": 519,
+     "chances_on_still_covered_tile": 179,
      "chance_verbs": {
-      "NORTH": 160,
-      "WEST": 129,
-      "WATER": 228,
-      "EAST": 92,
-      "PLANT": 65,
-      "IDLE": 7,
-      "SOUTH": 92,
-      "HARVEST": 35,
+      "EAST": 56,
+      "WATER": 283,
+      "WEST": 89,
+      "NORTH": 90,
+      "HARVEST": 82,
+      "SOUTH": 83,
+      "IDLE": 8,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -1650,20 +1959,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 601,
-     "fertilize_actions": 105,
-     "fertilize_actions_taken_under_lapsed_cover": 12,
+     "chances": 509,
+     "gratis_chances": 84,
+     "fertilize_attempted": 106,
+     "fertilize_executed": 92,
+     "fertilize_effective": 92,
+     "fertilize_actions_taken_under_lapsed_cover": 104,
+     "chances_on_lapsed_tile": 391,
+     "chances_on_still_covered_tile": 118,
      "chance_verbs": {
-      "NORTH": 112,
-      "WATER": 167,
-      "EAST": 67,
-      "PLANT": 49,
-      "WEST": 100,
-      "IDLE": 3,
-      "SOUTH": 67,
+      "EAST": 44,
+      "WATER": 208,
+      "NORTH": 63,
+      "SOUTH": 58,
+      "HARVEST": 59,
+      "IDLE": 4,
+      "WEST": 69,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 11,
-      "HARVEST": 24
+      "DIG": 2
      }
     }
    }
@@ -1676,19 +1990,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 376,
-     "fertilize_actions": 94,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 280,
+     "gratis_chances": 253,
+     "fertilize_attempted": 96,
+     "fertilize_executed": 96,
+     "fertilize_effective": 96,
+     "fertilize_actions_taken_under_lapsed_cover": 96,
+     "chances_on_lapsed_tile": 212,
+     "chances_on_still_covered_tile": 68,
      "chance_verbs": {
-      "NORTH": 83,
-      "WEST": 69,
-      "WATER": 70,
-      "EAST": 56,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 49,
-      "PICKUP": 7,
-      "HARVEST": 10
+      "EAST": 21,
+      "WATER": 87,
+      "WEST": 25,
+      "NORTH": 51,
+      "HARVEST": 19,
+      "SOUTH": 53,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -1701,20 +2019,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 786,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 669,
+     "gratis_chances": 80,
+     "fertilize_attempted": 117,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 117,
+     "chances_on_lapsed_tile": 481,
+     "chances_on_still_covered_tile": 188,
      "chance_verbs": {
-      "NORTH": 151,
-      "WEST": 131,
-      "WATER": 215,
-      "EAST": 92,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 81,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 269,
+      "WEST": 93,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 68,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1727,20 +2050,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 767,
-     "fertilize_actions": 109,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 654,
+     "gratis_chances": 85,
+     "fertilize_attempted": 115,
+     "fertilize_executed": 113,
+     "fertilize_effective": 113,
+     "fertilize_actions_taken_under_lapsed_cover": 115,
+     "chances_on_lapsed_tile": 471,
+     "chances_on_still_covered_tile": 183,
      "chance_verbs": {
-      "NORTH": 144,
-      "WEST": 124,
-      "WATER": 215,
-      "EAST": 89,
-      "PLANT": 63,
-      "IDLE": 7,
-      "SOUTH": 78,
-      "HARVEST": 36,
+      "EAST": 57,
+      "WATER": 266,
+      "WEST": 84,
+      "NORTH": 84,
+      "HARVEST": 81,
+      "SOUTH": 68,
+      "IDLE": 8,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -1753,20 +2081,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 778,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 657,
+     "gratis_chances": 85,
+     "fertilize_attempted": 122,
+     "fertilize_executed": 121,
+     "fertilize_effective": 121,
+     "fertilize_actions_taken_under_lapsed_cover": 122,
+     "chances_on_lapsed_tile": 467,
+     "chances_on_still_covered_tile": 190,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 129,
-      "WATER": 215,
-      "EAST": 90,
-      "PLANT": 63,
-      "IDLE": 7,
-      "SOUTH": 81,
-      "HARVEST": 36,
+      "EAST": 57,
+      "WATER": 266,
+      "WEST": 85,
+      "NORTH": 84,
+      "HARVEST": 81,
+      "SOUTH": 70,
+      "IDLE": 8,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -1779,20 +2112,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 787,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 676,
+     "gratis_chances": 85,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 111,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 494,
+     "chances_on_still_covered_tile": 182,
      "chance_verbs": {
-      "NORTH": 149,
-      "WEST": 130,
-      "WATER": 219,
-      "EAST": 92,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 80,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 93,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1805,20 +2143,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 787,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 676,
+     "gratis_chances": 85,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 111,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 494,
+     "chances_on_still_covered_tile": 182,
      "chance_verbs": {
-      "NORTH": 149,
-      "WEST": 130,
-      "WATER": 219,
-      "EAST": 92,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 80,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 93,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1831,20 +2174,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 793,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 676,
+     "gratis_chances": 85,
+     "fertilize_attempted": 118,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 478,
+     "chances_on_still_covered_tile": 198,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 130,
-      "WATER": 219,
-      "EAST": 94,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 81,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 93,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1857,20 +2205,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 798,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 674,
+     "gratis_chances": 80,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 124,
+     "fertilize_effective": 124,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 486,
+     "chances_on_still_covered_tile": 188,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 135,
-      "WATER": 215,
-      "EAST": 94,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 268,
+      "WEST": 97,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -1883,20 +2236,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 798,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 674,
+     "gratis_chances": 80,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 124,
+     "fertilize_effective": 124,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 486,
+     "chances_on_still_covered_tile": 188,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 135,
-      "WATER": 215,
-      "EAST": 94,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 268,
+      "WEST": 97,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -1909,20 +2267,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 789,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 679,
+     "gratis_chances": 94,
+     "fertilize_attempted": 111,
+     "fertilize_executed": 110,
+     "fertilize_effective": 110,
+     "fertilize_actions_taken_under_lapsed_cover": 111,
+     "chances_on_lapsed_tile": 497,
+     "chances_on_still_covered_tile": 182,
      "chance_verbs": {
-      "NORTH": 145,
-      "WEST": 127,
-      "WATER": 220,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 82,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 91,
+      "NORTH": 88,
+      "HARVEST": 84,
+      "SOUTH": 71,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -1935,19 +2298,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 403,
-     "fertilize_actions": 101,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 302,
+     "gratis_chances": 247,
+     "fertilize_attempted": 101,
+     "fertilize_executed": 101,
+     "fertilize_effective": 101,
+     "fertilize_actions_taken_under_lapsed_cover": 101,
+     "chances_on_lapsed_tile": 227,
+     "chances_on_still_covered_tile": 75,
      "chance_verbs": {
-      "NORTH": 87,
-      "WEST": 81,
-      "WATER": 71,
-      "EAST": 57,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 57,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 22,
+      "WATER": 91,
+      "WEST": 32,
+      "NORTH": 55,
+      "HARVEST": 19,
+      "SOUTH": 59,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -1960,20 +2327,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 770,
-     "fertilize_actions": 108,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 659,
+     "gratis_chances": 84,
+     "fertilize_attempted": 113,
+     "fertilize_executed": 111,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 113,
+     "chances_on_lapsed_tile": 469,
+     "chances_on_still_covered_tile": 190,
      "chance_verbs": {
-      "NORTH": 144,
-      "WEST": 121,
-      "WATER": 217,
-      "EAST": 94,
-      "PLANT": 63,
-      "IDLE": 7,
-      "SOUTH": 77,
-      "HARVEST": 36,
+      "EAST": 58,
+      "WATER": 268,
+      "WEST": 80,
+      "NORTH": 86,
+      "HARVEST": 85,
+      "SOUTH": 68,
+      "IDLE": 8,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -1986,20 +2358,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 786,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 676,
+     "gratis_chances": 80,
+     "fertilize_attempted": 111,
+     "fertilize_executed": 110,
+     "fertilize_effective": 110,
+     "fertilize_actions_taken_under_lapsed_cover": 111,
+     "chances_on_lapsed_tile": 500,
+     "chances_on_still_covered_tile": 176,
      "chance_verbs": {
-      "NORTH": 149,
-      "WEST": 130,
-      "WATER": 219,
-      "EAST": 92,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 80,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 274,
+      "WEST": 93,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -2012,20 +2389,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 809,
-     "fertilize_actions": 123,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 682,
+     "gratis_chances": 127,
+     "fertilize_attempted": 129,
+     "fertilize_executed": 127,
+     "fertilize_effective": 127,
+     "fertilize_actions_taken_under_lapsed_cover": 129,
+     "chances_on_lapsed_tile": 499,
+     "chances_on_still_covered_tile": 183,
      "chance_verbs": {
-      "NORTH": 144,
-      "WEST": 122,
-      "WATER": 235,
-      "EAST": 109,
-      "PLANT": 63,
-      "IDLE": 7,
-      "SOUTH": 77,
-      "HARVEST": 36,
+      "EAST": 66,
+      "WATER": 286,
+      "WEST": 82,
+      "NORTH": 85,
+      "HARVEST": 81,
+      "SOUTH": 68,
+      "IDLE": 8,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 15
+      "DIG": 4
      }
     }
    }
@@ -2038,20 +2420,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 797,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 674,
+     "gratis_chances": 85,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 123,
+     "fertilize_effective": 123,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 483,
+     "chances_on_still_covered_tile": 191,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 135,
-      "WATER": 215,
-      "EAST": 93,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 268,
+      "WEST": 97,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -2064,19 +2451,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 402,
-     "fertilize_actions": 103,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 297,
+     "gratis_chances": 249,
+     "fertilize_attempted": 105,
+     "fertilize_executed": 105,
+     "fertilize_effective": 105,
+     "fertilize_actions_taken_under_lapsed_cover": 105,
+     "chances_on_lapsed_tile": 220,
+     "chances_on_still_covered_tile": 77,
      "chance_verbs": {
-      "NORTH": 87,
-      "WEST": 81,
-      "WATER": 70,
-      "EAST": 57,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 57,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 22,
+      "WATER": 87,
+      "WEST": 31,
+      "NORTH": 55,
+      "HARVEST": 19,
+      "SOUTH": 59,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -2089,20 +2480,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 793,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 676,
+     "gratis_chances": 95,
+     "fertilize_attempted": 117,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 117,
+     "chances_on_lapsed_tile": 481,
+     "chances_on_still_covered_tile": 195,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 130,
-      "WATER": 219,
-      "EAST": 95,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 81,
-      "HARVEST": 36,
+      "EAST": 61,
+      "WATER": 274,
+      "WEST": 93,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -2115,20 +2511,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 799,
-     "fertilize_actions": 118,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 681,
+     "gratis_chances": 80,
+     "fertilize_attempted": 118,
+     "fertilize_executed": 118,
+     "fertilize_effective": 118,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 502,
+     "chances_on_still_covered_tile": 179,
      "chance_verbs": {
-      "NORTH": 150,
-      "WEST": 134,
-      "WATER": 219,
-      "EAST": 95,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 61,
+      "WATER": 273,
+      "WEST": 97,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -2141,20 +2542,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 842,
-     "fertilize_actions": 134,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 709,
+     "gratis_chances": 138,
+     "fertilize_attempted": 134,
+     "fertilize_executed": 133,
+     "fertilize_effective": 133,
+     "fertilize_actions_taken_under_lapsed_cover": 134,
+     "chances_on_lapsed_tile": 526,
+     "chances_on_still_covered_tile": 183,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 129,
-      "WATER": 240,
-      "EAST": 117,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 87,
-      "HARVEST": 36,
+      "EAST": 67,
+      "WATER": 294,
+      "WEST": 93,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 75,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 18
+      "DIG": 4
      }
     }
    }
@@ -2167,20 +2573,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 804,
-     "fertilize_actions": 125,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 681,
+     "gratis_chances": 82,
+     "fertilize_attempted": 125,
+     "fertilize_executed": 123,
+     "fertilize_effective": 123,
+     "fertilize_actions_taken_under_lapsed_cover": 125,
+     "chances_on_lapsed_tile": 503,
+     "chances_on_still_covered_tile": 178,
      "chance_verbs": {
-      "NORTH": 151,
-      "WEST": 136,
-      "WATER": 219,
-      "EAST": 94,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 86,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 97,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 71,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -2193,19 +2604,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 398,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 274,
+     "gratis_chances": 252,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 124,
+     "fertilize_effective": 124,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 189,
+     "chances_on_still_covered_tile": 85,
      "chance_verbs": {
-      "NORTH": 88,
-      "WEST": 74,
-      "WATER": 69,
-      "EAST": 67,
-      "PLANT": 18,
-      "IDLE": 6,
-      "SOUTH": 57,
-      "PICKUP": 9,
-      "HARVEST": 10
+      "EAST": 31,
+      "WATER": 86,
+      "WEST": 35,
+      "NORTH": 41,
+      "HARVEST": 20,
+      "SOUTH": 43,
+      "IDLE": 14,
+      "DIG": 4
      }
     }
    }
@@ -2218,20 +2633,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 775,
-     "fertilize_actions": 116,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 655,
+     "gratis_chances": 85,
+     "fertilize_attempted": 122,
+     "fertilize_executed": 120,
+     "fertilize_effective": 120,
+     "fertilize_actions_taken_under_lapsed_cover": 122,
+     "chances_on_lapsed_tile": 469,
+     "chances_on_still_covered_tile": 186,
      "chance_verbs": {
-      "NORTH": 145,
-      "WEST": 128,
-      "WATER": 215,
-      "EAST": 89,
-      "PLANT": 63,
-      "IDLE": 7,
-      "SOUTH": 81,
-      "HARVEST": 36,
+      "EAST": 57,
+      "WATER": 266,
+      "WEST": 84,
+      "NORTH": 84,
+      "HARVEST": 81,
+      "SOUTH": 69,
+      "IDLE": 8,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -2244,20 +2664,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 800,
-     "fertilize_actions": 118,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 683,
+     "gratis_chances": 83,
+     "fertilize_attempted": 119,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 119,
+     "chances_on_lapsed_tile": 491,
+     "chances_on_still_covered_tile": 192,
      "chance_verbs": {
-      "NORTH": 149,
-      "WEST": 132,
-      "WATER": 221,
-      "EAST": 97,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 83,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 92,
+      "NORTH": 89,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -2270,19 +2695,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 420,
-     "fertilize_actions": 113,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 307,
+     "gratis_chances": 243,
+     "fertilize_attempted": 113,
+     "fertilize_executed": 113,
+     "fertilize_effective": 113,
+     "fertilize_actions_taken_under_lapsed_cover": 113,
+     "chances_on_lapsed_tile": 231,
+     "chances_on_still_covered_tile": 76,
      "chance_verbs": {
-      "NORTH": 90,
-      "WEST": 87,
-      "WATER": 71,
-      "EAST": 60,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 62,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 23,
+      "WATER": 91,
+      "WEST": 34,
+      "NORTH": 55,
+      "HARVEST": 19,
+      "SOUTH": 61,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -2295,20 +2724,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 808,
-     "fertilize_actions": 123,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 685,
+     "gratis_chances": 80,
+     "fertilize_attempted": 123,
+     "fertilize_executed": 123,
+     "fertilize_effective": 123,
+     "fertilize_actions_taken_under_lapsed_cover": 123,
+     "chances_on_lapsed_tile": 492,
+     "chances_on_still_covered_tile": 193,
      "chance_verbs": {
-      "NORTH": 153,
-      "WEST": 134,
-      "WATER": 220,
-      "EAST": 97,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 86,
-      "HARVEST": 36,
+      "EAST": 62,
+      "WATER": 274,
+      "WEST": 97,
+      "NORTH": 89,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -2321,19 +2755,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 388,
-     "fertilize_actions": 120,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 268,
+     "gratis_chances": 252,
+     "fertilize_attempted": 120,
+     "fertilize_executed": 120,
+     "fertilize_effective": 120,
+     "fertilize_actions_taken_under_lapsed_cover": 120,
+     "chances_on_lapsed_tile": 188,
+     "chances_on_still_covered_tile": 80,
      "chance_verbs": {
-      "NORTH": 83,
-      "WEST": 72,
-      "WATER": 67,
-      "EAST": 66,
-      "PLANT": 18,
-      "IDLE": 6,
-      "SOUTH": 57,
-      "PICKUP": 9,
-      "HARVEST": 10
+      "EAST": 30,
+      "WATER": 83,
+      "WEST": 35,
+      "NORTH": 40,
+      "HARVEST": 19,
+      "SOUTH": 43,
+      "IDLE": 14,
+      "DIG": 4
      }
     }
    }
@@ -2346,20 +2784,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 793,
-     "fertilize_actions": 118,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 675,
+     "gratis_chances": 83,
+     "fertilize_attempted": 119,
+     "fertilize_executed": 118,
+     "fertilize_effective": 118,
+     "fertilize_actions_taken_under_lapsed_cover": 119,
+     "chances_on_lapsed_tile": 493,
+     "chances_on_still_covered_tile": 182,
      "chance_verbs": {
-      "NORTH": 150,
-      "WEST": 132,
-      "WATER": 219,
-      "EAST": 93,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 82,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 93,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -2372,20 +2815,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 806,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 683,
+     "gratis_chances": 79,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 123,
+     "fertilize_effective": 123,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 497,
+     "chances_on_still_covered_tile": 186,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 138,
-      "WATER": 219,
-      "EAST": 94,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 98,
+      "NORTH": 90,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 14
+      "DIG": 4
      }
     }
    }
@@ -2398,20 +2846,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 805,
-     "fertilize_actions": 119,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 687,
+     "gratis_chances": 84,
+     "fertilize_attempted": 119,
+     "fertilize_executed": 118,
+     "fertilize_effective": 118,
+     "fertilize_actions_taken_under_lapsed_cover": 119,
+     "chances_on_lapsed_tile": 501,
+     "chances_on_still_covered_tile": 186,
      "chance_verbs": {
-      "NORTH": 148,
-      "WEST": 132,
-      "WATER": 221,
-      "EAST": 100,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 86,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 95,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 73,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -2424,20 +2877,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 800,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 685,
+     "gratis_chances": 80,
+     "fertilize_attempted": 115,
+     "fertilize_executed": 115,
+     "fertilize_effective": 115,
+     "fertilize_actions_taken_under_lapsed_cover": 115,
+     "chances_on_lapsed_tile": 518,
+     "chances_on_still_covered_tile": 167,
      "chance_verbs": {
-      "NORTH": 153,
-      "WEST": 127,
-      "WATER": 228,
-      "EAST": 87,
-      "PLANT": 65,
-      "IDLE": 7,
-      "SOUTH": 87,
-      "HARVEST": 35,
+      "EAST": 56,
+      "WATER": 284,
+      "WEST": 85,
+      "NORTH": 86,
+      "HARVEST": 81,
+      "SOUTH": 78,
+      "IDLE": 8,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -2450,19 +2908,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 361,
-     "fertilize_actions": 102,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 259,
+     "gratis_chances": 261,
+     "fertilize_attempted": 102,
+     "fertilize_executed": 102,
+     "fertilize_effective": 102,
+     "fertilize_actions_taken_under_lapsed_cover": 102,
+     "chances_on_lapsed_tile": 192,
+     "chances_on_still_covered_tile": 67,
      "chance_verbs": {
-      "NORTH": 76,
-      "WEST": 65,
-      "WATER": 68,
-      "EAST": 62,
-      "PLANT": 18,
-      "IDLE": 6,
-      "SOUTH": 48,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 30,
+      "WATER": 84,
+      "WEST": 33,
+      "NORTH": 37,
+      "HARVEST": 20,
+      "SOUTH": 37,
+      "IDLE": 14,
+      "DIG": 4
      }
     }
    }
@@ -2475,20 +2937,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 787,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 676,
+     "gratis_chances": 85,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 111,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 494,
+     "chances_on_still_covered_tile": 182,
      "chance_verbs": {
-      "NORTH": 149,
-      "WEST": 130,
-      "WATER": 219,
-      "EAST": 92,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 80,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 93,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -2501,20 +2968,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 799,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 683,
+     "gratis_chances": 81,
+     "fertilize_attempted": 118,
+     "fertilize_executed": 116,
+     "fertilize_effective": 116,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 499,
+     "chances_on_still_covered_tile": 184,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 131,
-      "WATER": 221,
-      "EAST": 98,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 86,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 92,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 72,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -2527,20 +2999,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 771,
-     "fertilize_actions": 108,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 659,
+     "gratis_chances": 84,
+     "fertilize_attempted": 113,
+     "fertilize_executed": 112,
+     "fertilize_effective": 112,
+     "fertilize_actions_taken_under_lapsed_cover": 113,
+     "chances_on_lapsed_tile": 465,
+     "chances_on_still_covered_tile": 194,
      "chance_verbs": {
-      "NORTH": 144,
-      "WEST": 121,
-      "WATER": 217,
-      "EAST": 95,
-      "PLANT": 63,
-      "IDLE": 7,
-      "SOUTH": 77,
-      "HARVEST": 36,
+      "EAST": 58,
+      "WATER": 268,
+      "WEST": 80,
+      "NORTH": 86,
+      "HARVEST": 85,
+      "SOUTH": 68,
+      "IDLE": 8,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -2553,20 +3030,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 830,
-     "fertilize_actions": 127,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 703,
+     "gratis_chances": 138,
+     "fertilize_attempted": 128,
+     "fertilize_executed": 127,
+     "fertilize_effective": 127,
+     "fertilize_actions_taken_under_lapsed_cover": 128,
+     "chances_on_lapsed_tile": 520,
+     "chances_on_still_covered_tile": 183,
      "chance_verbs": {
-      "NORTH": 145,
-      "WEST": 125,
-      "WATER": 240,
-      "EAST": 115,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 83,
-      "HARVEST": 36,
+      "EAST": 67,
+      "WATER": 294,
+      "WEST": 89,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 73,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 17
+      "DIG": 4
      }
     }
    }
@@ -2579,19 +3061,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 322,
-     "fertilize_actions": 78,
-     "fertilize_actions_taken_under_lapsed_cover": 7,
+     "chances": 252,
+     "gratis_chances": 212,
+     "fertilize_attempted": 81,
+     "fertilize_executed": 70,
+     "fertilize_effective": 70,
+     "fertilize_actions_taken_under_lapsed_cover": 77,
+     "chances_on_lapsed_tile": 210,
+     "chances_on_still_covered_tile": 42,
      "chance_verbs": {
-      "NORTH": 69,
-      "WATER": 65,
-      "EAST": 59,
-      "WEST": 54,
-      "PLANT": 18,
-      "IDLE": 11,
-      "SOUTH": 34,
-      "PICKUP": 6,
-      "HARVEST": 6
+      "EAST": 23,
+      "WATER": 82,
+      "NORTH": 51,
+      "SOUTH": 45,
+      "WEST": 15,
+      "IDLE": 19,
+      "HARVEST": 15,
+      "DIG": 2
      }
     }
    }
@@ -2604,20 +3090,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 793,
-     "fertilize_actions": 112,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 681,
+     "gratis_chances": 84,
+     "fertilize_attempted": 113,
+     "fertilize_executed": 112,
+     "fertilize_effective": 112,
+     "fertilize_actions_taken_under_lapsed_cover": 113,
+     "chances_on_lapsed_tile": 495,
+     "chances_on_still_covered_tile": 186,
      "chance_verbs": {
-      "NORTH": 147,
-      "WEST": 128,
-      "WATER": 221,
-      "EAST": 98,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 82,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 91,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -2630,20 +3121,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 819,
-     "fertilize_actions": 126,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 692,
+     "gratis_chances": 77,
+     "fertilize_attempted": 127,
+     "fertilize_executed": 127,
+     "fertilize_effective": 127,
+     "fertilize_actions_taken_under_lapsed_cover": 127,
+     "chances_on_lapsed_tile": 517,
+     "chances_on_still_covered_tile": 175,
      "chance_verbs": {
-      "NORTH": 154,
-      "WEST": 133,
-      "WATER": 225,
-      "EAST": 93,
-      "PLANT": 65,
-      "IDLE": 3,
-      "SOUTH": 96,
-      "HARVEST": 35,
-      "PICKUP": 14,
-      "PLACE": 1
+      "EAST": 58,
+      "WATER": 282,
+      "WEST": 84,
+      "NORTH": 88,
+      "HARVEST": 84,
+      "SOUTH": 85,
+      "IDLE": 4,
+      "PLANT": 2,
+      "PLACE": 1,
+      "DIG": 4
      }
     }
    }
@@ -2656,20 +3152,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 796,
-     "fertilize_actions": 118,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 678,
+     "gratis_chances": 68,
+     "fertilize_attempted": 118,
+     "fertilize_executed": 118,
+     "fertilize_effective": 118,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 499,
+     "chances_on_still_covered_tile": 179,
      "chance_verbs": {
-      "NORTH": 149,
-      "WEST": 133,
-      "WATER": 217,
-      "EAST": 95,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 61,
+      "WATER": 271,
+      "WEST": 96,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -2682,20 +3183,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 765,
-     "fertilize_actions": 110,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 651,
+     "gratis_chances": 80,
+     "fertilize_attempted": 115,
+     "fertilize_executed": 114,
+     "fertilize_effective": 114,
+     "fertilize_actions_taken_under_lapsed_cover": 115,
+     "chances_on_lapsed_tile": 467,
+     "chances_on_still_covered_tile": 184,
      "chance_verbs": {
-      "NORTH": 145,
-      "WEST": 125,
-      "WATER": 215,
-      "EAST": 88,
-      "PLANT": 63,
-      "IDLE": 6,
-      "SOUTH": 77,
-      "HARVEST": 36,
+      "EAST": 57,
+      "WATER": 267,
+      "WEST": 81,
+      "NORTH": 84,
+      "HARVEST": 81,
+      "SOUTH": 68,
+      "IDLE": 7,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 9
+      "DIG": 4
      }
     }
    }
@@ -2708,20 +3214,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 787,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 676,
+     "gratis_chances": 80,
+     "fertilize_attempted": 111,
+     "fertilize_executed": 111,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 111,
+     "chances_on_lapsed_tile": 497,
+     "chances_on_still_covered_tile": 179,
      "chance_verbs": {
-      "NORTH": 149,
-      "WEST": 130,
-      "WATER": 219,
-      "EAST": 93,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 80,
-      "HARVEST": 36,
+      "EAST": 61,
+      "WATER": 274,
+      "WEST": 93,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -2734,20 +3245,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 791,
-     "fertilize_actions": 104,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 685,
+     "gratis_chances": 79,
+     "fertilize_attempted": 107,
+     "fertilize_executed": 106,
+     "fertilize_effective": 106,
+     "fertilize_actions_taken_under_lapsed_cover": 107,
+     "chances_on_lapsed_tile": 525,
+     "chances_on_still_covered_tile": 160,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 122,
-      "WATER": 228,
-      "EAST": 87,
-      "PLANT": 65,
-      "IDLE": 7,
-      "SOUTH": 84,
-      "HARVEST": 35,
+      "EAST": 56,
+      "WATER": 284,
+      "WEST": 85,
+      "NORTH": 86,
+      "HARVEST": 82,
+      "SOUTH": 77,
+      "IDLE": 8,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -2760,20 +3276,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 794,
-     "fertilize_actions": 112,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 682,
+     "gratis_chances": 79,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 112,
+     "fertilize_effective": 112,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 499,
+     "chances_on_still_covered_tile": 183,
      "chance_verbs": {
-      "NORTH": 147,
-      "WEST": 128,
-      "WATER": 221,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 83,
-      "HARVEST": 36,
+      "EAST": 61,
+      "WATER": 276,
+      "WEST": 91,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -2786,20 +3307,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 786,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 669,
+     "gratis_chances": 80,
+     "fertilize_attempted": 117,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 117,
+     "chances_on_lapsed_tile": 481,
+     "chances_on_still_covered_tile": 188,
      "chance_verbs": {
-      "NORTH": 151,
-      "WEST": 131,
-      "WATER": 215,
-      "EAST": 92,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 81,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 269,
+      "WEST": 93,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 68,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -2812,20 +3338,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 795,
-     "fertilize_actions": 116,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 679,
+     "gratis_chances": 95,
+     "fertilize_attempted": 116,
+     "fertilize_executed": 116,
+     "fertilize_effective": 116,
+     "fertilize_actions_taken_under_lapsed_cover": 116,
+     "chances_on_lapsed_tile": 486,
+     "chances_on_still_covered_tile": 193,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 130,
-      "WATER": 220,
-      "EAST": 95,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 81,
-      "HARVEST": 36,
+      "EAST": 62,
+      "WATER": 275,
+      "WEST": 93,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -2838,20 +3369,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 806,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 682,
+     "gratis_chances": 80,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 124,
+     "fertilize_effective": 124,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 487,
+     "chances_on_still_covered_tile": 195,
      "chance_verbs": {
-      "NORTH": 153,
-      "WEST": 134,
-      "WATER": 219,
-      "EAST": 97,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 86,
-      "HARVEST": 36,
+      "EAST": 61,
+      "WATER": 273,
+      "WEST": 97,
+      "NORTH": 89,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -2864,19 +3400,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 371,
-     "fertilize_actions": 102,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 269,
+     "gratis_chances": 243,
+     "fertilize_attempted": 102,
+     "fertilize_executed": 102,
+     "fertilize_effective": 102,
+     "fertilize_actions_taken_under_lapsed_cover": 102,
+     "chances_on_lapsed_tile": 202,
+     "chances_on_still_covered_tile": 67,
      "chance_verbs": {
-      "NORTH": 79,
-      "WEST": 65,
-      "WATER": 72,
-      "EAST": 63,
-      "PLANT": 18,
-      "IDLE": 6,
-      "SOUTH": 50,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 30,
+      "WATER": 89,
+      "WEST": 34,
+      "NORTH": 38,
+      "HARVEST": 20,
+      "SOUTH": 40,
+      "IDLE": 14,
+      "DIG": 4
      }
     }
    }
@@ -2889,20 +3429,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 825,
-     "fertilize_actions": 119,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 706,
+     "gratis_chances": 134,
+     "fertilize_attempted": 120,
+     "fertilize_executed": 119,
+     "fertilize_effective": 119,
+     "fertilize_actions_taken_under_lapsed_cover": 120,
+     "chances_on_lapsed_tile": 538,
+     "chances_on_still_covered_tile": 168,
      "chance_verbs": {
-      "NORTH": 139,
-      "WEST": 126,
-      "WATER": 241,
-      "EAST": 113,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 83,
-      "HARVEST": 36,
+      "EAST": 68,
+      "WATER": 295,
+      "WEST": 90,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 72,
+      "IDLE": 6,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 17
+      "DIG": 4
      }
     }
    }
@@ -2915,20 +3460,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 797,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 674,
+     "gratis_chances": 80,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 123,
+     "fertilize_effective": 123,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 483,
+     "chances_on_still_covered_tile": 191,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 135,
-      "WATER": 215,
-      "EAST": 93,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 268,
+      "WEST": 97,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -2941,20 +3491,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 769,
-     "fertilize_actions": 94,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 671,
+     "gratis_chances": 78,
+     "fertilize_attempted": 98,
+     "fertilize_executed": 98,
+     "fertilize_effective": 98,
+     "fertilize_actions_taken_under_lapsed_cover": 98,
+     "chances_on_lapsed_tile": 500,
+     "chances_on_still_covered_tile": 171,
      "chance_verbs": {
-      "NORTH": 147,
-      "WEST": 118,
-      "WATER": 225,
-      "EAST": 83,
-      "PLANT": 65,
-      "IDLE": 7,
-      "SOUTH": 79,
-      "HARVEST": 35,
+      "EAST": 55,
+      "WATER": 280,
+      "WEST": 79,
+      "NORTH": 84,
+      "HARVEST": 82,
+      "SOUTH": 76,
+      "IDLE": 8,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 9
+      "DIG": 4
      }
     }
    }
@@ -2967,20 +3522,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 779,
-     "fertilize_actions": 106,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 673,
+     "gratis_chances": 80,
+     "fertilize_attempted": 107,
+     "fertilize_executed": 106,
+     "fertilize_effective": 106,
+     "fertilize_actions_taken_under_lapsed_cover": 107,
+     "chances_on_lapsed_tile": 491,
+     "chances_on_still_covered_tile": 182,
      "chance_verbs": {
-      "NORTH": 144,
-      "WEST": 129,
-      "WATER": 219,
-      "EAST": 92,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 79,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 273,
+      "WEST": 93,
+      "NORTH": 86,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -2993,20 +3553,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 744,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 4,
+     "chances": 636,
+     "gratis_chances": 82,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 108,
+     "fertilize_effective": 108,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 470,
+     "chances_on_still_covered_tile": 166,
      "chance_verbs": {
-      "NORTH": 144,
-      "WEST": 120,
-      "WATER": 203,
-      "EAST": 88,
-      "PLANT": 57,
-      "IDLE": 3,
-      "SOUTH": 80,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 253,
+      "WEST": 86,
+      "NORTH": 84,
+      "HARVEST": 76,
+      "SOUTH": 68,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3019,20 +3584,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 784,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 667,
+     "gratis_chances": 80,
+     "fertilize_attempted": 118,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 476,
+     "chances_on_still_covered_tile": 191,
      "chance_verbs": {
-      "NORTH": 151,
-      "WEST": 131,
-      "WATER": 215,
-      "EAST": 91,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 79,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 268,
+      "WEST": 93,
+      "NORTH": 86,
+      "HARVEST": 82,
+      "SOUTH": 68,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3045,19 +3615,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 364,
-     "fertilize_actions": 98,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 265,
+     "gratis_chances": 242,
+     "fertilize_attempted": 100,
+     "fertilize_executed": 99,
+     "fertilize_effective": 99,
+     "fertilize_actions_taken_under_lapsed_cover": 100,
+     "chances_on_lapsed_tile": 197,
+     "chances_on_still_covered_tile": 68,
      "chance_verbs": {
-      "NORTH": 82,
-      "WEST": 70,
-      "WATER": 64,
-      "EAST": 55,
-      "PLANT": 17,
-      "IDLE": 5,
-      "SOUTH": 53,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 21,
+      "WATER": 82,
+      "WEST": 26,
+      "NORTH": 48,
+      "HARVEST": 19,
+      "SOUTH": 54,
+      "IDLE": 11,
+      "DIG": 4
      }
     }
    }
@@ -3070,20 +3644,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 792,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 681,
+     "gratis_chances": 79,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 111,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 495,
+     "chances_on_still_covered_tile": 186,
      "chance_verbs": {
-      "NORTH": 144,
-      "WEST": 129,
-      "WATER": 221,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 82,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 92,
+      "NORTH": 88,
+      "HARVEST": 84,
+      "SOUTH": 70,
+      "IDLE": 6,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3096,20 +3675,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 830,
-     "fertilize_actions": 127,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 703,
+     "gratis_chances": 140,
+     "fertilize_attempted": 128,
+     "fertilize_executed": 127,
+     "fertilize_effective": 127,
+     "fertilize_actions_taken_under_lapsed_cover": 128,
+     "chances_on_lapsed_tile": 522,
+     "chances_on_still_covered_tile": 181,
      "chance_verbs": {
-      "NORTH": 143,
-      "WEST": 126,
-      "WATER": 240,
-      "EAST": 115,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 67,
+      "WATER": 294,
+      "WEST": 90,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 72,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 17
+      "DIG": 4
      }
     }
    }
@@ -3122,20 +3706,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 799,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 675,
+     "gratis_chances": 85,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 124,
+     "fertilize_effective": 124,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 481,
+     "chances_on_still_covered_tile": 194,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 135,
-      "WATER": 215,
-      "EAST": 94,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 268,
+      "WEST": 97,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -3148,20 +3737,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 802,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 680,
+     "gratis_chances": 85,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 122,
+     "fertilize_effective": 122,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 486,
+     "chances_on_still_covered_tile": 194,
      "chance_verbs": {
-      "NORTH": 153,
-      "WEST": 133,
-      "WATER": 218,
-      "EAST": 95,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 272,
+      "WEST": 97,
+      "NORTH": 88,
+      "HARVEST": 81,
+      "SOUTH": 71,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -3174,20 +3768,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 792,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 681,
+     "gratis_chances": 83,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 111,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 493,
+     "chances_on_still_covered_tile": 188,
      "chance_verbs": {
-      "NORTH": 145,
-      "WEST": 128,
-      "WATER": 221,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 82,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 91,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3200,20 +3799,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 800,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 684,
+     "gratis_chances": 83,
+     "fertilize_attempted": 118,
+     "fertilize_executed": 116,
+     "fertilize_effective": 116,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 491,
+     "chances_on_still_covered_tile": 193,
      "chance_verbs": {
-      "NORTH": 147,
-      "WEST": 132,
-      "WATER": 221,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 83,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 94,
+      "NORTH": 89,
+      "HARVEST": 85,
+      "SOUTH": 70,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -3226,20 +3830,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 796,
-     "fertilize_actions": 122,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 678,
+     "gratis_chances": 77,
+     "fertilize_attempted": 123,
+     "fertilize_executed": 121,
+     "fertilize_effective": 118,
+     "fertilize_actions_taken_under_lapsed_cover": 119,
+     "chances_on_lapsed_tile": 497,
+     "chances_on_still_covered_tile": 181,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 130,
-      "WATER": 220,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 274,
+      "WEST": 90,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3252,19 +3861,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 359,
-     "fertilize_actions": 82,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 275,
+     "gratis_chances": 250,
+     "fertilize_attempted": 84,
+     "fertilize_executed": 84,
+     "fertilize_effective": 84,
+     "fertilize_actions_taken_under_lapsed_cover": 84,
+     "chances_on_lapsed_tile": 212,
+     "chances_on_still_covered_tile": 63,
      "chance_verbs": {
-      "NORTH": 74,
-      "WEST": 62,
-      "WATER": 70,
-      "EAST": 55,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 49,
-      "PICKUP": 7,
-      "HARVEST": 10
+      "EAST": 21,
+      "WATER": 87,
+      "WEST": 21,
+      "NORTH": 50,
+      "HARVEST": 19,
+      "SOUTH": 53,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -3277,20 +3890,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 792,
-     "fertilize_actions": 112,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 676,
+     "gratis_chances": 78,
+     "fertilize_attempted": 117,
+     "fertilize_executed": 116,
+     "fertilize_effective": 116,
+     "fertilize_actions_taken_under_lapsed_cover": 115,
+     "chances_on_lapsed_tile": 504,
+     "chances_on_still_covered_tile": 172,
      "chance_verbs": {
-      "NORTH": 156,
-      "WEST": 123,
-      "WATER": 227,
-      "EAST": 87,
-      "PLANT": 65,
-      "IDLE": 5,
-      "SOUTH": 83,
-      "HARVEST": 35,
+      "EAST": 56,
+      "WATER": 282,
+      "WEST": 82,
+      "NORTH": 85,
+      "HARVEST": 82,
+      "SOUTH": 76,
+      "IDLE": 6,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -3303,20 +3921,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 796,
-     "fertilize_actions": 121,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 679,
+     "gratis_chances": 80,
+     "fertilize_attempted": 121,
+     "fertilize_executed": 119,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 504,
+     "chances_on_still_covered_tile": 175,
      "chance_verbs": {
-      "NORTH": 150,
-      "WEST": 134,
-      "WATER": 218,
-      "EAST": 93,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 272,
+      "WEST": 96,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 71,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -3329,19 +3952,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 402,
-     "fertilize_actions": 103,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 297,
+     "gratis_chances": 244,
+     "fertilize_attempted": 105,
+     "fertilize_executed": 105,
+     "fertilize_effective": 105,
+     "fertilize_actions_taken_under_lapsed_cover": 105,
+     "chances_on_lapsed_tile": 220,
+     "chances_on_still_covered_tile": 77,
      "chance_verbs": {
-      "NORTH": 87,
-      "WEST": 81,
-      "WATER": 70,
-      "EAST": 57,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 57,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 22,
+      "WATER": 87,
+      "WEST": 31,
+      "NORTH": 55,
+      "HARVEST": 19,
+      "SOUTH": 59,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -3354,20 +3981,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 778,
-     "fertilize_actions": 115,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 659,
+     "gratis_chances": 84,
+     "fertilize_attempted": 121,
+     "fertilize_executed": 119,
+     "fertilize_effective": 119,
+     "fertilize_actions_taken_under_lapsed_cover": 121,
+     "chances_on_lapsed_tile": 466,
+     "chances_on_still_covered_tile": 193,
      "chance_verbs": {
-      "NORTH": 145,
-      "WEST": 125,
-      "WATER": 217,
-      "EAST": 94,
-      "PLANT": 63,
-      "IDLE": 7,
-      "SOUTH": 80,
-      "HARVEST": 36,
+      "EAST": 58,
+      "WATER": 268,
+      "WEST": 80,
+      "NORTH": 86,
+      "HARVEST": 84,
+      "SOUTH": 69,
+      "IDLE": 8,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -3380,20 +4012,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 827,
-     "fertilize_actions": 131,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 700,
+     "gratis_chances": 134,
+     "fertilize_attempted": 132,
+     "fertilize_executed": 130,
+     "fertilize_effective": 127,
+     "fertilize_actions_taken_under_lapsed_cover": 128,
+     "chances_on_lapsed_tile": 524,
+     "chances_on_still_covered_tile": 176,
      "chance_verbs": {
-      "NORTH": 145,
-      "WEST": 125,
-      "WATER": 239,
-      "EAST": 114,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 83,
-      "HARVEST": 36,
+      "EAST": 67,
+      "WATER": 293,
+      "WEST": 88,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 73,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 17
+      "DIG": 4
      }
     }
    }
@@ -3406,20 +4043,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 793,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 676,
+     "gratis_chances": 85,
+     "fertilize_attempted": 118,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 478,
+     "chances_on_still_covered_tile": 198,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 130,
-      "WATER": 219,
-      "EAST": 94,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 81,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 93,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3432,20 +4074,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 782,
-     "fertilize_actions": 120,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 665,
+     "gratis_chances": 80,
+     "fertilize_attempted": 121,
+     "fertilize_executed": 119,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 481,
+     "chances_on_still_covered_tile": 184,
      "chance_verbs": {
-      "NORTH": 151,
-      "WEST": 131,
-      "WATER": 214,
-      "EAST": 90,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 80,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 267,
+      "WEST": 92,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 68,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3458,20 +4105,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 790,
-     "fertilize_actions": 121,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 673,
+     "gratis_chances": 80,
+     "fertilize_attempted": 122,
+     "fertilize_executed": 120,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 482,
+     "chances_on_still_covered_tile": 191,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 130,
-      "WATER": 218,
-      "EAST": 93,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 81,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 272,
+      "WEST": 92,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3484,20 +4136,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 804,
-     "fertilize_actions": 127,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 674,
+     "gratis_chances": 121,
+     "fertilize_attempted": 133,
+     "fertilize_executed": 131,
+     "fertilize_effective": 130,
+     "fertilize_actions_taken_under_lapsed_cover": 129,
+     "chances_on_lapsed_tile": 495,
+     "chances_on_still_covered_tile": 179,
      "chance_verbs": {
-      "NORTH": 144,
-      "WEST": 121,
-      "WATER": 234,
-      "EAST": 109,
-      "PLANT": 63,
-      "IDLE": 4,
-      "SOUTH": 77,
-      "HARVEST": 36,
+      "EAST": 66,
+      "WATER": 285,
+      "WEST": 80,
+      "NORTH": 84,
+      "HARVEST": 81,
+      "SOUTH": 67,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 15
+      "DIG": 4
      }
     }
    }
@@ -3510,20 +4167,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 793,
-     "fertilize_actions": 122,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 675,
+     "gratis_chances": 80,
+     "fertilize_attempted": 126,
+     "fertilize_executed": 125,
+     "fertilize_effective": 118,
+     "fertilize_actions_taken_under_lapsed_cover": 117,
+     "chances_on_lapsed_tile": 504,
+     "chances_on_still_covered_tile": 171,
      "chance_verbs": {
-      "NORTH": 153,
-      "WEST": 126,
-      "WATER": 225,
-      "EAST": 85,
-      "PLANT": 65,
-      "IDLE": 5,
-      "SOUTH": 87,
-      "HARVEST": 35,
+      "EAST": 56,
+      "WATER": 280,
+      "WEST": 82,
+      "NORTH": 85,
+      "HARVEST": 81,
+      "SOUTH": 78,
+      "IDLE": 6,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -3536,19 +4198,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 376,
-     "fertilize_actions": 94,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 280,
+     "gratis_chances": 249,
+     "fertilize_attempted": 96,
+     "fertilize_executed": 96,
+     "fertilize_effective": 96,
+     "fertilize_actions_taken_under_lapsed_cover": 96,
+     "chances_on_lapsed_tile": 212,
+     "chances_on_still_covered_tile": 68,
      "chance_verbs": {
-      "NORTH": 83,
-      "WEST": 69,
-      "WATER": 70,
-      "EAST": 56,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 49,
-      "PICKUP": 7,
-      "HARVEST": 10
+      "EAST": 21,
+      "WATER": 87,
+      "WEST": 25,
+      "NORTH": 51,
+      "HARVEST": 19,
+      "SOUTH": 53,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -3561,20 +4227,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 782,
-     "fertilize_actions": 120,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 665,
+     "gratis_chances": 80,
+     "fertilize_attempted": 121,
+     "fertilize_executed": 119,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 481,
+     "chances_on_still_covered_tile": 184,
      "chance_verbs": {
-      "NORTH": 151,
-      "WEST": 131,
-      "WATER": 214,
-      "EAST": 90,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 80,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 267,
+      "WEST": 92,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 68,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3587,20 +4258,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 784,
-     "fertilize_actions": 114,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 673,
+     "gratis_chances": 80,
+     "fertilize_attempted": 115,
+     "fertilize_executed": 113,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 498,
+     "chances_on_still_covered_tile": 175,
      "chance_verbs": {
-      "NORTH": 149,
-      "WEST": 130,
-      "WATER": 218,
-      "EAST": 91,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 80,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 272,
+      "WEST": 92,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3613,20 +4289,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 797,
-     "fertilize_actions": 121,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 680,
+     "gratis_chances": 79,
+     "fertilize_attempted": 121,
+     "fertilize_executed": 119,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 501,
+     "chances_on_still_covered_tile": 179,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 133,
-      "WATER": 219,
-      "EAST": 97,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 273,
+      "WEST": 95,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 72,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -3639,20 +4320,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 796,
-     "fertilize_actions": 122,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 678,
+     "gratis_chances": 76,
+     "fertilize_attempted": 123,
+     "fertilize_executed": 121,
+     "fertilize_effective": 118,
+     "fertilize_actions_taken_under_lapsed_cover": 119,
+     "chances_on_lapsed_tile": 497,
+     "chances_on_still_covered_tile": 181,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 130,
-      "WATER": 220,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 274,
+      "WEST": 90,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3665,20 +4351,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 818,
-     "fertilize_actions": 123,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 694,
+     "gratis_chances": 79,
+     "fertilize_attempted": 125,
+     "fertilize_executed": 124,
+     "fertilize_effective": 124,
+     "fertilize_actions_taken_under_lapsed_cover": 125,
+     "chances_on_lapsed_tile": 513,
+     "chances_on_still_covered_tile": 181,
      "chance_verbs": {
-      "NORTH": 150,
-      "WEST": 132,
-      "WATER": 224,
-      "EAST": 91,
-      "PLANT": 66,
-      "IDLE": 3,
-      "SOUTH": 98,
-      "HARVEST": 39,
-      "PICKUP": 14,
-      "PLACE": 1
+      "EAST": 61,
+      "WATER": 282,
+      "WEST": 83,
+      "NORTH": 86,
+      "HARVEST": 85,
+      "SOUTH": 86,
+      "IDLE": 4,
+      "PLANT": 2,
+      "PLACE": 1,
+      "DIG": 4
      }
     }
    }
@@ -3691,20 +4382,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 757,
-     "fertilize_actions": 96,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 663,
+     "gratis_chances": 79,
+     "fertilize_attempted": 97,
+     "fertilize_executed": 95,
+     "fertilize_effective": 94,
+     "fertilize_actions_taken_under_lapsed_cover": 95,
+     "chances_on_lapsed_tile": 503,
+     "chances_on_still_covered_tile": 160,
      "chance_verbs": {
-      "NORTH": 139,
-      "WEST": 119,
-      "WATER": 219,
-      "EAST": 89,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 76,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 273,
+      "WEST": 85,
+      "NORTH": 86,
+      "HARVEST": 82,
+      "SOUTH": 68,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -3717,20 +4413,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 791,
-     "fertilize_actions": 118,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 675,
+     "gratis_chances": 79,
+     "fertilize_attempted": 118,
+     "fertilize_executed": 118,
+     "fertilize_effective": 116,
+     "fertilize_actions_taken_under_lapsed_cover": 115,
+     "chances_on_lapsed_tile": 494,
+     "chances_on_still_covered_tile": 181,
      "chance_verbs": {
-      "NORTH": 147,
-      "WEST": 128,
-      "WATER": 219,
-      "EAST": 95,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 86,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 91,
+      "NORTH": 86,
+      "HARVEST": 82,
+      "SOUTH": 73,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3743,20 +4444,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 766,
-     "fertilize_actions": 100,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 666,
+     "gratis_chances": 84,
+     "fertilize_attempted": 101,
+     "fertilize_executed": 100,
+     "fertilize_effective": 100,
+     "fertilize_actions_taken_under_lapsed_cover": 101,
+     "chances_on_lapsed_tile": 490,
+     "chances_on_still_covered_tile": 176,
      "chance_verbs": {
-      "NORTH": 143,
-      "WEST": 119,
-      "WATER": 220,
-      "EAST": 92,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 76,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 274,
+      "WEST": 86,
+      "NORTH": 86,
+      "HARVEST": 82,
+      "SOUTH": 68,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -3769,20 +4475,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 792,
-     "fertilize_actions": 121,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 674,
+     "gratis_chances": 77,
+     "fertilize_attempted": 122,
+     "fertilize_executed": 120,
+     "fertilize_effective": 118,
+     "fertilize_actions_taken_under_lapsed_cover": 119,
+     "chances_on_lapsed_tile": 495,
+     "chances_on_still_covered_tile": 179,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 131,
-      "WATER": 219,
-      "EAST": 96,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 273,
+      "WEST": 91,
+      "NORTH": 88,
+      "HARVEST": 83,
+      "SOUTH": 70,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3795,20 +4506,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 792,
-     "fertilize_actions": 122,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 674,
+     "gratis_chances": 77,
+     "fertilize_attempted": 123,
+     "fertilize_executed": 121,
+     "fertilize_effective": 118,
+     "fertilize_actions_taken_under_lapsed_cover": 119,
+     "chances_on_lapsed_tile": 493,
+     "chances_on_still_covered_tile": 181,
      "chance_verbs": {
-      "NORTH": 147,
-      "WEST": 130,
-      "WATER": 219,
-      "EAST": 96,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 273,
+      "WEST": 90,
+      "NORTH": 88,
+      "HARVEST": 83,
+      "SOUTH": 71,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3821,20 +4537,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 781,
-     "fertilize_actions": 115,
-     "fertilize_actions_taken_under_lapsed_cover": 3,
+     "chances": 671,
+     "gratis_chances": 79,
+     "fertilize_attempted": 116,
+     "fertilize_executed": 113,
+     "fertilize_effective": 110,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 497,
+     "chances_on_still_covered_tile": 174,
      "chance_verbs": {
-      "NORTH": 148,
-      "WEST": 129,
-      "WATER": 218,
-      "EAST": 91,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 79,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 272,
+      "WEST": 91,
+      "NORTH": 86,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3847,20 +4568,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 802,
-     "fertilize_actions": 128,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 679,
+     "gratis_chances": 80,
+     "fertilize_attempted": 128,
+     "fertilize_executed": 126,
+     "fertilize_effective": 123,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 488,
+     "chances_on_still_covered_tile": 191,
      "chance_verbs": {
-      "NORTH": 153,
-      "WEST": 134,
-      "WATER": 218,
-      "EAST": 95,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 272,
+      "WEST": 96,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 71,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -3873,20 +4599,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 788,
-     "fertilize_actions": 127,
-     "fertilize_actions_taken_under_lapsed_cover": 3,
+     "chances": 665,
+     "gratis_chances": 77,
+     "fertilize_attempted": 128,
+     "fertilize_executed": 125,
+     "fertilize_effective": 123,
+     "fertilize_actions_taken_under_lapsed_cover": 125,
+     "chances_on_lapsed_tile": 480,
+     "chances_on_still_covered_tile": 185,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 132,
-      "WATER": 215,
-      "EAST": 95,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 58,
+      "WATER": 268,
+      "WEST": 91,
+      "NORTH": 86,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -3899,20 +4630,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 827,
-     "fertilize_actions": 130,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 700,
+     "gratis_chances": 135,
+     "fertilize_attempted": 131,
+     "fertilize_executed": 129,
+     "fertilize_effective": 127,
+     "fertilize_actions_taken_under_lapsed_cover": 128,
+     "chances_on_lapsed_tile": 526,
+     "chances_on_still_covered_tile": 174,
      "chance_verbs": {
-      "NORTH": 143,
-      "WEST": 126,
-      "WATER": 239,
-      "EAST": 114,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 67,
+      "WATER": 293,
+      "WEST": 89,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 72,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 17
+      "DIG": 4
      }
     }
    }
@@ -3925,19 +4661,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 376,
-     "fertilize_actions": 95,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 279,
+     "gratis_chances": 246,
+     "fertilize_attempted": 98,
+     "fertilize_executed": 97,
+     "fertilize_effective": 97,
+     "fertilize_actions_taken_under_lapsed_cover": 98,
+     "chances_on_lapsed_tile": 214,
+     "chances_on_still_covered_tile": 65,
      "chance_verbs": {
-      "NORTH": 81,
-      "WEST": 73,
-      "WATER": 69,
-      "EAST": 55,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 50,
-      "PICKUP": 7,
-      "HARVEST": 9
+      "EAST": 21,
+      "WATER": 85,
+      "WEST": 28,
+      "NORTH": 52,
+      "HARVEST": 18,
+      "SOUTH": 51,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -3950,19 +4690,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 410,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 291,
+     "gratis_chances": 241,
+     "fertilize_attempted": 119,
+     "fertilize_executed": 119,
+     "fertilize_effective": 119,
+     "fertilize_actions_taken_under_lapsed_cover": 119,
+     "chances_on_lapsed_tile": 216,
+     "chances_on_still_covered_tile": 75,
      "chance_verbs": {
-      "NORTH": 92,
-      "WEST": 84,
-      "WATER": 70,
-      "EAST": 58,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 56,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 21,
+      "WATER": 85,
+      "WEST": 31,
+      "NORTH": 52,
+      "HARVEST": 19,
+      "SOUTH": 59,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -3975,20 +4719,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 785,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 675,
+     "gratis_chances": 84,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 110,
+     "fertilize_effective": 110,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 497,
+     "chances_on_still_covered_tile": 178,
      "chance_verbs": {
-      "NORTH": 151,
-      "WEST": 129,
-      "WATER": 219,
-      "EAST": 90,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 79,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 92,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -4001,20 +4750,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 774,
-     "fertilize_actions": 109,
-     "fertilize_actions_taken_under_lapsed_cover": 3,
+     "chances": 669,
+     "gratis_chances": 80,
+     "fertilize_attempted": 110,
+     "fertilize_executed": 107,
+     "fertilize_effective": 105,
+     "fertilize_actions_taken_under_lapsed_cover": 107,
+     "chances_on_lapsed_tile": 497,
+     "chances_on_still_covered_tile": 172,
      "chance_verbs": {
-      "NORTH": 142,
-      "WEST": 129,
-      "WATER": 218,
-      "EAST": 91,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 79,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 272,
+      "WEST": 92,
+      "NORTH": 85,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -4027,19 +4781,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 381,
-     "fertilize_actions": 94,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 284,
+     "gratis_chances": 246,
+     "fertilize_attempted": 97,
+     "fertilize_executed": 97,
+     "fertilize_effective": 97,
+     "fertilize_actions_taken_under_lapsed_cover": 97,
+     "chances_on_lapsed_tile": 215,
+     "chances_on_still_covered_tile": 69,
      "chance_verbs": {
-      "NORTH": 81,
-      "WEST": 74,
-      "WATER": 69,
-      "EAST": 55,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 52,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 21,
+      "WATER": 85,
+      "WEST": 29,
+      "NORTH": 52,
+      "HARVEST": 19,
+      "SOUTH": 54,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -4052,20 +4810,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 794,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 677,
+     "gratis_chances": 81,
+     "fertilize_attempted": 118,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 493,
+     "chances_on_still_covered_tile": 184,
      "chance_verbs": {
-      "NORTH": 151,
-      "WEST": 132,
-      "WATER": 219,
-      "EAST": 92,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 83,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 93,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 71,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -4078,20 +4841,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 796,
-     "fertilize_actions": 121,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 679,
+     "gratis_chances": 80,
+     "fertilize_attempted": 121,
+     "fertilize_executed": 119,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 504,
+     "chances_on_still_covered_tile": 175,
      "chance_verbs": {
-      "NORTH": 150,
-      "WEST": 134,
-      "WATER": 218,
-      "EAST": 93,
-      "PLANT": 64,
-      "IDLE": 3,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 272,
+      "WEST": 96,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 71,
+      "IDLE": 4,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -4104,20 +4872,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 825,
-     "fertilize_actions": 119,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 706,
+     "gratis_chances": 139,
+     "fertilize_attempted": 120,
+     "fertilize_executed": 119,
+     "fertilize_effective": 119,
+     "fertilize_actions_taken_under_lapsed_cover": 120,
+     "chances_on_lapsed_tile": 538,
+     "chances_on_still_covered_tile": 168,
      "chance_verbs": {
-      "NORTH": 139,
-      "WEST": 126,
-      "WATER": 241,
-      "EAST": 113,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 83,
-      "HARVEST": 36,
+      "EAST": 68,
+      "WATER": 295,
+      "WEST": 90,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 72,
+      "IDLE": 6,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 17
+      "DIG": 4
      }
     }
    }
@@ -4130,19 +4903,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 378,
-     "fertilize_actions": 94,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 281,
+     "gratis_chances": 248,
+     "fertilize_attempted": 97,
+     "fertilize_executed": 97,
+     "fertilize_effective": 97,
+     "fertilize_actions_taken_under_lapsed_cover": 97,
+     "chances_on_lapsed_tile": 217,
+     "chances_on_still_covered_tile": 64,
      "chance_verbs": {
-      "NORTH": 74,
-      "WEST": 67,
-      "WATER": 72,
-      "EAST": 60,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 55,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 22,
+      "WATER": 88,
+      "WEST": 21,
+      "NORTH": 51,
+      "HARVEST": 22,
+      "SOUTH": 53,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -4155,20 +4932,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 778,
-     "fertilize_actions": 115,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 658,
+     "gratis_chances": 82,
+     "fertilize_attempted": 121,
+     "fertilize_executed": 120,
+     "fertilize_effective": 120,
+     "fertilize_actions_taken_under_lapsed_cover": 121,
+     "chances_on_lapsed_tile": 464,
+     "chances_on_still_covered_tile": 194,
      "chance_verbs": {
-      "NORTH": 145,
-      "WEST": 123,
-      "WATER": 217,
-      "EAST": 96,
-      "PLANT": 63,
-      "IDLE": 7,
-      "SOUTH": 80,
-      "HARVEST": 36,
+      "EAST": 58,
+      "WATER": 268,
+      "WEST": 80,
+      "NORTH": 86,
+      "HARVEST": 83,
+      "SOUTH": 68,
+      "IDLE": 9,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -4181,20 +4963,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 786,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 675,
+     "gratis_chances": 84,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 111,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 491,
+     "chances_on_still_covered_tile": 184,
      "chance_verbs": {
-      "NORTH": 150,
-      "WEST": 129,
-      "WATER": 219,
-      "EAST": 92,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 79,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 92,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -4207,20 +4994,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 792,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 681,
+     "gratis_chances": 84,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 111,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 493,
+     "chances_on_still_covered_tile": 188,
      "chance_verbs": {
-      "NORTH": 145,
-      "WEST": 128,
-      "WATER": 221,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 82,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 91,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -4233,19 +5025,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 359,
-     "fertilize_actions": 81,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 275,
+     "gratis_chances": 252,
+     "fertilize_attempted": 84,
+     "fertilize_executed": 84,
+     "fertilize_effective": 84,
+     "fertilize_actions_taken_under_lapsed_cover": 84,
+     "chances_on_lapsed_tile": 218,
+     "chances_on_still_covered_tile": 57,
      "chance_verbs": {
-      "NORTH": 72,
-      "WEST": 64,
-      "WATER": 70,
-      "EAST": 54,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 50,
-      "PICKUP": 7,
-      "HARVEST": 10
+      "EAST": 21,
+      "WATER": 86,
+      "WEST": 24,
+      "NORTH": 49,
+      "HARVEST": 19,
+      "SOUTH": 52,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -4258,19 +5054,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 376,
-     "fertilize_actions": 96,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 278,
+     "gratis_chances": 246,
+     "fertilize_attempted": 99,
+     "fertilize_executed": 98,
+     "fertilize_effective": 98,
+     "fertilize_actions_taken_under_lapsed_cover": 99,
+     "chances_on_lapsed_tile": 212,
+     "chances_on_still_covered_tile": 66,
      "chance_verbs": {
-      "NORTH": 81,
-      "WEST": 73,
-      "WATER": 69,
-      "EAST": 55,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 50,
-      "PICKUP": 7,
-      "HARVEST": 9
+      "EAST": 21,
+      "WATER": 85,
+      "WEST": 28,
+      "NORTH": 51,
+      "HARVEST": 18,
+      "SOUTH": 51,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -4283,20 +5083,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 797,
-     "fertilize_actions": 113,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 680,
+     "gratis_chances": 85,
+     "fertilize_attempted": 117,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 117,
+     "chances_on_lapsed_tile": 504,
+     "chances_on_still_covered_tile": 176,
      "chance_verbs": {
-      "NORTH": 154,
-      "WEST": 127,
-      "WATER": 225,
-      "EAST": 85,
-      "PLANT": 65,
-      "IDLE": 7,
-      "SOUTH": 87,
-      "HARVEST": 35,
+      "EAST": 56,
+      "WATER": 280,
+      "WEST": 83,
+      "NORTH": 86,
+      "HARVEST": 81,
+      "SOUTH": 79,
+      "IDLE": 8,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -4309,19 +5114,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 372,
-     "fertilize_actions": 85,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 285,
+     "gratis_chances": 249,
+     "fertilize_attempted": 88,
+     "fertilize_executed": 87,
+     "fertilize_effective": 87,
+     "fertilize_actions_taken_under_lapsed_cover": 88,
+     "chances_on_lapsed_tile": 223,
+     "chances_on_still_covered_tile": 62,
      "chance_verbs": {
-      "NORTH": 75,
-      "WEST": 66,
-      "WATER": 70,
-      "EAST": 59,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 51,
-      "PICKUP": 9,
-      "HARVEST": 10
+      "EAST": 21,
+      "WATER": 87,
+      "WEST": 26,
+      "NORTH": 52,
+      "HARVEST": 19,
+      "SOUTH": 55,
+      "IDLE": 21,
+      "DIG": 4
      }
     }
    }
@@ -4334,20 +5143,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 790,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 679,
+     "gratis_chances": 84,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 111,
+     "fertilize_effective": 111,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 496,
+     "chances_on_still_covered_tile": 183,
      "chance_verbs": {
-      "NORTH": 144,
-      "WEST": 124,
-      "WATER": 222,
-      "EAST": 100,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 83,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 276,
+      "WEST": 87,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 72,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -4360,19 +5174,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 375,
-     "fertilize_actions": 94,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 279,
+     "gratis_chances": 253,
+     "fertilize_attempted": 96,
+     "fertilize_executed": 96,
+     "fertilize_effective": 96,
+     "fertilize_actions_taken_under_lapsed_cover": 96,
+     "chances_on_lapsed_tile": 211,
+     "chances_on_still_covered_tile": 68,
      "chance_verbs": {
-      "NORTH": 82,
-      "WEST": 68,
-      "WATER": 70,
-      "EAST": 57,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 49,
-      "PICKUP": 7,
-      "HARVEST": 10
+      "EAST": 21,
+      "WATER": 87,
+      "WEST": 25,
+      "NORTH": 50,
+      "HARVEST": 19,
+      "SOUTH": 53,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -4385,20 +5203,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 797,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 674,
+     "gratis_chances": 85,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 123,
+     "fertilize_effective": 123,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 483,
+     "chances_on_still_covered_tile": 191,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 135,
-      "WATER": 215,
-      "EAST": 93,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 268,
+      "WEST": 97,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -4411,20 +5234,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 798,
-     "fertilize_actions": 113,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 682,
+     "gratis_chances": 83,
+     "fertilize_attempted": 116,
+     "fertilize_executed": 116,
+     "fertilize_effective": 116,
+     "fertilize_actions_taken_under_lapsed_cover": 116,
+     "chances_on_lapsed_tile": 508,
+     "chances_on_still_covered_tile": 174,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 127,
-      "WATER": 225,
-      "EAST": 88,
-      "PLANT": 65,
-      "IDLE": 7,
-      "SOUTH": 87,
-      "HARVEST": 35,
+      "EAST": 55,
+      "WATER": 279,
+      "WEST": 87,
+      "NORTH": 85,
+      "HARVEST": 82,
+      "SOUTH": 79,
+      "IDLE": 8,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -4437,20 +5265,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 791,
-     "fertilize_actions": 111,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 681,
+     "gratis_chances": 84,
+     "fertilize_attempted": 112,
+     "fertilize_executed": 110,
+     "fertilize_effective": 110,
+     "fertilize_actions_taken_under_lapsed_cover": 112,
+     "chances_on_lapsed_tile": 497,
+     "chances_on_still_covered_tile": 184,
      "chance_verbs": {
-      "NORTH": 145,
-      "WEST": 128,
-      "WATER": 221,
-      "EAST": 98,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 82,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 91,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -4463,19 +5296,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 418,
-     "fertilize_actions": 110,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 305,
+     "gratis_chances": 272,
+     "fertilize_attempted": 113,
+     "fertilize_executed": 113,
+     "fertilize_effective": 113,
+     "fertilize_actions_taken_under_lapsed_cover": 113,
+     "chances_on_lapsed_tile": 243,
+     "chances_on_still_covered_tile": 62,
      "chance_verbs": {
-      "NORTH": 76,
-      "WEST": 69,
-      "WATER": 89,
-      "EAST": 74,
-      "PLANT": 20,
-      "IDLE": 12,
+      "EAST": 27,
+      "WATER": 105,
+      "WEST": 25,
+      "NORTH": 49,
+      "HARVEST": 19,
       "SOUTH": 56,
-      "PICKUP": 12,
-      "HARVEST": 10
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -4488,20 +5325,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 797,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 674,
+     "gratis_chances": 85,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 123,
+     "fertilize_effective": 123,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 483,
+     "chances_on_still_covered_tile": 191,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 135,
-      "WATER": 215,
-      "EAST": 93,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 268,
+      "WEST": 97,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -4514,20 +5356,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 781,
-     "fertilize_actions": 116,
-     "fertilize_actions_taken_under_lapsed_cover": 2,
+     "chances": 666,
+     "gratis_chances": 81,
+     "fertilize_attempted": 117,
+     "fertilize_executed": 115,
+     "fertilize_effective": 115,
+     "fertilize_actions_taken_under_lapsed_cover": 117,
+     "chances_on_lapsed_tile": 494,
+     "chances_on_still_covered_tile": 172,
      "chance_verbs": {
-      "NORTH": 142,
-      "WEST": 126,
-      "WATER": 211,
-      "EAST": 101,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 61,
+      "WATER": 265,
+      "WEST": 91,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -4540,19 +5387,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 404,
-     "fertilize_actions": 104,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 298,
+     "gratis_chances": 236,
+     "fertilize_attempted": 106,
+     "fertilize_executed": 106,
+     "fertilize_effective": 106,
+     "fertilize_actions_taken_under_lapsed_cover": 106,
+     "chances_on_lapsed_tile": 221,
+     "chances_on_still_covered_tile": 77,
      "chance_verbs": {
-      "NORTH": 80,
-      "WEST": 76,
-      "WATER": 72,
-      "EAST": 63,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 63,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 22,
+      "WATER": 89,
+      "WEST": 25,
+      "NORTH": 57,
+      "HARVEST": 21,
+      "SOUTH": 59,
+      "IDLE": 21,
+      "DIG": 4
      }
     }
    }
@@ -4565,20 +5416,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 777,
-     "fertilize_actions": 99,
-     "fertilize_actions_taken_under_lapsed_cover": 0,
+     "chances": 673,
+     "gratis_chances": 85,
+     "fertilize_attempted": 104,
+     "fertilize_executed": 104,
+     "fertilize_effective": 104,
+     "fertilize_actions_taken_under_lapsed_cover": 104,
+     "chances_on_lapsed_tile": 502,
+     "chances_on_still_covered_tile": 171,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 119,
-      "WATER": 225,
-      "EAST": 83,
-      "PLANT": 65,
-      "IDLE": 7,
-      "SOUTH": 80,
-      "HARVEST": 35,
+      "EAST": 56,
+      "WATER": 280,
+      "WEST": 79,
+      "NORTH": 86,
+      "HARVEST": 81,
+      "SOUTH": 76,
+      "IDLE": 8,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 10
+      "DIG": 4
      }
     }
    }
@@ -4591,20 +5447,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 795,
-     "fertilize_actions": 116,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 679,
+     "gratis_chances": 85,
+     "fertilize_attempted": 117,
+     "fertilize_executed": 116,
+     "fertilize_effective": 116,
+     "fertilize_actions_taken_under_lapsed_cover": 117,
+     "chances_on_lapsed_tile": 483,
+     "chances_on_still_covered_tile": 196,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 130,
-      "WATER": 220,
-      "EAST": 94,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 81,
-      "HARVEST": 36,
+      "EAST": 61,
+      "WATER": 274,
+      "WEST": 93,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 69,
+      "IDLE": 6,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -4617,19 +5478,23 @@
    ],
    "seats": {
     "0": {
-     "chances": 388,
-     "fertilize_actions": 99,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 288,
+     "gratis_chances": 249,
+     "fertilize_attempted": 101,
+     "fertilize_executed": 100,
+     "fertilize_effective": 100,
+     "fertilize_actions_taken_under_lapsed_cover": 101,
+     "chances_on_lapsed_tile": 220,
+     "chances_on_still_covered_tile": 68,
      "chance_verbs": {
-      "NORTH": 82,
-      "WEST": 77,
-      "WATER": 70,
-      "EAST": 56,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 53,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 22,
+      "WATER": 87,
+      "WEST": 29,
+      "NORTH": 52,
+      "HARVEST": 19,
+      "SOUTH": 55,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -4642,20 +5507,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 802,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 680,
+     "gratis_chances": 81,
+     "fertilize_attempted": 123,
+     "fertilize_executed": 122,
+     "fertilize_effective": 122,
+     "fertilize_actions_taken_under_lapsed_cover": 123,
+     "chances_on_lapsed_tile": 505,
+     "chances_on_still_covered_tile": 175,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 131,
-      "WATER": 225,
-      "EAST": 88,
-      "PLANT": 65,
-      "IDLE": 7,
-      "SOUTH": 87,
-      "HARVEST": 35,
+      "EAST": 55,
+      "WATER": 279,
+      "WEST": 86,
+      "NORTH": 86,
+      "HARVEST": 81,
+      "SOUTH": 78,
+      "IDLE": 8,
+      "PLANT": 2,
       "PLACE": 1,
-      "PICKUP": 11
+      "DIG": 4
      }
     }
    }
@@ -4668,20 +5538,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 794,
-     "fertilize_actions": 110,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 684,
+     "gratis_chances": 83,
+     "fertilize_attempted": 111,
+     "fertilize_executed": 110,
+     "fertilize_effective": 110,
+     "fertilize_actions_taken_under_lapsed_cover": 111,
+     "chances_on_lapsed_tile": 498,
+     "chances_on_still_covered_tile": 186,
      "chance_verbs": {
-      "NORTH": 145,
-      "WEST": 128,
-      "WATER": 222,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 5,
-      "SOUTH": 82,
-      "HARVEST": 36,
+      "EAST": 61,
+      "WATER": 276,
+      "WEST": 91,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 6,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -4694,20 +5569,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 793,
-     "fertilize_actions": 112,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 681,
+     "gratis_chances": 84,
+     "fertilize_attempted": 113,
+     "fertilize_executed": 112,
+     "fertilize_effective": 112,
+     "fertilize_actions_taken_under_lapsed_cover": 113,
+     "chances_on_lapsed_tile": 495,
+     "chances_on_still_covered_tile": 186,
      "chance_verbs": {
-      "NORTH": 147,
-      "WEST": 128,
-      "WATER": 221,
-      "EAST": 98,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 82,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 91,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -4720,20 +5600,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 801,
-     "fertilize_actions": 109,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 692,
+     "gratis_chances": 85,
+     "fertilize_attempted": 110,
+     "fertilize_executed": 109,
+     "fertilize_effective": 109,
+     "fertilize_actions_taken_under_lapsed_cover": 110,
+     "chances_on_lapsed_tile": 512,
+     "chances_on_still_covered_tile": 180,
      "chance_verbs": {
-      "NORTH": 145,
-      "WEST": 129,
-      "WATER": 226,
-      "EAST": 99,
-      "PLANT": 65,
-      "IDLE": 4,
-      "SOUTH": 83,
-      "HARVEST": 37,
+      "EAST": 60,
+      "WATER": 281,
+      "WEST": 93,
+      "NORTH": 88,
+      "HARVEST": 87,
+      "SOUTH": 72,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -4746,20 +5631,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 799,
-     "fertilize_actions": 118,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 681,
+     "gratis_chances": 81,
+     "fertilize_attempted": 119,
+     "fertilize_executed": 118,
+     "fertilize_effective": 118,
+     "fertilize_actions_taken_under_lapsed_cover": 119,
+     "chances_on_lapsed_tile": 493,
+     "chances_on_still_covered_tile": 188,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 130,
-      "WATER": 221,
-      "EAST": 100,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 85,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 91,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 71,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -4772,20 +5662,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 797,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 674,
+     "gratis_chances": 85,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 123,
+     "fertilize_effective": 123,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 483,
+     "chances_on_still_covered_tile": 191,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 135,
-      "WATER": 215,
-      "EAST": 93,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 268,
+      "WEST": 97,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -4798,20 +5693,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 799,
-     "fertilize_actions": 118,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 682,
+     "gratis_chances": 85,
+     "fertilize_attempted": 118,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 500,
+     "chances_on_still_covered_tile": 182,
      "chance_verbs": {
-      "NORTH": 150,
-      "WEST": 134,
-      "WATER": 219,
-      "EAST": 94,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 84,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 97,
+      "NORTH": 88,
+      "HARVEST": 82,
+      "SOUTH": 71,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -4824,20 +5724,25 @@
    ],
    "seats": {
     "1": {
-     "chances": 796,
-     "fertilize_actions": 124,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 673,
+     "gratis_chances": 84,
+     "fertilize_attempted": 124,
+     "fertilize_executed": 123,
+     "fertilize_effective": 123,
+     "fertilize_actions_taken_under_lapsed_cover": 124,
+     "chances_on_lapsed_tile": 482,
+     "chances_on_still_covered_tile": 191,
      "chance_verbs": {
-      "NORTH": 152,
-      "WEST": 135,
-      "WATER": 215,
-      "EAST": 93,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 83,
-      "HARVEST": 36,
+      "EAST": 59,
+      "WATER": 268,
+      "WEST": 97,
+      "NORTH": 86,
+      "HARVEST": 82,
+      "SOUTH": 70,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 13
+      "DIG": 4
      }
     }
    }
@@ -4850,19 +5755,23 @@
    ],
    "seats": {
     "1": {
-     "chances": 381,
-     "fertilize_actions": 99,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 281,
+     "gratis_chances": 233,
+     "fertilize_attempted": 101,
+     "fertilize_executed": 100,
+     "fertilize_effective": 100,
+     "fertilize_actions_taken_under_lapsed_cover": 101,
+     "chances_on_lapsed_tile": 213,
+     "chances_on_still_covered_tile": 68,
      "chance_verbs": {
-      "NORTH": 83,
-      "WEST": 70,
-      "WATER": 70,
-      "EAST": 53,
-      "PLANT": 20,
-      "IDLE": 12,
-      "SOUTH": 55,
-      "PICKUP": 8,
-      "HARVEST": 10
+      "EAST": 22,
+      "WATER": 87,
+      "WEST": 23,
+      "NORTH": 53,
+      "HARVEST": 19,
+      "SOUTH": 53,
+      "IDLE": 20,
+      "DIG": 4
      }
     }
    }
@@ -4875,20 +5784,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 794,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 677,
+     "gratis_chances": 82,
+     "fertilize_attempted": 118,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 493,
+     "chances_on_still_covered_tile": 184,
      "chance_verbs": {
-      "NORTH": 151,
-      "WEST": 132,
-      "WATER": 219,
-      "EAST": 92,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 83,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 273,
+      "WEST": 93,
+      "NORTH": 87,
+      "HARVEST": 82,
+      "SOUTH": 71,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }
@@ -4901,20 +5815,25 @@
    ],
    "seats": {
     "0": {
-     "chances": 800,
-     "fertilize_actions": 117,
-     "fertilize_actions_taken_under_lapsed_cover": 1,
+     "chances": 683,
+     "gratis_chances": 82,
+     "fertilize_attempted": 118,
+     "fertilize_executed": 117,
+     "fertilize_effective": 117,
+     "fertilize_actions_taken_under_lapsed_cover": 118,
+     "chances_on_lapsed_tile": 495,
+     "chances_on_still_covered_tile": 188,
      "chance_verbs": {
-      "NORTH": 146,
-      "WEST": 131,
-      "WATER": 221,
-      "EAST": 99,
-      "PLANT": 64,
-      "IDLE": 4,
-      "SOUTH": 86,
-      "HARVEST": 36,
+      "EAST": 60,
+      "WATER": 275,
+      "WEST": 92,
+      "NORTH": 88,
+      "HARVEST": 85,
+      "SOUTH": 72,
+      "IDLE": 5,
+      "PLANT": 1,
       "PLACE": 1,
-      "PICKUP": 12
+      "DIG": 4
      }
     }
    }

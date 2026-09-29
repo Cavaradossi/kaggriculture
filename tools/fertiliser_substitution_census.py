@@ -24,6 +24,7 @@ import json
 import pathlib
 import sys
 from collections import Counter
+from datetime import datetime, timezone
 
 CROP = "PLANT"
 COVER_DAYS = 2          # engine L481: fertilising at `day` covers day, day+1, day+2.
@@ -37,6 +38,11 @@ def would_extend_cover(cover, day):
 
 def is_crop(cell):
     return isinstance(cell, dict) and cell.get("kind") == CROP
+
+
+def tile_at(tiles, x, y):
+    row = tiles[y] if y < len(tiles) else None
+    return row[x] if isinstance(row, list) and x < len(row) else None
 
 
 def units(farm, action):
@@ -62,39 +68,71 @@ def units(farm, action):
 
 
 def census(episode, seat):
-    chances = fertilize_actions = 0
-    lapsed = 0
+    """Score one seat. Every action is judged against the observation it was issued from.
+
+    The engine writes at row `i` both the action that was decided from row `i-1`'s view and the
+    observation AFTER that action landed. Reading positions, cover and bags out of row `i` therefore
+    describes a board this very action already changed - which is how a season of 112 fertilise actions
+    first came out as "0.9 of them taken on a lapsed tile".
+    """
+    steps = episode["steps"]
+    chances = gratis = fertilize_attempted = fertilize_executed = fertilize_effective = 0
+    lapsed = lapsed_chances = covered_chances = 0
     verbs = Counter()
-    for step in episode["steps"]:
-        record = step[seat]
-        observation = record.get("observation") or {}
+    for index in range(1, len(steps)):
+        record = steps[index][seat]
+        observation = (steps[index - 1][seat].get("observation") or {})
         farm = (observation.get("farms") or [{}, {}])[seat]
         tiles = farm.get("tiles") or []
+        after_farm = ((record.get("observation") or {}).get("farms") or [{}, {}])[seat]
         day = int(observation.get("day") or 0)
-        inventories = (observation.get("private") or {}).get("inventories") or []
+        private = observation.get("private") or {}
+        inventories = private.get("inventories") or []
         action = record.get("action")
         if not isinstance(action, dict):
             action = {}
-        for index, position, taken in units(farm, action):
+        stocked = int((private.get("shed") or {}).get(FERTILISER) or 0) > 0 or any(
+            int((bag or {}).get(FERTILISER) or 0) > 0 for bag in inventories)
+        for bag_index, position, taken in units(farm, action):
             x, y = position[0], position[1]
-            row = tiles[y] if y < len(tiles) else None
-            cell = row[x] if isinstance(row, list) and x < len(row) else None
-            bag = inventories[index] if index < len(inventories) else {}
+            cell = tile_at(tiles, x, y)
+            after_tiles = after_farm.get("tiles") or []
+            bag = inventories[bag_index] if bag_index < len(inventories) else {}
             verb = taken[0] if isinstance(taken, list) and taken else "PASS"
+            crop_ok = is_crop(cell) and would_extend_cover(int(cell.get("fertilized_until_day") or -1), day)
             if verb == "FERTILIZE":
-                fertilize_actions += 1
-                if is_crop(cell) and int((cell or {}).get("fertilized_until_day") or -1) < day:
+                fertilize_attempted += 1
+                if is_crop(cell) and int(cell.get("fertilized_until_day") or -1) < day:
                     lapsed += 1
+                # The engine consumes one FERTILIZER from THIS unit's bag and writes
+                # `fertilized_until_day = max(existing, day + 2)`; either can fail silently, and a legal
+                # action on a tile already covered to day+2 burns the unit for nothing.
+                if is_crop(cell) and int(bag.get(FERTILISER) or 0) > 0:
+                    fertilize_executed += 1
+                    after = tile_at(after_tiles, x, y)
+                    if int(after.get("fertilized_until_day") or -1) > int(
+                            cell.get("fertilized_until_day") or -1):
+                        fertilize_effective += 1
                 continue
-            if not is_crop(cell) or int(bag.get(FERTILISER) or 0) <= 0:
+            if not crop_ok:
                 continue
-            cover = int(cell.get("fertilized_until_day") or -1)
-            if not would_extend_cover(cover, day):
-                continue
-            chances += 1
-            verbs["IDLE" if verb == "PASS" else str(verb)] += 1
-    return {"chances": chances, "fertilize_actions": fertilize_actions,
-            "fertilize_actions_taken_under_lapsed_cover": lapsed, "chance_verbs": dict(verbs)}
+            if int(bag.get(FERTILISER) or 0) > 0:
+                chances += 1
+                verbs["IDLE" if verb == "PASS" else str(verb)] += 1
+                if int(cell.get("fertilized_until_day") or -1) < day:
+                    lapsed_chances += 1
+                else:
+                    covered_chances += 1
+            elif verb == "PASS" and stocked:
+                # An idle hand standing where fertiliser would still buy cover, but the unit holds none:
+                # capturing this step is NOT free, it first costs the walk to the bag and back, and the
+                # tile keeps losing growth meanwhile. Counted separately from a loaded hand for that reason.
+                gratis += 1
+    return {"chances": chances, "gratis_chances": gratis, "fertilize_attempted": fertilize_attempted,
+            "fertilize_executed": fertilize_executed, "fertilize_effective": fertilize_effective,
+            "fertilize_actions_taken_under_lapsed_cover": lapsed,
+            "chances_on_lapsed_tile": lapsed_chances, "chances_on_still_covered_tile": covered_chances,
+            "chance_verbs": dict(verbs)}
 
 
 def main(argv=None):
@@ -127,7 +165,12 @@ def main(argv=None):
         for seat in seats:
             scored = census(episode, seat)
             totals["chances"] += scored["chances"]
-            totals["fertilize_actions"] += scored["fertilize_actions"]
+            totals["chances_on_lapsed_tile"] += scored["chances_on_lapsed_tile"]
+            totals["chances_on_still_covered_tile"] += scored["chances_on_still_covered_tile"]
+            totals["gratis"] += scored["gratis_chances"]
+            totals["attempted"] += scored["fertilize_attempted"]
+            totals["executed"] += scored["fertilize_executed"]
+            totals["effective"] += scored["fertilize_effective"]
             totals["fertilize_under_lapsed"] += scored["fertilize_actions_taken_under_lapsed_cover"]
             totals.update(Counter({"verb:" + k: v for k, v in scored["chance_verbs"].items()}))
             totals["seat_games"] += 1
@@ -137,10 +180,21 @@ def main(argv=None):
             print("  read", games, "games", flush=True)
 
     seat_games = max(1, totals["seat_games"])
-    document = {"kind": "fertiliser-substitution-chances", "games": games, "seat_games": seat_games,
+    document = {"kind": "fertiliser-substitution-chances",
+                "captured_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "source": "%s %s" % (pathlib.Path(__file__).name, " ".join(
+                    argv if argv is not None else sys.argv[1:])),
+                "games": games, "seat_games": seat_games,
                 "ours_only": args.ours_only, "refused": refused,
                 "chances_per_seat_game": round(totals["chances"] / seat_games, 1),
-                "fertilize_actions_per_seat_game": round(totals["fertilize_actions"] / seat_games, 1),
+                "chances_on_lapsed_tile_per_seat_game":
+                    round(totals["chances_on_lapsed_tile"] / seat_games, 1),
+                "chances_on_still_covered_tile_per_seat_game":
+                    round(totals["chances_on_still_covered_tile"] / seat_games, 1),
+                "gratis_chances_per_seat_game": round(totals["gratis"] / seat_games, 1),
+                "fertilize_attempted_per_seat_game": round(totals["attempted"] / seat_games, 1),
+                "fertilize_executed_per_seat_game": round(totals["executed"] / seat_games, 1),
+                "fertilize_effective_per_seat_game": round(totals["effective"] / seat_games, 1),
                 "fertilize_taken_under_lapsed_cover_per_seat_game":
                     round(totals["fertilize_under_lapsed"] / seat_games, 1),
                 "chance_verbs_per_seat_game": {k[5:]: round(v / seat_games, 1)
@@ -151,10 +205,16 @@ def main(argv=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(document, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print("games", games, "seat_games", seat_games, "refused", refused)
-    print("chances per seat-game: %.1f   FERTILIZE actions per seat-game: %.1f "
-          "(of which taken on a lapsed tile: %.1f)"
-          % (document["chances_per_seat_game"], document["fertilize_actions_per_seat_game"],
+    print("chances per seat-game: %.1f   FERTILIZE attempted %.1f / executed %.1f / effective %.1f "
+          "(attempted on a lapsed tile: %.1f)"
+          % (document["chances_per_seat_game"], document["fertilize_attempted_per_seat_game"],
+             document["fertilize_executed_per_seat_game"], document["fertilize_effective_per_seat_game"],
              document["fertilize_taken_under_lapsed_cover_per_seat_game"]))
+    print("chances on a tile whose cover has ALREADY lapsed: %.1f   on a tile still covered tomorrow: %.1f"
+          % (document["chances_on_lapsed_tile_per_seat_game"],
+             document["chances_on_still_covered_tile_per_seat_game"]))
+    print("idle hand on a lapsed crop but fertiliser NOT in this bag (needs a fetch, so not free):  %.1f"
+          % document["gratis_chances_per_seat_game"])
     print("what the missed chances were spending their step on:",
           json.dumps(document["chance_verbs_per_seat_game"], ensure_ascii=False))
     print("wrote", out)

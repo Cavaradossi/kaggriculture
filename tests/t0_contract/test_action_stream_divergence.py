@@ -225,3 +225,31 @@ def test_bucket_summary_groups_by_the_sign_and_size_of_the_coin_gap():
 
 def test_bucket_summary_reports_an_empty_group_as_zero_instead_of_crashing():
     assert div.bucket_summary([_row(+10, 0.5, {})])["loss_thin_le_2000"] == {"n": 0}
+
+
+def _market_only(market):
+    return {"action": {"farmer": ["PASS"], "hands": [], "market": [list(o) for o in market]}}
+
+
+def test_the_same_market_orders_in_a_different_sequence_are_a_real_difference():
+    # The engine fills a turn's market block in order and refreshes the price after every fill, so
+    # [SELL FERTILIZER 9, SELL WOOL 11] and [SELL WOOL 11, SELL FERTILIZER 9] are different decisions.
+    # This instrument compared multisets, which is how a 100-coin loss got reported as "identical play":
+    # five of that game's rows differ in exactly this way.
+    left = _market_only([["SELL", "FERTILIZER", 9], ["SELL", "WOOL", 11]])
+    right = _market_only([["SELL", "WOOL", 11], ["SELL", "FERTILIZER", 9]])
+    assert div.choice_signature(left) == div.choice_signature(right)
+    assert div.sequence(left) != div.sequence(right)
+    assert not div.same_choice(left, right)
+
+
+def test_measure_reports_a_sequence_only_difference_as_its_own_class():
+    left = _market_only([["SELL", "WHEAT", 5], ["HIRE"]])
+    right = _market_only([["HIRE"], ["SELL", "WHEAT", 5]])
+    same = _market_only([["SELL", "MILK", 2]])
+    episode = {"steps": [[same, same], [left, right]], "info": {"TeamNames": ["OnlyFarms", "Other"]},
+               "rewards": [10.0, 9.0], "configuration": {"maxMarketOrdersPerTurn": 10}}
+    out = div.measure(episode, our_seat=0)
+    assert out["order_only_steps"] == 1
+    assert out["first_divergence_step"] == 1
+    assert out["agreement_overall"] < 1.0

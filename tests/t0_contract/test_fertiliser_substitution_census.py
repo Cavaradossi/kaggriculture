@@ -35,18 +35,31 @@ def _crop(cover=9, kind="PLANT"):
 
 
 def _episode(farmer_action=None, hand_actions=(), bags=(), tiles=None, shed=None, day=10,
-             farmer_at=(0, 0), hand_at=((1, 0),)):
-    """One seat, one step. `bags` is the engine's list: index 0 is the farmer, then one per hand."""
-    return {"steps": [[{
-        "action": {"farmer": farmer_action or ["PASS"], "hands": [list(a) for a in hand_actions],
-                   "market": []},
-        "observation": {"day": day,
-                        "farms": [{"farmer": list(farmer_at), "hands": [list(p) for p in hand_at],
-                                   "tiles": tiles if tiles is not None else [[_crop()]],
-                                   "money": 1000.0, "unlocked_quadrants": ["NW"]}],
-                        "private": {"shed": dict(shed or {}),
-                                    "inventories": [dict(bag) for bag in bags], "seeds": {}}},
-        "reward": 0, "status": "ACTIVE"}]]}
+             farmer_at=(0, 0), hand_at=((1, 0),), after_tiles=None):
+    """One seat, one step. `bags` is the engine's list: index 0 is the farmer, then one per hand.
+
+    `after_tiles` is the board the action LEFT BEHIND - row i of the replay carries the observation after
+    the action landed, and whether a fertilise actually moved `fertilized_until_day` can only be read there.
+    """
+    observation = {"day": day,
+                   "farms": [{"farmer": list(farmer_at), "hands": [list(p) for p in hand_at],
+                              "tiles": tiles if tiles is not None else [[_crop()]],
+                              "money": 1000.0, "unlocked_quadrants": ["NW"]}],
+                   "private": {"shed": dict(shed or {}),
+                               "inventories": [dict(bag) for bag in bags], "seeds": {}}}
+    deciding = {"action": {"farmer": farmer_action or ["PASS"],
+                           "hands": [list(a) for a in hand_actions], "market": []},
+                "observation": observation, "reward": 0, "status": "ACTIVE"}
+    if after_tiles is None:
+        landed = deciding
+    else:
+        # Row i carries the action AND the board after it landed; the action has to stay in the row.
+        landed = dict(deciding, observation=dict(
+            observation, farms=[dict(observation["farms"][0], tiles=after_tiles)]))
+    # Row i carries the action decided from row i-1's view, so the fixture needs both rows: the board the
+    # agent saw, then the decision taken on it.
+    seen = dict(deciding, action={})
+    return {"steps": [[seen, seen], [landed, landed]]}
 
 
 def test_a_hand_that_could_fertilise_but_chooses_another_verb_is_a_substitution_chance():
@@ -56,7 +69,7 @@ def test_a_hand_that_could_fertilise_but_chooses_another_verb_is_a_substitution_
     out = sub.census(episode, seat=0)
     assert out["chances"] == 1
     assert out["chance_verbs"] == {"WATER": 1}
-    assert out["fertilize_actions"] == 0
+    assert out["fertilize_attempted"] == 0
 
 
 def test_the_farmer_is_a_unit_too_and_its_bag_is_index_zero():
@@ -73,7 +86,7 @@ def test_a_step_that_fertilises_is_counted_as_an_action_not_as_a_missed_chance()
     episode = _episode(hand_actions=[["FERTILIZE"]], bags=[{}, {"FERTILIZER": 2}],
                        tiles=[[None, _crop(cover=9)]])
     out = sub.census(episode, seat=0)
-    assert out["fertilize_actions"] == 1
+    assert out["fertilize_attempted"] == 1
     assert out["chances"] == 0
     assert out["fertilize_actions_taken_under_lapsed_cover"] == 1
 
@@ -107,3 +120,107 @@ def test_an_idle_unit_is_a_chance_and_is_reported_separately_from_a_substituted_
     out = sub.census(episode, seat=0)
     assert out["chances"] == 1
     assert out["chance_verbs"] == {"IDLE": 1}
+
+
+def test_a_free_hand_that_could_reach_fertiliser_is_counted_as_a_gratis_chance():
+    # Row 48's wrapper may only take a step that is already idle, and it also demanded the item be in the
+    # hand. A hand standing on a crop with nothing to do, whose fertiliser is one PICKUP away in the shed,
+    # is the only kind of capture that displaces nothing - so the census has to separate it out, otherwise
+    # "fertiliser is scarce" and "our hands are busy" stay tangled in one number.
+    episode = _episode(hand_actions=[["PASS"]], bags=[{}, {}], shed={"FERTILIZER": 6},
+                       tiles=[[None, _crop(cover=9)]])
+    out = sub.census(episode, seat=0)
+    assert out["chances"] == 0            # nothing in this hand's own bag
+    assert out["gratis_chances"] == 1     # but the shed holds it and the hand is free
+
+
+def test_a_busy_hand_with_fertiliser_only_in_the_shed_is_not_gratis():
+    episode = _episode(hand_actions=[["WATER"]], bags=[{}, {}], shed={"FERTILIZER": 6},
+                       tiles=[[None, _crop(cover=9)]])
+    out = sub.census(episode, seat=0)
+    assert out["chances"] == 0
+    assert out["gratis_chances"] == 0
+
+
+def test_an_action_is_judged_against_the_observation_it_was_taken_from():
+    # The engine records at row i "the action issued against obs[i-1]" and "the observation AFTER it
+    # landed". Judging a FERTILIZE against obs[i] therefore sees a tile that this very action already
+    # covered, and reports a season of fertilising as almost no lapsed tiles - which is what the first
+    # version did (112 fertilise actions, 0.9 of them apparently taken on a lapsed tile).
+    before = {"action": {"farmer": ["PASS"], "hands": [], "market": []},
+              "observation": {"day": 10,
+                              "farms": [{"farmer": [0, 0], "hands": [[1, 0]], "tiles": [[_crop(cover=9)] * 2],
+                                         "money": 1.0, "unlocked_quadrants": ["NW"]}],
+                              "private": {"shed": {}, "inventories": [{}, {"FERTILIZER": 2}], "seeds": {}}},
+              "reward": 0, "status": "ACTIVE"}
+    after = {"action": {"farmer": ["PASS"], "hands": [["FERTILIZE"]], "market": []},
+             "observation": {"day": 10,
+                             "farms": [{"farmer": [0, 0], "hands": [[1, 0]],
+                                        "tiles": [[_crop(cover=12)] * 2], "money": 1.0,
+                                        "unlocked_quadrants": ["NW"]}],
+                             "private": {"shed": {}, "inventories": [{}, {}], "seeds": {}}},
+             "reward": 0, "status": "ACTIVE"}
+    out = sub.census({"steps": [[before, before], [after, after]]}, seat=0)
+    assert out["fertilize_attempted"] == 1
+    assert out["fertilize_actions_taken_under_lapsed_cover"] == 1
+    assert out["chances"] == 0
+
+
+def test_a_chance_is_split_by_whether_the_cover_has_already_lapsed():
+    # The engine's bonus is `2 if fertilized_until_day >= day else 1`, so re-covering a tile that lapsed
+    # yesterday buys back growth that is being lost NOW, while topping up a tile still covered until
+    # tomorrow buys the same +2 with no day of loss in between. One `chances` column cannot tell those
+    # apart, and the whole "how much is a missed chance worth" question turns on which kind we have.
+    lapsed = sub.census(_episode(hand_actions=[["WATER"]], bags=[{}, {"FERTILIZER": 2}],
+                                 tiles=[[None, _crop(cover=9)]]), seat=0)
+    assert (lapsed["chances_on_lapsed_tile"], lapsed["chances_on_still_covered_tile"]) == (1, 0)
+
+    running = sub.census(_episode(hand_actions=[["WATER"]], bags=[{}, {"FERTILIZER": 2}],
+                                  tiles=[[None, _crop(cover=11)]]), seat=0)
+    assert (running["chances_on_lapsed_tile"], running["chances_on_still_covered_tile"]) == (0, 1)
+    assert running["chances"] == 1, "a tile covered until tomorrow is still a chance, just a cheap one"
+
+
+def test_the_written_document_records_the_command_that_made_it(tmp_path):
+    """Three re-runs of this census happened in one morning, and the artifact could not say which was which.
+
+    A derived number without its command is not reproducible, so `source` and `captured_at` are part of
+    the contract, not a nicety - `tools/action_stream_divergence.py` already carries both.
+    """
+    import json
+    episode = _episode(hand_actions=[["WATER"]], bags=[{}, {"FERTILIZER": 2}], tiles=[[None, _crop(cover=9)]])
+    tape = tmp_path / "one.json"
+    tape.write_text(json.dumps(episode), encoding="utf-8")
+    listing = tmp_path / "list.txt"
+    listing.write_text(str(tape) + "\n", encoding="utf-8")
+    out = tmp_path / "census.json"
+    sub.main(["--episode-list", str(listing), "--out", str(out)])
+    document = json.loads(out.read_text(encoding="utf-8"))
+    assert "fertiliser_substitution_census.py" in document["source"]
+    assert "--episode-list" in document["source"] and "--out" in document["source"]
+    assert document["captured_at"].endswith("Z") and "T" in document["captured_at"]
+
+
+def test_a_fertilise_verb_is_reported_as_attempted_executed_and_effective_separately():
+    """The engine silently no-ops an illegal action, so counting verbs overstates what the package did.
+
+    `docs/RESEARCH.md` harness rule: a silently rejected action must be counted as "attempted" and
+    "executed" separately. Three states, all read against the observation the action was issued from:
+    attempted - the verb was there; executed - the tile was a crop and THIS bag held fertiliser, so the
+    engine consumed it; effective - the tile's cover actually moved, which is what growth depends on.
+    """
+    legal = _episode(hand_actions=[["FERTILIZE"]], bags=[{}, {"FERTILIZER": 2}],
+                     tiles=[[None, _crop(cover=9)]], after_tiles=[[None, _crop(cover=12)]])
+    out = sub.census(legal, seat=0)
+    assert (out["fertilize_attempted"], out["fertilize_executed"], out["fertilize_effective"]) == (1, 1, 1)
+
+    empty_bag = _episode(hand_actions=[["FERTILIZE"]], bags=[{}, {}], tiles=[[None, _crop(cover=9)]])
+    out = sub.census(empty_bag, seat=0)
+    assert (out["fertilize_attempted"], out["fertilize_executed"], out["fertilize_effective"]) == (1, 0, 0)
+
+    # Cover already runs to day+2, so `max(cover, day+2)` changes nothing even though the action is legal:
+    # a real fertiliser unit spent for no growth. The verb count cannot see this, the cover delta can.
+    already_covered = _episode(hand_actions=[["FERTILIZE"]], bags=[{}, {"FERTILIZER": 2}],
+                               tiles=[[None, _crop(cover=12)]])
+    out = sub.census(already_covered, seat=0)
+    assert (out["fertilize_attempted"], out["fertilize_executed"], out["fertilize_effective"]) == (1, 1, 0)

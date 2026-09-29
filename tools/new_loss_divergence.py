@@ -41,20 +41,33 @@ def verbs(seat_record):
 
 
 def orders(seat_record):
+    """The seat's market block as a SEQUENCE.
+
+    Order is not cosmetic here: the engine fills a turn's orders in sequence and each fill refreshes the
+    price, so the same four orders in a different sequence is a different decision. Comparing them as a
+    multiset hid exactly that in the first version of this probe (a 100-coin loss where five rows differed
+    only in the order of the sell orders, and the first cash divergence sat on one of them).
+    """
     action = seat_record.get("action")
     if not isinstance(action, dict):
-        return Counter()
-    out = Counter()
+        return ()
+    out = []
     for order in (action.get("market") or []):
         if isinstance(order, list) and order:
-            out["%s:%s:%s" % (order[0], order[1] if len(order) > 1 else "",
-                              order[2] if len(order) > 2 else "")] += 1
-    return out
+            out.append("%s:%s:%s" % (order[0], order[1] if len(order) > 1 else "",
+                                     order[2] if len(order) > 2 else ""))
+    return tuple(out)
 
 
 def diff(first, second):
-    """Keys present in `first` and absent from `second` (asymmetric)."""
-    return {key: count for key, count in first.items() if second.get(key, 0) < count}
+    """What `first` has at a position (or with a count) that `second` does not.
+
+    Works for a verb Counter and for a market sequence; an empty result means the two agree.
+    """
+    if hasattr(first, "items"):
+        return {key: count for key, count in first.items() if second.get(key, 0) < count}
+    return [item for index, item in enumerate(first)
+            if (second[index] if index < len(second) else None) != item]
 
 
 def scan(path):
@@ -74,8 +87,8 @@ def scan(path):
             if only_them or only_us:
                 market_first = index
                 market_rows.append({"step": index, "day": index // 24 + 1, "hour": index % 24,
-                                    "they_order_and_we_do_not": only_them,
-                                    "we_order_and_they_do_not": only_us})
+                                    "they_place_before_us": only_them,
+                                    "we_place_before_them": only_us})
         if verb_first is None:
             only_them = diff(verbs(other), verbs(mine))
             only_us = diff(verbs(mine), verbs(other))
