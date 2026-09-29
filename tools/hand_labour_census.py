@@ -28,8 +28,16 @@ def tally(seat_record):
         return collections.Counter()
     hands = action.get("hands") or []
     out = collections.Counter()
+    units = []
+    farmer = action.get("farmer")
+    if isinstance(farmer, list) and farmer:
+        units.append(farmer)
+    elif isinstance(farmer, str):
+        units.append([farmer])
     for hand in hands:
-        tokens = hand if isinstance(hand, list) else [hand]
+        if isinstance(hand, list):
+            units.append(hand)
+    for tokens in units:
         verbs = [t for t in tokens if isinstance(t, str)]
         if not verbs:
             out["idle"] += 1
