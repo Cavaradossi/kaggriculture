@@ -3,10 +3,13 @@ import re
 import subprocess
 import sys
 import tempfile
+
+import pytest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from tools.live_slot_strength_panel import CONVERGED_WINDOW, build_panel, submission_stats
+from tools.live_slot_strength_panel import (CONVERGED_WINDOW, build_panel, pools_comparable,
+                                                pool_summary, submission_stats)
 
 ROOT = Path(__file__).resolve().parents[2]
 CAPTURED = datetime(2026, 9, 25, 12, 0, tzinfo=timezone.utc)
@@ -172,3 +175,85 @@ def test_no_panel_field_claims_a_direction_it_did_not_measure():
                       {}, Path(tempfile.mkdtemp()), CAPTURED, 12.0, CONVERGED_WINDOW)[0]
     assert not [key for key in row if "trajectory" in key], sorted(row)
     assert row["win_rate_trend"] == "unknown"
+
+
+def _with_opponent_coins(rows, coins):
+    """Attach the opponents' final cash that tools/submission_episode_snapshot.py already records."""
+    for row, coin in zip(rows, coins):
+        row["opponent_reward"] = coin
+    return rows
+
+
+def test_the_panel_reports_the_opponent_pool_the_held_win_rate_was_earned_against():
+    """Rule 27: a live win rate may only be ranked once the pool it was earned in is shown.
+
+    The known answer is arithmetic: four opponents at 1000/2000/3000/4000 have median 2500, sample
+    sd 1290.99, and a median standard error of 1.2533 x 1290.99 / sqrt(4) = 809.0 coins.
+    """
+    rows = _with_opponent_coins(_episodes(["W"] * 4), [1000.0, 2000.0, 3000.0, 4000.0])
+    pool = pool_summary(rows)
+    assert pool["median_opponent_coins"] == 2500.0
+    assert pool["games_measured"] == 4
+    assert pool["median_standard_error"] == pytest.approx(809.0, abs=0.6)
+
+
+def test_the_pool_control_covers_only_the_held_window_not_the_whole_record():
+    """An early easy spell must not be averaged into the pool the held win rate refers to."""
+    early = _with_opponent_coins(_episodes(["W"] * 40, start_index=0), [40_000.0] * 40)
+    late = _with_opponent_coins(_episodes(["W"] * 40, start_index=40), [120_000.0] * 40)
+    stats = submission_stats(early + late, "2026-09-20 00:00:00", CAPTURED)
+    assert stats["median_opponent_coins_held"] == 120_000.0
+    assert stats["opponent_games_measured_held"] == CONVERGED_WINDOW
+
+
+def test_two_same_pools_are_comparable_and_a_shifted_pool_is_not():
+    weak = pool_summary(_with_opponent_coins(_episodes(["W"] * 40), [60_000.0 + 100 * i for i in range(40)]))
+    same = pool_summary(_with_opponent_coins(_episodes(["W"] * 40), [60_000.0 + 100 * i for i in range(40)]))
+    strong = pool_summary(_with_opponent_coins(_episodes(["W"] * 40), [160_000.0 + 100 * i for i in range(40)]))
+    assert pools_comparable(weak, same) == "comparable"
+    assert pools_comparable(weak, strong) == "different"
+
+
+def test_a_thin_pool_gets_no_comparability_verdict():
+    """Two opponents cannot show anything about a pool, so the verdict must not be 'comparable'.
+
+    The number is still reported (it is arithmetic), but a verdict needs the preregistered minimum
+    of eight measured games in both windows; below that the panel says it did not measure.
+    """
+    thin = pool_summary(_with_opponent_coins(_episodes(["W"] * 2), [70_000.0, 71_000.0]))
+    full = pool_summary(_with_opponent_coins(_episodes(["W"] * 40), [70_000.0 + i for i in range(40)]))
+    assert thin["median_opponent_coins"] == 70_500.0
+    assert thin["games_measured"] == 2
+    assert pools_comparable(thin, full) == "unmeasured"
+    assert pools_comparable(full, full) == "comparable"
+
+
+def test_a_pool_differs_label_names_the_direction_it_was_measured_in():
+    """'different' must not silently mean 'the first one is weaker'; the reader gets the sign."""
+    weak = pool_summary(_with_opponent_coins(_episodes(["W"] * 40), [50_000.0 + i for i in range(40)]))
+    strong = pool_summary(_with_opponent_coins(_episodes(["W"] * 40), [150_000.0 + i for i in range(40)]))
+    assert pools_comparable(weak, strong) == "different"
+    assert weak["median_opponent_coins"] < strong["median_opponent_coins"]
+
+
+def test_the_panel_labels_which_packages_were_measured_against_the_same_pool_as_the_top():
+    """Ranking held win rates is only allowed inside one pool, so the verdict rides with the row.
+
+    Two packages, 40 games each, the same win rate but opponents 100,000 coins apart: the row for
+    the second one must say the pools differ, because 'equal win rate' there is not evidence that
+    the two packages are equal.
+    """
+    def package(coins):
+        rows = _with_opponent_coins(_episodes(["W"] * 20 + ["L"] * 20), coins)
+        return {"rows": rows}
+
+    weak_coins = [60_000.0 + 10 * i for i in range(40)]
+    strong_coins = [160_000.0 + 10 * i for i in range(40)]
+    listed = {str(id_): {"file_name": "pkg.tar.gz", "uploaded_at": "2026-09-20 00:00:00",
+                         "public_score": 1700.0, "status": "COMPLETE"} for id_ in (100, 200)}
+    panel = build_panel({"submissions": {"100": package(weak_coins), "200": package(strong_coins)}},
+                       listed, {}, Path(tempfile.mkdtemp()), CAPTURED, 12.0, CONVERGED_WINDOW)
+    by_id = {row["submission_id"]: row for row in panel}
+    assert by_id["100"]["opponent_pool_verdict_vs_rank1"] == "rank1"
+    assert by_id["200"]["opponent_pool_verdict_vs_rank1"] == "different"
+    assert by_id["200"]["opponent_coins_minus_rank1"] > 90_000.0

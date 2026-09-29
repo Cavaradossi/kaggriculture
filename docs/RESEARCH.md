@@ -879,6 +879,27 @@ reason 原文 `restore requires registry current_incumbent_artifact_id`**。
 ＋ `56682503`（e9f4，**1511.9**），队分取较大者；额度今日已用 4、**剩 1**，00:00Z 重置。
 同一份 v9-3 字节在 04:03Z 那一次窗口读到 **1650.9**——两个数分属不同时刻与不同对手池，**不得相减、不得据此排序**（红线一／红线四）。
 
+### 4.64 任务简报（sprint 三行，DIAGNOSTIC，0 引擎局）：把"新包先配弱手"从假设变成量过的数（2026-09-29T20:4xZ）
+
+- **单一改动**：`tools/live_slot_strength_panel.py` 每支包的 held 窗口加三列——对手终局现金中位数
+  `median_opponent_coins_held`、它的 se（`1.2533 × 样本 sd / √n`，即正态假设下中位数的 se）、与榜首那行的池差
+  `opponent_coins_minus_rank1` 及判定 `opponent_pool_verdict_vs_rank1 ∈ {rank1, comparable, different, unmeasured}`
+  （判定用本仓自己的 2×se 规则，任一侧记录到的对手现金不足 8 场就写 `unmeasured`，不给结论）。
+  数据本来就在：`tools/submission_episode_snapshot.py:174` 每行都写 `opponent_reward`，
+  而面板改动前 `git show main:tools/live_slot_strength_panel.py | grep -c opponent_reward` ＝ **0**——读过对手金币的面板行数为 0。
+- **冻结对照**：`replay_catalog/references/live_slot_strength_panel_2026-09-29T2027Z.json`。
+  那次读数里同一份 v9-3 字节的两条 held 胜率是 **0.738（42 场，se 0.070）** 与 **0.450（116 场，se 0.079）**；
+  本卡不动那些行数据，只把"为什么差这么多"的解释拿到台面上量。
+- **停止条件（这条解释一直是假设）**：面板开头第 10 行与 §1 都写着"新包先几场被配给弱手"。
+  若新份那行读 `comparable` 或 `unmeasured`，或读 `different` 但方向是新份的对手池**更不弱**，
+  ⇒ 就地写"机制未证"并改掉那句话，不再用它做任何论据；只有读 `different` 且新份池更弱，才继续引用。
+  查过：`docs/CLOSED_AXES.md`（"对手池"命中 3 行，含 09-25 那次因没有对照列而误推 countering 的记录）、
+  `docs/RESEARCH.md`（命中 14 行）、`docs/TESTING.md` §1（"对手中位金币"命中 2 行）。
+  本卡 class `DIAGNOSTIC`、`submission_capable=false`、不开生产候选、不上传。
+- **契约测试**：`tests/t0_contract/test_live_slot_strength_panel.py` 加 5 条。已知答案：四个对手
+  1000/2000/3000/4000 ⇒ 中位 2500、se 809.0（样本 sd 1290.99）；两个相隔 10 万金币的池读 `different`；
+  同池读 `comparable`；只有 2 场的池读 `unmeasured`；行内带与榜首的池差。
+
 ### 4.0 第66卡登记（卡号暂定，并行会话会重排）：一拍只改一个动作，理论上最多能挣多少（`CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`，lane `learning`，分支 `exp/win/single-step-deviation-ceiling`）
 
 

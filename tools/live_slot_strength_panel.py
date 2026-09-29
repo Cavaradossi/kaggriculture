@@ -132,6 +132,41 @@ def win_rate(rows):
     return value / len(decided), len(decided)
 
 
+POOL_MIN_GAMES = 8
+MEDIAN_SE_FACTOR = 1.2533  # sqrt(pi / 2): the standard error of a sample median under a normal assumption
+
+
+def pool_summary(rows) -> dict:
+    """How much the opponents in these games actually earned - the control a win rate needs.
+
+    Both seats share one market, so a weak opponent raises our coin margin and our win rate at the
+    same time. That means two packages' held win rates may only be ranked after their pools have
+    been shown to be the same size; before this column the panel could print a ranking and had no
+    way to say whether it meant anything.
+    """
+    coins = [row.get("opponent_reward") for row in rows if isinstance(row.get("opponent_reward"),
+                                                                     (int, float))]
+    if not coins:
+        return {"median_opponent_coins": None, "median_standard_error": None, "games_measured": 0}
+    return {
+        "median_opponent_coins": statistics.median(coins),
+        "median_standard_error": (round(MEDIAN_SE_FACTOR * statistics.stdev(coins) / math.sqrt(len(coins)), 2)
+                                  if len(coins) > 1 else None),
+        "games_measured": len(coins),
+    }
+
+
+def pools_comparable(left: dict, right: dict) -> str:
+    """`comparable`, `different` or `unmeasured`, by the repository's own 2xSE rule."""
+    if min(left.get("games_measured") or 0, right.get("games_measured") or 0) < POOL_MIN_GAMES:
+        return "unmeasured"
+    if not left.get("median_standard_error") or not right.get("median_standard_error"):
+        return "unmeasured"
+    difference = left["median_opponent_coins"] - right["median_opponent_coins"]
+    standard_error = math.sqrt(left["median_standard_error"] ** 2 + right["median_standard_error"] ** 2)
+    return "different" if abs(difference) > 2 * standard_error else "comparable"
+
+
 def submission_stats(rows, uploaded_at, captured_at) -> dict:
     """One submission's public-game record: lifetime rate, held rate, and how fresh it is."""
     public = sorted((row for row in rows
@@ -166,6 +201,7 @@ def submission_stats(rows, uploaded_at, captured_at) -> dict:
         span_start = first
         games_per_hour = len(public) / max((last_episode - first).total_seconds() / 3600.0, 1e-9)
     margins = [row["margin"] for row in tail if row.get("margin") is not None]
+    held_pool = pool_summary(tail)
     return {
         "public_games": len(public),
         "win_rate_life": life,
@@ -181,6 +217,9 @@ def submission_stats(rows, uploaded_at, captured_at) -> dict:
         "held_standard_error": (math.sqrt(tail_rate * (1 - tail_rate) / tail_games)
                                 if tail_rate is not None and tail_games > 1 else None),
         "median_margin_held": statistics.median(margins) if margins else None,
+        "median_opponent_coins_held": held_pool["median_opponent_coins"],
+        "opponent_pool_standard_error_held": held_pool["median_standard_error"],
+        "opponent_games_measured_held": held_pool["games_measured"],
         "games_per_hour": games_per_hour,
         "held_window_start": span_start.isoformat() if span_start else None,
         "last_public_episode": last_episode.isoformat() if last_episode else None,
@@ -217,8 +256,37 @@ def build_panel(snapshot: dict, listed: dict, registry: dict, dist: Path, captur
     if listed and not joined:
         raise SystemExit("not one submission id matched the --submissions list; empty metadata columns "
                          "are a broken join, not missing data")
-    panel.sort(key=lambda row: (row["win_rate_held"] is None, -(row["win_rate_held"] or 0.0)))
-    return [row for row in panel if row["public_games"] >= min_public_games]
+    ranked = [row for row in panel if row["public_games"] >= min_public_games]
+    ranked.sort(key=lambda row: (row["win_rate_held"] is None, -(row["win_rate_held"] or 0.0)))
+    attach_pool_verdicts(ranked)
+    return ranked
+
+
+def pool_of(row: dict) -> dict:
+    """Rebuild the pool summary a panel row already carries, so verdicts read from the row."""
+    return {"median_opponent_coins": row.get("median_opponent_coins_held"),
+            "median_standard_error": row.get("opponent_pool_standard_error_held"),
+            "games_measured": row.get("opponent_games_measured_held") or 0}
+
+
+def attach_pool_verdicts(rows: list) -> None:
+    """Say, row by row, whether that package's held win rate shares the top package's opponent pool.
+
+    The panel's whole purpose is to inform which bytes occupy the two live slots, and a win-rate
+    ordering across different pools is not evidence (AGENTS rule 27). Attaching the verdict to the
+    row means the reader cannot rank two packages without seeing whether the pools let them.
+    """
+    if not rows:
+        return
+    reference = pool_of(rows[0])
+    for index, row in enumerate(rows):
+        pool = pool_of(row)
+        both = (pool["median_opponent_coins"] is not None
+                and reference["median_opponent_coins"] is not None)
+        row["opponent_coins_minus_rank1"] = (
+            round(pool["median_opponent_coins"] - reference["median_opponent_coins"], 2) if both else None)
+        row["opponent_pool_verdict_vs_rank1"] = (
+            "rank1" if index == 0 else pools_comparable(pool, reference))
 
 
 def main() -> int:
@@ -268,7 +336,19 @@ def main() -> int:
                              "(draw counts as half). Rating-based matchmaking means this measures the gap "
                              "between the submission's current score and the strength the pool accepts, so "
                              "above 0.5 means the score is still climbing and below 0.5 means it is falling.",
-            "win_rate_life": "reported for reference only: a fresh package is matched easy in its first hours",
+            "win_rate_life": "reported for reference only: the standing reading has been that a fresh package is "
+                             "matched easy in its first hours, and median_opponent_coins_held is the column that "
+                             "tests that claim instead of assuming it",
+            "median_opponent_coins_held": "the median final cash of the opponents inside the held window, which is "
+                                          "the pool that win rate was earned against. Both seats share one market, so "
+                                          "a weaker pool raises our cash and our win rate together; ranking two "
+                                          "packages' win rates without this column is forbidden (AGENTS rule 27)",
+            "opponent_pool_standard_error_held": f"1.2533 x sample sd of those opponent cash values / sqrt(n) "
+                                                 f"(the standard error of a median under a normal assumption); "
+                                                 f"pools_comparable calls two windows `different` when their "
+                                                 f"medians differ by more than 2x that combined error and "
+                                                 f"`unmeasured` when either window has fewer than "
+                                                 f"{POOL_MIN_GAMES} games with a recorded opponent cash",
             "win_rate_previous_window": f"the {CONVERGED_WINDOW} public games before the held window, or null when "
                                         "the record is too short to have one",
             "win_rate_trend": "held minus previous window, labelled improving/declining when that difference "
@@ -279,10 +359,13 @@ def main() -> int:
             "playing_now": f"true when the last public episode is within {args.live_within_hours} hours of captured_at",
             "package_on_disk": f"the tarball named in the registry (or the uploaded file name) exists under {args.dist}; "
                                "an actionability flag, not an identity proof",
-            "not_measured": "packages earned their held window on different days and in different rating bands, "
-                            "so this panel ranks drift direction, not absolute strength; and it cannot be "
-                            "compared with the local paired fixtures, which the 2026-09-23 panel card showed "
-                            "do not track the live board",
+            "not_measured": "packages earned their held window on different days and in different rating bands. "
+                            "median_opponent_coins_held now measures how far apart those pools were, and two "
+                            "packages' win rates may only be ranked when the verdict reads `comparable`; what "
+                            "is still not measured is the rating band itself, so the panel ranks drift direction "
+                            "plus pool, never absolute strength across pools. It also cannot be compared with "
+                            "the local paired fixtures, which the 2026-09-23 panel card showed do not track the "
+                            "live board",
         },
         "min_public_games": args.min_public_games,
         "ranked": ranked,
@@ -293,13 +376,16 @@ def main() -> int:
     print(f"captured_at={document['captured_at']} built_at={document['panel_built_at']} "
           f"ranked={len(ranked)} submissions (minimum {args.min_public_games} public games)")
     print(f"{'submission':9} {'games':>5} {'held_wr':>8} {'se':>6} {'life_wr':>8} {'med_mgn':>8} "
-          f"{'score':>7} {'g/h':>5} live trend held package")
+          f"{'opp_cash':>9} {'pool_vs_1':>10} {'score':>7} {'g/h':>5} live trend held package")
     for row in ranked:
         se = f"{row['held_standard_error']:.3f}" if row["held_standard_error"] else "  -  "
         score = f"{row['public_score_now']:.1f}" if row["public_score_now"] is not None else "-"
+        pool = (f"{row['median_opponent_coins_held']:9.0f}"
+                if row["median_opponent_coins_held"] is not None else "        - ")
         on_disk = {True: "pkg", False: "--", None: "  ?"}[row["package_on_disk"]]
         print(f"{row['submission_id']:9} {row['public_games']:5d} {row['win_rate_held']:8.3f} {se:>6} "
-              f"{row['win_rate_life']:8.3f} {row['median_margin_held']:8.0f} {score:>7} "
+              f"{row['win_rate_life']:8.3f} {row['median_margin_held']:8.0f} {pool} "
+              f"{row['opponent_pool_verdict_vs_rank1']:>10} {score:>7} "
               f"{row['games_per_hour']:5.1f} {'YES' if row['playing_now'] else '  . '} "
               f"{row['win_rate_trend']:>8} {on_disk:>3}  {row['label'][:30]}")
     print(f"\nwrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
