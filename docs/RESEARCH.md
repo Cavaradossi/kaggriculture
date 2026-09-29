@@ -2531,3 +2531,17 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
   那 14 条 09-26 判词表逐条不变。
   **一条自留提醒**：我为做哈希核对把 `36812d632b18` 落进了 `payloads/`，所以现在并列事实会显示"已在库"——**筛查时刻它是新的**，
   两个时刻的状态都写在这里，不事后追改判词。
+
+### 4.49 purchase-order-preservation：保留采购前缀依赖的单一源码修复
+
+- **唯一变化**：只在冻结 v9/3 的 `_mg_apply` 中停止跨采购/雇佣/买地资源屏障合并订单；BUY_PRODUCT/BUY_SEED 保留原序与次数，SELL 仍只在同一无资源屏障段内沿用原合并。不是卖价、卖时点或买量搜索。class `PRODUCTION_CANDIDATE`，submission_capable=true，distance_to_upload=G0→A→B→发布门；本条运行前 `PLAN_READY`。
+- **冻结对照**：已上传 56662072 的包内 main SHA256 `36812d632b181fee7e0f249fa3a1eb364e0d373d6e4211f4e49803e8dd3582aa`，真实入口 `ig_agent`；对手固定 v53 fixture `20fe549dd457`、关阀 fixture `75fa1c89dde4`，均核验实际字节与 positional 入口。根 production 不变；不消费封存 holdout。
+- **停止条件**：G0 构造反例、OFF/入口/恢复自检失败则修仪器；自然对局无有效屏障变化则停止本修复；A 任一考官的配对改善未满足 >=64 簇、中位>700 且>500/2SE则停止，不追加样本/候选；通过才跑独立 B，B 失败不合并掩盖。不得据局部成交差宣称终局收益或关闭其它源码方法。
+
+**授权与来源**：操作者 2026-09-29 明确要求源码证据和尝试改进当前上传包。分支 `exp/win/purchase-order-preservation` 从现查本地 main `991db32` 建立，复用已结束的 base-head-intervention 工作树；远端现读 `4ab921a`，采用本地 handover 例外。正式 seed registry、push、上传/换槽、restore 均不执行。
+
+**合同/旧轴区别**：`MECH-01`、`POLICY-01`、`EVAL-01`；先读 TESTING 的订单前缀与位置入口要求。CLOSED_AXES 的旧卖单索引卡及 cap/retry/no_early 处理旧父包的卖时点/数量；本条只修外层压缩器跨资金、同品货物依赖的语义改变，不推迟卖价、不扩卖量、不调整原父包计划。构造反例及 route2/step649 的静态订单形状支持该问题存在，但不证明自然频率或收益。
+
+**预算与数据**：严格种子检查已读 297 registry copies/73375 reservations，260929300-260929435 FREE。G0=260929300-303（最多12局，含重复/OFF）；A=260929308-371，B=260929372-435。每带候选/对照×两考官×64seed×双座=512局，分 <=256局调用、60秒局间检查点。若A/B通过，直接两槽门另开已登记独立种子，不在本条自动追加预算。研究上限1036局、墙钟2小时、4 workers起步最高8、单次<=400、D盘空闲>=60GB。`PYTHONHASHSEED=0`在子进程前；双方 `IsolatedFileAgent(reload_on_reset=True, entry_rule='positional')`；逐局记录代码/引擎/输入sha、选择入口、动作/状态摘要、错误及telemetry；内容寻址队列局间恢复，输入漂移拒绝。没有网络下载。
+
+**指标/结论**：同seed镜像平均margin的候选减对照（同考官），报告中位、SD/SE、符号、逐局W/D/L及翻胜/翻负；同seed跨考官不扩独立n。资助线采用操作者已裁定的700，不沿用CLOSED头部旧2000。两带及严格发布门不豁免；源码修复若不提分只保留反例，不包装成可发布提升。
