@@ -1,0 +1,3051 @@
+{
+  "kind": "leaderboard_kernel_join_census",
+  "captured_at": "2026-09-28T18:26:34.898913+00:00",
+  "source": "python tools/top_tier_kernel_census.py --leaderboard-zip D:/project/kaggriculture-wt/kernel-coverage-instruments/.scratch/kaggriculture.zip --snapshot-out replay_catalog/references/leaderboard-2026-09-28T1825Z.json --census-out replay_catalog/references/kernel-coverage-census-2026-09-28T1825Z.json --top 100 --band 2400 --page-size 100",
+  "leaderboard_source": "kaggle competitions leaderboard kaggriculture --download -p <dir>, file kaggriculture.zip sha256 8e3f7272d1a5e6f3",
+  "kernel_source": "tools.top_tier_kernel_census.exhaustive_listing -> run_kaggle('kernels','list','--competition','kaggriculture','--sort-by',<sort>,'--page-size',100,'--page',<n>,'--csv') for sort in dateRun, scoreDescending, voteCount, paged until each sort returns a short page",
+  "kernel_listing_coverage": {
+    "dateRun": {
+      "pages": 7,
+      "rows": 608,
+      "reached_end": true
+    },
+    "scoreDescending": {
+      "pages": 7,
+      "rows": 608,
+      "reached_end": true
+    },
+    "voteCount": {
+      "pages": 7,
+      "rows": 608,
+      "reached_end": true
+    }
+  },
+  "card_note": "This is gate G0 census output. A score here is the opponent's public Bradley-Terry reading at capture time; it selects what to measure and is never the measurement. The listing is now read to exhaustion, so an author absent here publishes nothing; a team that publishes nothing at all is still invisible to this join.",
+  "board_size": 10135,
+  "teams_above_us": 2247,
+  "score_at_top": 3023.4,
+  "score_at_rank": {
+    "10": 2868.4,
+    "25": 2760.5,
+    "50": 2694.5,
+    "100": 2595.4,
+    "250": 2401.5,
+    "500": 2260.1
+  },
+  "our_team": {
+    "Rank": "2248",
+    "TeamId": "16658365",
+    "TeamName": "OnlyFarms",
+    "LastSubmissionDate": "2026-09-28 16:03:02",
+    "Score": "1605.3",
+    "SubmissionCount": "2",
+    "TeamMemberUserNames": "hoowoo"
+  },
+  "released_pool_ceiling": {
+    "publishing_authors": 251,
+    "publishing_authors_by_best_rank_band": {
+      "1-50": 1,
+      "51-250": 1,
+      "251-500": 11,
+      "501-1000": 27,
+      "1001+": 195,
+      "unplaced": 16
+    },
+    "best_rank_among_publishing_authors": {
+      "best_rank": 34,
+      "score": 2735.3,
+      "team_name": "Attention Is All You Seed",
+      "kernel_count": 6,
+      "kernels": [
+        "aurax7/kaggriculture-reactive-router",
+        "aurax7/kaggriculture-shop-router-reactive-v2",
+        "aurax7/kaggriculture-shop-router-reactive-v4",
+        "aurax7/kaggriculture-shop-router-reactive-v5",
+        "aurax7/kaggriculture-shop-router-reactive-v6",
+        "aurax7/kaggriculture-shop-router-reactive-v7"
+      ],
+      "kernels_held_by_name_hint": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "publishing_authors_inside_top_fifty": [
+      {
+        "best_rank": 34,
+        "score": 2735.3,
+        "team_name": "Attention Is All You Seed",
+        "kernel_count": 6,
+        "kernels": [
+          "aurax7/kaggriculture-reactive-router",
+          "aurax7/kaggriculture-shop-router-reactive-v2",
+          "aurax7/kaggriculture-shop-router-reactive-v4",
+          "aurax7/kaggriculture-shop-router-reactive-v5",
+          "aurax7/kaggriculture-shop-router-reactive-v6",
+          "aurax7/kaggriculture-shop-router-reactive-v7"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "publishing_authors_inside_band": [
+      {
+        "best_rank": 34,
+        "score": 2735.3,
+        "team_name": "Attention Is All You Seed",
+        "kernel_count": 6,
+        "kernels": [
+          "aurax7/kaggriculture-reactive-router",
+          "aurax7/kaggriculture-shop-router-reactive-v2",
+          "aurax7/kaggriculture-shop-router-reactive-v4",
+          "aurax7/kaggriculture-shop-router-reactive-v5",
+          "aurax7/kaggriculture-shop-router-reactive-v6",
+          "aurax7/kaggriculture-shop-router-reactive-v7"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 112,
+        "score": 2579.2,
+        "team_name": "Revanth Tambisetty",
+        "kernel_count": 2,
+        "kernels": [
+          "revanthtambisetty/kaggriculture-economy-mechanics",
+          "revanthtambisetty/two-private-bots-beating-kaggriculture-meta"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 253,
+        "score": 2398.6,
+        "team_name": "Yusuke Hayashi",
+        "kernel_count": 11,
+        "kernels": [
+          "yhay81/fieldbook-commit-for-three-days",
+          "yhay81/public-match-history-router-rating-2929-aug-30",
+          "yhay81/replay-public-episode-actions-across-seeds-in-c",
+          "yhay81/shop-router-0908",
+          "yhay81/shop-router-0909",
+          "yhay81/shop-router-0911-simple",
+          "yhay81/shop-router-0913",
+          "yhay81/six-day-public-state-fieldbook",
+          "yhay81/three-day-shop-router",
+          "yhay81/when-do-daily-top-episodes-see-your-agent",
+          "yhay81/your-seed-does-not-fix-the-town"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 274,
+        "score": 2387.5,
+        "team_name": "track",
+        "kernel_count": 27,
+        "kernels": [
+          "ahmedberatozer/kaggriculture-v23-adaptive-routes-smart-sales",
+          "ahmedberatozer/kaggriculture-v25-new-production-routes-with-rea",
+          "ahmedberatozer/kaggriculture-v31-production-and-sale-priority",
+          "ahmedberatozer/kaggriculture-v34-observed-market-timing",
+          "ahmedberatozer/kaggriculture-v35-reactive-sales-sheep-expansi",
+          "ahmedberatozer/kaggriculture-v36-guarded-four-turn-sales",
+          "ahmedberatozer/kaggriculture-v38-smarter-feed-stronger-margins",
+          "ahmedberatozer/kaggriculture-v39-ready-before-the-rush",
+          "ahmedberatozer/kaggriculture-v40-plans-that-fit-the-shops",
+          "ahmedberatozer/kaggriculture-v41-review-candidate",
+          "ahmedberatozer/kaggriculture-v42-production-that-fits-the-marke",
+          "ahmedberatozer/kaggriculture-v43-recovering-lost-harvests",
+          "ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race",
+          "ahmedberatozer/kaggriculture-v45-first-turn-wheat-round-trip",
+          "ahmedberatozer/kaggriculture-v46-first-turn-microstructure-and-s",
+          "ahmedberatozer/kaggriculture-v47-reactive-market-coordination",
+          "ahmedberatozer/kaggriculture-v48-clear-the-queue",
+          "ahmedberatozer/kaggriculture-v49-funded-sale-timing-and-worker",
+          "ahmedberatozer/kaggriculture-v50-early-yarn-commit",
+          "ahmedberatozer/kaggriculture-v51-lean-flock",
+          "ahmedberatozer/kaggriculture-v52-lean-flock-yarn-route",
+          "ahmedberatozer/kaggriculture-v53-opening-signature",
+          "ahmedberatozer/kaggriculture-v54-productive-wheat-and-patient",
+          "ahmedberatozer/kaggriculture-v55-one-turn-market-race-edge",
+          "ahmedberatozer/kaggriculture-v56-smarter-seeds-and-fertilizer",
+          "ahmedberatozer/kaggriculture-v57-funding-order-invariant",
+          "ahmedberatozer/more-yield-smarter-labor"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 288,
+        "score": 2377.4,
+        "team_name": "Fried Chicken Lovers",
+        "kernel_count": 1,
+        "kernels": [
+          "koushikrudra/kaggriculture-preempt-h6"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 318,
+        "score": 2360.2,
+        "team_name": "Tagir Eminov",
+        "kernel_count": 1,
+        "kernels": [
+          "timmass2/the-kaggriculture-market-end-to-end"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 368,
+        "score": 2330.5,
+        "team_name": "Auto Fermers",
+        "kernel_count": 4,
+        "kernels": [
+          "arsgorynich/herd-safe-v3-experimental-risk-aware-feed",
+          "arsgorynich/kaggriculture-v40-challenger",
+          "arsgorynich/kaggriculture-v43-local-confirmed",
+          "arsgorynich/order-book-v3-response-improvement"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 368,
+        "score": 2330.5,
+        "team_name": "Auto Fermers",
+        "kernel_count": 5,
+        "kernels": [
+          "dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800",
+          "dmitriigluzdov/kaggriculture-a-smaller-market-shock",
+          "dmitriigluzdov/kaggriculture-more-wheat-smarter-sales",
+          "dmitriigluzdov/kaggriculture-one-more-wheat",
+          "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2600"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 394,
+        "score": 2317.5,
+        "team_name": "Peng Wang",
+        "kernel_count": 1,
+        "kernels": [
+          "pengwang91/wide-sigma-cma-tuned-scenario-aware-submitted"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 422,
+        "score": 2298.8,
+        "team_name": "Radiance",
+        "kernel_count": 5,
+        "kernels": [
+          "evelyn3976/kaggriculture-adaptive-market-scheduler-v1",
+          "evelyn3976/kaggriculture-frontier-v156-coherent-liquidity-v6",
+          "evelyn3976/kaggriculture-kaito-v27-public-safety-v7",
+          "evelyn3976/kaggriculture-v21-public-market-v5",
+          "evelyn3976/kaggriculture-v6-limited-dynamic-v8"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 424,
+        "score": 2297.4,
+        "team_name": "Blacklions.",
+        "kernel_count": 13,
+        "kernels": [
+          "blacklions/kaggriculture",
+          "blacklions/kaggriculture-v1",
+          "blacklions/kaggriculture-v11-public-experiment",
+          "blacklions/kaggriculture-v12-public-experiment",
+          "blacklions/kaggriculture-v14-public-experiment",
+          "blacklions/kaggriculture-v15-public-experiment",
+          "blacklions/kaggriculture-v16-public-experiment",
+          "blacklions/kaggriculture-v17-public-experiment",
+          "blacklions/kaggriculture-v18-public-experiment",
+          "blacklions/kaggriculture-v19-frontier-public-experiment",
+          "blacklions/kaggriculture-v20-adaptive-queue-public-experiment",
+          "blacklions/kaggriculture-v7-public-experiment",
+          "blacklions/kaggriculture-v9-public-experiment"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 425,
+        "score": 2296.2,
+        "team_name": "vinceybb",
+        "kernel_count": 1,
+        "kernels": [
+          "vinceybb/kaggriculture-validate-before-you-submit"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 463,
+        "score": 2275.9,
+        "team_name": "Georgy Mamarin",
+        "kernel_count": 2,
+        "kernels": [
+          "georgymamarin/kaggriculture-visualized-what-every-crop-pays",
+          "georgymamarin/kaggriculture-what-2600-farms-do-differently"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 502,
+        "score": 2259.9,
+        "team_name": "Alvis E. Hamilton",
+        "kernel_count": 3,
+        "kernels": [
+          "yamakawanin/kaggriculture-2312-9-q30-v2a",
+          "yamakawanin/kaggriculture-adaptive-public-state-multi-route",
+          "yamakawanin/king-v4e-rc4"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 517,
+        "score": 2254.0,
+        "team_name": "老乡",
+        "kernel_count": 2,
+        "kernels": [
+          "hboyang/kaggriculture-adaptive-shop-guard",
+          "hboyang/kitex-v0"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 535,
+        "score": 2248.6,
+        "team_name": "안녕하세요이세입니다잘부탁드립니다",
+        "kernel_count": 1,
+        "kernels": [
+          "municef1/lb-2448-single-file-kaggriculture-agent"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 536,
+        "score": 2248.1,
+        "team_name": "yasu",
+        "kernel_count": 1,
+        "kernels": [
+          "yasutakababa/kaggriculture-late-purchase-v16-submit"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 571,
+        "score": 2233.8,
+        "team_name": "Debmalya",
+        "kernel_count": 1,
+        "kernels": [
+          "debmalya84/kaggriculture-episode-data-a-gentle-eda"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 594,
+        "score": 2225.0,
+        "team_name": "Infinity",
+        "kernel_count": 1,
+        "kernels": [
+          "syedtahahassan/kaggriculture-hack"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 599,
+        "score": 2223.3,
+        "team_name": "tetsu2131",
+        "kernel_count": 5,
+        "kernels": [
+          "tetsutani/adaptive-farming-strategy-for-kaggriculture",
+          "tetsutani/demand-preserving-turn-sale-timing",
+          "tetsutani/fork-of-adaptive-farming-strategy-for-kaggricult",
+          "tetsutani/market-smart-farming-kaggriculture",
+          "tetsutani/shape-the-shop-work-the-pasture-kaggriculture"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 625,
+        "score": 2209.4,
+        "team_name": "motemen",
+        "kernel_count": 1,
+        "kernels": [
+          "motemen/kaggriculture-meta-census-lineage-occupancy"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 626,
+        "score": 2209.4,
+        "team_name": "Avineesh Arora",
+        "kernel_count": 1,
+        "kernels": [
+          "avndope/measure-first"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 630,
+        "score": 2208.1,
+        "team_name": "Kunal Desale",
+        "kernel_count": 2,
+        "kernels": [
+          "kunaldesale2408/kaggriculture-2026-v1",
+          "kunaldesale2408/kaggriculture-ttv1"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 638,
+        "score": 2203.9,
+        "team_name": "skomuro",
+        "kernel_count": 1,
+        "kernels": [
+          "skomuro/2000-baseline-silver-medal-route"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 640,
+        "score": 2202.6,
+        "team_name": "Juste Me (●'◡'●)",
+        "kernel_count": 4,
+        "kernels": [
+          "degnonguidi/best-agent-ranking",
+          "degnonguidi/kaggriculture-agent-builder",
+          "degnonguidi/kaggriculture-cloning-agent",
+          "degnonguidi/kaggriculture-utils-v1"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 667,
+        "score": 2190.9,
+        "team_name": "OceanMix",
+        "kernel_count": 1,
+        "kernels": [
+          "fierus/xray-kaggle"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 668,
+        "score": 2190.3,
+        "team_name": "Mason Cao",
+        "kernel_count": 1,
+        "kernels": [
+          "mzcao7/kaggriculture-2476-8-peak-lightgbm-xgboost"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 697,
+        "score": 2180.6,
+        "team_name": "goodpjw2008",
+        "kernel_count": 1,
+        "kernels": [
+          "goodpjw2008/kaggriculture-melon-threshold-squeeze-2749"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 731,
+        "score": 2167.5,
+        "team_name": "Lynxx",
+        "kernel_count": 7,
+        "kernels": [
+          "lynnsakurai/farmer-john-and-the-idle-seller",
+          "lynnsakurai/farmer-john-and-the-wheat-seller",
+          "lynnsakurai/farming-score-a-mathematical-approach",
+          "lynnsakurai/farming-score-v2-a-better-approach",
+          "lynnsakurai/farming-score-v3-replay-revised",
+          "lynnsakurai/farming-score-v4-a-better-shop",
+          "lynnsakurai/farming-score-v5-timing-optimized"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 761,
+        "score": 2152.8,
+        "team_name": "Hack2Publish",
+        "kernel_count": 3,
+        "kernels": [
+          "hosen42/kaggriculture-m4a-metav4-sr18-2690-1",
+          "hosen42/kaggriculture-v11-hc1-full-panel-validation",
+          "hosen42/kaggriculture-v11-hc1-vs-h5-validation"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 761,
+        "score": 2152.8,
+        "team_name": "Hack2Publish",
+        "kernel_count": 2,
+        "kernels": [
+          "foysalemonshanto/last-day-lb-2727-2",
+          "foysalemonshanto/read-the-market-choose-the-farm"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 768,
+        "score": 2149.8,
+        "team_name": "AlekseiProvorov",
+        "kernel_count": 4,
+        "kernels": [
+          "leoprovorov/31415926535897932384626433832795058202884197169399",
+          "leoprovorov/a-song-of-ice-and-fire-fixed-flexible",
+          "leoprovorov/god-s-mode-hacked-stores",
+          "leoprovorov/kaggricult-man-reverse-engineering"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 782,
+        "score": 2144.8,
+        "team_name": "Alexander Gremyakov",
+        "kernel_count": 1,
+        "kernels": [
+          "alexandergremyakov/harvest-pulse-goose-dividend-v2"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 786,
+        "score": 2143.8,
+        "team_name": "Alperen Aydın",
+        "kernel_count": 5,
+        "kernels": [
+          "alperen5252525/kaggriculture-first-in-line-stock-into-income",
+          "alperen5252525/kaggriculture-market-rhythm-sale-policy",
+          "alperen5252525/kaggriculture-metacounter-r1-scored-agent",
+          "alperen5252525/kaggriculture-ready-stock-earlier-sales",
+          "alperen5252525/turn-one-market-advantage-kaggriculture"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 815,
+        "score": 2131.5,
+        "team_name": "Salem Ali",
+        "kernel_count": 2,
+        "kernels": [
+          "salemali7/harvest-kaggriculture",
+          "salemali7/kaggriculture-2900"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 874,
+        "score": 2100.8,
+        "team_name": "CornHub Premium",
+        "kernel_count": 1,
+        "kernels": [
+          "nihilisticneuralnet/kaggriculture-population-robust-economy"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 941,
+        "score": 2073.8,
+        "team_name": "Lord Momo",
+        "kernel_count": 4,
+        "kernels": [
+          "stevenleehans/kaggriculture-rank-580-lord-momo-returns",
+          "stevenleehans/kaggriculture-strongest-farmer-of-today",
+          "stevenleehans/kaggriculture-x544-nah-i-d-win",
+          "stevenleehans/kaggriculture-x578-i-m-the-strongest"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 944,
+        "score": 2073.3,
+        "team_name": "Chiranjieev",
+        "kernel_count": 1,
+        "kernels": [
+          "abhirajhiwale/crack-kaggriculture-e783-meta-breaker"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 986,
+        "score": 2057.0,
+        "team_name": "shiiin9",
+        "kernel_count": 2,
+        "kernels": [
+          "shiiin9/beat-v48-100-0-your-herd-is-decided-on-day-6",
+          "shiiin9/your-market-list-is-an-order-book"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 988,
+        "score": 2055.3,
+        "team_name": "ziheng",
+        "kernel_count": 1,
+        "kernels": [
+          "zihengedie/best-version"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1004,
+        "score": 2050.5,
+        "team_name": "rogerrogerroger3r",
+        "kernel_count": 3,
+        "kernels": [
+          "rogerrogerroger3r/kaggriculture-a-ruler-for-agent-changes",
+          "rogerrogerroger3r/test-a-public-agent-before-you-spend-a-slot",
+          "rogerrogerroger3r/the-best-player-s-tape-is-not-the-best-tape"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1015,
+        "score": 2045.3,
+        "team_name": "J.Moriuchi",
+        "kernel_count": 1,
+        "kernels": [
+          "hesoponyo/pure-rl-agent-bc-ppo-self-play"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1038,
+        "score": 2037.1,
+        "team_name": "Dariush Afshar",
+        "kernel_count": 14,
+        "kernels": [
+          "dariushafshar/18-144-episodes-local-win-rate-ranks-backwards",
+          "dariushafshar/a-perfect-5-point-correlation-debunked-at-n-1-009",
+          "dariushafshar/a-small-public-split-costs-13-shakeup-points",
+          "dariushafshar/agent-tuned-for-a-dead-game",
+          "dariushafshar/banked-3000-every-game-the-last-callable-trap",
+          "dariushafshar/beating-your-own-best-agent-is-the-wrong-test",
+          "dariushafshar/care-is-a-4-2x-multiplier-animal-economics",
+          "dariushafshar/kaggriculture-s-mean-vote-beats-biohub-s-by-52",
+          "dariushafshar/rating-decay-near-the-medal-line-80-pts-day",
+          "dariushafshar/same-file-9-days-apart-1839-vs-1238",
+          "dariushafshar/the-engine-changed-under-us",
+          "dariushafshar/who-actually-buys-your-crops",
+          "dariushafshar/your-rating-fell-your-standing-rose",
+          "dariushafshar/your-top-10-is-a-coinflip-past-2000-teams"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1047,
+        "score": 2034.4,
+        "team_name": "haodou092",
+        "kernel_count": 1,
+        "kernels": [
+          "haodou092/kaggriculture-harvest-ledger"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1048,
+        "score": 2034.1,
+        "team_name": "ReCurSiON",
+        "kernel_count": 1,
+        "kernels": [
+          "ashok205/top10-replay-dataset-archive"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1064,
+        "score": 2027.9,
+        "team_name": "Hak",
+        "kernel_count": 1,
+        "kernels": [
+          "hakdevelopment/kaggriculture-2887-score-fieldcraft-agent"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1071,
+        "score": 2026.5,
+        "team_name": "prairieee",
+        "kernel_count": 5,
+        "kernels": [
+          "haideptry/countering-the-big-3-meta",
+          "haideptry/demystifying-2900-meta-reflex-engine-and-bot",
+          "haideptry/the-2950-peak-farm",
+          "haideptry/the-2965-master-hybrid-engine",
+          "haideptry/the-shepherds-ledger-herd-safe-sovereign"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1130,
+        "score": 2004.7,
+        "team_name": "Bruce",
+        "kernel_count": 3,
+        "kernels": [
+          "bruceqdu/my-2026-08-04-high-score-pipeline",
+          "bruceqdu/reinforcement-learning-and-mcts-a-tutorial",
+          "bruceqdu/two-reinforcement-learning-examples-from-kaito-v27"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1177,
+        "score": 1989.2,
+        "team_name": "lime0001",
+        "kernel_count": 1,
+        "kernels": [
+          "lime0001/score2710-t23-kaggriculture-smart-harvest"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1219,
+        "score": 1973.5,
+        "team_name": "GURU Prasaatha S",
+        "kernel_count": 5,
+        "kernels": [
+          "guruprasaathas111/game-theoretic-master-discrete-optimization",
+          "guruprasaathas111/kaggriculture-fully-dynamic-autonomous-agent",
+          "guruprasaathas111/kaggriculture-master-engine-v3",
+          "guruprasaathas111/kaggriculture-master-engine-v53e01d74d8f",
+          "guruprasaathas111/kaggriculture-top-2-master-engine-v4"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1225,
+        "score": 1970.5,
+        "team_name": "Abhinav0370",
+        "kernel_count": 1,
+        "kernels": [
+          "abhinav0370/cha22-agent"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1235,
+        "score": 1968.0,
+        "team_name": "boatlee",
+        "kernel_count": 12,
+        "kernels": [
+          "boatlee/84-84-base-public-holdout-v14-clone-preemption",
+          "boatlee/four-quadrant-route-breakdown-and-feasibility",
+          "boatlee/kaggriculture-near-mirror-episode-diagnosis",
+          "boatlee/kaggriculture-v7-replay-diagnosis-v8-selection",
+          "boatlee/v13-r3-top-meta-order-safe-premium-control",
+          "boatlee/v16-rc2-high-score-near-mirror-market-relay",
+          "boatlee/v16-rc5-high-score-8c-4s-premium-market-lead",
+          "boatlee/v16-rc5-r5a-high-score-8c-4s-recovery",
+          "boatlee/v17-r1-rc2-high-score-10c-4s-market-storage",
+          "boatlee/v20-adaptive-r1-multi-route-agent",
+          "boatlee/v21-r1-public-state-route-portfolio",
+          "boatlee/v29-r1-adaptive-market-hysteresis"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1313,
+        "score": 1938.0,
+        "team_name": "Kaito Fukami",
+        "kernel_count": 7,
+        "kernels": [
+          "kaitofukami/103-128-fresh-public-v43-sparse-shop-hybrid",
+          "kaitofukami/159-160-vs-frontier-v20-weed-slip-recovery",
+          "kaitofukami/177-180-fresh-top-30-v21-1-conditional-memory",
+          "kaitofukami/238-238-known-streams-v58-minimax-closed-loop",
+          "kaitofukami/25-27-strict-future-v27-midgame-meta-reset",
+          "kaitofukami/40-40-early-floor-39-46-top-10-v48-fast-routes",
+          "kaitofukami/v15-top5-robust-market-gate"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1314,
+        "score": 1937.3,
+        "team_name": "muelsyse111",
+        "kernel_count": 3,
+        "kernels": [
+          "muelsyse111/kaggriculture-crop-timing-and-labor-budget",
+          "muelsyse111/kaggriculture-exp006-independent-baseline-audit",
+          "muelsyse111/kaggriculture-exp20260908-01-funding-audit"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1325,
+        "score": 1936.0,
+        "team_name": "4418",
+        "kernel_count": 1,
+        "kernels": [
+          "merkiraz/counter-cyclical-orchard"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1325,
+        "score": 1936.0,
+        "team_name": "4418",
+        "kernel_count": 1,
+        "kernels": [
+          "biohack44/kaggriculture"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1330,
+        "score": 1932.3,
+        "team_name": "sdy623",
+        "kernel_count": 2,
+        "kernels": [
+          "jaxa623/2780-beyond-48-0-128-128-worlds-with-95-cis",
+          "jaxa623/2802-two-identical-agents-90-points-apart"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1339,
+        "score": 1928.2,
+        "team_name": "Roman Tamrazov 52",
+        "kernel_count": 1,
+        "kernels": [
+          "romantamrazov/kaggriculture-hamburger"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1365,
+        "score": 1921.0,
+        "team_name": "Xiangjiang Zhou",
+        "kernel_count": 15,
+        "kernels": [
+          "llccqq624/did-my-farm-make-the-highlight-reel",
+          "llccqq624/kaggriculture-adaptive-barnyard-portfolio",
+          "llccqq624/kaggriculture-adaptive-counterbook",
+          "llccqq624/kaggriculture-adaptive-shop-guard",
+          "llccqq624/kaggriculture-counter-cycle-ranch",
+          "llccqq624/kaggriculture-dual-market-relay",
+          "llccqq624/kaggriculture-market-aware-crop-mix",
+          "llccqq624/kaggriculture-market-weather-report",
+          "llccqq624/kaggriculture-melon-rush-baseline",
+          "llccqq624/kaggriculture-opening-book-first-48-turns",
+          "llccqq624/kaggriculture-premium-queue-split",
+          "llccqq624/kaggriculture-replay-data-miner",
+          "llccqq624/kaggriculture-the-shops-remember-the-route",
+          "llccqq624/kaggriculture-top-5-meta-ensemble",
+          "llccqq624/kaggriculture-weedproof-clone-market"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1453,
+        "score": 1892.2,
+        "team_name": "fle3n",
+        "kernel_count": 1,
+        "kernels": [
+          "fleongg/kaggriculture-public-2830-4-v21-1-no-preemption"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1487,
+        "score": 1879.8,
+        "team_name": "David Estevez",
+        "kernel_count": 36,
+        "kernels": [
+          "destbreso/97-predictable-extracting-decision-trees",
+          "destbreso/a-dna-test-for-agents",
+          "destbreso/a-field-guide-to-replay-agents",
+          "destbreso/a-week-four-x-ray-of-the-top-twelve",
+          "destbreso/agent-telemetry-catch-what-you-lose",
+          "destbreso/an-instrument-for-agent-selection",
+          "destbreso/can-i-clone-you-from-your-dna",
+          "destbreso/dissecting-the-top-two",
+          "destbreso/every-community-agent-one-arena",
+          "destbreso/everyone-is-playing-the-same-opening",
+          "destbreso/from-1-to-24k-episodes-a-second",
+          "destbreso/how-many-opponents-is-a-pool-of-forty",
+          "destbreso/island-ga-an-owned-schedule-is-a-moat",
+          "destbreso/kaggriculture-compare-two-agents",
+          "destbreso/kaggriculture-how-much-money-is-in-this-game",
+          "destbreso/kaggriculture-know-your-noise",
+          "destbreso/kaggriculture-measure-your-agent",
+          "destbreso/kaggriculture-the-free-experiment-you-already-ran",
+          "destbreso/kaggriculture-what-kind-of-game-is-this",
+          "destbreso/kaggriculture-what-kind-of-optimisation-is-this",
+          "destbreso/kagsim-the-engine-at-2000-episodes-per-second",
+          "destbreso/measure-twice-submit-once-know-your-error",
+          "destbreso/mutants-at-the-top-genetic-potential-of-a-replay",
+          "destbreso/rating-convergence-episodes-not-hours",
+          "destbreso/six-checks-before-you-waste-a-submission",
+          "destbreso/the-farm-day-as-a-routing-problem",
+          "destbreso/the-leaderboard-has-a-fossil-record",
+          "destbreso/the-leaderboard-is-a-habitat-gradient",
+          "destbreso/the-trades-were-paying-for-the-farm",
+          "destbreso/v7-38-finance7-a-full-agent-layer-by-layer",
+          "destbreso/what-1-32-7-changed-and-what-it-did-not",
+          "destbreso/what-is-fixed-what-emerged-and-how-you-can-tell",
+          "destbreso/which-language-does-your-agent-speak",
+          "destbreso/who-is-beating-you-and-is-it-you",
+          "destbreso/wins-not-money",
+          "destbreso/x-ray-your-agent"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1492,
+        "score": 1878.4,
+        "team_name": "statma",
+        "kernel_count": 5,
+        "kernels": [
+          "statma/kaggriculture-herd-safe-sale-window-race-ca20",
+          "statma/kaggriculture-herd-safe-sale-window-race-ca25",
+          "statma/kaggriculture-herd-safe-sale-window-submit",
+          "statma/kaggriculture-tetsutani-demand-preserving",
+          "statma/kaggriculture-thomas-2944-candidate"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1503,
+        "score": 1873.0,
+        "team_name": "Krizsó Gergely",
+        "kernel_count": 2,
+        "kernels": [
+          "lucifer19/harvest-nocturne-v2-a-lighter-start",
+          "lucifer19/kaggriculture-night-harvest"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1524,
+        "score": 1863.7,
+        "team_name": "Vanshika #2",
+        "kernel_count": 4,
+        "kernels": [
+          "crystalbaby/god-s-mode-hacked-stores",
+          "crystalbaby/kaggriculture-dynamic-route-agent",
+          "crystalbaby/kaggriculture-v38-public-submission",
+          "crystalbaby/market-smart-farming-kaggriculture"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1543,
+        "score": 1857.6,
+        "team_name": "y3uanm",
+        "kernel_count": 3,
+        "kernels": [
+          "y3uanm/kaggriculture-conservative-market-router-v5",
+          "y3uanm/kaggriculture-market-impact-router-v4",
+          "y3uanm/kaggriculture-safe-baseline-rollback-v20"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1549,
+        "score": 1856.0,
+        "team_name": "Yin Li",
+        "kernel_count": 1,
+        "kernels": [
+          "kevin250304/kaggriculture-healthstone-route-20260810"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1597,
+        "score": 1838.0,
+        "team_name": "hank0123",
+        "kernel_count": 1,
+        "kernels": [
+          "hank0123/kaggriculture-is-your-agent-really-better"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1602,
+        "score": 1836.2,
+        "team_name": "Nathan Jacob",
+        "kernel_count": 11,
+        "kernels": [
+          "nathanjacob/beyond-v43-what-the-top-clusters-do-on-turn-1",
+          "nathanjacob/colosseum-876-2600-agent-testing-framework",
+          "nathanjacob/how-many-twins-strategy-clustering-kaggriculture",
+          "nathanjacob/kaggriculture-pipe-2-agent",
+          "nathanjacob/kaggriculture-pipe-5-terminal-boost",
+          "nathanjacob/kaggriculture-pipe-7-wheat-microstructure",
+          "nathanjacob/kaggriculture-pipe-8-clean-opening",
+          "nathanjacob/kaggriculture-pipe15-two-layers",
+          "nathanjacob/kaggriculture-pipe16-idle-workers",
+          "nathanjacob/kaggriculture-pipe18-six-layers",
+          "nathanjacob/no-cow-left-behind-v40-autopsy-fix"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1638,
+        "score": 1821.7,
+        "team_name": "Anhad Mahajan",
+        "kernel_count": 1,
+        "kernels": [
+          "anhadmahajan06/kaggriculture-autonomous-ai-farming-agent"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1653,
+        "score": 1818.8,
+        "team_name": "Дворкин Евгений Владимирович",
+        "kernel_count": 1,
+        "kernels": [
+          "evgendvorkin/kaggriculture-version-31-26-09-bronze-going-up"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1663,
+        "score": 1816.5,
+        "team_name": "xisheng feng",
+        "kernel_count": 1,
+        "kernels": [
+          "xishengfeng/rl-v9-market-off-tape-rulemirror-league"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1671,
+        "score": 1814.4,
+        "team_name": "Yang Kuang Ou",
+        "kernel_count": 1,
+        "kernels": [
+          "yangkuangou/kaggriculture-agent-lab-copy-replay-compare"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1677,
+        "score": 1811.2,
+        "team_name": "Pavlo Ivanin",
+        "kernel_count": 1,
+        "kernels": [
+          "pavloivanin/kaggriculture-baseline"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1680,
+        "score": 1810.3,
+        "team_name": "Ayodeji",
+        "kernel_count": 1,
+        "kernels": [
+          "ayodejiibrahimlateef/kaggriculture-cloning-v45-open-78-experiment"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1686,
+        "score": 1806.3,
+        "team_name": "sunil kumar",
+        "kernel_count": 6,
+        "kernels": [
+          "sunil123kumar/kaggriculture-idle-workers",
+          "sunil123kumar/kaggriculture-sale-window",
+          "sunil123kumar/kaggriculture-top-10-public-bots",
+          "sunil123kumar/kaggriculture-v6",
+          "sunil123kumar/kaggriculture-v8",
+          "sunil123kumar/kaggriculture-wheat-microstructure"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1698,
+        "score": 1800.8,
+        "team_name": "uninhibited-scholar",
+        "kernel_count": 2,
+        "kernels": [
+          "uninhibitedscholar/kaggriculture-beyond-48-order-sequencing",
+          "uninhibitedscholar/kaggriculture-pipe-7-market-microstructure"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1708,
+        "score": 1796.4,
+        "team_name": "Igor Zharov",
+        "kernel_count": 4,
+        "kernels": [
+          "flexonafft/kaggriculture-adaptive-farm-intelligence",
+          "flexonafft/kaggriculture-most-powerfull-route",
+          "flexonafft/kaggriculture-multi-route-farming-agent",
+          "flexonafft/kaggriculture-smart-farm-strategy-lab"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1718,
+        "score": 1793.5,
+        "team_name": "Raggriculture",
+        "kernel_count": 1,
+        "kernels": [
+          "ravi123a321at/177-180-fresh-top-30-v21-1-conditional-memory"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1741,
+        "score": 1787.6,
+        "team_name": "One-For-All",
+        "kernel_count": 4,
+        "kernels": [
+          "indarkarhana/kaggriculture-verified-route-replay-2948-9",
+          "indarkarhana/rank-top10-read-the-market-choose-the-farm",
+          "indarkarhana/shape-the-shop-work-the-pasture-top-10",
+          "indarkarhana/what-your-kaggriculture-benchmark-isn-t-measuring"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1811,
+        "score": 1759.6,
+        "team_name": "Nur Srijan",
+        "kernel_count": 2,
+        "kernels": [
+          "nursrijan/kaggriculture-market-economics-game-theory",
+          "nursrijan/kaggriculture-starter-agent-strategy"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1844,
+        "score": 1744.9,
+        "team_name": "Rayk Kretzschmar",
+        "kernel_count": 2,
+        "kernels": [
+          "raykkretzschmar/kaggriculture-findings-from-zero-to-top-meta",
+          "raykkretzschmar/kaggriculture-rank-your-agent"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1891,
+        "score": 1730.2,
+        "team_name": "Sōsuke Aizen",
+        "kernel_count": 1,
+        "kernels": [
+          "souvikdbiswas/kaggriculture-v5-hybrid-agent"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1902,
+        "score": 1726.0,
+        "team_name": "Shivam_2212",
+        "kernel_count": 2,
+        "kernels": [
+          "shivam2212/high-speed-compressed-replay-retrival",
+          "shivam2212/shiv17-5-turn-counter-relay"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1944,
+        "score": 1711.1,
+        "team_name": "Pilkwang Kim",
+        "kernel_count": 2,
+        "kernels": [
+          "pilkwang/kaggriculture-precomputed-schedule-policy",
+          "pilkwang/kaggriculture-structured-economic-policy"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 1970,
+        "score": 1702.5,
+        "team_name": "DLTLM",
+        "kernel_count": 1,
+        "kernels": [
+          "laveshjadon/kagriculture-winning-notebook"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 1973,
+        "score": 1700.9,
+        "team_name": "Akhilesh godugu",
+        "kernel_count": 1,
+        "kernels": [
+          "akhileshgodugu/strong-statr-barnyard-economist"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 2017,
+        "score": 1688.0,
+        "team_name": "Sushanth Tiruvaipati",
+        "kernel_count": 1,
+        "kernels": [
+          "sushanthtiruvaipati/kaggriculture-barnyard-frontrun-v1"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 2031,
+        "score": 1680.7,
+        "team_name": "Djamila Benchikh",
+        "kernel_count": 1,
+        "kernels": [
+          "djamilabenchikh/graph-reinforcement-learning"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 2074,
+        "score": 1664.9,
+        "team_name": "WUZB",
+        "kernel_count": 3,
+        "kernels": [
+          "wzhengbiao/kaggriculture-hybu-submit",
+          "wzhengbiao/kaggriculture-v15stack-nb",
+          "wzhengbiao/kaggriculture-v15stack-submit"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 2078,
+        "score": 1663.6,
+        "team_name": "prvsiyan",
+        "kernel_count": 10,
+        "kernels": [
+          "prvsiyan/kaggle-frontier-lab-strategy-improvement",
+          "prvsiyan/kaggriculture-baseline",
+          "prvsiyan/kaggriculture-floor-aware-market-ledger-20260923",
+          "prvsiyan/kaggriculture-frontier-lab-high-score-visuals",
+          "prvsiyan/kaggriculture-frontier-the-moon-counts-melons",
+          "prvsiyan/kaggriculture-frontier-the-soil-remembers-rain",
+          "prvsiyan/kaggriculture-hybrid-state-ledger-20260922",
+          "prvsiyan/kaggriculture-route-ab-timing-lab-20260921",
+          "prvsiyan/kaggriculture-visible-price-switch-lab",
+          "prvsiyan/where-the-wheat-remembers-tomorrow-kaggriculture"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 2134,
+        "score": 1647.8,
+        "team_name": "Mohammad Javad Dianat",
+        "kernel_count": 1,
+        "kernels": [
+          "dianatofficial/kaggriculture-reactive-agent-strategy-eda"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 2153,
+        "score": 1639.6,
+        "team_name": "The Fly🪰",
+        "kernel_count": 1,
+        "kernels": [
+          "takamichitoda/flyfarmer-connectome-plays-kaggriculture"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 2343,
+        "score": 1572.3,
+        "team_name": "Mohd Aasim Ansari",
+        "kernel_count": 1,
+        "kernels": [
+          "aasim2003/notebookb3a3ef21c3"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 2344,
+        "score": 1571.8,
+        "team_name": "Busya PRIME",
+        "kernel_count": 2,
+        "kernels": [
+          "busyaprime/the-best-thing-to-farm-has-a-market-of-59-units",
+          "busyaprime/what-actually-wins-on-the-kaggriculture-ladder"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 2377,
+        "score": 1560.8,
+        "team_name": "Apollo's cattles",
+        "kernel_count": 1,
+        "kernels": [
+          "romanrozen/strong-barnyard-economist"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 2398,
+        "score": 1553.3,
+        "team_name": "Thomas Tschinkel",
+        "kernel_count": 5,
+        "kernels": [
+          "thomastschinkel/kaggriculture-93-8-win-rate-public-state-router",
+          "thomastschinkel/kaggriculture-95-5-win-rate-via-replay-routing",
+          "thomastschinkel/kaggriculture-public-state-router-74-5-win-rate",
+          "thomastschinkel/the-2945-farm-96-vs-the-top-10-public-bots",
+          "thomastschinkel/the-metav4-farm-submission-v13"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "band_used": 2400,
+    "publishing_authors_by_best_rank": [
+      {
+        "best_rank": 34,
+        "score": 2735.3,
+        "team_name": "Attention Is All You Seed",
+        "kernel_count": 6,
+        "kernels": [
+          "aurax7/kaggriculture-reactive-router",
+          "aurax7/kaggriculture-shop-router-reactive-v2",
+          "aurax7/kaggriculture-shop-router-reactive-v4",
+          "aurax7/kaggriculture-shop-router-reactive-v5",
+          "aurax7/kaggriculture-shop-router-reactive-v6",
+          "aurax7/kaggriculture-shop-router-reactive-v7"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 112,
+        "score": 2579.2,
+        "team_name": "Revanth Tambisetty",
+        "kernel_count": 2,
+        "kernels": [
+          "revanthtambisetty/kaggriculture-economy-mechanics",
+          "revanthtambisetty/two-private-bots-beating-kaggriculture-meta"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 253,
+        "score": 2398.6,
+        "team_name": "Yusuke Hayashi",
+        "kernel_count": 11,
+        "kernels": [
+          "yhay81/fieldbook-commit-for-three-days",
+          "yhay81/public-match-history-router-rating-2929-aug-30",
+          "yhay81/replay-public-episode-actions-across-seeds-in-c",
+          "yhay81/shop-router-0908",
+          "yhay81/shop-router-0909",
+          "yhay81/shop-router-0911-simple",
+          "yhay81/shop-router-0913",
+          "yhay81/six-day-public-state-fieldbook",
+          "yhay81/three-day-shop-router",
+          "yhay81/when-do-daily-top-episodes-see-your-agent",
+          "yhay81/your-seed-does-not-fix-the-town"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 274,
+        "score": 2387.5,
+        "team_name": "track",
+        "kernel_count": 27,
+        "kernels": [
+          "ahmedberatozer/kaggriculture-v23-adaptive-routes-smart-sales",
+          "ahmedberatozer/kaggriculture-v25-new-production-routes-with-rea",
+          "ahmedberatozer/kaggriculture-v31-production-and-sale-priority",
+          "ahmedberatozer/kaggriculture-v34-observed-market-timing",
+          "ahmedberatozer/kaggriculture-v35-reactive-sales-sheep-expansi",
+          "ahmedberatozer/kaggriculture-v36-guarded-four-turn-sales",
+          "ahmedberatozer/kaggriculture-v38-smarter-feed-stronger-margins",
+          "ahmedberatozer/kaggriculture-v39-ready-before-the-rush",
+          "ahmedberatozer/kaggriculture-v40-plans-that-fit-the-shops",
+          "ahmedberatozer/kaggriculture-v41-review-candidate",
+          "ahmedberatozer/kaggriculture-v42-production-that-fits-the-marke",
+          "ahmedberatozer/kaggriculture-v43-recovering-lost-harvests",
+          "ahmedberatozer/kaggriculture-v44-winning-the-same-turn-sale-race",
+          "ahmedberatozer/kaggriculture-v45-first-turn-wheat-round-trip",
+          "ahmedberatozer/kaggriculture-v46-first-turn-microstructure-and-s",
+          "ahmedberatozer/kaggriculture-v47-reactive-market-coordination",
+          "ahmedberatozer/kaggriculture-v48-clear-the-queue",
+          "ahmedberatozer/kaggriculture-v49-funded-sale-timing-and-worker",
+          "ahmedberatozer/kaggriculture-v50-early-yarn-commit",
+          "ahmedberatozer/kaggriculture-v51-lean-flock",
+          "ahmedberatozer/kaggriculture-v52-lean-flock-yarn-route",
+          "ahmedberatozer/kaggriculture-v53-opening-signature",
+          "ahmedberatozer/kaggriculture-v54-productive-wheat-and-patient",
+          "ahmedberatozer/kaggriculture-v55-one-turn-market-race-edge",
+          "ahmedberatozer/kaggriculture-v56-smarter-seeds-and-fertilizer",
+          "ahmedberatozer/kaggriculture-v57-funding-order-invariant",
+          "ahmedberatozer/more-yield-smarter-labor"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 288,
+        "score": 2377.4,
+        "team_name": "Fried Chicken Lovers",
+        "kernel_count": 1,
+        "kernels": [
+          "koushikrudra/kaggriculture-preempt-h6"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 318,
+        "score": 2360.2,
+        "team_name": "Tagir Eminov",
+        "kernel_count": 1,
+        "kernels": [
+          "timmass2/the-kaggriculture-market-end-to-end"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 368,
+        "score": 2330.5,
+        "team_name": "Auto Fermers",
+        "kernel_count": 4,
+        "kernels": [
+          "arsgorynich/herd-safe-v3-experimental-risk-aware-feed",
+          "arsgorynich/kaggriculture-v40-challenger",
+          "arsgorynich/kaggriculture-v43-local-confirmed",
+          "arsgorynich/order-book-v3-response-improvement"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 368,
+        "score": 2330.5,
+        "team_name": "Auto Fermers",
+        "kernel_count": 5,
+        "kernels": [
+          "dmitriigluzdov/kaggriculture-7-turn-rescue-historical-lb-2800",
+          "dmitriigluzdov/kaggriculture-a-smaller-market-shock",
+          "dmitriigluzdov/kaggriculture-more-wheat-smarter-sales",
+          "dmitriigluzdov/kaggriculture-one-more-wheat",
+          "dmitriigluzdov/kaggriculture-two-coins-one-sheep-lb-2600"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 394,
+        "score": 2317.5,
+        "team_name": "Peng Wang",
+        "kernel_count": 1,
+        "kernels": [
+          "pengwang91/wide-sigma-cma-tuned-scenario-aware-submitted"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 422,
+        "score": 2298.8,
+        "team_name": "Radiance",
+        "kernel_count": 5,
+        "kernels": [
+          "evelyn3976/kaggriculture-adaptive-market-scheduler-v1",
+          "evelyn3976/kaggriculture-frontier-v156-coherent-liquidity-v6",
+          "evelyn3976/kaggriculture-kaito-v27-public-safety-v7",
+          "evelyn3976/kaggriculture-v21-public-market-v5",
+          "evelyn3976/kaggriculture-v6-limited-dynamic-v8"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 424,
+        "score": 2297.4,
+        "team_name": "Blacklions.",
+        "kernel_count": 13,
+        "kernels": [
+          "blacklions/kaggriculture",
+          "blacklions/kaggriculture-v1",
+          "blacklions/kaggriculture-v11-public-experiment",
+          "blacklions/kaggriculture-v12-public-experiment",
+          "blacklions/kaggriculture-v14-public-experiment",
+          "blacklions/kaggriculture-v15-public-experiment",
+          "blacklions/kaggriculture-v16-public-experiment",
+          "blacklions/kaggriculture-v17-public-experiment",
+          "blacklions/kaggriculture-v18-public-experiment",
+          "blacklions/kaggriculture-v19-frontier-public-experiment",
+          "blacklions/kaggriculture-v20-adaptive-queue-public-experiment",
+          "blacklions/kaggriculture-v7-public-experiment",
+          "blacklions/kaggriculture-v9-public-experiment"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 425,
+        "score": 2296.2,
+        "team_name": "vinceybb",
+        "kernel_count": 1,
+        "kernels": [
+          "vinceybb/kaggriculture-validate-before-you-submit"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 463,
+        "score": 2275.9,
+        "team_name": "Georgy Mamarin",
+        "kernel_count": 2,
+        "kernels": [
+          "georgymamarin/kaggriculture-visualized-what-every-crop-pays",
+          "georgymamarin/kaggriculture-what-2600-farms-do-differently"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 502,
+        "score": 2259.9,
+        "team_name": "Alvis E. Hamilton",
+        "kernel_count": 3,
+        "kernels": [
+          "yamakawanin/kaggriculture-2312-9-q30-v2a",
+          "yamakawanin/kaggriculture-adaptive-public-state-multi-route",
+          "yamakawanin/king-v4e-rc4"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 517,
+        "score": 2254.0,
+        "team_name": "老乡",
+        "kernel_count": 2,
+        "kernels": [
+          "hboyang/kaggriculture-adaptive-shop-guard",
+          "hboyang/kitex-v0"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false
+        ]
+      },
+      {
+        "best_rank": 535,
+        "score": 2248.6,
+        "team_name": "안녕하세요이세입니다잘부탁드립니다",
+        "kernel_count": 1,
+        "kernels": [
+          "municef1/lb-2448-single-file-kaggriculture-agent"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 536,
+        "score": 2248.1,
+        "team_name": "yasu",
+        "kernel_count": 1,
+        "kernels": [
+          "yasutakababa/kaggriculture-late-purchase-v16-submit"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 571,
+        "score": 2233.8,
+        "team_name": "Debmalya",
+        "kernel_count": 1,
+        "kernels": [
+          "debmalya84/kaggriculture-episode-data-a-gentle-eda"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 594,
+        "score": 2225.0,
+        "team_name": "Infinity",
+        "kernel_count": 1,
+        "kernels": [
+          "syedtahahassan/kaggriculture-hack"
+        ],
+        "kernels_held_by_name_hint": [
+          false
+        ]
+      },
+      {
+        "best_rank": 599,
+        "score": 2223.3,
+        "team_name": "tetsu2131",
+        "kernel_count": 5,
+        "kernels": [
+          "tetsutani/adaptive-farming-strategy-for-kaggriculture",
+          "tetsutani/demand-preserving-turn-sale-timing",
+          "tetsutani/fork-of-adaptive-farming-strategy-for-kaggricult",
+          "tetsutani/market-smart-farming-kaggriculture",
+          "tetsutani/shape-the-shop-work-the-pasture-kaggriculture"
+        ],
+        "kernels_held_by_name_hint": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  "top_rows_with_released_kernels": [
+    {
+      "rank": 34,
+      "team_id": "16695046",
+      "team_name": "Attention Is All You Seed",
+      "score": "2735.3",
+      "last_submission_date": "2026-09-28 11:36:21",
+      "submission_count": "2",
+      "member_user_names": [
+        "aurax7",
+        "coolinlai",
+        "davidsarrat",
+        "pseree",
+        "zongzishuang"
+      ],
+      "published_kernels": [
+        {
+          "ref": "aurax7/kaggriculture-reactive-router",
+          "title": "Kaggriculture_reactive_router",
+          "last_run_time": "2026-09-08 18:46:03.123000",
+          "total_votes": "71",
+          "listed_by": "voteCount",
+          "matched_member": "aurax7",
+          "already_held_by_name": false
+        },
+        {
+          "ref": "aurax7/kaggriculture-shop-router-reactive-v2",
+          "title": "Kaggriculture_shop_router_reactive_v2",
+          "last_run_time": "2026-09-09 10:11:15.137000",
+          "total_votes": "29",
+          "listed_by": "voteCount",
+          "matched_member": "aurax7",
+          "already_held_by_name": false
+        },
+        {
+          "ref": "aurax7/kaggriculture-shop-router-reactive-v4",
+          "title": "Kaggriculture_shop_router_reactive_v4",
+          "last_run_time": "2026-09-13 04:30:42.083000",
+          "total_votes": "32",
+          "listed_by": "voteCount",
+          "matched_member": "aurax7",
+          "already_held_by_name": false
+        },
+        {
+          "ref": "aurax7/kaggriculture-shop-router-reactive-v5",
+          "title": "Kaggriculture_shop_router_reactive_v5",
+          "last_run_time": "2026-09-14 04:31:10.073000",
+          "total_votes": "97",
+          "listed_by": "voteCount",
+          "matched_member": "aurax7",
+          "already_held_by_name": false
+        },
+        {
+          "ref": "aurax7/kaggriculture-shop-router-reactive-v6",
+          "title": "Kaggriculture_shop_router_reactive_v6",
+          "last_run_time": "2026-09-16 02:25:36.127000",
+          "total_votes": "4",
+          "listed_by": "voteCount",
+          "matched_member": "aurax7",
+          "already_held_by_name": false
+        },
+        {
+          "ref": "aurax7/kaggriculture-shop-router-reactive-v7",
+          "title": "Kaggriculture_shop_router_reactive_v7",
+          "last_run_time": "2026-09-17 04:33:50.430000",
+          "total_votes": "47",
+          "listed_by": "voteCount",
+          "matched_member": "aurax7",
+          "already_held_by_name": false
+        }
+      ],
+      "kernel_count": 6
+    }
+  ],
+  "top_rows_without_released_kernels": [
+    {
+      "rank": 1,
+      "team_name": "M & M & P & Q",
+      "score": "3023.4",
+      "member_user_names": [
+        "morimo",
+        "msd0110",
+        "piiiiiiiii",
+        "qistripute"
+      ]
+    },
+    {
+      "rank": 2,
+      "team_name": "Vadim Vasilenko",
+      "score": "2969.0",
+      "member_user_names": [
+        "vadimvasilenko"
+      ]
+    },
+    {
+      "rank": 3,
+      "team_name": "DECEM",
+      "score": "2945.6",
+      "member_user_names": [
+        "zy1343930734"
+      ]
+    },
+    {
+      "rank": 4,
+      "team_name": "Boey",
+      "score": "2942.2",
+      "member_user_names": [
+        "boeychenjun"
+      ]
+    },
+    {
+      "rank": 5,
+      "team_name": "DSM",
+      "score": "2920.4",
+      "member_user_names": [
+        "denden12",
+        "masspeaks",
+        "shimishige"
+      ]
+    },
+    {
+      "rank": 6,
+      "team_name": "Victor @ Tufa Labs",
+      "score": "2903.3",
+      "member_user_names": [
+        "vmerckle"
+      ]
+    },
+    {
+      "rank": 7,
+      "team_name": "akmr",
+      "score": "2886.3",
+      "member_user_names": [
+        "akimaru"
+      ]
+    },
+    {
+      "rank": 8,
+      "team_name": "yuto083",
+      "score": "2878.9",
+      "member_user_names": [
+        "yuto0712"
+      ]
+    },
+    {
+      "rank": 9,
+      "team_name": "Majkel1337",
+      "score": "2874.1",
+      "member_user_names": [
+        "majkel1337"
+      ]
+    },
+    {
+      "rank": 10,
+      "team_name": "Unknown Mother-Goose",
+      "score": "2868.4",
+      "member_user_names": [
+        "linkinpony"
+      ]
+    },
+    {
+      "rank": 11,
+      "team_name": "Azat Akhtyamov",
+      "score": "2861.6",
+      "member_user_names": [
+        "azakhtyamov"
+      ]
+    },
+    {
+      "rank": 12,
+      "team_name": "🐚seek inspiration🐚",
+      "score": "2846.6",
+      "member_user_names": [
+        "kurupical"
+      ]
+    },
+    {
+      "rank": 13,
+      "team_name": "My second life",
+      "score": "2843.9",
+      "member_user_names": [
+        "giovannibaldon",
+        "jjinho",
+        "pavelsavchenkov",
+        "ttyn4519"
+      ]
+    },
+    {
+      "rank": 14,
+      "team_name": "Gordeev Max",
+      "score": "2840.5",
+      "member_user_names": [
+        "gordeevmax"
+      ]
+    },
+    {
+      "rank": 15,
+      "team_name": "Just A game on your lips",
+      "score": "2829.1",
+      "member_user_names": [
+        "proptiter"
+      ]
+    },
+    {
+      "rank": 16,
+      "team_name": "mtmr_s1",
+      "score": "2823.4",
+      "member_user_names": [
+        "mtmrs1"
+      ]
+    },
+    {
+      "rank": 17,
+      "team_name": "Anton Tikhonov",
+      "score": "2820.3",
+      "member_user_names": [
+        "itwastony"
+      ]
+    },
+    {
+      "rank": 18,
+      "team_name": "abozten",
+      "score": "2808.6",
+      "member_user_names": [
+        "abozten"
+      ]
+    },
+    {
+      "rank": 19,
+      "team_name": "KawattaTaido",
+      "score": "2804.6",
+      "member_user_names": [
+        "kawattataido"
+      ]
+    },
+    {
+      "rank": 20,
+      "team_name": "THIRD FARM CLUB",
+      "score": "2790.7",
+      "member_user_names": [
+        "bowwowforeach",
+        "mooegi",
+        "shunrcn",
+        "simann"
+      ]
+    },
+    {
+      "rank": 21,
+      "team_name": "Arda Ceylan",
+      "score": "2787.4",
+      "member_user_names": [
+        "ardacey"
+      ]
+    },
+    {
+      "rank": 22,
+      "team_name": "We wanna be tomatos",
+      "score": "2775.9",
+      "member_user_names": [
+        "behindkun",
+        "forrestxlz",
+        "konbu17",
+        "mechi22",
+        "midnqly"
+      ]
+    },
+    {
+      "rank": 23,
+      "team_name": "TheEggman",
+      "score": "2772.5",
+      "member_user_names": [
+        "ethanl67"
+      ]
+    },
+    {
+      "rank": 24,
+      "team_name": "kigasudayooo",
+      "score": "2765.2",
+      "member_user_names": [
+        "argon1215"
+      ]
+    },
+    {
+      "rank": 25,
+      "team_name": "Orbital Terraformer",
+      "score": "2760.5",
+      "member_user_names": [
+        "tubotubo"
+      ]
+    },
+    {
+      "rank": 26,
+      "team_name": "Artem The Farmer 🍅",
+      "score": "2759.7",
+      "member_user_names": [
+        "veshkinartem"
+      ]
+    },
+    {
+      "rank": 27,
+      "team_name": "吃白饭的大肥鱼",
+      "score": "2759.3",
+      "member_user_names": [
+        "deepios",
+        "gengsr",
+        "tangdi24",
+        "tanpowasd"
+      ]
+    },
+    {
+      "rank": 28,
+      "team_name": "unreal",
+      "score": "2754.9",
+      "member_user_names": [
+        "gauravgs1007"
+      ]
+    },
+    {
+      "rank": 29,
+      "team_name": "dodsters",
+      "score": "2753.2",
+      "member_user_names": [
+        "andreyakifev",
+        "friklez"
+      ]
+    },
+    {
+      "rank": 30,
+      "team_name": "Farmcore",
+      "score": "2745.2",
+      "member_user_names": [
+        "betmyex",
+        "doifgoox",
+        "garifullintimur",
+        "naviniklag"
+      ]
+    },
+    {
+      "rank": 31,
+      "team_name": "SpaTaro",
+      "score": "2744.5",
+      "member_user_names": [
+        "tarosqrd2"
+      ]
+    },
+    {
+      "rank": 32,
+      "team_name": "Luca",
+      "score": "2743.7",
+      "member_user_names": [
+        "yijiey"
+      ]
+    },
+    {
+      "rank": 33,
+      "team_name": "atsushi11o7",
+      "score": "2737.0",
+      "member_user_names": [
+        "atsushi11o7"
+      ]
+    },
+    {
+      "rank": 35,
+      "team_name": "Yizhou",
+      "score": "2733.6",
+      "member_user_names": [
+        "yaphellee"
+      ]
+    },
+    {
+      "rank": 36,
+      "team_name": "Ryo Hasegawa",
+      "score": "2733.2",
+      "member_user_names": [
+        "ryohasegawa926"
+      ]
+    },
+    {
+      "rank": 37,
+      "team_name": "keiz",
+      "score": "2726.8",
+      "member_user_names": [
+        "keizkeiz"
+      ]
+    },
+    {
+      "rank": 38,
+      "team_name": "Kaggledew Valley 🏆",
+      "score": "2726.7",
+      "member_user_names": [
+        "jackvd",
+        "wscmisx",
+        "yanzhou06"
+      ]
+    },
+    {
+      "rank": 39,
+      "team_name": "Christoffer Thimsen",
+      "score": "2722.4",
+      "member_user_names": [
+        "lowasitgoes"
+      ]
+    },
+    {
+      "rank": 40,
+      "team_name": "Smackaveli",
+      "score": "2717.7",
+      "member_user_names": [
+        "spoutop"
+      ]
+    },
+    {
+      "rank": 41,
+      "team_name": "marwar22",
+      "score": "2713.0",
+      "member_user_names": [
+        "marwar22"
+      ]
+    },
+    {
+      "rank": 42,
+      "team_name": "feel the agi",
+      "score": "2709.3",
+      "member_user_names": [
+        "nulldata"
+      ]
+    },
+    {
+      "rank": 43,
+      "team_name": "tetsuya & yuanzhe & guoqin",
+      "score": "2708.4",
+      "member_user_names": [
+        "guoqingu",
+        "tetsuya3510",
+        "yuanzhezhou"
+      ]
+    },
+    {
+      "rank": 44,
+      "team_name": "Aaweg",
+      "score": "2705.3",
+      "member_user_names": [
+        "aawegbhaladhare"
+      ]
+    },
+    {
+      "rank": 45,
+      "team_name": "Snorlax",
+      "score": "2700.1",
+      "member_user_names": [
+        "pku1400010735"
+      ]
+    },
+    {
+      "rank": 46,
+      "team_name": "Otter Vibe",
+      "score": "2699.2",
+      "member_user_names": [
+        "gyuminsong"
+      ]
+    },
+    {
+      "rank": 47,
+      "team_name": "WarRusher",
+      "score": "2697.3",
+      "member_user_names": [
+        "warrusher"
+      ]
+    },
+    {
+      "rank": 48,
+      "team_name": "Syed Asad Ali",
+      "score": "2697.1",
+      "member_user_names": [
+        "syed3000"
+      ]
+    },
+    {
+      "rank": 49,
+      "team_name": "Ueddy",
+      "score": "2695.7",
+      "member_user_names": [
+        "ku0807"
+      ]
+    },
+    {
+      "rank": 50,
+      "team_name": "Satoshi_SsSs",
+      "score": "2694.5",
+      "member_user_names": [
+        "satoshissss"
+      ]
+    },
+    {
+      "rank": 51,
+      "team_name": "vvs",
+      "score": "2694.4",
+      "member_user_names": [
+        "marvelworld"
+      ]
+    },
+    {
+      "rank": 52,
+      "team_name": "ShunkiKyoya",
+      "score": "2693.8",
+      "member_user_names": [
+        "shunkikyoya"
+      ]
+    },
+    {
+      "rank": 53,
+      "team_name": "Yannik Schiffner",
+      "score": "2693.2",
+      "member_user_names": [
+        "yannikschiffner"
+      ]
+    },
+    {
+      "rank": 54,
+      "team_name": "elmo",
+      "score": "2691.6",
+      "member_user_names": [
+        "mktakizawa"
+      ]
+    },
+    {
+      "rank": 55,
+      "team_name": "叫啥",
+      "score": "2684.0",
+      "member_user_names": [
+        "binghua123",
+        "gisgisgis",
+        "howardleetw",
+        "william950615"
+      ]
+    },
+    {
+      "rank": 56,
+      "team_name": "IsaiahP",
+      "score": "2678.1",
+      "member_user_names": [
+        "pressman1"
+      ]
+    },
+    {
+      "rank": 57,
+      "team_name": "ymg_aq",
+      "score": "2676.6",
+      "member_user_names": [
+        "ymgpalaqs"
+      ]
+    },
+    {
+      "rank": 58,
+      "team_name": "forever young",
+      "score": "2674.6",
+      "member_user_names": [
+        "keisukeyokota0428"
+      ]
+    },
+    {
+      "rank": 59,
+      "team_name": "TKNP",
+      "score": "2673.5",
+      "member_user_names": [
+        "justnik77",
+        "katasonoveugene",
+        "romankatasonov",
+        "sergey140146659"
+      ]
+    },
+    {
+      "rank": 60,
+      "team_name": "flg",
+      "score": "2672.8",
+      "member_user_names": [
+        "ferdinandlimburg"
+      ]
+    },
+    {
+      "rank": 61,
+      "team_name": "MAC",
+      "score": "2671.3",
+      "member_user_names": [
+        "ryui68925",
+        "uki706"
+      ]
+    },
+    {
+      "rank": 62,
+      "team_name": "Lucien de Rubempre",
+      "score": "2670.6",
+      "member_user_names": [
+        "lucienderubempre"
+      ]
+    },
+    {
+      "rank": 63,
+      "team_name": "by",
+      "score": "2666.9",
+      "member_user_names": [
+        "ibyyue"
+      ]
+    },
+    {
+      "rank": 64,
+      "team_name": "arutyunoff",
+      "score": "2666.7",
+      "member_user_names": [
+        "arutyunoff"
+      ]
+    },
+    {
+      "rank": 65,
+      "team_name": "Kucing Garong",
+      "score": "2653.3",
+      "member_user_names": [
+        "syaugialkaf"
+      ]
+    },
+    {
+      "rank": 66,
+      "team_name": "Cow Boy",
+      "score": "2649.3",
+      "member_user_names": [
+        "shanzhong8"
+      ]
+    },
+    {
+      "rank": 67,
+      "team_name": "high frequency farming",
+      "score": "2640.8",
+      "member_user_names": [
+        "gunhcolab",
+        "hweowe",
+        "markslavin"
+      ]
+    },
+    {
+      "rank": 68,
+      "team_name": "kibuna",
+      "score": "2639.3",
+      "member_user_names": [
+        "kibuna"
+      ]
+    },
+    {
+      "rank": 69,
+      "team_name": "Alan C52",
+      "score": "2637.9",
+      "member_user_names": [
+        "alanc52"
+      ]
+    },
+    {
+      "rank": 70,
+      "team_name": "Yaroslav",
+      "score": "2637.0",
+      "member_user_names": [
+        "yaroslavrogoza"
+      ]
+    },
+    {
+      "rank": 71,
+      "team_name": "Pico",
+      "score": "2634.5",
+      "member_user_names": [
+        "charithgr"
+      ]
+    },
+    {
+      "rank": 72,
+      "team_name": "HayatoFujihara",
+      "score": "2633.1",
+      "member_user_names": [
+        "hayatofujihara"
+      ]
+    },
+    {
+      "rank": 73,
+      "team_name": "Joseph Ayanda",
+      "score": "2629.1",
+      "member_user_names": [
+        "josephayanda"
+      ]
+    },
+    {
+      "rank": 74,
+      "team_name": "Navier-stokes",
+      "score": "2629.0",
+      "member_user_names": [
+        "nguyenkhanhvu",
+        "nhtlongcs"
+      ]
+    },
+    {
+      "rank": 75,
+      "team_name": "feles99",
+      "score": "2628.8",
+      "member_user_names": [
+        "feles99"
+      ]
+    },
+    {
+      "rank": 76,
+      "team_name": "Nakano",
+      "score": "2628.7",
+      "member_user_names": [
+        "spicatom0914"
+      ]
+    },
+    {
+      "rank": 77,
+      "team_name": "Excluding",
+      "score": "2627.4",
+      "member_user_names": [
+        "excluding"
+      ]
+    },
+    {
+      "rank": 78,
+      "team_name": "shyjin",
+      "score": "2626.1",
+      "member_user_names": [
+        "shyjin"
+      ]
+    },
+    {
+      "rank": 79,
+      "team_name": "xiy lin",
+      "score": "2625.9",
+      "member_user_names": [
+        "xiylin"
+      ]
+    },
+    {
+      "rank": 80,
+      "team_name": "Planned Economy",
+      "score": "2625.4",
+      "member_user_names": [
+        "alturutin"
+      ]
+    },
+    {
+      "rank": 81,
+      "team_name": "Lebxgue.",
+      "score": "2620.4",
+      "member_user_names": [
+        "yukieja"
+      ]
+    },
+    {
+      "rank": 82,
+      "team_name": "Dipam Chakraborty",
+      "score": "2617.0",
+      "member_user_names": [
+        "dipamc77"
+      ]
+    },
+    {
+      "rank": 83,
+      "team_name": "pensukesan",
+      "score": "2615.8",
+      "member_user_names": [
+        "pensukesan"
+      ]
+    },
+    {
+      "rank": 84,
+      "team_name": "Aguacates",
+      "score": "2615.2",
+      "member_user_names": [
+        "carolinemercedes",
+        "joshdankworth"
+      ]
+    },
+    {
+      "rank": 85,
+      "team_name": "Black Mamba Farm",
+      "score": "2614.5",
+      "member_user_names": [
+        "asherjyd",
+        "frankyhz",
+        "qizhiran",
+        "yukundu231100"
+      ]
+    },
+    {
+      "rank": 86,
+      "team_name": "fshindo",
+      "score": "2608.4",
+      "member_user_names": [
+        "ffsscf"
+      ]
+    },
+    {
+      "rank": 87,
+      "team_name": "Ebi",
+      "score": "2607.6",
+      "member_user_names": [
+        "ebinan92"
+      ]
+    },
+    {
+      "rank": 88,
+      "team_name": "Crop Dustas",
+      "score": "2605.5",
+      "member_user_names": [
+        "peikopon",
+        "rishigottumukkala"
+      ]
+    },
+    {
+      "rank": 89,
+      "team_name": "fasith 007",
+      "score": "2604.6",
+      "member_user_names": [
+        "fasith007"
+      ]
+    },
+    {
+      "rank": 90,
+      "team_name": "mhw",
+      "score": "2602.7",
+      "member_user_names": [
+        "matelong",
+        "wuyujc",
+        "yanghanxin"
+      ]
+    },
+    {
+      "rank": 91,
+      "team_name": "Junliang Ye",
+      "score": "2602.6",
+      "member_user_names": [
+        "junliangye"
+      ]
+    },
+    {
+      "rank": 92,
+      "team_name": "madmax0404",
+      "score": "2602.6",
+      "member_user_names": [
+        "max6296"
+      ]
+    },
+    {
+      "rank": 93,
+      "team_name": "Driz Lo",
+      "score": "2602.5",
+      "member_user_names": [
+        "cieling",
+        "drizlo",
+        "kindinred"
+      ]
+    },
+    {
+      "rank": 94,
+      "team_name": "Winter Lamb",
+      "score": "2601.3",
+      "member_user_names": [
+        "fabiansyahcahyo"
+      ]
+    },
+    {
+      "rank": 95,
+      "team_name": "Yuxuan Ba",
+      "score": "2601.2",
+      "member_user_names": [
+        "cynthiaaaaa06",
+        "hyt9797",
+        "lynndai67",
+        "yuxuanba"
+      ]
+    },
+    {
+      "rank": 96,
+      "team_name": "fuxi",
+      "score": "2600.7",
+      "member_user_names": [
+        "padyue",
+        "pytorch5009asd"
+      ]
+    },
+    {
+      "rank": 97,
+      "team_name": "Sida Zuo",
+      "score": "2599.7",
+      "member_user_names": [
+        "sidazuo"
+      ]
+    },
+    {
+      "rank": 98,
+      "team_name": "Matt Motoki",
+      "score": "2599.5",
+      "member_user_names": [
+        "mmotoki"
+      ]
+    },
+    {
+      "rank": 99,
+      "team_name": "lingxiaojun",
+      "score": "2598.6",
+      "member_user_names": [
+        "lingxiaojun"
+      ]
+    },
+    {
+      "rank": 100,
+      "team_name": "c0nrad",
+      "score": "2595.4",
+      "member_user_names": [
+        "stuartlarsen"
+      ]
+    }
+  ],
+  "listed_authors_count": 251
+}

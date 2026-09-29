@@ -206,7 +206,8 @@ mkdir -p .scratch
 | 入口文档的指针完整性 | `handover_pointer_check.py` | 秒级；把入口文档引用的每条路径分成已提交／未提交／只在某个 ref／正文自己声明它不存在，并**逐条验证 `docs/CLOSED_AXES.md` 的出处定位符**（小节号是否存在、产物是否在某个 ref 上、是否还有人用会漂的行号锚） |
 | **以往实验结果在哪里**（别重做，先取回） | `decided_card_landing_audit.py` → `unlanded_evidence_index.py` | 秒级；实测已判定 155 张卡里 **45 张**的预注册/逐臂产物不在 main，索引给每张一条 `git show <ref>:<path>`，且实测**没有一张是彻底丢失的**。清单产物 `replay_catalog/references/unlanded-evidence-index.json`（内部账，不可当证据引用） |
 | 回放编目 | `replay_catalog.py`（`replay_io.py` **是库不是命令**） | 秒级；audit 需要 manifest 与 raw 根两个参数，**空清单不再报 OK** |
-| 第三方观察池的下载与**退出** | `observe_competition.py` | 体积与可回收量用 `status` 和干跑现查，**不要引用文档里的旧体积**；`cleanup` 默认干跑；裁切参数见下段 |
+| 第三方观察池的下载与**退出** | `observe_competition.py` | 体积与可回收量用 `status` 和干跑现查，**不要引用文档里的旧体积**；`cleanup` 默认干跑；内核清单已改为**逐排序翻到尽头**（此前只读一页＝608 条里看 100 条）；裁切参数见下段 |
+| **"有没有新公开代码"这条问句** | `audit_open_source.py --discover` ＋ `top_tier_kernel_census.py` | **`kernels list` 单次只回 100 行**（实测 `--page-size` 给 100／200／1000／2000 都是 100；CLI 帮助写的 max 200 不是真上限）。所以任何"公开池里没有更强的"结论**必须带覆盖三件套**：`pages`、去重 `unique refs`、`reached_end`；缺这三样就是"扫过了"的假绿（本仓 2026-09-28 正是在这里错了一次：文档让后来人用 `--page-size 1000` 当全量入口）。覆盖面与"取码入库"是两件事：前者现查 608 条／251 作者，后者看 registry 覆盖到多少个发布者 |
 | 语料抽取（路线的数据面） | `episode_corpus_tiering.py` | 每日 ≈647 局／≈21.45 GB（全档案实测 40,306 局）；**抽取件住 `.research/`（gitignored），只有派生证据才提交** |
 
 **回放的退出与抽取件的存放**：合同在 `docs/REPLAY_GOVERNANCE.md` 的"抽取件存放地与语料循环的自限参数"一节，

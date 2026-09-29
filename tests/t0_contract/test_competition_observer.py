@@ -115,3 +115,91 @@ def test_recent_raw_can_be_pruned_under_pressure(tmp_path):
     state = {'items': {'episode:100001': item}}
     plan = prune(tmp_path, state, set(), max_bytes=1, reserve_bytes=0, retention_days=7)
     assert len(plan) == 1 and plan[0]['reason'] == 'space'
+
+
+def listing_observer(pages, list_size=100, kernels=2):
+    """An Observer whose cli() replays canned kernel-listing pages.
+
+    `pages` maps (sort, page) to the refs that page returns. Everything else about the
+    observer is the production code path.
+    """
+    observer = Observer.__new__(Observer)
+    observer.calls = []
+
+    def cli(args, stage=None):
+        sent = [str(a) for a in args]
+        observer.calls.append(sent)
+        sort = sent[sent.index("--sort-by") + 1]
+        page = int(sent[sent.index("--page") + 1])
+        refs = pages.get((sort, page), [])
+        return ("ref,title,author,lastRunTime,totalVotes\n"
+                + "".join("%s,title,author,2026-09-28 00:00:00.0,1\n" % ref for ref in refs))
+
+    observer.cli = cli
+    observer.args = type("A", (), {"list_size": list_size, "kernels": kernels})()
+    return observer
+
+
+def test_kernel_listing_pages_each_sort_until_the_listing_runs_out():
+    observer = listing_observer({("dateRun", 1): ["a/%d" % i for i in range(100)],
+                                 ("dateRun", 2): ["a/extra"],
+                                 ("hotness", 1): ["h/one"],
+                                 ("dateCreated", 1): ["c/one"]}, list_size=100)
+    rows, coverage = observer.kernel_listing()
+    assert coverage["dateRun"] == {"pages": 2, "new_refs": 101, "unique_refs_total": 101,
+                                  "page_size_effective": 100, "reached_end": True}
+    assert coverage["hotness"]["pages"] == 1 and coverage["hotness"]["reached_end"] is True
+    assert len(rows) == 103, "a ref seen by two sorts must count once"
+    assert [call[call.index("--page") + 1] for call in observer.calls[:3]] == ["1", "2", "1"]
+
+
+def test_kernel_listing_clamps_an_oversized_page_size_to_what_the_api_answers():
+    """The API returns 100 rows whether asked for 100, 200 or 1000 (measured 2026-09-28).
+
+    Without the clamp a `--page-size 200` run sees 100 < 200 on page one and calls that the end of
+    a 608-ref listing: the truncation would be reported as a completed census.
+    """
+    pages = {}
+    for page in (1, 2):
+        pages[("dateRun", page)] = ["a/p%d_%d" % (page, i) for i in range(100)]
+    pages[("dateRun", 3)] = ["a/tail"]
+    observer = listing_observer(pages, list_size=200)
+    _rows, coverage = observer.kernel_listing(sorts=("dateRun",))
+    assert coverage["dateRun"]["page_size_effective"] == 100
+    assert coverage["dateRun"]["pages"] == 3, "a 100-row page is not the end when 100 is the cap"
+    assert "--page-size" in observer.calls[0]
+    assert observer.calls[0][observer.calls[0].index("--page-size") + 1] == "100"
+
+
+def test_kernel_listing_refuses_a_listing_that_never_reached_its_end():
+    """608 kernels behind a page-size-40 first page is how a truncated read looked complete."""
+    full = {("dateRun", page): ["a/r%d" % i for i in range(100)] for page in range(1, 6)}
+    observer = listing_observer(full)
+    with pytest.raises(ValueError, match="did not exhaust"):
+        observer.kernel_listing(max_pages=5)
+
+
+def test_kernel_listing_refuses_an_empty_pool_instead_of_reporting_no_arrivals():
+    observer = listing_observer({})
+    with pytest.raises(ValueError, match="came back empty"):
+        observer.kernel_listing()
+
+
+def test_kernels_lane_records_coverage_and_shows_the_download_cap_as_backlog(tmp_path):
+    """The cap may stop downloads for this run, but it must not stop the listing being recorded.
+
+    `downloaded` only moves when ingest really fetches, so the cap is armed here by starting the
+    lane already at its limit.
+    """
+    observer = listing_observer({("dateRun", 1): ["a/one", "a/two"], ("hotness", 1): [],
+                                 ("dateCreated", 1): []}, kernels=1)
+    observer.summary = {"errors": []}
+    observer.state = {"items": {}}
+    observer.downloaded = {"kernel": 1}
+    ingested = []
+    observer.ingest = lambda *a, **k: ingested.append(a[1]) or {"files": []}
+    observer.kernels()
+    assert ingested == [], "the per-run cap must hold"
+    assert observer.summary["kernel_backlog"] is True
+    assert observer.summary["kernel_listing_coverage"]["dateRun"]["reached_end"] is True
+    assert len(observer.summary["kernel_listing"]) == 2, "a capped run still saw the whole listing"
