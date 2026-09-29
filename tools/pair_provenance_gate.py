@@ -1,0 +1,137 @@
+"""Refuse a card before it spends games: has this edge been measured, and can the plan resolve the line.
+
+Two measured failures of process, not of intent, motivated this file. On 2026-09-29 a card was
+preregistered on the premise that an edge had never been measured; it had, two bands earlier, and the
+card spent 3,078 games re-measuring what was already reported. Separately a 513-cluster confirmation
+was run on a direction that 16 clusters had already fixed, spending ~770 extra games for nothing. Both
+were invisible to `CLOSED_AXES.md` and to memory, and visible in exactly two places: the ladder cache
+and the recent sections of `docs/RESEARCH.md`. So this gate reads those two.
+
+The power half exists because the spread per cluster is not a constant: a real edge measured sd 3,872
+coins per cluster while an inert-flag arm measured 43.6, so a fixed cluster count is either blind or
+wasteful. The required n is computed from a named spread (an explicit `--sd`, or the measured spread of
+another edge), never from a remembered rule of thumb.
+
+Refusals are exit code 1 with reasons; nothing here writes to the repository.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import pathlib
+import re
+import subprocess
+import sys
+
+SECTION_RE = re.compile(r"^#{2,3} \d+(?:\.\d+)?\b", re.MULTILINE)
+CACHE_DEFAULT = pathlib.Path(os.environ.get("KAG_OSS_LADDER_ROOT") or pathlib.Path(__file__).resolve().parents[1])
+
+
+def count_cache_rows(cache_dir, left, right):
+    """Games already played between two staged names, in either file order."""
+    directory = pathlib.Path(cache_dir)
+    return sum(len(list(directory.glob(f"{a}__{b}__*")))
+               for a, b in ((left, right), (right, left)))
+
+
+def split_sections(text):
+    """The document as sections, so recency can be judged rather than guessed."""
+    marks = [match.start() for match in SECTION_RE.finditer(text)]
+    if not marks:
+        return [text]
+    return [text[:marks[0]]] + [text[start:end] for start, end in zip(marks, marks[1:] + [len(text)])]
+
+
+def count_research_mentions(text, tokens, sections=30):
+    """Occurrences of any token inside the last `sections` numbered sections of RESEARCH.md."""
+    tail = split_sections(text)[-int(sections):]
+    return sum(body.count(token) for body in tail for token in tokens)
+
+
+def required_clusters(sd, funding_line):
+    """Smallest n whose 2*se does not exceed the funding line, given a per-cluster spread."""
+    if sd is None:
+        raise ValueError("a spread (sd) is required: pass --sd or --sd-from-edge, no default is honest")
+    return max(1, math.ceil((2.0 * float(sd) / float(funding_line)) ** 2))
+
+
+def gate_decision(cache_rows, research_mentions, planned_clusters, needed_clusters):
+    """(allowed, reasons): every check that can block is named, and none of them is a shrug."""
+    reasons = []
+    if cache_rows:
+        reasons.append("this pair already has %d games in the ladder cache; a new reading must be "
+                       "declared as a band replication or a different statistic" % cache_rows)
+    if research_mentions:
+        reasons.append("RESEARCH mentions these hashes %d times in its recent sections: the edge is "
+                       "already reported, so cite it or state what is new" % research_mentions)
+    if planned_clusters and needed_clusters and planned_clusters < needed_clusters:
+        reasons.append("planned clusters %d is under the %d needed to resolve the funding line at 2SE"
+                       % (planned_clusters, needed_clusters))
+    return (not reasons), reasons
+
+
+def edge_spread(cache_dir, left, right):
+    """Median per-cluster spread over a named edge, through the ladder's own seat rule."""
+    root = pathlib.Path(__file__).resolve().parent
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    import oss_ladder
+    directory = pathlib.Path(cache_dir)
+    rows = [json.loads(path.read_text(encoding="utf-8"))
+            for pattern in (f"{left}__{right}__*", f"{right}__{left}__*")
+            for path in directory.glob(pattern)]
+    margins = list(oss_ladder.cluster_margins(rows, left, right).values())
+    if len(margins) < 2:
+        raise SystemExit("no usable spread for %s x %s: %d rows, %d clusters"
+                         % (left, right, len(rows), len(margins)))
+    return oss_ladder.statistics.stdev(margins), len(margins), rows
+
+
+def read_research(ref):
+    return subprocess.run(["git", "show", "%s:docs/RESEARCH.md" % ref], capture_output=True,
+                          text=True, encoding="utf-8").stdout
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--left", required=True)
+    parser.add_argument("--right", required=True)
+    parser.add_argument("--cache-dir", default=CACHE_DEFAULT / ".research/oss_reproduce_20260921/ladder")
+    parser.add_argument("--ref", default="main", help="which ref RESEARCH.md is read from")
+    parser.add_argument("--sections", type=int, default=30)
+    parser.add_argument("--planned-clusters", type=int, default=0)
+    parser.add_argument("--funding-line", type=float, default=700.0)
+    parser.add_argument("--sd", type=float, default=None, help="per-cluster spread, from a measurement")
+    parser.add_argument("--sd-from-edge", default="", help="take the spread from this edge, as left:right")
+    parser.add_argument("--power-only", action="store_true", help="print the required n and stop")
+    args = parser.parse_args(argv)
+
+    sd, spread_source = args.sd, "given"
+    if args.sd_from_edge:
+        left, right = args.sd_from_edge.split(":", 1)
+        sd, clusters, _rows = edge_spread(args.cache_dir, left, right)
+        spread_source = "measured on %s x %s (%d clusters)" % (left, right, clusters)
+    if sd is None and not args.power_only:
+        raise SystemExit("refusing to plan a run without a spread: pass --sd or --sd-from-edge")
+
+    needed = required_clusters(sd, args.funding_line) if sd is not None else 0
+    print("spread %s from %s | funding line %.0f | clusters needed for 2SE <= line: %d"
+          % ("%.1f" % sd if sd else "n/a", spread_source, args.funding_line, needed))
+    if args.power_only:
+        return 0
+
+    rows = count_cache_rows(args.cache_dir, args.left, args.right)
+    mentions = count_research_mentions(read_research(args.ref), [args.left, args.right], args.sections)
+    allowed, reasons = gate_decision(rows, mentions, args.planned_clusters, needed)
+    print("cache rows %d | RESEARCH mentions in last %d sections of %s: %d"
+          % (rows, args.sections, args.ref, mentions))
+    for reason in reasons:
+        print("  BLOCKED: %s" % reason)
+    print("GATE %s for %s x %s" % ("OPEN" if allowed else "CLOSED", args.left, args.right))
+    return 0 if allowed else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
