@@ -160,9 +160,15 @@ KAG_OSS_LADDER_ROOT=D:/project/kaggriculture .venv/Scripts/python.exe tools/meda
 
 想知道"现在第几名／槽里是哪两支／榜分多少"必须现查。取法（全部只读，一次约 3 分钟）：
 
-**下面四条命令写的是相对路径，要在主检出目录 `D:/project/kaggriculture` 里跑**：工作树（`git worktree` 造的）里
-没有 `.venv`（2026-09-29T00:00Z 实测 `ls -d .venv` 报不存在），在树里跑请把解释器换成主检出的绝对路径
-`D:/project/kaggriculture/.venv/Scripts/python.exe`，其余不变。
+**下面四条命令写的是相对路径，要在"装着 `main` 的那个检出"里跑**——现查 `git worktree list`，取行尾标 `[main]` 的那一行。
+主检出 `D:/project/kaggriculture` **可能被并行会话停在实验分支上**（2026-09-29T07:5xZ 实测：它当时在
+`exp/win/valve-state-switch`），在那种目录里跑，用的是**那条分支上的工具版本**，写出来的读数长得和 main 的一模一样、
+却少了字段（那次少的就是 `panel_built_at`）。跑前一句 `git -C <目录> rev-parse --abbrev-ref HEAD` 就能挡住，
+跑完面板文件自己的 `built_from`（commit／branch／worktree）就是证据。
+
+工作树（`git worktree` 造的）里没有 `.venv`（2026-09-29T00:00Z 实测 `ls -d .venv` 报不存在），
+所以解释器一律写绝对路径 `D:/project/kaggriculture/.venv/Scripts/python.exe`；
+`.scratch/` 只在主检出里有，跨目录跑时把它写成绝对路径。
 
 ```
 mkdir -p .scratch
