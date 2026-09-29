@@ -18,3 +18,8 @@ LICENSE.txt text=crlf
 # hashes to a different member and would rebuild a package that is not the one in the slot
 # (measured 2026-09-28: fixture blob 75fa1c89dde4, checked-out copy aa95cf893b35).
 src/agent/experiments/fixtures/shipped_bytes/* -text
+
+# Measured-bytes fixtures are bytes a card ran pair tests against but that were never uploaded
+# (docs/RESEARCH.md 4.43 pinned one of these). They need the same no-conversion rule, because a card's
+# claim "sha256 prefix X was measured" is only reproducible if the checked-out copy still hashes to X.
+src/agent/experiments/fixtures/measured_bytes/* -text
