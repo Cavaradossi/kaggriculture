@@ -1653,6 +1653,22 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
   ⇒ 本条实际要量的对象是"**基座 ⊕ 接管 ⊕ θ ⊕ 出厂层**"这一个字节及其四条消融臂。
 - **算力**：屏幕 320 局（跑完）＋消融面板 6 臂 × 32 局 ≈ 200 局 ＋ 终判 1,026 局 ≈ **合计 1,550 局、25 分钟 @12 worker**；
   带次 `12164-12179`（屏幕，已跑）、`12180-12195`（消融面板），跑前逐条 `--strict` 实数核。
+### 4.50 PLAN_READY：town-demand-model（源码修复生产候选）
+
+- **唯一变化**：只修冻结 `v9/3` 的 MODELPX 消费模型：`_mpx_draw_units` 复用 `_v9_town_draw`，按真实商店多重集计数；回溯上一拍使用上一拍保存的 shops，当前预测使用当前 shops。保持 `planned=6`、窗口、价格门限、自己卖量估计和其它层原样；不叠加 MG 修复，不修 BUYDIP。
+- **冻结对照**：已上传父字节 `36812d632b181fee7e0f249fa3a1eb364e0d373d6e4211f4e49803e8dd3582aa`；候选与父包分别对相同 v53 `20fe549dd457`、关阀 `75fa1c89dde4`、相同 seed、镜像双座。只用官方位置入口，包内 `ig_agent`。根 production 不变。
+- **停止条件**：G0 最多 12 局，先做引擎 known-answer、8 类/重复/无商店、非消费拍、上一拍与当前店表不同、OFF 字节及入口测试；动作/状态/现金重载一致且零新增异常才开 A。A 每考官 64 簇，只有两条候选相对父包改善边均中位 `>700`、`>500`、`>2×SE` 且零错误才进独立 B；B 同门，不能合池掩盖失败。任何不足、饱和、负效应或到限就停，不加格、不加种子追显著性；内部过门也不等于发布资格。
+
+`CARD-TOWN-DEMAND-MODEL-20260929`；class `PRODUCTION_CANDIDATE`，lane `market`，`submission_capable=false`，`distance_to_upload=独立确认后仍欠发布与槽位门`。
+分支 `exp/win/town-demand-model` 从现查本地 main `67585f6`（`991db32` 的后继）建立；本地 main 领先 origin/main 64 提交，按 handover 例外从本地合同开，push 仍交操作者。与并行 `purchase-order-preservation` 独立，不共享候选或带次。
+稳定合同：`PROBLEM_MAP.md` MARKET-01 的 BUY/SELL/town 微场景、EVAL-01 的 paired margin/WDL；实现合同见 `ROUTE.md` town-demand-model 条。
+已核 `CLOSED_AXES.md` 第二节：旧 `CARD-TOWN-DRAIN-PRICE-PATH-20260921` 是跨回放的 day-ahead 先验/卖时点可获利性判负，没有测本父包 MODELPX 将所有店当成 1 件消费的实现错误。本任务不重新拟合价格或选择卖时点规则；收益仍可为零或负。若源码修复必须扩大成同一旧轴，则停止并报告，不能自行重开。
+先前合成反例是发现依据，不是此次结果：日 24/时 12、6 个 SMOOTHIE，源码算奶消费 1，真实引擎为 6；改变消费子函数会改变该合成输入的输出，不证明自然频率或收益。
+预算：G0 ≤12，A=`2考官×2臂×64种子×2座=512`，B 同为512，合计≤1036局、墙钟≤2小时；单次≤256局且 `--max-seconds≤60`，局间 checkpoint 含队列/RNG/输入与依赖哈希，失败行落盘。
+种子候选：G0 `260929500–260929503`，A `260929508–260929571`，B `260929572–260929635`，每带实施前 `check_seed_band_free.py --strict`；只记实验 manifest，不写正式 registry。
+资源：指定 `.venv`、启动进程前 `PYTHONHASHSEED=0`、双边 `IsolatedFileAgent(entry_rule='positional', reload_on_reset=True)`；磁盘≥60 GiB、不下载，4–8 worker 由实测内存决定。与并行面板协调，获根会话的计算空档通知后才跑完整局。
+产物：`src/agent/experiments/results/town-demand-model/`；大型工作文件为 `D:/project/kaggriculture/.research/town-demand-model/`。不 push、不上传/换槽、不打 tag、不读 holdout、不翻 restore。
+
 ### 4.48 任务简报（路线第 31 条，DIAGNOSTIC 屏幕）：把"名字入口≠位置入口"的 87 件公开载荷按平台入口重打一遍——目标路径 1 从没在正确入口上打过
 
 - **为什么是它**：路线 1（"复现足够强的开源代码"）的全部排序都建在天梯上，而天梯在 0ac2369 之前**按 `module.agent` 取可调用体**，
