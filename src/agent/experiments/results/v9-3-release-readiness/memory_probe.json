@@ -1,0 +1,59 @@
+{
+  "kind": "research-4.46-v9-3-memory-probe",
+  "captured_at": "2026-09-29T02:45:50Z",
+  "source": "python src/agent/experiments/results/v9-3-release-readiness/memory_probe.py --games 4",
+  "main": "src/agent/experiments/fixtures/measured_bytes/v9_3_layer_stack_main.py",
+  "main_sha256": "36812d632b181fee7e0f249fa3a1eb364e0d373d6e4211f4e49803e8dd3582aa",
+  "selected_entry": "ig_agent",
+  "peak_rss_after_import_mib": 58.6,
+  "peak_rss_overall_mib": 134.4,
+  "games": [
+    {
+      "seed": 424242,
+      "steps": 720,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "peak_rss_mib": 133.2,
+      "wall_seconds": 2.76
+    },
+    {
+      "seed": 425242,
+      "steps": 720,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "peak_rss_mib": 133.3,
+      "wall_seconds": 2.78
+    },
+    {
+      "seed": 426242,
+      "steps": 720,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "peak_rss_mib": 133.6,
+      "wall_seconds": 2.74
+    },
+    {
+      "seed": 427242,
+      "steps": 720,
+      "statuses": [
+        "DONE",
+        "DONE"
+      ],
+      "peak_rss_mib": 134.4,
+      "wall_seconds": 2.81
+    }
+  ],
+  "machine": {
+    "load_percent": 66,
+    "total_gib": 15.69,
+    "avail_gib": 5.29
+  },
+  "median_wall_seconds": 2.77,
+  "note": "peak_working_set_size is monotone for the process, so the overall figure covers every game sampled; per-episode time budget is measured separately in the §4.43 latency probe (mean 1.4-1.9 ms, max 127.97 ms, zero calls above the 1 s actTimeout)"
+}

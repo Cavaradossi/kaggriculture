@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault("PYTHONHASHSEED", "0")
 
 
-def _isolated_agent_worker(path, connection, reload_on_reset=False):
+def _isolated_agent_worker(path, connection, reload_on_reset=False, entry_rule="name"):
     try:
         for key, value in (
             ("OPENBLAS_NUM_THREADS", "1"),
@@ -56,7 +56,18 @@ def _isolated_agent_worker(path, connection, reload_on_reset=False):
                 sys.modules.pop(module_name, None)
                 raise
             loaded = vars(module)
-            if "agent" in loaded and callable(loaded["agent"]):
+            if entry_rule == "positional":
+                # What kaggle_environments actually does: bind the LAST callable in the module
+                # namespace whatever it is called, then truncate the arguments to its co_argcount.
+                # `tools/package.py` selects the same way, so the release identity (fingerprint_v1)
+                # is computed over the callable that will really run online. The name rule below is
+                # kept as the default because the ladder cache rows were measured under it, and
+                # mixing the two in one comparison is exactly the defect MODELING 8.5 records.
+                callables = [value for value in loaded.values() if callable(value)]
+                if not callables:
+                    raise RuntimeError("no callable found in %s" % path)
+                target = callables[-1]
+            elif "agent" in loaded and callable(loaded["agent"]):
                 target = loaded["agent"]
             elif "king_v4e_rc4" in loaded and callable(loaded["king_v4e_rc4"]):
                 target = loaded["king_v4e_rc4"]
@@ -74,7 +85,7 @@ def _isolated_agent_worker(path, connection, reload_on_reset=False):
             if callable(hook):
                 hook()
 
-        connection.send(("ready", None))
+        connection.send(("ready", getattr(agent, "__name__", "<unknown>")))
         while True:
             message = connection.recv()
             if message is None:
@@ -106,13 +117,15 @@ class IsolatedFileAgent:
     """Callable proxy whose imports cannot leak across competing worktrees."""
 
     def __init__(self, path, startup_timeout=60.0, action_timeout=30.0,
-                 reset_timeout=10.0, reload_on_reset=True):
+                 reset_timeout=10.0, reload_on_reset=True, entry_rule="name"):
+        if entry_rule not in ("name", "positional"):
+            raise ValueError("entry_rule must be 'name' or 'positional'")
         context = mp.get_context("spawn")
         parent, child = context.Pipe()
         self._connection = parent
         self._process = context.Process(
             target=_isolated_agent_worker,
-            args=(os.path.abspath(path), child, bool(reload_on_reset)),
+            args=(os.path.abspath(path), child, bool(reload_on_reset), entry_rule),
             daemon=False,
         )
         self._process.start()
@@ -125,6 +138,10 @@ class IsolatedFileAgent:
         if kind != "ready":
             self.close()
             raise RuntimeError(payload)
+        # Which module-level name the loader actually bound, so a release record can state that a
+        # fingerprint was taken from `ig_agent` rather than from a same-file `agent` that Kaggle
+        # would never call.
+        self.entry_name = payload
 
     def __call__(self, observation, configuration):
         from tools.obs_codec import encode_observation

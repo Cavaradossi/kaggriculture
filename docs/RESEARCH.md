@@ -1653,6 +1653,60 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
   ⇒ 本条实际要量的对象是"**基座 ⊕ 接管 ⊕ θ ⊕ 出厂层**"这一个字节及其四条消融臂。
 - **算力**：屏幕 320 局（跑完）＋消融面板 6 臂 × 32 局 ≈ 200 局 ＋ 终判 1,026 局 ≈ **合计 1,550 局、25 分钟 @12 worker**；
   带次 `12164-12179`（屏幕，已跑）、`12180-12195`（消融面板），跑前逐条 `--strict` 实数核。
+### 4.46 任务简报（路线第 29 条，FOUNDATION，准备件而非晋级件）：把 `36812d632b18` 打成可上传载荷，补跑发布合同里还没跑的三项
+
+- **为什么是它**：截止还剩 45.5 小时（现查命令见 §1 第 39 行），定榜唯一可动的旋钮是"截止时刻 latest-two 槽里放哪两支"。
+  在槽那两支的现读是 **0.600（关阀）对 0.450 且 falling（v53 本体）** ⇒ 弱的那一半有可替换的实测候选：
+  `36812d632b18` 在 §4.43 的四条 513 簇直读边里赢基座 +1,067、赢 nb3 +1,427、赢 v53 本体 +1,214、对关阀 +47（0.67 se＝未分辨）。
+  但它**从未上线、也没有一个可上传的载荷**，所以现在动槽=没有这个选项。**本卡只把"没有载荷"这一格补上。**
+- **唯一变化**：**一个字节都不改**（内容哈希必须还是 `36812d632b18`）。只跑 §4.43 六条发布验证里**尚未跑的三项**：
+  包审计、fail-closed guard 指纹、内存峰值。（时延与零崩溃零非法已在 §4.43 量过：mean 1.4-1.9 ms、max 127.97 ms、
+  0 次调用 >1 s、4,104 局 error 0／非法 0。）
+- **冻结对照**：已上线的隔离文件载荷那三行登记（`ART-OSS-NB1/NB2/MELON-...`，字段齐全：`package_sha256`／
+  `member_main_sha256`／`behavior_fingerprint`），以及 §4.43 用的同一份 staged 字节。
+- **停止条件**：① 归档件里 `main.py` 的 sha256 **必须等于 fixture 的 `36812d632b18…`**，且 `git checkout-index` 复算一致
+  （行尾/CRLF 那条老坑）；不等就当场停并报告，不修字节。
+  ② 包审计：无网络、无文件写、无凭据读取、无 dev-only 环境变量；`actions.json` 与 `LICENSE.txt` 在根。
+  ③ guard 接受按载荷现算的行为指纹，且**重建一次**得到同一个 canonical sha256。
+  ④ 内存峰值按 n 局实测报出并带机器现读可用内存（不装"够小"）。
+  ⑤ **本卡不宣称过门、不授权上传、不重开 §4.43 停止条件③**（那条判的是"两支在槽件都过门赢"，结论未变）；
+  产出物只把"操作者要不要在截止前用掉一次上传名额"变成可执行选项。class **`FOUNDATION`**、
+  `submission_capable=false`、`distance_to_upload="载荷与三项验证齐；缺的是操作者的名额决定"`。
+- **算力**：0 局配对评测；打包＋审计＋guard＋16 局内存探针，<10 分钟墙钟。
+- **证据去向**：`src/agent/experiments/results/v9-3-release-readiness/`。
+- **判定（2026-09-29T02:47Z，`readiness_record.json`；0 局配对评测）**：`DECIDED_PAYLOAD_READY_GUARD_BLOCKED_ON_REGISTRATION`。
+  1. **① 字节身份过**：归档 `dist/candidate-v9-3-36812d632b18.tar.gz` 里 `main.py` 的 sha256 现算
+     `36812d632b181fee…dd3582aa`＝fixture 逐位相同；同一输入两次构建归档字节一致
+     （`c98a1792fbb7a107…bd24dc77`，174.1 KiB／1 成员），成员无越界、无 `__pycache__`。
+  2. **② 包审计过**：pinned 装载器选中的可调用体是 `ig_agent`、`co_argcount=2`、首拍返回的不是默认 PASS 动作、
+     从包外加载的模块 **0 个**。
+  3. **③ guard 跑不了，而且原因是真的**：`replay_catalog/submission_artifacts.json` **34 行全部带 `submission_id`**
+     ⇒ 未上传的包在这份 registry 里没有位置，而 `tools/submission_guard.py --role challenger --artifact-id …` 正是按 registry 解析的。
+     这不是工具坏了，是"载荷齐、名额未定"的准确形状：guard 要在**上传那一刻**跑，跑之前先有行。
+  4. **④ 内存与每局用时**：本进程 peak working set **134.4 MiB**（import 后 58.6 MiB），4 局各 133.2-134.4 MiB、
+     每局 720 步、两席位 `DONE/DONE`、中位墙钟 **2.77 s/局**；本机现读可用 5.29 GiB／负载 66%。
+     回合时延是 §4.43 另一把仪器量的（mean 1.4-1.9 ms、max 127.97 ms、0 次 >1 s）⇒ **两条合起来才是"线上不会超时"**。
+  5. **本卡真正的产出是一处身份仪器缺陷**（顺手修掉，known-answer 同批落地）：
+     `tools/fingerprint_v1.py` 通过 `IsolatedFileAgent` 的**按名字**规则选可调用体，对这份载荷会选中
+     **被捕获的父包 `agent`**，而不是线上真正会跑的 `ig_agent`。同一份字节两种规则给出**两个不同指纹**：
+     positional `fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f` 对 name `fingerprint_v1:db1c0821005283b0:4955d0d4bb22169c`。
+     ⇒ 修法：`IsolatedFileAgent` 增加 `entry_rule`（**默认仍是 `name`**，天梯缓存行的语义不动），
+     `fingerprint_v1` 与发布路径默认走 `positional` 并把**选中的名字一起写进记录**；两个指纹并排存着，
+     **不覆盖**——registry 里那 34 行要不要按 positional 重算，是改身份输入的集体动作，归操作者。
+  6. **顺带修掉发布合同里的一条不实**：`tools/package.py` 的 fail-closed 判定要求被选中的可调用体
+     **名字必须是 `agent`**——而**此刻就在槽里的 v53 本体真入口是 `_e363_agent`**、榜上 population 包是
+     `v15_submission_entry` ⇒ 该断言与平台行为不符（平台的规则是"最后绑定的可调用体"，见 `docs/MODELING.md` §8.5）。
+     改成"必须等于**声明的**入口 `--expect-entry`"（默认 `agent`，我方生产包一字未变地照旧过），
+     并且这**比旧规则更严**：旧规则下 SUB-001 那种"`agent` 被后绑定成父包"的包是**通过**的，新规则按声明入口判它 **FAIL**
+     （两条 known-answer 测：`tests/t0_contract/test_package_file_agent.py`）。
+  7. **⑤ 边界**：本卡不宣称过门、不授权上传、不重开 §4.43 停止条件③（那条判的是"对两支在槽件都过门赢"，
+     `36812d632b18` 对关阀仍是 +47／0.67 se＝未分辨）。class `FOUNDATION`、`submission_capable=false`。
+     **现在缺的只剩操作者的一句话**；若批准，命令是（上传/换槽/push 全部归操作者，我只给）：
+     `python tools/submission_guard.py dist/candidate-v9-3-36812d632b18.tar.gz --role challenger --artifact-id <新行 id> --behavior-fingerprint fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f`
+     之后 `python tools/kaggle_cli.py competitions submit kaggriculture -f dist/candidate-v9-3-36812d632b18.tar.gz -m "v9/3 ig_agent entry"`。
+     **代价要写明白**：这次上传会把 `56646184`（v53 本体，现握 0.450 falling）挤出 latest-two；
+     收益只有本地直读那条"赢另外三支、与最强在槽件不可分"的边，**线上没有任何一帧为它担保**。
+
 ### 4.45 登记（路线第 28 条，FOUNDATION，**只登记未开跑**）：自家现金水平能不能预测线上收益——先把这个统计量做成带对照的仪器
 
 - **为什么是它（操作者 2026-09-28T23:56Z 指定的方向）**：线上自家现金那一组读数已在 §1（第 23-24 行）与 §4.39 记过

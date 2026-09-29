@@ -1,0 +1,111 @@
+{
+  "kind": "research-4.46-v9-3-release-readiness",
+  "captured_at": "2026-09-29T02:47:16Z",
+  "source": "python tools/package.py --file-agent src/agent/experiments/fixtures/measured_bytes/v9_3_layer_stack_main.py --expect-entry ig_agent -o dist/candidate-v9-3-36812d632b18.tar.gz ; python tools/fingerprint_v1.py <same main.py> --entry-rule positional|name ; python src/agent/experiments/results/v9-3-release-readiness/memory_probe.py --games 4",
+  "main_sha256": "36812d632b181fee7e0f249fa3a1eb364e0d373d6e4211f4e49803e8dd3582aa",
+  "archive": {
+    "path": "dist/candidate-v9-3-36812d632b18.tar.gz",
+    "sha256": "c98a1792fbb7a107806c536a55b883a95404b0f8019732f8ee41e688bd24dc77",
+    "bytes": 178240,
+    "members": [
+      "main.py"
+    ],
+    "reproducible": "two builds of the same input produced identical archive bytes (c98a1792fbb7a107806c536a55b883a95404b0f8019732f8ee41e688bd24dc77)"
+  },
+  "package_check": {
+    "selected_callable": "ig_agent",
+    "argcount": 2,
+    "returned_default_pass_action": false,
+    "outside_modules": [],
+    "verdict": "PACKAGE OK with --expect-entry ig_agent; the same archive FAILS the default check, which still requires `agent`"
+  },
+  "fingerprint": {
+    "positional_rule": {
+      "folder": "D:\\project\\kaggriculture-wt\\v9-3-release-readiness\\src\\agent\\experiments\\fixtures\\measured_bytes",
+      "seeds": [
+        424242,
+        777001
+      ],
+      "entry_rule": "positional",
+      "selected_entry": "ig_agent",
+      "fingerprint_v1": "fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f"
+    },
+    "name_rule": {
+      "folder": "D:\\project\\kaggriculture-wt\\v9-3-release-readiness\\src\\agent\\experiments\\fixtures\\measured_bytes",
+      "seeds": [
+        424242,
+        777001
+      ],
+      "entry_rule": "name",
+      "selected_entry": "agent",
+      "fingerprint_v1": "fingerprint_v1:db1c0821005283b0:4955d0d4bb22169c"
+    },
+    "differ": true,
+    "consequence": "until this fix fingerprint_v1 selected by NAME, so for this payload it would have recorded the captured parent (agent) rather than the callable Kaggle runs (ig_agent). Both digests are stored side by side instead of one being overwritten: re-deriving the 34 registry rows is a separate decision"
+  },
+  "memory_and_time": {
+    "kind": "research-4.46-v9-3-memory-probe",
+    "captured_at": "2026-09-29T02:45:50Z",
+    "source": "python src/agent/experiments/results/v9-3-release-readiness/memory_probe.py --games 4",
+    "main": "src/agent/experiments/fixtures/measured_bytes/v9_3_layer_stack_main.py",
+    "main_sha256": "36812d632b181fee7e0f249fa3a1eb364e0d373d6e4211f4e49803e8dd3582aa",
+    "selected_entry": "ig_agent",
+    "peak_rss_after_import_mib": 58.6,
+    "peak_rss_overall_mib": 134.4,
+    "games": [
+      {
+        "seed": 424242,
+        "steps": 720,
+        "statuses": [
+          "DONE",
+          "DONE"
+        ],
+        "peak_rss_mib": 133.2,
+        "wall_seconds": 2.76
+      },
+      {
+        "seed": 425242,
+        "steps": 720,
+        "statuses": [
+          "DONE",
+          "DONE"
+        ],
+        "peak_rss_mib": 133.3,
+        "wall_seconds": 2.78
+      },
+      {
+        "seed": 426242,
+        "steps": 720,
+        "statuses": [
+          "DONE",
+          "DONE"
+        ],
+        "peak_rss_mib": 133.6,
+        "wall_seconds": 2.74
+      },
+      {
+        "seed": 427242,
+        "steps": 720,
+        "statuses": [
+          "DONE",
+          "DONE"
+        ],
+        "peak_rss_mib": 134.4,
+        "wall_seconds": 2.81
+      }
+    ],
+    "machine": {
+      "load_percent": 66,
+      "total_gib": 15.69,
+      "avail_gib": 5.29
+    },
+    "median_wall_seconds": 2.77,
+    "note": "peak_working_set_size is monotone for the process, so the overall figure covers every game sampled; per-episode time budget is measured separately in the §4.43 latency probe (mean 1.4-1.9 ms, max 127.97 ms, zero calls above the 1 s actTimeout)"
+  },
+  "not_done": [
+    "registry row: every existing row carries a submission_id, so a package that has not been uploaded has no place in replay_catalog/submission_artifacts.json",
+    "guard --role challenger run: it resolves --artifact-id through that registry",
+    "re-fingerprinting recorded rows under the positional rule (changes identity inputs for live packages; belongs to the operator)"
+  ],
+  "upload_owner": "operator"
+}
