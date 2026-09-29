@@ -1,0 +1,111 @@
+{
+ "kind": "release_archive_checklist",
+ "captured_at": "2026-09-29T23:54:20.483939+00:00",
+ "source": "python tools/release_archive_checklist.py D:\\project\\kaggriculture\\dist\\candidate-v9-3-36812d632b18.tar.gz --artifact-id ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929",
+ "archive": "D:\\project\\kaggriculture\\dist\\candidate-v9-3-36812d632b18.tar.gz",
+ "artifact_id": "ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929",
+ "items": [
+  {
+   "check": "members",
+   "ok": true,
+   "members": [
+    {
+     "name": "main.py",
+     "size": 494061,
+     "kind": "file"
+    }
+   ]
+  },
+  {
+   "check": "runs_standalone_in_empty_directory",
+   "ok": true,
+   "members": [
+    {
+     "name": "main.py",
+     "size": 494061,
+     "kind": "file"
+    }
+   ]
+  },
+  {
+   "check": "loader_completes_legally",
+   "ok": true,
+   "episode": {
+    "seed": 424242,
+    "steps": 720,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     193006.0,
+     3000.0
+    ],
+    "illegal_states": [],
+    "engine_errors": [],
+    "turns_measured": 719,
+    "worst_turn_ms": 323.1,
+    "p95_turn_ms": 1.9,
+    "median_turn_ms": 0.9,
+    "act_timeout_s": 1.0,
+    "worst_turn_fraction_of_timeout": 0.3231
+   }
+  },
+  {
+   "check": "per_turn_budget",
+   "ok": true,
+   "worst_turn_ms": 323.1,
+   "act_timeout_s": 1.0,
+   "fraction_of_timeout": 0.3231
+  },
+  {
+   "check": "identity",
+   "ok": true,
+   "state": "MATCH",
+   "identity": {
+    "package_sha256": "c98a1792fbb7a107806c536a55b883a95404b0f8019732f8ee41e688bd24dc77",
+    "canonical_sha256_v1": "d0e28c13e53fed74ca0419f2bc32da60ec5472e9b8f3e291e3757c7dd1684088",
+    "canonical_sha256_v2": "4f5cf7cc90510cd9c1018758a34d187d5453b352c4c36f9375d7f64f162354ba",
+    "canonical_sha256_v3": "5aba3cf0e37b945b70ee8319b4ffc5a848b52ed5ec978aec880aa39b6afb93cb"
+   },
+   "row_fields_compared": [
+    "canonical_sha256_v1",
+    "canonical_sha256_v2",
+    "canonical_sha256_v3",
+    "package_sha256"
+   ],
+   "row_fields_missing": [],
+   "row_mismatches": {}
+  },
+  {
+   "check": "behaviour_matches_registry",
+   "ok": false,
+   "state": "DIFFER",
+   "measured": "fingerprint_v1:db1c0821005283b0:4955d0d4bb22169c",
+   "registered": "fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f",
+   "probe_seeds": [
+    424242,
+    777001
+   ],
+   "fingerprint_for_guard": "fingerprint_v1:db1c0821005283b0:4955d0d4bb22169c"
+  }
+ ],
+ "all_pass": false,
+ "failed": [
+  "behaviour_matches_registry"
+ ],
+ "not_applicable": [],
+ "already_submitted_as": [
+  "ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929"
+ ],
+ "same_fingerprint_as": [],
+ "not_a_challenger": true,
+ "registry_state": {
+  "row_present": true,
+  "status": "COMPLETE_OBSERVED_NOT_PROMOTED",
+  "restore_eligible": false,
+  "current_incumbent_artifact_id": null
+ },
+ "guard_command": "python tools/submission_guard.py D:\\project\\kaggriculture\\dist\\candidate-v9-3-36812d632b18.tar.gz --role challenger --artifact-id ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929 --behavior-fingerprint fingerprint_v1:db1c0821005283b0:4955d0d4bb22169c",
+ "note": "This verifies the archive through the Kaggle loader. It does not upload, restore, or write the registry, and it is not the guard: run tools/submission_guard.py for the upload decision, which additionally needs the registry incumbent name. Items listed under not_applicable were not compared because no registry row was named; that is not evidence of agreement."
+}

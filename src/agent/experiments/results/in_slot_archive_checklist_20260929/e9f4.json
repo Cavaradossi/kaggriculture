@@ -1,0 +1,120 @@
+{
+ "kind": "release_archive_checklist",
+ "captured_at": "2026-09-29T23:54:33.697970+00:00",
+ "source": "python tools/release_archive_checklist.py D:\\project\\kaggriculture\\dist\\candidate-e9f4024bd018.tar.gz --artifact-id None",
+ "archive": "D:\\project\\kaggriculture\\dist\\candidate-e9f4024bd018.tar.gz",
+ "artifact_id": null,
+ "items": [
+  {
+   "check": "members",
+   "ok": true,
+   "members": [
+    {
+     "name": "main.py",
+     "size": 1006745,
+     "kind": "file"
+    }
+   ]
+  },
+  {
+   "check": "runs_standalone_in_empty_directory",
+   "ok": true,
+   "members": [
+    {
+     "name": "main.py",
+     "size": 1006745,
+     "kind": "file"
+    }
+   ]
+  },
+  {
+   "check": "loader_completes_legally",
+   "ok": true,
+   "episode": {
+    "seed": 424242,
+    "steps": 720,
+    "statuses": [
+     "DONE",
+     "DONE"
+    ],
+    "rewards": [
+     193523.0,
+     3000.0
+    ],
+    "illegal_states": [],
+    "engine_errors": [],
+    "turns_measured": 719,
+    "worst_turn_ms": 325.3,
+    "p95_turn_ms": 2.5,
+    "median_turn_ms": 1.0,
+    "act_timeout_s": 1.0,
+    "worst_turn_fraction_of_timeout": 0.3253
+   }
+  },
+  {
+   "check": "per_turn_budget",
+   "ok": true,
+   "worst_turn_ms": 325.3,
+   "act_timeout_s": 1.0,
+   "fraction_of_timeout": 0.3253
+  },
+  {
+   "check": "identity",
+   "ok": null,
+   "state": "NOT_APPLICABLE_NO_ROW_NAMED",
+   "identity": {
+    "package_sha256": "ac0f20858fb184ea8f1136ae85e6423bb786ae0989979bd3779447704937d94d",
+    "canonical_sha256_v1": "2939b35a286f63dea202af62dfed124b1cc5ed482cbad7de5a64467e399fbc6d",
+    "canonical_sha256_v2": "9bb445ed70b3530476328b5f3743cff7a7b589764247be547aa72425e9945845",
+    "canonical_sha256_v3": "59c38bcb951d431e57a2a0b3139dfb24b6ade2885a3c9c090caf9e201576a8bb"
+   },
+   "row_fields_compared": [],
+   "row_fields_missing": [
+    "package_sha256",
+    "canonical_sha256_v1",
+    "canonical_sha256_v2",
+    "canonical_sha256_v3"
+   ],
+   "row_mismatches": {}
+  },
+  {
+   "check": "behaviour_matches_registry",
+   "ok": null,
+   "state": "NOT_APPLICABLE_NO_ROW_NAMED",
+   "measured": "fingerprint_v1:fd965d2bbe8f2917:56283d19a3ec5de6",
+   "registered": null,
+   "probe_seeds": [
+    424242,
+    777001
+   ],
+   "fingerprint_for_guard": "fingerprint_v1:fd965d2bbe8f2917:56283d19a3ec5de6"
+  }
+ ],
+ "all_pass": true,
+ "failed": [],
+ "not_applicable": [
+  {
+   "check": "identity",
+   "state": "NOT_APPLICABLE_NO_ROW_NAMED"
+  },
+  {
+   "check": "behaviour_matches_registry",
+   "state": "NOT_APPLICABLE_NO_ROW_NAMED"
+  }
+ ],
+ "already_submitted_as": [
+  "ART-OSS-MELON-CHASSIS-POPULATION-STEP-192-TAKEOVER-20260928"
+ ],
+ "same_fingerprint_as": [
+  "ART-OSS-MELON-CHASSIS-POPULATION-STEP-192-TAKEOVER-20260928"
+ ],
+ "not_a_challenger": true,
+ "registry_state": {
+  "row_present": false,
+  "status": null,
+  "restore_eligible": null,
+  "current_incumbent_artifact_id": null
+ },
+ "guard_command": "python tools/submission_guard.py D:\\project\\kaggriculture\\dist\\candidate-e9f4024bd018.tar.gz --role challenger --artifact-id <new-artifact-id> --behavior-fingerprint fingerprint_v1:fd965d2bbe8f2917:56283d19a3ec5de6",
+ "note": "This verifies the archive through the Kaggle loader. It does not upload, restore, or write the registry, and it is not the guard: run tools/submission_guard.py for the upload decision, which additionally needs the registry incumbent name. Items listed under not_applicable were not compared because no registry row was named; that is not evidence of agreement."
+}

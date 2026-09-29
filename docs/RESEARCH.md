@@ -1302,6 +1302,62 @@ earlier_read_same_interface / caveats`；`stored_rows` 一栏明写"只存前 20
 （`pytest -q`／`boundary_scan.py`／`smoke720.py`／`package.py`／`print_build_id.py`），
 它护的是"别掉成 Error 状态"这条底线——本卡第 1 行那 1,458.5 分说明涨分无望，但**丢掉在槽字节是当场可避免的**。
 
+### 4.70 任务简报＋读数（sprint 三行，DIAGNOSTIC，零配对局，2026-09-29T23:5xZ，分支 `exp/win/in-slot-archive-checklist`）
+
+`CARD-IN-SLOT-ARCHIVE-CHECKLIST-20260929`。这是 §4.69 末条 (d) "对已在槽字节再跑一遍发布验证"的执行记录。
+
+- **单一改动**：把**在槽那两份档案本身**（不是仓库 production）过一遍
+  `tools/release_archive_checklist.py`（支 `fix/win/release-archive-checklist`，main 上没有）的六项，
+  并把它对 v9-3 报出的那一条 **假红**归因清楚。
+- **冻结对照**：`tools/submission_guard.py:83-127`——`same_behavior` 与 `blind_spots` **只在 `role == challenger` 分支被消费**，
+  `incumbent_restore` 那一支只看注册表字段、档案哈希与 latest-two ⇒ 行为指纹不参与恢复判定。
+  因此 §4.68 armed 出来的那条命令不受本卡红项影响。
+- **停止条件**：六项里任何一项真红（档案跑不完 720 拍／非法动作／超预算／哈希不符）⇒ 立刻报操作者并停。
+  本卡 class `DIAGNOSTIC`、`submission_capable=false`、不上传、不写注册表。
+
+| 六项（分母＝每份档案各 1 局 720 拍，种子 424242，座位 候选 vs `pass`；捕获 2026-09-29T23:54–23:56Z） | `36812d632b18`（在槽 `56683565`） | `e9f4024bd018`（在槽 `56682503`） |
+| --- | --- | --- |
+| members | PASS（根目录只有 `main.py`，**494,061 B**） | PASS（`main.py`，**1,006,745 B**） |
+| runs_standalone_in_empty_directory | PASS | PASS |
+| loader_completes_legally | PASS：720 拍、双席 `DONE/DONE`、非法状态 **0**、引擎错误 **0**、奖励 `[193006.0, 3000.0]` | PASS：720 拍、`DONE/DONE`、非法 **0**、错误 **0**、`[193523.0, 3000.0]` |
+| per_turn_budget | PASS：最差拍 **323.1 ms ＝ actTimeout 的 32.31%**，p95 1.9 ms，中位 0.9 ms | PASS：最差拍 **325.3 ms ＝ 32.53%**，p95 2.5 ms，中位 1.0 ms |
+| identity | **MATCH**：`package_sha256 c98a1792…dc77`、canonical v1/v2/v3（v3 `5aba3cf0…b93cb`）逐位等于注册表行 | N/A（我这次没给 `--artifact-id`；但工具另报"哈希已登记为 `ART-OSS-MELON-CHASSIS-POPULATION-STEP-192-TAKEOVER-20260928` 且行为指纹与该行相同 ⇒ 不是 challenger"） |
+| behaviour_matches_registry | **DIFFER＝假红**（见下） | 同上（N/A） |
+
+**那条红的归因（一条已知答案对上就把"包坏了"这条解释关掉）**：工具现测到
+`fingerprint_v1:db1c0821005283b0:4955d0d4bb22169c`，注册表行存的是
+`fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f`。同一份字节**两个族都今天可复现**——
+`src/agent/experiments/results/v9-3-release-readiness/fingerprint_name.json` 的
+`fingerprint_v1` **逐字等于现测那个值**（`entry_rule: name`，`selected_entry: agent`），
+`fingerprint_positional.json` 的**逐字等于注册表存的**那个值（`entry_rule: positional`，`selected_entry: ig_agent`），
+两者 seeds 都是 `[424242, 777001]` ⇒ **字节可复现、注册表记的是位置族（该行 note 自己写明"名字族故意不同"），
+红的是"拿 A 族去比 B 族"这一步**。`tools/fingerprint_v1.py` 的 CLI 默认走位置族，但
+`fingerprint_main()` 这个函数签名里没有 entry 规则参数，checklist 直接 import 了它 ⇒ 拿到的是名字族。
+
+**因此记下两条仪器缺陷（本卡只记录，不在截止前 24 小时里改动未在 main 上的发布工具）**：
+1. `release_archive_checklist.py` 的 `behaviour_matches_registry` **不问注册表行存的是哪个族就比**，
+   对任何"平台绑定的可调用对象不叫 `agent`"的包都会假红。**方向是 fail-closed**（红不是绿），
+   所以它不会放行坏档案，但会把好档案报坏——明天最后一次上传前如果谁按它判定，会误以为在槽包有问题。
+2. **同族的连带风险是反方向的**：`submission_guard.py:83-85` 把命令行给的指纹与行存值做**字符串相等**，
+   行里存位置族、调用方给名字族时，`same_behavior` 会漏判 ⇒ **真重复可能被放成"新 challenger"**。
+   这是"去重盲区"那一行（`docs/CLOSED_AXES.md` 第 226 行那组）的同族缺陷，但成因不同：那次是字段缺失，这次是**族不匹配**。
+   修法（留给操作者排优先级，不在本卡做）：行里加 `behavior_fingerprint_entry_rule` 字段，
+   guard 与 checklist 都按族比对，族不可判时写 `UNRESOLVED` 而不是当作不等。
+3. 顺带：`fingerprint_name.json` 与 `fingerprint_positional.json` **不是合法 JSON**——文件开头混进了
+   引擎的 stderr（`Loading environment open_spiel_env failed: No module named 'pyspiel'` 三行）。
+   `json.load` 直接报 `Expecting value: line 1 column 1`，所以注册表 note 指给读者去核的那两个产物**机器读不了**；
+   本卡是靠逐字读文本才核上的。**存证据要把 stdout 与 stderr 分开重定向。**
+
+**新增可用提交＝0**；两份在槽档案在本机 Kaggle 加载器下都跑满 720 拍、零非法、零引擎错误、
+预算余量 67%，所以"别掉成 Error"这条底线当前成立。
+
+**证据**：`src/agent/experiments/results/in_slot_archive_checklist_20260929/v9_3.json`
+（`all_pass: false`、`failed: ["behaviour_matches_registry"]`、`identity: MATCH`、六项逐项含 `worst_turn_ms`）、
+`e9f4.json`（`all_pass: true`、`not_a_challenger: true`、`same_fingerprint_as: [ART-OSS-MELON-…-20260928]`）。
+命令：`cd D:/project/kaggriculture-wt/release-check-v93 && python tools/release_archive_checklist.py <archive 绝对路径> [--artifact-id <行>] --registry D:/project/kaggriculture-wt/landing-20260928/replay_catalog/submission_artifacts.json --out <路径>`（只读档案，不上传、不写注册表）。
+
+**判完即停。**
+
 ### 4.0 第66卡登记（卡号暂定，并行会话会重排）：一拍只改一个动作，理论上最多能挣多少（`CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`，lane `learning`，分支 `exp/win/single-step-deviation-ceiling`）
 
 | 卡 | 状态 | class | method_family | decision_scope | deployment_form | 预算 |
