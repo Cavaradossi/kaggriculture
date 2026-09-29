@@ -87,9 +87,17 @@ def main():
         "episodes": len(rows),
         "pair_types": {k: sum(1 for r in rows if r["pair_type"] == k)
                        for k in ("tier_vs_field", "tier_vs_tier")},
-        "sales_revenue_only": True,
-        "episode_gap": summarise(gaps),
-        "episode_gap_by_pair_type": {
+        "quantity_definitions": {
+            "episode_cash_gap": "recorded end cash of the tier seat minus the field seat (total money, the thing "
+                                "the game is decided on; not revenue)",
+            "item_gap": "sold-revenue only, from ledger.seats[i].sold, split by margin_split into "
+                        "units_term / price_term / interaction",
+            "why_they_do_not_add_up": "the cash gap also contains seed and animal purchases, wages, land and "
+                                      "feeding, which are not in the item table",
+        },
+        "sales_revenue_only_for_items": True,
+        "episode_cash_gap": summarise(gaps),
+        "episode_cash_gap_by_pair_type": {
             k: summarise([r["gap"] for r in rows if r["pair_type"] == k])
             for k in ("tier_vs_field", "tier_vs_tier")},
         "items": {},
@@ -117,18 +125,31 @@ def main():
         out["by_tier_team"][team] = {
             "tier_rank": group[0].get("tier_rank"),
             "episodes": len(group),
-            "revenue_gap_mean": round(statistics.fmean([r["gap"] for r in group]), 1),
+            "cash_gap_mean": round(statistics.fmean([r["gap"] for r in group]), 1),
+            "wins_against_field": sum(1 for r in group if r["gap"] > 0),
+            "win_fraction": round(sum(1 for r in group if r["gap"] > 0) / len(group), 3),
+            "median_abs_gap": round(statistics.median([abs(r["gap"]) for r in group]), 1),
             "item_gap_means": item_means,
         }
-    team_means = [b["revenue_gap_mean"] for b in out["by_tier_team"].values()]
+    margins = [abs(r["gap"]) for r in rows]
+    out["how_close_are_the_games"] = {
+        "episodes": len(rows),
+        "median_abs_cash_gap": round(statistics.median(margins), 1) if margins else None,
+        "share_decided_by_under_500": round(sum(1 for m in margins if m < 500) / len(margins), 3) if margins else None,
+        "share_decided_by_under_1000": round(sum(1 for m in margins if m < 1000) / len(margins), 3) if margins else None,
+        "share_decided_by_under_2000": round(sum(1 for m in margins if m < 2000) / len(margins), 3) if margins else None,
+        "note": "rating moves on win/loss/tie only, so the share of games decided by a small margin is the "
+                "size of the opportunity: a lever only has to be bigger than the margin it wants to flip",
+    }
+    team_means = [b["cash_gap_mean"] for b in out["by_tier_team"].values()]
     out["across_tier_teams"] = summarise(team_means)
-    print("\nacross %d tier teams: revenue gap mean %s, spread min %s max %s"
+    print("\nacross %d tier teams: episode cash gap mean %s, spread min %s max %s"
           " (episodes are not independent; the team is the cluster)" % (
               len(team_means), out["across_tier_teams"].get("mean"),
               min(team_means) if team_means else None, max(team_means) if team_means else None))
-    print("episodes %d (%s) | episode sales-revenue gap mean %s se %s (n %s)" % (
-        out["episodes"], out["pair_types"], out["episode_gap"].get("mean"),
-        out["episode_gap"].get("se"), out["episode_gap"].get("n")))
+    print("episodes %d (%s) | episode CASH gap mean %s se %s (n %s)" % (
+        out["episodes"], out["pair_types"], out["episode_cash_gap"].get("mean"),
+        out["episode_cash_gap"].get("se"), out["episode_cash_gap"].get("n")))
     print("\n%-12s %6s %9s %8s %7s | %9s %9s %9s" % (
         "item", "n", "gap/ep", "se", "gap/se", "units", "price", "inter"))
     for item, table in ranked:
