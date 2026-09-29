@@ -22,6 +22,7 @@ CODE_ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(CODE_ROOT))
 
 from tools import oss_ladder, winrate_gate  # noqa: E402
+from tools.edge_additivity_check import own_cash  # noqa: E402
 
 CANDIDATE = "36812d632b18"
 CONTROLS = {
@@ -134,8 +135,42 @@ def summarize(rows, left, right, seeds_expected):
             scored["wins"], scored["draws"], scored["losses"], scored["n"]),
         "seed_coverage_gaps": len(range(BAND[0], BAND[1] + 1)) - len(used),
         "split_half_same_band": split_half(margins),
+        "own_cash_in_this_pairing": own_cash_read(rows, (left, right)),
         "entries": entries(rows, left, right),
     }
+
+
+def own_cash_read(rows, pair):
+    """Each side's OWN end-of-episode cash inside this pairing, plus the per-cluster gap.
+
+    The margin is the difference; these are the two terms. `docs/MODELING.md` records that a byte's cash
+    level is not intrinsic (the identity (a-b)+(b-c)-(a-c) = (a|b-a|c)+(b|c-b|a)+(c|a-c|b)), and the
+    operator's own-cash-as-selection-statistic line can only be tested against numbers read this way:
+    the same byte's cash in the same games as the same opponent, never a cross-pairing average.
+    """
+    per_stem = own_cash(rows, pair, BAND[0], BAND[1])
+    out = {}
+    for stem, by_seed in sorted(per_stem.items()):
+        values = list(by_seed.values())
+        if not values:
+            continue
+        out[stem] = {"clusters": len(values), "mean_coins": round(statistics.fmean(values), 1),
+                     "se": round(statistics.stdev(values) / math.sqrt(len(values)), 1)
+                     if len(values) > 1 else 0.0}
+    stems = sorted(out)
+    if len(stems) == 2:
+        a, b = out[stems[0]], out[stems[1]]
+        paired = own_cash(rows, pair, BAND[0], BAND[1])
+        shared = set(paired[stems[0]]) & set(paired[stems[1]])
+        gaps = [paired[stems[0]][s] - paired[stems[1]][s] for s in shared]
+        out["paired_gap_on_common_seeds"] = {
+            "which": "%s minus %s" % (stems[0], stems[1]),
+            "clusters": len(gaps),
+            "median": round(statistics.median(gaps), 1) if gaps else None,
+            "se": round(statistics.stdev(gaps) / math.sqrt(len(gaps)), 1)
+                  if len(gaps) > 1 else 0.0,
+        }
+    return out
 
 
 def main():
@@ -171,6 +206,15 @@ def main():
                       sh["first_clusters"], sh["first_median"],
                       sh["second_clusters"], sh["second_median"],
                       sh["gap"], sh["gap_in_combined_se"]))
+        cash = edge["own_cash_in_this_pairing"]
+        for stem in (CANDIDATE, right):
+            if stem in cash:
+                print("      own cash %-14s %8.1f (se %5.1f, %d clusters)" % (
+                    stem, cash[stem]["mean_coins"], cash[stem]["se"], cash[stem]["clusters"]))
+        gap = cash.get("paired_gap_on_common_seeds")
+        if gap:
+            print("      own-cash paired gap %-30s %+.1f (se %.1f, %d clusters)" % (
+                gap["which"], gap["median"], gap["se"], gap["clusters"]))
 
     complete = all(e["clusters"] == seeds_expected for e in out["edges"])
     won_in_slot = [e["role"] for e in out["edges"] if e["gate_passed"] and e["median_margin_coins"] > 0

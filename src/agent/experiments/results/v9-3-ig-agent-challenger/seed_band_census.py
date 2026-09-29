@@ -12,6 +12,7 @@ It writes one JSON next to itself and registers nothing.
 
 import collections
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,6 +20,8 @@ from pathlib import Path
 CODE_ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(CODE_ROOT))
 from tools import oss_ladder  # noqa: E402
+
+BAND = re.compile(r"^\d{3,10}-\d{3,10}$")
 
 
 def seed_counts():
@@ -35,7 +38,14 @@ def seed_counts():
 
 
 def claimed_seeds():
-    """Every seed inside a structured band claim; prose is ignored on purpose, as the checker does."""
+    """Every seed inside a structured band claim; prose is ignored on purpose, as the checker does.
+
+    Three shapes occur in these two files: a `{"lo": a, "hi": b}` object, a band string used as a dict
+    KEY, and a band string used as the VALUE of a `band` field (that is how the pending table stores its
+    rows). The last one was invisible to the first version of this census, which is why it reported only
+    129 covered seeds; `docs/HANDOVER.md` also states that the band checker itself reads only registry
+    copies, so the pending table has never been an enforceable claim, only a note for the operator.
+    """
     claimed = set()
 
     def harvest(node):
@@ -43,23 +53,20 @@ def claimed_seeds():
             lo, hi = node.get("lo"), node.get("hi")
             if isinstance(lo, int) and isinstance(hi, int) and hi >= lo:
                 claimed.update(range(lo, hi + 1))
-            for key, value in node.items():
-                if isinstance(key, str) and "-" in key and key.split("-")[0].isdigit():
-                    try:
-                        a, b = (int(x) for x in key.split("-")[:2])
-                    except ValueError:
-                        a = b = None
-                    if a is not None and b is not None and b >= a:
-                        claimed.update(range(a, b + 1))
-                harvest(value)
+            value = node.get("band")
+            if isinstance(value, str) and BAND.match(value.strip()):
+                a, b = (int(x) for x in value.strip().split("-"))
+                claimed.update(range(min(a, b), max(a, b) + 1))
+            for key, item in node.items():
+                if isinstance(key, str) and BAND.match(key):
+                    a, b = (int(x) for x in key.split("-"))
+                    claimed.update(range(min(a, b), max(a, b) + 1))
+                harvest(item)
         elif isinstance(node, list):
             for item in node:
-                if isinstance(item, str) and "-" in item:
-                    try:
-                        a, b = (int(x) for x in item.split("-")[:2])
-                        claimed.update(range(a, b + 1))
-                    except ValueError:
-                        pass
+                if isinstance(item, str) and BAND.match(item.strip()):
+                    a, b = (int(x) for x in item.strip().split("-"))
+                    claimed.update(range(min(a, b), max(a, b) + 1))
                 harvest(item)
 
     for path in (CODE_ROOT / "src/agent/experiments/prereg/seed_registry.json",
@@ -81,10 +88,48 @@ def contiguous(seeds_map):
     return runs
 
 
+def declared_bands():
+    """Band strings written in docs/RESEARCH.md, each attributed to the section that wrote it.
+
+    Attribution comes from the document, not from memory: the section heading is the nearest `### 4.x`
+    above the mention. A card that declares a band in its brief and then plays it is exactly the claim
+    the registry should have; 38 of those had rows on disk and no claim at all when this was first run.
+    """
+    text = (CODE_ROOT / "docs/RESEARCH.md").read_text(encoding="utf-8").splitlines()
+    section = "preamble"
+    found = {}
+    for number, line in enumerate(text, 1):
+        if line.startswith("### "):
+            section = line[4:].split(" ")[0].strip()
+        for match in re.finditer(r"(?<![0-9-])(\d{3,10})-(\d{3,10})(?![0-9])", line):
+            lo, hi = int(match.group(1)), int(match.group(2))
+            if hi < lo:
+                continue
+            found.setdefault((lo, hi), {"sections": [], "lines": []})
+            if section not in found[(lo, hi)]["sections"]:
+                found[(lo, hi)]["sections"].append(section)
+            if len(found[(lo, hi)]["lines"]) < 3:
+                found[(lo, hi)]["lines"].append(number)
+    return found
+
+
 def main():
     seeds = seed_counts()
     claimed = claimed_seeds()
     unclaimed = {s: n for s, n in seeds.items() if s not in claimed}
+    declaration_rows = []
+    for (lo, hi), where in sorted(declared_bands().items()):
+        inside = [s for s in seeds if lo <= s <= hi]
+        if not inside:
+            continue
+        declaration_rows.append({
+            "band": "%d-%d" % (lo, hi),
+            "sections": where["sections"],
+            "declared_on_lines": where["lines"],
+            "seeds_with_rows": len(inside),
+            "rows": sum(seeds[s] for s in inside),
+            "unclaimed_seeds": sum(1 for s in inside if s not in claimed),
+        })
     out = {
         "kind": "research-4.43-seed-band-consumption-census",
         "captured_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -97,10 +142,16 @@ def main():
         "unclaimed_runs_of_8_plus_seeds": [
             {"band": "%d-%d" % (lo, hi), "seeds": hi - lo + 1, "rows": rows}
             for lo, hi, rows in sorted(contiguous(unclaimed)) if hi - lo + 1 >= 8],
+        "declared_bands_with_rows_and_no_claim": [
+            d for d in declaration_rows if d["unclaimed_seeds"]],
     }
     print("rows %s | seeds %s | covered by claims %s | UNCLAIMED %s" % (
         out["rows_in_cache"], out["seeds_in_cache"], out["seeds_covered_by_claims"],
         out["unclaimed_seeds"]))
+    print("bands declared in docs/RESEARCH.md, played, and unclaimed: %d of %d declared-with-rows" % (
+        len(out["declared_bands_with_rows_and_no_claim"]), len(declaration_rows)))
+    for d in out["declared_bands_with_rows_and_no_claim"]:
+        print("   %-22s rows %5d sections %s" % (d["band"], d["rows"], ",".join(d["sections"])))
     for run in out["unclaimed_runs_of_8_plus_seeds"]:
         print("   %-22s seeds %4d rows %5d" % (run["band"], run["seeds"], run["rows"]))
     target = Path(__file__).with_name("seed_band_census.json")

@@ -1,11 +1,11 @@
 {
   "kind": "internal_seed_band_pending_registration",
-  "captured_at": "2026-09-28T09:59:56+00:00",
+  "captured_at": "2026-09-29T00:17:23Z",
   "source": "Band identities taken from the command lines and declarations recorded in docs/RESEARCH.md sections 4.20-4.33 and from replay_catalog/references/edge_stats_base_vs_slots_20260928T0255Z.json. Row counts are not remembered figures: they were obtained by scanning .research/oss_reproduce_20260921/ladder for filenames matching ^<12hex>__<12hex>__<seed>__<seat>(@<12hex>)?.json$ and bucketing the seed field, at 2026-09-28T09:59Z. Re-running that scan is how to refresh this file.",
   "purpose": "Bands that carry rows on disk but are NOT in src/agent/experiments/prereg/seed_registry.json. Registering them is the operator's action (AGENTS.md: seed-band registration belongs to the operator). Until that happens every later agent must treat these as already used: tools/check_seed_band_free.py cannot see this file, so a reuse here would turn a second read of the same seeds into a fake independent replication.",
   "written_by": "agent (working store, not a registry write)",
   "retirement": "delete this file once every band below appears in seed_registry.json's do_not_reuse or consumed_allocations",
-  "verification_note": "2026-09-28T09:57Z: searched seed_registry.json (do_not_reuse, consumed_allocations, closed_blocks) by band string - none of the bands below appear in it. The registry's newest registered band is 8800-8811, so the whole 9300+ range is unregistered.",
+  "verification_note": "2026-09-28T09:57Z: searched seed_registry.json (do_not_reuse, consumed_allocations, closed_blocks) by band string - none of the bands below appear in it. The registry's newest registered band is 8800-8811, so the whole 9300+ range is unregistered. | 2026-09-29T00:17:23Z: appended 23 bands that docs/RESEARCH.md declared and the cache played but no claim covered.",
   "bands": [
     {
       "band": "260927000-260927003",
@@ -172,6 +172,190 @@
       "games": 3078,
       "pairs": 3,
       "note": "Counted at 09:57Z while the run was live: population pair complete (1,026 rows), melon-thin pair in progress. 3,078 is the brief's planned total, not a finished reading - refresh the scan before citing it."
+    },
+    {
+      "band": "7900-7915",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.14 (line(s) 988) and the cache holds rows for it",
+      "games": 96,
+      "seeds_with_rows": 8,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "8100-8115",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.14 (line(s) 988) and the cache holds rows for it",
+      "games": 256,
+      "seeds_with_rows": 8,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "9500-9627",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.21 (line(s) 1201) and the cache holds rows for it",
+      "games": 232,
+      "seeds_with_rows": 44,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "9900-9915",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.22 (line(s) 1256) and the cache holds rows for it",
+      "games": 56,
+      "seeds_with_rows": 16,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "9912-9927",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.25 (line(s) 1335) and the cache holds rows for it",
+      "games": 8,
+      "seeds_with_rows": 4,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "9992-10007",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.26 (line(s) 1362) and the cache holds rows for it",
+      "games": 16,
+      "seeds_with_rows": 8,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "12164-12179",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.35 (line(s) 1598,1626) and the cache holds rows for it",
+      "games": 320,
+      "seeds_with_rows": 16,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "12196-12259",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.35 (line(s) 1616) and the cache holds rows for it",
+      "games": 768,
+      "seeds_with_rows": 64,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "12260-12772",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.41 (line(s) 1774,1777,1786) and the cache holds rows for it",
+      "games": 3078,
+      "seeds_with_rows": 513,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "15000-15512",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.43,4.42,4.41,4.38 (line(s) 1717,1744,1774) and the cache holds rows for it",
+      "games": 3078,
+      "seeds_with_rows": 513,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "16000-16031",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.38 (line(s) 1933,1933,1939) and the cache holds rows for it",
+      "games": 576,
+      "seeds_with_rows": 16,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "16100-16131",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.39 (line(s) 1996,1997,2027) and the cache holds rows for it",
+      "games": 648,
+      "seeds_with_rows": 18,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "16102-16117",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.39 (line(s) 1999) and the cache holds rows for it",
+      "games": 576,
+      "seeds_with_rows": 16,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "16200-16215",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.39 (line(s) 1999,2013) and the cache holds rows for it",
+      "games": 128,
+      "seeds_with_rows": 16,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "16200-16231",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.39 (line(s) 2027) and the cache holds rows for it",
+      "games": 128,
+      "seeds_with_rows": 16,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "16300-16301",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.40 (line(s) 2056) and the cache holds rows for it",
+      "games": 64,
+      "seeds_with_rows": 2,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "16300-16331",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.40 (line(s) 2050,2088) and the cache holds rows for it",
+      "games": 224,
+      "seeds_with_rows": 18,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "16302-16317",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.40 (line(s) 2056) and the cache holds rows for it",
+      "games": 160,
+      "seeds_with_rows": 16,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "17000-17015",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.41 (line(s) 1826) and the cache holds rows for it",
+      "games": 64,
+      "seeds_with_rows": 16,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "17800-18312",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.43 (line(s) 1674,1687,1689) and the cache holds rows for it",
+      "games": 4136,
+      "seeds_with_rows": 513,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "1650400-1650415",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.41,4.39 (line(s) 1844,2024) and the cache holds rows for it",
+      "games": 7932,
+      "seeds_with_rows": 16,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "260906110-260906117",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.7 (line(s) 822) and the cache holds rows for it",
+      "games": 336,
+      "seeds_with_rows": 8,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
+    },
+    {
+      "band": "260906120-260906127",
+      "runs": "declared in docs/RESEARCH.md section(s) 4.8 (line(s) 831) and the cache holds rows for it",
+      "games": 448,
+      "seeds_with_rows": 8,
+      "pairs": null,
+      "note": "machine-derived at 2026-09-29T00:17:23Z by seed_band_census/declared_bands: rows counted from the cache file names, attribution read from the document rather than recalled"
     }
   ]
 }
