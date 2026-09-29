@@ -50,8 +50,16 @@
 注：docs/STRATEGY.md 不在 AGENTS.md 的归属表里，不是当前路线来源。
 
 ## 定策略的那条事实（先确认它，否则整轮会做反）
-终评＝截止后 BT 锦标赛，取最后两条 tracked 提交 ⇒ 唯一还能改官方名次的动作，是截止时刻 latest-two
-里放哪两支。上传一次＝挤掉两槽里较旧那条、保留最新那条。publicScore 只用于记账，绝不用于判断包强弱。
+终评＝截止后 BT 锦标赛，取最后两条 tracked 提交。上传一次＝挤掉两槽里较旧那条、保留最新那条。publicScore 只用于记账，绝不用于判断包强弱。
+
+**【2026-09-29T00:52Z 按官方原文订正本段；原文见 `docs/COMPETITION_OVERVIEW.md` §3.4】** 官方 Evaluation 写
+"**only your best-scoring bot will be shown**"、"**the actual coin difference in a match does not affect the rating change—only the win, loss, or tie outcome matters**"。
+⇒ 决定名次的不是"latest-two 里**放哪两支**"，而是"**我们最强那一支在不在 latest-two 里**"：
+- 第二格在"取较强 bot"的读法下**既不加分也不减分**（唯一保留的余地：终评那句没重复该措辞；若按"合池"读它才会减分），
+  它的实际作用是**保险**——防止误把最强那一支挤出窗口。
+- ⇒ **要涨名次只有一条路：造出一支严格强于当前最强 bot 的字节**。同水平的字节换来换去、或"把弱槽换成强的"这类安排，
+  在官方口径下不产生增量（本轮实测就是一例：新候选与在槽最强那支在同局配对里差 +47 金币、0.67 se＝不可分）。
+- ⇒ 目标量因此是**胜/负/平**，不是金币：把"薄负翻成胜"才是有效改动（`docs/RESEARCH.md` §4.43 判定段给了换算桥与所需量级）。
 
 ## 现查命令（只读，约 3 分钟；禁止手写 kaggle 命令，走封装）
 mkdir -p .scratch
@@ -100,10 +108,16 @@ docs/SUBMISSIONS.md 是正文文件，§1 台账表按时间正序排在文件�
    （第52卡，`docs/RESEARCH.md`）；而"榜分 1400 的包 held 胜率 0.725／榜分 1750 的包 held 0.275"是同一屏读数
    （`replay_catalog/references/` 里最新一份 `live_slot_strength_panel_*.json`）。
    判断强弱只看**逐局 W/D/L 与同种子配对现金差**；`publicScore` 只用于记账。
-2. **唯一还能改变官方名次的动作，是截止时刻 latest-two 槽里放哪两支**。其余把手已全部带数字量过：
+2. **【2026-09-29T00:52Z 订正本条，原文照抄在 `docs/COMPETITION_OVERVIEW.md` §3.4】能改变官方名次的动作，是"让我们最强那一支 bot 出现在截止时刻的 latest-two 里"**——
+   官方 Evaluation 写 "**only your best-scoring bot will be shown**"，所以第二格在这条口径下不加分也不减分（只当保险），
+   "换一支同水平的字节"不产生增量；要涨名次只有**造出严格更强的一支**（本轮 §4.43 的实测例子：候选与在槽最强差 +47 金币、0.67 se＝不可分）。
+   且官方写明 "**the actual coin difference in a match does not affect the rating change—only the win, loss, or tie outcome matters**"
+   ⇒ 有效改动的判据是**胜/负/平**，金币只是代理量。
+   其余把手已全部带数字量过：
    `docs/CLOSED_AXES.md` §一–§四 共 **146 条判负行**（现查 `grep -c '^| ' docs/CLOSED_AXES.md` 读 183＝含 6 行表头，
    另有 §五 20 条证据治理与 §七 11 条"未判定"，那两类不是判负），覆盖生产量、市场卖法、学习件、
-   开源件四条通道，资助线 ＋2,000 金币/簇以上**没有任何一条内部手柄过线**。
+   开源件四条通道。**资助线现读是 ＋700 金币/簇**（操作者 2026-09-28 豁免下调，`>500` 分辨率地板与 `>2×SE` 判定线未动）
+   ⇒ 本条原写的 ＋2,000 是降线前口径；按 700 逐行重判各行不由本文件代判，要看各行自己的数字与 `docs/CLOSED_AXES.md`。
 3. **主路线已由操作者点名，其余路线为它让路**。路线规格＝`docs/ROUTE.md`（15 个形式化要素、门链 G0-G3、
    算力与停止条件、数据合同与泄漏控制、未定项清单全在里面，含基座候选与其血缘互斥约束）；
    组合合同＝`docs/PROBLEM_MAP.md` 的 `BASE-RL-01`；制度＝`AGENTS.md` 的 **Sprint regime**；
