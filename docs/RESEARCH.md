@@ -1670,6 +1670,36 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
   ④ error 行必须逐条落盘并计数，"看起来 0 局"不算跑过；⑤ 带次跑后交操作者登记（`seed-bands-consumed-pending.json` 由我追加，registry 归你）。
 - **算力**：87 件 × 16 种子 × 双座 = **2,784 局**；10 worker ≈ 2.0 GB（现查可用 5.3 GiB／负载 65%），预计 12-18 分钟。
 - **证据去向**：`src/agent/experiments/results/positional-entry-rescreen/`。
+- **判定（2026-09-29T04:00Z，2,656 局；`rescreen_read.json`）**：
+  `DECIDED_ENTRY_CORRECTED_SCREEN_FINDS_NOTHING_AHEAD_OF_THE_IN_SLOT_BYTE`。
+  1. **覆盖**：审计的 91 行 collapse 成 **88 个 12-hex 载荷**（`f7aa35d` 已记原因：09-26 上架的四件共享前 12 字符）。
+     本卡打了其中 **83 件**，未打的 5 件是 `20fe549dd457`（v53 本体）、`98df1455ad92`／`d6565929be52`
+     （population/v15）、`36812d632b18`（我们自己的 v9/3 候选）与 `arrivals2026*` 那组别名——前四件已在 §4.43／§4.46
+     按位置入口重测过，不是遗漏。简报里的"87 件"是按行数的说法，与 83 件载荷不矛盾。
+  2. **④ 诚实性检查（读数前先做）**：83 件每件的 `entry` 字段都等于审计算出的位置入口
+     （`entry_fidelity_counts = {ok: 83}`），**error 行 0**，**缺 `entry` 字段的行 0**；
+     缓存里该带次的行数由 `check_seed_band_free.py` 现查＝**2,656**＝83 × 16 × 2，与作业数一致。
+  3. **② 屏幕结果**：锚点 `75fa1c89dde4`（在槽关阀）。按 `|每簇中位|>500 且 >2×SE`（16 簇）分三态：
+     **判负 72 件／未分辨 11 件／判胜 0 件**。最好的一件 `127ed3e62988`（`abhinav0370/cha22-agent`）
+     每簇中位 **+39.0 金币**、se 196.1（0.20 SE）、10 胜 6 负——与"和锚点一样"不可分辨，不构成过屏幕。
+  4. **行为去重**：83 件的 16 簇差额向量只有 **57 个不同形状**（三条精确同为 −1,256.0、两条 −1,210.5），
+     带外部包身份的组 **23** 个 ⇒ 名义样本比"件数"小，按内容哈希入库时会再掉一层。
+  5. **①③⑤ 停止条件逐条回答**：① 作业数与预算相符（见 2）；③ 无过屏幕者 ⇒ 不欠 ≥64 簇重读、
+     **不产生候选、不授权上传**；⑤ 带次 `18400-18415` 已追加进 `seed-bands-consumed-pending.json`，
+     正式登记仍归操作者（命令见本条末尾）。
+  6. **这条否证买到了什么**：路线 1 的全部"公开件都弱"以前是在**线上不会被调用的那个函数**上量的，
+     v53 已经演示过一次同一形状翻案（−654.5 → +1,051.0）。现在这句话在正确入口上验过 2,656 局：
+     **我们手上的公开池里没有一件跑得赢在槽字节**，所以"再复现一批公开件"不再是可用的涨分动作。
+     与 §4.43/§4.46 合起来，剩下的涨分动作只有两处：**槽里放哪两支**（已备好可执行命令，卡在 registry 旗标）
+     与**已判负但从未上线过的那条整包后程接管形状**。
+  7. **caveat**：16 簇只作屏幕；`>500` 分辨率地板不得在 16 簇上引用；本卡 class `DIAGNOSTIC`、
+     `submission_capable=false`；不重开 `docs/CLOSED_AXES.md` 任何一行。
+     **制度提醒（§4.47 停止条件⑤的延续）**：连续第三张非生产卡 ⇒ 下一个动作必须是
+     `PRODUCTION_CANDIDATE` 或 `STOP_AND_REPORT`，不能再开第四张诊断卡。
+- **给操作者的带次登记命令**（登记归你，不改 registry 我就不动）：
+  `KAG_OSS_LADDER_ROOT=D:/project/kaggriculture python tools/check_seed_band_free.py --strict --band 18400-18415`
+  现查应报 `SEEDS_ALREADY_PLAYED | rows already in the ladder cache: 2656`，把该带次写进
+  `src/agent/experiments/prereg/seed_registry.json` 的 `do_not_reuse`。
 
 ### 4.47 任务简报（路线第 30 条，DIAGNOSTIC，纯缓存扫描）：天梯缓存里有多少行是在"线上不会被调用的那个 callable"上量的
 
