@@ -1856,6 +1856,18 @@ melon 包输第一名 5,188 却赢折叠第二名 14,103 ⇒ 再次证明差额�
      （两条 known-answer 测：`tests/t0_contract/test_package_file_agent.py`）。
   7. **⑤ 边界**：本卡不宣称过门、不授权上传、不重开 §4.43 停止条件③（那条判的是"对两支在槽件都过门赢"，
      `36812d632b18` 对关阀仍是 +47／0.67 se＝未分辨）。class `FOUNDATION`、`submission_capable=false`。
+  5b. **⑥ 那条"registry 34 行要不要按位置入口重算指纹"的欠账，本轮量掉了（`registry_fingerprint_recheck.json`，
+     2026-09-29T05:05Z，10 局引擎）**：与 88 件"名字入口≠位置入口"可 join 上的行只有 **5 行**
+     （V49 `7d5777978465`、V50 `044a26601be2`、V53 `20fe549dd457`、v15 `d6565929be52`、v9/3 `36812d632b18`）。
+     对每行按两种规则各算一次指纹：**4/5 的两种规则给出同一个摘要**（V53 的 `agent` 与 `_e363_agent`、
+     v15 的 `agent` 与 `v15_submission_entry` 都是委托壳，实测同 digest），
+     只有 v9/3 两种规则不同，而它登记的正是位置那一枚（`8617f4b3df5e207d`）；
+     **5/5 行的可比较指纹（`behavior_fingerprint_v1`，两枚 legacy 行按 `submission_guard.comparable_fingerprint` 的口径取）
+     已等于位置入口重算值** ⇒ **批量重算是一次空动作，不必再作为待裁事项占着**。
+     另一件是真缺口：**35 行里有 9 行既无 `member_main_sha256` 也无 `source_sha256`**
+     （`ART-SHIP-MAIN-PRODUCTION`、`ART-YARN-HERD14`、`ART-MELON12-PREREG`、`ART-OVERLAY-FORCESELL`、
+     `ART-TOP1-CAP2`、`ART-FERT-PAIR`、`ART-OSS-0909-ISOLATED`、`ART-OSS-GURU-ISOLATED`、`ART-SALE-DEPTH-PRIORITY-E01`），
+     这 9 行**无法参与任何身份比较**——补它们要的是盘上包与哈希，不是重新解释。
      **现在缺的只剩操作者的一句话**；若批准，命令是（上传/换槽/push 全部归操作者，我只给）：
      `python tools/submission_guard.py dist/candidate-v9-3-36812d632b18.tar.gz --role challenger --artifact-id <新行 id> --behavior-fingerprint fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f`
      之后 `python tools/kaggle_cli.py competitions submit kaggriculture -f dist/candidate-v9-3-36812d632b18.tar.gz -m "v9/3 ig_agent entry"`。

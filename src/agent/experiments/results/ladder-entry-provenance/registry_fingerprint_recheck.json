@@ -1,0 +1,95 @@
+{
+ "kind": "registry_fingerprint_recheck_positional_versus_name",
+ "captured_at": "2026-09-29T05:05:51+00:00",
+ "source": "python .scratch/refingerprint_rows.py (each row fingerprinted twice with tools/fingerprint_v1.py)",
+ "rows_examined": [
+  {
+   "artifact_id": "ART-AHMED-V49-ISOLATED",
+   "payload": "7d5777978465",
+   "registered_fingerprint": "5fabb9a231578f00e8c3fef2960675829932e8b1eb011f7454a5bf7d2e0c16dc",
+   "positional": {
+    "fingerprint": "fingerprint_v1:52b8540008b88b63:de973214dcf1b016",
+    "selected_entry": "_e346_agent"
+   },
+   "name": {
+    "fingerprint": "fingerprint_v1:52b8540008b88b63:de973214dcf1b016",
+    "selected_entry": "agent"
+   },
+   "rules_give_the_same_fingerprint": true,
+   "registered_matches_positional": true,
+   "needs_re_fingerprinting": false,
+   "registered_comparable": "fingerprint_v1:52b8540008b88b63:de973214dcf1b016"
+  },
+  {
+   "artifact_id": "ART-OSS-V50-EARLY-YARN-20260920",
+   "payload": "044a26601be2",
+   "registered_fingerprint": "57d16ec01614538f5ddbfd0a2bf5b77c5694c898e0894a72be48b62202c1d908",
+   "positional": {
+    "fingerprint": "fingerprint_v1:4ce49a4b614e4ffb:093d5127510231a6",
+    "selected_entry": "_e343_agent"
+   },
+   "name": {
+    "fingerprint": "fingerprint_v1:4ce49a4b614e4ffb:093d5127510231a6",
+    "selected_entry": "agent"
+   },
+   "rules_give_the_same_fingerprint": true,
+   "registered_matches_positional": true,
+   "needs_re_fingerprinting": false,
+   "registered_comparable": "fingerprint_v1:4ce49a4b614e4ffb:093d5127510231a6"
+  },
+  {
+   "artifact_id": "ART-OSS-V53-OPENING-SIGNATURE-20260921",
+   "payload": "20fe549dd457",
+   "registered_fingerprint": "fingerprint_v1:60ae5b4bbd8b85ed:bea55e1dcdac850b",
+   "positional": {
+    "fingerprint": "fingerprint_v1:60ae5b4bbd8b85ed:bea55e1dcdac850b",
+    "selected_entry": "_e363_agent"
+   },
+   "name": {
+    "fingerprint": "fingerprint_v1:60ae5b4bbd8b85ed:bea55e1dcdac850b",
+    "selected_entry": "agent"
+   },
+   "rules_give_the_same_fingerprint": true,
+   "registered_matches_positional": true,
+   "needs_re_fingerprinting": false,
+   "registered_comparable": "fingerprint_v1:60ae5b4bbd8b85ed:bea55e1dcdac850b"
+  },
+  {
+   "artifact_id": "ART-OSS-V15-MARKET-STACK-20260923",
+   "payload": "d6565929be52",
+   "registered_fingerprint": "fingerprint_v1:95cbf82a6cde4065:75381939293fbd35",
+   "positional": {
+    "fingerprint": "fingerprint_v1:95cbf82a6cde4065:75381939293fbd35",
+    "selected_entry": "v15_submission_entry"
+   },
+   "name": {
+    "fingerprint": "fingerprint_v1:95cbf82a6cde4065:75381939293fbd35",
+    "selected_entry": "agent"
+   },
+   "rules_give_the_same_fingerprint": true,
+   "registered_matches_positional": true,
+   "needs_re_fingerprinting": false,
+   "registered_comparable": "fingerprint_v1:95cbf82a6cde4065:75381939293fbd35"
+  },
+  {
+   "artifact_id": "ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929",
+   "payload": "36812d632b18",
+   "registered_fingerprint": "fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f",
+   "positional": {
+    "fingerprint": "fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f",
+    "selected_entry": "ig_agent"
+   },
+   "name": {
+    "fingerprint": "fingerprint_v1:db1c0821005283b0:4955d0d4bb22169c",
+    "selected_entry": "agent"
+   },
+   "rules_give_the_same_fingerprint": false,
+   "registered_matches_positional": true,
+   "needs_re_fingerprinting": false,
+   "registered_comparable": "fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f"
+  }
+ ],
+ "answer": "5 of 5 joinable rows already carry the positional-entry fingerprint, and 4 of the 5 payloads give the same digest under both rules",
+ "caveat": "fingerprint_v1 pins seeds 424242 and 777001 against 'pass'; equal digests mean the two callables behave identically on those seeds, which is the identity instrument's own standard",
+ "comparable_rule": "a row registers legacy grammar, so the comparison uses behavior_fingerprint_v1 when present, exactly as tools/submission_guard.comparable_fingerprint does"
+}
