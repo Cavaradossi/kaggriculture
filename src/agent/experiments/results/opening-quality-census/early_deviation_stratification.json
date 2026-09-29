@@ -1,0 +1,24 @@
+{
+ "kind": "early_deviation_stratification",
+ "window_steps": 144,
+ "our_games_with_margin": 179,
+ "field_modal_agreement_at_steps": {
+  "1": 1,
+  "24": 0.9218,
+  "72": 0.9218,
+  "144": 0.9274
+ },
+ "strata": {
+  "conventional": {
+   "games": 11,
+   "score_rate": 0.5455
+  },
+  "deviating": {
+   "games": 168,
+   "score_rate": 0.4524
+  }
+ },
+ "score_rate_difference": 0.0931,
+ "gate_both_strata_40_games_and_10pp": false,
+ "note": "ties count 0.5; our own early actions are constant by construction, so the grouping variable describes the opponent, not us"
+}
