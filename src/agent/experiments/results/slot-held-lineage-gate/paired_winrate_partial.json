@@ -1,0 +1,109 @@
+{
+ "kind": "ladder-paired-winrate",
+ "captured_at": "2026-09-29T12:42:44Z",
+ "source": "ladder_paired_winrate.py --cache D:/project/kaggriculture/.research/oss_reproduce_20260921/ladder --subject 36812d632b18 --band 30000-30512 --out .scratch/paired_winrate_partial.json",
+ "subject": "36812d632b18",
+ "band": [
+  30000,
+  30512
+ ],
+ "rows_read": 3590,
+ "edges": {
+  "vs_75fa1c89dde4": {
+   "subject": "36812d632b18",
+   "opponent": "75fa1c89dde4",
+   "thin_coins": 700,
+   "clusters": 513,
+   "games_counted": 1026,
+   "incomplete_clusters": 0,
+   "rejected_clusters": 0,
+   "wins": 265,
+   "losses": 247,
+   "ties": 1,
+   "win_rate": 0.5166,
+   "score_rate": 0.5175,
+   "ci95": [
+    0.4734,
+    0.5595
+   ],
+   "median_margin": 23.0,
+   "thin_band_clusters": 344,
+   "thin_band_wins": 158,
+   "thin_band_losses": 185,
+   "decisive_clusters": 169,
+   "decisive_wins": 107
+  },
+  "vs_80b97ae30c0f": {
+   "subject": "36812d632b18",
+   "opponent": "80b97ae30c0f",
+   "thin_coins": 700,
+   "clusters": 513,
+   "games_counted": 1026,
+   "incomplete_clusters": 0,
+   "rejected_clusters": 0,
+   "wins": 450,
+   "losses": 63,
+   "ties": 0,
+   "win_rate": 0.8772,
+   "score_rate": 0.8772,
+   "ci95": [
+    0.846,
+    0.9028
+   ],
+   "median_margin": 975.0,
+   "thin_band_clusters": 181,
+   "thin_band_wins": 139,
+   "thin_band_losses": 42,
+   "decisive_clusters": 332,
+   "decisive_wins": 311
+  },
+  "vs_a449e94b172d": {
+   "subject": "36812d632b18",
+   "opponent": "a449e94b172d",
+   "thin_coins": 700,
+   "clusters": 513,
+   "games_counted": 1026,
+   "incomplete_clusters": 0,
+   "rejected_clusters": 0,
+   "wins": 480,
+   "losses": 33,
+   "ties": 0,
+   "win_rate": 0.9357,
+   "score_rate": 0.9357,
+   "ci95": [
+    0.911,
+    0.9538
+   ],
+   "median_margin": 1427.0,
+   "thin_band_clusters": 94,
+   "thin_band_wins": 71,
+   "thin_band_losses": 23,
+   "decisive_clusters": 419,
+   "decisive_wins": 409
+  },
+  "vs_d84bb60b0547": {
+   "subject": "36812d632b18",
+   "opponent": "d84bb60b0547",
+   "thin_coins": 700,
+   "clusters": 256,
+   "games_counted": 512,
+   "incomplete_clusters": 0,
+   "rejected_clusters": 0,
+   "wins": 250,
+   "losses": 6,
+   "ties": 0,
+   "win_rate": 0.9766,
+   "score_rate": 0.9766,
+   "ci95": [
+    0.9498,
+    0.9892
+   ],
+   "median_margin": 2489.5,
+   "thin_band_clusters": 34,
+   "thin_band_wins": 30,
+   "thin_band_losses": 4,
+   "decisive_clusters": 222,
+   "decisive_wins": 220
+  }
+ }
+}
