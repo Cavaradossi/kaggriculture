@@ -120,6 +120,25 @@ def bucketize(rows, day_of_step, seat, windows):
     return out
 
 
+def seat_choice(episode, by_team, is_ours):
+    """Which two labels to accumulate the seats under, and which seat each one is.
+
+    Default is the outcome split (winner/loser), which is the right comparison inside one game. With
+    `by_team` the split is ours versus theirs, which is the only comparison that answers "what does OUR
+    policy buy" - in our own games the winning seat is often the opponent's. Returns None when the team
+    split is asked for and neither name is ours, so a third-party pool cannot be mislabelled.
+    """
+    rewards = episode.get("rewards") or [0.0, 0.0]
+    names = (episode.get("info") or {}).get("TeamNames") or []
+    if by_team:
+        ours = next((index for index, name in enumerate(names) if is_ours(name)), None)
+        if ours is None:
+            return None
+        return ("ours", "theirs", ours, 1 - ours)
+    first, second = (0, 1) if rewards[0] >= rewards[1] else (1, 0)
+    return ("winner", "loser", first, second)
+
+
 def document(pool, games, winner_units, winner_coins, loser_units, loser_coins, refused,
              winner_bought=None, winner_bought_coins=None, loser_bought=None, loser_bought_coins=None,
              winner_cash=None, loser_cash=None):
@@ -148,6 +167,8 @@ def main(argv=None):
     parser.add_argument("--episode-list", required=True)
     parser.add_argument("--pool", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--group-by", choices=("outcome", "team"), default="outcome",
+                        help="label the two seats by who won the game, or by whether the seat is ours")
     parser.add_argument("--workspace", default=None,
                         help="repository root to import the ledger from (a linked worktree has no venv)")
     args = parser.parse_args(argv)
@@ -159,14 +180,19 @@ def main(argv=None):
     from episode_cash_trajectory import WINDOWS
 
     paths = [line.strip() for line in open(args.episode_list, encoding="utf-8") if line.strip()]
-    keys = ("winner_sold_units", "winner_sold_coins", "loser_sold_units", "loser_sold_coins",
-            "winner_bought_units", "winner_bought_coins", "loser_bought_units", "loser_bought_coins")
+    import operator_identity
+    first_label, second_label = (("ours", "theirs") if args.group_by == "team"
+                                 else ("winner", "loser"))
+    is_our_team_name = operator_identity.is_our_team_name
+    keys = ["%s_%s_%s" % (seat, flow, kind) for seat in (first_label, second_label)
+            for flow in ("sold", "bought") for kind in ("units", "coins")]
     counters = {key: Counter() for key in keys}
     windows = list(WINDOWS) + list(CLOSING_WINDOWS)
-    labels = ["unassigned"] + ["day%d->day%d" % w for w in windows]
-    windowed = {seat: {label: _blank_bucket() for label in labels} for seat in ("winner", "loser")}
-    cash = {"winner": 0.0, "loser": 0.0}
-    opening = {"winner": 0.0, "loser": 0.0}
+    bucket_labels = ["unassigned"] + ["day%d->day%d" % w for w in windows]
+    windowed = {seat: {label: _blank_bucket() for label in bucket_labels}
+                for seat in (first_label, second_label)}
+    cash = {first_label: 0.0, second_label: 0.0}
+    opening = {first_label: 0.0, second_label: 0.0}
     used, refused = 0, []
     for path in paths:
         try:
@@ -187,8 +213,12 @@ def main(argv=None):
             if day is not None:
                 day_of_step[index] = int(day) + 1
         rewards = replay_dict["rewards"]
-        win_seat = 0 if rewards[0] >= rewards[1] else 1
-        for seat, index in (("winner", win_seat), ("loser", 1 - win_seat)):
+        choice = seat_choice(replay_dict, by_team=(args.group_by == "team"),
+                             is_ours=is_our_team_name)
+        if choice is None:
+            refused.append({"file": path, "error": "no seat belongs to us, team split impossible"})
+            continue
+        for seat, index in ((choice[0], choice[2]), (choice[1], choice[3])):
             cash[seat] += float(rewards[index])
             opening[seat] += float((replay_dict["steps"][0][index].get("observation") or {})
                                    ["farms"][index]["money"])
@@ -204,16 +234,20 @@ def main(argv=None):
         print("  %s/%d %-24s %s" % (used, len(paths), pathlib.Path(path).name[-24:], proofs["teams"]),
               flush=True)
 
+    # `document` keeps the canonical winner/loser key names; when the seats were accumulated under
+    # ours/theirs the keys are renamed at the end so the artifact cannot claim a winner it did not measure.
+    pairs = (("winner", first_label), ("loser", second_label))
     out = document(args.pool, used,
-                   counters["winner_sold_units"], counters["winner_sold_coins"],
-                   counters["loser_sold_units"], counters["loser_sold_coins"], refused,
-                   winner_bought=counters["winner_bought_units"],
-                   winner_bought_coins=counters["winner_bought_coins"],
-                   loser_bought=counters["loser_bought_units"],
-                   loser_bought_coins=counters["loser_bought_coins"],
-                   winner_cash=cash["winner"], loser_cash=cash["loser"])
-    for seat in ("winner", "loser"):
-        out[seat + "_windows"] = {
+                   counters["%s_sold_units" % first_label], counters["%s_sold_coins" % first_label],
+                   counters["%s_sold_units" % second_label], counters["%s_sold_coins" % second_label],
+                   refused,
+                   winner_bought=counters["%s_bought_units" % first_label],
+                   winner_bought_coins=counters["%s_bought_coins" % first_label],
+                   loser_bought=counters["%s_bought_units" % second_label],
+                   loser_bought_coins=counters["%s_bought_coins" % second_label],
+                   winner_cash=cash[first_label], loser_cash=cash[second_label])
+    for key, seat in pairs:
+        out[key + "_windows"] = {
             label: {"sold": per_item(bucket["sold_units"], bucket["sold_coins"], used),
                     "sold_total": total(bucket["sold_units"], bucket["sold_coins"], used),
                     "bought": per_item(bucket["bought_units"], bucket["bought_coins"], used),
@@ -224,22 +258,32 @@ def main(argv=None):
     # If it does not, either the ledger or the rewards are being read wrong and nothing in this file may
     # be cited, so the run fails rather than publishing a plausible-looking table.
     failed = []
-    for seat in ("winner", "loser"):
-        implied = out[seat + "_flow"]["implied_start_cash_per_game"]
+    for key, seat in pairs:
+        implied = out[key + "_flow"]["implied_start_cash_per_game"]
         recorded = round(opening[seat] / used, 1) if used else None
-        out[seat + "_flow"]["opening_cash_per_game_recorded"] = recorded
+        out[key + "_flow"]["opening_cash_per_game_recorded"] = recorded
         if implied is None or recorded is None or abs(implied - recorded) > 1.0:
             failed.append("%s: implied %s versus recorded opening %s" % (seat, implied, recorded))
     out["identity_holds"] = not failed
+    out["seat_labels"] = [first_label, second_label]
+    if first_label != "winner":
+        renamed = {"kind": out["kind"], "pool": out["pool"], "games_used": out["games_used"],
+                   "games_refused": out["games_refused"], "identity_holds": out["identity_holds"],
+                   "seat_labels": out["seat_labels"]}
+        for key, seat in pairs:
+            for suffix in ("", "_total", "_bought", "_flow", "_windows"):
+                renamed[seat + suffix] = out[key + suffix]
+        out = renamed
     destination = pathlib.Path(args.out)
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(args.pool, "games", used, "refused", len(refused), "identity",
           "OK" if not failed else "FAIL " + "; ".join(failed), "->", destination)
-    for seat in ("winner", "loser"):
-        print(" %s sold total/game: %s" % (seat, out[seat + "_total"]))
-        print(" %s flow: %s" % (seat, out[seat + "_flow"]))
-        for label, block in out[seat + "_windows"].items():
+    for key, seat in pairs:
+        named = key if first_label == "winner" else seat
+        print(" %s sold total/game: %s" % (seat, out[named + "_total"]))
+        print(" %s flow: %s" % (seat, out[named + "_flow"]))
+        for label, block in out[named + "_windows"].items():
             print("   %-12s sold %8.1f u / %9.1f c   spent %7.1f u / %9.1f c" % (
                 label, block["sold_total"]["units_per_game"], block["sold_total"]["coins_per_game"],
                 block["bought_total"]["units_per_game"], block["bought_total"]["coins_per_game"]))

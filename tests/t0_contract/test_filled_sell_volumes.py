@@ -135,3 +135,18 @@ def test_windows_cover_the_last_day_so_no_commitment_lands_in_unassigned():
     stray = filled.bucketize(rows, {700: 30}, seat=0, windows=[(1, 9)])
     assert stray["unassigned"]["sold_units"]["WHEAT"] == 1
     assert not stray["day1->day9"]["sold_units"]
+
+
+def test_seat_choice_labels_by_outcome_unless_the_team_split_is_asked_for():
+    episode = {"rewards": [900.0, 1000.0], "info": {"TeamNames": ["OnlyFarms", "Somebody"]}}
+    outcome = filled.seat_choice(episode, by_team=False, is_ours=lambda name: name == "OnlyFarms")
+    assert outcome == ("winner", "loser", 1, 0)
+    teams = filled.seat_choice(episode, by_team=True, is_ours=lambda name: name == "OnlyFarms")
+    assert teams == ("ours", "theirs", 0, 1)
+
+
+def test_seat_choice_refuses_the_team_split_when_we_are_not_in_the_game():
+    # A third-party game has no "ours". Returning None is what keeps a pool of top-team games from being
+    # silently labelled as if one of the two seats were ours.
+    episode = {"rewards": [1.0, 2.0], "info": {"TeamNames": ["Team A", "Team B"]}}
+    assert filled.seat_choice(episode, by_team=True, is_ours=lambda name: name == "OnlyFarms") is None
