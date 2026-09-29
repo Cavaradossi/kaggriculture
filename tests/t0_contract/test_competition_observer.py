@@ -9,7 +9,7 @@ import pytest
 
 from tools.observer_storage import (bounded_run, cache_lock, digest, prune, referenced_episodes,
                                     safe_path, write_json)
-from tools.observe_competition import Observer, csv_records, replay_summary
+from tools.observe_competition import Observer, csv_records, replay_summary, resolve_interpreter
 
 
 def cache_item(root, name, *, pinned=False):
@@ -203,3 +203,26 @@ def test_kernels_lane_records_coverage_and_shows_the_download_cap_as_backlog(tmp
     assert observer.summary["kernel_backlog"] is True
     assert observer.summary["kernel_listing_coverage"]["dateRun"]["reached_end"] is True
     assert len(observer.summary["kernel_listing"]) == 2, "a capped run still saw the whole listing"
+
+
+def test_a_linked_worktree_without_a_venv_falls_back_to_the_running_interpreter(tmp_path):
+    """Measured 2026-09-29T06:19Z: an own-lane run from `kaggriculture-wt/landing-20260928` reported
+    PARTIAL with `WinError 2` on every command because the default interpreter path is built from the
+    workspace, and a linked worktree has no `.venv` (only the main checkout does). The run downloaded
+    nothing and every later reading from it would have been silently empty.
+
+    Fails if the fallback is removed, and fails if a caller-supplied `--python` is ignored.
+    """
+    running = Path(sys.executable)
+    assert resolve_interpreter(None, tmp_path, running) == running.resolve()
+
+    venv = tmp_path / ".venv" / "Scripts"
+    venv.mkdir(parents=True)
+    (venv / "python.exe").write_text("", encoding="utf-8")
+    assert resolve_interpreter(None, tmp_path, running) == (venv / "python.exe").resolve()
+
+    explicit = tmp_path / "other" / "python.exe"
+    explicit.parent.mkdir(parents=True)
+    explicit.write_text("", encoding="utf-8")
+    assert resolve_interpreter(str(explicit), tmp_path, running) == explicit.resolve()
+    assert resolve_interpreter(str(tmp_path / "nowhere.exe"), tmp_path, running) == (tmp_path / "nowhere.exe").resolve()

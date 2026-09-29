@@ -30,6 +30,21 @@ def utc_now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def resolve_interpreter(explicit, workspace, running):
+    """Pick the interpreter the Kaggle CLI will run under.
+
+    The workspace's own `.venv` is the right answer in the main checkout. A linked worktree has no
+    `.venv` at all, so building the path from the workspace alone yields an interpreter that cannot
+    exist and every command dies with WinError 2 while the run still reports PARTIAL.
+    """
+    if explicit:
+        return Path(explicit).resolve()
+    workspace_venv = workspace / ".venv/Scripts/python.exe"
+    if workspace_venv.is_file():
+        return workspace_venv.resolve()
+    return Path(running).resolve()
+
+
 def csv_records(text, field):
     lines = text.splitlines()
     start = next((i for i, line in enumerate(lines) if line.split(",")[0] == field), None)
@@ -64,7 +79,7 @@ class Observer:
         # Never follow redirected cache roots into another research collection.
         safe_path(self.workspace, ".research/competition-observer")
         self.root.mkdir(parents=True, exist_ok=True)
-        self.python = Path(args.python).resolve() if args.python else self.workspace / ".venv/Scripts/python.exe"
+        self.python = resolve_interpreter(args.python, self.workspace, Path(sys.executable))
         self.env = kaggle_env()
         self.env.update(PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
         self.commands = []
