@@ -1,0 +1,564 @@
+{
+ "episode": "D:\\project\\kaggriculture\\.research\\competition-observer\\objects\\797349cba250486d8c575eddf74bc40d\\episode-115106761-replay.json",
+ "episode_id": 115106761,
+ "seed": 299152949,
+ "teams": [
+  "sssskilo",
+  "OnlyFarms"
+ ],
+ "our_seat": 1,
+ "seconds": 3.68,
+ "control": false,
+ "proofs": {
+  "steps_expected": 720,
+  "steps_produced": 720,
+  "statuses": [
+   "DONE",
+   "DONE"
+  ],
+  "recorded_reward": [
+   67988.0,
+   67702.0
+  ],
+  "engine_reward": [
+   67988.0,
+   67702.0
+  ],
+  "reward_match": [
+   true,
+   true
+  ],
+  "teams": [
+   "sssskilo",
+   "OnlyFarms"
+  ],
+  "reproduces": true
+ },
+ "margin": -286.0,
+ "engine_margin": -286.0,
+ "control_changed": false,
+ "ledger": {
+  "seats": [
+   {
+    "seat": 0,
+    "sold": {
+     "CARROT": {
+      "units": 146,
+      "coins": 7325,
+      "min_price": 41.0,
+      "max_price": 59.0
+     },
+     "EGG": {
+      "units": 161,
+      "coins": 8959,
+      "min_price": 53.0,
+      "max_price": 59.0
+     },
+     "FERTILIZER": {
+      "units": 325,
+      "coins": 14786,
+      "min_price": 1.0,
+      "max_price": 100.0
+     },
+     "MELON": {
+      "units": 72,
+      "coins": 14267,
+      "min_price": 78.0,
+      "max_price": 272.0
+     },
+     "MILK": {
+      "units": 147,
+      "coins": 4303,
+      "min_price": 1.0,
+      "max_price": 186.0
+     },
+     "STRAWBERRY": {
+      "units": 247,
+      "coins": 3462,
+      "min_price": 1.0,
+      "max_price": 154.0
+     },
+     "WHEAT": {
+      "units": 3607,
+      "coins": 149545,
+      "min_price": 28.0,
+      "max_price": 45.0
+     },
+     "WOOL": {
+      "units": 161,
+      "coins": 25682,
+      "min_price": 24.0,
+      "max_price": 232.0
+     }
+    },
+    "sell_aborted_orders": {
+     "CARROT": 2,
+     "EGG": 2,
+     "FERTILIZER": 14,
+     "MILK": 16,
+     "STRAWBERRY": 9,
+     "WHEAT": 4,
+     "WOOL": 9
+    },
+    "bought": {
+     "BUY_ANIMAL:COW": {
+      "units": 6,
+      "coins": -2400
+     },
+     "BUY_ANIMAL:GOOSE": {
+      "units": 5,
+      "coins": -1500
+     },
+     "BUY_ANIMAL:SHEEP": {
+      "units": 6,
+      "coins": -3000
+     },
+     "BUY_LAND:": {
+      "units": 2,
+      "coins": -3000
+     },
+     "BUY_PRODUCT:FERTILIZER": {
+      "units": 77,
+      "coins": -2370
+     },
+     "BUY_PRODUCT:WHEAT": {
+      "units": 3387,
+      "coins": -139928
+     },
+     "BUY_SEED:CARROT": {
+      "units": 57,
+      "coins": -1140
+     },
+     "BUY_SEED:MELON": {
+      "units": 12,
+      "coins": -960
+     },
+     "BUY_SEED:STRAWBERRY": {
+      "units": 33,
+      "coins": -3300
+     },
+     "BUY_SEED:WHEAT": {
+      "units": 149,
+      "coins": -1490
+     },
+     "HIRE:": {
+      "units": 267,
+      "coins": -4253
+     }
+    },
+    "issued": {
+     "BUY_ANIMAL:COW": {
+      "orders": 5,
+      "units": 6
+     },
+     "BUY_ANIMAL:GOOSE": {
+      "orders": 3,
+      "units": 5
+     },
+     "BUY_ANIMAL:SHEEP": {
+      "orders": 4,
+      "units": 6
+     },
+     "BUY_LAND:": {
+      "orders": 2,
+      "units": 2
+     },
+     "BUY_PRODUCT:FERTILIZER": {
+      "orders": 19,
+      "units": 77
+     },
+     "BUY_PRODUCT:WHEAT": {
+      "orders": 88,
+      "units": 3452
+     },
+     "BUY_SEED:CARROT": {
+      "orders": 27,
+      "units": 57
+     },
+     "BUY_SEED:MELON": {
+      "orders": 7,
+      "units": 12
+     },
+     "BUY_SEED:STRAWBERRY": {
+      "orders": 25,
+      "units": 33
+     },
+     "BUY_SEED:WHEAT": {
+      "orders": 123,
+      "units": 149
+     },
+     "HIRE:": {
+      "orders": 267,
+      "units": 267
+     },
+     "SELL:CARROT": {
+      "orders": 14,
+      "units": 153
+     },
+     "SELL:EGG": {
+      "orders": 33,
+      "units": 168
+     },
+     "SELL:FERTILIZER": {
+      "orders": 99,
+      "units": 351
+     },
+     "SELL:MELON": {
+      "orders": 7,
+      "units": 72
+     },
+     "SELL:MILK": {
+      "orders": 46,
+      "units": 223
+     },
+     "SELL:STRAWBERRY": {
+      "orders": 45,
+      "units": 298
+     },
+     "SELL:WHEAT": {
+      "orders": 95,
+      "units": 3630
+     },
+     "SELL:WOOL": {
+      "orders": 38,
+      "units": 211
+     }
+    },
+    "issued_beyond_per_turn_cap": 0,
+    "committed_minus_issued_units": {
+     "CARROT": -7,
+     "EGG": -7,
+     "FERTILIZER": -26,
+     "MELON": 0,
+     "MILK": -76,
+     "STRAWBERRY": -51,
+     "WHEAT": -23,
+     "WOOL": -50
+    }
+   },
+   {
+    "seat": 1,
+    "sold": {
+     "CARROT": {
+      "units": 174,
+      "coins": 8945,
+      "min_price": 41.0,
+      "max_price": 59.0
+     },
+     "EGG": {
+      "units": 161,
+      "coins": 8922,
+      "min_price": 52.0,
+      "max_price": 59.0
+     },
+     "FERTILIZER": {
+      "units": 326,
+      "coins": 15068,
+      "min_price": 1.0,
+      "max_price": 100.0
+     },
+     "MELON": {
+      "units": 72,
+      "coins": 14267,
+      "min_price": 78.0,
+      "max_price": 272.0
+     },
+     "MILK": {
+      "units": 147,
+      "coins": 4289,
+      "min_price": 1.0,
+      "max_price": 186.0
+     },
+     "STRAWBERRY": {
+      "units": 249,
+      "coins": 3504,
+      "min_price": 1.0,
+      "max_price": 154.0
+     },
+     "WHEAT": {
+      "units": 3544,
+      "coins": 148546,
+      "min_price": 29.0,
+      "max_price": 45.0
+     },
+     "WOOL": {
+      "units": 161,
+      "coins": 25652,
+      "min_price": 24.0,
+      "max_price": 232.0
+     }
+    },
+    "sell_aborted_orders": {
+     "CARROT": 2,
+     "FERTILIZER": 13,
+     "MILK": 7,
+     "STRAWBERRY": 4,
+     "WHEAT": 10,
+     "WOOL": 2
+    },
+    "bought": {
+     "BUY_ANIMAL:COW": {
+      "units": 6,
+      "coins": -2400
+     },
+     "BUY_ANIMAL:GOOSE": {
+      "units": 5,
+      "coins": -1500
+     },
+     "BUY_ANIMAL:SHEEP": {
+      "units": 6,
+      "coins": -3000
+     },
+     "BUY_LAND:": {
+      "units": 2,
+      "coins": -3000
+     },
+     "BUY_PRODUCT:FERTILIZER": {
+      "units": 77,
+      "coins": -2398
+     },
+     "BUY_PRODUCT:WHEAT": {
+      "units": 3358,
+      "coins": -141130
+     },
+     "BUY_SEED:CARROT": {
+      "units": 57,
+      "coins": -1140
+     },
+     "BUY_SEED:MELON": {
+      "units": 12,
+      "coins": -960
+     },
+     "BUY_SEED:STRAWBERRY": {
+      "units": 33,
+      "coins": -3300
+     },
+     "BUY_SEED:WHEAT": {
+      "units": 141,
+      "coins": -1410
+     },
+     "HIRE:": {
+      "units": 267,
+      "coins": -4253
+     }
+    },
+    "issued": {
+     "BUY_ANIMAL:COW": {
+      "orders": 5,
+      "units": 6
+     },
+     "BUY_ANIMAL:GOOSE": {
+      "orders": 3,
+      "units": 5
+     },
+     "BUY_ANIMAL:SHEEP": {
+      "orders": 4,
+      "units": 6
+     },
+     "BUY_LAND:": {
+      "orders": 2,
+      "units": 2
+     },
+     "BUY_PRODUCT:FERTILIZER": {
+      "orders": 18,
+      "units": 77
+     },
+     "BUY_PRODUCT:WHEAT": {
+      "orders": 97,
+      "units": 3420
+     },
+     "BUY_SEED:CARROT": {
+      "orders": 32,
+      "units": 57
+     },
+     "BUY_SEED:MELON": {
+      "orders": 7,
+      "units": 12
+     },
+     "BUY_SEED:STRAWBERRY": {
+      "orders": 25,
+      "units": 33
+     },
+     "BUY_SEED:WHEAT": {
+      "orders": 116,
+      "units": 141
+     },
+     "HIRE:": {
+      "orders": 267,
+      "units": 267
+     },
+     "SELL:CARROT": {
+      "orders": 16,
+      "units": 181
+     },
+     "SELL:EGG": {
+      "orders": 35,
+      "units": 161
+     },
+     "SELL:FERTILIZER": {
+      "orders": 96,
+      "units": 2347
+     },
+     "SELL:MELON": {
+      "orders": 7,
+      "units": 72
+     },
+     "SELL:MILK": {
+      "orders": 39,
+      "units": 184
+     },
+     "SELL:STRAWBERRY": {
+      "orders": 48,
+      "units": 278
+     },
+     "SELL:WHEAT": {
+      "orders": 98,
+      "units": 3605
+     },
+     "SELL:WOOL": {
+      "orders": 32,
+      "units": 173
+     }
+    },
+    "issued_beyond_per_turn_cap": 0,
+    "committed_minus_issued_units": {
+     "CARROT": -7,
+     "EGG": 0,
+     "FERTILIZER": -2021,
+     "MELON": 0,
+     "MILK": -37,
+     "STRAWBERRY": -29,
+     "WHEAT": -61,
+     "WOOL": -12
+    }
+   }
+  ],
+  "recorder_closure": {
+   "daily_identity_ok": true,
+   "days_checked": 60,
+   "failed_days": [],
+   "rows": 17777,
+   "refused_orders": 112
+  }
+ },
+ "flows": [
+  {
+   "final_shed": {},
+   "final_backpack": {},
+   "final_shed_units": 0,
+   "final_backpack_units": 0
+  },
+  {
+   "final_shed": {},
+   "final_backpack": {},
+   "final_shed_units": 0,
+   "final_backpack_units": 0
+  }
+ ],
+ "margin_split": [
+  {
+   "item": "CARROT",
+   "our_units": 174,
+   "their_units": 146,
+   "our_coins": 8945,
+   "their_coins": 7325,
+   "our_coins_per_unit": 51.4,
+   "their_coins_per_unit": 50.2,
+   "gap": -1620,
+   "units_term": -1439,
+   "price_term": -215,
+   "interaction": 35
+  },
+  {
+   "item": "EGG",
+   "our_units": 161,
+   "their_units": 161,
+   "our_coins": 8922,
+   "their_coins": 8959,
+   "our_coins_per_unit": 55.4,
+   "their_coins_per_unit": 55.6,
+   "gap": 37,
+   "units_term": 0,
+   "price_term": 37,
+   "interaction": 0
+  },
+  {
+   "item": "FERTILIZER",
+   "our_units": 326,
+   "their_units": 325,
+   "our_coins": 15068,
+   "their_coins": 14786,
+   "our_coins_per_unit": 46.2,
+   "their_coins_per_unit": 45.5,
+   "gap": -282,
+   "units_term": -46,
+   "price_term": -237,
+   "interaction": 1
+  },
+  {
+   "item": "MELON",
+   "our_units": 72,
+   "their_units": 72,
+   "our_coins": 14267,
+   "their_coins": 14267,
+   "our_coins_per_unit": 198.2,
+   "their_coins_per_unit": 198.2,
+   "gap": 0,
+   "units_term": 0,
+   "price_term": 0,
+   "interaction": 0
+  },
+  {
+   "item": "MILK",
+   "our_units": 147,
+   "their_units": 147,
+   "our_coins": 4289,
+   "their_coins": 4303,
+   "our_coins_per_unit": 29.2,
+   "their_coins_per_unit": 29.3,
+   "gap": 14,
+   "units_term": 0,
+   "price_term": 14,
+   "interaction": 0
+  },
+  {
+   "item": "STRAWBERRY",
+   "our_units": 249,
+   "their_units": 247,
+   "our_coins": 3504,
+   "their_coins": 3462,
+   "our_coins_per_unit": 14.1,
+   "their_coins_per_unit": 14.0,
+   "gap": -42,
+   "units_term": -28,
+   "price_term": -14,
+   "interaction": 0
+  },
+  {
+   "item": "WHEAT",
+   "our_units": 3544,
+   "their_units": 3607,
+   "our_coins": 148546,
+   "their_coins": 149545,
+   "our_coins_per_unit": 41.9,
+   "their_coins_per_unit": 41.5,
+   "gap": 999,
+   "units_term": 2641,
+   "price_term": -1613,
+   "interaction": -29
+  },
+  {
+   "item": "WOOL",
+   "our_units": 161,
+   "their_units": 161,
+   "our_coins": 25652,
+   "their_coins": 25682,
+   "our_coins_per_unit": 159.3,
+   "their_coins_per_unit": 159.5,
+   "gap": 30,
+   "units_term": 0,
+   "price_term": 30,
+   "interaction": 0
+  }
+ ]
+}
