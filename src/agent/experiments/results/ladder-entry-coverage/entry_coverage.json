@@ -1,0 +1,187 @@
+{
+  "kind": "research-4.47-ladder-entry-coverage",
+  "captured_at": "2026-09-29T03:12:09Z",
+  "source": "python src/agent/experiments/results/ladder-entry-coverage/entry_coverage.py",
+  "cache": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\ladder",
+  "rows_scanned": 69743,
+  "audit_reference": {
+    "path": "src/agent/experiments/results/ladder-entry-provenance/entry_audit.json",
+    "captured_at": "2026-09-28T23:01:43.070914+00:00",
+    "payloads_checked": 366,
+    "payloads_with_positional_entry": 343
+  },
+  "overall": {
+    "rows_without_entry_field": 65391,
+    "error_rows": 216,
+    "entry_agrees_with_positional": 4104,
+    "payload_not_audited": 32
+  },
+  "payloads_differing_per_audit": 88,
+  "unverifiable_rows_touching_a_differing_payload": 29226,
+  "share_of_unverifiable_rows_exposed": 0.4469,
+  "exposed_pair_top20": {
+    "e9f4024bd018|20fe549dd457": 1058,
+    "e9f4024bd018|98df1455ad92": 1058,
+    "75fa1c89dde4|20fe549dd457": 1026,
+    "80b97ae30c0f|20fe549dd457": 1026,
+    "80b97ae30c0f|98df1455ad92": 668,
+    "98df1455ad92|d84bb60b0547": 488,
+    "3a6f9948ab10|98df1455ad92": 292,
+    "20fe549dd457|3a6f9948ab10": 260,
+    "20fe549dd457|98df1455ad92": 260,
+    "20fe549dd457|80b97ae30c0f": 244,
+    "20fe549dd457|661d35ff8512": 212,
+    "20fe549dd457|d6565929be52": 196,
+    "661d35ff8512|98df1455ad92": 180,
+    "20fe549dd457|pipe18": 164,
+    "661d35ff8512|d6565929be52": 164,
+    "80b97ae30c0f|d6565929be52": 164,
+    "98df1455ad92|d6565929be52": 164,
+    "3a6f9948ab10|20fe549dd457": 152,
+    "20fe549dd457|2ee689fdc58f": 148,
+    "20fe549dd457|379d57ead96a": 148
+  },
+  "pairs_with_unaudited_payload": {
+    "36812d632b18|5f9b7c1a0d23": 32
+  },
+  "share_of_checkable_rows_that_disagree": 0.0,
+  "by_seed_band": {
+    "1650400-15 (legacy panel)": {
+      "rows_without_entry_field": 7819,
+      "error_rows": 113
+    },
+    "17800-18312 (4.43 four edges)": {
+      "entry_agrees_with_positional": 4104,
+      "payload_not_audited": 32
+    },
+    "6400s (card 48/50 era)": {
+      "rows_without_entry_field": 9390,
+      "error_rows": 58
+    },
+    "9700-9715 (4.41/4.42)": {
+      "rows_without_entry_field": 2944
+    },
+    "9800+ (4.42 rescreen)": {
+      "rows_without_entry_field": 10304
+    },
+    "other": {
+      "rows_without_entry_field": 34934,
+      "error_rows": 45
+    }
+  },
+  "anchor_pairs": {
+    "20fe549dd457 vs 80b97ae30c0f": {
+      "rows_without_entry_field": 244
+    },
+    "20fe549dd457 vs 98df1455ad92": {
+      "rows_without_entry_field": 260
+    },
+    "20fe549dd457 vs a46d3f67db60": {
+      "rows_without_entry_field": 32
+    },
+    "20fe549dd457 vs d6565929be52": {
+      "rows_without_entry_field": 196
+    },
+    "20fe549dd457 vs d84bb60b0547": {
+      "rows_without_entry_field": 32
+    },
+    "36812d632b18 vs 20fe549dd457": {
+      "entry_agrees_with_positional": 1026
+    },
+    "36812d632b18 vs 75fa1c89dde4": {
+      "entry_agrees_with_positional": 1026
+    },
+    "36812d632b18 vs 80b97ae30c0f": {
+      "rows_without_entry_field": 32,
+      "entry_agrees_with_positional": 1026
+    },
+    "36812d632b18 vs e9f4024bd018": {
+      "rows_without_entry_field": 32,
+      "entry_agrees_with_positional": 1026
+    },
+    "75fa1c89dde4 vs 20fe549dd457": {
+      "error_rows": 1,
+      "rows_without_entry_field": 1026
+    },
+    "75fa1c89dde4 vs 80b97ae30c0f": {
+      "rows_without_entry_field": 2116
+    },
+    "75fa1c89dde4 vs 98df1455ad92": {
+      "rows_without_entry_field": 32
+    },
+    "75fa1c89dde4 vs a46d3f67db60": {
+      "rows_without_entry_field": 32
+    },
+    "75fa1c89dde4 vs d84bb60b0547": {
+      "rows_without_entry_field": 688
+    },
+    "75fa1c89dde4 vs e9f4024bd018": {
+      "rows_without_entry_field": 1186
+    },
+    "80b97ae30c0f vs 20fe549dd457": {
+      "rows_without_entry_field": 1026
+    },
+    "80b97ae30c0f vs 98df1455ad92": {
+      "rows_without_entry_field": 668
+    },
+    "80b97ae30c0f vs a46d3f67db60": {
+      "rows_without_entry_field": 32
+    },
+    "80b97ae30c0f vs d6565929be52": {
+      "rows_without_entry_field": 164
+    },
+    "80b97ae30c0f vs d84bb60b0547": {
+      "rows_without_entry_field": 488
+    },
+    "80b97ae30c0f vs e9f4024bd018": {
+      "rows_without_entry_field": 1026
+    },
+    "98df1455ad92 vs a46d3f67db60": {
+      "rows_without_entry_field": 32
+    },
+    "98df1455ad92 vs d6565929be52": {
+      "rows_without_entry_field": 164
+    },
+    "98df1455ad92 vs d84bb60b0547": {
+      "rows_without_entry_field": 488
+    },
+    "a46d3f67db60 vs d6565929be52": {
+      "rows_without_entry_field": 32
+    },
+    "a46d3f67db60 vs d84bb60b0547": {
+      "rows_without_entry_field": 32
+    },
+    "d6565929be52 vs d84bb60b0547": {
+      "rows_without_entry_field": 32
+    },
+    "d84bb60b0547 vs 20fe549dd457": {
+      "rows_without_entry_field": 64
+    },
+    "d84bb60b0547 vs 80b97ae30c0f": {
+      "rows_without_entry_field": 64
+    },
+    "d84bb60b0547 vs 98df1455ad92": {
+      "rows_without_entry_field": 64
+    },
+    "e9f4024bd018 vs 20fe549dd457": {
+      "rows_without_entry_field": 1058
+    },
+    "e9f4024bd018 vs 80b97ae30c0f": {
+      "rows_without_entry_field": 1058
+    },
+    "e9f4024bd018 vs 98df1455ad92": {
+      "rows_without_entry_field": 1058
+    },
+    "e9f4024bd018 vs a46d3f67db60": {
+      "rows_without_entry_field": 1058
+    },
+    "e9f4024bd018 vs d6565929be52": {
+      "rows_without_entry_field": 32
+    },
+    "e9f4024bd018 vs d84bb60b0547": {
+      "rows_without_entry_field": 1090
+    }
+  },
+  "disagreement_examples": {},
+  "note": "rows_without_entry_field predate commit 0ac2369 (the ladder started recording the callable it ran there); they are not evidence of a wrong measurement, they are unverifiable, and mixing them with post-fix rows inside one comparison is the defect recorded in docs/MODELING.md. payload_not_audited means the audit sweep has no entry for that hash."
+}
