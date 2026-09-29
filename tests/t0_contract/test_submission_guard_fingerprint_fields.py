@@ -78,3 +78,32 @@ def test_the_shipped_register_has_only_the_lost_packages_left_uncomparable():
     assert len(uncomparable) == 6, uncomparable
     assert all(not a.get("behavior_fingerprint_v1") for a in rows
                if a["artifact_id"] in uncomparable)
+
+
+def restore(incumbent_sha256, version):
+    """One restore decision with a deliberate incumbent hash, so the refusal text can be read."""
+    row = {"artifact_id": "ART-HELD", "restore_eligible": True, "status": "COMPLETE"}
+    return submission_plan({"numAllowedNow": 3}, "incumbent_restore", "ART-HELD", "c" * 64,
+                           V1_A, [row], ["1", "2"],
+                           incumbent_id="ART-HELD", incumbent_sha256=incumbent_sha256,
+                           incumbent_sha256_version=version,
+                           canonical_sha256_v1="e" * 64, canonical_sha256_v2="f" * 64,
+                           confirm_restore=True, current_incumbent_artifact_id="ART-HELD")
+
+
+def test_a_wrong_incumbent_hash_names_the_version_and_the_value_that_was_expected():
+    """Measured 2026-09-29 while rehearsing the deadline restore.
+
+    Passing the registry's `package_sha256` (the raw tarball hash) instead of `canonical_sha256_v3`
+    produced `restore package does not match the frozen incumbent`, which does not say that two
+    different hash families are being compared or which value the guard wanted. The operator would
+    have met that message with no way to tell a wrong field from a wrong package, at the deadline,
+    with the submission limit burning. The refusal must therefore quote the version and the expected
+    prefix, and the pass-through case must stay allowed.
+    """
+    wrong = restore("a" * 64, "v3")
+    assert wrong["allowed"] is False
+    assert "v3" in wrong["reason"]
+    assert "c" * 8 in wrong["reason"], wrong["reason"]
+    assert restore("c" * 64, "v3")["allowed"] is True
+    assert "v1" in restore("a" * 64, "v1")["reason"]

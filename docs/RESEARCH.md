@@ -70,16 +70,30 @@
   因此要先解 `submission_guard` 的"exact package was already submitted"，而这需要操作者点名
   `current_incumbent_artifact_id` 并把这两行的 `restore_eligible` 翻 true（**现在都是 false**，
   `replay_catalog/submission_artifacts.json` 现查 `grep -c '"restore_eligible": true'`）。
-- **给操作者的命令（我不执行任何上传／翻旗／push）**：
-  1. 现查状态与额度：`python tools/kaggle_cli.py competitions submissions -c kaggriculture --csv > .scratch/subs.csv`
-     ＋ 本仓 `tools/submission_episode_snapshot.py` ＋ `tools/live_slot_strength_panel.py`（四条命令拼写在 `docs/HANDOVER.md` §2）。
-  2. 翻旗与命名 incumbent 之后，逐支跑门再传：
-     `python tools/submission_guard.py dist/candidate-valve-off-75fa1c89dde4.tar.gz --role incumbent-restore --artifact-id ART-OSS-SHEPHERDS-BASE-VALVE-CLOSED-20260928 --confirm-restore`
-     `python tools/kaggle_cli.py competitions submit kaggriculture -f dist/candidate-valve-off-75fa1c89dde4.tar.gz -m "valve restore"`，
-     然后对 `candidate-e9f4024bd018.tar.gz`（`ART-OSS-MELON-CHASSIS-POPULATION-STEP-192-TAKEOVER-20260928`）重复一遍，
+- **给操作者的命令（我不执行任何上传／翻旗／push；本轮已在临时 registry 副本上干跑过两道门，两条都 `"allowed": true`，
+  真 registry 与 Kaggle 一律未动）**：
+  1. 先现查状态与额度（**额度要现查，别抄这里的 4**）：
+     `python tools/kaggle_cli.py competitions submission-limits kaggriculture`
+     ＋ `python tools/kaggle_cli.py competitions submissions -c kaggriculture --csv > .scratch/subs.csv`，
+     `--latest-two` 两个值就取这份 csv 里 `date` 最新的那两条（现读是 `56662072` 与 `56646184`）。
+  2. 把 `replay_catalog/submission_artifacts.json` 的 `current_incumbent_artifact_id` 写成关阀那行的 id，
+     并把**该行的 `restore_eligible` 翻 true**，然后跑门（**`--incumbent-sha256` 必须是 canonical v3，
+     不是 `package_sha256`——本轮干跑就是这样先被"restore package does not match the frozen incumbent"挡下过一次**）：
+     `python tools/submission_guard.py D:/project/kaggriculture/dist/candidate-valve-off-75fa1c89dde4.tar.gz --role incumbent_restore --artifact-id ART-OSS-SHEPHERDS-BASE-VALVE-CLOSED-20260928 --latest-two <现查两条> --incumbent-id ART-OSS-SHEPHERDS-BASE-VALVE-CLOSED-20260928 --incumbent-sha256 f52d6f4482f63a18f17fd0448ac9245737e99d59ea93acc6147eccb46a6c05d2 --incumbent-sha256-version v3 --behavior-fingerprint fingerprint_v1:0b835113c3742e42:e96dcfcf73712276 --num-allowed-now <现查剩余> --confirm-restore`
+     门过之后再上传：`python tools/kaggle_cli.py competitions submit kaggriculture -f D:/project/kaggriculture/dist/candidate-valve-off-75fa1c89dde4.tar.gz -m "valve restore to latest-two"`。
+  3. **第二支必须先把 incumbent 指针改过去**——guard 的 restore 有一条"artifact 必须等于 registry 的
+     `current_incumbent_artifact_id`"，所以一次只能恢复一支（本轮实测：指针没改就恢复 nb3，报
+     `restore artifact is not the registry current incumbent`）。改指针＋翻 nb3 的旗之后：
+     `python tools/submission_guard.py D:/project/kaggriculture/dist/candidate-e9f4024bd018.tar.gz --role incumbent_restore --artifact-id ART-OSS-MELON-CHASSIS-POPULATION-STEP-192-TAKEOVER-20260928 --latest-two <第 2 步之后的现查两条> --incumbent-id ART-OSS-MELON-CHASSIS-POPULATION-STEP-192-TAKEOVER-20260928 --incumbent-sha256 59c38bcb951d431e57a2a0b3139dfb24b6ade2885a3c9c090caf9e201576a8bb --incumbent-sha256-version v3 --behavior-fingerprint fingerprint_v1:fd965d2bbe8f2917:56283d19a3ec5de6 --num-allowed-now <现查剩余> --confirm-restore`
+     然后 `competitions submit … -f …/candidate-e9f4024bd018.tar.gz -m "nb3 restore to latest-two"`，
      **顺序＝先关阀、后 nb3**，让最后两次落在想要的两支上。
-  3. 时间上留够观察窗：`56662072` 至少等到 06:04Z 之后再用它的读数判断要不要保留它；
-     若它的现握胜率爬不上来，第 2 步就是净收益；若它爬上来，第 2 步只是把展示分从 1507.4 抬回 1607-1726 档。
+  4. **指纹口径这一条本轮现查后是安全的（我上一版写错了，就地改）**：`entry_audit.json` 里
+     `75fa1c89dde4` 与 `e9f4024bd018` **两行都是 `differs_from_agent: false`、status ok**
+     ⇒ 两支的"名字入口"就是"位置入口"，上面那两枚 `--behavior-fingerprint` 就是在平台会跑的 callable 上算的，
+     **不需要为重算而卡住这次恢复**。§4.46 留下的"34 行要不要按位置入口重算"仍然只影响那 88 件
+     （v53 `20fe549dd457`、population/v15 `98df1455ad92`/`d6565929be52` 等），与本命令无关。
+  5. 时间上留够观察窗：`56662072` 至少等到 06:04Z 之后再用它的读数判断要不要保留它；
+     若它的现握胜率爬不上来，第 2–3 步就是净收益；若它爬上来，第 2–3 步只是把展示分从 1507.4 抬回 1607-1726 档。
 
 **槽内是哪两支、传不传、push、带次登记、`restore_eligible` 归操作者。**
 本节下面 20:56Z／09-27／09-26 的段落是当时的授权与观察；"唯一就绪项＝§4.18""基座候选…melon 线 `3a6f9948ab10` 备选"

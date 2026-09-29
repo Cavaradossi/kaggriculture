@@ -132,7 +132,13 @@ def submission_plan(limits, role, artifact_id, canonical_sha256,
         "v3": canonical_sha256,
     }
     if incumbent_sha256 != package_hashes[incumbent_sha256_version]:
-        return _blocked("restore package does not match the frozen incumbent")
+        return _blocked(
+            "restore package does not match the frozen incumbent: expected the canonical_%s value %s "
+            "(registry field canonical_sha256%s), got %s - the row's package_sha256 is the raw tarball "
+            "hash and is not what this comparison uses"
+            % (incumbent_sha256_version, package_hashes[incumbent_sha256_version][:12],
+               "" if incumbent_sha256_version == "v3" else "_%s" % incumbent_sha256_version,
+               str(incumbent_sha256)[:12]))
     return {
         "allowed": True,
         "reason": "operator-confirmed restore of registry current incumbent",
