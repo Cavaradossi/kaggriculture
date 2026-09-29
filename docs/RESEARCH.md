@@ -2066,6 +2066,42 @@ Kaggle-format actions；The chassis replays the tape chosen by a caller-supplied
      动作流取 `steps[i][seat].action`（i 从 1 起），截断集必须钳到末拍并标 `truncated`（不许 IndexError）。
 
 
+#### 4.56 简报（注册于 2026-09-29T15:1xZ，**在任何跑局之前**；一条旋钮，判完即停）
+
+本支从**本地** main（`3e3973f`）起（本地领先远端 ⇒ "从最新 origin/main 起支"此刻无法满足，在分支首记录声明并另求 push）。
+
+**为什么是它（源码现读，不引文档）**：现役头件 `src/agent/experiments/fixtures/shipped_bytes/v9_3_layer_stack_main.py`
+出厂那行逐字是
+`_SETTINGS={'hand_align': True, 'weed_repair': True, 'sell_lead': True, 'budget_guard': False,`
+`'room_guard': False, 'clamp_sells': False, 'dead_stock': False, 'terminal_liquidation': False, 'front_run': False}`
+——底盘自带九层，**六层是关的**，而同一文件里 `DEFAULT_SETTINGS` 把这六层全开。它自己的注释写明各层做什么：
+`front_run`＝**赶在对手预定 SELL 之前卖**（hook，吃 `opponent_plan`；这是全代码里唯一"看对手"的层，且它关着）；
+`budget_guard`＝给每个 72 步块的钱做预算；`room_guard`＝23 点前把公共仓压到 ≤99；`clamp_sells`＝按预测仓容裁剪卖单；
+`dead_stock`＝卖掉带子永远不会卖的存货；`terminal_liquidation`＝第 718 步清仓。
+连上 §4.55 两条读数（① 无人对抗时所有可加载计划几乎等值，最高只差 1.2%；② 我方前半程是一条恒定带子），
+**"计划"里没有余量，余量只可能在对抗行为里**——而唯一看对手的层是关着的。
+
+**单一改动**：一次只把上述一个 `False` 翻成 `True`（六臂＝六层各自），其余字节逐位不动。
+**冻结对照**：现役 `36812d632b18` 本体。另含**同一份字节、两个入库名**的自证对（`selfcheck-live-copy` × 现役），
+它在同一批种子上必须给"差异步数 0／逐簇 0.00"——已存同字节对照（`selfcheck-base-copy` × `80b97ae30c0f`，
+两段带次 16 簇逐簇 0.00）是第一层自证，这一条是本带次上的第二层。
+**停止条件**（按本仓"先证明把手可达再测效应"分两段，第二段可能根本不跑）：
+① **发火检查**（无判定意义，只问可达）：每臂 8 种子 × 单座位 ＝ 8 局对对照，数**两席动作差异的步数**；
+   差异步数＝0 ⇒ 判该层 **`INERT_AT_THIS_INPUT`**，**不花门预算**。
+   已知风险先写在这里等实测：`front_run` 的输入 `_TERMINAL_PLANS` 出厂是**空表** ⇒ 它很可能不发火，
+   这正是要量的东西，不是猜测；
+② 发火者进配对门：**128 簇 × 镜像双座＝256 局**，门槛不动（每簇中位 |Δ|>500 金币**且** >2SE），
+   资助线 **＋700/簇**（操作者 09-28 定）；**功效是现算的**：一条真实边的簇内散布 sd≈3,872 金币
+   ⇒ 128 簇 se≈342、2se≈684 ⇒ 700 金币正好在分辨边界上，更少测不到、更多是浪费；
+③ **闭轴不自行重开**：`dead_stock`／`terminal_liquidation` 的机制上界已量到接近零（季末未售存货中位 0、
+   均值 64 金币）；`room_guard`／`clamp_sells` 碰的是"日界删除货件"那条**按旧 2,000/簇 线关掉**的轴
+   （它实得中位 996、均值 1,065 金币——在 700 线今天这条关法的前提已变，但**重开归操作者裁定**）
+   ⇒ 这四层本卡只跑①（可达性，不涉胜负），**②只跑不在闭轴上的 `budget_guard` 与 `front_run`**；
+④ class `PRODUCTION_CANDIDATE`：若某臂过门且 ≥＋700/簇 ⇒ 打包＋发布验证，**上传命令交给操作者**（上传/换槽归他）；
+   全不发火或全不过门 ⇒ 就地停并报 `STOP_AND_REPORT`；
+⑤ 预算：发火 7×8＝56 局 ＋ 门 ≤2×256＝512 局 ⇒ **≤568 局**，8 worker（本机 32 逻辑核、14:1xZ 实测空闲 6.1 GB）。
+
+
 #### 4.55 判定（2026-09-29T15:0xZ，`DIAGNOSTIC`＝假设发生器，判完即停）
 
 **普查跑完了**：364 个可加载入库件 × 4 种子（带次 34000-34003）对 `pass` ＝ **1,456 局**，
