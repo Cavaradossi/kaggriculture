@@ -1,0 +1,37 @@
+{
+ "kind": "divergence-price-per-step",
+ "source": "tools/divergence_price_per_step.py src/agent/experiments/results/action-divergence-in-thin-losses/divergence_own179.json src/agent/experiments/results/action-divergence-in-thin-losses/divergence_v93_all33.json --out src/agent/experiments/results/action-divergence-in-thin-losses/step_price.json",
+ "games": 190,
+ "anchor_identical_play": {
+  "games": 12,
+  "max_abs_gap": 100.0,
+  "gaps": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -100,
+   0
+  ]
+ },
+ "slope": {
+  "n": 178,
+  "coins_per_divergent_step_median": 8.682,
+  "coins_per_divergent_step_mean": 28.502,
+  "coins_per_divergent_step_first_quartile": 3.563,
+  "coins_per_divergent_step_third_quartile": 24.195,
+  "games_with_no_divergent_step_are_excluded": 12
+ },
+ "caveats": [
+  "a divergent step is a property of the pair, not of us: the replay cannot say whether the step was a better choice or merely a different one, so this slope is not a difficulty score",
+  "the ratio is computed per game and summarised by a median, because games where a small coin difference rides on many steps would otherwise dominate a mean",
+  "the anchor band is the widest |gap| observed among games whose two seats chose identically on every step; it is an observed floor of the engine's own asymmetry, not a bound, and it grows with samples",
+  "coin differences and step differences share an opponent: a different programme both diverges more and earns differently, so the slope mixes the two and is not a causal effect of changing one step"
+ ]
+}
