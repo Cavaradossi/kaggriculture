@@ -34,6 +34,8 @@
 - 制度：`AGENTS.md` 的 **Sprint regime**；资助线 +700/簇（`docs/ROUTE.md`）。
   **本支没有 `PLAN_READY`、没有在跑的生产候选 ⇒ 交 `STOP_AND_REPORT`。**
   仍归操作者：槽位内容、上传执行、带次登记、`restore_eligible`、`current_incumbent_artifact_id`、push。
+  **今天把最后一条恢复路径实测了一遍**（§4.63）：注册表 `current_incumbent_artifact_id` 现在是 `null`、
+  33 行里没有 v9-3 这一行 ⇒ **此刻任何 `incumbent_restore` 都会被 guard 拒**；补行＋翻两个字段即放行。
 
 **此前组合（2026-09-28T22:49Z，第24卡收口；上一段 20:56Z 的外部代码筛查结论仍成立，本段取代其"下一步"与所有强弱表述）**
 两张本地决策表用的边**被证明不可相加**，并且其中一条"过门"边是**仪器错入口**造出来的：
@@ -837,7 +839,31 @@ V53 内嵌末七拍模拟器不支持完整赛季；公开 C++ 高速引擎仍�
 (b) 每天 5 次的额度怎么花（现查 `competitions submission-limits`，UTC 00:00 重置）；
 (c) 我这边还剩工程与发布链：把本支合进 main、提交标签、档案回写。
 
+### 4.63 发布链体检：v9-3 的字节仍可重现，但**恢复入口今天被注册表挡住**（2026-09-29T19:5xZ，0 引擎局）
+
+证据 `src/agent/experiments/results/v93-restore-path-check/check.json`；全部只读，`replay_catalog/submission_artifacts.json` 一个字节没改。
+
+**① 提交出去的字节仍能从仓库重算出来。** `dist/candidate-v9-3-36812d632b18.tar.gz` 的文件 SHA-256 ＝
+`c98a1792fbb7a107806c536a55b883a95404b0f8019732f8ee41e688bd24dc77`，与 `docs/SUBMISSIONS.md` 给
+`56662072`/`56683565` 记的 package 值逐位相同。`tools/submission_guard.py` 现算三份 canonical：
+v1 `d0e28c13e53fed74…684088`、v2 `4f5cf7cc90510cd9…2354ba`、v3 `5aba3cf0e37b945b…afb93cb`
+（**v3 与文档记录一致** ⇒ 拿 v3 做恢复校验是对的口径）。
+
+**② 但恢复这条路现在是堵的。** 注册表 33 行里**没有 v9-3 这一行**，顶层
+`current_incumbent_artifact_id = null`。按 `submission_guard.py:114-115`，`incumbent_restore` 第一件事就是读它 ⇒
+用真注册表跑一次（`--confirm-restore`、带 v3 哈希、`--latest-two` 填不含 v9-3 的两个带次）：**exit 2，
+reason 原文 `restore requires registry current_incumbent_artifact_id`**。
+
+**③ 补完之后是同一条命令放行。** 把 ①的那一行补进 `.scratch` 里的注册表副本、并把 `restore_eligible` 置 `true`
+（**这两个字段归操作者**，真实注册表未动），同参数重跑：**exit 0，`operator-confirmed restore of registry current incumbent`**。
+⇒ 恢复链上除了"注册行 ＋ 那两个字段的赋值"之外没有别的东西挡着；现在挡着的正是唯一需要人拍板的那两件。
+
+**现读（捕获 2026-09-29T19:51Z，引用前重看现查）**：latest-two ＝ `56683565`（v9-3，publicScore **1597.0**）
+＋ `56682503`（e9f4，**1511.9**），队分取较大者；额度今日已用 4、**剩 1**，00:00Z 重置。
+同一份 v9-3 字节在 04:03Z 那一次窗口读到 **1650.9**——两个数分属不同时刻与不同对手池，**不得相减、不得据此排序**（红线一／红线四）。
+
 ### 4.0 第66卡登记（卡号暂定，并行会话会重排）：一拍只改一个动作，理论上最多能挣多少（`CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`，lane `learning`，分支 `exp/win/single-step-deviation-ceiling`）
+
 
 | 卡 | 状态 | class | method_family | decision_scope | deployment_form | 预算 |
 |---|---|---|---|---|---|---|
