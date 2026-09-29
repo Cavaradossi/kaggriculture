@@ -1,0 +1,26 @@
+Loading environment open_spiel_env failed: No module named 'pyspiel'
+episode 115134701 seed 1707927699 ['prvsiyan', 'OnlyFarms']
+reproduces: True  recorded [109080.0, 108980.0] engine [109080.0, 108980.0]  steps 720 statuses ['DONE', 'DONE']
+recorder daily closure: days_checked=60 ok=True refused_orders=82 rows=4784
+
+item            our u their u    our $  their $  our $/u their $/u      gap  units term  price term
+CARROT            113     113     4863     4863     43.0      43.0        0           0           0
+EGG                93      93     4998     4998     53.7      53.7        0           0           0
+FERTILIZER        339     339    15500    15598     45.7      46.0       98           0          98
+MELON              72      72    14267    14267    198.2     198.2        0           0           0
+MILK              245     245    24038    24062     98.1      98.2       24           0          24
+STRAWBERRY        249     249    49927    49927    200.5     200.5        0           0           0
+WHEAT             391     391    15506    15506     39.7      39.7        0           0           0
+WOOL               99      99     5490     5468     55.5      55.2      -22           0         -22
+
+seat 1 (OnlyFarms) sell orders aborted by item: {'CARROT': 1, 'EGG': 1, 'FERTILIZER': 13, 'MILK': 11, 'STRAWBERRY': 5, 'WHEAT': 5, 'WOOL': 4}
+seat 1 issued beyond the per-turn cap: 0
+seat 1 committed minus issued units, most negative first: [(-2019, 'FERTILIZER'), (-50, 'MILK'), (-36, 'WHEAT'), (-27, 'WOOL'), (-21, 'STRAWBERRY'), (-4, 'CARROT')]
+
+seat 0 (prvsiyan) sell orders aborted by item: {'CARROT': 1, 'EGG': 1, 'FERTILIZER': 13, 'MILK': 11, 'STRAWBERRY': 5, 'WHEAT': 5, 'WOOL': 4}
+seat 0 issued beyond the per-turn cap: 0
+seat 0 committed minus issued units, most negative first: [(-2019, 'FERTILIZER'), (-50, 'MILK'), (-36, 'WHEAT'), (-27, 'WOOL'), (-21, 'STRAWBERRY'), (-4, 'CARROT')]
+
+held at the last step       ours  theirs
+  shed units                   0       0
+  backpack units               0       0
