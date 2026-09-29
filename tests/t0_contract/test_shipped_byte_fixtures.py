@@ -47,28 +47,65 @@ def test_every_pinned_fixture_is_a_registered_shipped_member():
 MEASURED = ROOT / "src/agent/experiments/fixtures/measured_bytes"
 
 
-def test_measured_bytes_are_pinned_again_their_own_crlf_and_again_their_card():
-    """A measured byte must still hash to the prefix its card quotes, and must not be a shipped member.
+PINS = MEASURED / "pins.json"
 
-    I learned this by breaking it: I first pinned the 4.43 challenger under shipped_bytes/, and
-    test_every_pinned_fixture_is_a_registered_shipped_member correctly failed, because that directory
-    promises "this rebuilds an uploaded package". The challenger has never been uploaded, so it lives
-    here instead, under the same no-conversion rule, with its own invariant.
-    """
-    research = (ROOT / "docs/RESEARCH.md").read_text(encoding="utf-8")
-    members = _member_hashes()
-    files = sorted(MEASURED.glob("*.py"))
-    assert files, "no measured bytes pinned; a card that measures a payload off-disk leaves no reproducible byte"
-    for path in files:
+
+def check_measured_pins(pins, members, research):
+    """Return every way the declared measured-byte roster fails to hold. Empty list means it holds."""
+    problems = []
+    for pin in pins:
+        name = pin.get("file")
+        path = MEASURED / name
+        if not path.exists():
+            problems.append("%s is declared but not on disk" % name)
+            continue
         raw = path.read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
-        assert b"\r\n" not in raw, "%s came out of checkout with CRLF" % path.name
-        assert digest not in members, (
-            "%s hashes to %s and that IS a registered shipped member; it belongs under shipped_bytes/"
-            % (path.name, digest[:12]))
-        assert digest[:12] in research, (
-            "%s hashes to %s but no card in docs/RESEARCH.md quotes that prefix, so nothing claims this byte"
-            % (path.name, digest[:12]))
+        if b"\r\n" in raw:
+            problems.append("%s came out of checkout with CRLF" % name)
+        if digest != pin.get("sha256"):
+            problems.append("%s hashes to %s, roster says %s"
+                            % (name, digest[:12], str(pin.get("sha256"))[:12]))
+        if digest in members:
+            problems.append("%s is a registered shipped member and belongs under shipped_bytes/" % name)
+        if digest[:12] not in research:
+            problems.append("%s (%s) is quoted by no card in docs/RESEARCH.md" % (name, digest[:12]))
+    return problems
+
+
+def test_the_measured_byte_roster_matches_the_directory():
+    """The roster, not "is the directory non-empty", is what makes an off-disk measurement reproducible.
+
+    The old assertion was `assert files`, which a byte promotion silently breaks: `36812d632b18` was
+    uploaded on 2026-09-29, so its pin had to move to shipped_bytes/, and "the directory is empty" became
+    a false report about the research rather than a real defect. A declared roster is stronger: it names
+    every byte a card measures off-disk, so a missing file, a stale hash, a promoted byte left behind, or
+    a pin no card quotes each fail on their own.
+    """
+    pins = json.loads(PINS.read_text(encoding="utf-8"))["pins"]
+    research = (ROOT / "docs/RESEARCH.md").read_text(encoding="utf-8")
+    assert check_measured_pins(pins, _member_hashes(), research) == []
+    assert {path.name for path in MEASURED.glob("*.py")} == {pin["file"] for pin in pins}, (
+        "a .py file sits in measured_bytes/ without a roster entry, or an entry has no file")
+
+
+def test_a_stale_or_promoted_or_unquoted_measured_pin_is_reported(tmp_path):
+    """Each way the promise can break must be visible, otherwise the roster is decoration."""
+    (MEASURED / "roster_probe.py").write_bytes(b"x = 1\n")
+    try:
+        digest = hashlib.sha256(b"x = 1\n").hexdigest()
+        shipped = {digest}
+        assert any("shipped member" in problem for problem in
+                   check_measured_pins([{"file": "roster_probe.py", "sha256": digest}], shipped, digest))
+        assert any("not on disk" in problem for problem in
+                   check_measured_pins([{"file": "roster_missing.py", "sha256": "0" * 64}], set(), "abc"))
+        assert any("hashes to" in problem for problem in
+                   check_measured_pins([{"file": "roster_probe.py", "sha256": "0" * 64}], set(), digest))
+        assert any("no card" in problem for problem in
+                   check_measured_pins([{"file": "roster_probe.py", "sha256": digest}], set(), "nothing"))
+    finally:
+        (MEASURED / "roster_probe.py").unlink()
+
 
 
 def test_the_no_conversion_rule_covers_both_pinned_directories():

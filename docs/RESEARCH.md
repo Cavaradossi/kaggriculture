@@ -36,15 +36,43 @@
   而 4 份接管复合格读到 **104,474…105,021（se 1,588-3,114，n=64-192，只覆盖 2-6 个考官）**，
   即比 nb3 高 **+2,258…+2,805 但只差 0.7-1.8 个 se 且对手覆盖不平衡** ⇒ **是线索不是结果**；
   它的验证集只有同日四支线上包，**不足以立为仪器**，批准与否归操作者。
-现查在槽两支（**2026-09-29T02:29:30Z 面板**，`replay_catalog/references/live_slot_strength_panel_2026-09-29T0229Z.json`
-＋ 09-28T18:47:17Z 面板 ＋ 20:33Z 列表 ＋ 21:43:54Z 快照）＝`56646184`（v53 本体，74 场现握胜率 **0.450**，se 0.079，
-中位差 **−174**，榜分 1512.4，**trajectory=falling**）＋`56642868`（关阀字节，76 场 **0.600**，se 0.077，中位差 **+287**，
-榜分 1622.9，climbing）；被 16:03Z 那次上传挤出的 `56632891`（nb3）84 场 **0.525**、中位差 +248、榜分 1726.5 仍在涨。
-⇒ **槽内两支的强弱差在现读里是 0.600 对 0.450**（各自 se 0.077-0.079 ⇒ 相差约 1.4 个合并 se，未分辨，但方向与我们
-本地直读一致：关阀是本池最强字节）。**剩余窗口 45.5 小时**（截止现查 `2026-09-30 23:59:00` UTC＝北京 10-01 07:59；
-命令 `python tools/kaggle_cli.py competitions list -s kaggriculture -v` 读 `deadline` 字段，别用心算）；
-同一条查询现查 **userRank 2170／队数 10,142**（09-26 那次读的是 1653 ⇒ 这两天在往下走），攒局速率 7-8 场/时。
-**要在终评窗口里同时留关阀与 nb3，唯一办法是让这两支成为截止前的最后两次上传**（算术见 `docs/ROUTE.md` §"槽位驱逐算术"），
+现查在槽两支（**2026-09-29T04:26:53Z 面板**，`replay_catalog/references/live_slot_strength_panel_2026-09-29T042712Z.json`；
+本段**取代** 02:29:30Z 那一段的"槽里是哪两支／强弱／剩余窗口／名次"，旧段的本地边仍成立）：
+
+- **latest-two 已换人**：`competitions submissions -c kaggriculture --csv`（同刻现查）按 `date` 排最新的两条＝
+  **`56662072`（v9/3 字节 `36812d632b18`，上传 `2026-09-29 04:03:58Z`，publicScore 703.6）**＋
+  `56646184`（v53 本体，1507.4，74→77 场，现握胜率 **0.400**、se 0.077、中位差 **−188**、falling）。
+  ⇒ **`56642868`（关阀 `75fa1c89dde4`）被这次上传挤出了 latest-two**，它 04:26:53Z 的现读仍是
+  **80 场、现握 0.550、se 0.079、中位差 +206、climbing、榜分 1607.1**；
+  `56632891`（nb3 `e9f4024bd018`）84 场 0.525、中位差 +248、**榜分 1726.5、climbing**，同样不在槽。
+  **我此前在 §4.46 写的"`36812d632b18` 从未上线"已被这次上传作废**，那句话就地更正；§4.46 准备好的那条命令显然已被人执行。
+- **代价是可算的，不是猜测**：榜面队分取 latest-two 里较好的那一支——
+  04:26:53Z 的 `competitions leaderboard -d` 解包现读 **OnlyFarms 榜分 1507.4／第 2502 名**（10,144 队），
+  即 max(703.6, 1507.4)；02:29:30Z 那次读到的是 1622.9（＝关阀）／userRank 2170。
+  ⇒ **换进去的这一支把展示分从 1622.9 压到 1507.4（−115.5）**；名次 2170→2502 里有别人移动的成分，不作单一归因。
+  **但 `56662072` 只有 23 分钟龄、未进面板 40 场下限**，按 AGENTS.md"上传后至少 2 小时＋足够公开局"，
+  **现在不能判它好坏**，只能说它把更强的两支挤了出去。
+- **还剩 43.6 小时**（现查 `python tools/kaggle_cli.py competitions list -s kaggriculture -v` 的 `deadline`
+  ＝`2026-09-30 23:59:00` UTC，脚本算差 `(dt-now)/3600 = 43.6 h`；**不许心算**；
+  注意这条 CSV 的 `reward` 字段含逗号，naive `split(',')` 会错列，用 `csv` 模块）。
+- **唯一还能动榜分的动作，以及它的形状**：终评只看截止前**最后两次上传**在截止后产生的公开局，
+  所以要把现读最强的两支（关阀 0.550／nb3 0.525，都 climbing）放回窗口，唯一办法是让**这两支成为最后两次上传**。
+  两支都是**已在册字节的确切重传**（盘上有包：`dist/candidate-valve-off-75fa1c89dde4.tar.gz`、
+  `dist/candidate-e9f4024bd018.tar.gz`，`package_on_disk` 两项在面板里都是 `true`），
+  因此要先解 `submission_guard` 的"exact package was already submitted"，而这需要操作者点名
+  `current_incumbent_artifact_id` 并把这两行的 `restore_eligible` 翻 true（**现在都是 false**，
+  `replay_catalog/submission_artifacts.json` 现查 `grep -c '"restore_eligible": true'`）。
+- **给操作者的命令（我不执行任何上传／翻旗／push）**：
+  1. 现查状态与额度：`python tools/kaggle_cli.py competitions submissions -c kaggriculture --csv > .scratch/subs.csv`
+     ＋ 本仓 `tools/submission_episode_snapshot.py` ＋ `tools/live_slot_strength_panel.py`（四条命令拼写在 `docs/HANDOVER.md` §2）。
+  2. 翻旗与命名 incumbent 之后，逐支跑门再传：
+     `python tools/submission_guard.py dist/candidate-valve-off-75fa1c89dde4.tar.gz --role incumbent-restore --artifact-id ART-OSS-SHEPHERDS-BASE-VALVE-CLOSED-20260928 --confirm-restore`
+     `python tools/kaggle_cli.py competitions submit kaggriculture -f dist/candidate-valve-off-75fa1c89dde4.tar.gz -m "valve restore"`，
+     然后对 `candidate-e9f4024bd018.tar.gz`（`ART-OSS-MELON-CHASSIS-POPULATION-STEP-192-TAKEOVER-20260928`）重复一遍，
+     **顺序＝先关阀、后 nb3**，让最后两次落在想要的两支上。
+  3. 时间上留够观察窗：`56662072` 至少等到 06:04Z 之后再用它的读数判断要不要保留它；
+     若它的现握胜率爬不上来，第 2 步就是净收益；若它爬上来，第 2 步只是把展示分从 1507.4 抬回 1607-1726 档。
+
 **槽内是哪两支、传不传、push、带次登记、`restore_eligible` 归操作者。**
 本节下面 20:56Z／09-27／09-26 的段落是当时的授权与观察；"唯一就绪项＝§4.18""基座候选…melon 线 `3a6f9948ab10` 备选"
 两句已被 `docs/ROUTE.md` §1 的身份纠正取代。§4.36 与 §4.37 的正文在并行支 `exp/win/valve-state-switch` 上，尚未合进 main。

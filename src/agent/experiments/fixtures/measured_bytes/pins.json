@@ -1,0 +1,12 @@
+{
+ "kind": "measured_byte_pin_roster",
+ "owner": "the card that measures a payload it does not ship",
+ "responsibility": "declares every byte that a current card measures off-disk and pins under this directory, so the directory can be checked against a promise instead of against 'is it non-empty'",
+ "update_trigger": "any commit that adds, removes or promotes a file under src/agent/experiments/fixtures/measured_bytes/",
+ "retire_when": "no card measures an off-disk payload any more",
+ "rule": "a byte that has been uploaded does not belong here; it goes to shipped_bytes/, which promises a rebuild of an uploaded package",
+ "pins": [],
+ "history": [
+  "2026-09-29: v9_3_layer_stack_main.py (member main.py sha256 36812d632b18...) left this roster because submission 56662072 uploaded exactly those bytes, so the pin is now a shipped member under shipped_bytes/. Nothing else in the repository measures an off-disk payload, so the roster is empty and that is a declared state, not a missing pin."
+ ]
+}
