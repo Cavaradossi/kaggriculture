@@ -14,6 +14,7 @@ Two questions this answers, both raised by the 2026-09-28 correction (a 513-clus
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -31,12 +32,20 @@ from kaggle_environments.agent import get_last_callable  # noqa: E402
 
 
 def payload_files(payloads):
+    """One (key, target) per payload file, where the key is the ladder's own handle for it.
+
+    The key used to be `path.stem[:12]`. Measured 2026-09-29: four payloads staged on 09-26 share the
+    first twelve characters of their names (`arrivals20260926_*`), so the truncated key made four
+    different files indistinguishable in the report and unjoinable against cache rows, which are named
+    by the full stem. The content hash is reported beside the key instead: identical bytes are then
+    visible as copies without the file name carrying identity.
+    """
     out = []
     for path in sorted(Path(payloads).glob("*")):
         if path.is_file() and path.suffix == ".py":
-            out.append((path.stem[:12], path))
+            out.append((path.stem, path))
         elif path.is_dir() and (path / "main.py").exists():
-            out.append((path.name[:12], path / "main.py"))
+            out.append((path.name, path / "main.py"))
     return out
 
 
@@ -85,7 +94,9 @@ def audit(payloads, stems=None):
         if stems and stem not in stems:
             continue
         got = entry_pair(path)
-        rows.append({"payload": stem, **got,
+        rows.append({"payload": stem,
+                     "content_sha12": hashlib.sha256(path.read_bytes()).hexdigest()[:12],
+                     **got,
                      "differs_from_agent": bool(got["status"] == "ok" and got["positional_entry"]
                                                 != got["module_agent"])})
     return rows
