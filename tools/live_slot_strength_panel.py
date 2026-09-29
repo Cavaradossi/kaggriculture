@@ -14,7 +14,8 @@ Inputs are two files produced by read-only Kaggle calls:
   * a snapshot from tools/submission_episode_snapshot.py (public episodes, own-seat games excluded)
 
 Outputs one JSON document carrying captured_at (the snapshot's time), panel_built_at (this run's
-time), source and kind, plus a table on stdout. This tool
+time), built_from (which commit and branch of this repository ran the tool), source and kind,
+plus a table on stdout. This tool
 never touches the network and decides nothing: the slot choice belongs to the operator.
 
 Run:  python tools/live_slot_strength_panel.py --submissions <list.csv> --snapshot <snapshot.json>
@@ -28,11 +29,31 @@ import csv
 import json
 import math
 import statistics
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def built_from(root=ROOT):
+    """Which checkout's code produced this document.
+
+    A tool run from a linked worktree or from a main checkout that is parked on an experiment branch
+    writes a file indistinguishable from a main run, so the reading has to name its own source.
+    """
+
+    def git(*args):
+        try:
+            done = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, timeout=20)
+        except Exception:
+            return ""
+        return done.stdout.strip() if done.returncode == 0 else ""
+
+    return {"commit": git("rev-parse", "HEAD") or "unknown",
+            "branch": git("rev-parse", "--abbrev-ref", "HEAD") or "unknown",
+            "worktree": str(root)}
 CONVERGED_WINDOW = 40
 
 
@@ -237,6 +258,7 @@ def main() -> int:
         "kind": "live_slot_strength_panel",
         "captured_at": snapshot.get("captured_at"),
         "panel_built_at": datetime.now(timezone.utc).isoformat(),
+        "built_from": built_from(),
         "source": f"{snapshot_command} ; then " + " ".join(["python", shown] + sys.argv[1:]),
         "team_id": snapshot.get("team_id"),
         "team_name": snapshot.get("team_name"),

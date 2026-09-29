@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -133,6 +134,14 @@ def test_the_written_document_names_both_the_data_time_and_the_time_it_was_built
     built = datetime.fromisoformat(document["panel_built_at"])
     assert built.tzinfo is not None and built > CAPTURED
     assert document["statistic"]["panel_built_at"] == "when this document was assembled from the snapshot"
+    # A reading taken by a tool on another branch looks exactly like one taken from main. That happened
+    # on 2026-09-29: the main checkout was parked on an experiment branch whose copy of this tool
+    # predates `panel_built_at`, so the file it wrote had no build time at all. The artifact must say
+    # which commit and branch produced it, or provenance cannot be checked afterwards.
+    built_from = document["built_from"]
+    assert re.fullmatch(r"[0-9a-f]{40}", str(built_from["commit"])), built_from
+    assert built_from["branch"], built_from
+    assert Path(built_from["worktree"]).is_dir(), built_from
 
 
 def test_a_worse_recent_window_is_reported_as_a_decline_not_as_a_level():
