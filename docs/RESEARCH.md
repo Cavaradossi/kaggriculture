@@ -68,6 +68,30 @@
   给 **deadline `2026-09-30 23:59:00` UTC、teamCount 10,147、userRank 2118**，脚本算差 **还剩 41.9 小时（1.75 天）**。
   06:02:31Z `competitions submission-limits`：**今日已用 1、今日剩 4、终身 73**。
   两次队分/名次读数相差 22 分钟且不同接口（榜面 zip 1646.3 对 list 的 userRank 2118），**不要混用**。
+- **现役包的归档本轮从"只活在研究工作树里"救回来了（06:47Z 做并逐位验证）**：
+  `candidate-v9-3-36812d632b18.tar.gz` **原先只在** `D:/project/kaggriculture-wt/v9-3-release-readiness/dist/`
+  （`dist/` 不被跟踪），主检出 `dist/` 里**没有** ⇒ 那棵工作树一旦被裁掉（09-27 那轮治理就删过 5 棵），
+  队分最高那支就只能靠重建才能再传。已 `cp -p` 到 `D:/project/kaggriculture/dist/`（**原文件留在原地未删**），
+  并验证四件事：**tar sha256 `c98a1792fbb7a107806c…` ＝ registry `package_sha256`**；
+  包内成员只有 `main.py`，其 sha256 `36812d632b18` ＝ registry `member_main_sha256` ＝ Git 里钉住的
+  `src/agent/experiments/fixtures/shipped_bytes/v9_3_layer_stack_main.py`；
+  按平台位置入口现算 `fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f` ＝ registry 那一枚
+  （选中入口 `ig_agent`，种子 424242/777001）。
+  ⇒ **现在再传这支不需要任何构建步骤**（命令归操作者执行）：
+  `python tools/kaggle_cli.py competitions submit kaggriculture -f D:/project/kaggriculture/dist/candidate-v9-3-36812d632b18.tar.gz -m "v9/3 36812d632b18 resubmit"`。
+  这是**同字节重传** ⇒ 本轮实测 `--role challenger` 返回
+  `allowed: false`、`reason: "exact package was already submitted"`、`duplicate_artifact_ids: [ART-SELF-V9-3-…]`；
+  要走 `--role incumbent_restore` 得先把 registry 的 `current_incumbent_artifact_id` 指到
+  `ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929` 并把该行 `restore_eligible` 翻真（现读 `null`／`false`），
+  门是这条（现算 `--incumbent-sha256` 要用 **canonical v3 全长值**
+  `5aba3cf0e37b945b70ee8319b4ffc5a848b52ed5ec978aec880aa39b6afb93cb`，不是 `package_sha256`）：
+  `python tools/submission_guard.py D:/project/kaggriculture/dist/candidate-v9-3-36812d632b18.tar.gz
+  --role incumbent_restore --artifact-id ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929
+  --latest-two <现查两条> --incumbent-id ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929
+  --incumbent-sha256 5aba3cf0e37b945b70ee8319b4ffc5a848b52ed5ec978aec880aa39b6afb93cb
+  --incumbent-sha256-version v3 --behavior-fingerprint fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f
+  --num-allowed-now <现查剩余> --confirm-restore`。
+  **本轮没动 registry、没翻任何旗、没上传任何东西**。
 - **奖牌区读数已入库（§4.50，0 引擎局）**：自家 715 场按对手名次分桶 ⇒
   **打奖牌区 0.302（212 场）对区外 0.430（470 场）**，且**对奖牌区中位只差 −299、11 场逐位平**，
   而奖牌区互打 257 场中位差 **4,071、0 平** ⇒ **现役包在强手带里是"硬币负的输法"**。
