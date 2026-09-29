@@ -822,7 +822,8 @@
   {
    "artifact_id": "ART-OSS-MELON-CHASSIS-POPULATION-STEP-192-TAKEOVER-20260928",
    "submission_ids": [
-    "56632891"
+    "56632891",
+    "56682503"
    ],
    "canonical_sha256": "59c38bcb951d431e57a2a0b3139dfb24b6ade2885a3c9c090caf9e201576a8bb",
    "canonical_sha256_v1": "2939b35a286f63dea202af62dfed124b1cc5ed482cbad7de5a64467e399fbc6d",
@@ -838,7 +839,8 @@
    "evidence": "docs/SUBMISSIONS.md 2026-09-28 section; src/agent/experiments/results/nb3-versus-held-powered/powered_edge.json; src/agent/experiments/results/nb3-versus-top-two-edges/last_two_edges.json; src/agent/experiments/results/base-ridge-head-gate/takeover_gate_band9800.json",
    "note": "Uploaded 2026-09-28T07:12:36Z by the operator. Melon-thin chassis a46d3f67db60 handing over to population 98df1455ad92 at step 192. The CLI message said 'base-donor family', which is wrong: the donor is population; the bytes and hashes above are the measured object. Local edges: pipe18 +19,116, population/v15 +15,920, melon chassis +3,152 (16 clusters, cleared), v53 +664 (513 clusters, cleared), held package +738 (513 clusters, cleared by 13.8 over 2SE), base -86 (513 clusters, tie within +-239). Evicted 56506987 from latest-two. restore_eligible left false: flipping it is the operator's call.",
    "package_commit": "b615f4c",
-   "package_commit_scope": "the commit that pinned the clone-reproducible shipped byte; not a Kaggle build step"
+   "package_commit_scope": "the commit that pinned the clone-reproducible shipped byte; not a Kaggle build step",
+   "resubmit_note": "56682503 (uploaded 2026-09-29T16:52:44Z) is the same package bytes as 56632891 (package_sha256 ac0f20858fb184ea... recorded in both ledger rows). Its upload basis in the ledger quoted a 7W/1L-cluster edge of +1,558; the 1,154-cluster, three-band recheck in docs/RESEARCH.md section 4.45 reads -1,427/-1,311/-1,303 against the same anchor, so the basis is retracted and this byte stays COMPLETE_OBSERVED_NOT_PROMOTED."
   },
   {
    "artifact_id": "ART-OSS-SHEPHERDS-BASE-VALVE-CLOSED-20260928",
@@ -864,7 +866,8 @@
   {
    "artifact_id": "ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929",
    "submission_ids": [
-    "56662072"
+    "56662072",
+    "56683565"
    ],
    "canonical_sha256": "5aba3cf0e37b945b70ee8319b4ffc5a848b52ed5ec978aec880aa39b6afb93cb",
    "canonical_sha256_v1": "d0e28c13e53fed74ca0419f2bc32da60ec5472e9b8f3e291e3757c7dd1684088",
@@ -881,7 +884,29 @@
    "note": "Public V39 Apache chassis plus the appended v9 layers (RACEPX gate, RACE reservation from step 192, COURIER, CARROT, HERD). The callable the platform binds is ig_agent, so behavior_fingerprint is the positional one from fingerprint_positional.json; the name-rule fingerprint for the same bytes is different on purpose. Uploaded 2026-09-29T04:03:58.587Z as 56662072. Archive bytes were built in worktree D:/project/kaggriculture-wt/v9-3-release-readiness (dist/ is untracked), so identity is asserted through the member main.py sha256 rather than through a tracked file. At capture 2026-09-29T04:26:53Z publicScore 703.6 with fewer than 40 public games: no win-rate reading exists yet and the two-hour observation rule in AGENTS.md applies. This upload displaced 56642868 (valve byte) from latest-two and lowered the displayed team score from 1622.9 to 1507.4 (live_slot_strength_panel_2026-09-29T0229Z.json versus live_slot_strength_panel_2026-09-29T042712Z.json). restore_eligible stays false: no restore without the operator naming current_incumbent_artifact_id.",
    "package_commit": "82abc2d",
    "package_commit_scope": "the commit that pinned the clone-reproducible shipped byte; not a Kaggle build step",
-   "behavior_fingerprint_note": "Reproduces only under `tools/fingerprint_v1.py --entry-rule positional`, which is that tool's default on main. The same archive measured with the by-name rule gives fingerprint_v1:db1c0821005283b0:4955d0d4bb22169c, because this byte's live entry is `ig_agent`, not the callable named `agent`; three repeats of each run were stable, so the package is deterministic and only the entry selection differs. Measured 2026-09-29T12:14Z from dist/candidate-v9-3-36812d632b18.tar.gz (package_sha256 c98a1792fbb7...) and from the committed fixture blob at src/agent/experiments/fixtures/shipped_bytes/v9_3_layer_stack_main.py, whose sha256 equals member_main_sha256 above."
+   "behavior_fingerprint_note": "Reproduces only under `tools/fingerprint_v1.py --entry-rule positional`, which is that tool's default on main. The same archive measured with the by-name rule gives fingerprint_v1:db1c0821005283b0:4955d0d4bb22169c, because this byte's live entry is `ig_agent`, not the callable named `agent`; three repeats of each run were stable, so the package is deterministic and only the entry selection differs. Measured 2026-09-29T12:14Z from dist/candidate-v9-3-36812d632b18.tar.gz (package_sha256 c98a1792fbb7...) and from the committed fixture blob at src/agent/experiments/fixtures/shipped_bytes/v9_3_layer_stack_main.py, whose sha256 equals member_main_sha256 above.",
+   "resubmit_note": "56683565 (uploaded 2026-09-29T17:40:55Z) is the same package bytes as 56662072: the ledger records package c98a1792fbb7a107... for both, and the retained archive dist/candidate-v9-3-36812d632b18.tar.gz hashes to the package_sha256 above. It is an exact resubmit, not a challenger, and it is the byte the operator would name if this lineage became current_incumbent_artifact_id."
+  },
+  {
+   "artifact_id": "ART-CLAMP-SELLS-GUARDED-20260929",
+   "submission_ids": [
+    "56681645"
+   ],
+   "canonical_sha256": "1578b6c7dc1b44f2e3c3493897aff5ff6157dc10cf545d95093dbca4dc5990f3",
+   "canonical_sha256_v1": "8260366726207157a68bdd808b28d9bc8238e51d0821dcca6a4c3f8902749bf6",
+   "canonical_sha256_v2": "4f3420c342314d1a87afd5b977619ca5b7aefb874145775b45ca6c72712f6344",
+   "canonical_sha256_v3": "1578b6c7dc1b44f2e3c3493897aff5ff6157dc10cf545d95093dbca4dc5990f3",
+   "source_sha256": "3a7dd74daeae413c3a1b2b090ed3e93ddf41dfb974a1df94d1a04cc1de0a66ef",
+   "member_main_sha256": "3a7dd74daeae413c3a1b2b090ed3e93ddf41dfb974a1df94d1a04cc1de0a66ef",
+   "package_sha256": "11029ee286fbab97ea16012bf1a705a8f5c1e8e4a57c02b49660a4d4f91b7667",
+   "source": "dist/candidate-clamp-sells-guarded-3a7dd74daeae.tar.gz",
+   "behavior_fingerprint": "fingerprint_v1:bcfee419f3dd6fbf:61cf6cd9cca6cfb0",
+   "status": "COMPLETE_OBSERVED_NOT_PROMOTED",
+   "restore_eligible": false,
+   "evidence": "docs/SUBMISSIONS.md 2026-09-29 row 56681645; docs/RESEARCH.md section 4.57; src/agent/experiments/results/guard-layer-firing-gate/",
+   "note": "Uploaded 2026-09-29T16:15:06Z by the operator. Differs from ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929 by two blocks only: _SETTINGS clamp_sells False->True and a 19-line release_agent fallback wrapper, so the shipped member is 3a7dd74daeae... (495,004 B) instead of 36812d632b18... (494,061 B). The same switch measured -22,488/cluster (0/16 same-sign, past 2xSE) against the melon chassis and -1,042 (2/14) against nb3 in docs/RESEARCH.md 4.57, so this byte is a decided loss that was uploaded anyway; it is recorded here so the bytes can be identified, not promoted. Identity rests on the retained dist/ archive, which is untracked, plus the member sha256 the ledger recorded before upload; there is no committed fixture blob for this byte. It displaced 56646184 from latest-two. restore_eligible stays false: no restore without the operator naming current_incumbent_artifact_id.",
+   "hashes_measured_at": "2026-09-29T21:33:57Z",
+   "hashes_measured_by": "python tools/register_fingerprint_v1_backfill.py fingerprint_package + tools.package.canonical_content_sha256_v1/v2/v3 over dist/candidate-clamp-sells-guarded-3a7dd74daeae.tar.gz"
   }
  ],
  "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",

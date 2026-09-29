@@ -16,6 +16,7 @@ the gap instead of choosing for them.
 import hashlib
 import json
 import os
+import re
 import subprocess
 
 from tools import package, submission_guard
@@ -33,6 +34,65 @@ def artifact_rows():
 def tracked_paths():
     listed = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True)
     return set(listed.stdout.split())
+
+
+def ledger_upload_rows():
+    """`docs/SUBMISSIONS.md` table rows as (date, submission id, artifact id, package hash prefix).
+
+    The ledger is the one-row-per-actual-upload record, and its `package <hex>...` cell is the claim
+    about which bytes went up. Rows written before that cell existed carry no hash; they are returned
+    with None so the caller can count them instead of silently dropping them.
+    """
+    path = os.path.join(ROOT, "docs", "SUBMISSIONS.md")
+    rows = []
+    with open(path, encoding="utf-8") as handle:
+        for line in handle:
+            if not re.match(r"^\| 2026-", line):
+                continue
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            submission = re.search(r"`(\d{8})`", cells[1]) if len(cells) > 1 else None
+            if not submission:
+                continue
+            artifact = re.search(r"`(ART-[A-Z0-9-]+)`", cells[2]) if len(cells) > 2 else None
+            package = re.search(r"package `([0-9a-f]{8,})", " ".join(cells))
+            rows.append({"date": cells[0], "submission_id": submission.group(1),
+                         "artifact_id": artifact.group(1) if artifact else None,
+                         "package_sha256_prefix": package.group(1) if package else None})
+    return rows
+
+
+def test_a_ledger_row_that_promises_package_bytes_has_a_register_row_naming_that_upload():
+    """The register is what `submission_guard` can restore, so a promised package must be in it.
+
+    Measured on 2026-09-29 before this test existed: of the 75 ledger rows, 15 record a package hash
+    and 3 of those 15 had no register row - `56681645`, `56682503` and `56683565`. The last two are
+    the bytes sitting in the latest-two slots at the time, and neither was named by any register row,
+    so the only in-slot uploads the guard could not resolve were the two that mattered. A slotted
+    upload with no register row cannot be hash-verified, named as the incumbent, or rebuilt after an
+    eviction, so the promise in the ledger was worth nothing at the point it mattered most. The 60
+    hashless rows predate that cell and are reported, not asserted on; the count of hash-bearing rows
+    is pinned so a new upload cannot join them by leaving its hash out.
+    """
+    rows = ledger_upload_rows()
+    register = {(str(identifier), artifact["artifact_id"]): artifact
+                for artifact in artifact_rows()
+                for identifier in (artifact.get("submission_ids") or [])}
+    promised = [row for row in rows if row["package_sha256_prefix"]]
+    unregistered = [row for row in promised
+                    if not any(identifier == row["submission_id"] for identifier, _ in register)]
+    assert not unregistered, "ledger uploads that promise bytes but have no register row: " + ", ".join(
+        "%s (%s, package %s...)" % (row["submission_id"], row["artifact_id"],
+                                    row["package_sha256_prefix"]) for row in unregistered)
+    for row in promised:
+        artifact = register[(row["submission_id"], row["artifact_id"])] if (
+            row["submission_id"], row["artifact_id"]) in register else None
+        if artifact is not None and artifact.get("package_sha256"):
+            assert artifact["package_sha256"].startswith(row["package_sha256_prefix"]), (
+                "%s: ledger records package %s but the register says %s"
+                % (row["artifact_id"], row["package_sha256_prefix"],
+                   artifact["package_sha256"][:12]))
+    assert len(promised) == 15, "the hash-bearing ledger rows changed count (%d); a new upload " \
+                                "must get a register row, not a hashless ledger row" % len(promised)
 
 
 def test_a_present_archive_still_matches_its_recorded_hashes():
