@@ -1013,6 +1013,53 @@ reason 原文 `restore requires registry current_incumbent_artifact_id`**。
   G0 可达性自证：`takeover_compose.py probe --payload a7cf2d2f321e --seed 9700` ⇒ `chassis_turns 480 / donor_turns 239 /
   fallback_turns 0`、两侧加载无错（`.../late_window_actor_20260929/seam_probe_9700.json`）⇒ 接管缝真的按拍生效。
 
+**判定（2026-09-29T22:1xZ，本卡到此收口，不上传）**：`DECIDED_LATE_WINDOW_ACTOR_NO_GAIN`。
+
+预登记的四条边（带次 **9800-9815**、**16 簇**、镜像双座已按簇平均、统计量＝每簇"对照减候选"的中位，正数＝候选更差；
+产物 `src/agent/experiments/results/late_window_actor_20260929/edge_statistics_9800-9815_with_controls.json`，
+仪器 `tools/oss_panel_edge_statistics.py`）：
+
+| 候选 | 对现役最强 `36812d632b18` | 对跨族考官 `20fe549dd457` |
+|---|---|---|
+| `c37c3e515131`（v9-3 前段→基座后段） | **+2,853.2**／簇 sd 5,066.5 se 1,266.6 2se 2,533.2 同号 16/0 ⇒ **判负过门** | +1,239.5 sd 5,677.0 se 1,419.3 2se 2,838.6 同号 13/3 ⇒ **未分辨** |
+| `a7cf2d2f321e`（基座前段→v9-3 后段） | **+3,895.5** sd 5,154.0 se 1,288.5 2se 2,577.0 同号 16/0 ⇒ **判负过门** | **+2,568.5** sd 5,121.4 se 1,280.3 2se 2,560.6 同号 16/0 ⇒ **判负过门** |
+
+零线附近形态（第 26 条，同样以"候选减对照"重述，负＝候选更差）：四条边的 **p75 全为负**（−196.8 … −2,524.5），
+逐簇胜率份额 0.000／0.000／0.000／0.188 ⇒ 金币与胜率两把尺子同向，第 19 条的冲突不在本卡出现。
+停止条件命中（"两条边都 ≤0"）⇒ 本族连同这一格一起关线，**不上传**。
+
+**两条本卡内加的对照（如实标注 `UNREGISTERED_POSTHOC`：跑之前没先过 `pair_provenance_gate.py`，因此只作诊断，不得用作晋升证据）**：
+
+1. **惰性包装对照 `08ace5868d1c`**（同一模板、同两块 blob、缝推到 step 719 ⇒ 供体永不接管）对纯 v9-3：
+   **8 簇逐簇 0.0、sd 0.0**（`seam_probe`/`wrapper_control_probe_9700.json` 给 `chassis_turns 719 / donor_turns 0 / fallback 0`）。
+   ⇒ 上面那 2,853 与 3,895 **不是打包壳造成的**，是"后半季换一整个行为体"这件事本身的代价。
+2. **同带次双亲复现** `36812d632b18 × 80b97ae30c0f`（第 3 条允许的"新带次复现"，非第三次量同一条边）：
+   **−612.5／簇 sd 1,901.7 se 475.4 2se 950.8 同号 +5/−11 ⇒ 未分辨**。
+   ⇒ 预登记里那条"上界 ≤ |975|"取自带次 `30000-30512` 的 513 簇边，**换到 9800-9815 这条带上双亲根本分不开**，
+   所以它不能用来约束本带的读数；而两个混合体却以 16/16 同号、过 2se 的幅度低于 v9-3。
+   再加两条对基座的边（`c37` 对基座 −1,325.0 未分辨、`a7cf` 对基座 −1,306.8 未分辨）⇒
+   **这两格不是"落在双亲之间"，是掉到双亲之下**，但"之下"这条只有未分辨的边支持，**不得写成"已排除"**。
+
+**我自己的探测代码错了一次，就地留痕**：为快速对照写的一次性脚本把缓存行的 `cash` 当成按 `left`/`right` 排序取数，
+而它实际按**席位**排序（镜像局 `seat=1` 时 `left` 拿的是 `cash[1]`）⇒ 双座互相抵消，把已判负的边报成 0.0
+（症状：同一批 16 簇，脚本报 0、出厂仪器报 +3,113/+1,358/…）。改按 `cash[seat]` 取数后，
+脚本对仪器已发表的 16 个簇值**逐位复现**才继续用。⇒ 本卡所有进文档的数一律由 `oss_panel_edge_statistics.py` 产生。
+
+**随本卡修掉的一处仪器缺陷**：`takeover_compose.py probe` 只把报告 `print` 到 stdout，而引擎的
+`open_spiel_env/pyspiel` 警告**也打在 stdout** ⇒ `probe > 证据.json` 落出来的文件第一行是警告、`json.load` 直接炸
+（本卡三个缝探针件一开始都是坏的）。修法＝工具自带 `--out`（新函数 `write_probe_report`），契约测
+`tests/t0_contract/test_takeover_compose_probe_report.py` 先红（缺函数）后绿，三个件按新通道重生成，
+逐件仍给出 `chassis_turns 480 / donor_turns 239 / fallback_turns 0`（控制件 `719 / 0 / 0`）且 a7cf 那一局现金
+`[94799, 93124]` 与重生成前逐位相同。
+
+**仍然成立的正面产物**：`takeover_compose.py` 现在能一次产出"任一字节作载体 × 任一字节作供体 × 任一时点"的整包交接，
+且自带三项证明（blob 解码核半身分位、缝按拍生效、惰性包装对照 0.0）⇒ 以后要再测这一族，缺的不是仪器。
+**闸门状态**：`pair_provenance_gate.py --left c37c3e515131 --right 80b97ae30c0f --planned-clusters 16
+--sd-from-edge 36812d632b18:80b97ae30c0f` 三条理由全报（缓存 16 行／近 30 节 14 次／**16 簇低于它现算的 20 簇**）。
+最后一条与本卡预登记一致（当时算得 19 簇、2se≈762>700 ⇒ 只报三态）。
+现查（2026-09-29T22:17Z）：额度今日已用 4、剩 1，UTC 00:00 重置；截止 `2026-09-30 23:59` UTC
+＝北京 2026-10-01 07:59，剩 **25.68 小时**（`.venv/Scripts/python.exe tools/kaggle_cli.py competitions list -s kaggriculture --csv`）。
+
 ### 4.0 第66卡登记（卡号暂定，并行会话会重排）：一拍只改一个动作，理论上最多能挣多少（`CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`，lane `learning`，分支 `exp/win/single-step-deviation-ceiling`）
 
 | 卡 | 状态 | class | method_family | decision_scope | deployment_form | 预算 |

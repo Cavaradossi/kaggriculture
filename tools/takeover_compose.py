@@ -81,7 +81,18 @@ def build(carriers, donors, steps, manifest=MANIFEST):
     return 0
 
 
-def probe(payloads, seeds, opponent):
+def write_probe_report(results, out):
+    """Write the probe document to a file, because `kaggle_environments` prints its open_spiel
+    warning on **stdout**: `probe > evidence.json` yields a file that starts with a warning line
+    and cannot be parsed.
+    """
+    path = pathlib.Path(out)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(results, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return path
+
+
+def probe(payloads, seeds, opponent, out=None):
     """Real episodes, read back from inside the composite: which half acted, from which step.
 
     Runs through the same in-process loader the ladder uses, so a composite that acts here is a
@@ -136,7 +147,11 @@ def probe(payloads, seeds, opponent):
             finally:
                 for name in names:
                     sys.modules.pop(name, None)
-    print(json.dumps(results, ensure_ascii=False, indent=1))
+    if out:
+        write_probe_report(results, out)
+    print(json.dumps(dict(rows=len(results),
+                          errors=sum(1 for r in results if 'error' in r),
+                          written=str(out) if out else None), ensure_ascii=False))
     return 0
 
 
@@ -155,11 +170,14 @@ def main():
     parser.add_argument('--opponent', default='80b97ae30c0f')
     parser.add_argument('--manifest', default=str(MANIFEST),
                         help='build: where to write the composite manifest; defaults to the first brief it was written for')
+    parser.add_argument('--out', default='',
+                        help='probe: file to write the report to; required for citable evidence, '
+                             'because the engine prints its open_spiel warning on stdout')
     args = parser.parse_args()
     if args.stage == 'build':
         return build(args.carriers.split(','), args.donors.split(','), [int(v) for v in args.steps.split(',')],
                      pathlib.Path(args.manifest))
-    return probe(args.payload.split(','), [int(v) for v in args.seeds.split(',')], args.opponent)
+    return probe(args.payload.split(','), [int(v) for v in args.seeds.split(',')], args.opponent, args.out)
 
 
 if __name__ == '__main__':
