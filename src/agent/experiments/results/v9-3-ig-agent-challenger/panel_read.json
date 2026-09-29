@@ -1,0 +1,224 @@
+{
+  "kind": "research-4.43-challenger-panel-read",
+  "captured_at": "2026-09-29T00:15:46Z",
+  "card": "RESEARCH 4.43 (route item 26, PRODUCTION_CANDIDATE)",
+  "code_root": "D:\\project\\kaggriculture-wt\\v9-3-ig-agent-challenger",
+  "cache_root": "D:\\project\\kaggriculture\\.research\\oss_reproduce_20260921\\ladder",
+  "band": "17800-18312",
+  "rows_read_on_band": 4136,
+  "rows_expected_total": 4104,
+  "gate": "|median per cluster| > 500 coins AND > 2.0 x SE",
+  "edges": [
+    {
+      "edge": "36812d632b18 vs 75fa1c89dde4",
+      "role": "in-slot valve-off",
+      "clusters": 513,
+      "clusters_expected": 513,
+      "rows_dropped_bad_or_error": 0,
+      "median_margin_coins": 47.0,
+      "standard_error": 69.7,
+      "margin_in_se": 0.67,
+      "gate_median_over_500": false,
+      "gate_over_2se": false,
+      "gate_passed": false,
+      "sign": "candidate wins",
+      "paired_score": 0.5478,
+      "paired_wdl": "275W/12D/226L of 513 clusters",
+      "seed_coverage_gaps": 0,
+      "split_half_same_band": {
+        "first_clusters": 256,
+        "second_clusters": 257,
+        "first_median": 26.5,
+        "second_median": 72.0,
+        "gap": -45.5,
+        "gap_in_combined_se": 0.33
+      },
+      "own_cash_in_this_pairing": {
+        "36812d632b18": {
+          "clusters": 513,
+          "mean_coins": 96335.9,
+          "se": 958.2
+        },
+        "75fa1c89dde4": {
+          "clusters": 513,
+          "mean_coins": 96041.7,
+          "se": 962.3
+        },
+        "paired_gap_on_common_seeds": {
+          "which": "36812d632b18 minus 75fa1c89dde4",
+          "clusters": 513,
+          "median": 47.0,
+          "se": 69.7
+        }
+      },
+      "entries": {
+        "36812d632b18": {
+          "ig_agent": 1026
+        },
+        "75fa1c89dde4": {
+          "agent": 1026
+        }
+      }
+    },
+    {
+      "edge": "36812d632b18 vs 80b97ae30c0f",
+      "role": "base (uploaded 56506970, card-32 promotion control)",
+      "clusters": 513,
+      "clusters_expected": 513,
+      "rows_dropped_bad_or_error": 0,
+      "median_margin_coins": 1067.0,
+      "standard_error": 72.9,
+      "margin_in_se": 14.63,
+      "gate_median_over_500": true,
+      "gate_over_2se": true,
+      "gate_passed": true,
+      "sign": "candidate wins",
+      "paired_score": 0.8587,
+      "paired_wdl": "439W/3D/71L of 513 clusters",
+      "seed_coverage_gaps": 0,
+      "split_half_same_band": {
+        "first_clusters": 256,
+        "second_clusters": 257,
+        "first_median": 1116.5,
+        "second_median": 1021.0,
+        "gap": 95.5,
+        "gap_in_combined_se": 0.65
+      },
+      "own_cash_in_this_pairing": {
+        "36812d632b18": {
+          "clusters": 513,
+          "mean_coins": 97165.8,
+          "se": 951.3
+        },
+        "80b97ae30c0f": {
+          "clusters": 513,
+          "mean_coins": 96004.2,
+          "se": 964.9
+        },
+        "paired_gap_on_common_seeds": {
+          "which": "36812d632b18 minus 80b97ae30c0f",
+          "clusters": 513,
+          "median": 1067.0,
+          "se": 72.9
+        }
+      },
+      "entries": {
+        "36812d632b18": {
+          "ig_agent": 1026
+        },
+        "80b97ae30c0f": {
+          "agent": 1026
+        }
+      }
+    },
+    {
+      "edge": "36812d632b18 vs e9f4024bd018",
+      "role": "nb3 (uploaded 56632891)",
+      "clusters": 513,
+      "clusters_expected": 513,
+      "rows_dropped_bad_or_error": 0,
+      "median_margin_coins": 1427.0,
+      "standard_error": 95.8,
+      "margin_in_se": 14.9,
+      "gate_median_over_500": true,
+      "gate_over_2se": true,
+      "gate_passed": true,
+      "sign": "candidate wins",
+      "paired_score": 0.9084,
+      "paired_wdl": "465W/2D/46L of 513 clusters",
+      "seed_coverage_gaps": 0,
+      "split_half_same_band": {
+        "first_clusters": 256,
+        "second_clusters": 257,
+        "first_median": 1499.0,
+        "second_median": 1397.0,
+        "gap": 102.0,
+        "gap_in_combined_se": 0.53
+      },
+      "own_cash_in_this_pairing": {
+        "36812d632b18": {
+          "clusters": 513,
+          "mean_coins": 97589.1,
+          "se": 952.1
+        },
+        "e9f4024bd018": {
+          "clusters": 513,
+          "mean_coins": 95819.3,
+          "se": 968.0
+        },
+        "paired_gap_on_common_seeds": {
+          "which": "36812d632b18 minus e9f4024bd018",
+          "clusters": 513,
+          "median": 1427.0,
+          "se": 95.8
+        }
+      },
+      "entries": {
+        "36812d632b18": {
+          "ig_agent": 1026
+        },
+        "e9f4024bd018": {
+          "agent": 1026
+        }
+      }
+    },
+    {
+      "edge": "36812d632b18 vs 20fe549dd457",
+      "role": "in-slot v53 body",
+      "clusters": 513,
+      "clusters_expected": 513,
+      "rows_dropped_bad_or_error": 0,
+      "median_margin_coins": 1214.0,
+      "standard_error": 59.4,
+      "margin_in_se": 20.43,
+      "gate_median_over_500": true,
+      "gate_over_2se": true,
+      "gate_passed": true,
+      "sign": "candidate wins",
+      "paired_score": 0.962,
+      "paired_wdl": "493W/1D/19L of 513 clusters",
+      "seed_coverage_gaps": 0,
+      "split_half_same_band": {
+        "first_clusters": 256,
+        "second_clusters": 257,
+        "first_median": 1272.5,
+        "second_median": 1186.0,
+        "gap": 86.5,
+        "gap_in_combined_se": 0.73
+      },
+      "own_cash_in_this_pairing": {
+        "20fe549dd457": {
+          "clusters": 513,
+          "mean_coins": 95688.4,
+          "se": 962.7
+        },
+        "36812d632b18": {
+          "clusters": 513,
+          "mean_coins": 97053.7,
+          "se": 958.2
+        },
+        "paired_gap_on_common_seeds": {
+          "which": "20fe549dd457 minus 36812d632b18",
+          "clusters": 513,
+          "median": -1214.0,
+          "se": 59.4
+        }
+      },
+      "entries": {
+        "36812d632b18": {
+          "ig_agent": 1026
+        },
+        "20fe549dd457": {
+          "_e363_agent": 1026
+        }
+      }
+    }
+  ],
+  "panel_complete": true,
+  "stop_condition_3_promotion_path": false,
+  "stop_condition_4_reproduced_16_cluster_direction": true,
+  "gate_passing_wins": [
+    "in-slot v53 body"
+  ],
+  "gate_passing_losses": []
+}

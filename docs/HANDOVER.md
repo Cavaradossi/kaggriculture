@@ -126,6 +126,10 @@ docs/SUBMISSIONS.md 是正文文件，§1 台账表按时间正序排在文件�
 
 想知道"现在第几名／槽里是哪两支／榜分多少"必须现查。取法（全部只读，一次约 3 分钟）：
 
+**下面四条命令写的是相对路径，要在主检出目录 `D:/project/kaggriculture` 里跑**：工作树（`git worktree` 造的）里
+没有 `.venv`（2026-09-29T00:00Z 实测 `ls -d .venv` 报不存在），在树里跑请把解释器换成主检出的绝对路径
+`D:/project/kaggriculture/.venv/Scripts/python.exe`，其余不变。
+
 ```
 mkdir -p .scratch
 .venv/Scripts/python.exe tools/kaggle_cli.py competitions submissions -c kaggriculture --csv > .scratch/subs.csv

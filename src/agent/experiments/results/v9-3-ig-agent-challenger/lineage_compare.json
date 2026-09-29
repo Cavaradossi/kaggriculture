@@ -1,0 +1,897 @@
+{
+  "kind": "research-4.43-stop-condition-5-lineage-compare",
+  "captured_at": "2026-09-28T23:36:45Z",
+  "source": "python src/agent/experiments/results/v9-3-ig-agent-challenger/lineage_compare.py",
+  "payloads": {
+    "36812d632b18": {
+      "lines": 7482,
+      "layer_order": [
+        "SHOP_PARENT<-agent",
+        "V219_PARENT<-agent",
+        "EXPERIMENT_PARENT<-agent",
+        "ORDER_PARENT<-agent",
+        "V231_PARENT<-agent",
+        "R37_PARENT<-agent",
+        "RELEASE_PARENT<-agent",
+        "V233_PARENT<-agent",
+        "R70_PARENT<-agent",
+        "R85_PARENT<-agent",
+        "R95_PARENT<-agent",
+        "R97_PARENT<-agent",
+        "CA_PARENT<-agent",
+        "OR2_PARENT<-agent",
+        "CH_PARENT<-agent",
+        "SR_PARENT<-agent",
+        "HD2_PARENT<-agent",
+        "CS_PARENT<-agent",
+        "RACE_PARENT<-agent",
+        "R127_PARENT<-agent",
+        "V13V_PARENT<-agent",
+        "ADV_PARENT<-agent",
+        "T62A_PARENT<-agent",
+        "PIPE_PARENT<-cha20_entry_agent",
+        "FX_PARENT<-cha20_entry_agent",
+        "DP_PARENT<-cha20_entry_agent",
+        "MP_PARENT<-cha20_entry_agent",
+        "BD_PARENT<-cha20_entry_agent",
+        "MPX_PARENT<-cha20_entry_agent",
+        "SM_PARENT<-cha20_entry_agent",
+        "E410_PARENT<-cha20_entry_agent",
+        "E402_PARENT<-cha20_entry_agent",
+        "MG_PARENT<-cha20_entry_agent",
+        "IG_PARENT<-cha20_entry_agent"
+      ],
+      "layers": 34,
+      "top_level_agent_defs": [
+        "_step_of",
+        "_router",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "_r37_similarity",
+        "_r37_quote_priority",
+        "_r37_reorder_sales",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "_or2_exposure",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "_race_clone",
+        "_race_lost",
+        "_race_snapshot",
+        "agent",
+        "agent",
+        "agent_v44y_preguard",
+        "v44y_lockstep_agent",
+        "_y_agent_shopherd",
+        "_e334_agent",
+        "_e335_agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "cha20_entry_agent",
+        "_t62a_agent",
+        "cha20_entry_agent",
+        "_pipe_agent",
+        "cha20_entry_agent",
+        "cha20_entry_agent",
+        "cha20_entry_agent",
+        "_fx_update",
+        "_fx_apply",
+        "_ev_apply",
+        "cha20_entry_agent",
+        "_dp_apply",
+        "cha20_entry_agent",
+        "_mp_apply",
+        "cha20_entry_agent",
+        "_bd_apply",
+        "cha20_entry_agent",
+        "_mpx_apply",
+        "cha20_entry_agent",
+        "_sm_apply",
+        "cha20_entry_agent",
+        "cxd_agent",
+        "e410_agent",
+        "e402_agent",
+        "_mg_apply",
+        "mg_agent",
+        "_ig_close_queue",
+        "ig_agent"
+      ],
+      "constants": {
+        "V9_COURIER_ITEMS": {
+          "first": "(\"STRAWBERRY\", \"MILK\", \"WOOL\", \"MELON\")",
+          "effective": "(\"STRAWBERRY\", \"MILK\", \"WOOL\", \"MELON\")",
+          "rebound": false
+        },
+        "V9_COURIER_FROM_HOUR": {
+          "first": "12",
+          "effective": "12",
+          "rebound": false
+        },
+        "V9_CARROT_RATIO": {
+          "first": "2.0",
+          "effective": "2.0",
+          "rebound": false
+        },
+        "V9_CARROT_FIRST_DAY": {
+          "first": "10",
+          "effective": "10",
+          "rebound": false
+        },
+        "V9_CARROT_LAST_DAY": {
+          "first": "23",
+          "effective": "23",
+          "rebound": false
+        },
+        "V9_CARROT_WHEAT_RESERVE": {
+          "first": "40",
+          "effective": "40",
+          "rebound": false
+        },
+        "V9_CARROT_BOOM_RATIO": {
+          "first": "4.5",
+          "effective": "4.5",
+          "rebound": false
+        },
+        "V9_CARROT_BOOM_RESERVE": {
+          "first": "10",
+          "effective": "10",
+          "rebound": false
+        },
+        "V9_HERD_MIN_WOOL": {
+          "first": "150",
+          "effective": "150",
+          "rebound": false
+        },
+        "V9_HERD_MIN_MILK": {
+          "first": "150",
+          "effective": "150",
+          "rebound": false
+        },
+        "V9_HERD_MAX_EGG_SHOPS": {
+          "first": "1",
+          "effective": "1",
+          "rebound": false
+        },
+        "V9_HERD_MAX_EGG_SHOPS_COW": {
+          "first": "0",
+          "effective": "0",
+          "rebound": false
+        },
+        "V9_HERD_MIN_MILK_SHOPS": {
+          "first": "3",
+          "effective": "3",
+          "rebound": false
+        },
+        "V9_FERT_CROPS": {
+          "first": "(\"WHEAT\", \"CARROT\")",
+          "effective": "(\"WHEAT\", \"CARROT\")",
+          "rebound": false
+        },
+        "V9_FERT_AGES": {
+          "first": "(1,)",
+          "effective": "(1,)",
+          "rebound": false
+        },
+        "V9_FERT_FIRST_DAY": {
+          "first": "14",
+          "effective": "14",
+          "rebound": false
+        },
+        "V9_RACE_DEFAULT": {
+          "first": "44",
+          "effective": "44",
+          "rebound": false
+        },
+        "V9_RACE_MAX": {
+          "first": "48",
+          "effective": "48",
+          "rebound": false
+        },
+        "V9_RACE_MARGIN": {
+          "first": "12",
+          "effective": "12",
+          "rebound": false
+        },
+        "V9_RACE_ITEMS": {
+          "first": "(\"CARROT\", \"TOMATO\", \"STRAWBERRY\", \"MELON\", \"EGG\", \"MILK\", \"WOOL\")",
+          "effective": "(\"CARROT\", \"TOMATO\", \"STRAWBERRY\", \"MELON\", \"EGG\", \"MILK\", \"WOOL\")",
+          "rebound": false
+        },
+        "V9_RACEPX_MARGIN": {
+          "first": "0",
+          "effective": "0",
+          "rebound": false
+        },
+        "V9_RACEGATE_MARGIN": {
+          "first": "0",
+          "effective": "0",
+          "rebound": false
+        }
+      },
+      "role": "challenger (v9/3 over public V39, entry ig_agent)",
+      "exists": true,
+      "size_bytes": 494061
+    },
+    "80b97ae30c0f": {
+      "lines": 7052,
+      "layer_order": [
+        "SHOP_PARENT<-agent",
+        "V219_PARENT<-agent",
+        "EXPERIMENT_PARENT<-agent",
+        "ORDER_PARENT<-agent",
+        "V231_PARENT<-agent",
+        "R37_PARENT<-agent",
+        "RELEASE_PARENT<-agent",
+        "V233_PARENT<-agent",
+        "R70_PARENT<-agent",
+        "R85_PARENT<-agent",
+        "R95_PARENT<-agent",
+        "R97_PARENT<-agent",
+        "CA_PARENT<-agent",
+        "OR2_PARENT<-agent",
+        "CH_PARENT<-agent",
+        "SR_PARENT<-agent",
+        "HD2_PARENT<-agent",
+        "CS_PARENT<-agent",
+        "RACE_PARENT<-agent",
+        "R127_PARENT<-agent",
+        "V13V_PARENT<-agent",
+        "ALT_PARENT<-agent",
+        "CL_PARENT<-agent",
+        "PG_PARENT<-agent",
+        "E410_PARENT<-_cxd_agent",
+        "E402_PARENT<-e410_agent",
+        "R2_PARENT<-e402_agent"
+      ],
+      "layers": 27,
+      "top_level_agent_defs": [
+        "_step_of",
+        "_router",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "_r37_similarity",
+        "_r37_quote_priority",
+        "_r37_reorder_sales",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "_or2_exposure",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "_race_clone",
+        "_race_lost",
+        "_race_snapshot",
+        "agent",
+        "agent",
+        "agent_v44y_preguard",
+        "v44y_lockstep_agent",
+        "_y_agent_shopherd",
+        "_e334_agent",
+        "_e335_agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "final_price_guard",
+        "_cxtb_agent",
+        "_cxd_agent",
+        "e410_agent",
+        "e402_agent",
+        "rescue_agent",
+        "opening_liquidity_agent"
+      ],
+      "constants": {
+        "V9_COURIER_ITEMS": {
+          "first": "(\"STRAWBERRY\", \"MILK\", \"WOOL\", \"MELON\")",
+          "effective": "(\"STRAWBERRY\", \"MILK\", \"WOOL\", \"MELON\")",
+          "rebound": false
+        },
+        "V9_COURIER_FROM_HOUR": {
+          "first": "12",
+          "effective": "12",
+          "rebound": false
+        },
+        "V9_CARROT_RATIO": {
+          "first": "1.8",
+          "effective": "1.8",
+          "rebound": false
+        },
+        "V9_CARROT_FIRST_DAY": {
+          "first": "10",
+          "effective": "10",
+          "rebound": false
+        },
+        "V9_CARROT_LAST_DAY": {
+          "first": "23",
+          "effective": "23",
+          "rebound": false
+        },
+        "V9_CARROT_WHEAT_RESERVE": {
+          "first": "40",
+          "effective": "40",
+          "rebound": false
+        },
+        "V9_CARROT_BOOM_RATIO": {
+          "first": "3.5",
+          "effective": "3.5",
+          "rebound": false
+        },
+        "V9_CARROT_BOOM_RESERVE": {
+          "first": "10",
+          "effective": "10",
+          "rebound": false
+        },
+        "V9_HERD_MIN_WOOL": {
+          "first": "150",
+          "effective": "150",
+          "rebound": false
+        },
+        "V9_HERD_MIN_MILK": {
+          "first": "150",
+          "effective": "150",
+          "rebound": false
+        },
+        "V9_HERD_MAX_EGG_SHOPS": {
+          "first": "1",
+          "effective": "1",
+          "rebound": false
+        },
+        "V9_HERD_MAX_EGG_SHOPS_COW": {
+          "first": "0",
+          "effective": "0",
+          "rebound": false
+        },
+        "V9_HERD_MIN_MILK_SHOPS": {
+          "first": "3",
+          "effective": "3",
+          "rebound": false
+        },
+        "V9_FERT_CROPS": {
+          "first": "(\"WHEAT\", \"CARROT\")",
+          "effective": "(\"WHEAT\", \"CARROT\")",
+          "rebound": false
+        },
+        "V9_FERT_AGES": {
+          "first": "(1,)",
+          "effective": "(1,)",
+          "rebound": false
+        },
+        "V9_FERT_FIRST_DAY": {
+          "first": "14",
+          "effective": "14",
+          "rebound": false
+        },
+        "V9_RACE_DEFAULT": {
+          "first": "40",
+          "effective": "44",
+          "rebound": true
+        },
+        "V9_RACE_MAX": {
+          "first": "48",
+          "effective": "48",
+          "rebound": false
+        },
+        "V9_RACE_MARGIN": {
+          "first": "12",
+          "effective": "12",
+          "rebound": false
+        },
+        "V9_RACE_ITEMS": {
+          "first": "(\"CARROT\", \"TOMATO\", \"STRAWBERRY\", \"MELON\", \"EGG\", \"MILK\", \"WOOL\")",
+          "effective": "(\"CARROT\", \"TOMATO\", \"STRAWBERRY\", \"MELON\", \"EGG\", \"MILK\", \"WOOL\")",
+          "rebound": false
+        },
+        "V9_RACEPX_MARGIN": {
+          "first": "0",
+          "effective": "0",
+          "rebound": false
+        },
+        "V9_RACEGATE_MARGIN": {
+          "first": "0",
+          "effective": "0",
+          "rebound": false
+        }
+      },
+      "role": "base (uploaded 56506970)",
+      "exists": true,
+      "size_bytes": 1033812
+    },
+    "75fa1c89dde4": {
+      "lines": 7053,
+      "layer_order": [
+        "SHOP_PARENT<-agent",
+        "V219_PARENT<-agent",
+        "EXPERIMENT_PARENT<-agent",
+        "ORDER_PARENT<-agent",
+        "V231_PARENT<-agent",
+        "R37_PARENT<-agent",
+        "RELEASE_PARENT<-agent",
+        "V233_PARENT<-agent",
+        "R70_PARENT<-agent",
+        "R85_PARENT<-agent",
+        "R95_PARENT<-agent",
+        "R97_PARENT<-agent",
+        "CA_PARENT<-agent",
+        "OR2_PARENT<-agent",
+        "CH_PARENT<-agent",
+        "SR_PARENT<-agent",
+        "HD2_PARENT<-agent",
+        "CS_PARENT<-agent",
+        "RACE_PARENT<-agent",
+        "R127_PARENT<-agent",
+        "V13V_PARENT<-agent",
+        "ALT_PARENT<-agent",
+        "CL_PARENT<-agent",
+        "PG_PARENT<-agent",
+        "E410_PARENT<-_cxd_agent",
+        "E402_PARENT<-e410_agent",
+        "R2_PARENT<-e402_agent"
+      ],
+      "layers": 27,
+      "top_level_agent_defs": [
+        "_step_of",
+        "_router",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "_r37_similarity",
+        "_r37_quote_priority",
+        "_r37_reorder_sales",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "_or2_exposure",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "_race_clone",
+        "_race_lost",
+        "_race_snapshot",
+        "agent",
+        "agent",
+        "agent_v44y_preguard",
+        "v44y_lockstep_agent",
+        "_y_agent_shopherd",
+        "_e334_agent",
+        "_e335_agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "final_price_guard",
+        "_cxtb_agent",
+        "_cxd_agent",
+        "e410_agent",
+        "e402_agent",
+        "rescue_agent",
+        "opening_liquidity_agent"
+      ],
+      "constants": {
+        "V9_COURIER_ITEMS": {
+          "first": "(\"STRAWBERRY\", \"MILK\", \"WOOL\", \"MELON\")",
+          "effective": "(\"STRAWBERRY\", \"MILK\", \"WOOL\", \"MELON\")",
+          "rebound": false
+        },
+        "V9_COURIER_FROM_HOUR": {
+          "first": "12",
+          "effective": "12",
+          "rebound": false
+        },
+        "V9_CARROT_RATIO": {
+          "first": "1.8",
+          "effective": "1.8",
+          "rebound": false
+        },
+        "V9_CARROT_FIRST_DAY": {
+          "first": "10",
+          "effective": "10",
+          "rebound": false
+        },
+        "V9_CARROT_LAST_DAY": {
+          "first": "23",
+          "effective": "23",
+          "rebound": false
+        },
+        "V9_CARROT_WHEAT_RESERVE": {
+          "first": "40",
+          "effective": "40",
+          "rebound": false
+        },
+        "V9_CARROT_BOOM_RATIO": {
+          "first": "3.5",
+          "effective": "3.5",
+          "rebound": false
+        },
+        "V9_CARROT_BOOM_RESERVE": {
+          "first": "10",
+          "effective": "10",
+          "rebound": false
+        },
+        "V9_HERD_MIN_WOOL": {
+          "first": "150",
+          "effective": "150",
+          "rebound": false
+        },
+        "V9_HERD_MIN_MILK": {
+          "first": "150",
+          "effective": "150",
+          "rebound": false
+        },
+        "V9_HERD_MAX_EGG_SHOPS": {
+          "first": "1",
+          "effective": "1",
+          "rebound": false
+        },
+        "V9_HERD_MAX_EGG_SHOPS_COW": {
+          "first": "0",
+          "effective": "0",
+          "rebound": false
+        },
+        "V9_HERD_MIN_MILK_SHOPS": {
+          "first": "3",
+          "effective": "3",
+          "rebound": false
+        },
+        "V9_FERT_CROPS": {
+          "first": "(\"WHEAT\", \"CARROT\")",
+          "effective": "(\"WHEAT\", \"CARROT\")",
+          "rebound": false
+        },
+        "V9_FERT_AGES": {
+          "first": "(1,)",
+          "effective": "(1,)",
+          "rebound": false
+        },
+        "V9_FERT_FIRST_DAY": {
+          "first": "14",
+          "effective": "14",
+          "rebound": false
+        },
+        "V9_RACE_DEFAULT": {
+          "first": "40",
+          "effective": "44",
+          "rebound": true
+        },
+        "V9_RACE_MAX": {
+          "first": "48",
+          "effective": "48",
+          "rebound": false
+        },
+        "V9_RACE_MARGIN": {
+          "first": "12",
+          "effective": "12",
+          "rebound": false
+        },
+        "V9_RACE_ITEMS": {
+          "first": "(\"CARROT\", \"TOMATO\", \"STRAWBERRY\", \"MELON\", \"EGG\", \"MILK\", \"WOOL\")",
+          "effective": "(\"CARROT\", \"TOMATO\", \"STRAWBERRY\", \"MELON\", \"EGG\", \"MILK\", \"WOOL\")",
+          "rebound": false
+        },
+        "V9_RACEPX_MARGIN": {
+          "first": "0",
+          "effective": "0",
+          "rebound": false
+        },
+        "V9_RACEGATE_MARGIN": {
+          "first": "0",
+          "effective": "-1000",
+          "rebound": true
+        }
+      },
+      "role": "in-slot valve-off (base + one constant)",
+      "exists": true,
+      "size_bytes": 1033839
+    },
+    "e9f4024bd018": {
+      "lines": 72,
+      "layer_order": [],
+      "layers": 0,
+      "top_level_agent_defs": [
+        "_step_of",
+        "agent"
+      ],
+      "constants": {},
+      "role": "nb3 (uploaded 56632891)",
+      "exists": true,
+      "size_bytes": 1006745
+    },
+    "20fe549dd457": {
+      "lines": 6502,
+      "layer_order": [
+        "SHOP_PARENT<-agent",
+        "V219_PARENT<-agent",
+        "EXPERIMENT_PARENT<-agent",
+        "ORDER_PARENT<-agent",
+        "V231_PARENT<-agent",
+        "R37_PARENT<-agent",
+        "RELEASE_PARENT<-agent",
+        "V233_PARENT<-agent",
+        "R70_PARENT<-agent",
+        "R85_PARENT<-agent",
+        "R95_PARENT<-agent",
+        "R97_PARENT<-agent",
+        "R124_PARENT<-agent",
+        "R127_PARENT<-agent",
+        "R128_PARENT<-agent",
+        "R148_PARENT<-agent",
+        "RACE_PARENT<-agent",
+        "OPEN_PARENT<-agent",
+        "ADV_PARENT<-agent",
+        "CA_PARENT<-agent",
+        "OR2_PARENT<-agent",
+        "CH_PARENT<-agent",
+        "SR_PARENT<-agent",
+        "HD2_PARENT<-agent",
+        "CS_PARENT<-agent",
+        "R97_PARENT<-_e350_inner",
+        "E361_PARENT<-_e350_agent",
+        "E363_PARENT<-_e361_agent"
+      ],
+      "layers": 28,
+      "top_level_agent_defs": [
+        "_step_of",
+        "_router",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "_r37_similarity",
+        "_r37_quote_priority",
+        "_r37_reorder_sales",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "_race_clone",
+        "_race_lost",
+        "_race_snapshot",
+        "agent",
+        "agent",
+        "agent",
+        "agent_v44y_preguard",
+        "v44y_lockstep_agent",
+        "_y_agent_shopherd",
+        "_e334_agent",
+        "_e335_agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "_or2_exposure",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "agent",
+        "_e343_weedlag_agent",
+        "_e343_yx_agent",
+        "_e343_agent",
+        "_e350_agent",
+        "_e361_agent",
+        "_e363_agent"
+      ],
+      "constants": {
+        "V9_COURIER_ITEMS": {
+          "first": "(\"STRAWBERRY\", \"MILK\", \"WOOL\", \"MELON\")",
+          "effective": "(\"STRAWBERRY\", \"MILK\", \"WOOL\", \"MELON\")",
+          "rebound": false
+        },
+        "V9_COURIER_FROM_HOUR": {
+          "first": "12",
+          "effective": "12",
+          "rebound": false
+        },
+        "V9_CARROT_RATIO": {
+          "first": "1.8",
+          "effective": "1.8",
+          "rebound": false
+        },
+        "V9_CARROT_FIRST_DAY": {
+          "first": "10",
+          "effective": "10",
+          "rebound": false
+        },
+        "V9_CARROT_LAST_DAY": {
+          "first": "23",
+          "effective": "23",
+          "rebound": false
+        },
+        "V9_CARROT_WHEAT_RESERVE": {
+          "first": "40",
+          "effective": "40",
+          "rebound": false
+        },
+        "V9_CARROT_BOOM_RATIO": {
+          "first": "3.5",
+          "effective": "3.5",
+          "rebound": false
+        },
+        "V9_CARROT_BOOM_RESERVE": {
+          "first": "10",
+          "effective": "10",
+          "rebound": false
+        },
+        "V9_HERD_MIN_WOOL": {
+          "first": "150",
+          "effective": "150",
+          "rebound": false
+        },
+        "V9_HERD_MIN_MILK": {
+          "first": "150",
+          "effective": "150",
+          "rebound": false
+        },
+        "V9_HERD_MAX_EGG_SHOPS": {
+          "first": "1",
+          "effective": "1",
+          "rebound": false
+        },
+        "V9_HERD_MAX_EGG_SHOPS_COW": {
+          "first": "0",
+          "effective": "0",
+          "rebound": false
+        },
+        "V9_HERD_MIN_MILK_SHOPS": {
+          "first": "3",
+          "effective": "3",
+          "rebound": false
+        },
+        "V9_FERT_CROPS": {
+          "first": "(\"WHEAT\", \"CARROT\")",
+          "effective": "(\"WHEAT\", \"CARROT\")",
+          "rebound": false
+        },
+        "V9_FERT_AGES": {
+          "first": "(1,)",
+          "effective": "(1,)",
+          "rebound": false
+        },
+        "V9_FERT_FIRST_DAY": {
+          "first": "14",
+          "effective": "14",
+          "rebound": false
+        },
+        "V9_RACE_ITEMS": {
+          "first": "(\"CARROT\", \"TOMATO\", \"STRAWBERRY\", \"MELON\", \"EGG\", \"MILK\", \"WOOL\")",
+          "effective": "(\"CARROT\", \"TOMATO\", \"STRAWBERRY\", \"MELON\", \"EGG\", \"MILK\", \"WOOL\")",
+          "rebound": false
+        }
+      },
+      "role": "in-slot v53 body",
+      "exists": true,
+      "size_bytes": 1036778
+    }
+  },
+  "constant_differences": {
+    "V9_CARROT_BOOM_RATIO": {
+      "80b97ae30c0f": "4.5 vs 3.5",
+      "75fa1c89dde4": "4.5 vs 3.5",
+      "20fe549dd457": "4.5 vs 3.5"
+    },
+    "V9_CARROT_RATIO": {
+      "80b97ae30c0f": "2.0 vs 1.8",
+      "75fa1c89dde4": "2.0 vs 1.8",
+      "20fe549dd457": "2.0 vs 1.8"
+    },
+    "V9_RACEGATE_MARGIN": {
+      "75fa1c89dde4": "0 vs -1000"
+    }
+  }
+}

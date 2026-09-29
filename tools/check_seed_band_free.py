@@ -1,4 +1,4 @@
-"""Fail closed on a seed band that any live branch or worktree already claims.
+"""Fail closed on a seed band that any live branch already claims or that the cache already holds.
 
 `seed_registry.json` at main is not the whole picture: reservations made on unmerged sibling
 branches never reach it, and this repository runs many experiment worktrees at once. Measured
@@ -65,12 +65,17 @@ def sources(include_refs: bool, include_worktrees: bool):
                 yield f"worktree:{root.name}", path.read_text(encoding="utf-8", errors="replace")
 
 
-def cache_rows(lo: int, hi: int):
-    """Count rows already played in the band, if a ladder cache is reachable from here."""
+def cache_rows(lo: int, hi: int, root=None):
+    """Count rows already played in the band, or None when no ladder cache is reachable.
+
+    `root` is the checkout the caller asked to read, so `--root X` no longer means "registry from X,
+    rows from wherever the environment happens to point".
+    """
     import os
 
-    root = Path(os.environ.get("KAG_OSS_LADDER_ROOT") or Path(__file__).resolve().parents[1])
-    cache = root / ".research/oss_reproduce_20260921/ladder"
+    base = Path(root) if root else Path(os.environ.get("KAG_OSS_LADDER_ROOT")
+                                        or Path(__file__).resolve().parents[1])
+    cache = base / ".research/oss_reproduce_20260921/ladder"
     if not cache.is_dir():
         return None
     hits = 0
@@ -87,16 +92,25 @@ def cache_rows(lo: int, hi: int):
     return hits
 
 
-def band_verdict(foreign: int, own: int, strict: bool) -> str:
+def band_verdict(foreign: int, own: int, strict: bool, played=None) -> str:
     """FREE only means no copy anywhere claimed it; a claim by this checkout is its own state.
 
     Reporting a band this checkout already reserved as plain FREE let a second card in the
     same worktree register an overlapping band, which is the collision this tool exists to stop.
+
+    Measured 2026-09-28: `--strict` used to print the row count and then ignore it, so it reported
+    FREE with exit 0 on a band holding 3,078 already-played rows, and the same on an unreachable
+    cache ("unknown"). Under `--strict` a band is only free if nothing was played in it, so both of
+    those now refuse. Without `--strict` the row count stays informational, as before.
     """
     if foreign:
         return "BLOCKED"
     if own:
         return "CLAIMED_HERE_ONLY"
+    if strict and played is None:
+        return "CACHE_UNREADABLE"
+    if strict and played:
+        return "SEEDS_ALREADY_PLAYED"
     return "FREE"
 
 
@@ -160,8 +174,8 @@ def main(argv=None) -> int:
             if owner not in owners:
                 owners.append(owner)
         foreign = {k: v for k, v in groups.items() if not all(is_here(o) for o in v)}
-        played = cache_rows(lo, hi)
-        verdict = band_verdict(len(foreign), len(groups) - len(foreign), args.strict)
+        played = cache_rows(lo, hi, args.root)
+        verdict = band_verdict(len(foreign), len(groups) - len(foreign), args.strict, played)
         print(f"\nband {lo}-{hi}: {verdict} | rows already in the ladder cache: "
               f"{'unknown (set KAG_OSS_LADDER_ROOT)' if played is None else played}")
         for (a, b, where) in sorted(set(groups) - set(foreign)):
@@ -170,7 +184,8 @@ def main(argv=None) -> int:
             shown = ", ".join(owners[:3]) + (f" (+{len(owners) - 3} more copies)"
                                              if len(owners) > 3 else "")
             print(f"  {a}-{b} at {where}\n      claimed by: {shown}")
-        bad += bool(foreign)
+        if verdict in ("BLOCKED", "CACHE_UNREADABLE", "SEEDS_ALREADY_PLAYED"):
+            bad += 1
         own_only += (not foreign) and bool(groups)
     if bad:
         return 1
