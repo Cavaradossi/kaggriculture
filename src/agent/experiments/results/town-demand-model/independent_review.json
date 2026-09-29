@@ -1,0 +1,250 @@
+{
+  "kind": "town-demand-model-independent-g0-review",
+  "captured_at": "2026-09-29T04:57:11.102005+00:00",
+  "source": "$env:PYTHONHASHSEED = '0'\n& 'D:/project/kaggriculture/.venv/Scripts/python.exe' -X utf8 'C:/Users/86185/.codex/worktrees/town-demand-model/kaggriculture/.scratch/independent-town-demand-review.py'",
+  "source_cwd": "C:\\Users\\86185\\.codex\\worktrees\\town-demand-model\\kaggriculture",
+  "verification_script_sha256": "6457753e39971a1a6636ed6fe5651d761274a68c994240291ab9cb860b350732",
+  "verification_script": "\"\"\"Audit existing source and G0 artifacts only; do not run an episode.\"\"\"\nimport ast\nfrom collections import deque\nimport copy\nfrom datetime import datetime, timezone\nimport hashlib\nimport importlib\nimport json\nfrom pathlib import Path\nimport runpy\nimport subprocess\nimport sys\nimport types\n\nROOT = Path(__file__).resolve().parents[1]\nR = ROOT/'src/agent/experiments/results/town-demand-model'\ndef sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()\ndef read(p): return json.loads(Path(p).read_text(encoding='utf-8'))\ndef require(condition, message):\n    if not condition: raise RuntimeError(message)\ndef function(source,name):\n    nodes=[n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name==name]\n    require(len(nodes)==1,'ambiguous '+name)\n    return nodes[0]\ndef route(start,target,g):\n    q=deque([(start,[])]);seen=set()\n    while q:\n        f,path=q.popleft()\n        if id(f) in seen:continue\n        seen.add(id(f))\n        if f is target:return path\n        if not isinstance(f,types.FunctionType) or f.__globals__ is not g:continue\n        for name in f.__code__.co_names:\n            nxt=g.get(name)\n            if isinstance(nxt,types.FunctionType) and nxt.__globals__ is g:\n                q.append((nxt,path+[{'from':f.__name__,'from_line':f.__code__.co_firstlineno,'global_reference':name,'to':nxt.__name__,'to_line':nxt.__code__.co_firstlineno}]))\n    raise RuntimeError('consumer disconnected')\n\ndef main():\n    m=read(R/'manifest.json'); original_report=read(R/'g0-report.json')\n    require(all(sha(p)==m['hashes'][name] for name,p in m['paths'].items()),'payload drift')\n    require(sha(ROOT/'tools/town_demand_probe.py')==m['runner_sha256'],'runner drift')\n    require(sha(ROOT/'tools/town_demand_model.py')==m['builder_sha256'],'builder drift')\n    require(all(sha(ROOT/p)==h for p,h in m['dependencies'].items()),'dependency drift')\n    require(all(sha(p)==h for p,h in m['engine_dependencies'].items()),'engine dependency drift')\n    engine=importlib.import_module('kaggle_environments.envs.kaggriculture.kaggriculture')\n    require(sha(engine.__file__)==m['engine_sha256'],'engine source drift')\n    require(sha(R/'microcheck.json')==m['microcheck_sha256'],'microcheck drift')\n    micro=read(R/'microcheck.json')\n    require(micro['verdict']=='PASS' and micro['official_entry']=='ig_agent' and micro['off_bytes_exact'],'microcheck failed')\n    probe=runpy.run_path(str(ROOT/'tools/town_demand_probe.py'))\n    report_tool=runpy.run_path(str(ROOT/'tools/town_demand_report.py'))\n    files=sorted((R/'g0').glob('*.json')); rows=[read(p) for p in files]\n    cells=[(x['left'],x['right'],x['seed'],x['seat'],x['repeat']) for x in rows]\n    require(len(cells)==12 and len(set(cells))==12 and set(cells)==set(probe['cells_for']('g0',m)),'wrong G0 cells')\n    require(report_tool['validate'](rows),'invalid G0 result')\n    identity_inputs=[m['hashes'],m['engine_sha256'],m['runner_sha256'],m['dependencies']]\n    for p,cell in zip(files,cells):\n        expected=hashlib.sha256(json.dumps([identity_inputs,cell],sort_keys=True).encode()).hexdigest()\n        require(p.stem==expected,'wrong cache identity')\n    recomputed=report_tool['g0'](rows)\n    for key in ('pass','correctness_pass','reachability_pass','games','off_instrumentation_and_reload_parity','contrasts'):\n        require(recomputed[key]==original_report[key],'report recomputation mismatch '+key)\n    require(recomputed['correctness_pass'] and not recomputed['reachability_pass'] and not recomputed['pass'],'unexpected G0 decision')\n\n    wiring=[]\n    for arm in ('parent','candidate'):\n        src=Path(m['paths'][arm]).read_text(encoding='utf-8')\n        audited=Path(m['paths'][arm+'_audit']).read_text(encoding='utf-8')\n        a=function(src,'_mpx_apply'); b=function(audited,'_demand_original_apply');b.name=a.name\n        require(ast.dump(a,include_attributes=False)==ast.dump(b,include_attributes=False),'audit changed original consumer '+arm)\n        require(probe['instrument'](src).encode('utf-8')==Path(m['paths'][arm+'_audit']).read_bytes(),'audit payload not deterministic '+arm)\n        loaded=runpy.run_path(m['paths'][arm+'_audit']);g=loaded['ig_agent'].__globals__\n        target=[x for x in g.values() if callable(x)][-1]\n        require(target is g['ig_agent'],'wrong positional entry')\n        consumer=g['_demand_original_apply']; helper=g['_mpx_draw_units']\n        chain=route(target,consumer,g)\n        require('_mpx_draw_units' in consumer.__code__.co_names and consumer.__globals__['_mpx_draw_units'] is helper,'original consumer has stale helper')\n        require(helper.__code__.co_argcount==(2 if arm=='parent' else 3),'wrong helper signature')\n        wiring.append({'arm':arm,'positional_entry':target.__name__,'original_consumer_ast_preserved':True,\n                       'audit_generated_exactly':True,'namespace_call_chain_to_original_consumer':chain,\n                       'original_consumer_binds_current_helper':True,'helper_argument_count':helper.__code__.co_argcount,\n                       'bound_helper_source_line':helper.__code__.co_firstlineno})\n\n    seat_checks=[]\n    for seat in (0,1):\n        same=[x for x in rows if x['seat']==seat]\n        require(len(same)==6 and all(len({json.dumps(x[k],sort_keys=True) for x in same})==1 for k in ('cash','actions_sha256','states_sha256')),'six-run parity mismatch')\n        p=next(x for x in same if x['left']=='parent_audit' and x['repeat']==0)\n        c=next(x for x in same if x['left']=='candidate_audit' and x['repeat']==0)\n        a=p['telemetry']['demand_probe'];b=c['telemetry']['demand_probe']\n        require(a['calls']==b['calls']==719 and a['active_calls']==b['active_calls']==253,'consumer call counts unexpected')\n        require(a['consumption_mismatch_turns']==69 and b['consumption_mismatch_turns']==0,'repair was not exercised')\n        require(a['events']==b['events'] and len(a['events'])==a['modified_turns']==b['modified_turns']==16,'layer decisions differ or log truncated')\n        require(a['added_orders']==b['added_orders']==19,'layer orders differ')\n        seat_checks.append({'seat':seat,'six_plain_audit_repeat_runs_same_cash_actions_states':True,\n                            'cash':p['cash'],'actions_sha256':p['actions_sha256'],'states_sha256':p['states_sha256'],\n                            'consumer_calls':719,'active_consumer_calls':253,'parent_consumption_mismatch_turns':69,\n                            'candidate_consumption_mismatch_turns':0,'both_modified_turns':16,'both_added_orders':19,\n                            'all_16_layer_modification_events_retained_and_equal':True})\n    prereg='8905474b67c8e4f4108520e5129433d8adb7ca74'\n    route_at_prereg=subprocess.check_output(['git','show',prereg+':docs/ROUTE.md'],cwd=ROOT).decode('utf-8')\n    require('真实最终动作能受影响' in route_at_prereg,'action reachability not preregistered')\n    runner=(ROOT/'tools/town_demand_probe.py').read_text(encoding='utf-8')\n    require(\"if not json.loads((RESULT / 'g0-report.json').read_text(encoding='utf-8'))['pass']:\" in runner,'A not gated by G0')\n    counts={stage:len(list((R/stage).glob('*.json'))) for stage in ('a','b')}\n    require(counts=={'a':0,'b':0},'A/B unexpectedly ran')\n    script=Path(__file__).resolve()\n    result={\n      'kind':'town-demand-model-independent-g0-review','captured_at':datetime.now(timezone.utc).isoformat(),\n      'source':\"$env:PYTHONHASHSEED = '0'\\n& 'D:/project/kaggriculture/.venv/Scripts/python.exe' -X utf8 '\"+script.as_posix()+\"'\",\n      'source_cwd':str(ROOT),'verification_script_sha256':sha(script),'verification_script':script.read_text(encoding='utf-8'),\n      'full_games_executed_by_this_review':0,'candidate_runner_builder_modified':False,\n      'manifest_sha256':sha(R/'manifest.json'),'g0_report_sha256':sha(R/'g0-report.json'),\n      'payload_hashes':m['hashes'],'all_frozen_payload_and_dependency_hashes_match':True,\n      'engine_sha256':m['engine_sha256'],'engine_hash_matches':True,\n      'g0_files':{p.name:sha(p) for p in files},'all_cache_keys_match_frozen_manifest':True,\n      'sampling':{'total_execution_rows':12,'distinct_seeds':sorted({x['seed'] for x in rows}),\n                  'distinct_examiners':sorted({x['right'] for x in rows}),'independent_seed_blocks':1,\n                  'design':'One seed; two seats; parent/plain, parent/audit, candidate/plain, candidate/audit, plus one reload repetition for both audit arms in each seat.',\n                  'limit':'Twelve executions are predominantly instrumentation/reset checks, not twelve independent natural environments; mirrored seats do not add independent seed blocks.'},\n      'wiring':wiring,'seat_checks':seat_checks,\n      'measurement_limits':['State digests exclude duration and remainingOverageTime; actions and cash are compared without those exclusions.',\n                            'This verifies frozen-runner digests and retained layer events; full raw trajectories are not retained here for independent step-by-step reconstruction.',\n                            'Existing game rows do not independently retain final statuses or reward fields; no new reward-equality assertion is made.'],\n      'preregistration':{'commit':prereg,'commit_time':'2026-09-29T12:39:29+08:00','manifest_time':m['captured_at'],\n                         'document':'docs/ROUTE.md:234','requirement':'G0先验证OFF及重载动作/状态/现金一致、真实最终动作能受影响、内部异常可见',\n                         'G0_cap':12,'stop_is_consistent':True,'A_requires_G0_pass':True,'A_B_game_rows':counts},\n      'decision':{'correctness_pass':True,'calculation_repair_exercised':True,'incremental_final_action_reachability_pass':False,\n                  'recommended_status':'G0_NO_FINAL_ACTION_CHANGE_ON_ONE_FROZEN_SEED','stop_A_B':True,\n                  'explanation':'The real ig_agent path called the repaired consumer. Its consumption arithmetic changed as intended, but on the sole sampled seed its complete recorded layer modification events and final action/state/cash digests matched the parent. This is not a disconnected-hook false negative, and this sample provides no evidence of an outer layer erasing a changed MODELPX decision.',\n                  'conclusion_boundary':'Only this candidate on seed260929500 against v53 is behaviorally unchanged. Do not infer global unreachability, no benefit on other seeds, or closure of the market-model/source-repair family.'}}\n    out=R/'independent_review.json';out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')\n    print(json.dumps({'out':str(out),'status':result['decision']['recommended_status'],'full_games':0}))\n\nif __name__=='__main__':main()\n",
+  "full_games_executed_by_this_review": 0,
+  "candidate_runner_builder_modified": false,
+  "manifest_sha256": "b30e8798194b9c278ea17ebc474ad2f8c026a3c7e60758afe737fb9edd99b890",
+  "g0_report_sha256": "81bc16f1c864a8b8cdb1525a8d88c17f81313ef5279e7b5536ed699523089974",
+  "payload_hashes": {
+    "parent": "36812d632b181fee7e0f249fa3a1eb364e0d373d6e4211f4e49803e8dd3582aa",
+    "candidate": "2ae8a750dc88425b2f4d9383fd0aefb89d0a21b3cddbfbf72666fb5850baa98a",
+    "parent_audit": "71a8ce24f0c8e96e54cbbd214be63dce56295731d41bd03ee4377c44de47eb0b",
+    "candidate_audit": "998222e87a7babe7e90cab4927881beb1e0cc84ebb9625367b2a3fcfab0e27c9",
+    "v53": "20fe549dd4573b9fd1dfb32a1782c205fa74f0edfdfd6cbe935079533e0a9d0e",
+    "valve": "75fa1c89dde488a97e3818b1ade6628baad83677d75220f557eec5f203580ea5"
+  },
+  "all_frozen_payload_and_dependency_hashes_match": true,
+  "engine_sha256": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+  "engine_hash_matches": true,
+  "g0_files": {
+    "0279b6e8aacabf23a8ee00c4d7ea6667da285ab747b25a41ef3bdb5211dfad47.json": "781b5a3b0a4230e28c7e3661a6db1edb7ab7e3ba77b5f4682e3879ed6e277806",
+    "0b4fb9ca66dd2dafa534360e4823e278399ab64bcf9f2cabcfe3da994171153b.json": "428b32c59d1a6b33b24a2ef098ffe982499aff5d2e565b87c19d968e015bd8b3",
+    "1cc42b60bc4f991c4236c2cc5e056ccf1dc2b68592cd1c0b74b9fcf84ba70407.json": "a6318004614112ed5cec0f812b85c1ddce9eaa63f84628fe425c529ebad37ed3",
+    "3f91d29f8b5bb335384aa5e7191231848078d78e09629de4de0ebd713a5ff456.json": "46aff34e40bb37e4580b26529129a27362ad0d88b35e7942dc7469655ae57b62",
+    "5066565f6408713453e8f4c01d6cae3f1caf39806c27ae770e36cc648f6ffcdb.json": "758b5ddf62534aa2a4d612690d7f7968f4001dba5810aae508941ca57fa52165",
+    "6e273719e6b235ffbff70f2e4093ea3acc069432a227fbf3ce6f47b3934d6d5c.json": "829cafe4535226a5c86aed27f3131a1ff89b4a0f306e173147e3e71401bbbff0",
+    "7d22c286234b021b4cf4c827b13a2422b86b4e759116e0db8f75619aa365d083.json": "69f41c783494bf1b6f7682d64b27c25733b9193b6920af364641090bec60839a",
+    "943becf05dc24695b4d8c7ae61df4d061693c68cf1f22180d660d825b9d0a1de.json": "0294007a97469aa64f51a7a86fa34e7a6d334030382afa34f319a1e84a6dfb35",
+    "97930e0bd0c11da57a3f4589f9c91719c9c6f8e689382addb0cb959f89a95ca6.json": "d52927ec6cada5c27c7a7f192fd124147e5385926668d75e9c139ca6d427ae1d",
+    "b3f310619e2c4ce70e7f964d3422b6d4735583684e00fe162ab446b8245f0d54.json": "712ca098f3acf9906f55f599603367eeea224ddeedc2d5ed5b412b33a2059702",
+    "cb2cfaac00e10c6b1cee080d9456d6ca12452da520f02b849d0513bdf6b5b400.json": "479ed3cb8aa97b8abd2f872d6c0314d9dcc73860c5c5c9eb10e26511db451027",
+    "ead66dec9c20989d380c464d293a6fe720ade5fcbfdeeb99f60fbddef126da71.json": "590cd03aff13d871ab55a0e5d726e0632a0cb2f577a6ef0f61a07dfb0ecc964f"
+  },
+  "all_cache_keys_match_frozen_manifest": true,
+  "sampling": {
+    "total_execution_rows": 12,
+    "distinct_seeds": [
+      260929500
+    ],
+    "distinct_examiners": [
+      "v53"
+    ],
+    "independent_seed_blocks": 1,
+    "design": "One seed; two seats; parent/plain, parent/audit, candidate/plain, candidate/audit, plus one reload repetition for both audit arms in each seat.",
+    "limit": "Twelve executions are predominantly instrumentation/reset checks, not twelve independent natural environments; mirrored seats do not add independent seed blocks."
+  },
+  "wiring": [
+    {
+      "arm": "parent",
+      "positional_entry": "ig_agent",
+      "original_consumer_ast_preserved": true,
+      "audit_generated_exactly": true,
+      "namespace_call_chain_to_original_consumer": [
+        {
+          "from": "ig_agent",
+          "from_line": 7498,
+          "global_reference": "_IG_PARENT",
+          "to": "mg_agent",
+          "to_line": 7427
+        },
+        {
+          "from": "mg_agent",
+          "from_line": 7427,
+          "global_reference": "_MG_PARENT",
+          "to": "e402_agent",
+          "to_line": 7354
+        },
+        {
+          "from": "e402_agent",
+          "from_line": 7354,
+          "global_reference": "_E402_PARENT",
+          "to": "e410_agent",
+          "to_line": 7296
+        },
+        {
+          "from": "e410_agent",
+          "from_line": 7296,
+          "global_reference": "_E410_PARENT",
+          "to": "cxd_agent",
+          "to_line": 7273
+        },
+        {
+          "from": "cxd_agent",
+          "from_line": 7273,
+          "global_reference": "_CXD_HOST",
+          "to": "cha20_entry_agent",
+          "to_line": 7187
+        },
+        {
+          "from": "cha20_entry_agent",
+          "from_line": 7187,
+          "global_reference": "_SM_PARENT",
+          "to": "cha20_entry_agent",
+          "to_line": 7094
+        },
+        {
+          "from": "cha20_entry_agent",
+          "from_line": 7094,
+          "global_reference": "_mpx_apply",
+          "to": "_mpx_apply",
+          "to_line": 7063
+        },
+        {
+          "from": "_mpx_apply",
+          "from_line": 7063,
+          "global_reference": "_demand_original_apply",
+          "to": "_demand_original_apply",
+          "to_line": 6999
+        }
+      ],
+      "original_consumer_binds_current_helper": true,
+      "helper_argument_count": 2,
+      "bound_helper_source_line": 6986
+    },
+    {
+      "arm": "candidate",
+      "positional_entry": "ig_agent",
+      "original_consumer_ast_preserved": true,
+      "audit_generated_exactly": true,
+      "namespace_call_chain_to_original_consumer": [
+        {
+          "from": "ig_agent",
+          "from_line": 7494,
+          "global_reference": "_IG_PARENT",
+          "to": "mg_agent",
+          "to_line": 7423
+        },
+        {
+          "from": "mg_agent",
+          "from_line": 7423,
+          "global_reference": "_MG_PARENT",
+          "to": "e402_agent",
+          "to_line": 7350
+        },
+        {
+          "from": "e402_agent",
+          "from_line": 7350,
+          "global_reference": "_E402_PARENT",
+          "to": "e410_agent",
+          "to_line": 7292
+        },
+        {
+          "from": "e410_agent",
+          "from_line": 7292,
+          "global_reference": "_E410_PARENT",
+          "to": "cxd_agent",
+          "to_line": 7269
+        },
+        {
+          "from": "cxd_agent",
+          "from_line": 7269,
+          "global_reference": "_CXD_HOST",
+          "to": "cha20_entry_agent",
+          "to_line": 7183
+        },
+        {
+          "from": "cha20_entry_agent",
+          "from_line": 7183,
+          "global_reference": "_SM_PARENT",
+          "to": "cha20_entry_agent",
+          "to_line": 7090
+        },
+        {
+          "from": "cha20_entry_agent",
+          "from_line": 7090,
+          "global_reference": "_mpx_apply",
+          "to": "_mpx_apply",
+          "to_line": 7059
+        },
+        {
+          "from": "_mpx_apply",
+          "from_line": 7059,
+          "global_reference": "_demand_original_apply",
+          "to": "_demand_original_apply",
+          "to_line": 6994
+        }
+      ],
+      "original_consumer_binds_current_helper": true,
+      "helper_argument_count": 3,
+      "bound_helper_source_line": 6986
+    }
+  ],
+  "seat_checks": [
+    {
+      "seat": 0,
+      "six_plain_audit_repeat_runs_same_cash_actions_states": true,
+      "cash": [
+        114118,
+        114049
+      ],
+      "actions_sha256": "45015cf6785a0aa7d4579e09f2cb66a318500114ca03202bb100e744305086be",
+      "states_sha256": "6b360141057dc3c118f802ef69dc3452f1800fc5a1ceef410ba2705092affff1",
+      "consumer_calls": 719,
+      "active_consumer_calls": 253,
+      "parent_consumption_mismatch_turns": 69,
+      "candidate_consumption_mismatch_turns": 0,
+      "both_modified_turns": 16,
+      "both_added_orders": 19,
+      "all_16_layer_modification_events_retained_and_equal": true
+    },
+    {
+      "seat": 1,
+      "six_plain_audit_repeat_runs_same_cash_actions_states": true,
+      "cash": [
+        114049,
+        114118
+      ],
+      "actions_sha256": "69582785be867834db1be98c62c881cca3dbf52aeb3bad77e912e91fac632494",
+      "states_sha256": "b6cd7722a4937e6cd87fc3f0be4088769315a18fd7177602494fef787a932662",
+      "consumer_calls": 719,
+      "active_consumer_calls": 253,
+      "parent_consumption_mismatch_turns": 69,
+      "candidate_consumption_mismatch_turns": 0,
+      "both_modified_turns": 16,
+      "both_added_orders": 19,
+      "all_16_layer_modification_events_retained_and_equal": true
+    }
+  ],
+  "measurement_limits": [
+    "State digests exclude duration and remainingOverageTime; actions and cash are compared without those exclusions.",
+    "This verifies frozen-runner digests and retained layer events; full raw trajectories are not retained here for independent step-by-step reconstruction.",
+    "Existing game rows do not independently retain final statuses or reward fields; no new reward-equality assertion is made."
+  ],
+  "preregistration": {
+    "commit": "8905474b67c8e4f4108520e5129433d8adb7ca74",
+    "commit_time": "2026-09-29T12:39:29+08:00",
+    "manifest_time": "2026-09-29T04:47:13.842168+00:00",
+    "document": "docs/ROUTE.md:234",
+    "requirement": "G0先验证OFF及重载动作/状态/现金一致、真实最终动作能受影响、内部异常可见",
+    "G0_cap": 12,
+    "stop_is_consistent": true,
+    "A_requires_G0_pass": true,
+    "A_B_game_rows": {
+      "a": 0,
+      "b": 0
+    }
+  },
+  "decision": {
+    "correctness_pass": true,
+    "calculation_repair_exercised": true,
+    "incremental_final_action_reachability_pass": false,
+    "recommended_status": "G0_NO_FINAL_ACTION_CHANGE_ON_ONE_FROZEN_SEED",
+    "stop_A_B": true,
+    "explanation": "The real ig_agent path called the repaired consumer. Its consumption arithmetic changed as intended, but on the sole sampled seed its complete recorded layer modification events and final action/state/cash digests matched the parent. This is not a disconnected-hook false negative, and this sample provides no evidence of an outer layer erasing a changed MODELPX decision.",
+    "conclusion_boundary": "Only this candidate on seed260929500 against v53 is behaviorally unchanged. Do not infer global unreachability, no benefit on other seeds, or closure of the market-model/source-repair family."
+  }
+}

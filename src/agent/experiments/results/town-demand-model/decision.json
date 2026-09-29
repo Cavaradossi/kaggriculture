@@ -1,0 +1,102 @@
+{
+  "kind": "town-demand-model-decision",
+  "captured_at": "2026-09-29T04:54:42.695091+00:00",
+  "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe tools/town_demand_report.py g0",
+  "source_scope": "Decision derived from the frozen G0 report; no new full games.",
+  "decision": "STOP_G0_REACHABILITY_NOT_DEMONSTRATED",
+  "card": "CARD-TOWN-DEMAND-MODEL-20260929",
+  "parent_sha256": "36812d632b181fee7e0f249fa3a1eb364e0d373d6e4211f4e49803e8dd3582aa",
+  "candidate_sha256": "2ae8a750dc88425b2f4d9383fd0aefb89d0a21b3cddbfbf72666fb5850baa98a",
+  "evidence": {
+    "g0_report": "g0-report.json",
+    "g0_report_sha256": "81bc16f1c864a8b8cdb1525a8d88c17f81313ef5279e7b5536ed699523089974",
+    "manifest": "manifest.json",
+    "microcheck": "microcheck.json",
+    "game_rows": "g0/*.json",
+    "independent_review": "independent_review.json",
+    "independent_review_sha256": "ea7994940a8997c7213459a8152964890e5fa79161ece8a929f6d9e36bacf56e"
+  },
+  "complete_games": {
+    "g0": 12,
+    "a": 0,
+    "b": 0
+  },
+  "independent_seeds": 1,
+  "consumed_seeds": [
+    260929500
+  ],
+  "unconsumed_reserved_bands": [
+    [
+      260929501,
+      260929503
+    ],
+    [
+      260929508,
+      260929571
+    ],
+    [
+      260929572,
+      260929635
+    ]
+  ],
+  "per_seat_design": {
+    "parent": 1,
+    "parent_audit": 2,
+    "candidate": 1,
+    "candidate_audit": 2
+  },
+  "g0_correctness_pass": true,
+  "g0_reachability_pass": false,
+  "frozen_reachability_rule": "ROUTE.md: real final actions must be affected; report requires at least one mirror seat to change the full-season action hash.",
+  "per_seat": [
+    {
+      "seat": 0,
+      "margin_delta": 0,
+      "final_actions_changed": false,
+      "parent_consumption_mismatch_turns": 69,
+      "candidate_consumption_mismatch_turns": 0,
+      "parent_modified_turns": 16,
+      "candidate_modified_turns": 16,
+      "parent_added_orders": 19,
+      "candidate_added_orders": 19
+    },
+    {
+      "seat": 1,
+      "margin_delta": 0,
+      "final_actions_changed": false,
+      "parent_consumption_mismatch_turns": 69,
+      "candidate_consumption_mismatch_turns": 0,
+      "parent_modified_turns": 16,
+      "candidate_modified_turns": 16,
+      "parent_added_orders": 19,
+      "candidate_added_orders": 19
+    }
+  ],
+  "engine_errors": 0,
+  "bad_status_games": 0,
+  "internal_errors": 0,
+  "all_cash_identity_residuals_zero": true,
+  "game_runtime_seconds_sum": 118.58521789998485,
+  "workers": 4,
+  "validation": {
+    "command": "D:/project/kaggriculture/.venv/Scripts/python.exe -m pytest -q tests/t0_contract/test_town_demand_model.py",
+    "result": "3 passed in 1.39s"
+  },
+  "limitations": [
+    "One independent seed against v53 only; repetitions prove instrumentation/reload parity, not general effect.",
+    "Correct deterministic demand term does not certify planned=6, own-sales inference, opponent-flow inference, or decision thresholds.",
+    "No A/B panel or release qualification; no profitability conclusion and no family-level closure.",
+    "Actual seed consumed is recorded here, not written to the formal seed registry.",
+    "State digests exclude duration and remainingOverageTime; actions and cash are compared without those exclusions.",
+    "This verifies frozen-runner digests and retained layer events; full raw trajectories are not retained here for independent step-by-step reconstruction.",
+    "Existing game rows do not independently retain final statuses or reward fields; no new reward-equality assertion is made."
+  ],
+  "next_action": "STOP_AND_REPORT; no automatic next PLAN_READY card; production unchanged.",
+  "independent_review": {
+    "captured_at": "2026-09-29T04:57:11.102005+00:00",
+    "status": "G0_NO_FINAL_ACTION_CHANGE_ON_ONE_FROZEN_SEED",
+    "full_games": 0,
+    "real_consumer_connected": true,
+    "all_16_layer_events_equal": true
+  }
+}

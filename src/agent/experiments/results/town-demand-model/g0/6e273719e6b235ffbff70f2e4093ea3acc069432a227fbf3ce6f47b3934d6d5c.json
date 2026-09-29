@@ -1,0 +1,1501 @@
+{
+  "kind": "town-demand-model-game",
+  "captured_at": "2026-09-29T04:50:45.337665+00:00",
+  "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe tools/town_demand_probe.py g0 --max-seconds 60 --workers 4",
+  "left": "parent_audit",
+  "right": "v53",
+  "seed": 260929500,
+  "seat": 1,
+  "repeat": 1,
+  "entry": {
+    "parent_audit": "ig_agent",
+    "v53": "_e363_agent"
+  },
+  "telemetry": {
+    "demand_probe": {
+      "calls": 719,
+      "active_calls": 253,
+      "consumption_mismatch_turns": 69,
+      "modified_turns": 16,
+      "added_orders": 19,
+      "events": [
+        {
+          "step": 156,
+          "before_market": [
+            [
+              "BUY_PRODUCT",
+              "WHEAT",
+              3
+            ],
+            [
+              "BUY_SEED",
+              "STRAWBERRY",
+              2
+            ]
+          ],
+          "after_market": [
+            [
+              "SELL",
+              "WOOL",
+              2
+            ],
+            [
+              "BUY_PRODUCT",
+              "WHEAT",
+              3
+            ],
+            [
+              "BUY_SEED",
+              "STRAWBERRY",
+              2
+            ]
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP"
+          ]
+        },
+        {
+          "step": 420,
+          "before_market": [],
+          "after_market": [
+            [
+              "SELL",
+              "WOOL",
+              2
+            ]
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT"
+          ]
+        },
+        {
+          "step": 544,
+          "before_market": [],
+          "after_market": [
+            [
+              "SELL",
+              "STRAWBERRY",
+              3
+            ]
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT",
+            "PIZZA_SHOP",
+            "BAKERY"
+          ]
+        },
+        {
+          "step": 636,
+          "before_market": [
+            [
+              "BUY_SEED",
+              "CARROT",
+              1
+            ]
+          ],
+          "after_market": [
+            [
+              "SELL",
+              "STRAWBERRY",
+              3
+            ],
+            [
+              "BUY_SEED",
+              "CARROT",
+              1
+            ]
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "SMOOTHIE_SHOP"
+          ]
+        },
+        {
+          "step": 637,
+          "before_market": [],
+          "after_market": [
+            [
+              "SELL",
+              "STRAWBERRY",
+              3
+            ]
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "SMOOTHIE_SHOP"
+          ]
+        },
+        {
+          "step": 638,
+          "before_market": [
+            [
+              "BUY_SEED",
+              "CARROT",
+              1
+            ]
+          ],
+          "after_market": [
+            [
+              "SELL",
+              "STRAWBERRY",
+              3
+            ],
+            [
+              "BUY_SEED",
+              "CARROT",
+              1
+            ]
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "SMOOTHIE_SHOP"
+          ]
+        },
+        {
+          "step": 639,
+          "before_market": [],
+          "after_market": [
+            [
+              "SELL",
+              "STRAWBERRY",
+              3
+            ]
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "SMOOTHIE_SHOP"
+          ]
+        },
+        {
+          "step": 640,
+          "before_market": [
+            [
+              "SELL",
+              "FERTILIZER",
+              1
+            ],
+            [
+              "BUY_SEED",
+              "CARROT",
+              2
+            ]
+          ],
+          "after_market": [
+            [
+              "SELL",
+              "STRAWBERRY",
+              3
+            ],
+            [
+              "SELL",
+              "FERTILIZER",
+              1
+            ],
+            [
+              "BUY_SEED",
+              "CARROT",
+              2
+            ]
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "SMOOTHIE_SHOP"
+          ]
+        },
+        {
+          "step": 641,
+          "before_market": [],
+          "after_market": [
+            [
+              "SELL",
+              "STRAWBERRY",
+              3
+            ]
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "SMOOTHIE_SHOP"
+          ]
+        },
+        {
+          "step": 642,
+          "before_market": [
+            [
+              "BUY_SEED",
+              "CARROT",
+              1
+            ]
+          ],
+          "after_market": [
+            [
+              "SELL",
+              "STRAWBERRY",
+              3
+            ],
+            [
+              "BUY_SEED",
+              "CARROT",
+              1
+            ]
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "SMOOTHIE_SHOP"
+          ]
+        },
+        {
+          "step": 684,
+          "before_market": [],
+          "after_market": [
+            [
+              "SELL",
+              "STRAWBERRY",
+              3
+            ],
+            [
+              "SELL",
+              "MILK",
+              3
+            ]
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "SMOOTHIE_SHOP"
+          ]
+        },
+        {
+          "step": 685,
+          "before_market": [
+            [
+              "SELL",
+              "CARROT",
+              3
+            ],
+            []
+          ],
+          "after_market": [
+            [
+              "SELL",
+              "STRAWBERRY",
+              3
+            ],
+            [
+              "SELL",
+              "MILK",
+              3
+            ],
+            [
+              "SELL",
+              "CARROT",
+              3
+            ],
+            []
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "SMOOTHIE_SHOP"
+          ]
+        },
+        {
+          "step": 686,
+          "before_market": [
+            [],
+            []
+          ],
+          "after_market": [
+            [
+              "SELL",
+              "STRAWBERRY",
+              3
+            ],
+            [
+              "SELL",
+              "MILK",
+              2
+            ],
+            [],
+            []
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "SMOOTHIE_SHOP"
+          ]
+        },
+        {
+          "step": 687,
+          "before_market": [
+            [],
+            []
+          ],
+          "after_market": [
+            [
+              "SELL",
+              "STRAWBERRY",
+              3
+            ],
+            [],
+            []
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "SMOOTHIE_SHOP"
+          ]
+        },
+        {
+          "step": 688,
+          "before_market": [
+            [],
+            []
+          ],
+          "after_market": [
+            [
+              "SELL",
+              "STRAWBERRY",
+              3
+            ],
+            [],
+            []
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "SMOOTHIE_SHOP"
+          ]
+        },
+        {
+          "step": 689,
+          "before_market": [
+            [],
+            []
+          ],
+          "after_market": [
+            [
+              "SELL",
+              "STRAWBERRY",
+              2
+            ],
+            [],
+            []
+          ],
+          "shops": [
+            "SMOOTHIE_SHOP",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "ICE_CREAM_SHOP",
+            "BRUNCH_SPOT",
+            "PIZZA_SHOP",
+            "BAKERY",
+            "SMOOTHIE_SHOP"
+          ]
+        }
+      ]
+    },
+    "layers": {
+      "_V219_REPORT": {
+        "commitments": 0,
+        "hire_requests": 0,
+        "confirmed_workers": 0,
+        "hire_shortfalls": 0,
+        "plant_requests": 0,
+        "confirmed_plants": 0,
+        "water_requests": 0,
+        "fertilize_requests": 0,
+        "harvest_requests": 0,
+        "confirmed_harvest_units": 0,
+        "drop_requests": 0,
+        "tomato_sale_requests": 0,
+        "budget_declines": 0,
+        "lost_plants": 0,
+        "extra_fertilizer_days": 0,
+        "reordered_market_turns": 136,
+        "errors": 0
+      },
+      "_V231_REPORT": {
+        "commitments": 0,
+        "hire_requests": 0,
+        "confirmed_workers": 0,
+        "hire_shortfalls": 0,
+        "plant_requests": 0,
+        "confirmed_plants": 0,
+        "water_requests": 0,
+        "fertilize_requests": 0,
+        "harvest_requests": 0,
+        "confirmed_harvest_units": 0,
+        "drop_requests": 0,
+        "tomato_sale_requests": 0,
+        "budget_declines": 0,
+        "lost_plants": 0,
+        "extra_fertilizer_days": 0,
+        "reordered_market_turns": 136,
+        "errors": 0,
+        "cattle_confirmed": 1,
+        "cattle_reserved": 0,
+        "cattle_requested": 1,
+        "cattle_failed_purchase_units": 0,
+        "cattle_picked": 1,
+        "cattle_placed": 1,
+        "cattle_failed_placements": 0,
+        "cattle_extra_milk_harvested": 21,
+        "cattle_extra_milk_sale_requests": 14,
+        "cattle_milk_credit": 7,
+        "cattle_carried_pending": 0
+      },
+      "_R36_SALE_REPORT": {
+        "sale_reserved_units": 418,
+        "sale_reservations": 63,
+        "sale_errors": 0,
+        "commitments": 0,
+        "hire_requests": 0,
+        "confirmed_workers": 0,
+        "hire_shortfalls": 0,
+        "plant_requests": 0,
+        "confirmed_plants": 0,
+        "water_requests": 0,
+        "fertilize_requests": 0,
+        "harvest_requests": 0,
+        "confirmed_harvest_units": 0,
+        "drop_requests": 0,
+        "tomato_sale_requests": 0,
+        "budget_declines": 0,
+        "lost_plants": 0,
+        "extra_fertilizer_days": 0,
+        "reordered_market_turns": 136,
+        "errors": 0,
+        "cattle_confirmed": 1,
+        "cattle_reserved": 0,
+        "cattle_requested": 1,
+        "cattle_failed_purchase_units": 0,
+        "cattle_picked": 1,
+        "cattle_placed": 1,
+        "cattle_failed_placements": 0,
+        "cattle_extra_milk_harvested": 21,
+        "cattle_extra_milk_sale_requests": 14,
+        "cattle_milk_credit": 7,
+        "cattle_carried_pending": 0
+      },
+      "_R44_REPORT": {
+        "probe_matches": 1,
+        "probe_four_turn_calls": 249,
+        "probe_errors": 0
+      },
+      "_R37_REPORT": {
+        "sale_reserved_units": 418,
+        "sale_reservations": 63,
+        "sale_errors": 0,
+        "commitments": 0,
+        "hire_requests": 0,
+        "confirmed_workers": 0,
+        "hire_shortfalls": 0,
+        "plant_requests": 0,
+        "confirmed_plants": 0,
+        "water_requests": 0,
+        "fertilize_requests": 0,
+        "harvest_requests": 0,
+        "confirmed_harvest_units": 0,
+        "drop_requests": 0,
+        "tomato_sale_requests": 0,
+        "budget_declines": 0,
+        "lost_plants": 0,
+        "extra_fertilizer_days": 0,
+        "reordered_market_turns": 136,
+        "errors": 0,
+        "cattle_confirmed": 1,
+        "cattle_reserved": 0,
+        "cattle_requested": 1,
+        "cattle_failed_purchase_units": 0,
+        "cattle_picked": 1,
+        "cattle_placed": 1,
+        "cattle_failed_placements": 0,
+        "cattle_extra_milk_harvested": 21,
+        "cattle_extra_milk_sale_requests": 14,
+        "cattle_milk_credit": 7,
+        "cattle_carried_pending": 0,
+        "quote_reordered_turns": 27,
+        "three_turn_calls": 312,
+        "nocturne_errors": 0,
+        "probe_matches": 1,
+        "probe_four_turn_calls": 249,
+        "probe_errors": 0
+      },
+      "_RELEASE_REPORT": {
+        "sale_reserved_units": 418,
+        "sale_reservations": 63,
+        "sale_errors": 0,
+        "commitments": 0,
+        "hire_requests": 0,
+        "confirmed_workers": 0,
+        "hire_shortfalls": 0,
+        "plant_requests": 0,
+        "confirmed_plants": 0,
+        "water_requests": 0,
+        "fertilize_requests": 0,
+        "harvest_requests": 0,
+        "confirmed_harvest_units": 0,
+        "drop_requests": 0,
+        "tomato_sale_requests": 0,
+        "budget_declines": 0,
+        "lost_plants": 0,
+        "extra_fertilizer_days": 0,
+        "reordered_market_turns": 136,
+        "errors": 0,
+        "cattle_confirmed": 1,
+        "cattle_reserved": 0,
+        "cattle_requested": 1,
+        "cattle_failed_purchase_units": 0,
+        "cattle_picked": 1,
+        "cattle_placed": 1,
+        "cattle_failed_placements": 0,
+        "cattle_extra_milk_harvested": 21,
+        "cattle_extra_milk_sale_requests": 14,
+        "cattle_milk_credit": 7,
+        "cattle_carried_pending": 0,
+        "quote_reordered_turns": 27,
+        "three_turn_calls": 312,
+        "nocturne_errors": 0,
+        "probe_matches": 1,
+        "probe_four_turn_calls": 249,
+        "probe_errors": 0,
+        "release_errors": 0
+      },
+      "_V233_REPORT": {
+        "sheep_commit_requests": 0,
+        "sheep_committed": 0,
+        "sheep_hire_requests": 0,
+        "sheep_workers_confirmed": 0,
+        "sheep_hire_shortfalls": 0,
+        "sheep_budget_declines": 0,
+        "sheep_capacity_declines": 0,
+        "sheep_purchase_shortfalls": 0,
+        "sheep_feed_buy_requests": 0,
+        "sheep_wool_harvested": 0,
+        "sheep_fert_collected": 0,
+        "sheep_extra_wool_sales": 0,
+        "sheep_extra_fert_sales": 0,
+        "sheep_rescue_feed_requests": 0
+      },
+      "_R46_REPORT": {
+        "sale_reserved_units": 418,
+        "sale_reservations": 63,
+        "sale_errors": 0,
+        "commitments": 0,
+        "hire_requests": 0,
+        "confirmed_workers": 0,
+        "hire_shortfalls": 0,
+        "plant_requests": 0,
+        "confirmed_plants": 0,
+        "water_requests": 0,
+        "fertilize_requests": 0,
+        "harvest_requests": 0,
+        "confirmed_harvest_units": 0,
+        "drop_requests": 0,
+        "tomato_sale_requests": 0,
+        "budget_declines": 0,
+        "lost_plants": 0,
+        "extra_fertilizer_days": 0,
+        "reordered_market_turns": 136,
+        "errors": 0,
+        "cattle_confirmed": 1,
+        "cattle_reserved": 0,
+        "cattle_requested": 1,
+        "cattle_failed_purchase_units": 0,
+        "cattle_picked": 1,
+        "cattle_placed": 1,
+        "cattle_failed_placements": 0,
+        "cattle_extra_milk_harvested": 21,
+        "cattle_extra_milk_sale_requests": 14,
+        "cattle_milk_credit": 7,
+        "cattle_carried_pending": 0,
+        "quote_reordered_turns": 27,
+        "three_turn_calls": 312,
+        "nocturne_errors": 0,
+        "probe_matches": 1,
+        "probe_four_turn_calls": 249,
+        "probe_errors": 0,
+        "release_errors": 0,
+        "sheep_commit_requests": 0,
+        "sheep_committed": 0,
+        "sheep_hire_requests": 0,
+        "sheep_workers_confirmed": 0,
+        "sheep_hire_shortfalls": 0,
+        "sheep_budget_declines": 0,
+        "sheep_capacity_declines": 0,
+        "sheep_purchase_shortfalls": 0,
+        "sheep_feed_buy_requests": 0,
+        "sheep_wool_harvested": 0,
+        "sheep_fert_collected": 0,
+        "sheep_extra_wool_sales": 0,
+        "sheep_extra_fert_sales": 0,
+        "sheep_rescue_feed_requests": 0
+      },
+      "_R51_INPUT_REPORT": {
+        "input_hire_requests": 4,
+        "input_confirmed_hires": 4,
+        "input_hire_errors": 0,
+        "input_purchase_requests": 26,
+        "input_loaded_units": 26,
+        "input_stock_shortfalls": 0,
+        "input_application_requests": 25,
+        "input_confirmed_applications": 25,
+        "input_application_errors": 0,
+        "input_errors": 0,
+        "input_forecast_wheat": 46,
+        "input_forecast_carrot": 3,
+        "sale_reserved_units": 418,
+        "sale_reservations": 63,
+        "sale_errors": 0,
+        "commitments": 0,
+        "hire_requests": 0,
+        "confirmed_workers": 0,
+        "hire_shortfalls": 0,
+        "plant_requests": 0,
+        "confirmed_plants": 0,
+        "water_requests": 0,
+        "fertilize_requests": 0,
+        "harvest_requests": 0,
+        "confirmed_harvest_units": 0,
+        "drop_requests": 0,
+        "tomato_sale_requests": 0,
+        "budget_declines": 0,
+        "lost_plants": 0,
+        "extra_fertilizer_days": 0,
+        "reordered_market_turns": 136,
+        "errors": 0,
+        "cattle_confirmed": 1,
+        "cattle_reserved": 0,
+        "cattle_requested": 1,
+        "cattle_failed_purchase_units": 0,
+        "cattle_picked": 1,
+        "cattle_placed": 1,
+        "cattle_failed_placements": 0,
+        "cattle_extra_milk_harvested": 21,
+        "cattle_extra_milk_sale_requests": 14,
+        "cattle_milk_credit": 7,
+        "cattle_carried_pending": 0,
+        "quote_reordered_turns": 27,
+        "three_turn_calls": 312,
+        "nocturne_errors": 0,
+        "probe_matches": 1,
+        "probe_four_turn_calls": 249,
+        "probe_errors": 0,
+        "release_errors": 0,
+        "sheep_commit_requests": 0,
+        "sheep_committed": 0,
+        "sheep_hire_requests": 0,
+        "sheep_workers_confirmed": 0,
+        "sheep_hire_shortfalls": 0,
+        "sheep_budget_declines": 0,
+        "sheep_capacity_declines": 0,
+        "sheep_purchase_shortfalls": 0,
+        "sheep_feed_buy_requests": 0,
+        "sheep_wool_harvested": 0,
+        "sheep_fert_collected": 0,
+        "sheep_extra_wool_sales": 0,
+        "sheep_extra_fert_sales": 0,
+        "sheep_rescue_feed_requests": 0
+      },
+      "_R51_WAREHOUSE_REPORT": {
+        "warehouse_changed_turns": 0,
+        "warehouse_extra_sales": 0,
+        "warehouse_projected_unresolved": 14,
+        "warehouse_errors": 0,
+        "input_hire_requests": 4,
+        "input_confirmed_hires": 4,
+        "input_hire_errors": 0,
+        "input_purchase_requests": 26,
+        "input_loaded_units": 26,
+        "input_stock_shortfalls": 0,
+        "input_application_requests": 25,
+        "input_confirmed_applications": 25,
+        "input_application_errors": 0,
+        "input_errors": 0,
+        "input_forecast_wheat": 46,
+        "input_forecast_carrot": 3,
+        "sale_reserved_units": 418,
+        "sale_reservations": 63,
+        "sale_errors": 0,
+        "commitments": 0,
+        "hire_requests": 0,
+        "confirmed_workers": 0,
+        "hire_shortfalls": 0,
+        "plant_requests": 0,
+        "confirmed_plants": 0,
+        "water_requests": 0,
+        "fertilize_requests": 0,
+        "harvest_requests": 0,
+        "confirmed_harvest_units": 0,
+        "drop_requests": 0,
+        "tomato_sale_requests": 0,
+        "budget_declines": 0,
+        "lost_plants": 0,
+        "extra_fertilizer_days": 0,
+        "reordered_market_turns": 136,
+        "errors": 0,
+        "cattle_confirmed": 1,
+        "cattle_reserved": 0,
+        "cattle_requested": 1,
+        "cattle_failed_purchase_units": 0,
+        "cattle_picked": 1,
+        "cattle_placed": 1,
+        "cattle_failed_placements": 0,
+        "cattle_extra_milk_harvested": 21,
+        "cattle_extra_milk_sale_requests": 14,
+        "cattle_milk_credit": 7,
+        "cattle_carried_pending": 0,
+        "quote_reordered_turns": 27,
+        "three_turn_calls": 312,
+        "nocturne_errors": 0,
+        "probe_matches": 1,
+        "probe_four_turn_calls": 249,
+        "probe_errors": 0,
+        "release_errors": 0,
+        "sheep_commit_requests": 0,
+        "sheep_committed": 0,
+        "sheep_hire_requests": 0,
+        "sheep_workers_confirmed": 0,
+        "sheep_hire_shortfalls": 0,
+        "sheep_budget_declines": 0,
+        "sheep_capacity_declines": 0,
+        "sheep_purchase_shortfalls": 0,
+        "sheep_feed_buy_requests": 0,
+        "sheep_wool_harvested": 0,
+        "sheep_fert_collected": 0,
+        "sheep_extra_wool_sales": 0,
+        "sheep_extra_fert_sales": 0,
+        "sheep_rescue_feed_requests": 0
+      },
+      "_R53_LABOR_REPORT": {
+        "labor_requests": 0,
+        "labor_hires_avoided": 0,
+        "labor_spawn_errors": 0,
+        "labor_confirmed": 0,
+        "labor_day26": 0,
+        "labor_day27": 0,
+        "labor_day28": 0
+      },
+      "_R70_REPORT": {
+        "parent_input_guard_turns": 0,
+        "parent_input_guard_extra_units": 0,
+        "parent_input_requests": 0,
+        "parent_input_confirmed": 0,
+        "parent_input_shortfalls": 0,
+        "parent_input_errors": 0,
+        "parent_input_capacity_declines": 0,
+        "warehouse_changed_turns": 0,
+        "warehouse_extra_sales": 0,
+        "warehouse_projected_unresolved": 14,
+        "warehouse_errors": 0,
+        "input_hire_requests": 4,
+        "input_confirmed_hires": 4,
+        "input_hire_errors": 0,
+        "input_purchase_requests": 26,
+        "input_loaded_units": 26,
+        "input_stock_shortfalls": 0,
+        "input_application_requests": 25,
+        "input_confirmed_applications": 25,
+        "input_application_errors": 0,
+        "input_errors": 0,
+        "input_forecast_wheat": 46,
+        "input_forecast_carrot": 3,
+        "sale_reserved_units": 418,
+        "sale_reservations": 63,
+        "sale_errors": 0,
+        "commitments": 0,
+        "hire_requests": 0,
+        "confirmed_workers": 0,
+        "hire_shortfalls": 0,
+        "plant_requests": 0,
+        "confirmed_plants": 0,
+        "water_requests": 0,
+        "fertilize_requests": 0,
+        "harvest_requests": 0,
+        "confirmed_harvest_units": 0,
+        "drop_requests": 0,
+        "tomato_sale_requests": 0,
+        "budget_declines": 0,
+        "lost_plants": 0,
+        "extra_fertilizer_days": 0,
+        "reordered_market_turns": 136,
+        "errors": 0,
+        "cattle_confirmed": 1,
+        "cattle_reserved": 0,
+        "cattle_requested": 1,
+        "cattle_failed_purchase_units": 0,
+        "cattle_picked": 1,
+        "cattle_placed": 1,
+        "cattle_failed_placements": 0,
+        "cattle_extra_milk_harvested": 21,
+        "cattle_extra_milk_sale_requests": 14,
+        "cattle_milk_credit": 7,
+        "cattle_carried_pending": 0,
+        "quote_reordered_turns": 27,
+        "three_turn_calls": 312,
+        "nocturne_errors": 0,
+        "probe_matches": 1,
+        "probe_four_turn_calls": 249,
+        "probe_errors": 0,
+        "release_errors": 0,
+        "sheep_commit_requests": 0,
+        "sheep_committed": 0,
+        "sheep_hire_requests": 0,
+        "sheep_workers_confirmed": 0,
+        "sheep_hire_shortfalls": 0,
+        "sheep_budget_declines": 0,
+        "sheep_capacity_declines": 0,
+        "sheep_purchase_shortfalls": 0,
+        "sheep_feed_buy_requests": 0,
+        "sheep_wool_harvested": 0,
+        "sheep_fert_collected": 0,
+        "sheep_extra_wool_sales": 0,
+        "sheep_extra_fert_sales": 0,
+        "sheep_rescue_feed_requests": 0,
+        "labor_requests": 0,
+        "labor_hires_avoided": 0,
+        "labor_spawn_errors": 0,
+        "labor_confirmed": 0,
+        "labor_day26": 0,
+        "labor_day27": 0,
+        "labor_day28": 0
+      },
+      "_R85_REPORT": {
+        "feed_skips": 34,
+        "fert_sale_turns": 0,
+        "fert_sale_units": 0,
+        "economic_overlay_errors": 0,
+        "parent_input_guard_turns": 0,
+        "parent_input_guard_extra_units": 0,
+        "parent_input_requests": 0,
+        "parent_input_confirmed": 0,
+        "parent_input_shortfalls": 0,
+        "parent_input_errors": 0,
+        "parent_input_capacity_declines": 0,
+        "warehouse_changed_turns": 0,
+        "warehouse_extra_sales": 0,
+        "warehouse_projected_unresolved": 14,
+        "warehouse_errors": 0,
+        "input_hire_requests": 4,
+        "input_confirmed_hires": 4,
+        "input_hire_errors": 0,
+        "input_purchase_requests": 26,
+        "input_loaded_units": 26,
+        "input_stock_shortfalls": 0,
+        "input_application_requests": 25,
+        "input_confirmed_applications": 25,
+        "input_application_errors": 0,
+        "input_errors": 0,
+        "input_forecast_wheat": 46,
+        "input_forecast_carrot": 3,
+        "sale_reserved_units": 418,
+        "sale_reservations": 63,
+        "sale_errors": 0,
+        "commitments": 0,
+        "hire_requests": 0,
+        "confirmed_workers": 0,
+        "hire_shortfalls": 0,
+        "plant_requests": 0,
+        "confirmed_plants": 0,
+        "water_requests": 0,
+        "fertilize_requests": 0,
+        "harvest_requests": 0,
+        "confirmed_harvest_units": 0,
+        "drop_requests": 0,
+        "tomato_sale_requests": 0,
+        "budget_declines": 0,
+        "lost_plants": 0,
+        "extra_fertilizer_days": 0,
+        "reordered_market_turns": 136,
+        "errors": 0,
+        "cattle_confirmed": 1,
+        "cattle_reserved": 0,
+        "cattle_requested": 1,
+        "cattle_failed_purchase_units": 0,
+        "cattle_picked": 1,
+        "cattle_placed": 1,
+        "cattle_failed_placements": 0,
+        "cattle_extra_milk_harvested": 21,
+        "cattle_extra_milk_sale_requests": 14,
+        "cattle_milk_credit": 7,
+        "cattle_carried_pending": 0,
+        "quote_reordered_turns": 27,
+        "three_turn_calls": 312,
+        "nocturne_errors": 0,
+        "probe_matches": 1,
+        "probe_four_turn_calls": 249,
+        "probe_errors": 0,
+        "release_errors": 0,
+        "sheep_commit_requests": 0,
+        "sheep_committed": 0,
+        "sheep_hire_requests": 0,
+        "sheep_workers_confirmed": 0,
+        "sheep_hire_shortfalls": 0,
+        "sheep_budget_declines": 0,
+        "sheep_capacity_declines": 0,
+        "sheep_purchase_shortfalls": 0,
+        "sheep_feed_buy_requests": 0,
+        "sheep_wool_harvested": 0,
+        "sheep_fert_collected": 0,
+        "sheep_extra_wool_sales": 0,
+        "sheep_extra_fert_sales": 0,
+        "sheep_rescue_feed_requests": 0,
+        "labor_requests": 0,
+        "labor_hires_avoided": 0,
+        "labor_spawn_errors": 0,
+        "labor_confirmed": 0,
+        "labor_day26": 0,
+        "labor_day27": 0,
+        "labor_day28": 0
+      },
+      "_R95_REPORT": {
+        "replenishment_trim_turns": 1,
+        "replenishment_trim_units": 5,
+        "replenishment_errors": 0,
+        "feed_skips": 34,
+        "fert_sale_turns": 0,
+        "fert_sale_units": 0,
+        "economic_overlay_errors": 0,
+        "parent_input_guard_turns": 0,
+        "parent_input_guard_extra_units": 0,
+        "parent_input_requests": 0,
+        "parent_input_confirmed": 0,
+        "parent_input_shortfalls": 0,
+        "parent_input_errors": 0,
+        "parent_input_capacity_declines": 0,
+        "warehouse_changed_turns": 0,
+        "warehouse_extra_sales": 0,
+        "warehouse_projected_unresolved": 14,
+        "warehouse_errors": 0,
+        "input_hire_requests": 4,
+        "input_confirmed_hires": 4,
+        "input_hire_errors": 0,
+        "input_purchase_requests": 26,
+        "input_loaded_units": 26,
+        "input_stock_shortfalls": 0,
+        "input_application_requests": 25,
+        "input_confirmed_applications": 25,
+        "input_application_errors": 0,
+        "input_errors": 0,
+        "input_forecast_wheat": 46,
+        "input_forecast_carrot": 3,
+        "sale_reserved_units": 418,
+        "sale_reservations": 63,
+        "sale_errors": 0,
+        "commitments": 0,
+        "hire_requests": 0,
+        "confirmed_workers": 0,
+        "hire_shortfalls": 0,
+        "plant_requests": 0,
+        "confirmed_plants": 0,
+        "water_requests": 0,
+        "fertilize_requests": 0,
+        "harvest_requests": 0,
+        "confirmed_harvest_units": 0,
+        "drop_requests": 0,
+        "tomato_sale_requests": 0,
+        "budget_declines": 0,
+        "lost_plants": 0,
+        "extra_fertilizer_days": 0,
+        "reordered_market_turns": 136,
+        "errors": 0,
+        "cattle_confirmed": 1,
+        "cattle_reserved": 0,
+        "cattle_requested": 1,
+        "cattle_failed_purchase_units": 0,
+        "cattle_picked": 1,
+        "cattle_placed": 1,
+        "cattle_failed_placements": 0,
+        "cattle_extra_milk_harvested": 21,
+        "cattle_extra_milk_sale_requests": 14,
+        "cattle_milk_credit": 7,
+        "cattle_carried_pending": 0,
+        "quote_reordered_turns": 27,
+        "three_turn_calls": 312,
+        "nocturne_errors": 0,
+        "probe_matches": 1,
+        "probe_four_turn_calls": 249,
+        "probe_errors": 0,
+        "release_errors": 0,
+        "sheep_commit_requests": 0,
+        "sheep_committed": 0,
+        "sheep_hire_requests": 0,
+        "sheep_workers_confirmed": 0,
+        "sheep_hire_shortfalls": 0,
+        "sheep_budget_declines": 0,
+        "sheep_capacity_declines": 0,
+        "sheep_purchase_shortfalls": 0,
+        "sheep_feed_buy_requests": 0,
+        "sheep_wool_harvested": 0,
+        "sheep_fert_collected": 0,
+        "sheep_extra_wool_sales": 0,
+        "sheep_extra_fert_sales": 0,
+        "sheep_rescue_feed_requests": 0,
+        "labor_requests": 0,
+        "labor_hires_avoided": 0,
+        "labor_spawn_errors": 0,
+        "labor_confirmed": 0,
+        "labor_day26": 0,
+        "labor_day27": 0,
+        "labor_day28": 0
+      },
+      "_R97_REPORT": {
+        "supply_guard_changes": 1,
+        "supply_grain_protected": 1,
+        "supply_buy_units": 1,
+        "supply_early_changes": 0,
+        "supply_early_units": 0,
+        "supply_prefund_changes": 0,
+        "supply_prefund_units": 0,
+        "supply_slot_declines": 0,
+        "supply_capacity_declines": 0,
+        "supply_budget_declines": 1,
+        "supply_errors": 0,
+        "replenishment_trim_turns": 1,
+        "replenishment_trim_units": 5,
+        "replenishment_errors": 0,
+        "feed_skips": 34,
+        "fert_sale_turns": 0,
+        "fert_sale_units": 0,
+        "economic_overlay_errors": 0,
+        "parent_input_guard_turns": 0,
+        "parent_input_guard_extra_units": 0,
+        "parent_input_requests": 0,
+        "parent_input_confirmed": 0,
+        "parent_input_shortfalls": 0,
+        "parent_input_errors": 0,
+        "parent_input_capacity_declines": 0,
+        "warehouse_changed_turns": 0,
+        "warehouse_extra_sales": 0,
+        "warehouse_projected_unresolved": 14,
+        "warehouse_errors": 0,
+        "input_hire_requests": 4,
+        "input_confirmed_hires": 4,
+        "input_hire_errors": 0,
+        "input_purchase_requests": 26,
+        "input_loaded_units": 26,
+        "input_stock_shortfalls": 0,
+        "input_application_requests": 25,
+        "input_confirmed_applications": 25,
+        "input_application_errors": 0,
+        "input_errors": 0,
+        "input_forecast_wheat": 46,
+        "input_forecast_carrot": 3,
+        "sale_reserved_units": 418,
+        "sale_reservations": 63,
+        "sale_errors": 0,
+        "commitments": 0,
+        "hire_requests": 0,
+        "confirmed_workers": 0,
+        "hire_shortfalls": 0,
+        "plant_requests": 0,
+        "confirmed_plants": 0,
+        "water_requests": 0,
+        "fertilize_requests": 0,
+        "harvest_requests": 0,
+        "confirmed_harvest_units": 0,
+        "drop_requests": 0,
+        "tomato_sale_requests": 0,
+        "budget_declines": 0,
+        "lost_plants": 0,
+        "extra_fertilizer_days": 0,
+        "reordered_market_turns": 136,
+        "errors": 0,
+        "cattle_confirmed": 1,
+        "cattle_reserved": 0,
+        "cattle_requested": 1,
+        "cattle_failed_purchase_units": 0,
+        "cattle_picked": 1,
+        "cattle_placed": 1,
+        "cattle_failed_placements": 0,
+        "cattle_extra_milk_harvested": 21,
+        "cattle_extra_milk_sale_requests": 14,
+        "cattle_milk_credit": 7,
+        "cattle_carried_pending": 0,
+        "quote_reordered_turns": 27,
+        "three_turn_calls": 312,
+        "nocturne_errors": 0,
+        "probe_matches": 1,
+        "probe_four_turn_calls": 249,
+        "probe_errors": 0,
+        "release_errors": 0,
+        "sheep_commit_requests": 0,
+        "sheep_committed": 0,
+        "sheep_hire_requests": 0,
+        "sheep_workers_confirmed": 0,
+        "sheep_hire_shortfalls": 0,
+        "sheep_budget_declines": 0,
+        "sheep_capacity_declines": 0,
+        "sheep_purchase_shortfalls": 0,
+        "sheep_feed_buy_requests": 0,
+        "sheep_wool_harvested": 0,
+        "sheep_fert_collected": 0,
+        "sheep_extra_wool_sales": 0,
+        "sheep_extra_fert_sales": 0,
+        "sheep_rescue_feed_requests": 0,
+        "labor_requests": 0,
+        "labor_hires_avoided": 0,
+        "labor_spawn_errors": 0,
+        "labor_confirmed": 0,
+        "labor_day26": 0,
+        "labor_day27": 0,
+        "labor_day28": 0
+      },
+      "_V9_COURIER_REPORT": {
+        "courier_trips": 3,
+        "courier_units": 22,
+        "courier_errors": 0
+      },
+      "_V9_CARROT_REPORT": {
+        "carrot_swaps": 0,
+        "carrot_seed_swaps": 0,
+        "carrot_errors": 0
+      },
+      "_V9_HERD_REPORT": {
+        "herd_species": "",
+        "herd_rewrites": 0,
+        "herd_extra_sold": 0,
+        "herd_errors": 0
+      },
+      "_V9_FERT_REPORT": {
+        "fert_applied": 6,
+        "fert_errors": 0
+      },
+      "_V9_RACE_REPORT": {
+        "rival_sales": 137,
+        "leads": 39,
+        "race_errors": 0
+      },
+      "_CT_REPORT": {
+        "ct_fired": 0,
+        "ct_errors": 0
+      },
+      "_OV_REPORT": {
+        "ov_turns": 0,
+        "ov_units": 0,
+        "ov_errors": 0
+      },
+      "_SL_REPORT": {
+        "compact_days": 0,
+        "confirmed": 0,
+        "collect": 0
+      },
+      "_VE_REPORT": {
+        "ve_day11_checks": 0,
+        "ve_day11_budget_declines": 0,
+        "ve_day11_ok": 0
+      },
+      "_VT_REPORT": {
+        "vt_no_hire_days": 0,
+        "vt_single_harvest_days": 0,
+        "vt_skipped_care": 0
+      },
+      "_CA_REPORT": {
+        "ca_swaps": 0,
+        "ca_rescues": 0,
+        "ca_harvested": 0,
+        "ca_sold": 0,
+        "ca_seed_bought": 0,
+        "ca_wheat_seed_saved": 0,
+        "ca_carrot_seed_saved": 0,
+        "ca_feed_block": 0,
+        "ca_errors": 0,
+        "ca_min_wheat": 4
+      },
+      "_OR2_REPORT": {
+        "or2_reordered": 24,
+        "or2_changed_vs_v39": 13,
+        "or2_rival_harvest": 1447,
+        "or2_rival_sold": 1276,
+        "or2_errors": 0,
+        "or2_slot_swaps": 1
+      },
+      "_CH_REPORT": {
+        "ch_collect_swaps": 4,
+        "ch_care_swaps": 1,
+        "ch_saved": 9,
+        "ch_sold": 6,
+        "ch_shed_block": 0,
+        "ch_errors": 0
+      },
+      "_SR_REPORT": {
+        "sr_turns": 0,
+        "sr_units": 0,
+        "sr_errors": 0
+      },
+      "_HD2_REPORT": {
+        "hd2_decision": "keep@241",
+        "hd2_ev": "COW:1643,GOOSE:3032,SHEEP:-1450",
+        "hd2_rewrites": 0,
+        "hd2_credit_units": 0,
+        "hd2_sold_units": 0,
+        "hd2_errors": 0
+      },
+      "_CS_REPORT": {
+        "cs_decision": "shoprule@150",
+        "cs_ev": "",
+        "cs_rewrites": 0,
+        "cs_broken": 0,
+        "cs_credit": 0,
+        "cs_sold": 0,
+        "cs_errors": 0
+      },
+      "_RACE_REPORT": {
+        "race_clone_turns": 476,
+        "race_horizon_turns": 476,
+        "race_lost_races": 1,
+        "race_escalations": 1,
+        "race_errors": 0,
+        "cs_decision": "shoprule@150",
+        "cs_ev": "",
+        "cs_rewrites": 0,
+        "cs_broken": 0,
+        "cs_credit": 0,
+        "cs_sold": 0,
+        "cs_errors": 0,
+        "race_mirror": 0
+      },
+      "_R127_REPORT": {
+        "last_hour_plants_dropped": 1,
+        "priority_grain_orders": 0,
+        "priority_grain_units": 0,
+        "priority_grain_confirmed": 0,
+        "priority_grain_shortfalls": 0,
+        "priority_contract_errors": 0,
+        "race_clone_turns": 476,
+        "race_horizon_turns": 476,
+        "race_lost_races": 1,
+        "race_escalations": 1,
+        "race_errors": 0,
+        "cs_decision": "shoprule@150",
+        "cs_ev": "",
+        "cs_rewrites": 0,
+        "cs_broken": 0,
+        "cs_credit": 0,
+        "cs_sold": 0,
+        "cs_errors": 0,
+        "race_mirror": 0
+      },
+      "_PG_REPORT": {
+        "preguard_turns": 0,
+        "preguard_units": 0,
+        "preguard_errors": 0
+      },
+      "_V44Y_REPORT": {
+        "v44y_reorder_turns": 9,
+        "v44y_reorder_gain": 147.0,
+        "v44y_errors": 0
+      },
+      "_Y_REPORT": {
+        "swaps": 0,
+        "pick": 0,
+        "place": 0,
+        "harvest": 0,
+        "boost": 0,
+        "errors": 0,
+        "coop": 0,
+        "declined": 0
+      },
+      "_E334_REPORT": {
+        "changed": 44,
+        "removed": 101,
+        "errors": 0
+      },
+      "_V13V_REPORT": {
+        "v_skipped": 0,
+        "v_blocked": 0,
+        "v_errors": 0
+      },
+      "_E343_WL_REPORT": {
+        "events": 0,
+        "replays": 0,
+        "errors": 0
+      },
+      "_ADV_REPORT": {
+        "adv_turns": 6,
+        "adv_units": 9,
+        "adv_errors": 0,
+        "front_turns": 0
+      },
+      "_T62A_REPORT": {
+        "term_sells": 1,
+        "term_units": 8
+      },
+      "_PIPE_REPORT": {
+        "selected_opening": "EarlyCycle",
+        "temporary_crop_seen": 1,
+        "temporary_crop_harvested": 0,
+        "restored_pasture_seen": 0,
+        "delivered_extra_wheat": 3,
+        "tomato_seen": 0,
+        "tomato_water_requests": 0,
+        "tomato_harvest_requests": 0,
+        "tomato_units_harvest_requested": 0,
+        "extension_errors": 0
+      },
+      "_MA_REPORT": {
+        "classified": 1,
+        "mirror_like": 1,
+        "market_drop": 30,
+        "errors": 0
+      },
+      "_WB3_REPORT": {
+        "reordered": 0
+      },
+      "_FX_REPORT": {
+        "fx_fires": 0,
+        "fx_units": 0,
+        "fx_rival_seen": 148,
+        "fx_errors": 0,
+        "ev_fires": 2,
+        "ev_units": 9
+      },
+      "_DP_REPORT": {
+        "dp_fires": 3,
+        "dp_units": 15,
+        "dp_errors": 0
+      },
+      "_MP_REPORT": {
+        "mp_fires": 0,
+        "mp_units": 0,
+        "mp_errors": 0
+      },
+      "_BD_REPORT": {
+        "bd_split": 1,
+        "bd_pending_units": 7,
+        "bd_released": 7,
+        "bd_errors": 0
+      },
+      "_MPX_REPORT": {
+        "mpx_fires": 19,
+        "mpx_units": 53,
+        "mpx_errors": 0
+      },
+      "_SM_REPORT": {
+        "sm_shields": 0,
+        "sm_units": 0,
+        "sm_errors": 0
+      },
+      "_CXD_REPORT": {
+        "cxd_turns": 8,
+        "cxd_gain": 929.0,
+        "cxd_evals": 3754,
+        "cxd_budget_hits": 2,
+        "cxd_errors": 0
+      },
+      "_E410_REPORT": {
+        "skips": 4,
+        "covered": 3,
+        "capped": 1,
+        "errors": 0
+      },
+      "_E402_REPORT": {
+        "cut_units": 0,
+        "saved_cost": 0,
+        "changed_turns": 0,
+        "errors": 0
+      },
+      "_MG_REPORT": {
+        "mg_turns": 9,
+        "mg_merged": 9,
+        "mg_errors": 0
+      },
+      "_IG_REPORT": {
+        "queue_changed_turns": 14,
+        "zeroed_orders": 14,
+        "pulled_orders": 0,
+        "pulled_slots": 0,
+        "errors": 0
+      }
+    }
+  },
+  "cash": [
+    114049,
+    114118
+  ],
+  "steps": 720,
+  "bad": [],
+  "actions_sha256": "69582785be867834db1be98c62c881cca3dbf52aeb3bad77e912e91fac632494",
+  "states_sha256": "b6cd7722a4937e6cd87fc3f0be4088769315a18fd7177602494fef787a932662",
+  "cash_identity_residual": [
+    0.0,
+    0.0
+  ],
+  "seconds": 9.834009399994102
+}

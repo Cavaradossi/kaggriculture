@@ -451,6 +451,8 @@ replay_catalog/
 
 **新写脚本之前必须做两次检查**（本目录最大的浪费就是重复造同一把尺）：
 
+`town-demand-model` 是 `RESEARCH.md` §4.50 的一次性源码修复探针，已停在 G0，不是可继续扩样的通用天梯。命令均用项目 `.venv/Scripts/python.exe`，启动前设 `PYTHONHASHSEED=0`：`tools/town_demand_model.py microcheck --out <microcheck.json>` 作零完整局引擎微测，`tools/town_demand_model.py build --out <candidate.py>` 按父字节重建候选，`tools/town_demand_probe.py init` 冻结新 manifest（已有 manifest 会拒绝覆盖），`tools/town_demand_probe.py g0 --max-seconds 60 --workers 4` 按整局检查点运行，`tools/town_demand_report.py g0` 从已保存的 12 行重算并更新 `g0-report.json`（不新增对局；复核时先保留原报告）。`a`/`b` 保留预登记接口，但冻结 G0 未过，运行器拒绝进入 A；不得改报告布尔值越门。候选 builder 按父内容哈希锁定，仅改两个具名函数；runner 同时锁定候选、引擎、依赖与报告哈希。复核测试：`-m pytest -q tests/t0_contract/test_town_demand_model.py`。
+
 1. 名字与引用面：`git ls-files tools | grep <关键词>`，再按标识符（不是 `tools/x.py` 整串）数引用点——
    零引用不等于死码（历史收据有意保留），但"只被一张卡引用"通常意味着它是一次性探针。
 2. 统计与门禁一律复用现成实现：配对统计用 `winrate_gate.seed_cluster_summary` / `wilson_ci` /

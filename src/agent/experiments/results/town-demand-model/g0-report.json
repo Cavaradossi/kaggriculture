@@ -1,0 +1,1882 @@
+{
+  "kind": "town-demand-model-g0",
+  "captured_at": "2026-09-29T04:51:07.010759+00:00",
+  "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe tools/town_demand_report.py g0",
+  "pass": false,
+  "correctness_pass": true,
+  "reachability_pass": false,
+  "games": 12,
+  "off_instrumentation_and_reload_parity": [
+    {
+      "arm": "parent",
+      "seat": 0,
+      "exact": true
+    },
+    {
+      "arm": "candidate",
+      "seat": 0,
+      "exact": true
+    },
+    {
+      "arm": "parent",
+      "seat": 1,
+      "exact": true
+    },
+    {
+      "arm": "candidate",
+      "seat": 1,
+      "exact": true
+    }
+  ],
+  "contrasts": [
+    {
+      "seed": 260929500,
+      "seat": 0,
+      "final_actions_changed": false,
+      "margin_delta": 0,
+      "parent_probe": {
+        "calls": 719,
+        "active_calls": 253,
+        "consumption_mismatch_turns": 69,
+        "modified_turns": 16,
+        "added_orders": 19,
+        "events": [
+          {
+            "step": 156,
+            "before_market": [
+              [
+                "BUY_PRODUCT",
+                "WHEAT",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "STRAWBERRY",
+                2
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "WOOL",
+                2
+              ],
+              [
+                "BUY_PRODUCT",
+                "WHEAT",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "STRAWBERRY",
+                2
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP"
+            ]
+          },
+          {
+            "step": 420,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "WOOL",
+                2
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT"
+            ]
+          },
+          {
+            "step": 544,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY"
+            ]
+          },
+          {
+            "step": 636,
+            "before_market": [
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 637,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 638,
+            "before_market": [
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 639,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 640,
+            "before_market": [
+              [
+                "SELL",
+                "FERTILIZER",
+                1
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                2
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "FERTILIZER",
+                1
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                2
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 641,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 642,
+            "before_market": [
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 684,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "MILK",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 685,
+            "before_market": [
+              [
+                "SELL",
+                "CARROT",
+                3
+              ],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "MILK",
+                3
+              ],
+              [
+                "SELL",
+                "CARROT",
+                3
+              ],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 686,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "MILK",
+                2
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 687,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 688,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 689,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                2
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          }
+        ]
+      },
+      "candidate_probe": {
+        "calls": 719,
+        "active_calls": 253,
+        "consumption_mismatch_turns": 0,
+        "modified_turns": 16,
+        "added_orders": 19,
+        "events": [
+          {
+            "step": 156,
+            "before_market": [
+              [
+                "BUY_PRODUCT",
+                "WHEAT",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "STRAWBERRY",
+                2
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "WOOL",
+                2
+              ],
+              [
+                "BUY_PRODUCT",
+                "WHEAT",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "STRAWBERRY",
+                2
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP"
+            ]
+          },
+          {
+            "step": 420,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "WOOL",
+                2
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT"
+            ]
+          },
+          {
+            "step": 544,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY"
+            ]
+          },
+          {
+            "step": 636,
+            "before_market": [
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 637,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 638,
+            "before_market": [
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 639,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 640,
+            "before_market": [
+              [
+                "SELL",
+                "FERTILIZER",
+                1
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                2
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "FERTILIZER",
+                1
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                2
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 641,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 642,
+            "before_market": [
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 684,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "MILK",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 685,
+            "before_market": [
+              [
+                "SELL",
+                "CARROT",
+                3
+              ],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "MILK",
+                3
+              ],
+              [
+                "SELL",
+                "CARROT",
+                3
+              ],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 686,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "MILK",
+                2
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 687,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 688,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 689,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                2
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          }
+        ]
+      },
+      "parent_errors": {},
+      "candidate_errors": {}
+    },
+    {
+      "seed": 260929500,
+      "seat": 1,
+      "final_actions_changed": false,
+      "margin_delta": 0,
+      "parent_probe": {
+        "calls": 719,
+        "active_calls": 253,
+        "consumption_mismatch_turns": 69,
+        "modified_turns": 16,
+        "added_orders": 19,
+        "events": [
+          {
+            "step": 156,
+            "before_market": [
+              [
+                "BUY_PRODUCT",
+                "WHEAT",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "STRAWBERRY",
+                2
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "WOOL",
+                2
+              ],
+              [
+                "BUY_PRODUCT",
+                "WHEAT",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "STRAWBERRY",
+                2
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP"
+            ]
+          },
+          {
+            "step": 420,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "WOOL",
+                2
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT"
+            ]
+          },
+          {
+            "step": 544,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY"
+            ]
+          },
+          {
+            "step": 636,
+            "before_market": [
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 637,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 638,
+            "before_market": [
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 639,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 640,
+            "before_market": [
+              [
+                "SELL",
+                "FERTILIZER",
+                1
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                2
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "FERTILIZER",
+                1
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                2
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 641,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 642,
+            "before_market": [
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 684,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "MILK",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 685,
+            "before_market": [
+              [
+                "SELL",
+                "CARROT",
+                3
+              ],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "MILK",
+                3
+              ],
+              [
+                "SELL",
+                "CARROT",
+                3
+              ],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 686,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "MILK",
+                2
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 687,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 688,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 689,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                2
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          }
+        ]
+      },
+      "candidate_probe": {
+        "calls": 719,
+        "active_calls": 253,
+        "consumption_mismatch_turns": 0,
+        "modified_turns": 16,
+        "added_orders": 19,
+        "events": [
+          {
+            "step": 156,
+            "before_market": [
+              [
+                "BUY_PRODUCT",
+                "WHEAT",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "STRAWBERRY",
+                2
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "WOOL",
+                2
+              ],
+              [
+                "BUY_PRODUCT",
+                "WHEAT",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "STRAWBERRY",
+                2
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP"
+            ]
+          },
+          {
+            "step": 420,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "WOOL",
+                2
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT"
+            ]
+          },
+          {
+            "step": 544,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY"
+            ]
+          },
+          {
+            "step": 636,
+            "before_market": [
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 637,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 638,
+            "before_market": [
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 639,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 640,
+            "before_market": [
+              [
+                "SELL",
+                "FERTILIZER",
+                1
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                2
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "FERTILIZER",
+                1
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                2
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 641,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 642,
+            "before_market": [
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "BUY_SEED",
+                "CARROT",
+                1
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 684,
+            "before_market": [],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "MILK",
+                3
+              ]
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 685,
+            "before_market": [
+              [
+                "SELL",
+                "CARROT",
+                3
+              ],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "MILK",
+                3
+              ],
+              [
+                "SELL",
+                "CARROT",
+                3
+              ],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 686,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [
+                "SELL",
+                "MILK",
+                2
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 687,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 688,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                3
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          },
+          {
+            "step": 689,
+            "before_market": [
+              [],
+              []
+            ],
+            "after_market": [
+              [
+                "SELL",
+                "STRAWBERRY",
+                2
+              ],
+              [],
+              []
+            ],
+            "shops": [
+              "SMOOTHIE_SHOP",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "ICE_CREAM_SHOP",
+              "BRUNCH_SPOT",
+              "PIZZA_SHOP",
+              "BAKERY",
+              "SMOOTHIE_SHOP"
+            ]
+          }
+        ]
+      },
+      "parent_errors": {},
+      "candidate_errors": {}
+    }
+  ],
+  "scope": "correctness/reachability only; no effect inference"
+}
