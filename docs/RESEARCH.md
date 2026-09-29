@@ -1094,6 +1094,68 @@ reason 原文 `restore requires registry current_incumbent_artifact_id`**。
 - **顺序如实记**：本简报在任何回放读数之前落地；分支从本地 `main`（`5219d95`）起，因为本地 `main` 领先 `origin/main`，
   按 AGENTS.md 冲刺节说明这一点并另请操作者 push。
 
+### 4.67 判定（2026-09-29T22:5xZ，`DECIDED_SWALLOWED_LAYER_NO_FIRES`，零引擎局，判完即停）
+
+**结论：这一族量到的开火数是 0 拍/季，不是"没测够"。** 停止条件按注册写法成立（0 < 21 拍/季），
+而且这条判定**不依赖选哪个每拍价格**：0 乘任何价都是 0。
+
+| 读数（分母＝我方那一席的一个完整赛季；n＝**93 季**／92 场录像，其中 1 场是自打双席，故季数比场数多 1；每场 720 行） | 值 |
+| --- | --- |
+| 入口调用名 | 93/93 季都是 **`ig_agent`**（第 30 条那条规则在这份字节上的实测确认） |
+| 逐拍回放与录像的动作一致率 | **中位 1.000、最低 0.9986**，全过 0.90 身份门槛，`seasons_refused` **0** |
+| 回放在入口壳**之外**逃逸的异常 | **0**（93 季合计） |
+| 字节自己上报的层错误计数器 | 读到 **146** 个点分名，**开火数 > 0 的：0 个** |
+| "返回整拍 PASS"类开火上界 | **0.000 拍/季** |
+| 录像里"三通道全空"的拍（跳过第 0 行占位） | **0 拍**：均值 0.0、单季最大 0、出现过的季 0/93；回放侧同样 **0** |
+| 折算金币（§4.52 可外推价：中位 8.68／Q3 24.2 金币每分歧拍） | **0.0／0.0 金币每季** |
+| 越过资助线 +700/季所需的该类开火拍数 | 中位价 **80.6 拍**、Q3 价 **28.9 拍**（注册时按 34 金币写的 **21 拍**是三者中最宽松的一头） |
+
+**静态分类（G0 自洽，先证明扫描不是空的）**：`except Exception` 共 **83** 处 ⇒
+`no_return_fallthrough` **50**、`parent_action` **20**、`whole_turn_pass` **9**、`call:*` **4**。
+9 处 PASS 里 **7 处顶一个具名计数器**，**2 处不顶任何计数器**（`main.py` 第 **932**、**989** 行，都在 `agent` 里）
+⇒ 这 2 处的开火对计数器量法是隐形的，所以本卡加了第二条独立量法（"三通道全空"直接从录像读，不依赖计数器）。
+
+**为什么"0"不是仪器空转**（第 5 条：反常数字第一嫌疑人是自己的探测代码）——三条对照都写进产物
+`g0_reader_controls`，不是终端滚动条：
+① **未喂任何观测**：56 个模块级报表字典全为 **0**（注册的 G0 第三条）；
+② **故意改坏一条真实观测**（取 `episode-115063784` 第 300 拍，带该场自己的 `configuration`）：
+   删 `market` ⇒ `_FX_REPORT.fx_errors` 动起来；删 `private` ⇒ 同一条动起来；`farms=None` ⇒ 不动
+   ⇒ **读数器确实接在字节自己写的字典上**，不是永远读零；
+③ **原样那一次**也留下 11 个 `*_REPORT.sale_errors` ——这是**冷启动假象**（新导入的模块没有前 299 拍状态，
+   卖单簿自然是空的），产物里用 `cold_start_caveat` 明写"单拍冷启动只证明读数器工作，不作为赛季开火证据"。
+
+**本轮抓到并同轮修掉的三处仪器缺陷**（都已补 t0 契约测试，先红后绿，
+`tests/t0_contract/test_swallowed_layer_census_identity.py`，共 **9** 条）：
+
+1. **座位不能按"哪一席一致率高"来选**。真源是 `info.TeamNames`；按一致率选会在"我方那席没复现"时静默去量对手。
+2. **录像只在第 0 席的记录里写 `step`**，第 1 席的观测根本没有这个键 ⇒ 把字节喂第 1 席时**每拍**
+   `KeyError: 'step'`（`mg_agent → e402_agent → e410_agent → cxd_agent` 一路抛穿），
+   症状正是"最佳席位只一致 0.001"。修法：用行号补 `step`，并对**带 `step` 的席位断言行号一致**
+   （92 场里第 0 席 **0** 处不符）。修后第 1 席一致率 **1.000**。
+3. **静态扫描原先把"这个 guard 顶了哪个计数器"丢掉了**，且只认模块级字典 ⇒ 藏在对象属性里的
+   `_IMPL.chassis.diagnostics.*` 读不到。现按点分全名归属，能解析的都解析；**解析不到的 3 个名字如实写成
+   `UNRESOLVED.`（`_R46_REPORT.sheep_overlay_errors`、`chassis.diagnostics.entry_fallbacks`、
+   `self.diagnostics.layer_fallbacks`），不当成 0**。收口不依赖这三项：任何把整拍清零的开火都必然在录像里
+   留下一拍"三通道全空"，而那条量法（含那 2 处不顶计数器的 PASS 位）实测 93 季全 0。
+
+**续跑位相同（第 15 条）**：同一 checkpoint 连跑两次（第一次从零、第二次从 checkpoint 续），
+比较 18 个测量字段（含逐季行 `seasons`）⇒ **逐字段相等**（`all_fields_identical: true`），
+比对结果与两份报告的 sha256 记在 `resume_check.json`；续跑文件本身不入库以免台账重复，
+中间态 checkpoint 也不入库（逐季行已写进 `census.json` 的 `seasons` 字段）。
+
+**与已判负行的关系（第 25 条口径）**：本卡不是第 63 行（§4.52"回放侧无效果动作 0.666%"）的重复——那条不分成因；
+也不是第 202 行（五种合成坏输入下兜底是否合法）的重复——那条没量真实赛季的开火次数。
+本卡把"真实观测上兜底开火几次、开火后动作变成什么"量成 **0 次／0 拍**，
+于是"让抛异常的那类输入不再进入该层"这条候选**没有可修对象**：它要修的缺陷在 93 个真实赛季里没有出现过。
+
+**制度状态与下一步**：`class DIAGNOSTIC`，判完即停，不产生候选、不动生产默认值、不消耗 seed 带、零引擎局。
+证据：`src/agent/experiments/results/swallowed_layer_error_census/census.json`（`seasons` 逐季行＋
+`per_counter` 逐计数器表＋`exception_handler_static` 静态站点表＋`g0_reader_controls` 三条对照）、
+`resume_check.json`（续跑第二次的逐字段相等证明）。
+按 AGENTS.md 冲刺节"连续两张否定之后第三张必须是 PRODUCTION_CANDIDATE 或 STOP_AND_REPORT"：
+§4.66（后程接管两向皆负）与本卡是连续两张否定 ⇒ **下一张只能是 `PRODUCTION_CANDIDATE` 或 `STOP_AND_REPORT`**，
+而当前没有任何已量出正上界的把手（见 §4.66 与本卡），所以本轮交 `STOP_AND_REPORT`，动分动作与归属见交接报告。
+
 ### 4.0 第66卡登记（卡号暂定，并行会话会重排）：一拍只改一个动作，理论上最多能挣多少（`CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`，lane `learning`，分支 `exp/win/single-step-deviation-ceiling`）
 
 | 卡 | 状态 | class | method_family | decision_scope | deployment_form | 预算 |
