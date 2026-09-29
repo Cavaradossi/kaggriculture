@@ -55,6 +55,9 @@
 - **还剩 43.6 小时**（现查 `python tools/kaggle_cli.py competitions list -s kaggriculture -v` 的 `deadline`
   ＝`2026-09-30 23:59:00` UTC，脚本算差 `(dt-now)/3600 = 43.6 h`；**不许心算**；
   注意这条 CSV 的 `reward` 字段含逗号，naive `split(',')` 会错列，用 `csv` 模块）。
+- **额度不是拦路的那一项（本轮首次现查，命令 `python tools/kaggle_cli.py competitions submission-limits kaggriculture`，
+  04:44:25Z 现读）**：Submissions today **1**／Remaining today **4**／Lifetime **73** ⇒ 今天还够两次重传；
+  台账里那条"本轮未读 submission-limits"的欠账就此结清，任何在线动作前仍须按原文重查一次。
 - **唯一还能动榜分的动作，以及它的形状**：终评只看截止前**最后两次上传**在截止后产生的公开局，
   所以要把现读最强的两支（关阀 0.550／nb3 0.525，都 climbing）放回窗口，唯一办法是让**这两支成为最后两次上传**。
   两支都是**已在册字节的确切重传**（盘上有包：`dist/candidate-valve-off-75fa1c89dde4.tar.gz`、
