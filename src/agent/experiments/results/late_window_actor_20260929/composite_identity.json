@@ -1,0 +1,36 @@
+{
+ "kind": "composite_half_identity",
+ "captured_at": "2026-09-29T21:52:47.704065+00:00",
+ "source": "python - <<EOF decoding _CHASSIS_BYTES/_DONOR_BYTES of .research/oss_reproduce_20260921/payloads/<sha12>.py built by tools/takeover_compose.py",
+ "note": "Proves which whole actor owns which half before any outcome is read: each embedded blob hashes to the payload it was supposed to be, so the composite is not an inert flag and not a re-labelled single actor.",
+ "rows": [
+  {
+   "composite": "c37c3e515131",
+   "takeover_step": 480,
+   "chassis": {
+    "sha256_12": "36812d632b18",
+    "bytes": 494061
+   },
+   "donor": {
+    "sha256_12": "80b97ae30c0f",
+    "bytes": 1033812
+   },
+   "chassis_matches_expected": true,
+   "donor_matches_expected": true
+  },
+  {
+   "composite": "a7cf2d2f321e",
+   "takeover_step": 480,
+   "chassis": {
+    "sha256_12": "80b97ae30c0f",
+    "bytes": 1033812
+   },
+   "donor": {
+    "sha256_12": "36812d632b18",
+    "bytes": 494061
+   },
+   "chassis_matches_expected": true,
+   "donor_matches_expected": true
+  }
+ ]
+}
