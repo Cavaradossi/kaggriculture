@@ -73,6 +73,26 @@ git ls-remote origin main                          # 远端权威值；不要只
 docs/SUBMISSIONS.md 是正文文件，§1 台账表按时间正序排在文件中段，表后还有 §2–§4，它只作交叉核对且分数是旧值。
 队分＝在槽这两条榜分取较大。每个数字引用时都带上 captured_at。
 
+## 自家公开局按对手名次分桶（只读，0 引擎局；`docs/RESEARCH.md` §4.50 的仪器）
+
+```bash
+mkdir -p .scratch
+# 1) 全量榜面（这一步是唯一的联网动作；zip 里带 TeamId/TeamName/Rank/Score）
+.venv/Scripts/python.exe tools/kaggle_cli.py competitions leaderboard kaggriculture -d -p .scratch
+# 2) 自家最近几个提交的局号与 createTime（日期只在这里取；缓存里的 captured_at 是下载时刻，不是比赛日）
+.venv/Scripts/python.exe tools/kaggle_cli.py competitions episodes <submission_ref> --csv -q > .scratch/own_episodes/own__<submission_ref>.csv
+# 3) 分桶读数：读观测器缓存的 1,069+ 条回放摘要（双方队名＋双方末拍现金），与榜面 join，写进 results/
+KAG_OSS_LADDER_ROOT=D:/project/kaggriculture .venv/Scripts/python.exe tools/medal_zone_replay_gap.py \
+  --own-dates .scratch/own_episodes --out src/agent/experiments/results/medal-zone-replay-gap/bucketed_own_games.json
+```
+它读什么：`D:/project/kaggriculture/.research/competition-observer/state.json`（默认，只读）＋一份已入库的
+全量榜面参照件；**不联网、不打引擎局、不改线上任何东西**，唯一的写是 `--out` 那个产物。
+开场先跑**恒等对照**：按队名与现金重算的 W/L/D 必须与观测器自己逐局记的字母一致，
+`identity_control.mismatches > 0` 会把所有桶级结论标为不可用（本轮 06:52Z 与 07:32 之后两次读数分别是 715 场与 727 场，**都是 0 处不一致**）。
+三条必读限度写在产物的 `caveats` 里：名次是**今天**的名次而局是当时打的、样本是观测器的下载顺序不是随机、
+**桶级胜率是血统层合计**——按自家提交号拆现役两支时，奖牌区场次是 0 与 2，**读不出**（配对按分数带，
+我们住在哪带就只能打哪带；要看奖牌区就下他们互打的局）。
+
 ## 决策归属：这五件事必须停下来问操作者，不许自决
 ① git push；② 上传与换槽；③ src/agent/experiments/prereg/seed_registry.json 写入；
 ④ restore_eligible 翻旗；⑤ 四张老卡的手写判定。只交带前后文的命令，不代为执行。
