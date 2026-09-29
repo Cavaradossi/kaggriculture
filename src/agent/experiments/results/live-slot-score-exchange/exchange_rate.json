@@ -1,0 +1,79 @@
+{
+ "kind": "live_slot_score_exchange_rate",
+ "captured_at": "2026-09-29T07:17:08Z",
+ "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe tools/live_slot_score_exchange.py --references D:\\project\\kaggriculture-wt\\landing-20260928\\replay_catalog\\references",
+ "panel_readings_used": 21,
+ "panel_readings_skipped_no_capture_time": [],
+ "submissions_involved": 49,
+ "result": {
+  "pairs": 392,
+  "idle_pairs": 356,
+  "active_pairs": 36,
+  "idle_abs_change_median": 0.0,
+  "idle_abs_change_max": 0.0,
+  "bands": {
+   "0.00-0.35": {
+    "pairs": 15,
+    "median_points_per_game": -1.63,
+    "mean_points_per_game": -1.734,
+    "min": -3.92,
+    "max": 1.4
+   },
+   "0.35-0.45": {
+    "pairs": 5,
+    "median_points_per_game": -1.667,
+    "mean_points_per_game": -1.959,
+    "min": -4.3,
+    "max": -0.66
+   },
+   "0.45-0.55": {
+    "pairs": 3,
+    "median_points_per_game": -0.811,
+    "mean_points_per_game": -0.481,
+    "min": -1.33,
+    "max": 0.7
+   },
+   "0.55-0.65": {
+    "pairs": 5,
+    "median_points_per_game": -3.95,
+    "mean_points_per_game": -1.613,
+    "min": -5.1,
+    "max": 5.2
+   },
+   "0.65-0.80": {
+    "pairs": 7,
+    "median_points_per_game": 1.546,
+    "mean_points_per_game": 1.829,
+    "min": -1.4,
+    "max": 5.4
+   },
+   "0.80-1.01": {
+    "pairs": 1,
+    "median_points_per_game": 2.0,
+    "mean_points_per_game": 2.0,
+    "min": 2.0,
+    "max": 2.0
+   }
+  },
+  "fit": {
+   "pairs": 36,
+   "slope": 7.462,
+   "slope_standard_error": 1.936,
+   "intercept": -0.463,
+   "points_per_game_at_held": {
+    "0.35": -1.582,
+    "0.45": -0.836,
+    "0.50": -0.463,
+    "0.55": -0.09,
+    "0.65": 0.656,
+    "0.75": 1.403
+   }
+  }
+ },
+ "caveats": [
+  "publicScore here is read from the submissions listing, so an idle package's change measures whether the platform re-scores it at all; it is not a claim about the leaderboard's own re-estimation",
+  "consecutive pairs of one package are not independent observations, so the fit is a magnitude, not a confidence interval, and the slope standard error is reported only to show how thin it is",
+  "held win rate is measured in the later reading, which absorbs part of the same noise it explains",
+  "points-per-game is scale-dependent: packages sit at different scores and matchmaking strength, so the per-band medians are the citable numbers and the pooled fit is a summary"
+ ]
+}
