@@ -2206,6 +2206,39 @@ margin＝到达件−对照，金币／簇，镜像双座已平均，16 簇、�
 下这 6 场约 0.13 GB，但 **D: 现余 56.9 GB，已低于 `docs/REPLAY_GOVERNANCE.md` 第 427–431 行设的 60 GB 停手线**，
 所以下载动作交操作者决定（命令见 §4.110 简报段）。
 
+### 4.110 第73卡简报：把补扫后剩下的 12 个"一 kernel 一件"整包放上当天梯，并第一次把活臂检查挪到派单前（跑局前登记，2026-09-30T10:4xZ）
+
+- **单一改动**：把 §4.106 全量补扫（b85/a85/b64/b32/b16/hex × zlib/lzma/gzip ＋ zip/pickle/marshal）新解出、
+  且过了四道零局筛的 **12 件整包**逐条放上当天梯，与冻结对照 **`03165654e70b`**（现役上传 `56700358` 的本体）
+  配对。不改任何一件字节、不拆件嫁到别处（第 9 条）。本卡只有一个对照，没有第二个。
+- **四道零局筛（省下的是局，不是嘴炮）**：`.scratch/card73_queue.py`，
+  去重普查只留 MODERATE/DISTINCT（**15** 件，KNOB 13／NEAR 6／BYTE_IDENTICAL 30／SAME_SOURCE 5 直接撤）→
+  排除第71卡已量的 11 件（这批里 **0** 件重叠）→ AST 问"这物体能当 agent 吗"（顶层存在首参为
+  `observation`/`event`/`obs` 的函数；**15/15 通过、0 件被砍**）→ **按 kernel 归并只留每件最大字节**
+  （15 件落在 **12 个 kernel** 上，`nathanjacob` 三支合成一件）。
+- **队列 12 条边（作者＝kernel 身份，来自观察器 `state.json` 的 `kernel:<owner>/<slug>:<captured_at>`）**：
+  `2d7227833871`/`1d8c562280d9` `hanifnoerrofiq/pioneers-of-kaggle-town[-candidate-2]`（DISTINCT 行距 2,070/2,115）、
+  `565b416c4e43` `prvsiyan/kaggriculture-frontier-the-moon-counts-melons`（DISTINCT 89）、
+  `489f5d197527` **`flexonafft/kaggriculture-multi-route-farming-agent`＝对照同作者**（DISTINCT 1,023）、
+  `69f06a802b62` `kaitofukami/103-128-fresh-public-v43-sparse-shop-hybrid`（DISTINCT 757）、
+  `d760ace37153` `sunyuxiang136/...v8-frozen-baseline`（MODERATE 67，69 行 1.4 MB＝磁带载体）、
+  `178ae0f72764` `prvsiyan/...the-soil-remembers-rain`（9）、`bc8f84641d8e` `haideptry/the-2965-master-hybrid-engine`（45）、
+  `a16e0e9b40c4` `shiiin9/your-market-list-is-an-order-book`（40）、`bdebd4ea8aaf`/`7a37397fdb29`/`a5cb643b0516` `nathanjacob/*`（15-20）。
+- **停止条件**：margin ≤ −2se ⇒ 就地判负不补第二边；margin > 0 ⇒ 才补"对 v9-3 `36812d632b18`"与"对在槽
+  `e9f4024bd018`"两条边并走发布链（第 28 条）。**与第71卡同规格，但多一道硬前置**：
+  任何臂必须先过 **2 局活臂探针**（seeds 38804-38805，双座各一局，终局现金仍为 3,000 ⇒ 当场撤出、不进 16 簇）。
+  这一条是 §4.107 那 64 局浪费（18.2%）的直接修法：把 `tools/agent_entry_liveness.py` 的判据从读数阶段搬到派单阶段。
+- **功效预登记**：每条 **16 簇**，带次 **38788-38803**（`check_seed_band_free` 现查 **FREE**、缓存 0 行、registry 未登记）；
+  散布取本仓两条已量边里较宽那条 sd **1,329.2** ⇒ **2se 664.6 < 700 资助线** ⇒ 允许开卡；
+  12 对 `pair_provenance_gate` 全部 **GATE OPEN**（带 `--planned-clusters 16 --sd 1329.2`，缓存 0 行、RESEARCH 近 30 节 0 共现）。
+- **代价与资源（现查）**：探针 12×1 簇×2 座＝**24 局** ＋ 边 12×16 簇×2 座＝**384 局**，合计 **408 局**；
+  按第71卡实测 12 局/分钟约 **34 分钟**。空闲内存与 worker 数在起跑前重查，不照抄上轮的 2。
+  全部在隔离工作目录 `.scratch/ladder_cwd_20260930` 跑（这些包的 import 期写盘风险不为零）。
+- **截止余量（现算）**：`2026-09-30T23:59:59Z`＝北京 10-01 07:59:59，登记时刻剩约 **13.2 小时**。
+- **本卡不动的东西**：不改生产默认、不翻 `restore_eligible`、不上传、不换槽、不 push；
+  seed 带登记与那 6 场点名败局的下载（`115669754`/`115680645`/`115682204`/`115691423`/`115694832`/`115699110`，
+  约 0.13 GB）**归操作者**——D: 现余 56.9 GB 已低于 `docs/REPLAY_GOVERNANCE.md` 第 427-431 行的 60 GB 停手线。
+
 ### 4.99 DP／运筹／搜索 逐族状态：把第65卡产物重读一遍，算清"这 19 单位肥料到底能花几次"（0 引擎局，2026-09-30T07:1xZ）
 
 操作者每次都点名要逐族交代"试了哪张卡、哪族从未真做过"。这一节只做这件事，数字全部来自 main 上的产物字段，不是我凭记忆写的。
