@@ -54,7 +54,7 @@ def test_a_single_line_change_classifies_as_a_knob_variant():
 
 
 def test_an_identical_payload_classifies_as_a_duplicate():
-    assert classify(0) == "BYTE_IDENTICAL"
+    assert classify(0, bytes_equal=True) == "BYTE_IDENTICAL"
 
 
 def test_an_eight_line_change_is_still_near_and_ninety_is_distinct():
@@ -74,3 +74,23 @@ def test_the_measured_pair_from_the_corpus_is_flagged_as_a_knob_variant():
     left = A + "_CA_MARGIN = -15.0\n"
     right = A + "_CA_MARGIN = -22.0\n"
     assert classify(line_distance(read_lines(left), read_lines(right))) == "KNOB_VARIANT"
+
+
+def test_equal_lines_with_different_bytes_are_not_called_byte_identical():
+    """The real case measured 2026-09-30: a held payload is the CRLF form of a mined one.
+
+    `corpus_unpack_20260930/1816efad1aec.py` (1,047,778 B) and `payloads/701c0157cb5f.py`
+    (1,055,130 B) carry the same 7,353 lines in the same order and the same last top-level
+    callable, and differ by exactly one byte per line ending. Calling that "byte identical" is a
+    false statement about the artefact, and this repository has already been bitten twice by
+    CRLF-versus-LF producing two different canonicals of one source.
+    """
+    source = ["def agent(obs):", "    return 1", ""]
+    lf = chr(10)
+    crlf = chr(13) + lf
+    distance = line_distance(read_lines(lf.join(source)), read_lines(crlf.join(source)))
+    assert classify(distance) == "SAME_SOURCE_DIFFERENT_BYTES"
+
+
+def test_truly_identical_bytes_keep_the_byte_identical_label():
+    assert classify(0, bytes_equal=True) == "BYTE_IDENTICAL"

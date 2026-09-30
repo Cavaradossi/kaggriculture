@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import hashlib
 import json
 import pathlib
 import sys
@@ -36,9 +37,16 @@ def line_distance(left: list[str], right: list[str]) -> int:
     return sum((a - b).values()) + sum((b - a).values())
 
 
-def classify(distance: int) -> str:
+def classify(distance: int, bytes_equal: bool = False) -> str:
+    """Label a line distance. Zero distance alone does not prove the bytes are the same.
+
+    Measured 2026-09-30: a mined payload and a held one shared all 7,353 lines in the same order and
+    the same last top-level callable, yet differed by 7,352 bytes because one was CRLF. Calling that
+    "byte identical" would have hidden the exact line-ending split that has already produced two
+    canonicals of one source in this repository.
+    """
     if distance == 0:
-        return "BYTE_IDENTICAL"
+        return "BYTE_IDENTICAL" if bytes_equal else "SAME_SOURCE_DIFFERENT_BYTES"
     if distance <= KNOB_VARIANT_MAX_LINES:
         return "KNOB_VARIANT"
     if distance <= NEAR_VARIANT_MAX_LINES:
@@ -62,6 +70,10 @@ def nearest_held(lines: list[str], held: dict[str, list[str]]) -> tuple[str | No
     return best
 
 
+def digest(path: pathlib.Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def load_pool(directory: pathlib.Path) -> dict[str, list[str]]:
     return {p.name[:-3]: read_lines(p.read_text(encoding="utf-8", errors="replace"))
             for p in sorted(directory.glob("*.py"))}
@@ -75,8 +87,10 @@ def census(new_dir: pathlib.Path, held_dir: pathlib.Path, min_bytes: int) -> lis
             continue
         lines = read_lines(path.read_text(encoding="utf-8", errors="replace"))
         name, distance = nearest_held(lines, held)
+        same_bytes = name is not None and digest(path) == digest(held_dir / (name + ".py"))
         rows.append({"payload": path.name[:-3], "bytes": path.stat().st_size, "lines": len(lines),
-                     "nearest_held": name, "line_distance": distance, "class": classify(distance)})
+                     "nearest_held": name, "line_distance": distance,
+                     "class": classify(distance, bytes_equal=same_bytes)})
     return rows
 
 
