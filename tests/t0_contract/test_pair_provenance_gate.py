@@ -11,10 +11,62 @@ import pytest
 
 from tools.pair_provenance_gate import (
     count_research_mentions,
+    count_cache_clusters,
     count_cache_rows,
     gate_decision,
     required_clusters,
 )
+
+
+def test_continuing_an_underpowered_reading_is_allowed():
+    """Rule 3 bars a *third* reading of a settled edge, not the completion of an unresolved one.
+
+    The gate had no way to express that distinction, so the only legal repeat was refused and the
+    honest workaround was to skip the gate - which is how a gate dies.
+    """
+    allowed, reasons = gate_decision(cache_rows=48, research_mentions=2, planned_clusters=64,
+                                     needed_clusters=24, existing_clusters=24,
+                                     continue_underpowered=True)
+    assert allowed, reasons
+
+
+def test_a_reading_that_already_reaches_sixty_four_clusters_may_not_be_continued():
+    allowed, reasons = gate_decision(cache_rows=128, research_mentions=2, planned_clusters=64,
+                                     needed_clusters=24, existing_clusters=64,
+                                     continue_underpowered=True)
+    assert not allowed
+    assert any("64" in r for r in reasons)
+
+
+def test_continuing_does_not_excuse_an_underpowered_plan():
+    allowed, reasons = gate_decision(cache_rows=48, research_mentions=2, planned_clusters=8,
+                                     needed_clusters=24, existing_clusters=24,
+                                     continue_underpowered=True)
+    assert not allowed
+    assert any("clusters" in r for r in reasons)
+
+
+def test_recent_sections_are_chosen_by_their_number_not_by_position_in_the_file():
+    """RESEARCH.md is not ascending: the newest cards sit above older ones, so a tail window misses
+    exactly the sections the check exists to catch. 4.84 reported an edge and the gate read 0 mentions.
+    """
+    older = ["### 4.%d old" % n for n in range(1, 6)]
+    text = "\n".join(["### 4.99 newest", "reports cafebabe0001 against deadbeef1234 here", ""]
+                     + older)
+    # the newest section is first in the file, so a position-based tail window never sees it
+    assert count_research_mentions(text, ["cafebabe0001", "deadbeef1234"], sections=2) == 1
+    assert count_research_mentions(text, ["cafebabe0001", "deadbeef1234"], sections=1) == 1
+    assert count_research_mentions(text, ["nothinghere999"], sections=5) == 0
+
+
+def test_count_cache_clusters_counts_seeds_not_files(tmp_path):
+    for seed, seat in ((100, 0), (100, 1), (101, 0), (101, 1), (102, 1)):
+        (tmp_path / f"a__b__{seed}__{seat}.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "a__c__100__0.json").write_text("{}", encoding="utf-8")
+    assert count_cache_clusters(tmp_path, "a", "b") == 3
+    assert count_cache_clusters(tmp_path, "b", "a") == 3, "file order must not change the count"
+    assert count_cache_clusters(tmp_path, "a", "d") == 0
+
 
 
 def test_count_cache_rows_reads_both_file_orders(tmp_path):

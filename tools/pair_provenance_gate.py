@@ -26,6 +26,8 @@ import subprocess
 import sys
 
 SECTION_RE = re.compile(r"^#{2,3} \d+(?:\.\d+)?\b", re.MULTILINE)
+HEADING_RE = re.compile(r"^#{2,3} (\d+)(?:\.(\d+))?\b", re.MULTILINE)
+REPEAT_BAR_CLUSTERS = 64  # rule 3: below this a reading has not settled its question yet
 CACHE_DEFAULT = pathlib.Path(os.environ.get("KAG_OSS_LADDER_ROOT") or pathlib.Path(__file__).resolve().parents[1])
 
 
@@ -34,6 +36,24 @@ def count_cache_rows(cache_dir, left, right):
     directory = pathlib.Path(cache_dir)
     return sum(len(list(directory.glob(f"{a}__{b}__*")))
                for a, b in ((left, right), (right, left)))
+
+
+def count_cache_clusters(cache_dir, left, right):
+    """Distinct seeds already played between two staged names, in either file order.
+
+    Rows count games; a cluster is one seed with its mirrored seats averaged, so the quantity rule 3
+    compares against the 64-cluster bar is seeds, not files. Counting files instead would let a
+    half-finished band look settled, or a settled one look unfinished.
+    """
+    directory = pathlib.Path(cache_dir)
+    seeds = set()
+    for a, b in ((left, right), (right, left)):
+        for path in directory.glob(f"{a}__{b}__*"):
+            try:
+                seeds.add(int(path.name.split("__")[2].split("@")[0]))
+            except (IndexError, ValueError):
+                continue
+    return len(seeds)
 
 
 def split_sections(text):
@@ -45,14 +65,25 @@ def split_sections(text):
 
 
 def count_research_mentions(text, tokens, sections=30):
-    """Sections of the last `sections` that name every token, i.e. that report this edge.
+    """How many of the highest-numbered `sections` name every token, i.e. report this edge.
 
-    Counting any single token would close every screen against a well-documented incumbent: the
-    anchor `36812d632b18` alone is named 24 times in the recent sections, so nine never-played
-    bytes all read "already reported" on 2026-09-30 and rule 28's control edge could not open.
+    Number, not position: RESEARCH.md is not ascending - recent cards get inserted above older ones -
+    so a tail window reads mid-age sections and returned 0 mentions on 2026-09-30 for an edge that was
+    registered the same morning. That made this half of the gate fail open exactly where it exists to
+    fire. Counting any single token would over-close it, so a section must name them all.
     """
-    tail = split_sections(text)[-int(sections):]
-    return sum(1 for body in tail if all(token in body for token in tokens))
+    headings = list(HEADING_RE.finditer(text))
+    if not headings:
+        return 0
+    ranked = sorted(range(len(headings)),
+                    key=lambda i: (int(headings[i].group(1)), int(headings[i].group(2) or 0)))
+    total = 0
+    for i in set(ranked[-int(sections):]):
+        stop = headings[i + 1].start() if i + 1 < len(headings) else len(text)
+        body = text[headings[i].start():stop]
+        if all(token in body for token in tokens):
+            total += 1
+    return total
 
 
 def required_clusters(sd, funding_line):
@@ -62,15 +93,32 @@ def required_clusters(sd, funding_line):
     return max(1, math.ceil((2.0 * float(sd) / float(funding_line)) ** 2))
 
 
-def gate_decision(cache_rows, research_mentions, planned_clusters, needed_clusters):
-    """(allowed, reasons): every check that can block is named, and none of them is a shrug."""
+def gate_decision(cache_rows, research_mentions, planned_clusters, needed_clusters,
+                  existing_clusters=0, continue_underpowered=False):
+    """(allowed, reasons): every check that can block is named, and none of them is a shrug.
+
+    `continue_underpowered` is the one case rule 3 permits rather than forbids: an edge already
+    played below the 64-cluster bar answers the same question but has not settled it, so buying the
+    remaining clusters is the point of the bar. Without this mode the legal repeat is refused and
+    the practical answer is to skip the gate, which is how gates die.
+    """
     reasons = []
-    if cache_rows:
-        reasons.append("this pair already has %d games in the ladder cache; a new reading must be "
-                       "declared as a band replication or a different statistic" % cache_rows)
-    if research_mentions:
-        reasons.append("RESEARCH mentions these hashes %d times in its recent sections: the edge is "
-                       "already reported, so cite it or state what is new" % research_mentions)
+    if continue_underpowered:
+        if existing_clusters >= REPEAT_BAR_CLUSTERS:
+            reasons.append("this edge already has %d clusters, at or over the %d-cluster bar: rule 3 "
+                           "allows only a declared band replication or a different statistic here, "
+                           "not a third reading of the same question"
+                           % (existing_clusters, REPEAT_BAR_CLUSTERS))
+        elif planned_clusters < REPEAT_BAR_CLUSTERS:
+            reasons.append("a continuation must be planned to at least %d clusters, got %d"
+                           % (REPEAT_BAR_CLUSTERS, planned_clusters))
+    else:
+        if cache_rows:
+            reasons.append("this pair already has %d games in the ladder cache; a new reading must be "
+                           "declared as a band replication or a different statistic" % cache_rows)
+        if research_mentions:
+            reasons.append("RESEARCH mentions these hashes %d times in its recent sections: the edge is "
+                           "already reported, so cite it or state what is new" % research_mentions)
     if planned_clusters and needed_clusters and planned_clusters < needed_clusters:
         reasons.append("planned clusters %d is under the %d needed to resolve the funding line at 2SE"
                        % (planned_clusters, needed_clusters))
@@ -111,6 +159,9 @@ def main(argv=None):
     parser.add_argument("--sd", type=float, default=None, help="per-cluster spread, from a measurement")
     parser.add_argument("--sd-from-edge", default="", help="take the spread from this edge, as left:right")
     parser.add_argument("--power-only", action="store_true", help="print the required n and stop")
+    parser.add_argument("--continue-underpowered", action="store_true",
+                        help="declare this run as completing an edge already played below %d clusters"
+                             % REPEAT_BAR_CLUSTERS)
     args = parser.parse_args(argv)
 
     sd, spread_source = args.sd, "given"
@@ -128,10 +179,13 @@ def main(argv=None):
         return 0
 
     rows = count_cache_rows(args.cache_dir, args.left, args.right)
+    clusters = count_cache_clusters(args.cache_dir, args.left, args.right)
     mentions = count_research_mentions(read_research(args.ref), [args.left, args.right], args.sections)
-    allowed, reasons = gate_decision(rows, mentions, args.planned_clusters, needed)
-    print("cache rows %d | RESEARCH mentions in last %d sections of %s: %d"
-          % (rows, args.sections, args.ref, mentions))
+    allowed, reasons = gate_decision(rows, mentions, args.planned_clusters, needed,
+                                     existing_clusters=clusters,
+                                     continue_underpowered=args.continue_underpowered)
+    print("cache rows %d | clusters %d | RESEARCH mentions in last %d sections of %s: %d"
+          % (rows, clusters, args.sections, args.ref, mentions))
     for reason in reasons:
         print("  BLOCKED: %s" % reason)
     print("GATE %s for %s x %s" % ("OPEN" if allowed else "CLOSED", args.left, args.right))
