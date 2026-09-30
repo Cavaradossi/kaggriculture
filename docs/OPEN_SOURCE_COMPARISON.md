@@ -770,3 +770,22 @@ Solution -> controlled result -> Conclusion`：静态结构只生成待测候选
 
 同一轮从他人包里读出的、我们没有的机制名（不是强度证据，是待议清单）：开局护栏 `_ig_guard_opening`/`_gi_guard_opening`、延迟周期门 `_gc_gate_delayed_cycle`/`_gc_repair_opening`、订单垫资与溢出修补 `_r148_atomic`/`_r148_overflow`/`_r148_same_stock`/`_r148_seed_prefund`、按日城镇需求 `_or3_demand_per_day`。其中前三组正面撞上 `RESEARCH §4.62`／`CLOSED_AXES` §四 277／§二 95 三条已判负行。
 仍未取到 agent 字节的 notebook（解包器缺口，没装作扫完）：`god-s-mode-hacked-stores`、`top-2-master-engine-v4`、`multi-route-farming-agent`、`game-theoretic-master-discrete-optimization`、`the-2965-master-hybrid-engine` 载荷分支、`x-ray-your-agent`、`what-2600-farms-do-differently`。
+
+## 2026-09-30 第69卡第二段九个 DISTINCT 磁带载体的入库回写（第 29 条：按「作者＋版本」，身份＝内容哈希）
+
+登记时刻 2026-09-30T07:4xZ。对照与统计量同 §4.100：**margin＝到达件−`03165654e70b`，金币／簇，16 簇，带次 38708-38723，镜像双座已平均**；判定证据 `.scratch/stage2_edges_20260930.json`，跑局日志 `.scratch/ladder_card69b_20260930.log`，行数字节取自 `.scratch/near_duplicate_census_20260930b.json`（`read_lines` 计数，含尾部空行）。作者按 `.research/open_source/*.csv` 与 `.scratch/kernel_moves_20260930.json` 的 ref 反查，一个字节对应多个 notebook 时并写（同一对象不重复计为两个候选）。
+
+| 作者／版本（notebook） | 内容哈希 | 行数 | 实际执行的入口 | margin／簇（16 簇） | 判定 |
+| --- | --- | --- | --- | --- | --- |
+| `blacklions/kaggriculture-v1` | `e4e1b9518b77` | 824 | `agent` | −135,091.3（0W/16L） | 更弱（该件自身现金只有 3,467–25,043，确实开了火但产量极低） |
+| `kaitofukami/40-40-early-floor-39-46-top-10-v48-fast-routes` | `dadee25a9840` | 1,222 | `_kaggle_submission_entrypoint` | −30,372.7（0W/16L） | 更弱 |
+| `alperen5252525/v62-metabalance-kaggriculture` ＝ 作者未从清单解析的 `market-momentum-farming-kaggriculture`（同一字节） | `5fd73afd3c53` | 120 | `agent` | −18,800.5（0W/16L） | 更弱 |
+| `hosen42/kaggriculture-v11-hc1-vs-h5-validation`（＝同作者 `kaggriculture-v11-hc1-full-panel-validation`） | `c05f702b2b97` | 2,768 | `agent` | −6,156.6（1W/15L） | 更弱 |
+| `uninhibitedscholar/kaggriculture-beyond-48-order-sequencing`（＝`beyond-48-0-128-128-worlds-with-95-cis`、`2780-...`） | `4757f3f5b28d` | 316 | `agent` | −5,231.5（0W/16L） | 更弱；其旋钮变体 `944aa64c5ae1`（行距 2）跑局前已撤出库 |
+| `alperen5252525/kaggriculture-market-rhythm-sale-policy` | `f3be63926716` | 4,135 | `agent` | −4,875.0（1W/15L） | 更弱 |
+| `zihengedie/best-version` | `54d028786322` | 173 | `agent` | −4,504.9（1W/15L） | 更弱 |
+| `crystalbaby/market-smart-farming-kaggriculture` | `5557204731a1` | 3,446 | **`_mirror_reorder`**（不是 `agent`） | −170,122.9 **不计入判定** | **未量**：32／32 局现金恒为 3,000 ⇒ 执行到两参数助手上、整季空转。它的 `agent`（3436 行，包 `_MIRROR_PARENT` ＋卖单顺序搜索层）从未被跑过，也不许用整包替换的名义去规整入口（第 9 条）。这层"落后 500 金币以内才重排卖单"是本轮唯一看着像机制的东西，状态＝**未量** |
+| `tetsutani/adaptive-farming-strategy-for-kaggriculture` | `ee390840db7b` | 130 | `show_farm_motion` | 无边（32／32 行只有 error 键） | **不是 agent**：IPython 动画 cell，`ModuleNotFoundError: No module named 'IPython'`，本不该进 DISTINCT 池 |
+| `tetsutani/adaptive-farming-strategy-for-kaggriculture` | `ee390840db7b` | 130 | `show_farm_motion` | 无边（32／32 行只有 error 键） | **不是 agent**：IPython 动画 cell，`ModuleNotFoundError: No module named 'IPython'`，本不该进 DISTINCT 池 |
+
+**这一轮暴露的入库缺口（写在这里以免下次再犯）**：解包清单 `.scratch/corpus_unpack_20260930.log` 当时给 `5557204731a1` 写的就是 `entry=agent`（按源码最后一个 def 算），而天梯执行的是 `_mirror_reorder`（按 `get_last_callable` 的**名字首次绑定**顺序算）——同一个文件、两处入口推导不一致，且这条不一致在跑局前就躺在日志里没人对齐。 ⇒ 入库声明的入口必须由与天梯同一个函数算出，并加一条"现金必须离开起始值 3,000"的活性检查；本仓已把它写成一次性探针 `.scratch/edge_liveness_scan.py`，常驻化待后续（不是本卡的判定条件）。
