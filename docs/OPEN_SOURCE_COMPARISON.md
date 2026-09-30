@@ -786,6 +786,23 @@ Solution -> controlled result -> Conclusion`：静态结构只生成待测候选
 | `zihengedie/best-version` | `54d028786322` | 173 | `agent` | −4,504.9（1W/15L） | 更弱 |
 | `crystalbaby/market-smart-farming-kaggriculture` | `5557204731a1` | 3,446 | **`_mirror_reorder`**（不是 `agent`） | −170,122.9 **不计入判定** | **未量**：32／32 局现金恒为 3,000 ⇒ 执行到两参数助手上、整季空转。它的 `agent`（3436 行，包 `_MIRROR_PARENT` ＋卖单顺序搜索层）从未被跑过，也不许用整包替换的名义去规整入口（第 9 条）。这层"落后 500 金币以内才重排卖单"是本轮唯一看着像机制的东西，状态＝**未量** |
 | `tetsutani/adaptive-farming-strategy-for-kaggriculture` | `ee390840db7b` | 130 | `show_farm_motion` | 无边（32／32 行只有 error 键） | **不是 agent**：IPython 动画 cell，`ModuleNotFoundError: No module named 'IPython'`，本不该进 DISTINCT 池 |
-| `tetsutani/adaptive-farming-strategy-for-kaggriculture` | `ee390840db7b` | 130 | `show_farm_motion` | 无边（32／32 行只有 error 键） | **不是 agent**：IPython 动画 cell，`ModuleNotFoundError: No module named 'IPython'`，本不该进 DISTINCT 池 |
 
 **这一轮暴露的入库缺口（写在这里以免下次再犯）**：解包清单 `.scratch/corpus_unpack_20260930.log` 当时给 `5557204731a1` 写的就是 `entry=agent`（按源码最后一个 def 算），而天梯执行的是 `_mirror_reorder`（按 `get_last_callable` 的**名字首次绑定**顺序算）——同一个文件、两处入口推导不一致，且这条不一致在跑局前就躺在日志里没人对齐。 ⇒ 入库声明的入口必须由与天梯同一个函数算出，并加一条"现金必须离开起始值 3,000"的活性检查；本仓已把它写成一次性探针 `.scratch/edge_liveness_scan.py`，常驻化待后续（不是本卡的判定条件）。
+
+
+## 2026-09-30 第70卡：把藏在 base85＋lzma 压缩块里的公开提交按「作者＋版本」回写（第 29 条）
+
+此前解包器只认明文 `def agent`，于是这两本被登记成"抽不出 agent"（`NO AGENT RECOVERED`）而从未入库。
+本表按第 30 条报**实际执行的入口**（不是包里的名字），margin＝到达件−冻结对照 `03165654e70b`，金币／簇，16 簇、镜像双座平均。
+
+| 作者／版本（notebook） | 解出的载荷 | 实际执行的入口 | margin／簇 | 判定 |
+| --- | --- | --- | --- | --- |
+| `leoprovorov/god-s-mode-hacked-stores`（92 票，09-29 19:05Z 仍在更新） | 整包：`main.py` 358 B＋`base_agent.py` `177d78bdf00a`（860,103 B）＋`shop_overlay.py` `f4a5d2ecae74`＋`shop_predictor.py` `900b30017b3c`＋2 个 html 资产 | `agent` | −1,332.5（0W/16L） | **更弱**（sd 671.3、se 167.8、2se 335.7；p25 −1,798.0／p75 −966.5；负簇 16/16；活臂门已过） |
+| 同上包的主体单文件（`base_agent.py`，从未持有过的字节） | `177d78bdf00a` | 顶层末位首次绑定是 helper `_eq_close`，不是 `agent` | 未量 | **跑局前撤出**：按 Kaggle loader 语义单独跑它必落到 helper 上（§4.100 那一类空转），第 9 条不许为它规整入口，所以只测作者本人的整包 |
+| `guruprasaathas111/kaggriculture-top-2-master-engine-v4`（80 票） | `main.py`＝`63dde9e4f73e`（1,196,118 B）＋`LICENSE.txt`＋`NOTICE.txt` | `step1009_step1008_fortyfirst_final_fixedsell_closure_agent` | 无边 | **不是新对手**：与 `03165654e70b` 128/128 逐位同现金（§4.92），零局结掉 |
+
+**这一节改了什么、没改什么**：改的是"入库人口"——两件此前根本不在表上的外部产物现在有了作者＋版本＋哈希＋入口，
+第 29 条问的"还漏了几个"因此第一次有了可答的形式。没改的是强弱结论：现役最强字节仍是 `03165654e70b`，
+它对在槽 `e9f4024bd018` +1,238.8／簇、对 v9-3 +639.2／簇（§4.101，128 簇）。
+**覆盖边界**：语料 1,082 本里解包器报 537 本 `NO AGENT RECOVERED`；上面两本证明"报 NO-AGENT"≠"这本没有提交"，
+所以"公开语料没有更强字节"目前只覆盖**能解出明文 agent 的那一半**，另一半正按同一 recipes 全扫。

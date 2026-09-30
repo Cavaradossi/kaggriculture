@@ -1,0 +1,86 @@
+{
+  "card_id": "CARD-GODS-MODE-EMBEDDED-ARRIVAL-20260930",
+  "question": "Is the package hidden in leoprovorov's god-s-mode notebook blob stronger than the strongest byte we hold (03165654e70b)?",
+  "left": "gods_mode_hacked_stores_20260930",
+  "right": "03165654e70b",
+  "direction": "margin = left - right, coins per cluster; positive means the arrival is stronger",
+  "band": [
+    38724,
+    38739
+  ],
+  "rows": 32,
+  "clusters": 16,
+  "seats": "both seats mirrored and averaged by oss_ladder.cluster_margins",
+  "errors": 0,
+  "illegal": 0,
+  "executed_entries": {
+    "gods_mode_hacked_stores_20260930": "agent",
+    "03165654e70b": "step1010_step1009_fixed_point_agent"
+  },
+  "liveness": {
+    "method": "tools/agent_entry_liveness.py (arm cash must leave the 3,000 start)",
+    "arms": {
+      "gods_mode_hacked_stores_20260930": {
+        "verdict": "LIVE",
+        "games": 32,
+        "cash_min": 59530,
+        "cash_max": 133772
+      },
+      "03165654e70b": {
+        "verdict": "LIVE",
+        "games": 32,
+        "cash_min": 61739,
+        "cash_max": 134868
+      }
+    }
+  },
+  "margin_mean_per_cluster": -1332.5,
+  "margin_median": -1423.0,
+  "margin_p25": -1798.0,
+  "margin_p75": -966.5,
+  "margin_min": -2268.0,
+  "margin_max": -131.0,
+  "sd": 671.3,
+  "se": 167.8,
+  "two_se": 335.7,
+  "wins": 0,
+  "losses": 16,
+  "ties": 0,
+  "negative_share": 1.0,
+  "raw_voucher": {
+    "file": "gods_mode_hacked_stores_20260930__03165654e70b__38724__0.json",
+    "cash": [
+      59530,
+      61739
+    ],
+    "seat": 0,
+    "left": "gods_mode_hacked_stores_20260930",
+    "right": "03165654e70b"
+  },
+  "per_cluster_sorted": [
+    -2268.0,
+    -2209.0,
+    -2089.5,
+    -1978.0,
+    -1738.0,
+    -1569.0,
+    -1555.0,
+    -1465.0,
+    -1381.0,
+    -1318.0,
+    -1096.0,
+    -1032.0,
+    -770.0,
+    -500.0,
+    -220.0,
+    -131.0
+  ],
+  "preregistered_stop_condition": "margin <= -2se => judged negative in place, no second edge; margin > 0 => buy the v9-3 and in-slot edges and run the release chain",
+  "verdict": "DECIDED_EMBEDDED_BLOB_PACKAGE_WEAKER",
+  "verdict_reason": "mean -1332.5 <= -2se 335.7, and 16/16 clusters negative with p25 -1798.0 / p75 -966.5 both below zero",
+  "games_this_card": 32,
+  "waste_games_this_card": 0,
+  "new_submittable_candidates": 0,
+  "evidence": "src/agent/experiments/results/gods_mode_embedded_arrival_20260930/decision.json",
+  "read_command": "KAG_OSS_LADDER_ROOT=<repo root> .venv/Scripts/python.exe .scratch/read_edge.py gods_mode_hacked_stores_20260930 03165654e70b 38724 38739"
+}
