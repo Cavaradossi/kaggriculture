@@ -1952,6 +1952,19 @@ ladder 缓存本问不涉及成对读数（不建新边），故 `pair_provenanc
   `.venv/Scripts/python.exe tools/agent_entry_liveness.py screen --cache-dir .research/oss_reproduce_20260921/ladder --control <对照sha12> --out .scratch/entry_liveness_screen.json`
 - **本段跑局总账**：0 局（纯缓存读数＋仪器建造）；新增可用提交 0；最强提交仍是已上线的 `56700358`。
 
+### 4.103 第70卡简报：把"藏在 base85＋lzma 里的 92 票 notebook"解出的整包与现役最强字节配对（跑局前登记，2026-09-30T08:3xZ）
+
+**这一卡为什么不算重开第 278/279 行关掉的那条路**：那两行关的是"能解出 agent 字节的公开整包"。本件是当时**解包器报 NO AGENT RECOVERED** 的 notebook 之一（登记在 `docs/OPEN_SOURCE_COMPARISON.md` 末段"仪器缺口"里），原因是作者把提交写进了 base85 压缩块。⇒ 不在那两行的覆盖范围内，属于同一条路的新证据。
+
+- **单一改动**：把 `leoprovorov/god-s-mode-hacked-stores`（92 票，09-29 19:05Z 仍在更新）解出来的**整包**放上当天梯，与现役最强字节 `03165654e70b` 配对。不改它一件字节、不从它身上拆件嫁到别处（第 9 条）。
+- **冻结对照**：`03165654e70b`（对在槽 `e9f4024bd018` +1,238.8/簇、对 v9-3 **+639.2/簇@128 簇**，见 §4.101；guard `allowed: true`，已上线 `56700358`）。统计量＝margin（到达件−对照），金币／簇，镜像双座平均。
+- **停止条件**：margin ≤ −2se ⇒ 就地判负，不补第二条边；margin > 0 ⇒ 才补"对 v9-3"与"对在槽"两条边并走发布链。
+- **查过的三处**：`docs/CLOSED_AXES.md` 第 278/279 行（如上，非重开）；`git show main:docs/RESEARCH.md` 近 30 节里 `gods_mode_hacked_stores_20260930` 与 `177d78bdf00a` 命中 **0**；`ls .research/oss_reproduce_20260921/ladder | grep -c "177d78bdf00a__03165654e70b\|03165654e70b__177d78bdf00a"` = **0**。`pair_provenance_gate` 两对均 **OPEN（cache rows 0）**。
+- **功效预登记**：16 簇、带次 **38724-38739**（`check_seed_band_free` 现查 FREE、缓存 0 行）；由已测 sd 1,329.2 算 2se **664.6 < 700 资助线** ⇒ 允许开卡。
+- **跑局前按第 9 条省掉一条臂（这条正是 §4.100 教训第一次真的省钱）**：`base_agent.py`（sha12 `177d78bdf00a`）**单独**跑会重蹈空转入口——它顶层最后一个**首次绑定**的可调用体是 `_eq_close`（helper），不是 `agent`，Kaggle 的 loader 会跑到 helper 上。所以不单独跑它，只跑作者的整包：其 `main.py` 里 `from base_agent import agent as _parent_agent`、`from shop_overlay import GodModeShopOverlay`、`_CONTROLLER=…`、`def agent(...)` ⇒ 末位首次绑定正是 `agent`，入口正确。
+- **解码的已知答案对照**：9 个成员逐一 `sha256` 等于作者写在 cell 里的 `EXPECTED_SHA256`（解错就不可能对上），产物 `.research/kernels_20260930T0824Z/decoded/manifest.json`，解码器 `.scratch/decode_embedded_submission_blobs.py`。顺带结掉另一个缺口：**`guruprasaathas111/kaggriculture-top-2-master-engine-v4`（80 票）解出来 `main.py` = `63dde9e4f73e`**——已持有、且与 `03165654e70b` 是同一行为体（128/128 逐位同现金，§4.92），所以它**不是新对手**。
+- **代价**：1 条边 × 16 簇 × 2 座 = **32 局**，2 worker（现查空闲内存 4.51 GB、python 进程 0），在隔离工作目录跑（该包 import 时会往 cwd 写文件的概率不为零）。
+
 ### 4.99 DP／运筹／搜索 逐族状态：把第65卡产物重读一遍，算清"这 19 单位肥料到底能花几次"（0 引擎局，2026-09-30T07:1xZ）
 
 操作者每次都点名要逐族交代"试了哪张卡、哪族从未真做过"。这一节只做这件事，数字全部来自 main 上的产物字段，不是我凭记忆写的。
