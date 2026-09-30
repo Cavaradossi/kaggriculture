@@ -1469,7 +1469,62 @@ earlier_read_same_interface / caveats`；`stored_rows` 一栏明写"只存前 20
 契约测试 `tests/t0_contract/test_restorability_census.py` 共 **10** 条（先红后绿：改判定前 3 条红，
 其中"嵌套档案"那条就是缺陷对照臂）。就地订正：`docs/CLOSED_AXES.md` 第 226 行的三个数。
 
+### 4.73 读数（sprint 三行，DIAGNOSTIC，**零引擎局**，2026-09-30T00:3xZ，分支 `exp/win/slot-panel-final-window`）
+
+`CARD-SLOT-PANEL-FINAL-WINDOW-20260930`。查过：`docs/CLOSED_AXES.md`（"held／攒局"类命中第 221/224/225 三行，
+本卡不重开它们）、§4.71（同一对字节的**局内配对边表**，命中 3 处）、§4.69（榜面与额度，命中 6 处）、
+`ls .research/oss_reproduce_*/ladder | grep 36812d632b18`（12,004 行在册，本卡不重量那条边）。
+
+- **单一改动**：只把**同一份仪器**（`tools/live_slot_strength_panel.py`，窗口 40 场公开局）对**同一批 6 个提交**
+  在**新时刻**再读一次，并用 `tools/live_slot_panel_drift.py` 与 21:15Z 那次接成"同包两次读数"的漂移序列。
+- **冻结对照**：三个已经停掉的包（`56632891`/`56642868`/`56646184`… 见下表）——它们不该动，动了就是平台在改我们没改的东西。
+- **停止条件**：若停包读数非零 ⇒ 报"读数不可信"并停。实测 `idle_packages_that_moved: []`，对照臂**全部 +0.0**。
+
+**同包两次读数（窗口＝该提交最近 40 场公开局，平局计 0.5，自家对自家已剔除；两次捕获 2026-09-29T21:14:07Z 与 2026-09-30T00:37:29Z，间隔 3.39 h，全场共新增 29 局）**
+
+| 包（`sha12` 命名） | 提交 | 场次 | held 胜率 | 榜分（早→晚） | 该窗口对手中位金币 | 仍在攒局（`still_earning_games`） |
+|---|---|---|---|---|---|---|
+| `candidate-v9-3-36812d632b18`（现役队分来源） | `56683565` | 57→**82（+25）** | 0.625→**0.362** | 1628.7→1584.4（**−44.3**） | 102,168 | 是 |
+| `candidate-e9f4024bd018`（第二槽） | `56682503` | 66→**70（+4）** | 0.550→**0.500** | 1498.1→1489.0（−9.1） | 94,718 | 是 |
+| `candidate-e9f4024bd018`（停） | `56632891` | +0 | 0.525→0.525 | 1726.5→1726.5（**+0.0**） | — | 否 |
+| `candidate-valve-off-75fa1c89dde4`（停） | `56642868` | +0 | 0.475→0.475 | 1606.2→1606.2（**+0.0**） | — | 否 |
+| `oss-v53-opening-signature`（停） | `56646184` | +0 | 0.275→0.275 | 1463.4→1463.4（**+0.0**） | — | 否 |
+| `candidate-v9-3-36812d632b18`（停） | `56662072` | +0 | 0.450→0.450 | 1650.9→1650.9（**+0.0**） | — | 否 |
+
+**一处仪器字段歧义（不改成结论，只登记）**：漂移产物里 `playing_now` 与 `still_earning_games` **是两个字段**，
+上面四行停着的包 `playing_now` 都是 **true**、而 `still_earning_games` 都是 **false**、场次 **+0**
+⇒ "还在提交名单里"不等于"还在攒局"。本表按后者判定，引用时不要把 `playing_now` 读成"还在打"。
+
+**三态判定与两条不许越界的地方**
+
+1. **两个在槽包谁强＝未分辨。** 同刻 held 差 0.500 − 0.362 ＝ **0.138**，而两个 40 场窗口能分开的下限约 **0.224**
+   ⇒ 按第 10 条写**未分辨**，不写"第二槽反超"。而且这两格**分属不同对手池**（中位金币 94,718 对 102,168，差 7,450），
+   按第 27 条本来就不许直接排序。⇒ 本卡**不推翻** §4.71 那条 +1,338/簇（1,170 簇、簇胜率 0.903）的局内配对边，
+   两条证据各答各的问题：局内边答"同一池里谁吃掉谁"，held 答"当前匹配池里赢面离半场有多远"。
+2. **能确立的只有两件事**：① 停掉的包一分未动 ⇒ 榜分变化全部来自**在槽两包新打的 29 局**，不是平台重估；
+   ② 现役那支的 held **低于半场**（0.362）且 3.39 小时掉 **−44.3 分** ⇒ 按 §4.64 的读法（低于半场会被继续压低），
+   它到截止前大概率**继续下滑**，而手里**没有任何一支**在"当场读"上量出 held > 0.5。
+3. **不外推成计划**：25 局／3.39 h＝**7.37 局/时**，照它到截止（现算剩 **23.43 h**）是 ≈173 局；
+   但 §4.25 量过攒局速率随**包龄**衰减（前 4 小时 15–21 局/时、之后 2–7 局/时），所以 173 是**上界不是预测**，
+   本卡不据此安排任何动作。
+
+**这张读数改变什么**：不改变榜分，也不新增可用提交（**新增＝0**）。它把"截止前换第二槽"这个动作的
+**证据基础**写死了：局内边说第二槽被严格压过，同刻 held 说两者未分辨，两边都不支持"换它能涨名次"；
+于是唯一还有期权价值的仍是 §4.68 那条上闩命令（把"被挤出后能一条命令放回来"变成可执行），**归操作者**。
+按第 22 条同时记下反面：现在**没有**理由为追那 −44.3 分而轮换槽位（轮换禁，且第一次上传挤掉的正是队分来源）。
+
+**证据与命令（全程只读，不写注册表、不上传、不 push）**：
+`replay_catalog/references/live_slot_strength_panel_2026-09-30T0037Z_window40.json`、
+`replay_catalog/references/live_slot_panel_drift_2026-09-29T2115Z_to_2026-09-30T0037Z.json`
+（两条已在 `replay_catalog/external-evidence.json` 声明为可引，178→180 行）。
+复跑：`cd D:/project/kaggriculture-wt/landing-20260928 && kaggle competitions submissions -c kaggriculture --csv > .scratch/subs_<时刻>.csv`
+→ `python tools/submission_episode_snapshot.py --submission-id 56683565 --submission-id 56682503 --submission-id 56662072 --submission-id 56632891 --submission-id 56642868 --submission-id 56646184 --out .scratch/snap_six_<时刻>.json`
+→ `python tools/live_slot_strength_panel.py --submissions <csv> --snapshot <json> --dist D:/project/kaggriculture/dist --out <json>`
+→ `python tools/live_slot_panel_drift.py --early replay_catalog/references/live_slot_strength_panel_2026-09-29T2115Z_window40.json --late <json> --out <漂移 json>`。
+
 ### 4.0 第66卡登记（卡号暂定，并行会话会重排）：一拍只改一个动作，理论上最多能挣多少（`CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`，lane `learning`，分支 `exp/win/single-step-deviation-ceiling`）
+
+
 
 | 卡 | 状态 | class | method_family | decision_scope | deployment_form | 预算 |
 |---|---|---|---|---|---|---|
