@@ -274,6 +274,7 @@
 | `sovereign` 是否全池第一 | 未判定 | 没测 melon／population-v15／我们自己出货的线 | `RESEARCH §4.12` |
 | 扩大"对手指纹→整条 719 步计划"这张表（`_V93_ROUTE_BY_RIVAL`） | `STOPPED_AT_KEY_HAS_NO_RESOLVING_POWER` | 91 个缓存局（自家互打那局剔除）：现成条目 `(229.0, 9989)` **命中 0/91**；16 个不同 step-2 指纹里 **68/91 是同一个 `(1042.0, 9989)`**，粗化后最大簇 78 局＝"所有人"而非一个对手；该簇我方 W31/L28/D19（份额 0.525）与全体 91 局 W40/L32/D19（0.556，Wilson95 [0.441,0.665]）同量级 ⇒ 键在决策时刻无鉴别力。**关的是特征，不是"按对手换计划"这个想法**；YARN 季占 23/91＝25.3%，分支前提本身有场合 | `§4.86` | `src/agent/experiments/results/rival-fingerprint-census/` | `RESEARCH §4.86` |
 | 从公开可观测里**认出对手**再换计划（前 144 拍动作签名做身份检索） | `STOPPED_AT_SIGNATURE_NOT_PERSON_SPECIFIC` | 91 个缓存局（剔自家互打 1 局）：检索@1 **0/91**，因为 **5 组逐字节相同的签名覆盖 68/91 局**（对手的开场就是同一条带子），且样本里 **89 个不同对手名/91 局**、只有 2 人出现 ≥2 次 ⇒ 按第 6 条无重复个体，对手层机制结论无从建立；已知答案对照：自比余弦 1.000000，上一版探针把动作 dict 当 list 读曾静默产出 91 个空签名，已被对照抓出 | `§4.87` | `src/agent/experiments/results/rival-fingerprint-census/` | `RESEARCH §4.87` |
+| 市场订单槽位紧凑化（删掉不可能成交的卖单以腾出 10 槽） | `STOPPED_AT_NO_EXTRA_SELLABLE_VOLUME` | 到货件与 v9-3 同种子互换双座 16 局：被拒卖单 **71.5 对 81.0 次/局**、卖单尝试 3,305.2 对 3,299.0、逐件成交量差 <1%；"想卖却没卖"的上界＝死货上界 552 局中位 **0**／均值 **64**／最大 2,871 金币/局 ⇒ 紧凑化多卖不出任何一件货 | CARD-OSS-POSTFREEZE-ARRIVALS-20260930 | `docs/RESEARCH.md` 4.93、`.scratch/arrival_vs_v93_divergence.json` | 第 8 条第三问现算时我先用 `issued_units - sold_units` 得中位 100,320/局，是**每步重贴同一张卖单**造成的重复计数，已撤回 |
 
 ## 八、只在未合并分支上的判定与仪器（main 上看不见，引用前先决定"合入还是放弃"）
 
@@ -316,4 +317,3 @@
   `replay_arm_strictly.py` 住在 `herd_stocking_plan_20260927`（曾写 `nb_gap_attribution_20260927`）。
 - 18 个分支上找不到该卡自己的 `decision.json`（判决写在 `prereg` 的 `status`、或 `results/*.md`、或别处）。
   ⇒ **别把"没有 decision.json"读成"这张卡没结论"**；`tools/replay_catalog.py` 类清点会因此漏判。
-| 市场订单槽位紧凑化（删掉不可能成交的卖单以腾出 10 槽） | `STOPPED_AT_NO_EXTRA_SELLABLE_VOLUME` | 到货件与 v9-3 同种子互换双座 16 局：被拒卖单 **71.5 对 81.0 次/局**、卖单尝试 3,305.2 对 3,299.0、逐件成交量差 <1%；"想卖却没卖"的上界＝死货上界 552 局中位 **0**／均值 **64**／最大 2,871 金币/局 ⇒ 紧凑化多卖不出任何一件货 | CARD-OSS-POSTFREEZE-ARRIVALS-20260930 | `docs/RESEARCH.md` 4.93、`.scratch/arrival_vs_v93_divergence.json` | 第 8 条第三问现算时我先用 `issued_units - sold_units` 得中位 100,320/局，是**每步重贴同一张卖单**造成的重复计数，已撤回 |
