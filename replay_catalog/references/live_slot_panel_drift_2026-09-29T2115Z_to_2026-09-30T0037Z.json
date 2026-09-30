@@ -1,0 +1,113 @@
+{
+ "schema_version": 1,
+ "kind": "live_slot_panel_drift_series",
+ "captured_at": "2026-09-30T00:38:11.899695+00:00",
+ "source": "python tools/live_slot_panel_drift.py --early replay_catalog\\references\\live_slot_strength_panel_2026-09-29T2115Z_window40.json --late .scratch\\panel_window40_20260930T003727Z.json --out .scratch\\drift_20260929T2115Z_to_20260930T0037Z.json",
+ "reading_early": {
+  "captured_at": "2026-09-29T21:14:07.140326+00:00",
+  "file": "replay_catalog\\references\\live_slot_strength_panel_2026-09-29T2115Z_window40.json"
+ },
+ "reading_late": {
+  "captured_at": "2026-09-30T00:37:29.940718+00:00",
+  "file": ".scratch\\panel_window40_20260930T003727Z.json"
+ },
+ "hours_between_readings": 3.39,
+ "packages_in_both_readings": 6,
+ "packages_still_earning_games": 2,
+ "packages_with_a_score_change": 2,
+ "idle_packages_that_moved": [],
+ "games_added_total": 29,
+ "rows": [
+  {
+   "submission_id": 56683565,
+   "label": "candidate-v9-3-36812d632b18",
+   "score_early": 1628.7,
+   "score_late": 1584.4,
+   "score_change": -44.3,
+   "games_early": 57,
+   "games_late": 82,
+   "games_added": 25,
+   "win_rate_held_early": 0.625,
+   "win_rate_held_late": 0.3625,
+   "win_rate_held_change": -0.2625,
+   "playing_now": true,
+   "still_earning_games": true
+  },
+  {
+   "submission_id": 56682503,
+   "label": "candidate-e9f4024bd018",
+   "score_early": 1498.1,
+   "score_late": 1489.0,
+   "score_change": -9.1,
+   "games_early": 66,
+   "games_late": 70,
+   "games_added": 4,
+   "win_rate_held_early": 0.55,
+   "win_rate_held_late": 0.5,
+   "win_rate_held_change": -0.05,
+   "playing_now": true,
+   "still_earning_games": true
+  },
+  {
+   "submission_id": 56632891,
+   "label": "candidate-e9f4024bd018",
+   "score_early": 1726.5,
+   "score_late": 1726.5,
+   "score_change": 0.0,
+   "games_early": 84,
+   "games_late": 84,
+   "games_added": 0,
+   "win_rate_held_early": 0.525,
+   "win_rate_held_late": 0.525,
+   "win_rate_held_change": 0.0,
+   "playing_now": false,
+   "still_earning_games": false
+  },
+  {
+   "submission_id": 56642868,
+   "label": "candidate-valve-off-75fa1c89dde4",
+   "score_early": 1606.2,
+   "score_late": 1606.2,
+   "score_change": 0.0,
+   "games_early": 86,
+   "games_late": 86,
+   "games_added": 0,
+   "win_rate_held_early": 0.475,
+   "win_rate_held_late": 0.475,
+   "win_rate_held_change": 0.0,
+   "playing_now": false,
+   "still_earning_games": false
+  },
+  {
+   "submission_id": 56646184,
+   "label": "oss-v53-opening-signature-20260921",
+   "score_early": 1463.4,
+   "score_late": 1463.4,
+   "score_change": 0.0,
+   "games_early": 99,
+   "games_late": 99,
+   "games_added": 0,
+   "win_rate_held_early": 0.275,
+   "win_rate_held_late": 0.275,
+   "win_rate_held_change": 0.0,
+   "playing_now": true,
+   "still_earning_games": false
+  },
+  {
+   "submission_id": 56662072,
+   "label": "candidate-v9-3-36812d632b18",
+   "score_early": 1650.9,
+   "score_late": 1650.9,
+   "score_change": 0.0,
+   "games_early": 116,
+   "games_late": 116,
+   "games_added": 0,
+   "win_rate_held_early": 0.45,
+   "win_rate_held_late": 0.45,
+   "win_rate_held_change": 0.0,
+   "playing_now": true,
+   "still_earning_games": false
+  }
+ ],
+ "reading": "Only in-slot packages are still accumulating games; the held win rate moves on them and every stopped package's score is frozen to 0.1 points or better."
+}
