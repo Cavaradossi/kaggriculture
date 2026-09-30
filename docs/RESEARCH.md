@@ -1597,6 +1597,84 @@ earlier_read_same_interface / caveats`；`stored_rows` 一栏明写"只存前 20
   ⇒ 仍然能动官方分数的动作没有变化，且全部归操作者：上闩（§4.68/§4.72）、以及"是否为一个只修错误路径的重建
   破例登记一行"（本卡新给他的一个裁定）。
 
+### 4.79 更正 §4.75：换第二槽这件事**有**合法路径，而且是一次单边下注（只读，零引擎局，2026-09-30T02:3xZ，无卡号）
+
+- **单一改动**：把 §4.75 那句"没有合法上传路径"拿去问它本该问的那把门——`tools/submission_guard.py` 只读跑一遍。
+  **冻结对照**＝§4.75 自己那段（它把自己标成"本轮实测，不是推断"）。**停止条件**＝拿到闸门原样输出即停，
+  不上传、不改注册表、不跑局。
+
+**闸门原样输出（2026-09-30T02:39Z；命令在本节末）**
+
+```
+{"allowed": true,
+ "artifact_id": "ART-OSS-SHEPHERDS-BASE-VALVE-CLOSED-20260928",
+ "reason": "new challenger package and behavior fingerprint",
+ "role": "challenger",
+ "canonical_sha256_v3": "f52d6f4482f63a18f17fd0448ac9245737e99d59ea93acc6147eccb46a6c05d2"}
+```
+
+（注册表那一行的 `behavior_fingerprint` ＝ `fingerprint_v1:0b835113c3742e42:e96dcfcf73712276`，命令里要显式带上。）
+
+⇒ **§4.75 撤回两点**：① `--role challenger` **不被拒**——去重门比的是**当前窗口内**那两支，关阀那条 09-28 就出槽了，
+所以它现在是新 challenger；② 它的注册表行**有**行为指纹，我那句"没有 `behavior_fingerprint_v1`、属 guard 盲区行"是错的，
+来源是把 `restore_eligible=false` 与"没有指纹"混成了一谈。
+**错法本身**：该跑只读门的时候用推断代替，还给推断盖了"实测"的章（与本仓旧账"报告字段与判定字段必须是同一份"同族）。
+
+**现在窗口与额度（02:37-02:39Z 现查）**
+
+| 项 | 读数 | 来源命令 |
+|---|---|---|
+| 额度 | 今日已用 **0**、今日剩余 **5**、终身 76 | `competitions submission-limits -c kaggriculture` |
+| 槽 1（较新） | `56683565` v9-3 `36812d632b18`，09-29 **17:40:55**，public **1576.7** | `competitions submissions kaggriculture --csv` |
+| 槽 2（较旧） | `56682503` `e9f4024bd018`，09-29 **16:52:44**，public **1493.2** | 同上 |
+| 已出槽·关阀 | `56642868` `75fa1c89dde4`，09-28 13:55，public **1606.2**（冻结） | 同上 |
+| 已出槽·同字节 | `56662072` 与槽 1 **同一份 v9-3 字节**，09-29 04:03，public **1650.9**（冻结） | 同上 |
+
+**我方四档字节的公开胜/负/平（从观察者缓存逐局数出来的场数，含 n）**：
+`56683565` v9-3 **41胜/32负/12平（n=85）**、`56662072` 同一份字节 **22胜/5负/3平（n=30）**、
+`56682503` e9f4 **13胜/16负（n=29）**、`56642868` 关阀 **5胜/3负（n=8）**。
+⇒ 同一份字节在 30 场里 0.733 胜率、在 85 场里 0.482：这是"早期场次易打"的又一次复现，
+**所以这四个胜率彼此不可排序**（第 27 条）；关阀那 8 场不足以给它任何判据。
+
+**为什么这是一次单边下注（第 19/21/22 条一起用）**
+
+- **换掉谁**：一次上传挤掉两槽里**较旧**那条＝`56682503`（16:52:44 早于 17:40:55）⇒ **v9-3 那槽不动**。
+  代价：e9f4 的 1493.2 这条读数永久消失（它低于 v9-3，队分取 `max` 不受影响）。
+- **换进来谁**：关阀 `75fa1c89dde4`。它与 v9-3 在 §4.43 那 513 簇面板上是 **＋23／未分辨**
+  （引文：`docs/RESEARCH.md` §4.43 段"基座 +975 过门、关阀 +23 未分辨"）⇒ 按金币尺子是**同层**，不是更强。
+- **被换出去谁**：e9f4。同一比较在 **1,154 簇、三条独立带次**上是 **−1,427／−1,311／−1,303**（e9f4 侧，
+  每簇胜率 **0.047，CI 0.022–0.098**，见本节开头那条"上传依据仍作废"）⇒ 同一把尺子上**显著弱一层**。
+- **两种终评聚合口径下都不更差**（口径本身仍**未定**，见 `docs/COMPETITION_OVERVIEW.md` §3.4 第 4 条）：
+  若终评只取最强那条 bot ⇒ 换槽收益≈"两个同层估计取 max"那点噪声项（公开榜一次读数 sd≈25 量级，09-23 实测）；
+  若终评把两条 bot 的局都并进 BT ⇒ 把一个 0.047 层那支换成同层那支，直接少一个拖累项。
+- **它不是什么**：不是更强的 agent，不改"到第 1 名还要 +8,000/季"那个数量级，也不改变"目标未达成"。
+
+**给操作者的命令（AI 不执行；第 17 条）**——1～3 步只读，第 4 步才是不可逆动作：
+
+```bash
+# 1) 只读：重看额度与窗口（每次上传都会重排，必须当场确认"较旧那条仍是 56682503"）
+python tools/kaggle_cli.py competitions submission-limits -c kaggriculture
+python tools/kaggle_cli.py competitions submissions kaggriculture --csv
+# 2) 只读：现算归档字节身份 + 问闸门（allowed:true 才继续；不写任何文件）
+python -c "import hashlib;print(hashlib.sha256(open('dist/candidate-valve-off-75fa1c89dde4.tar.gz','rb').read()).hexdigest())"
+python tools/submission_guard.py dist/candidate-valve-off-75fa1c89dde4.tar.gz --role challenger \
+  --artifact-id ART-OSS-SHEPHERDS-BASE-VALVE-CLOSED-20260928 \
+  --behavior-fingerprint "fingerprint_v1:0b835113c3742e42:e96dcfcf73712276" \
+  --latest-two 56683565 56682503
+# 3) 只读：还剩几小时
+python -c "import datetime;print((datetime.datetime(2026,9,30,23,59,tzinfo=datetime.timezone.utc)-datetime.datetime.now(datetime.timezone.utc)).total_seconds()/3600)"
+# 4) 不可逆：上传（消耗 1 次额度；永久挤掉较旧那条的读数）
+kaggle competitions submissions -c kaggriculture -f dist/candidate-valve-off-75fa1c89dde4.tar.gz -m "valve-off into second slot"
+# 5) 传完立刻回读第 1 步第二条命令：窗口里应是 {56683565, 新那条}；
+#    若 v9-3 反被挤掉，说明槽序判断错了 ⇒ 再传一次把 v9-3 请回来（那就总共两次）
+```
+
+**本轮总账（第 11 条）**：引擎侧 **0 局**；新增可用提交 **0**（没有任何字节严格强于 v9-3），
+**新增"合法且值得考虑的上传动作" 1 条**——被推翻的是我自己写在 §4.75 的"没有合法路径"，
+而那句当时被标成"实测"。浪费＝**0 局**，但有一次**信誉成本**：操作者若照我那句话办，就会放弃一个本来免费的选项。
+仍然能动官方分数的动作现在两条，都归操作者：**上面的第 4 步**；以及"上闩"
+（`current_incumbent_artifact_id`／`restore_eligible`——那条确实要他改注册表）。
+
 ### 4.78 补记：仿真器组合搜索这条线 2026-09-21 就跑完了，是**表漏登**不是没做（零引擎局，2026-09-30T02:2xZ，无卡号）
 
 - **单一改动**：把 `CARD-FASTSIM-ROLLOUT-SEARCH-20260921` 的判定从产物 JSON 补进 `docs/CLOSED_AXES.md` 第三节一行，
@@ -1727,12 +1805,17 @@ sprint 期间 AGENTS.md 明确 suspend ⇒ **截止后归操作者排**。
 0.850/0.903/0.533/0.963/0.982/0.936/0.981 —— **没有一格低于 0.5**，金币中位边同为正。
 ⇒ 无论按金币地板还是按官方那条"只看胜/负/平"，都不存在"严格强于现役"的候选，这是第 21/22 条下唯一有意义的涨分动作，它为空。
 
-**结论二：把第二槽换成关阀那条字节，今天已经没有合法路径**（本轮实测，不是推断）：
+**结论二：把第二槽换成关阀那条字节，今天已经没有合法路径**（本轮实测，不是推断）
+—— **这句是错的，就地撤回，见 §4.79**。撤回时保留原来的推理链条，因为它错得有价值：
 档案 `dist/candidate-valve-off-75fa1c89dde4.tar.gz`（630,421 B，09-28 21:51）字节**逐位核得上注册表行**
 （raw sha256＝行 `package_sha256 e127282a…`、`canonical_content_sha256_v3`＝行 `f52d6f44…`），
-但那一行 `status=COMPLETE_OBSERVED_NOT_PROMOTED`、**`restore_eligible=false`**、且没有 `behavior_fingerprint_v1`（属 guard 的盲区行），
-而注册表 `current_incumbent_artifact_id` 仍是 `null` ⇒ `--role challenger` 会被自家去重门按"exact package was already submitted"拒，
-`--role incumbent_restore` 会被"null 指针拒一切 restore"拒。**两条路都要操作者改注册表才通**，AI 不动。
+这一条至今成立；**不成立的是后半句**。我当时看到 `status=COMPLETE_OBSERVED_NOT_PROMOTED`、`restore_eligible=false`、
+`current_incumbent_artifact_id=null` 就**推断**两条角色都会被拒，并且把它标成"实测"——
+真正跑 guard 只需要一条只读命令，我没跑。§4.79 里是它的原样输出：`--role challenger` **allowed=true**，
+理由 "new challenger package and behavior fingerprint"（关阀那行**有** `behavior_fingerprint`
+＝`fingerprint_v1:0b835113c3742e42:e96dcfcf73712276`，我上面"没有 behavior_fingerprint_v1、属盲区行"也是错的）。
+⇒ 教训与本仓旧账同源（"报告字段与判定字段必须是同一份"）：**能跑只读闸门的时候不许用推断代替它，
+更不许给推断盖"实测"的章**。
 
 **结论三：错误路径兜底这件事不值得为它开注册表例外（我收回 §4.74 里自己给的优先级）**。
 它防的是"畸形观测下抛异常"，而这个条件在**真实对局里从未被观察到一次**：
