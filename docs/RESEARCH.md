@@ -7253,3 +7253,15 @@ ladder 缓存 96 行＝48 簇 < 64 ⇒ 第 3 条允许"补足功效"。三条边
 
 **证据**：`src/agent/experiments/results/harvest_ledger_wdl_20260930/`
 （`control_legacy_band.json`、`edge1.json`、`edge2.json`、`edge3.json`、`examiner_band_paired.json`、`vouchers.json`）。
+### 4.127 第81卡简报（三行，跑局前登记）：候选 `531a423a4318` 对**它这一上传会挤掉的那一槽** `36812d632b18`（v9-3）
+
+- **单一改动**：不改任何代码。只补一条从未测过的边——按第 22 条，上传候选会挤掉 latest-two 里**较旧**那条（15:35Z 现查是 `56683565`＝v9-3 `36812d632b18`，publicScore 1531.1），
+  所以决定这次上传值不值的不是"候选 vs 在槽"（第80卡已测，两带同向过门），而是**候选 vs v9-3**。三处查重：`docs/CLOSED_AXES.md` 无以 v9-3 为右端的候选行；
+  `RESEARCH.md` 近 30 节里 `531a423a4318` 与 `36812d632b18` 同时出现 **0** 次；ladder 缓存里该对已有 **32 行 / 16 簇**（<64，未达可判定规模）⇒ 本卡按第 3 条声明为**新带次复现**。
+- **冻结对照**：同一新带 **118700-118763**、同一 64 个 seed、同镜像双座下测**在槽 `03165654e70b` vs v9-3** 作配对对照（第 7 条：只有同带同接口同对手池才可逐 seed 相减）。
+  两对皆以 `--declare-band-replication --share-line 0.15 --planned-clusters 64 --preregistered-section 4.127` 过 `pair_provenance_gate`，均 **GATE OPEN**；
+  带次 `check_seed_band_free` 报 **FREE | rows already in the ladder cache: 0**。统计量＝`winrate_gate.seed_cluster_summary`（分母是簇），配对用已合并的 `mcnemar_vs_baseline`，不重实现。
+- **停止条件**：候选 vs v9-3 的 Wilson **下界 > 0.5 ⇒ 支持上传**（把较弱那一槽换成实测更强的字节）；**上界 < 0.5 ⇒ 反对上传**（会削弱终评 latest-two 的第二支）；
+  **跨 0.5 ⇒ 未分辨**，不许写成"已排除"，交操作者。若同带上"在槽 vs v9-3"更高且逐 seed McNemar **p < 0.05** ⇒ 记"候选对付 v9-3 不如在槽"，同样反对上传。
+  功效：份额线 0.15 需 **45 簇**，本次 **64 簇**（worst-case p=0.5 时 se 0.0625、2se 0.125）；金币侧只报不判，两带皆已知远低于资助线 +700。
+  预算：2 条边 × 64 簇 × 双座 ＝ **256 局**，worker 数按开跑前实测空闲内存定。本卡不上传、不换槽、不 push。
