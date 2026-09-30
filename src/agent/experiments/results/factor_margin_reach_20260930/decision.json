@@ -1,0 +1,42 @@
+{
+ "card": "CARD-SHIPPED-FACTOR-MARGIN-SCOPE-20260930",
+ "verdict": "DECIDED_FACTOR_MARGIN_REACH_IS_ORDERING_ONLY",
+ "recorded_at_utc": "2026-09-30T12:33:00Z",
+ "engine_games_used": 0,
+ "claim_under_test": "_v44y_factor_margin adds per-commodity revenues and treats our own orders and inventory as model inputs (shared cash, warehouse capacity, cross-commodity sequence and the rival's real orders are absent)",
+ "claim_holds": true,
+ "claim_source": "the function's own comment at line 6090-6091 of 03165654e70b.py, plus the per-item lockstep calls at 6104-6117 fed only that item's inventory and stock",
+ "reach": {
+  "call_sites": 9,
+  "layers": [
+   "_cxd_reorder",
+   "_s793_reorder",
+   "_s834_apply",
+   "_s836_apply",
+   "_s837_apply",
+   "_s839_apply",
+   "_v44y_factor_margin",
+   "_v44y_reorder",
+   "step961_step953_plus_multibuy_product_permutation_agent"
+  ],
+  "emittable_verbs": [
+   "BUY_PRODUCT",
+   "SELL"
+  ],
+  "farm_verbs_reachable_from_any_consumer": [],
+  "every_consumer_permutes_or_applies": true,
+  "hand_count_before_the_census": 4,
+  "hand_count_missed": 5
+ },
+ "coin_upper_bound": {
+  "posted_units_per_season": "132-450",
+  "market_band_slots_per_season": "58-157",
+  "consequence": "reordering cannot add filled units, it can only choose which commodities occupy the band",
+  "mix_shift_axis": "CLOSED_AXES row 71 - sell-timing family re-opened on its face, decided NOT to re-open; wheat/carrot/egg/tomato/melon/fertiliser all 0 for the season",
+  "looser_bound_already_measured": "+992 coins per cluster for raising late prices to the best observed price of the same game (card 54)",
+  "analogous_ordering_result": "CLOSED_AXES row 35: resequencing the same jobs saves 10.89% of worker turns against a 25% gate, stopped at P0"
+ },
+ "consequence_for_the_route_one_proposal": "the scorer cannot be its evidence - it never reads the plan. A route-1 whole-plan swap stays a separate hypothesis needing an operator-approved PRODUCTION_CANDIDATE with its own bound (rule 8), a whole-package swap (rule 9) and a reachability reading first (rule 30's addendum).",
+ "identity_correction": "the shipped 03165654e70b and the measured -37,393.4/cluster 489f5d197527 share the kernel title flexonafft/kaggriculture-multi-route-farming-agent; identity is the content hash only",
+ "governance_correction": "REPLAY_GOVERNANCE line 430's 60 GB figure is a loop parameter passed by the caller, not a gate on a small one-off fetch; the operative defaults are the 20-21 line 15 GiB free reserve and 128 MiB staged download cap"
+}

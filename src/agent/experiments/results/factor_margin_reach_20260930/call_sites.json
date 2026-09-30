@@ -1,0 +1,113 @@
+{
+ "payload": "D:\\project\\kaggriculture\\.research\\corpus_unpack_20260930\\03165654e70b.py",
+ "payload_sha12_prefix": "03165654e70b",
+ "count_sites": 9,
+ "layers": [
+  "_cxd_reorder",
+  "_s793_reorder",
+  "_s834_apply",
+  "_s836_apply",
+  "_s837_apply",
+  "_s839_apply",
+  "_v44y_factor_margin",
+  "_v44y_reorder",
+  "step961_step953_plus_multibuy_product_permutation_agent"
+ ],
+ "sites": [
+  {
+   "line": 6089,
+   "enclosing_def": "_v44y_factor_margin",
+   "in_this_line": "def _v44y_factor_margin(opp, inv0, stock, params):",
+   "verbs_emittable": [
+    "BUY_PRODUCT",
+    "SELL"
+   ],
+   "permutes_or_sorts": false,
+   "can_add_or_drop_orders": true,
+   "own_lines": 32
+  },
+  {
+   "line": 6141,
+   "enclosing_def": "_v44y_reorder",
+   "in_this_line": "margin = _v44y_factor_margin(opp, inv0, stock, params)",
+   "verbs_emittable": [
+    "SELL"
+   ],
+   "permutes_or_sorts": true,
+   "can_add_or_drop_orders": true,
+   "own_lines": 39
+  },
+  {
+   "line": 6883,
+   "enclosing_def": "_cxd_reorder",
+   "in_this_line": "margins = [_v44y_factor_margin(m, inv0, stock, params) for m in models]",
+   "verbs_emittable": [
+    "BUY_PRODUCT",
+    "SELL"
+   ],
+   "permutes_or_sorts": true,
+   "can_add_or_drop_orders": true,
+   "own_lines": 46
+  },
+  {
+   "line": 7915,
+   "enclosing_def": "_s793_reorder",
+   "in_this_line": "margin=_v44y_factor_margin(orders,inv0,stock,params)",
+   "verbs_emittable": [
+    "BUY_PRODUCT",
+    "SELL"
+   ],
+   "permutes_or_sorts": true,
+   "can_add_or_drop_orders": true,
+   "own_lines": 43
+  },
+  {
+   "line": 8400,
+   "enclosing_def": "_s834_apply",
+   "in_this_line": "anchor=_v44y_factor_margin(orders,inv0,stock,_v44y_params(obs))",
+   "verbs_emittable": [],
+   "permutes_or_sorts": true,
+   "can_add_or_drop_orders": true,
+   "own_lines": 23
+  },
+  {
+   "line": 8442,
+   "enclosing_def": "_s836_apply",
+   "in_this_line": "anchor=_v44y_factor_margin(orders,inv0,stock,_v44y_params(obs))",
+   "verbs_emittable": [],
+   "permutes_or_sorts": true,
+   "can_add_or_drop_orders": true,
+   "own_lines": 21
+  },
+  {
+   "line": 8481,
+   "enclosing_def": "_s837_apply",
+   "in_this_line": "anchor=_v44y_factor_margin(orders,inv0,stock,_v44y_params(obs))",
+   "verbs_emittable": [],
+   "permutes_or_sorts": true,
+   "can_add_or_drop_orders": true,
+   "own_lines": 21
+  },
+  {
+   "line": 8520,
+   "enclosing_def": "_s839_apply",
+   "in_this_line": "anchor=_v44y_factor_margin(orders,inv0,stock,_v44y_params(obs))",
+   "verbs_emittable": [],
+   "permutes_or_sorts": true,
+   "can_add_or_drop_orders": false,
+   "own_lines": 14
+  },
+  {
+   "line": 9175,
+   "enclosing_def": "step961_step953_plus_multibuy_product_permutation_agent",
+   "in_this_line": "margin=_v44y_factor_margin(orders,inv0,stock,params);base=best=margin(orders);best_orders=None;seen=set();ev=0",
+   "verbs_emittable": [
+    "BUY_PRODUCT",
+    "SELL"
+   ],
+   "permutes_or_sorts": true,
+   "can_add_or_drop_orders": true,
+   "own_lines": 54
+  }
+ ]
+}

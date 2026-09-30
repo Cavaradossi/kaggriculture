@@ -427,7 +427,7 @@ raw 变化后必须重建并审查 diff，不得手改 episode record 掩盖变�
   reward 与引擎末拍现金逐位相等）→ 该天全部验证通过才删该天原始档案 → `replay_budget.py check` 复核。
   未通过验证的档案不得删（它就是唯一副本）；**删过就必须能重取**（按 episode id＋日期括号
   `kaggle datasets download -f <id>.json kaggle/kaggriculture-episodes-<date>`）。
-- **自限参数（跑循环时显式给）**：单批下载 `--max-gb 1.5`；磁盘可用低于 **60 GB 停止入站**；
+- **自限参数（跑循环时显式给）**：单批下载 `--max-gb 1.5`；磁盘可用低于 **60 GB 停止入站**（**这两条是跑循环时由调用方显式传的参数，不是小体量一次性入站的门禁；一次性下载按本文件 20-21 行的工具默认判断：15 GiB 空闲预留 + 128 MiB 单次入站上限**）；
   第三方观察池 `observe_competition.py cleanup --retention-days 3 --cache-gb 2 --free-gb 60`
   （默认值 7/8/15 在本池当前体积下**回收 0**，所以必须显式给）。工具默认值不改，因为那会静默改变
   其它实验的保留语义。
