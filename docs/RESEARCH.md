@@ -1597,6 +1597,68 @@ earlier_read_same_interface / caveats`；`stored_rows` 一栏明写"只存前 20
   ⇒ 仍然能动官方分数的动作没有变化，且全部归操作者：上闩（§4.68/§4.72）、以及"是否为一个只修错误路径的重建
   破例登记一行"（本卡新给他的一个裁定）。
 
+### 4.75 终评窗口读数＋建议（sprint 三行，**只读普查、零引擎局**，2026-09-30T01:2xZ，无卡号）
+
+- **单一改动**：把"要不要在截止前再上传"这个问题需要的数现查一遍（截止时刻、今日额度、latest-two 与各自榜分、我方名次），
+  再把 §4.71 的边表与 §4.74 的合规普查合起来回答"手里有没有一支能进第一槽的字节"。
+- **冻结对照**：`docs/COMPETITION_OVERVIEW.md` §3.4 第 1–2 条（官方 Evaluation 原文：榜上只显示最强那条 bot、
+  latest-two 进终评、金币差不影响评分只看胜/负/平）。这一条决定"换弱槽"有没有收益，不重新量。
+- **停止条件**：若现查显示第一槽（最强那支）不在窗口内 ⇒ 立刻报操作者并停。实测 `36812d632b18`＝在槽 `56683565`
+  且是两条里**较新**那条 ⇒ 条件不触发。
+
+**现查读数（捕获 2026-09-30T01:24Z，三个数来自同一次快照；命令在下方）**
+
+| 项 | 值 |
+| --- | --- |
+| 截止（UTC） | `2026-09-30T23:59:00+00:00` ⇒ 距截止 **22.57 小时**（本地 UTC+8＝10-01 07:59） |
+| 今日额度 | `Submissions today: 0 / Remaining today: 5`（Lifetime 76） |
+| 我方名次／队规模 | `userRank 2106`／`teamCount 10182` |
+| latest-two（较新→较旧） | `56683565`＝`36812d632b18` v9-3，`2026-09-29 17:40:55Z`，publicScore **1585.1**；`56682503`＝`e9f4024bd018`，`16:52:44Z`，**1492.7** |
+| 已出槽但榜分更高的自家包 | `56681645`＝`3a7dd74daeae`（clamp_sells＋壳）冻结在 **1610.0**，16:15Z 被挤掉 |
+
+**结论一：手里没有能进第一槽的字节（两把尺子同向，都是 §4.71 现成的数）**。v9-3 对缓存里 7 个对手的簇胜率是
+0.850/0.903/0.533/0.963/0.982/0.936/0.981 —— **没有一格低于 0.5**，金币中位边同为正。
+⇒ 无论按金币地板还是按官方那条"只看胜/负/平"，都不存在"严格强于现役"的候选，这是第 21/22 条下唯一有意义的涨分动作，它为空。
+
+**结论二：把第二槽换成关阀那条字节，今天已经没有合法路径**（本轮实测，不是推断）：
+档案 `dist/candidate-valve-off-75fa1c89dde4.tar.gz`（630,421 B，09-28 21:51）字节**逐位核得上注册表行**
+（raw sha256＝行 `package_sha256 e127282a…`、`canonical_content_sha256_v3`＝行 `f52d6f44…`），
+但那一行 `status=COMPLETE_OBSERVED_NOT_PROMOTED`、**`restore_eligible=false`**、且没有 `behavior_fingerprint_v1`（属 guard 的盲区行），
+而注册表 `current_incumbent_artifact_id` 仍是 `null` ⇒ `--role challenger` 会被自家去重门按"exact package was already submitted"拒，
+`--role incumbent_restore` 会被"null 指针拒一切 restore"拒。**两条路都要操作者改注册表才通**，AI 不动。
+
+**结论三：错误路径兜底这件事不值得为它开注册表例外（我收回 §4.74 里自己给的优先级）**。
+它防的是"畸形观测下抛异常"，而这个条件在**真实对局里从未被观察到一次**：
+§4.70 两份在槽档案各 1 季 720 拍＝引擎错误 0、非法 0；§4.74 透明性探针把 719 条真实观测喂给父入口＝父策略抛错 **0 次**；
+预算卡那 8 局全 `DONE`。也就是说这份保险的对价是一次注册表破例＋一个上传槽，而赔付事件在样本里没出现过。
+⇒ **我的建议：不再上传**，让 latest-two 保持 `{56683565, 56682503}` 进终评窗口。
+（若他仍要给第二槽买保险，代价写清楚：一次上传挤掉的是较旧那条 `56682503`，第一槽 `56683565` 不动；连传两次才会把队分来源挤掉。）
+
+**命令（全部只读，不写任何文件、不上传）**：
+
+```bash
+cd D:/project/kaggriculture-wt/landing-20260928
+PY=D:/project/kaggriculture/.venv/Scripts/python.exe
+$PY tools/kaggle_cli.py competitions list -s kaggriculture --format json      # 截止/队数/我方名次
+$PY tools/kaggle_cli.py competitions submission-limits kaggriculture          # 今日额度（UTC 重置）
+$PY tools/kaggle_cli.py competitions submissions kaggriculture --csv          # latest-two 与各自 publicScore
+# 关阀档案字节核对（读 dist 与注册表，只打印）：
+$PY -c "import hashlib,json,sys; sys.path.insert(0,'.'); from tools.package import canonical_content_sha256_v3 as c; \
+p='D:/project/kaggriculture/dist/candidate-valve-off-75fa1c89dde4.tar.gz'; \
+print(hashlib.sha256(open(p,'rb').read()).hexdigest(), c(p))"
+```
+
+注意两处口径：`competitions list` 的 `deadline` 是**裸 UTC**（减带时区的时间会 `TypeError`，本轮踩过一次）；
+`submissions --csv` 的列名是 `ref,fileName,date,description,status,publicScore,privateScore`，**没有 `submissionId` 这一列**
+（我按 `submissionId` 过滤得到 0 行，差点报成"没有这些提交"）。
+
+**本轮总账**：引擎局 **0**（全部读缓存与 CLI，零配对、零新局）；浪费＝**2 次我自己的调用形状错**
+（`run_kaggle` 是可变参数不是列表；CSV 列名凭记忆）⇒ 都不花引擎预算，只花时间。
+**新增可用提交＝0**；新增事实＝上面结论二那条"关阀已无合法上槽路径"与结论三的"赔付事件样本内为 0"。
+**仍然能动官方分数的动作全部归操作者**：① 决定是否改注册表（`current_incumbent_artifact_id`／`restore_eligible`／
+为兜底重建新增一行）——只有改了他才有"上传"这个选项；② 决定截止时刻槽里放哪两支（现建议：不动）；③ push（本地 main 领先，用前现查）。
+我这边按冲刺制度进入 **`STOP_AND_REPORT`**：连续判定后下一张只能是生产候选，而"存在一支严格强于现役的字节"这个前提本轮被两把尺子同时否掉。
+
 
 ### 4.0 第66卡登记（卡号暂定，并行会话会重排）：一拍只改一个动作，理论上最多能挣多少（`CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`，lane `learning`，分支 `exp/win/single-step-deviation-ceiling`）
 
