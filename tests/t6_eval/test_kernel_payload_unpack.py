@@ -37,6 +37,37 @@ def _write_nb(tmp_path, nb, name="k.ipynb"):
     return p
 
 
+def test_blob_handed_to_the_decoder_by_name_is_still_recovered():
+    """The real shape on five post-freeze notebooks: the literal is assigned, then decoded by name.
+
+    `flexonafft/kaggriculture-multi-route-farming-agent` (120 votes, re-run 2026-09-29) writes
+    `PAYLOAD_B85 = ('...' '...')` and then `base64.b85decode(PAYLOAD_B85)`. Only a call whose first
+    argument is itself a string literal was read, so the highest-vote arrivals were reported as
+    "NO AGENT RECOVERED" - a silent undercount of exactly the set this tool exists to enumerate.
+    """
+    source = (PAD + "def agent(obs):\n    return {'action': 'PASS'}\n").encode("utf-8")
+    blob = base64.b85encode(zlib.compress(source)).decode()
+    cell = ("import base64, zlib\nPAYLOAD_B85 = (\n    %r\n)\n"
+            "ARCHIVE_BYTES = base64.b85decode(PAYLOAD_B85)\n"
+            "SOURCE = zlib.decompress(ARCHIVE_BYTES)\n" % blob)
+    assert decode_embedded_blob(cell) == source
+
+
+def test_main_creates_the_stage_out_directory_it_was_given(tmp_path):
+    """`--stage-out` named a directory that did not exist yet: writing must not die on it.
+
+    Measured 2026-09-30: the run raised FileNotFoundError after unpacking the first payload, so the
+    remaining notebooks of the batch were never read.
+    """
+    from tools.kernel_payload_unpack import main
+
+    source = PAD + "def agent(obs):\n    return 'PASS'\n"
+    nb = _write_nb(tmp_path, _nb([[ln + "\n" for ln in source.splitlines()]]))
+    target = tmp_path / "staging" / "deeper"
+    assert main([str(nb), "--stage-out", str(target)]) == 0
+    assert list(target.glob("*.py")), "no payload written"
+
+
 def test_zlib_b85_blob_yields_the_exact_agent_bytes():
     source = (PAD + "def agent(obs):\n    return {'action': 'PASS'}\n").encode("utf-8")
     blob = base64.b85encode(zlib.compress(source)).decode()

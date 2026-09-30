@@ -39,11 +39,23 @@ MIN_AGENT_BYTES = 300
 
 
 def _decoded_literals(cell_src: str) -> list:
-    """Every string literal handed to a base64 decoder in this cell, decoded to bytes."""
+    """Every string literal handed to a base64 decoder in this cell, decoded to bytes.
+
+    The literal may reach the decoder by name: the highest-vote post-freeze notebooks write
+    `PAYLOAD_B85 = ('...' '...')` and then `base64.b85decode(PAYLOAD_B85)`, so an argument that is
+    a `Name` is resolved through this cell's own simple string assignments.
+    """
     try:
         tree = ast.parse(cell_src)
     except SyntaxError:
         return []
+    names = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant) \
+                and isinstance(node.value.value, str):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    names[target.id] = node.value.value
     found = []
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call):
@@ -55,10 +67,17 @@ def _decoded_literals(cell_src: str) -> list:
             continue
         first = node.args[0]
         if isinstance(first, ast.Constant) and isinstance(first.value, str):
-            try:
-                found.append(decoder(first.value))
-            except Exception:
-                continue
+            literal = first.value
+        elif isinstance(first, ast.Name):
+            literal = names.get(first.id)
+        else:
+            continue
+        if not literal:
+            continue
+        try:
+            found.append(decoder(literal))
+        except Exception:
+            continue
     return found
 
 
@@ -192,6 +211,8 @@ def main(argv=None) -> int:
     ap.add_argument("--stage-out", type=Path, default=None,
                     help="directory to write <sha256[:12]>.py into; omit for a read-only census")
     args = ap.parse_args(argv)
+    if args.stage_out:
+        args.stage_out.mkdir(parents=True, exist_ok=True)
     for nb in args.notebook:
         found = unpack_notebook(nb)
         if not found:
