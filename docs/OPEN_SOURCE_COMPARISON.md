@@ -806,3 +806,31 @@ Solution -> controlled result -> Conclusion`：静态结构只生成待测候选
 它对在槽 `e9f4024bd018` +1,238.8／簇、对 v9-3 +639.2／簇（§4.101，128 簇）。
 **覆盖边界**：语料 1,082 本里解包器报 537 本 `NO AGENT RECOVERED`；上面两本证明"报 NO-AGENT"≠"这本没有提交"，
 所以"公开语料没有更强字节"目前只覆盖**能解出明文 agent 的那一半**，另一半正按同一 recipes 全扫。
+
+## 2026-09-30 第71卡：从压缩块里解出的 11 份整包按「作者＋版本＋捕获时刻」回写（第 29 条）
+
+登记时刻 2026-09-30T09:4xZ。**身份来源改了**：观察器把部分捕获存在 `objects/<content-id>/` 下、路径里没有作者，
+所以本表按 `.research/competition-observer/state.json` 的 item 键 `kernel:<owner>/<slug>:<captured_at>` 反查，
+"版本"就是该 kernel 的捕获时刻；反查不到才写 `UNRESOLVED`。margin＝到达件−冻结对照 `03165654e70b`，金币／簇，
+16 簇、带次 38740-38755、镜像双座平均。判定细节与原始凭证在 `docs/RESEARCH.md` §4.107。
+
+| 作者／版本（notebook＋捕获时刻） | 载荷 sha256[:12] | 实际执行的入口 | margin／簇 | 判定 |
+| --- | --- | --- | --- | --- |
+| `haodou092/kaggriculture-harvest-ledger`<br>版本 2026-09-28 02:23 | `531a423a4318` | `step1009_step1008_fortyfirst_final_fixedsell` | +87.0 | 正号，已补两条边＋新带次复现，见下段 |
+| `haodou092/kaggriculture-harvest-ledger`<br>版本 2026-09-29 08:26 | `01ee3976f97a` | `gated_fixed_sell_agent` | +0.0 | 与出货字节行为等价，不是 challenger |
+| `haodou092/kaggriculture-harvest-ledger`<br>版本 2026-09-28 12:01 | `8cffc452c302` | `v85_fail_closed_interface_agent` | +0.0 | 与出货字节行为等价，不是 challenger |
+| `haodou092/kaggriculture-harvest-ledger`<br>版本 version in pull dir name | `bdb821178ca7` | `pet_any_demand_agent` | -16.0 | 未分辨（2se 大于效应，不写成已排除） |
+| `haodou092/kaggriculture-harvest-ledger`<br>版本 2026-09-24 02:41 | `37d284d4d4d9` | `_final_sell_block_reorder_entrypoint` | -749.5 | 判负（预登记停止条件命中，不补第二条边） |
+| `haodou092/kaggriculture-harvest-ledger`<br>版本 version in pull dir name | `a5c54a28f873` | `agent` | -855.2 | 判负（预登记停止条件命中，不补第二条边） |
+| `haodou092/kaggriculture-harvest-ledger`<br>版本 2026-09-23 12:45 | `df06cc9fb345` | `agent` | -855.5 | 判负（预登记停止条件命中，不补第二条边） |
+| `haodou092/kaggriculture-harvest-ledger`<br>版本 2026-09-26 12:28 | `b55ff467ed0f` | `_final_sell_block_reorder_entrypoint` | -1005.4 | 判负（预登记停止条件命中，不补第二条边） |
+| `leoprovorov/a-song-of-ice-and-fire-fixed-flexible`<br>版本 version in pull dir name | `0a502ea62d10` | `_kaggle_step_safe_agent` | -1290.8 | 判负（预登记停止条件命中，不补第二条边） |
+| `leoprovorov/a-song-of-ice-and-fire-fixed-vs-flexible`<br>版本 2026-09-21 13:04 | `853472b44579` | `install_water_repair_local_patch` | -161915.6 | 空转臂，按活臂门排除（这 32 局是浪费） |
+| `leoprovorov/a-song-of-ice-and-fire-fixed-flexible`<br>版本 2026-09-28 07:11 | `12ad317ecac6` | `install_water_repair_local_patch` | -161915.6 | 空转臂，按活臂门排除（这 32 局是浪费） |
+
+**人口账（第 29 条问的"还漏了几个"）**：全量补扫（三种编码族 × 三种压缩 × zip/pickle/marshal）在
+1085 个 notebook 文件里解出 450 个成员、去重 91 个载荷，其中 76 个在
+2026-09-30T00:00Z 之前不在载荷库；本表登记的是已量的 11 件，**未测 65 件**已按
+kernel 归并排队（下一卡先按作者去重再派单）。报 `NO AGENT` 的 122 个不同标题里，
+22 个其实藏着可读载荷（已入本表人口），其余 100 个换遍全部 recipes 仍解不出——
+这是"公开语料没有更强整包"这句话目前的边界，且它不等于"那些 notebook 里没有提交"。
