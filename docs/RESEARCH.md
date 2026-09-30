@@ -1630,12 +1630,33 @@ earlier_read_same_interface / caveats`；`stored_rows` 一栏明写"只存前 20
 **就地撤回我今晚说过的两句**
 
 1. "DP/搜索从未真做过"——**搜索做过**（本行）：仿真器里组合搜索＋双考官配对，全链路带数；
-   "精确 Bellman 递推的 DP"确实没做过，而且第 106/107/272 三行说清了为什么做不出来：
-   节点天花板不可观测（`DECIDED_CEILING_NOT_OBSERVABLE`）、底盘状态不可表示
-   （`DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE`）、官方 `clone()` 未复制 `info`（未判定）。
+   "精确 Bellman 递推的 DP"确实没做过，而且第三节三行说清了为什么做不出来（按轴名引，行号会随表的增删漂移）：
+   轴"单拍替换做'节点接管'件的上界"＝`DECIDED_CEILING_NOT_OBSERVABLE`、轴"4,094 参数学生学磁带"＝
+   `DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE`、轴"用官方 `clone()` 做后缀加速"＝**未判定**（官方 `clone()`
+   不复制 `info`，策略模块状态也不随环境快照）。
 2. "先跑一条 fastsim→引擎迁移探针再决定开搜索卡"——**这条问句已经关过**：第三节"把 C++ 端口当 RL 采样器"行
    ＝ `CARD-SIM-SAMPLER-FIDELITY-AUDIT-20260922`：40 局、28,760 个动作步、86,280 行现金与库存比对、
    **0 验证失败**、684.37 局/核·秒。再跑一次就是第三次量同一问（第 3 条）。省下的这一步是我的漏，不是运气。
+
+**这张表漏登多少条判定（现算，只读）**
+
+`src/agent/experiments/results/` 下**已跟踪**的 `decision.json`/`verdict.json` 共 **159 个文件、153 个 topic 目录**。
+"卡号与 topic 名在三份文档里都搜不到"的条数：**这个数现在还不可引**——同一个问题我的三种写法给出
+**52 / 70 / 77** 三个不同答案，全部差异都出在探测器自己身上，不在仓库：
+
+- **52 那次是空串子串假通过**：`payload.get('card_id', '')` 在没有 `card_id` 的文件上得到 `''`，
+  而 `'' in docs` 恒为真 ⇒ 18 个用 `card` 而非 `card_id` 存卡号的文件被判成"已登记"。
+- 修掉这条（`if card and card in docs`）后是 **77**；只走 `card_id or card` 但保留 `len>=8` 门槛的那版是 **70**
+  ⇒ 剩下 7 个差在"卡号短于 8 字符就算没有卡号"这条我自己加的门槛上。
+- 另有 **1 个文件解析失败**（`online_loss_replay_scale_20260927/decision.json`，`JSONDecodeError`），
+  任何口径下它都被静默跳过 ⇒ 分母里含它但判定不含它。
+
+⇒ 结论按第 10 条报三态里的第三条：**未判定**。要把这个数变成可引的，需要一个带测试的常驻工具
+（钉死"空串不算命中"、"键名 `card` 与 `card_id` 同等"、"解析失败必须落盘"），这属档案索引工作，
+sprint 期间 AGENTS.md 明确 suspend ⇒ **截止后归操作者排**。
+本节能引的是不依赖这套计数的那一条：**`CARD-FASTSIM-ROLLOUT-SEARCH-20260921` 逐字出现在四份文档里的次数为 0**，
+命令 `git show main:docs/CLOSED_AXES.md | grep -c FASTSIM` ＝ 0（`RESEARCH.md`/`EXPERIMENT_HISTORY.md`/`MODELING.md` 同样 0），
+而它已在本节补上第三节那一行。
 
 **四族交代（只列 main 上可引用的行，不凭记忆）**
 
