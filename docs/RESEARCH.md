@@ -1411,6 +1411,64 @@ earlier_read_same_interface / caveats`；`stored_rows` 一栏明写"只存前 20
  同字节两侧必须逐簇 **0.0**、镜像双座要平均进同一簇、`entry` 缺失行可剔除并如实报偏移、
  三态判定在 n<64 时不许引用 500 地板、负簇深度只数负簇、p25/p75 取法、以及"给的对手不在缓存里就抛"）。
 
+### 4.72 任务简报＋读数（sprint 三行，DIAGNOSTIC，**零引擎局**，2026-09-30T00:2xZ，分支 `exp/win/restorability-census`）
+
+`CARD-RESTORABILITY-CENSUS-20260930`。查过：`docs/CLOSED_AXES.md` 第 226 行（"更早的 V53/V50 可恢复"，命中 1 行，
+其数自 09-26 起未再复核）、本文件 §4.68（恢复链 armed，命中 4 处）、§4.70（四包字节核对，命中 3 处）、
+`ls .research/oss_reproduce_*/ladder | grep 36812d632b18`（本卡不跑局，只登记该行为已量）。
+
+- **单一改动**：把"此刻究竟有哪几支上传过的字节真能恢复"从记忆变成一个可重跑的只读读数——
+  注册表（`git show main:replay_catalog/submission_artifacts.json`，绝不读工作副本）＋注册表自己点名的档案路径
+  ＋`submission_guard.py` 的 `FINGERPRINT_V1` 文法，逐行给出**第一个拦住它的字段**。
+- **冻结对照**：`docs/CLOSED_AXES.md` 第 226 行 09-26 的数（**27 行／23 行指向 `dist/`／21 行档案不在**）。
+- **停止条件**：只要 census 对某一行说的"拦人的字段"与 guard 实际会读的字段不一致就停并报"读数不可信"。
+  为此判定顺序照 guard 的取值顺序写死并有测试钉住（先 `package_sha256` → canonical → 指纹文法 → 档案）。
+
+**读数（注册表 revision `37195ca`，档案树 `D:/project/kaggriculture`，在槽两条现查于 2026-09-30T00:22Z）**
+
+| 分类 | 行数 | 含义 |
+|---|---|---|
+| `verifiable`（四件齐全） | **23** | `package_sha256`＋canonical 哈希（23/23 存的是 **v3**）＋`fingerprint_v1` 文法指纹＋注册表点名的档案在盘上 |
+| `blocked_no_package_sha256` | **13** | 缺 `package_sha256`，后面三件不再判 |
+| `blocked_no_canonical_hash` / `blocked_fingerprint_not_v1` / `blocked_archive_not_on_disk` | 0 / 0 / **0** | 没有一行卡在这三项上（第三项是修仪器后才为 0，见下） |
+
+- **在槽那两条都在 23 里**：`56683565`＝`ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929`、
+  `56682503`＝`ART-OSS-MELON-CHASSIS-POPULATION-STEP-192-TAKEOVER-20260928`，两条均 `restore_eligible: false`。
+- **注册表仍未上闩**：`current_incumbent_artifact_id` ＝ **null**，36 行里 `restore_eligible: true` ＝ **0 行**
+  ⇒ 今天**没有一条 restore 命令能过 guard**，23 行"可校验"不等于"可恢复"；把 23 变成 23 个可恢复动作的，就是 §4.68 那条 `--apply`，**归操作者**（第 17 条）。
+- **13 行缺的不是同一种东西**（这是本卡唯一改变行动划分的数）：
+  **7 行只缺 `package_sha256`**（`ART-SHIP-MAIN-PRODUCTION`、`ART-TOP1-CAP2`、`ART-OSS-0909-ISOLATED`、
+  `ART-OSS-GURU-ISOLATED`、`ART-SALE-DEPTH-PRIORITY-E01`、`ART-OSS-PEAK-FARM-20260920`、`ART-OSS-COUNTERING-BIG3-20260920`），
+  档案在盘、指纹是 v1 文法 ⇒ 补一个字段就进 23；
+  **6 行三样全缺**（`ART-YARN-HERD14`、`ART-MELON12-PREREG`、`ART-OVERLAY-FORCESELL`、`ART-FERT-PAIR`、
+  `ART-PUBLIC-KING-V4E-RC4`、`ART-PUBLIC-TSCHINKEL-ROUTER`：无 `package_sha256`、无 v1 文法指纹、注册表点名的档案不在盘上）
+  ⇒ 这 6 行是**字节本身没了**，不是文书没填，**不要试图"补字段"把它们救回来**。
+- **诚实处**：那 7 行即便补上哈希，也只证明"盘上这个档案的哈希是它"；档案是否＝当年上传的那份字节，
+  另有一道已登记的缺口（[[载荷文件名与内容哈希不符]]：249 个 staged 载荷 63 个名字≠`sha256[:12]`）。
+  本卡**不**据此声称这 7 支可直接恢复。
+
+**本轮抓到并同轮修掉的两个自身缺陷（第 5 条：第一嫌疑人是自己的探测代码）**
+
+1. **假红 3 行**：第一版把档案测试写成"`dist/` 目录**非递归** glob 里有没有同名文件"，
+   于是 `candidate_h5.tar.gz`／`farmer-wheat.tar.gz`／`pipe18.tar.gz` 被判"档案不在盘上"，
+   而它们的档案其实**在**（`dist/oss-refresh-20260922/`、`src/agent/experiments/results/ledger_pruned_sale_race_continuation/`）。
+   3 行＝注册表的 8.3%。修法：**按注册表点名的相对路径 `(root / source).is_file()`**，不再认 basename。
+   改前 20 verifiable／3 blocked_archive，改后 **23 verifiable／0 blocked_archive**；
+   两条测试把这条钉住（`test_the_relative_path_the_registry_names_is_what_is_measured`、
+   `test_the_command_line_resolves_the_named_path_under_the_given_root`）。
+2. **命令按文档拼写跑不起来**：`--registry` 忘了给 `type=pathlib.Path`，传文件即
+   `AttributeError: 'str' object has no attribute 'read_text'`。这是新写的 CLI 测试第一次跑就撞出来的，
+   不是事后补的说明——**它的价值在于证明"只测函数不测命令行"会漏掉整条路**。
+
+**改了什么决定**：恢复链的"最多能救回多少"现在有数：**23 支字节可校验、其中 21 支不在槽**，
+再加 7 支"补一个字段即可校验"，6 支永久失去字节。榜分不受本卡影响（第 21 条：能改名次的只有截止时在槽那两支的真实胜率）。
+
+**证据与命令（全程只读，不写注册表、不上传、不 push）**：
+`src/agent/experiments/results/restorability_census_20260930/census.json`（36 行逐行、含 `captured_at`／`archive_root`／三条 caveats）。
+复跑：`D:/project/kaggriculture/.venv/Scripts/python.exe src/agent/experiments/results/restorability_census_20260930/restorability_census.py --registry-revision main --root D:/project/kaggriculture --live-slots <现查两条> --out <路径>`。
+契约测试 `tests/t0_contract/test_restorability_census.py` 共 **10** 条（先红后绿：改判定前 3 条红，
+其中"嵌套档案"那条就是缺陷对照臂）。就地订正：`docs/CLOSED_AXES.md` 第 226 行的三个数。
+
 ### 4.0 第66卡登记（卡号暂定，并行会话会重排）：一拍只改一个动作，理论上最多能挣多少（`CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`，lane `learning`，分支 `exp/win/single-step-deviation-ceiling`）
 
 | 卡 | 状态 | class | method_family | decision_scope | deployment_form | 预算 |
