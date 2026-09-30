@@ -1802,6 +1802,39 @@ ladder 缓存本问不涉及成对读数（不建新边），故 `pair_provenanc
 并据此修正 §4.93 第一条带次的中位数符号。留这条是因为报"没有簇"和报"没有货"只差一行路径代码，
 而后者会让人关错一条轴。
 
+### 4.95 第69卡简报：把 12 份"从未持有且不近重复"的整包与现役最强字节配对（16 簇功效配平，2026-09-30T06:4xZ）
+
+**简报三行（冲刺制=预登记）**
+- 单一改动：把 12 份我们从未持有、且与已持有件**行距 >80** 的整包，逐一对现役最强字节 `03165654e70b` 做配对。整包换整包测，不缝合。
+- 冻结对照：`03165654e70b`（第 68 卡出货件，对 v9-3 +749.4/簇、份额 0.875，guard `allowed: true`）。本卡问的是"有没有比它更强的字节"，不问"能不能上线"——上线仍要第 28 条两条边。
+- 停止条件：每条边 **16 簇**（32 局），带次 38692-38707，`check_seed_band_free` 现查 FREE、`pair_provenance_gate` 现查 OPEN；由实测散布 sd **1,329.2**（取自 `03165654e70b`×`36812d632b18` 的 128 簇）算出 se 332.3、**2se 664.6 < 资助线 700** ⇒ 16 簇是能把"+700 判得出/判不出"分开的**最小合法规格**，8 簇那条筛选被门禁按功效拒绝（`clusters needed for 2SE <= line: 15`），本卡不跑不合法的筛选。判负那侧（margin ≤ −2se）就地丢弃、不补第二条边，因为它比"我们已有的字节"弱就是完整答案；判正那侧（margin > 0）进下一条带次补对 v9-3 与对在槽 `e9f4024bd018` 的边。
+
+**为什么是这 12 份（第 2 条要点的三处证据，0 引擎局）**
+- 语料：本地 1,082 个 notebook 正文用 `tools/kernel_payload_unpack.py` 全量解包，545 个解出载荷、去重成 **157 个不同字节**（`.research/corpus_unpack_20260930/`，日志 `.scratch/corpus_unpack_20260930.log`，pages/rows 全记录）。
+- 第一层去重＝内容哈希：133 份不在已持有的 375 份里。第二层＝新仪器 `tools/payload_near_duplicate_census.py`（行多重集对称差；行尾与行序不算差）对 ≥100 kB 的 80 份大件分类：**27 份其实已持有、14 份是"改一个常量"的旋钮变体、5 份近变体、12 份中等、22 份 DISTINCT**（`.scratch/near_duplicate_census_20260930.json`）。
+- 旋钮变体那份当场抓到：`836cbfb63358` 与已量过的 `63dde9e4f73e` **只差一行**——`_CA_MARGIN = -22.0` 对 `-15.0` ⇒ 按第 9 条直接判死，我在入库前撤掉它（`rm` 掉刚复制进去的那份，池回到 375）。同一带次它还证伪了另一件事：`03165654e70b` 与 `63dde9e4f73e` 源文件差 **874 行**，但对 v9-3 的 **128/128 行 cash 逐位相同** ⇒ 那 874 行是惰性层，两件是同一行为体；第 68 卡的两条边仍然只算**一个对象**。
+- 12 份候选彼此行距全部 >80（互查矩阵 0 命中），所以 12 条边不会互相重复。
+- `docs/CLOSED_AXES.md` 查这些哈希：0 命中。`docs/RESEARCH.md` 近 30 节：0 命中（门禁同一判据）。`ls .research/oss_reproduce_20260921/ladder | grep <hash>`：0 行。
+
+**候选身份（第 30 条：入口按最后一个顶层可调用取，不用 `def agent` 找）**
+
+| 载荷 | 行 | 入口 | 出处 notebook | 冻结后重跑 |
+|---|---|---|---|---|
+| `a91efdd0fb1c` | 7,597 | `guarded_agent` | farmer-john-and-the-wheat-sell… | 否 |
+| `cda529cb6b35` | 7,375 | `kaggle_submission_agent` | the-2965-master-hybrid-engine | 09-28，72 票 |
+| `93831c18a43c` | 7,217 | `_33_knock_agent` | the-2965-master-hybrid-engine | 09-28，72 票 |
+| `111863bd708c` | 7,119 | `agent` | kaggriculture-pipe19-sale-advance-overflow | 否 |
+| `3ad1863592a8` | 6,958 | `e410_agent` | kaggriculture-more-wheat-smarter-sales | 09-22，37 票 |
+| `853d6df99682` | 6,901 | `agent` | kaggriculture-more-wheat-smarter-sales | 09-22，37 票 |
+| `2993cf9241b4` | 6,853 | `_cxd_agent` | kaggriculture-autonomous-ai-farming-agent | 09-24，18 票 |
+| `1cb133e934e3` | 6,851 | `agent` | farmer-john-and-the-idle-seller | 09-27，50 票 |
+| `a701d59e5d53` | 6,760 | `_cxd_agent` | kaggriculture-autonomous-ai-farming-agent | 09-24，18 票 |
+| `ce9ec069d8c7` | 6,002 | `agent` | kaggriculture-pipe15-two-layers | 否 |
+| `caf490d38273` | 5,998 | `agent` | a-wonderful-life | 否 |
+| `2f96c7337019` | 5,825 | `agent` | kaggriculture-yummers | 否 |
+
+**本卡的浪费与代价算清（第 11 条）**：12 边 × 16 簇 × 2 座 = **384 局**，串行 2 worker（现查空闲内存 4.9 GB、python 进程 0，不照抄上轮的 4）。按第 68 卡实测速率（512 局约 1 小时、4 worker）估 2 worker 约 2.5 小时；截止 2026-09-30T23:59Z 现算剩 **17.3 小时**，够跑完并留出判正那侧的第二条边。风险写明白：这 12 份**全部判负**是大概率结果（第 68 卡 4 份里 3 份不是新对象、1 份胜出），但那正是本卡要的答案——它把"公开语料里还有没有更强的字节"从猜测变成有数的一次判定。
+
 ### 4.92 第68卡实验读数：两支"新整包"其实是同一个行为体，而且等于我们已量的基座（256 局，2026-09-30T05:3xZ）
 
 **判定（三态）**
