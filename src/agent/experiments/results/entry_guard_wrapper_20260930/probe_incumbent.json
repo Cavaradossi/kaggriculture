@@ -1,0 +1,41 @@
+{
+ "kind": "entry_guard_probe_matrix",
+ "captured_at": "2026-09-30T00:55:22Z",
+ "source": "tools/entry_guard_wrapper.py verify --archive D:/project/kaggriculture/dist/candidate-v9-3-36812d632b18.tar.gz --out src/agent/experiments/results/entry_guard_wrapper_20260930/probe_incumbent.json",
+ "archive": "D:/project/kaggriculture/dist/candidate-v9-3-36812d632b18.tar.gz",
+ "archive_sha256": "c98a1792fbb7a107806c536a55b883a95404b0f8019732f8ee41e688bd24dc77",
+ "bound_entry_is_the_guard": false,
+ "probes": {
+  "empty_dict": {
+   "raised": "KeyError",
+   "returned": null,
+   "legal_fallback": false,
+   "detail": "'player'"
+  },
+  "step_zero": {
+   "raised": "KeyError",
+   "returned": null,
+   "legal_fallback": false,
+   "detail": "'player'"
+  },
+  "no_step": {
+   "raised": "KeyError",
+   "returned": null,
+   "legal_fallback": false,
+   "detail": "'player'"
+  },
+  "struct_without_get": {
+   "raised": "AttributeError",
+   "returned": null,
+   "legal_fallback": false,
+   "detail": "'Struct' object has no attribute 'get'"
+  },
+  "none": {
+   "raised": "AttributeError",
+   "returned": null,
+   "legal_fallback": false,
+   "detail": "'NoneType' object has no attribute 'get'"
+  }
+ },
+ "all_legal": false
+}
