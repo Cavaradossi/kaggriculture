@@ -1522,7 +1522,67 @@ earlier_read_same_interface / caveats`；`stored_rows` 一栏明写"只存前 20
 → `python tools/live_slot_strength_panel.py --submissions <csv> --snapshot <json> --dist D:/project/kaggriculture/dist --out <json>`
 → `python tools/live_slot_panel_drift.py --early replay_catalog/references/live_slot_strength_panel_2026-09-29T2115Z_window40.json --late <json> --out <漂移 json>`。
 
+### 4.74 任务简报（sprint 三行，**PRODUCTION_CANDIDATE**，2026-09-30T00:51Z 登记于任何实现之前，分支 `exp/win/entry-guard-wraps-policy-call`）
+
+`CARD-ENTRY-GUARD-WRAPS-POLICY-CALL-20260930`。查过：`docs/CLOSED_AXES.md`（"兜底／fallback／断言门"命中
+§4.65 那组"G0 断言门 FAIL→同轮加固为守卫"，本卡不是重开那条，是把它没包住的那半补上）、本文件 §4.65（同轮加固记录）、
+§4.70（在槽两包发布核对）、`ls .research/oss_reproduce_*/ladder | grep 36812d632b18`（12,004 行在册，**本卡不重量任何边**）。
+
+- **单一改动**：给现役那 7,482 行 `main.py` **追加**一个包住**整次策略调用**的兜底壳，并让壳成为模块
+  **最后一个可调用体**（平台绑末位，第 30 条）。合法观测下逐位透传父策略的动作——改的只有错误路径。
+- **冻结对照（已知答案，先跑再写码）**：`dist/candidate-v9-3-36812d632b18.tar.gz`（`36812d632b18`，在槽 `56683565`）。
+  00:48Z 实测五个畸形观测 `{}`／`{"step":0}`／无 `step` 的字典／不带 `get` 的 Struct／`None` 之下，
+  父入口 `ig_agent`（别名 `kaggle_agent`，三者同一对象）**全部抛** `KeyError: 'player'` 或 `AttributeError`；
+  **同一个五格探针跑在壳版 `3a7dd74daeae`（已上线 `56681645`）上抛的是同样的五个错**
+  ⇒ 已登记的"兜底壳是修它的正确形状"这半**没生效**：它的 `_SAFE_RELEASE_ACTION` 校验发生在策略调用**之后**，
+  父策略先抛就永远走不到校验。机制定位到行：`ig_agent` 的 `try` 只包住本层新增的 `_ig_close_queue`，
+  第 7,471 行那次委托调用在 `try` 外面，而第 7,468 行 `observation.get(...)` 又假定观测是字典。
+- **停止条件（两条，任一命中就停）**：① 壳在任何**合法观测**上改变了动作（与父逐位不等）⇒ 记
+  `DECIDED_GUARD_NOT_TRANSPARENT` 并停，那已经是策略改动、不归本卡；② 发布验证跑不满 720 拍、出现非法动作、
+  或最差拍超预算 ⇒ 停并把数报操作者。
+- **门禁链**：逐位透传（契约测试）→ 五探针返回合法动作（契约测试）→ 构建可复现（同一输入两次同哈希，契约测试）→
+  引擎 720 拍 DONE／0 非法／0 错误／预算 → `tools/package.py` 包审计 → `tools/submission_guard.py`（带固定探针指纹）。
+- **机制收益上界（第 8 条第三问，现算并说清能不能测）**：这条不动净流量、也不动每回合动作面，它动的是**抛错通道**。
+  价值＝"若某拍抛错则该局判负"的次数 × 每局分。**频率不可测**：公开接口不暴露我方/对手侧的 agent error 计数，
+  我们的 152 场在槽公开局里没有一列能区分"输"与"抛错判负"。⇒ 只报上下界：**若线上从未抛错，收益＝0；
+  若抛过一次，收益＝该局的分**，二者都无法从现在的接口分开。**成本是确定的**：一次上传挤掉较旧那槽 `56682503`
+  （`e9f4024bd018`，00:37Z held 0.500），换进来的壳与现役 `56683565`（held 0.362）同策略字节
+  ⇒ max 读法下队分不变，合池读法下是把 0.500 那半换成 0.362 那半。**这条冲突交操作者裁定（第 19 条），我不上传。**
+- `submission_capable=true`、`distance_to_upload=构建＋发布验证＋guard 三步`（都在本卡内做，做完交命令）。
+
+**2026-09-30T01:0xZ 判定收口 `DECIDED_GUARD_TRANSPARENT_BUT_NOT_A_CHALLENGER`**
+（产物 `src/agent/experiments/results/entry_guard_wrapper_20260930/{probe_incumbent.json,probe_candidate.json,transparency.json,guard_challenger.json}`；工具 `tools/entry_guard_wrapper.py`，契约测试 `tests/t0_contract/test_entry_guard_wrapper.py` 共 **7** 条，先红（收集期 `ModuleNotFoundError`）后绿）
+
+- **造出来的字节**：`dist/candidate-v9-3-entry-guard-e34f8b7e43ac.tar.gz`，包 sha256 `e34f8b7e43ac…5fefc249`、
+  178,561 B、单一成员 `main.py`、canonical v3 `d4e2f75ea0ec…408b6f67`。构建可复现（同输入两次同哈希，有测试钉住）。
+- **错误路径（五个畸形观测，分母＝每包 5 次调用）**：现役 `36812d632b18` **全抛**
+  （`{}`／`{"step":0}`／无 `step` 字典＝`KeyError`，非字典 Struct／`None`＝`AttributeError`），
+  壳版**五格全返回合法动作**、`all_legal: true`、且平台绑定的末位可调用确实解析到壳
+  （`bound_entry_is_the_guard: true`）⇒ AGENTS 规则 3 这条在本包上从"违规"变"合规"。
+- **透明性（停止条件①，seed 424242、对 `pass`）**：录下现役一整季 719 拍的观测流，再把同一条流喂给两边：
+  **动作不一致＝0 拍**、父策略在这条流上抛错＝**0 次**、壳抛错＝**0 次**、终局奖励逐位相同
+  （`[193373.0, 3000.0]`，两席 `DONE/DONE`）。预算：最差拍现役 89.9 ms 对壳 122.7 ms，中位 1.28 对 1.32 ms
+  （同一探针、同一深拷贝开销）。⇒ 改动确实只在错误路径上，**不是策略改动**。
+- **我自己那行探测代码的假阳（第 5 条：第一嫌疑人是自己）**：第一版把"动作形状等于兜底"当成"壳开过火"，
+  于是给出 `verdict=NOT_TRANSPARENT`，而同一产物里动作不一致明明是 **0**。查下来：719 拍里有 **3 拍**
+  父策略本身就返回全 PASS 形状 ⇒ **形状相等证明不了任何东西**。改成数"父策略在这条流上抛了几次"＋
+  "两份动作表是否相等"，判据才成立。教训同 [[kaggriculture-replay-attribution-limits]]：恒等式/形状相似不是门禁。
+- **guard 实测（不是我预测的）**：`--role challenger` 给 **`allowed: false`、
+  `reason: challenger behavior fingerprint matches a prior artifact`、
+  `duplicate_artifact_ids: [ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929]`**——固定探针指纹与现役那行**逐字相同**
+  （`fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f`）。⇒ 按自家"行为等价即非新品"的去重规矩，
+  **这份安全重建不能作为 challenger 上传**；`incumbent_restore` 那条路又只认真册里那行指向的档案字节（不含壳）。
+  要让它上场，只有**操作者新增一行注册表并把 incumbent 指到它**这一条路，这是制度改动、归他裁定。
+- **本轮总账**：引擎侧＝**2 个完整赛季**（透明性探针两侧各 1 局，无配对、无胜率判据）＋固定探针跑局（每包 2 种子）；
+  浪费＝1 个自检周期（上面那条形状假阳）。**新增可用提交＝0**（被自家去重门挡住），
+  **新增已验证字节＝1**（`e34f8b7e43ac`：合法、透明、720 拍跑满、零非法）。
+  ⇒ 仍然能动官方分数的动作没有变化，且全部归操作者：上闩（§4.68/§4.72）、以及"是否为一个只修错误路径的重建
+  破例登记一行"（本卡新给他的一个裁定）。
+
+
 ### 4.0 第66卡登记（卡号暂定，并行会话会重排）：一拍只改一个动作，理论上最多能挣多少（`CARD-SINGLE-STEP-DEVIATION-CEILING-20260927`，lane `learning`，分支 `exp/win/single-step-deviation-ceiling`）
+
+
 
 
 
