@@ -834,3 +834,37 @@ Solution -> controlled result -> Conclusion`：静态结构只生成待测候选
 kernel 归并排队（下一卡先按作者去重再派单）。报 `NO AGENT` 的 122 个不同标题里，
 22 个其实藏着可读载荷（已入本表人口），其余 100 个换遍全部 recipes 仍解不出——
 这是"公开语料没有更强整包"这句话目前的边界，且它不等于"那些 notebook 里没有提交"。
+
+
+## 2026-09-30 第73卡：补扫后按 kernel 归并的 12 件整包，按「作者＋版本」回写（第 29 条）
+
+捕获时刻：载荷来自 `.research/embedded_blobs_20260930/`（本轮全量补扫解出），kernel 身份取自观察器
+`state.json` 的 `kernel:<owner>/<slug>:<captured_at>`；下表"边1/边2"是 2026-09-30 本地梯（`kaggle_environments` 钉版本、
+720 步、带次 38788-38803 与 38805-38820）。方向＝**件减对照**，正号表示该件赚得更多。
+
+| 字节（＝内容哈希） | 作者／kernel | 去重档（行距） | 边1 对出货字节 `03165654e70b` | 边2 对 `pipe18` |
+|---|---|---|---|---|
+| `2d7227833871` | hanifnoerrofiq/pioneers-of-kaggle-town-candidate-2 | DISTINCT 2,115 | −621.6／簇 判负 | +253.6 未分辨 |
+| `1d8c562280d9` | hanifnoerrofiq/pioneers-of-kaggle-town | DISTINCT 2,070 | −631.6／簇 判负 | +237.0 未分辨 |
+| `565b416c4e43` | prvsiyan/kaggriculture-frontier-the-moon-counts-melons | DISTINCT 89 | −869.1／簇 判负 | −13.4 未分辨 |
+| `489f5d197527` | flexonafft/kaggriculture-multi-route-farming-agent | DISTINCT 1,023 | −37,393.4／簇 判负 | −31,678.9／簇 判负 |
+| `69f06a802b62` | kaitofukami/103-128-fresh-public-v43-sparse-shop-hybrid | DISTINCT 757 | −23,405.0／簇 判负 | −28,065.9／簇 判负 |
+| `d760ace37153` | sunyuxiang136/kaggriculture-opening-stock-v8-frozen-baseline | MODERATE 67 | −1,080.6／簇 判负 | −4.1 未分辨 |
+| `178ae0f72764` | prvsiyan/kaggriculture-frontier-the-soil-remembers-rain | MODERATE 9 | −832.4／簇 判负 | **+951.0／簇 判好** |
+| `bc8f84641d8e` | haideptry/the-2965-master-hybrid-engine | MODERATE 45 | −686.3／簇 判负 | +432.3 未分辨 |
+| `a16e0e9b40c4` | shiiin9/your-market-list-is-an-order-book | MODERATE 40 | −870.1／簇 判负 | +28.8 未分辨 |
+| `bdebd4ea8aaf` | nathanjacob/kaggriculture-pipe-8-clean-opening | MODERATE 20 | −4,058.2／簇 判负 | −4,690.6／簇 判负 |
+| `7a37397fdb29` | nathanjacob/beyond-v43-what-the-top-clusters-do-on-turn-1 | MODERATE 15 | −4,178.7／簇 判负 | −4,935.4／簇 判负 |
+| `a5cb643b0516` | nathanjacob/kaggriculture-pipe-5-terminal-boost | MODERATE 19 | −4,167.6／簇 判负 | −5,048.4／簇 判负 |
+
+三件 `nathanjacob/*` 的"仓库内最近持有件"就是锚点 **v45（`2536d41ed5a0`）**，行距 15-20；`178ae0f72764` 的最近持有件是
+`37d284d4d4d9`（对出货字节已有 32 行读数），`bc8f84641d8e` 的是 `661d35ff8512`，`a16e0e9b40c4` 的是 `3ad1863592a8`。
+⇒ 这批"新到件"里相当一部分是**已持有字节改几行**，不是新策略；第 30 条附加条款只禁"差异全为常量／阈值／布尔"的那档，
+这几件都含语句级改动，所以照常量，但读结果时要记住它们与自家件的距离。
+
+**人口账更正**：上一节写"未测 65 件"，那是"2026-09-30T00:00Z 前不在载荷库"的原始计数。过普查字节地板的是 **69 件**，
+其中 **15 件**属可测档（MODERATE 8／DISTINCT 7），本卡量掉 12 件，**只剩 3 件**（同一 kernel 的第二件，见 §4.112）；
+其余 **54 件**是 BYTE_IDENTICAL 30／KNOB_VARIANT 13／NEAR_VARIANT 6／SAME_SOURCE_DIFFERENT_BYTES 5，按第 30 条附加条款不花局。
+"公开语料里没有更强的整包"这句话现在的支撑是：第71卡 11 件（5 件判负、2 件与出货字节**行为等价**、1 件未分辨、2 件空转臂、
+1 件正号 +74.3／簇但因行为等价被发布链挡住）＋本卡 12 件×2 边＝**23 件、35 条边**，其中
+**没有任何一件"既真的赢对照、又不是行为等价件"**；它的边界仍是 122 个报 `NO AGENT` 的标题里那 **100 个换遍编码配方解不出**的。

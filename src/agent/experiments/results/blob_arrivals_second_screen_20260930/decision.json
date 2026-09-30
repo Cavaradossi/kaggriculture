@@ -1,0 +1,1593 @@
+{
+ "card": "CARD-BLOB-ARRIVALS-SECOND-SCREEN-20260930",
+ "verdict": "DECIDED_BLOB_ARRIVALS_SECOND_SCREEN_ALL_WEAKER",
+ "recorded_at_utc": "2026-09-30T11:55:00Z",
+ "control_edge1": "03165654e70b",
+ "band_edge1": "38788-38803",
+ "control_edge2": "pipe18",
+ "band_edge2": "38805-38820",
+ "margin_direction": "arrival minus control; positive means the arrival earned more per cluster",
+ "clusters_per_edge": 16,
+ "mirrored_seats_averaged": true,
+ "denominator": "per cluster",
+ "games": {
+  "liveness_probe": 24,
+  "edge1": 384,
+  "edge2_beyond_registered_stop_condition": 384,
+  "total": 792,
+  "registered_by_brief": 408,
+  "instrument_waste_games": 0,
+  "dead_arms": 0,
+  "illegal": 0,
+  "errors": 0
+ },
+ "liveness_probe_seed": 38804,
+ "liveness": {
+  "2d7227833871": {
+   "verdict": "LIVE",
+   "executed_entry": [
+    "pioneers_candidate3_agent"
+   ]
+  },
+  "1d8c562280d9": {
+   "verdict": "LIVE",
+   "executed_entry": [
+    "agent"
+   ]
+  },
+  "565b416c4e43": {
+   "verdict": "LIVE",
+   "executed_entry": [
+    "_33_knock_agent"
+   ]
+  },
+  "489f5d197527": {
+   "verdict": "LIVE",
+   "executed_entry": [
+    "c94_submission_agent"
+   ]
+  },
+  "69f06a802b62": {
+   "verdict": "LIVE",
+   "executed_entry": [
+    "_kaggle_submission_entrypoint"
+   ]
+  },
+  "d760ace37153": {
+   "verdict": "LIVE",
+   "executed_entry": [
+    "agent"
+   ]
+  },
+  "178ae0f72764": {
+   "verdict": "LIVE",
+   "executed_entry": [
+    "_final_sell_block_reorder_entrypoint"
+   ]
+  },
+  "bc8f84641d8e": {
+   "verdict": "LIVE",
+   "executed_entry": [
+    "agent"
+   ]
+  },
+  "a16e0e9b40c4": {
+   "verdict": "LIVE",
+   "executed_entry": [
+    "_cxd_agent"
+   ]
+  },
+  "bdebd4ea8aaf": {
+   "verdict": "LIVE",
+   "executed_entry": [
+    "agent"
+   ]
+  },
+  "7a37397fdb29": {
+   "verdict": "LIVE",
+   "executed_entry": [
+    "agent"
+   ]
+  },
+  "a5cb643b0516": {
+   "verdict": "LIVE",
+   "executed_entry": [
+    "agent"
+   ]
+  }
+ },
+ "pre_game_zero_game_filters": {
+  "2d7227833871": {
+   "census_class": "DISTINCT",
+   "line_distance": 2115,
+   "nearest_held": "35b87db520d1",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 0,
+    "comment_or_string": 2055,
+    "def_or_call_rename": 8,
+    "statement_added_removed": 43,
+    "other": 6
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  },
+  "1d8c562280d9": {
+   "census_class": "DISTINCT",
+   "line_distance": 2070,
+   "nearest_held": "35b87db520d1",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 0,
+    "comment_or_string": 2047,
+    "def_or_call_rename": 6,
+    "statement_added_removed": 13,
+    "other": 1
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  },
+  "565b416c4e43": {
+   "census_class": "DISTINCT",
+   "line_distance": 89,
+   "nearest_held": "a1ad0fd1d174",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 2,
+    "comment_or_string": 1,
+    "def_or_call_rename": 2,
+    "statement_added_removed": 64,
+    "other": 15
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  },
+  "489f5d197527": {
+   "census_class": "DISTINCT",
+   "line_distance": 1023,
+   "nearest_held": "931a5e47bb3c",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 26,
+    "comment_or_string": 93,
+    "def_or_call_rename": 49,
+    "statement_added_removed": 664,
+    "other": 180
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  },
+  "69f06a802b62": {
+   "census_class": "DISTINCT",
+   "line_distance": 757,
+   "nearest_held": "35b87db520d1",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 0,
+    "comment_or_string": 2,
+    "def_or_call_rename": 15,
+    "statement_added_removed": 29,
+    "other": 703
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  },
+  "d760ace37153": {
+   "census_class": "MODERATE",
+   "line_distance": 67,
+   "nearest_held": "35b87db520d1",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 0,
+    "comment_or_string": 5,
+    "def_or_call_rename": 5,
+    "statement_added_removed": 44,
+    "other": 12
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  },
+  "178ae0f72764": {
+   "census_class": "MODERATE",
+   "line_distance": 9,
+   "nearest_held": "37d284d4d4d9",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 0,
+    "comment_or_string": 2,
+    "def_or_call_rename": 0,
+    "statement_added_removed": 5,
+    "other": 0
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  },
+  "bc8f84641d8e": {
+   "census_class": "MODERATE",
+   "line_distance": 45,
+   "nearest_held": "661d35ff8512",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 2,
+    "comment_or_string": 0,
+    "def_or_call_rename": 1,
+    "statement_added_removed": 31,
+    "other": 8
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  },
+  "a16e0e9b40c4": {
+   "census_class": "MODERATE",
+   "line_distance": 40,
+   "nearest_held": "3ad1863592a8",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 0,
+    "comment_or_string": 2,
+    "def_or_call_rename": 1,
+    "statement_added_removed": 11,
+    "other": 22
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  },
+  "bdebd4ea8aaf": {
+   "census_class": "MODERATE",
+   "line_distance": 20,
+   "nearest_held": "2536d41ed5a0",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 2,
+    "comment_or_string": 9,
+    "def_or_call_rename": 0,
+    "statement_added_removed": 4,
+    "other": 5
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  },
+  "7a37397fdb29": {
+   "census_class": "MODERATE",
+   "line_distance": 15,
+   "nearest_held": "919fc1d61050",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 0,
+    "comment_or_string": 0,
+    "def_or_call_rename": 0,
+    "statement_added_removed": 8,
+    "other": 7
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  },
+  "a5cb643b0516": {
+   "census_class": "MODERATE",
+   "line_distance": 19,
+   "nearest_held": "919fc1d61050",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 0,
+    "comment_or_string": 0,
+    "def_or_call_rename": 0,
+    "statement_added_removed": 10,
+    "other": 9
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  }
+ },
+ "edges": {
+  "03165654e70b": [
+   {
+    "left": "2d7227833871",
+    "right": "03165654e70b",
+    "band": "38788-38803",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -621.6,
+    "sd": 616.4,
+    "se": 154.1,
+    "two_se": 308.2,
+    "p25": -1173.0,
+    "median": -603.0,
+    "p75": -302.0,
+    "negative_share": 0.875,
+    "wins": 2,
+    "ties": 0,
+    "losses": 14,
+    "win_share": 0.125,
+    "wilson_95": [
+     0.035,
+     0.36
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -302.0,
+     -447.0,
+     -799.0,
+     -1399.0,
+     -1173.0,
+     -635.0,
+     -571.0,
+     -157.0,
+     -744.0,
+     -121.0,
+     642.0,
+     -800.0,
+     139.0,
+     -436.0,
+     -1349.0,
+     -1793.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "pioneers_candidate3_agent"
+    ],
+    "kernel": "hanifnoerrofiq/pioneers-of-kaggle-town-candidate-2",
+    "class": "DISTINCT",
+    "line_distance": 2115
+   },
+   {
+    "left": "1d8c562280d9",
+    "right": "03165654e70b",
+    "band": "38788-38803",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -631.6,
+    "sd": 616.4,
+    "se": 154.1,
+    "two_se": 308.2,
+    "p25": -1183.0,
+    "median": -613.0,
+    "p75": -312.0,
+    "negative_share": 0.875,
+    "wins": 2,
+    "ties": 0,
+    "losses": 14,
+    "win_share": 0.125,
+    "wilson_95": [
+     0.035,
+     0.36
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -312.0,
+     -457.0,
+     -809.0,
+     -1409.0,
+     -1183.0,
+     -645.0,
+     -581.0,
+     -167.0,
+     -754.0,
+     -131.0,
+     632.0,
+     -810.0,
+     129.0,
+     -446.0,
+     -1359.0,
+     -1803.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "agent"
+    ],
+    "kernel": "hanifnoerrofiq/pioneers-of-kaggle-town",
+    "class": "DISTINCT",
+    "line_distance": 2070
+   },
+   {
+    "left": "565b416c4e43",
+    "right": "03165654e70b",
+    "band": "38788-38803",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -869.1,
+    "sd": 602.9,
+    "se": 150.7,
+    "two_se": 301.4,
+    "p25": -1375.0,
+    "median": -851.5,
+    "p75": -520.0,
+    "negative_share": 0.875,
+    "wins": 2,
+    "ties": 0,
+    "losses": 14,
+    "win_share": 0.125,
+    "wilson_95": [
+     0.035,
+     0.36
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -518.0,
+     -2160.0,
+     -1246.0,
+     -1378.0,
+     -1070.0,
+     -877.0,
+     -804.0,
+     -840.0,
+     -863.0,
+     -207.0,
+     153.0,
+     -652.0,
+     29.0,
+     -520.0,
+     -1577.0,
+     -1375.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "_33_knock_agent"
+    ],
+    "kernel": "prvsiyan/kaggriculture-frontier-the-moon-counts-melons",
+    "class": "DISTINCT",
+    "line_distance": 89
+   },
+   {
+    "left": "489f5d197527",
+    "right": "03165654e70b",
+    "band": "38788-38803",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -37393.4,
+    "sd": 15419.5,
+    "se": 3854.9,
+    "two_se": 7709.7,
+    "p25": -52256.0,
+    "median": -30499.5,
+    "p75": -27509.0,
+    "negative_share": 1.0,
+    "wins": 0,
+    "ties": 0,
+    "losses": 16,
+    "win_share": 0.0,
+    "wilson_95": [
+     0.0,
+     0.194
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -23580.0,
+     -52256.0,
+     -26447.0,
+     -23972.0,
+     -35345.0,
+     -37986.0,
+     -23687.0,
+     -36228.0,
+     -27509.0,
+     -61893.5,
+     -32311.0,
+     -65787.5,
+     -27517.0,
+     -66929.0,
+     -28688.0,
+     -28159.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "c94_submission_agent"
+    ],
+    "kernel": "flexonafft/kaggriculture-multi-route-farming-agent",
+    "class": "DISTINCT",
+    "line_distance": 1023
+   },
+   {
+    "left": "69f06a802b62",
+    "right": "03165654e70b",
+    "band": "38788-38803",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -23405.0,
+    "sd": 9874.2,
+    "se": 2468.6,
+    "two_se": 4937.1,
+    "p25": -30877.0,
+    "median": -22523.5,
+    "p75": -18334.0,
+    "negative_share": 1.0,
+    "wins": 0,
+    "ties": 0,
+    "losses": 16,
+    "win_share": 0.0,
+    "wilson_95": [
+     0.0,
+     0.194
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -12739.0,
+     -17276.0,
+     -4424.0,
+     -8086.0,
+     -18334.0,
+     -22028.0,
+     -28817.0,
+     -22592.0,
+     -42377.5,
+     -21849.0,
+     -30877.0,
+     -28272.0,
+     -33130.0,
+     -22455.0,
+     -33562.0,
+     -27662.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "_kaggle_submission_entrypoint"
+    ],
+    "kernel": "kaitofukami/103-128-fresh-public-v43-sparse-shop-hybrid",
+    "class": "DISTINCT",
+    "line_distance": 757
+   },
+   {
+    "left": "d760ace37153",
+    "right": "03165654e70b",
+    "band": "38788-38803",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -1080.6,
+    "sd": 638.5,
+    "se": 159.6,
+    "two_se": 319.3,
+    "p25": -1576.0,
+    "median": -1059.5,
+    "p75": -683.0,
+    "negative_share": 1.0,
+    "wins": 0,
+    "ties": 0,
+    "losses": 16,
+    "win_share": 0.0,
+    "wilson_95": [
+     0.0,
+     0.194
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -900.0,
+     -2466.0,
+     -1759.0,
+     -1565.0,
+     -1373.0,
+     -1084.0,
+     -1129.0,
+     -587.0,
+     -1035.0,
+     -367.0,
+     -70.0,
+     -691.0,
+     -282.0,
+     -683.0,
+     -1722.0,
+     -1576.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "agent"
+    ],
+    "kernel": "sunyuxiang136/kaggriculture-opening-stock-v8-frozen-baseline",
+    "class": "MODERATE",
+    "line_distance": 67
+   },
+   {
+    "left": "178ae0f72764",
+    "right": "03165654e70b",
+    "band": "38788-38803",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -832.4,
+    "sd": 981.7,
+    "se": 245.4,
+    "two_se": 490.9,
+    "p25": -1427.0,
+    "median": -981.0,
+    "p75": -673.0,
+    "negative_share": 0.875,
+    "wins": 2,
+    "ties": 0,
+    "losses": 14,
+    "win_share": 0.125,
+    "wilson_95": [
+     0.035,
+     0.36
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -673.0,
+     -1978.0,
+     2140.0,
+     -1427.0,
+     -983.0,
+     -1199.0,
+     -1247.0,
+     -895.0,
+     -1179.0,
+     -241.0,
+     83.0,
+     -979.0,
+     -685.0,
+     -401.0,
+     -1627.0,
+     -2028.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "_final_sell_block_reorder_entrypoint"
+    ],
+    "kernel": "prvsiyan/kaggriculture-frontier-the-soil-remembers-rain",
+    "class": "MODERATE",
+    "line_distance": 9
+   },
+   {
+    "left": "bc8f84641d8e",
+    "right": "03165654e70b",
+    "band": "38788-38803",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -686.3,
+    "sd": 622.0,
+    "se": 155.5,
+    "two_se": 311.0,
+    "p25": -1366.0,
+    "median": -580.5,
+    "p75": -405.0,
+    "negative_share": 0.812,
+    "wins": 3,
+    "ties": 0,
+    "losses": 13,
+    "win_share": 0.188,
+    "wilson_95": [
+     0.066,
+     0.43
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -405.0,
+     -1927.0,
+     -668.0,
+     -1366.0,
+     -733.0,
+     -559.0,
+     -552.0,
+     -194.0,
+     -660.0,
+     45.0,
+     6.0,
+     -548.0,
+     274.0,
+     -602.0,
+     -1584.0,
+     -1508.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "agent"
+    ],
+    "kernel": "haideptry/the-2965-master-hybrid-engine",
+    "class": "MODERATE",
+    "line_distance": 45
+   },
+   {
+    "left": "a16e0e9b40c4",
+    "right": "03165654e70b",
+    "band": "38788-38803",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -870.1,
+    "sd": 589.1,
+    "se": 147.3,
+    "two_se": 294.5,
+    "p25": -1426.0,
+    "median": -835.0,
+    "p75": -616.0,
+    "negative_share": 0.938,
+    "wins": 1,
+    "ties": 0,
+    "losses": 15,
+    "win_share": 0.062,
+    "wilson_95": [
+     0.011,
+     0.283
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -701.0,
+     -798.0,
+     -1343.0,
+     -1716.0,
+     -1426.0,
+     -872.0,
+     -944.0,
+     -545.0,
+     -910.0,
+     -299.0,
+     431.0,
+     -703.0,
+     -195.0,
+     -616.0,
+     -1481.0,
+     -1803.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "_cxd_agent"
+    ],
+    "kernel": "shiiin9/your-market-list-is-an-order-book",
+    "class": "MODERATE",
+    "line_distance": 40
+   },
+   {
+    "left": "bdebd4ea8aaf",
+    "right": "03165654e70b",
+    "band": "38788-38803",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -4058.2,
+    "sd": 3831.5,
+    "se": 957.9,
+    "two_se": 1915.8,
+    "p25": -4550.0,
+    "median": -3406.5,
+    "p75": -2647.0,
+    "negative_share": 1.0,
+    "wins": 0,
+    "ties": 0,
+    "losses": 16,
+    "win_share": 0.0,
+    "wilson_95": [
+     0.0,
+     0.194
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -905.0,
+     -5882.0,
+     -3131.0,
+     -3736.0,
+     -4550.0,
+     -3270.0,
+     -457.0,
+     -7982.0,
+     -146.0,
+     -16343.5,
+     -2647.0,
+     -3543.0,
+     -1451.0,
+     -4267.0,
+     -2926.0,
+     -3694.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "agent"
+    ],
+    "kernel": "nathanjacob/kaggriculture-pipe-8-clean-opening",
+    "class": "MODERATE",
+    "line_distance": 20
+   },
+   {
+    "left": "7a37397fdb29",
+    "right": "03165654e70b",
+    "band": "38788-38803",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -4178.7,
+    "sd": 3722.5,
+    "se": 930.6,
+    "two_se": 1861.3,
+    "p25": -4562.0,
+    "median": -2979.0,
+    "p75": -2647.0,
+    "negative_share": 1.0,
+    "wins": 0,
+    "ties": 0,
+    "losses": 16,
+    "win_share": 0.0,
+    "wilson_95": [
+     0.0,
+     0.194
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -1687.0,
+     -5883.0,
+     -3032.0,
+     -2837.0,
+     -4562.0,
+     -2890.0,
+     -1494.0,
+     -8486.0,
+     -1088.0,
+     -16343.5,
+     -2647.0,
+     -3543.0,
+     -1835.0,
+     -4267.0,
+     -2926.0,
+     -3338.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "agent"
+    ],
+    "kernel": "nathanjacob/beyond-v43-what-the-top-clusters-do-on-turn-1",
+    "class": "MODERATE",
+    "line_distance": 15
+   },
+   {
+    "left": "a5cb643b0516",
+    "right": "03165654e70b",
+    "band": "38788-38803",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -4167.6,
+    "sd": 3798.8,
+    "se": 949.7,
+    "two_se": 1899.4,
+    "p25": -4594.0,
+    "median": -3039.0,
+    "p75": -2371.0,
+    "negative_share": 1.0,
+    "wins": 0,
+    "ties": 0,
+    "losses": 16,
+    "win_share": 0.0,
+    "wilson_95": [
+     0.0,
+     0.194
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -1696.0,
+     -5721.0,
+     -2371.0,
+     -3096.0,
+     -4594.0,
+     -2919.0,
+     -1498.0,
+     -8481.0,
+     -1114.0,
+     -16663.5,
+     -2494.0,
+     -3520.0,
+     -1846.0,
+     -4288.0,
+     -2982.0,
+     -3398.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "agent"
+    ],
+    "kernel": "nathanjacob/kaggriculture-pipe-5-terminal-boost",
+    "class": "MODERATE",
+    "line_distance": 19
+   }
+  ],
+  "pipe18": [
+   {
+    "left": "2d7227833871",
+    "right": "pipe18",
+    "band": "38805-38820",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": 253.6,
+    "sd": 907.2,
+    "se": 226.8,
+    "two_se": 453.6,
+    "p25": 19.0,
+    "median": 318.5,
+    "p75": 488.0,
+    "negative_share": 0.188,
+    "wins": 13,
+    "ties": 0,
+    "losses": 3,
+    "win_share": 0.812,
+    "wilson_95": [
+     0.57,
+     0.934
+    ],
+    "funding_line": 700.0,
+    "verdict": "UNRESOLVED",
+    "margins": [
+     214.0,
+     991.0,
+     1005.0,
+     -790.0,
+     1571.0,
+     -556.0,
+     322.0,
+     315.0,
+     336.0,
+     208.0,
+     488.0,
+     -2184.5,
+     1537.0,
+     421.0,
+     161.0,
+     19.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "pioneers_candidate3_agent"
+    ],
+    "kernel": "hanifnoerrofiq/pioneers-of-kaggle-town-candidate-2",
+    "class": "DISTINCT",
+    "line_distance": 2115
+   },
+   {
+    "left": "1d8c562280d9",
+    "right": "pipe18",
+    "band": "38805-38820",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": 237.0,
+    "sd": 907.1,
+    "se": 226.8,
+    "two_se": 453.5,
+    "p25": 2.0,
+    "median": 302.5,
+    "p75": 471.0,
+    "negative_share": 0.188,
+    "wins": 13,
+    "ties": 0,
+    "losses": 3,
+    "win_share": 0.812,
+    "wilson_95": [
+     0.57,
+     0.934
+    ],
+    "funding_line": 700.0,
+    "verdict": "UNRESOLVED",
+    "margins": [
+     197.0,
+     974.0,
+     988.0,
+     -806.0,
+     1555.0,
+     -573.0,
+     306.0,
+     299.0,
+     320.0,
+     192.0,
+     471.0,
+     -2200.5,
+     1520.0,
+     404.0,
+     144.0,
+     2.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "agent"
+    ],
+    "kernel": "hanifnoerrofiq/pioneers-of-kaggle-town",
+    "class": "DISTINCT",
+    "line_distance": 2070
+   },
+   {
+    "left": "565b416c4e43",
+    "right": "pipe18",
+    "band": "38805-38820",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -13.4,
+    "sd": 56.5,
+    "se": 14.1,
+    "two_se": 28.2,
+    "p25": -18.0,
+    "median": 12.5,
+    "p75": 14.0,
+    "negative_share": 0.25,
+    "wins": 12,
+    "ties": 0,
+    "losses": 4,
+    "win_share": 0.75,
+    "wilson_95": [
+     0.505,
+     0.898
+    ],
+    "funding_line": 700.0,
+    "verdict": "UNRESOLVED",
+    "margins": [
+     15.0,
+     14.0,
+     10.0,
+     -132.0,
+     14.0,
+     13.0,
+     -170.0,
+     14.0,
+     -46.0,
+     12.0,
+     14.0,
+     -18.0,
+     6.0,
+     14.0,
+     11.0,
+     14.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "_33_knock_agent"
+    ],
+    "kernel": "prvsiyan/kaggriculture-frontier-the-moon-counts-melons",
+    "class": "DISTINCT",
+    "line_distance": 89
+   },
+   {
+    "left": "489f5d197527",
+    "right": "pipe18",
+    "band": "38805-38820",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -31678.9,
+    "sd": 8123.4,
+    "se": 2030.9,
+    "two_se": 4061.7,
+    "p25": -41123.0,
+    "median": -28933.0,
+    "p75": -27560.0,
+    "negative_share": 1.0,
+    "wins": 0,
+    "ties": 0,
+    "losses": 16,
+    "win_share": 0.0,
+    "wilson_95": [
+     0.0,
+     0.194
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -28080.0,
+     -20501.0,
+     -29072.0,
+     -43877.0,
+     -23558.0,
+     -25694.0,
+     -27560.0,
+     -20275.0,
+     -45092.0,
+     -41123.0,
+     -38010.0,
+     -31899.0,
+     -32513.0,
+     -28794.0,
+     -28282.0,
+     -42532.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "c94_submission_agent"
+    ],
+    "kernel": "flexonafft/kaggriculture-multi-route-farming-agent",
+    "class": "DISTINCT",
+    "line_distance": 1023
+   },
+   {
+    "left": "69f06a802b62",
+    "right": "pipe18",
+    "band": "38805-38820",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -28065.9,
+    "sd": 9591.3,
+    "se": 2397.8,
+    "two_se": 4795.7,
+    "p25": -34640.0,
+    "median": -27799.8,
+    "p75": -22250.0,
+    "negative_share": 1.0,
+    "wins": 0,
+    "ties": 0,
+    "losses": 16,
+    "win_share": 0.0,
+    "wilson_95": [
+     0.0,
+     0.194
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -27259.5,
+     -23510.0,
+     -52953.0,
+     -34640.0,
+     -30601.0,
+     -15680.0,
+     -26505.0,
+     -32446.5,
+     -15493.0,
+     -22250.0,
+     -18744.0,
+     -18570.0,
+     -36950.0,
+     -28940.5,
+     -28340.0,
+     -36172.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "_kaggle_submission_entrypoint"
+    ],
+    "kernel": "kaitofukami/103-128-fresh-public-v43-sparse-shop-hybrid",
+    "class": "DISTINCT",
+    "line_distance": 757
+   },
+   {
+    "left": "d760ace37153",
+    "right": "pipe18",
+    "band": "38805-38820",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -4.1,
+    "sd": 681.8,
+    "se": 170.4,
+    "two_se": 340.9,
+    "p25": -300.0,
+    "median": -171.5,
+    "p75": -76.0,
+    "negative_share": 0.75,
+    "wins": 4,
+    "ties": 0,
+    "losses": 12,
+    "win_share": 0.25,
+    "wilson_95": [
+     0.102,
+     0.495
+    ],
+    "funding_line": 700.0,
+    "verdict": "UNRESOLVED",
+    "margins": [
+     184.0,
+     -249.0,
+     -429.0,
+     -106.0,
+     2388.0,
+     -283.0,
+     -139.0,
+     -125.0,
+     -204.0,
+     -76.0,
+     309.0,
+     -300.0,
+     -237.0,
+     -658.0,
+     186.0,
+     -327.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "agent"
+    ],
+    "kernel": "sunyuxiang136/kaggriculture-opening-stock-v8-frozen-baseline",
+    "class": "MODERATE",
+    "line_distance": 67
+   },
+   {
+    "left": "178ae0f72764",
+    "right": "pipe18",
+    "band": "38805-38820",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": 951.0,
+    "sd": 723.7,
+    "se": 180.9,
+    "two_se": 361.8,
+    "p25": 626.0,
+    "median": 746.8,
+    "p75": 1013.0,
+    "negative_share": 0.062,
+    "wins": 15,
+    "ties": 0,
+    "losses": 1,
+    "win_share": 0.938,
+    "wilson_95": [
+     0.717,
+     0.989
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_BETTER",
+    "margins": [
+     732.5,
+     2196.0,
+     800.0,
+     2627.0,
+     1013.0,
+     -8.0,
+     1416.0,
+     652.0,
+     226.0,
+     1756.0,
+     96.0,
+     724.0,
+     761.0,
+     636.0,
+     962.0,
+     626.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "_final_sell_block_reorder_entrypoint"
+    ],
+    "kernel": "prvsiyan/kaggriculture-frontier-the-soil-remembers-rain",
+    "class": "MODERATE",
+    "line_distance": 9
+   },
+   {
+    "left": "bc8f84641d8e",
+    "right": "pipe18",
+    "band": "38805-38820",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": 432.3,
+    "sd": 804.1,
+    "se": 201.0,
+    "two_se": 402.0,
+    "p25": 20.0,
+    "median": 457.0,
+    "p75": 919.0,
+    "negative_share": 0.125,
+    "wins": 14,
+    "ties": 0,
+    "losses": 2,
+    "win_share": 0.875,
+    "wilson_95": [
+     0.64,
+     0.965
+    ],
+    "funding_line": 700.0,
+    "verdict": "UNRESOLVED",
+    "margins": [
+     20.0,
+     919.0,
+     914.0,
+     -2095.0,
+     1079.0,
+     982.0,
+     17.0,
+     470.0,
+     314.0,
+     444.0,
+     444.0,
+     485.0,
+     1478.0,
+     424.0,
+     -61.0,
+     1083.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "agent"
+    ],
+    "kernel": "haideptry/the-2965-master-hybrid-engine",
+    "class": "MODERATE",
+    "line_distance": 45
+   },
+   {
+    "left": "a16e0e9b40c4",
+    "right": "pipe18",
+    "band": "38805-38820",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": 28.8,
+    "sd": 762.6,
+    "se": 190.6,
+    "two_se": 381.3,
+    "p25": -156.0,
+    "median": 79.0,
+    "p75": 363.5,
+    "negative_share": 0.375,
+    "wins": 10,
+    "ties": 0,
+    "losses": 6,
+    "win_share": 0.625,
+    "wilson_95": [
+     0.386,
+     0.815
+    ],
+    "funding_line": 700.0,
+    "verdict": "UNRESOLVED",
+    "margins": [
+     -1.5,
+     672.0,
+     524.0,
+     -663.0,
+     363.5,
+     673.0,
+     71.0,
+     5.0,
+     274.0,
+     -91.0,
+     87.0,
+     -2263.0,
+     1248.0,
+     129.0,
+     -156.0,
+     -412.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "_cxd_agent"
+    ],
+    "kernel": "shiiin9/your-market-list-is-an-order-book",
+    "class": "MODERATE",
+    "line_distance": 40
+   },
+   {
+    "left": "bdebd4ea8aaf",
+    "right": "pipe18",
+    "band": "38805-38820",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -4690.6,
+    "sd": 1921.8,
+    "se": 480.4,
+    "two_se": 960.9,
+    "p25": -6450.0,
+    "median": -4129.8,
+    "p75": -3631.0,
+    "negative_share": 1.0,
+    "wins": 0,
+    "ties": 0,
+    "losses": 16,
+    "win_share": 0.0,
+    "wilson_95": [
+     0.0,
+     0.194
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -8162.5,
+     -2741.0,
+     -6450.0,
+     -5037.0,
+     -4287.5,
+     -3854.0,
+     -3551.0,
+     -8194.0,
+     -3898.0,
+     -6559.0,
+     -1114.0,
+     -3121.0,
+     -3631.0,
+     -3972.0,
+     -4867.0,
+     -5611.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "agent"
+    ],
+    "kernel": "nathanjacob/kaggriculture-pipe-8-clean-opening",
+    "class": "MODERATE",
+    "line_distance": 20
+   },
+   {
+    "left": "7a37397fdb29",
+    "right": "pipe18",
+    "band": "38805-38820",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -4935.4,
+    "sd": 1905.4,
+    "se": 476.3,
+    "two_se": 952.7,
+    "p25": -6058.0,
+    "median": -4647.5,
+    "p75": -3961.0,
+    "negative_share": 1.0,
+    "wins": 0,
+    "ties": 0,
+    "losses": 16,
+    "win_share": 0.0,
+    "wilson_95": [
+     0.0,
+     0.194
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -9030.0,
+     -2989.0,
+     -6487.0,
+     -5037.0,
+     -4372.5,
+     -4723.0,
+     -4572.0,
+     -8325.0,
+     -6058.0,
+     -4832.0,
+     -1268.0,
+     -4093.0,
+     -3913.0,
+     -3961.0,
+     -3674.0,
+     -5632.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "agent"
+    ],
+    "kernel": "nathanjacob/beyond-v43-what-the-top-clusters-do-on-turn-1",
+    "class": "MODERATE",
+    "line_distance": 15
+   },
+   {
+    "left": "a5cb643b0516",
+    "right": "pipe18",
+    "band": "38805-38820",
+    "clusters": 16,
+    "games": 32,
+    "seats_averaged": true,
+    "denominator": "per cluster (one seed, both mirrored seats)",
+    "mean": -5048.4,
+    "sd": 1909.2,
+    "se": 477.3,
+    "two_se": 954.6,
+    "p25": -6297.0,
+    "median": -4779.0,
+    "p75": -4209.0,
+    "negative_share": 1.0,
+    "wins": 0,
+    "ties": 0,
+    "losses": 16,
+    "win_share": 0.0,
+    "wilson_95": [
+     0.0,
+     0.194
+    ],
+    "funding_line": 700.0,
+    "verdict": "RESOLVED_WORSE",
+    "margins": [
+     -9041.0,
+     -2958.0,
+     -6488.0,
+     -5112.0,
+     -4514.0,
+     -4718.0,
+     -4852.0,
+     -8418.0,
+     -6297.0,
+     -4840.0,
+     -1276.0,
+     -4219.0,
+     -3900.0,
+     -3981.0,
+     -4209.0,
+     -5952.0
+    ],
+    "liveness": "LIVE",
+    "executed_entry": [
+     "agent"
+    ],
+    "kernel": "nathanjacob/kaggriculture-pipe-5-terminal-boost",
+    "class": "MODERATE",
+    "line_distance": 19
+   }
+  ]
+ },
+ "reader_control": {
+  "edge1_independent_recomputation_clean": true,
+  "edge2_independent_recomputation_clean": true,
+  "note": "every cluster margin recomputed by hand from the raw cash arrays; the earlier same-byte control was vacuous and was replaced"
+ },
+ "vouchers": {
+  "edge1": [
+   {
+    "file": "2d7227833871__03165654e70b__38788__0.json",
+    "raw_cash": [
+     112666,
+     112968
+    ],
+    "seat": 0,
+    "left": "2d7227833871",
+    "right": "03165654e70b",
+    "note": "cash[] is indexed by physical seat; left plays `seat`"
+   }
+  ],
+  "edge2": [
+   {
+    "file": "2d7227833871__pipe18__38805__0@a4a563c66ea8.json",
+    "raw_cash": [
+     90688,
+     89889
+    ],
+    "seat": 0,
+    "left": "2d7227833871",
+    "right": "pipe18",
+    "note": "cash[] is indexed by physical seat; left plays `seat`"
+   }
+  ]
+ },
+ "single_cluster_probe_vs_sixteen": {
+  "probe_positive_readings": [
+   "178ae0f72764",
+   "1d8c562280d9",
+   "2d7227833871",
+   "565b416c4e43",
+   "a16e0e9b40c4",
+   "bc8f84641d8e",
+   "d760ace37153"
+  ],
+  "edge1_negative_readings": [
+   "178ae0f72764",
+   "1d8c562280d9",
+   "2d7227833871",
+   "489f5d197527",
+   "565b416c4e43",
+   "69f06a802b62",
+   "7a37397fdb29",
+   "a16e0e9b40c4",
+   "a5cb643b0516",
+   "bc8f84641d8e",
+   "bdebd4ea8aaf",
+   "d760ace37153"
+  ],
+  "lesson": "a 1-cluster probe may only be used to test liveness, never to rank strength"
+ },
+ "new_submittable_candidates": 0,
+ "population_after_this_card": {
+  "censused_above_byte_floor": 69,
+  "playable_class": 15,
+  "measured_by_this_card": 12,
+  "playable_still_unmeasured": 3,
+  "not_playable_by_rule_30_addendum": 54,
+  "undecodable_notebook_titles": 100
+ },
+ "examiner_choice_reason": "brief listed 36812d632b18 (v9-3) and e9f4024bd018, both our own lineage; rule 28 asks for a cross-family examiner, so pipe18 (a4a563c66ea8) was used",
+ "next": "CARD-BLOB-ARRIVALS-DUPLICATES-20260930 (three same-kernel second payloads, RESEARCH §4.112)"
+}
