@@ -1,0 +1,79 @@
+{
+ "kind": "entry_observation_exposure_census",
+ "captured_at": "2026-09-30T01:07:04Z",
+ "source": "python src/agent/experiments/results/entry_guard_wrapper_20260930/run_exposure_census.py",
+ "probes": [
+  "empty_dict",
+  "step_zero",
+  "no_step",
+  "struct_without_get",
+  "none"
+ ],
+ "rows": [
+  {
+   "archive": "candidate-v9-3-36812d632b18.tar.gz",
+   "bound_entry_name": "ig_agent",
+   "all_five_return_legally": false,
+   "raised": {
+    "empty_dict": "KeyError",
+    "step_zero": "KeyError",
+    "no_step": "KeyError",
+    "struct_without_get": "AttributeError",
+    "none": "AttributeError"
+   }
+  },
+  {
+   "archive": "candidate-e9f4024bd018.tar.gz",
+   "bound_entry_name": "agent",
+   "all_five_return_legally": false,
+   "raised": {
+    "empty_dict": "AttributeError",
+    "step_zero": "AttributeError",
+    "no_step": "AttributeError",
+    "struct_without_get": "AttributeError",
+    "none": "AttributeError"
+   }
+  },
+  {
+   "archive": "candidate-valve-off-75fa1c89dde4.tar.gz",
+   "bound_entry_name": "agent",
+   "all_five_return_legally": false,
+   "raised": {
+    "empty_dict": "AttributeError",
+    "step_zero": "AttributeError",
+    "no_step": "AttributeError",
+    "struct_without_get": "AttributeError",
+    "none": "AttributeError"
+   }
+  },
+  {
+   "archive": "candidate-clamp-sells-guarded-3a7dd74daeae.tar.gz",
+   "bound_entry_name": "release_agent",
+   "all_five_return_legally": false,
+   "raised": {
+    "empty_dict": "KeyError",
+    "step_zero": "KeyError",
+    "no_step": "KeyError",
+    "struct_without_get": "AttributeError",
+    "none": "AttributeError"
+   }
+  },
+  {
+   "archive": "candidate-v9-3-entry-guard-e34f8b7e43ac.tar.gz",
+   "bound_entry_name": "entry_guarded_agent",
+   "all_five_return_legally": true,
+   "raised": {
+    "empty_dict": null,
+    "step_zero": null,
+    "no_step": null,
+    "struct_without_get": null,
+    "none": null
+   }
+  }
+ ],
+ "verdict": "every shipped lineage raises on partial observations; only the entry-guard rebuild returns legally",
+ "caveats": [
+  "a partial observation is the input shape AGENTS rule 3 says online code must survive; whether the platform sends one inside a live episode is not measurable from our interfaces",
+  "these are five synthetic probes per package, not episodes: no win-rate or strength claim is made here"
+ ]
+}
