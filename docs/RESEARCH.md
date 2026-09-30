@@ -1597,6 +1597,92 @@ earlier_read_same_interface / caveats`；`stored_rows` 一栏明写"只存前 20
   ⇒ 仍然能动官方分数的动作没有变化，且全部归操作者：上闩（§4.68/§4.72）、以及"是否为一个只修错误路径的重建
   破例登记一行"（本卡新给他的一个裁定）。
 
+### 4.78 补记：仿真器组合搜索这条线 2026-09-21 就跑完了，是**表漏登**不是没做（零引擎局，2026-09-30T02:2xZ，无卡号）
+
+- **单一改动**：把 `CARD-FASTSIM-ROLLOUT-SEARCH-20260921` 的判定从产物 JSON 补进 `docs/CLOSED_AXES.md` 第三节一行，
+  并在本节交代"RL/DP/搜索/OR 四族各自做到哪一步"。**冻结对照**＝表本身（第三节此前无任何 fastsim 搜索行）。
+  **停止条件**＝补完即停，零引擎局，不新增任何测量。
+- **触发**：操作者问"要你尝试的 RL/DP/搜索/OR 你到底尝试了没有"，并点名"DP 从未真做过"。我先答"没做过搜索"——
+  **这句是错的**，而且错在只查文档：`git show main:docs/CLOSED_AXES.md | grep -c FASTSIM` ＝ 0、
+  `docs/RESEARCH.md` 0、`docs/EXPERIMENT_HISTORY.md` 0、`docs/MODELING.md` 0。判定其实完整躺在**已跟踪**的产物里
+  （`git ls-files` 命中 `src/agent/experiments/results/fastsim_rollout_search_20260921/decision.json`）。
+  ⇒ 教训：一条判定只写在 `decision.json` 而没进 `CLOSED_AXES`，对下一个人等于没做；本仓"档案表比产物可靠"的假设
+  在这一行上是反的。同类前例已记过（`docs/EXPERIMENT_HISTORY.md` 停在 09-20）。
+
+**这张卡实际跑过什么（逐字段取自产生它的文件，不是复述）**
+
+| 门 | 读数 | 出处文件 |
+|---|---|---|
+| 底座保真 | fastsim 对钉死的 1.32.7 端口 18/18 复现；ECHO 0（32 训练＋32 验证参照流）；赢家流对引擎 3/3 种子逐拍精确 | `decision.json` 的 `gate_chain.substrate` |
+| 训练带 | 赢家＝三条 `scale_sell`（草莓日 0-4 ×2.0、羊毛日 19-29 ×0.75、羊毛日 0-29 ×2.0），32 seed 均值 **+960**、28/32 为正 | `search_train.json` |
+| G1 验证带 | 均值 **+1,118**、sd **731**、29/32 为正 | `g1_validation_scores.json` |
+| G2 对 `tschinkel` | 16 簇／64 局 **+159.0**、簇 sd 192.4、se 48.1、单侧 95% 下界 **+79.9**、12/16 为正、0 崩溃、70.6 s | `g2_screen.json` |
+| G3 对 `tschinkel` | 32 簇／128 局（带次 1200216-1200247）**+324.8**、sd 356.4、se 63.0、下界 **+221.1**、27/32 为正、132.8 s | `g3_tschinkel.json` |
+| G3 对 `pipe16` | **同批种子**只剩 **+112.5**、sd 479.2、se 84.7、下界 **−26.8**、21/32 为正、154.7 s ⇒ **不过第二考官** | `g3_pipe16.json` |
+
+- 口径：金币/簇＝同种子、双座配对后每簇终局现金差的均值；两条 G3 共用带次，所以是同一面板内互比（第 7 条满足）。
+- **它现在不能当候选，三条独立的理由**：① 赢家改的是 `scale_sell` 的数量因子＝第 9 条的旋钮族，且落在第二节
+  已闭合的市场/卖法轴上；② 它对 `pipe16` 的**绝对**余量是 **−10,876/簇**（控制 −10,988）——这条正边只意味着
+  "比 2026-09-21 那份父包好"，不意味着"接近场上最强"；③ 底座是 2026-09-21 的入口，现役 v9-3 之后入口换过。
+  重测它需要新带次＋新卡，而它自己留下的机制读数已经说明为什么不值："对市场更强的对手，我们的余量更薄，
+  一个 +0.1k 的改动挪不动那面墙"。
+
+**就地撤回我今晚说过的两句**
+
+1. "DP/搜索从未真做过"——**搜索做过**（本行）：仿真器里组合搜索＋双考官配对，全链路带数；
+   "精确 Bellman 递推的 DP"确实没做过，而且第 106/107/272 三行说清了为什么做不出来：
+   节点天花板不可观测（`DECIDED_CEILING_NOT_OBSERVABLE`）、底盘状态不可表示
+   （`DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE`）、官方 `clone()` 未复制 `info`（未判定）。
+2. "先跑一条 fastsim→引擎迁移探针再决定开搜索卡"——**这条问句已经关过**：第三节"把 C++ 端口当 RL 采样器"行
+   ＝ `CARD-SIM-SAMPLER-FIDELITY-AUDIT-20260922`：40 局、28,760 个动作步、86,280 行现金与库存比对、
+   **0 验证失败**、684.37 局/核·秒。再跑一次就是第三次量同一问（第 3 条）。省下的这一步是我的漏，不是运气。
+
+**四族交代（只列 main 上可引用的行，不凭记忆）**
+
+- **RL／蒸馏**：`docs/CLOSED_AXES.md` 第三节本节补登 1 行后共 **42 行**，其中学习件／蒸馏族 **25 行**（按卡号计：
+  `CARD-LARGE-LABEL-TAPE-VALUE-MODEL-20260926` 9＋`CARD-CLONE-PLAN-IDENTITY-20260922` 8＋
+  `CARD-BC-PPO-ATOMIC-SIM-20260922` 4＋第27卡 DAgger 1＋`CARD-REAL-INTERACTION-RL-20260925` 1＋
+  `CARD-EXPORTABLE-TAPE-EXECUTOR-DELIVERY-20260924` 1＋第21卡"用价值学习器替路由器"1。
+  `CARD-CLONE-PLAN-IDENTITY-20260922` 八臂（4,094 参数学生
+  `DECIDED_CHASSIS_NOT_STATE_REPRESENTABLE`；14 万参数做对架构、同一教师仍判负）；
+  `CARD-BC-PPO-ATOMIC-SIM-20260922` 四臂（`DECIDED_CLONE_CANNOT_REPRODUCE_TEACHER`、BC 学生跑磁带执行器判负、
+  从 BC 初始化跑 PPO 候选失败、加视界 shaping 未修复长程生产）；第27卡 DAgger 止于聚合前；
+  `CARD-REAL-INTERACTION-RL-20260925` ＝ `NO_LEARNING_SIGNAL`；`CARD-LARGE-LABEL-TAPE-VALUE-MODEL` 九臂
+  （96 簇价值模型 `DECIDED_REJECT_NO_SIGNAL_AT_THIS_LABEL_…`，且"+1,000 是被排除的，不是没测够"）。
+  ⇒ **交付管线另有其行**：`CARD-EXPORTABLE-TAPE-EXECUTOR-DELIVERY` ＝ `DECIDED_DELIVERY_VERIFIED_WEAKER_THAN_P…`
+  （能上线，学到件本身弱于父包）。
+- **搜索**：本行（卡30，正但太小、第二考官不过）；第31卡整程序覆写变异 `DECIDED_SMALL_BATCH_NO_GAIN`
+  （动工人的 M1 对两考官 −11~−13%）；第21卡浅树搜索选动作判负。
+- **DP／有界枚举**：`CARD-QUADRANT-PLAN-REGENERATION-20260921` 在 16 条干净种子上联合筛 **13,328 局**、
+  再逐拍在钉死引擎上复核；小麦种子 ×1.5/×2/×3 ＝ **−52/−114/−1,369 件**，唯一正通道是 **+1,135 金币/局**
+  的价格微调，低于资助线 ⇒ `CLOSED_FOR_THE_ROW_EDIT_VOCABULARY_REGENERATION_NEEDS_A_LAYOUT_BUILD`。
+  第七节还留着一行**未判定**："第42卡那类'件数为目标'的多因子有界枚举 无法确认或否证——
+  13,328 局按现金排序，行里只有聚合 `d_sold`；要先补逐产品记账与按分量筛选的枚举器"。
+  ⇒ 这才是这族真正的缺口：**缺的不是搜索算法，是按分量筛选的枚举器**（要新仪器，不是新旋钮）。
+- **OR**：`CARD-MECHANISM-CEILING-SCREEN-20260925`（第四节那行标 `分支`，未合入 main 之前引用要带这个旗）：
+  OR 收尾羊毛/牛奶前移上界 **+11,232/局** 已判负；ML 旧表示前置失败（标签可得率 0.53/0.60 < 0.75）；
+  RL/C 标 `UNQUANTIFIED` ⇒ 该普查的结论是"**没有任何一族有已测且 ≥ +2,000/簇 的上界**"。
+- 资助线已下调到 +700/簇（09-28 操作者裁定），所以"≥ +2,000 上界"这句要按现值重读：
+  上面四族里**没有任何一族的实测边过 +700 且同批过第二考官**。唯一过第一考官的就是本行那 **+324.8**。
+
+**本轮总账（第 11 条）**：引擎侧 **0 局**（纯文档补登）；浪费＝**1 个设计周期**——我按"没做过"起草了一条
+迁移探针，实际是第三次量同一问，被抓出来的原因是我自己那三处 grep 只查了文档没查产物目录
+（第 5 条同源）。**新增可用提交＝0**。仍然能动官方分数的动作没变，全部归操作者：
+截止时刻 latest-two 放哪两支字节、上闩（`current_incumbent_artifact_id`／`restore_eligible`）。
+
+- **上面"42 行／25 行"这两个数的来源命令**（只读文件，不写任何东西；本机 Git Bash 实测给出 42 与 25）：
+
+  ```bash
+  # 第三节总行数（不含表头与分隔行）
+  awk '/^## 三、/{f=1;next} /^## 四、/{f=0} f' docs/CLOSED_AXES.md \
+    | grep '^| ' | grep -vc '^| 轴\|^|---'
+  # 学习件／蒸馏族行数（按卡号或行内短语归组）
+  awk '/^## 三、/{f=1;next} /^## 四、/{f=0} f' docs/CLOSED_AXES.md \
+    | grep -c 'CARD-LARGE-LABEL-TAPE-VALUE-MODEL\|CARD-CLONE-PLAN-IDENTITY\|CARD-BC-PPO-ATOMIC-SIM\|CARD-REAL-INTERACTION-RL\|CARD-EXPORTABLE-TAPE-EXECUTOR-DELIVERY\|第27卡\|用价值学习器替路由器'
+  ```
+
+  以后任何一节都能用同两条数一遍，不必信本节抄下的这两个数。
+
 ### 4.75 终评窗口读数＋建议（sprint 三行，**只读普查、零引擎局**，2026-09-30T01:2xZ，无卡号）
 
 - **单一改动**：把"要不要在截止前再上传"这个问题需要的数现查一遍（截止时刻、今日额度、latest-two 与各自榜分、我方名次），
