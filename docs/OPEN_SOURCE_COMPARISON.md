@@ -721,3 +721,5 @@ Solution -> controlled result -> Conclusion`：静态结构只生成待测候选
 **"Fixed public Subin An policy from episode 89945750, seat 1"** ⇒ 它是**一整条第三方真实赛季的逐拍动作磁带**
 （`TRACE_ACTIONS` 720 步），不是策略代码。我方 345 个已持载荷里 **0 个匹配**，ladder 缓存 **0 命中**，
 第 1(a) 条闸门 `GATE OPEN`。它已经作为第 10 个字节进本轮候选筛选（带次 38000-38023 对 `36812d632b18`）。
+
+| `arsgorynich/herd-safe-v3` | `4f8637a3e333` | Kaggle kernel（榜上第 333／2260.2，读数 2026-09-30T03:4xZ） | **已整包打包为可上传候选**：`dist/candidate-herdsafe-v3-4f8637a3e333.tar.gz`（616.9 KiB，1 成员，入口 `herdsafe_forecast_agent/2`，冒烟 ok，行为指纹 `fingerprint_v1:8ff1f8d230d96523:93c8f446551f1742` 对 CRLF/LF 两版一致），`submission_guard.py` 判 `allowed:true`；三条边：+758.8/簇 vs 在槽 e9f4、+37.3 vs valve-off（未分辨）、−968 对它输给 v9-3（3W/21L）| `RESEARCH §4.90` |

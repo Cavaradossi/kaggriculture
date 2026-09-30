@@ -1734,6 +1734,63 @@ ladder 缓存本问不涉及成对读数（不建新边），故 `pair_provenanc
 **是否开火归操作者**：41 臂屏要在本机跑约 1.3–2.6 小时、写 1,312 行进 ladder 缓存，属"会花资源"的动作；
 命令我会按第 17 条写成自带"读什么/写什么"的形式。**上一轮同类资源我已用过 96 局**（§4.84，0 浪费）。
 
+### 4.90 找到一条**不需要翻旗**就能升级第二槽的合法上传路：外部件 `4f8637a3e333` 已按出货合同打包并过 guard（`allowed: true`，零引擎局，2026-09-30T05:0xZ，无卡号）
+
+**为什么写这节**：§4.89 的结论是"valve-off 两条路都关"（同一份字节已交过 ⇒ 不是 challenger；
+`restore_eligible=false` ＋ `current_incumbent_artifact_id=None` ⇒ 不能 restore）。那条结论仍然成立，
+但它把"升级第二槽"错误地绑死在"你必须先做 registry 手术"上。**换一个从未交过的合法整包就不需要手术。**
+
+**候选身份**：`arsgorynich/herd-safe-v3`，字节 `4f8637a3e33348b9…`（sha256 与作者自己 pin 的摘要逐位相符，§4.83），
+7,158 行／1,038,890 字节，入口按第 30 条取最后一个顶层可调用＝`herdsafe_forecast_agent`（我方 v9-3 是
+`ig_agent`、7,482 行／494,061 字节）。registry 36 行里**没有任何一行提到它** ⇒ 我们从未交过这份字节。
+它文件头里带着一串"Kaggriculture submission v9/3 … 本文件末尾追加"的注释，说明**它自己就是我们公开线的下游**
+（有人在能看到的 notebook 里复制了我们的注释）——这不影响它的字节身份，但值得记着：**公开≠在场**（第 90 名作者的公开包那条）。
+
+**出货合同逐条（`tools/package.py --file-agent … --expect-entry herdsafe_forecast_agent`）**：
+- 归档 `dist/candidate-herdsafe-v3-4f8637a3e333.tar.gz`，616.9 KiB，**1 个成员**，root `main.py` True，
+  越界成员 none，`__pycache__` none；归档 sha256 `0d3d336a84c9eb7ae1038ecbf1638fb902d080dbc41107a133fbe13b92a4afbe`；
+  成员 sha256 `d9f59320dace…`；canonical v3 `9484796228a9…`；
+- 冒烟 `ok=True keys=['farmer','hands','market']`；**kaggle 实际选中的可调用＝`herdsafe_forecast_agent/2`**（与测量时用的入口同名）；
+- **行尾陷阱当场抓到并测掉**：源文件含 **95 处 CRLF**，`package.py` 归一成 LF（成员少 95 字节）⇒
+  打包出来的字节 ≠ 我量过的那份字节。按第 14 条"改完要自证行为没变"，我对**两份字节分别现算行为指纹**：
+  成员 `fingerprint_v1:8ff1f8d230d96523:93c8f446551f1742` ＝ 源文件同值 ⇒ 两个种子×720 拍×双座的逐拍动作串完全一致，
+  出货的就是被测那份行为。**不测这一步就会上传一个没量过的字节。**
+
+**guard 现跑（只读）**：`--role challenger --artifact-id ART-OSS-HERDSAFE-V3-4F8637A3E333
+--behavior-fingerprint fingerprint_v1:8ff1f8d230d96523:93c8f446551f1742 --latest-two 56683565 56682503 --num-allowed-now 5`
+⇒ **`"allowed": true`，`"reason": "new challenger package and behavior fingerprint"`**；
+同一份输出还列出 6 个 `behavior_dedup_blind_spot_artifact_ids`（ART-YARN-HERD14／ART-MELON12-PREREG／
+ART-OVERLAY-FORCESELL／ART-FERT-PAIR／ART-PUBLIC-KING-V4E-RC4／ART-PUBLIC-TSCHINKEL-ROUTER）——
+guard 把这当作**已知盲区自报**而不是拦截项。这条自报要说清：它意味着"包与指纹是新的"不等于"行为是新的"；
+这里行为确实是新的判据不靠 guard，而靠 §4.84 那两条实测边（它 3W/21L 输给 v9-3 ⇒ 与 v9-3 行为不同）。
+
+**强度证据（三条边，全部同一仪器、镜像双座、同带次才可比）**：
+| 边 | 簇 | 金币尺 | 胜率尺 | 判读 |
+|---|---|---|---|---|
+| vs `e9f4024bd018`（**现在槽内那支**） | 24 | **+758.8/簇**，sd 1399.5，se 285.7，2se 571.3，16W/8L | 份额 0.667，Wilson95 **[0.467, 0.820]**（含 0.5） | 金币尺过线（24 簇的 2se 已低于 700，§4.84 预登记）；**胜率尺未分辨** ⇒ 第 19 条冲突交你 |
+| vs `75fa1c89dde4`（valve-off） | 24 | +37.3/簇，se 167.2，12W/12L | 0.500 [0.314,0.686] | **未分辨**＝同一档强度 |
+| vs `36812d632b18`（v9-3，槽内最强） | 24 | 我方 **+968**（它输） | 3W/21L | 它**不会**取代第一槽 ⇒ 队分仍取 v9-3（第 22 条） |
+
+**这条上传买的是什么（说准，不夸大）**：只买第二槽。若终评取 max ⇒ 队分不变，这一步价值≈0；
+若两包合池 ⇒ 把 +758.8/簇 换进来。它与 §4.89 的 valve-off 方案在"升级第二槽"上**测得同档**（互相 +37.3/簇＝分辨不了），
+差别只在**手续**：这个不需要动 registry。**没钉的聚合语义**（`COMPETITION_OVERVIEW §3.4` 第 4 条）
+仍然是这条价值的全部前提。
+
+**给你的命令（我不执行；第 17 条）**：
+```bash
+# 读：dist/ 里那个归档；写：Kaggle 侧新增一条提交（不可逆：会挤掉 latest-two 里较旧的 56682503 e9f4）
+# 上传前后各看一次额度与槽内两支
+.venv/Scripts/python.exe tools/kaggle_cli.py competitions submission-limits -c kaggriculture
+.venv/Scripts/python.exe tools/kaggle_cli.py competitions submit -c kaggriculture \
+  -f dist/candidate-herdsafe-v3-4f8637a3e333.tar.gz -m "herdsafe-v3 4f8637a3e333 whole-package slot-2; +758.8/cluster vs in-slot e9f4 at 24 clusters"
+# 上传后按合同：UTC 墙上钟等 >=2 小时再读榜，别按分钟级波动换槽
+.venv/Scripts/python.exe tools/kaggle_cli.py competitions submissions -c kaggriculture --csv
+```
+不可逆点在 `-f` 那一行；前面两条只读。**上传后**才轮到 registry 加一行（第 29 条：一行＝一次真上传），那也归你。
+
+**本轮总账**：引擎局 0；本地新增 1 个**可用提交**（打包＋冒烟＋入口核对＋行为指纹双测＋guard `allowed:true`）——
+这是本轮唯一一份新交付物。仍归你的：上面这条上传、push（本地 main 领先 origin 7 个提交）、以及 §4.89 的 registry 裁定（现在它变成"要不要额外做"而非"必须做"）。
+
 ### 4.89 撤回"§4.79 五步换槽命令"这个引用：guard 现跑给出**两条路都关着**，截止前唯一剩下的动分动作是操作者翻旗（只读现查，零引擎局，2026-09-30T04:5xZ，无卡号）
 
 **为什么现在写这一节**：本轮我已在三份报告里写"仍然能动官方分的动作＝§4.79 那条 valve-off 五步换槽命令"。
