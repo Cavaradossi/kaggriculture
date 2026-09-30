@@ -1,0 +1,719 @@
+{
+ "card_id": "CARD-BLOB-CORPUS-BUNDLE-SCREEN-20260930",
+ "lane": "learning",
+ "branch": "exp/win/blob-corpus-bundle-screen",
+ "class": "DIAGNOSTIC",
+ "submission_capable": false,
+ "distance_to_upload": "not a candidate",
+ "control": "03165654e70b",
+ "band_first_pass": [
+  38740,
+  38755
+ ],
+ "band_replication": [
+  38756,
+  38787
+ ],
+ "games": {
+  "first_pass": 352,
+  "replication": 64
+ },
+ "wasted_games_dead_arm": 64,
+ "new_submittable_candidates": 0,
+ "verdict": "DECIDED_BLOB_RECOVERED_PACKAGES_WEAKER",
+ "edges": {
+  "531a423a4318": {
+   "arrival": "531a423a4318",
+   "rows": 32,
+   "usable_rows": 32,
+   "clusters": 16,
+   "band": [
+    38740,
+    38755
+   ],
+   "direction": "margin = arrival - control, coins per cluster, seats averaged",
+   "mean": 87.0,
+   "median": 19.5,
+   "sd": 119.9,
+   "se": 30.0,
+   "two_se": 59.9,
+   "p25": 0.0,
+   "p75": 140.2,
+   "wins": 10,
+   "losses": 1,
+   "ties": 5,
+   "win_share": 0.625,
+   "wilson": [
+    0.386,
+    0.815
+   ],
+   "negative_share": 0.062,
+   "liveness": {
+    "531a423a4318": "LIVE",
+    "03165654e70b": "LIVE"
+   },
+   "executed_entry": "step1009_step1008_fortyfirst_final_fixedsell_closure_agent",
+   "stop_rule_result": "positive_needs_second_edge",
+   "cash_min": 59581,
+   "cash_max": 152457
+  },
+  "01ee3976f97a": {
+   "arrival": "01ee3976f97a",
+   "rows": 32,
+   "usable_rows": 32,
+   "clusters": 16,
+   "band": [
+    38740,
+    38755
+   ],
+   "direction": "margin = arrival - control, coins per cluster, seats averaged",
+   "mean": 0.0,
+   "median": 0.0,
+   "sd": 0.0,
+   "se": 0.0,
+   "two_se": 0.0,
+   "p25": 0.0,
+   "p75": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "ties": 16,
+   "win_share": 0.0,
+   "wilson": [
+    0.0,
+    0.194
+   ],
+   "negative_share": 0.0,
+   "liveness": {
+    "01ee3976f97a": "LIVE",
+    "03165654e70b": "LIVE"
+   },
+   "executed_entry": "gated_fixed_sell_agent",
+   "stop_rule_result": "IDENTICAL_BEHAVIOUR",
+   "cash_min": 59579,
+   "cash_max": 152416
+  },
+  "8cffc452c302": {
+   "arrival": "8cffc452c302",
+   "rows": 32,
+   "usable_rows": 32,
+   "clusters": 16,
+   "band": [
+    38740,
+    38755
+   ],
+   "direction": "margin = arrival - control, coins per cluster, seats averaged",
+   "mean": 0.0,
+   "median": 0.0,
+   "sd": 0.0,
+   "se": 0.0,
+   "two_se": 0.0,
+   "p25": 0.0,
+   "p75": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "ties": 16,
+   "win_share": 0.0,
+   "wilson": [
+    0.0,
+    0.194
+   ],
+   "negative_share": 0.0,
+   "liveness": {
+    "8cffc452c302": "LIVE",
+    "03165654e70b": "LIVE"
+   },
+   "executed_entry": "v85_fail_closed_interface_agent",
+   "stop_rule_result": "IDENTICAL_BEHAVIOUR",
+   "cash_min": 59579,
+   "cash_max": 152416
+  },
+  "bdb821178ca7": {
+   "arrival": "bdb821178ca7",
+   "rows": 32,
+   "usable_rows": 32,
+   "clusters": 16,
+   "band": [
+    38740,
+    38755
+   ],
+   "direction": "margin = arrival - control, coins per cluster, seats averaged",
+   "mean": -16.0,
+   "median": 0.0,
+   "sd": 64.0,
+   "se": 16.0,
+   "two_se": 32.0,
+   "p25": 0.0,
+   "p75": 0.0,
+   "wins": 0,
+   "losses": 1,
+   "ties": 15,
+   "win_share": 0.0,
+   "wilson": [
+    0.0,
+    0.194
+   ],
+   "negative_share": 0.062,
+   "liveness": {
+    "bdb821178ca7": "LIVE",
+    "03165654e70b": "LIVE"
+   },
+   "executed_entry": "pet_any_demand_agent",
+   "stop_rule_result": "unresolved",
+   "cash_min": 59579,
+   "cash_max": 152416
+  },
+  "37d284d4d4d9": {
+   "arrival": "37d284d4d4d9",
+   "rows": 32,
+   "usable_rows": 32,
+   "clusters": 16,
+   "band": [
+    38740,
+    38755
+   ],
+   "direction": "margin = arrival - control, coins per cluster, seats averaged",
+   "mean": -749.5,
+   "median": -982.5,
+   "sd": 1034.1,
+   "se": 258.5,
+   "two_se": 517.1,
+   "p25": -1313.2,
+   "p75": -553.0,
+   "wins": 2,
+   "losses": 14,
+   "ties": 0,
+   "win_share": 0.125,
+   "wilson": [
+    0.035,
+    0.36
+   ],
+   "negative_share": 0.875,
+   "liveness": {
+    "37d284d4d4d9": "LIVE",
+    "03165654e70b": "LIVE"
+   },
+   "executed_entry": "_final_sell_block_reorder_entrypoint",
+   "stop_rule_result": "negative",
+   "cash_min": 58814,
+   "cash_max": 151835
+  },
+  "a5c54a28f873": {
+   "arrival": "a5c54a28f873",
+   "rows": 32,
+   "usable_rows": 32,
+   "clusters": 16,
+   "band": [
+    38740,
+    38755
+   ],
+   "direction": "margin = arrival - control, coins per cluster, seats averaged",
+   "mean": -855.2,
+   "median": -987.2,
+   "sd": 422.5,
+   "se": 105.6,
+   "two_se": 211.3,
+   "p25": -1078.6,
+   "p75": -538.2,
+   "wins": 1,
+   "losses": 15,
+   "ties": 0,
+   "win_share": 0.062,
+   "wilson": [
+    0.011,
+    0.283
+   ],
+   "negative_share": 0.938,
+   "liveness": {
+    "a5c54a28f873": "LIVE",
+    "03165654e70b": "LIVE"
+   },
+   "executed_entry": "agent",
+   "stop_rule_result": "negative",
+   "cash_min": 58190,
+   "cash_max": 152101
+  },
+  "df06cc9fb345": {
+   "arrival": "df06cc9fb345",
+   "rows": 32,
+   "usable_rows": 32,
+   "clusters": 16,
+   "band": [
+    38740,
+    38755
+   ],
+   "direction": "margin = arrival - control, coins per cluster, seats averaged",
+   "mean": -855.5,
+   "median": -987.2,
+   "sd": 422.6,
+   "se": 105.6,
+   "two_se": 211.3,
+   "p25": -1078.6,
+   "p75": -538.2,
+   "wins": 1,
+   "losses": 15,
+   "ties": 0,
+   "win_share": 0.062,
+   "wilson": [
+    0.011,
+    0.283
+   ],
+   "negative_share": 0.938,
+   "liveness": {
+    "df06cc9fb345": "LIVE",
+    "03165654e70b": "LIVE"
+   },
+   "executed_entry": "agent",
+   "stop_rule_result": "negative",
+   "cash_min": 58190,
+   "cash_max": 152101
+  },
+  "b55ff467ed0f": {
+   "arrival": "b55ff467ed0f",
+   "rows": 32,
+   "usable_rows": 32,
+   "clusters": 16,
+   "band": [
+    38740,
+    38755
+   ],
+   "direction": "margin = arrival - control, coins per cluster, seats averaged",
+   "mean": -1005.4,
+   "median": -1037.5,
+   "sd": 400.0,
+   "se": 100.0,
+   "two_se": 200.0,
+   "p25": -1296.2,
+   "p75": -731.5,
+   "wins": 0,
+   "losses": 16,
+   "ties": 0,
+   "win_share": 0.0,
+   "wilson": [
+    0.0,
+    0.194
+   ],
+   "negative_share": 1.0,
+   "liveness": {
+    "b55ff467ed0f": "LIVE",
+    "03165654e70b": "LIVE"
+   },
+   "executed_entry": "_final_sell_block_reorder_entrypoint",
+   "stop_rule_result": "negative",
+   "cash_min": 58018,
+   "cash_max": 152246
+  },
+  "0a502ea62d10": {
+   "arrival": "0a502ea62d10",
+   "rows": 32,
+   "usable_rows": 32,
+   "clusters": 16,
+   "band": [
+    38740,
+    38755
+   ],
+   "direction": "margin = arrival - control, coins per cluster, seats averaged",
+   "mean": -1290.8,
+   "median": -1207.5,
+   "sd": 626.5,
+   "se": 156.6,
+   "two_se": 313.3,
+   "p25": -1596.8,
+   "p75": -882.6,
+   "wins": 0,
+   "losses": 16,
+   "ties": 0,
+   "win_share": 0.0,
+   "wilson": [
+    0.0,
+    0.194
+   ],
+   "negative_share": 1.0,
+   "liveness": {
+    "0a502ea62d10": "LIVE",
+    "03165654e70b": "LIVE"
+   },
+   "executed_entry": "_kaggle_step_safe_agent",
+   "stop_rule_result": "negative",
+   "cash_min": 57686,
+   "cash_max": 151986
+  },
+  "853472b44579": {
+   "arrival": "853472b44579",
+   "rows": 32,
+   "usable_rows": 32,
+   "clusters": 16,
+   "band": [
+    38740,
+    38755
+   ],
+   "direction": "margin = arrival - control, coins per cluster, seats averaged",
+   "mean": -161915.6,
+   "median": -158288.0,
+   "sd": 26933.4,
+   "se": 6733.4,
+   "two_se": 13466.7,
+   "p25": -186711.2,
+   "p75": -142828.2,
+   "wins": 0,
+   "losses": 16,
+   "ties": 0,
+   "win_share": 0.0,
+   "wilson": [
+    0.0,
+    0.194
+   ],
+   "negative_share": 1.0,
+   "liveness": {
+    "853472b44579": "DEAD_ARM",
+    "03165654e70b": "LIVE"
+   },
+   "executed_entry": "install_water_repair_local_patch",
+   "stop_rule_result": "EXCLUDED_DEAD_ARM",
+   "cash_min": 3000,
+   "cash_max": 3000
+  },
+  "12ad317ecac6": {
+   "arrival": "12ad317ecac6",
+   "rows": 32,
+   "usable_rows": 32,
+   "clusters": 16,
+   "band": [
+    38740,
+    38755
+   ],
+   "direction": "margin = arrival - control, coins per cluster, seats averaged",
+   "mean": -161915.6,
+   "median": -158288.0,
+   "sd": 26933.4,
+   "se": 6733.4,
+   "two_se": 13466.7,
+   "p25": -186711.2,
+   "p75": -142828.2,
+   "wins": 0,
+   "losses": 16,
+   "ties": 0,
+   "win_share": 0.0,
+   "wilson": [
+    0.0,
+    0.194
+   ],
+   "negative_share": 1.0,
+   "liveness": {
+    "12ad317ecac6": "DEAD_ARM",
+    "03165654e70b": "LIVE"
+   },
+   "executed_entry": "install_water_repair_local_patch",
+   "stop_rule_result": "EXCLUDED_DEAD_ARM",
+   "cash_min": 3000,
+   "cash_max": 3000
+  }
+ },
+ "positive_edge": {
+  "arrival": "531a423a4318",
+  "first_pass_16": 87.0,
+  "replication_32": 68.0,
+  "pooled_48": {
+   "left": "531a423a4318",
+   "right": "03165654e70b",
+   "band": [
+    38740,
+    38787
+   ],
+   "rows": 96,
+   "clusters": 48,
+   "mean": 74.3,
+   "median": 22.0,
+   "sd": 109.4,
+   "se": 15.8,
+   "two_se": 31.6,
+   "p25": 0.0,
+   "p75": 118.0,
+   "wins": 30,
+   "losses": 4,
+   "ties": 14,
+   "win_share": 0.625,
+   "wilson": [
+    0.484,
+    0.748
+   ],
+   "negative_share": 0.083,
+   "margins": [
+    -39.0,
+    356.0,
+    144.0,
+    0.0,
+    139.0,
+    21.0,
+    0.0,
+    0.0,
+    93.0,
+    279.0,
+    111.0,
+    8.0,
+    0.0,
+    18.0,
+    262.0,
+    0.0,
+    23.0,
+    44.0,
+    -5.0,
+    26.0,
+    358.0,
+    34.0,
+    0.0,
+    103.0,
+    171.0,
+    55.0,
+    0.0,
+    208.0,
+    196.0,
+    0.0,
+    0.0,
+    0.0,
+    -19.0,
+    0.0,
+    0.0,
+    0.0,
+    32.0,
+    332.0,
+    25.0,
+    5.0,
+    5.0,
+    9.0,
+    0.0,
+    287.0,
+    23.0,
+    171.0,
+    99.0,
+    -6.0
+   ]
+  }
+ },
+ "secondary_edges": {
+  "vs_v9_3": {
+   "left": "531a423a4318",
+   "right": "36812d632b18",
+   "band": [
+    38740,
+    38755
+   ],
+   "rows": 32,
+   "clusters": 16,
+   "mean": 938.6,
+   "median": 996.8,
+   "sd": 934.5,
+   "se": 233.6,
+   "two_se": 467.2,
+   "p25": 719.0,
+   "p75": 1487.6,
+   "wins": 15,
+   "losses": 1,
+   "ties": 0,
+   "win_share": 0.938,
+   "wilson": [
+    0.717,
+    0.989
+   ],
+   "negative_share": 0.062,
+   "margins": [
+    1516.5,
+    1280.0,
+    946.0,
+    1681.5,
+    2166.0,
+    752.0,
+    620.0,
+    1025.5,
+    767.0,
+    1195.0,
+    1478.0,
+    1842.0,
+    289.0,
+    968.0,
+    488.0,
+    -1997.0
+   ]
+  },
+  "vs_in_slot": {
+   "left": "531a423a4318",
+   "right": "e9f4024bd018",
+   "band": [
+    38740,
+    38755
+   ],
+   "rows": 32,
+   "clusters": 16,
+   "mean": 1112.3,
+   "median": 1263.0,
+   "sd": 877.7,
+   "se": 219.4,
+   "two_se": 438.8,
+   "p25": 925.5,
+   "p75": 1586.2,
+   "wins": 14,
+   "losses": 2,
+   "ties": 0,
+   "win_share": 0.875,
+   "wilson": [
+    0.64,
+    0.965
+   ],
+   "negative_share": 0.125,
+   "margins": [
+    2179.0,
+    1909.0,
+    461.0,
+    1978.5,
+    1185.0,
+    1377.0,
+    936.0,
+    1617.0,
+    1048.0,
+    1576.0,
+    1569.0,
+    1242.0,
+    -42.0,
+    894.0,
+    1284.0,
+    -1416.0
+   ]
+  }
+ },
+ "upload_refusal": "fingerprint_v1 identical to the shipped byte; behavior-equivalent artifacts are not challengers",
+ "sweep_coverage": {
+  "corpus": {
+   "ipynb_files": 1085,
+   "distinct_kernels_owner_slug": 1061,
+   "unpacker_log_lines": 1082,
+   "unit_warning": "log lines are per file but keyed by title; titles repeat"
+  },
+  "unpacker_by_title": {
+   "no_agent_lines": 537,
+   "no_agent_distinct_titles": 122,
+   "staged_lines": 545,
+   "staged_distinct_titles": 154
+  },
+  "blind_spot": {
+   "no_agent_titles_that_hid_a_python_member": 22,
+   "no_agent_titles_still_empty": 100,
+   "titles_still_empty_listed": [
+    "177-180-fresh-top-30-v21-1-conditional-memory.ipynb",
+    "25-27-strict-future-v27-midgame-meta-reset.ipynb",
+    "4000x-environment-speedup-kaggriculture.ipynb",
+    "adaptive-route-portfolio-kaggriculture.ipynb",
+    "cha22-agent.ipynb",
+    "countering-the-big-3-meta.ipynb",
+    "demystifying-2900-meta-reflex-engine-and-bot.ipynb",
+    "farming-score-v2-a-better-approach.ipynb",
+    "farming-score-v4-a-better-shop.ipynb",
+    "farming-score-v5-timing-optimized.ipynb",
+    "fields-of-fortune-strategic-farming-agent.ipynb",
+    "flyfarmer-connectome-plays-kaggriculture.ipynb"
+   ],
+   "unit": "distinct notebook titles, not files"
+  },
+  "sweep": {
+   "notebooks_scanned": 1085,
+   "notebooks_unreadable": 0,
+   "members_recovered": 450,
+   "distinct_payloads": 91,
+   "new_to_us_against_frozen_store": 76,
+   "author_hash_verified": 24
+  },
+  "screened_so_far": {
+   "card71_edges_run": 11,
+   "pending_new_payloads": 65,
+   "pending_by_census_class": {
+    "BYTE_IDENTICAL": 5,
+    "DISTINCT": 7,
+    "KNOB_VARIANT": 13,
+    "MODERATE": 8,
+    "NEAR_VARIANT": 6,
+    "NOT_IN_CENSUS": 21,
+    "SAME_SOURCE_DIFFERENT_BYTES": 5
+   },
+   "pending_hashes": [
+    "10f58185b916",
+    "111863bd708c",
+    "178ae0f72764",
+    "1816efad1aec",
+    "1cb133e934e3",
+    "1d8c562280d9",
+    "1eb0938d1a03",
+    "211907f56286",
+    "24d87aa0194d",
+    "2993cf9241b4",
+    "2d7227833871",
+    "2e614aa25ce9",
+    "2f96c7337019",
+    "325e4144cbb0",
+    "338a1a08fa61",
+    "4757f3f5b28d",
+    "489f5d197527",
+    "495bfa4825c9",
+    "4f8637a3e333",
+    "53dc224a7530",
+    "54d028786322",
+    "565b416c4e43",
+    "5f2b51a2beaf",
+    "5fd73afd3c53",
+    "6150b7f9a953",
+    "63dde9e4f73e",
+    "69f06a802b62",
+    "75f6fb98bcb2",
+    "7a37397fdb29",
+    "836cbfb63358",
+    "8378f73c82db",
+    "8951ff937420",
+    "900b30017b3c",
+    "93831c18a43c",
+    "944aa64c5ae1",
+    "9d63494603f8",
+    "a16e0e9b40c4",
+    "a58ee3a1e78d",
+    "a5cb643b0516",
+    "a701d59e5d53",
+    "a91efdd0fb1c",
+    "a9d7a6d29e1f",
+    "ae44d83baf39",
+    "ae711e0314a2",
+    "b041058ec187",
+    "ba576f979409",
+    "ba612b6f7af6",
+    "bc80b476d9f3",
+    "bc8f84641d8e",
+    "bdebd4ea8aaf",
+    "c03e8c5cd104",
+    "caf490d38273",
+    "cda529cb6b35",
+    "ce9ec069d8c7",
+    "d36ae976ad4a",
+    "d5a192fac67f",
+    "d6d74997dc5b",
+    "d760ace37153",
+    "dadee25a9840",
+    "e239501d1224",
+    "ecbc06f5cc70",
+    "f3be63926716",
+    "f4a5d2ecae74",
+    "f9588c469d2c",
+    "fd39dffa68e2"
+   ]
+  },
+  "payload_store": {
+   "names": 435
+  }
+ },
+ "voucher": {
+  "file": "531a423a4318__03165654e70b__38756__0.json",
+  "left": "531a423a4318",
+  "right": "03165654e70b",
+  "seed": 38756,
+  "seat": 0,
+  "cash": [
+   74181,
+   74158
+  ],
+  "step": null
+ }
+}

@@ -320,3 +320,4 @@
   `replay_arm_strictly.py` 住在 `herd_stocking_plan_20260927`（曾写 `nb_gap_attribution_20260927`）。
 - 18 个分支上找不到该卡自己的 `decision.json`（判决写在 `prereg` 的 `status`、或 `results/*.md`、或别处）。
   ⇒ **别把"没有 decision.json"读成"这张卡没结论"**；`tools/replay_catalog.py` 类清点会因此漏判。
+| 藏在压缩块里的公开整包（把全部 notebook 语料按 b85/a85/b64/b32/b16/hex × zlib/lzma/gzip ＋ zip/pickle/marshal 全解一遍后剩下的未持有件） | `DECIDED_BLOB_RECOVERED_PACKAGES_WEAKER` | 11 件对冻结对照 `03165654e70b`、16 簇、带次 38740-38755：5 件判负（最好 −749.5／簇、最差 −1,290.8／簇，全部 ≤ −2se）、2 件与对照**行为等价**（16/16 簇逐位 0.0）、1 件未分辨（−16.0，2se 32.0）、2 件空转臂排除。唯一正号 `531a423a4318` 首测 +87.0／簇 ⇒ **换新带次 38756-38787 复现 +68.0／簇**、合并 **48 簇 +74.3／簇（sd 109.4、2se 31.6、30W/4L/14T、份额 0.625）** ⇒ 方向稳但只有资助线的 11%；且 `tools/fingerprint_v1.py` 固定探针指纹与出货字节逐字符相同 ⇒ 行为等价件不是 challenger，不得占槽。产物 `src/agent/experiments/results/blob_corpus_bundle_screen_20260930/decision.json`，读数 §4.106／§4.107。**前提与边界**：本行只关掉「已解出且已入库」这批；122 个报 NO-AGENT 的标题里 100 个换遍 recipes 仍解不出，那部分不构成「已穷尽」。 |
