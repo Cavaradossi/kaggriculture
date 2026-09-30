@@ -877,3 +877,8 @@ kernel 归并排队（下一卡先按作者去重再派单）。报 `NO AGENT` �
 | `bc80b476d9f3` | prvsiyan/kaggriculture-frontier-the-soil-remembers-rain（第二件） | MODERATE 53 | −1,020.9／簇 判负 |
 | `ecbc06f5cc70` | prvsiyan/kaggriculture-frontier-the-moon-counts-melons（第二件） | DISTINCT 348 | −744.9／簇 判负 |
 
+**标题不等于身份（第 29/30 条，写在第73卡那张表旁边）**：现役 `56700358` 的本体 `03165654e70b`
+（入口 `step1010_step1009_fixed_point_agent`）与第73卡量到 −37,393.4／簇 的 `489f5d197527`
+（入口 `c94_submission_agent`）**同属标题 `flexonafft/kaggriculture-multi-route-farming-agent`**
+（台账 `SUBMISSIONS.md:455` 记的是 120 票／33 票那份重跑）。同一标题两份字节、差 3.7 万／簇 ⇒
+任何人按 kernel 标题读那张表都会把"这一家"读成"这一件"。**身份只有内容哈希，标题只出现在作者栏与路径里。**
