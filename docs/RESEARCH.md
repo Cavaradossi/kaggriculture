@@ -7237,7 +7237,11 @@ ladder 缓存 96 行＝48 簇 < 64 ⇒ 第 3 条允许"补足功效"。三条边
 - `tools/submission_guard.py --role challenger --artifact-id ART-OSS-HARVEST-LEDGER-CLOSURE-20260930
   --behavior-fingerprint <实测指纹> --registry replay_catalog/submission_artifacts.json <归档>` ⇒
   **exit 0、`reason: "new challenger package and behavior fingerprint"`** ⇒ **上传路是开的**。
-  先前"被固定指纹去重挡死"的说法**不成立，就地更正**：在槽提交 `56700358` 在登记表里没有带指纹的行可供碰撞。
+  先前"被固定指纹去重挡死"的说法，**在注册表当前状态下**不成立：在槽提交 `56700358` 在登记表里没有带指纹的行可供碰撞。
+  **（16:4xZ 二次更正，就地留痕：上面这句只对"注册表缺行"这个状态成立，不能读成"那条说法是错的"。
+  §4.131 把缺的那一行补进一份注册表副本后再跑同一命令，守卫就答 `allowed: false`、
+  `reason: "challenger behavior fingerprint matches a prior artifact"` ⇒ 那条说法是**状态相关**的：
+  先补行再上传，候选就会被失明指纹判成重复。两次实跑的输出都记在 §4.131。）
 - `tools/fingerprint_v1.py` 对候选与在槽给出**同一个** digest `fingerprint_v1:41dbd2fc638334de:00f0d8ad84d71333`，
   而这两份字节在 128 局上被分开到 0.7188 [0.5987, 0.8141] ⇒ **指纹 v1 是"假等价"仪器**：它只对 `"pass"` 对手、
   两个 seed 探针，凡是在这两局里行为相同的字节都同指纹。它**不能**用来判"行为等价"，只能用来判"这两局里没差别"。
@@ -7401,4 +7405,34 @@ ladder 缓存 96 行＝48 簇 < 64 ⇒ 第 3 条允许"补足功效"。三条边
 则必须带着 §4.126／§4.129 的配对读数交操作者裁定，**不许**为了绕过守卫而删行或改指纹。
 这条顺序与其理由已写进 `docs/SUBMIT_CHECKLIST.md` 的既有检查项（措辞不带日期与提交号，保持该文件的永久性）。
 
-**本轮不做的**：不上传、不补注册表行、不翻 `restore_eligible`、不 push——第 17 条全部归操作者。
+**两次实跑把上面第 3 点从"推断"变成"实测"（16:4xZ，注册表本体未被修改，第二跑用的是一份副本）**：
+
+| 注册表状态 | 命令（`archive` 位置参数放在**最前**） | 守卫输出 |
+|---|---|---|
+| 现状：36 行，**没有**在槽件的行 | `submission_guard.py dist/candidate-blobstep1009-531a423a4318.tar.gz --role challenger --artifact-id ART-OSS-HARVEST-LEDGER-CLOSURE-20260930 --behavior-fingerprint fingerprint_v1:41dbd2fc… --registry replay_catalog/submission_artifacts.json --latest-two 56700358 56683565` | **`allowed: true`**，`reason: "new challenger package and behavior fingerprint"` |
+| 副本：把在槽件那一行**先**补进去（37 行） | 同一条命令，只把 `--registry` 换成那份副本 | **`allowed: false`**，`reason: "challenger behavior fingerprint matches a prior artifact"`，`duplicate_artifact_ids` 指向在槽件 |
+
+⇒ 顺序不是风格问题，是**能不能上传**的问题：**先上传候选，再补两行**；已经先补了行的，就带着 §4.126／§4.129 的配对读数交操作者，
+**不许**删行或改指纹来过守卫。补完两行之后还有第二层后果：`current_incumbent_artifact_id` 现为 **null**
+（注册表原文："submission_guard refuses every restore while this pointer is null, which is intentional"），
+而两份字节的指纹在去重里已登记 ⇒ **今晚之后这两份都无法再以 challenger 身份重传，也无法 restore**，
+除非操作者同时指定 `current_incumbent_artifact_id`。要不要补行、补几行、指不指定 incumbent，**三件都归操作者**。
+
+**顺带量到的一个 CLI 陷阱**：`--latest-two` 是贪婪的 `nargs='*'`，把跟在后面的 `archive` 位置参数**吞掉**，
+表现为 usage 报错（exit 2）而不是"少了一个参数"⇒ 位置参数必须写在所有 `--flag` **之前**。已记进项目记忆。
+
+**`anchor_submission_ids` 是 10 天前的**：注册表里 `anchor_submission_ids: ['56383801', '56380573']`、
+`anchor_captured_at: 2026-09-20T06:46:54+00:00`，而 16:00:40Z 现读的真实 latest-two 是 `56700358` 与 `56683565`。
+`tools/submission_guard.py` **不读**这个字段（它只从调用者的 `--latest-two` 取，并从注册表取 `current_incumbent_artifact_id`），
+所以这是一个**过期但不影响门禁**的记录项；本卡不改它，只把差值写在这里，改与不改归操作者。
+
+**重建可复现性的正面证据**：`dist/candidate-fixedpoint-03165654e70b.tar.gz`（650,796 B、archive sha256
+`cb794edb91c9eec2f21235a38b07426958ec77974120a6dbf1e7b5f3675d419b`、成员 `['main.py']`、载荷
+`03165654e70bd04479a1db776f58146531c320e622db09b9e59ae0a4353c7b82`）与本轮用 `--file-agent`＋`--expect-entry`
+重建出来的归档**逐位相同**，且该 sha256 与 `docs/SUBMISSIONS.md` 里已上传那一行登记的值相同。
+候选侧同样：`dist/candidate-blobstep1009-531a423a4318.tar.gz`（653,858 B、`ba2191ac7a2f5ab9d8c8a2ad5fd220485709eaebe8bb6abaf8c96e006467a08d`、
+载荷 `531a423a43184bc5864714189595ec1dbbe3c873de48691b0ebd32fa0a2359bb`）与重建件逐位相同。
+注意 `dist/` 下这两份**未被 git 跟踪**（`git ls-files dist` 只有 2 个 oss-refresh 件）⇒ 身份靠 `member_main_sha256` 断言，不靠跟踪文件。
+
+**本轮不做的**：不上传、不补注册表行、不翻 `restore_eligible`、不 push、不改 `anchor_submission_ids`——第 17 条全部归操作者。
+
