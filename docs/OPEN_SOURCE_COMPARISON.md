@@ -746,3 +746,27 @@ Solution -> controlled result -> Conclusion`：静态结构只生成待测候选
 `guruprasaathas111/kaggriculture-top-2-master-engine-v4`（80 票，09-27）、`lynnsakurai/farmer-john-and-the-idle-seller`（50 票，09-27）、
 `kunaldesale2408/kaggriculture-2026-v1`（25 票，**09-30 仍在重跑**）四份含 b85 载荷但
 `tools/kernel_payload_unpack.py` 仍取不出 agent。本轮修好的两种形状之外还有未覆盖形状，尚未定位。
+
+### 2026-09-30 本地 1,082 个 notebook 全量解包入库（作者+版本，按第 29 条回写；0 份胜出）
+
+解包器 `tools/kernel_payload_unpack.py`；去重仪器 `tools/payload_near_duplicate_census.py`（行多重集对称差，行尾与行序不算差）。
+产物：`.research/corpus_unpack_20260930/`（157 个不同字节）、`.scratch/near_duplicate_census_20260930.json`。
+≥100 kB 的 80 份分类：**27 已持有 / 14 旋钮变体 / 5 近变体 / 12 中等 / 22 DISTINCT**。以下 12 份 DISTINCT 大件全部入库并对 `03165654e70b` 各量了一条 16 簇边，**全部更弱**（`RESEARCH §4.97`）：
+
+| 作者/包（notebook） | sha256[:12] | 行数 | 入口 | margin/簇 vs `03165654e70b` | 判读 |
+|---|---|---|---|---|---|
+| leoprovorov/god-s-mode-hacked-stores 系 farmer-john-and-the-wheat-sell | `a91efdd0fb1c` | 7,596 | `guarded_agent` | −895.0（2W/14L） | 更弱 |
+| haideptry/the-2965-master-hybrid-engine（09-28 重跑，72 票） | `cda529cb6b35` | 7,374 | `kaggle_submission_agent` | −1,107.4（0W/16L） | 更弱 |
+| 同上第二入口 | `93831c18a43c` | 7,216 | `_33_knock_agent` | −1,070.4（0W/16L） | 更弱 |
+| pipe19-sale-advance-overflow | `111863bd708c` | 7,118 | `agent` | −1,079.5（0W/16L） | 更弱 |
+| dmitriigluzdov/more-wheat-smarter-sales（09-22，37 票） | `3ad1863592a8` | 6,957 | `e410_agent` | −714.5（1W/15L） | 更弱 |
+| 同上第二入口 | `853d6df99682` | 6,900 | `agent` | −968.2（0W/16L） | 更弱 |
+| arsgorynich?/autonomous-ai-farming-agent（09-24，18 票） | `2993cf9241b4` | 6,852 | `_cxd_agent` | −750.5（0W/16L） | 更弱 |
+| lynnsakurai/farmer-john-and-the-idle-seller（09-27，50 票） | `1cb133e934e3` | 6,850 | `agent` | −769.6（0W/16L） | 更弱 |
+| autonomous-ai-farming-agent 第二入口 | `a701d59e5d53` | 6,759 | `_cxd_agent` | −929.4（0W/16L） | 更弱 |
+| pipe15-two-layers | `ce9ec069d8c7` | 6,001 | `agent` | −1,553.9（0W/16L） | 更弱 |
+| a-wonderful-life | `caf490d38273` | 5,997 | `agent` | −1,545.9（0W/16L） | 更弱 |
+| kaggriculture-yummers | `2f96c7337019` | 5,824 | `agent` | −1,900.8（0W/16L） | 更弱 |
+
+同一轮从他人包里读出的、我们没有的机制名（不是强度证据，是待议清单）：开局护栏 `_ig_guard_opening`/`_gi_guard_opening`、延迟周期门 `_gc_gate_delayed_cycle`/`_gc_repair_opening`、订单垫资与溢出修补 `_r148_atomic`/`_r148_overflow`/`_r148_same_stock`/`_r148_seed_prefund`、按日城镇需求 `_or3_demand_per_day`。其中前三组正面撞上 `RESEARCH §4.62`／`CLOSED_AXES` §四 277／§二 95 三条已判负行。
+仍未取到 agent 字节的 notebook（解包器缺口，没装作扫完）：`god-s-mode-hacked-stores`、`top-2-master-engine-v4`、`multi-route-farming-agent`、`game-theoretic-master-discrete-optimization`、`the-2965-master-hybrid-engine` 载荷分支、`x-ray-your-agent`、`what-2600-farms-do-differently`。
