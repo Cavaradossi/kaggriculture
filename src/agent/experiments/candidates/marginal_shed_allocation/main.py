@@ -899,15 +899,22 @@ class Chassis:
                 pool[item] = avail
         params = _marginal_params(view.market_params)
         walked = {item: _int(view.inventory.get(item, 0)) for item in pool}
-        spent = {}
-        added = False
+        plan = []
         for item, price in _marginal_unit_order(pool, walked, params):
-            if shortfall <= 0 or price < cfg["min_sell_price"]:
+            if shortfall <= 0 or view.prices.get(item, 0) < cfg["min_sell_price"]:
                 break
-            if self._add_sell(action, item, 1, cfg["max_orders"]):
-                shortfall -= price
-                spent[item] = spent.get(item, 0) + 1
+            if plan and plan[-1][0] == item:
+                plan[-1][1] += 1
+                plan[-1][2] += price
+            else:
+                plan.append([item, 1, price])
+            shortfall -= price
+        added = False
+        for item, qty, value in plan:
+            if self._add_sell(action, item, qty, cfg["max_orders"]):
                 added = True
+            else:
+                shortfall += value
         if added:
             sells = [o for o in market if o and o[0] == "SELL"]
             others = [o for o in market if not (o and o[0] == "SELL")]
@@ -957,7 +964,6 @@ class Chassis:
             return
         reserve = {it: max(0, self.future_sells(route, it, step + 1)) for it in PRODUCTS}
         params = _marginal_params(view.market_params)
-        spent = {}
         for phase in (0, 1):
             if needed <= 0:
                 break
@@ -966,17 +972,25 @@ class Chassis:
                 room = view.shed.get(item, 0) - planned_sells.get(item, 0)
                 if phase == 0:
                     room -= reserve[item]
-                if room - spent.get(item, 0) > 0 and view.prices.get(item, 0) >= 1:
-                    pool[item] = room - spent.get(item, 0)
-            walked = {item: _int(view.inventory.get(item, 0)) + spent.get(item, 0) for item in pool}
+                if room > 0 and view.prices.get(item, 0) >= 1:
+                    pool[item] = room
+            if not pool:
+                continue
+            walked = {item: _int(view.inventory.get(item, 0)) for item in pool}
+            plan = []
             for item, price in _marginal_unit_order(pool, walked, params):
                 if needed <= 0 or price < 1:
                     break
-                if not self._add_sell(action, item, 1, cfg["max_orders"]):
-                    continue
-                planned_sells[item] = planned_sells.get(item, 0) + 1
-                spent[item] = spent.get(item, 0) + 1
+                if plan and plan[-1][0] == item:
+                    plan[-1][1] += 1
+                else:
+                    plan.append([item, 1])
                 needed -= 1
+            for item, qty in plan:
+                if self._add_sell(action, item, qty, cfg["max_orders"]):
+                    planned_sells[item] = planned_sells.get(item, 0) + qty
+                else:
+                    needed += qty
 
     # ---- layer: clamp_sells ---------------------------------------------------
     @staticmethod
