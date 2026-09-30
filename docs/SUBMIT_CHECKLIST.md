@@ -62,11 +62,12 @@ than one submission. Readings on a submission still generating episodes are mid-
   前者对后者在 64 簇里输 63 簇、每簇少约九千金币。带次、簇数、Wilson 区间与逐簇分布都在
   `docs/RESEARCH.md` 的判定段，`docs/CLOSED_AXES.md` 的行名是
   `DECIDED_DEFAULT_ENTRY_IS_FAR_WEAKER_THAN_THE_IN_SLOT_BYTE`。
-- 拿在槽载荷去现打包也走不通：`tools/package.py --file-agent <载荷>` 会被它自己的入口检查拒
-  （它要求最后一个绑定的可调用对象是 `agent(observation, configuration)`，而在槽血统的入口名不是这个），
-  **但归档文件在检查之前就已经写出去了**，里面只有 `main.py`，缺 `actions.json` 与 `LICENSE.txt`
-  （运行时规则第 1 条要求三件都在）⇒ 一次失败的重建会在磁盘上留下一个"看起来像包"的残缺归档。
-- 所以要再传在槽血统：用注册表里登记的那份既有归档，**不要现打包**。
+- 重建是可行的，但**必须显式声明入口名**：`tools/package.py --file-agent <载荷> --expect-entry <入口名>`
+  （Kaggle 取的是最后一个被绑定的可调用对象，与它叫什么名字无关；在槽血统的入口名不是 `agent`，
+  所以缺省检查会拒）。载荷自己不带 `agent` 这个名字绑定时再加 `--declare-agent-name`。
+- **失败的构建会在磁盘上留下一个"看起来像包"的残缺归档**：入口检查在写归档**之后**才跑，
+  被拒的那次仍然写出了只含 `main.py` 的 tar，缺 `actions.json` 与 `LICENSE.txt`
+  （运行时规则第 1 条要求三件都在）⇒ 构建失败后必须删掉那个文件，或至少先验成员再谈上传。
 - 上传前用一条命令查两件事（只读，不上传）：归档成员三件齐；包内 `main.py` 的 sha256 前 12 位
   等于注册表里那条 artifact 登记的载荷身份。
 
@@ -78,3 +79,8 @@ than one submission. Readings on a submission still generating episodes are mid-
   与注册表登记的载荷身份逐字相同。**任一不符就不要上传。** 比的是包内 `main.py` 的字节哈希，
   不是 tar 的哈希（tar 哈希随时间戳变，比不出身份）。
 - 这一步之后才轮到既有的 guard／指纹／`--confirm-restore` 流程；顺序颠倒就等于让"自洽但传错"的包过关。
+- **指纹相同不等于行为相同。** `tools/fingerprint_v1.py` 的定义是"对 `"pass"` 对手、两个 seed、
+  取双方动作流做 sha256"，所以两份只在"面对真对手"或"季末"才分歧的字节会得到**逐字相同**的指纹，
+  而它们在天梯上可以是 30 胜／15 平／3 负的关系。⇒ 指纹碰撞只能当作"这套探针分不开它们"，
+  不能当作"行为等价"；去重据此拒绝一件时，**把冲突连同已有的对局读数一起交操作者裁定，不要绕过守卫**，
+  也不要把它当成"这件是重复件"的证据写进台账。
