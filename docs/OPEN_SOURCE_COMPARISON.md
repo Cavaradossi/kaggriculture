@@ -723,3 +723,26 @@ Solution -> controlled result -> Conclusion`：静态结构只生成待测候选
 第 1(a) 条闸门 `GATE OPEN`。它已经作为第 10 个字节进本轮候选筛选（带次 38000-38023 对 `36812d632b18`）。
 
 | `arsgorynich/herd-safe-v3` | `4f8637a3e333` | Kaggle kernel（榜上第 333／2260.2，读数 2026-09-30T03:4xZ） | **已整包打包为可上传候选**：`dist/candidate-herdsafe-v3-4f8637a3e333.tar.gz`（616.9 KiB，1 成员，入口 `herdsafe_forecast_agent/2`，冒烟 ok，行为指纹 `fingerprint_v1:8ff1f8d230d96523:93c8f446551f1742` 对 CRLF/LF 两版一致），`submission_guard.py` 判 `allowed:true`；三条边：+758.8/簇 vs 在槽 e9f4、+37.3 vs valve-off（未分辨）、−968 对它输给 v9-3（3W/21L）| `RESEARCH §4.90` |
+
+## 2026-09-30 冻结后作者仍在更新的 notebook 挖出的整包入库（第 29 条：按「作者＋版本」，身份＝内容哈希）
+
+抓取与登记时刻：2026-09-30T05:5xZ。列举证据 `git show main:.scratch/kernel_moves_20260930.json`（工作区外，
+本次登记以本表为准）；判定证据 `docs/RESEARCH.md` 4.92。**去重规则本轮升级**：哈希相同＝同一字节；
+**行为相同＝同一对象**（同一对手、同一种子、同座位下 cash 数组逐位相同即判同一对象，不再单独成行）。
+
+| 作者／版本 | 内容哈希 | 来源 notebook 与重跑时刻（票数） | 字节／入口（按末位可调用取） | 行为去重判定 | 测量状态 |
+| --- | --- | --- | --- | --- | --- |
+| `flexonafft/kaggriculture-multi-route-farming-agent` ＝ `guruprasaathas111/game-theoretic-master-discrete-optimization`（两位作者同一份字节） | `03165654e70b` | 120 票（09-29 重跑）／33 票（09-29 重跑） | 1,148,715 B／9,263 行／`step1010_step1009_fixed_point_agent` | 与 `63dde9e4f73e` **128/128 行 cash 逐位相同**⇒ 同一行为体；step1010 相对 step1009 惰性 | **对 v9-3 64 簇 −529.0/簇（v9-3 负）**，带次 38564-38627；复现与第二边进行中 |
+| `haideptry/the-2965-master-hybrid-engine` | `63dde9e4f73e` | 72 票（09-28 重跑） | 1,196,118 B／10,137 行／`step1009_step1008_fortyfirst_final_fixedsell_closure_agent` | 与上一行同一行为体，登记合并、不重复计为两个候选 | 同上（同一对象的第二个字节名） |
+| `dmitriigluzdov/kaggriculture-more-wheat-smarter-sales` | `7ac1a2545ea2` | 37 票（09-22 重跑） | 1,040,401 B／7,035 行／`rescue_agent` | 与 `d5a192fac67f` 128/128 行相同；且 margin 与基座 `80b97ae30c0f` 的 +946.5/簇 相容 ⇒ **基座那一族**，非新候选 | 对 v9-3 64 簇 +930.8（v9-3 胜），带次 38500-38563 |
+| `arsgorynich/kaggriculture-v40-challenger` | `d5a192fac67f` | 10 票（09-23 重跑） | 1,043,090 B／7,088 行／`agent` | 与上一行同一行为体（`_MWB` 空闲步建栏执行器在这 128 局里没留下后果） | 对 v9-3 64 簇 +930.8（v9-3 胜） |
+
+**非 agent 的解包结果（登记但不作为可提交件）**：`219fa8e7267d` 27,082 B 入口 `tb_seats`
+（georgymamarin/what-2600-farms-do-differently，榜分析脚本）；`389fe2687ac7` 11,918 B 入口 `show_motion`
+（tetsutani/demand-preserving-turn-sale-timing）；`b54f638e4e7c` 11,591 B 入口 `validate_archive`
+（ashok205/top10-replay-dataset-archive）；`1cf8ee8639a3` 8,009 B 入口 `med`（destbreso/x-ray-your-agent）。
+
+**仪器缺口，按"不许装作扫完"登记**：`leoprovorov/god-s-mode-hacked-stores`（91 票，09-29 重跑）、
+`guruprasaathas111/kaggriculture-top-2-master-engine-v4`（80 票，09-27）、`lynnsakurai/farmer-john-and-the-idle-seller`（50 票，09-27）、
+`kunaldesale2408/kaggriculture-2026-v1`（25 票，**09-30 仍在重跑**）四份含 b85 载荷但
+`tools/kernel_payload_unpack.py` 仍取不出 agent。本轮修好的两种形状之外还有未覆盖形状，尚未定位。

@@ -64,13 +64,40 @@ def split_sections(text):
     return [text[:marks[0]]] + [text[start:end] for start, end in zip(marks, marks[1:] + [len(text)])]
 
 
-def count_research_mentions(text, tokens, sections=30):
-    """How many of the highest-numbered `sections` name every token, i.e. report this edge.
+def _names_pair_within(body, tokens, window):
+    """True when some `window`-character span of this section names every token.
+
+    Section membership alone is not the statement "this pair was compared": a census paragraph that
+    lists ten hashes in ten bullets would otherwise block every new edge between any two of them.
+    Measured 2026-09-30, when the first candidate to beat v9-3 was blocked by my own write-up.
+    """
+    hits = [[m.start() for m in re.finditer(re.escape(token), body)] for token in tokens]
+    if any(not positions for positions in hits):
+        return False
+    marks = sorted((position, index) for index, positions in enumerate(hits) for position in positions)
+    covering = {}
+    left = 0
+    for right_position, index in marks:
+        covering[index] = covering.get(index, 0) + 1
+        while len(covering) == len(tokens):
+            if right_position - marks[left][0] <= window:
+                return True
+            drop = marks[left][1]
+            covering[drop] -= 1
+            if not covering[drop]:
+                del covering[drop]
+            left += 1
+    return False
+
+
+def count_research_mentions(text, tokens, sections=30, window=400):
+    """How many of the highest-numbered `sections` report this edge, i.e. name every token together.
 
     Number, not position: RESEARCH.md is not ascending - recent cards get inserted above older ones -
     so a tail window reads mid-age sections and returned 0 mentions on 2026-09-30 for an edge that was
     registered the same morning. That made this half of the gate fail open exactly where it exists to
-    fire. Counting any single token would over-close it, so a section must name them all.
+    fire. Counting any single token would over-close it, so a section must name them all, within one
+    comparison rather than anywhere in the file.
     """
     headings = list(HEADING_RE.finditer(text))
     if not headings:
@@ -81,7 +108,7 @@ def count_research_mentions(text, tokens, sections=30):
     for i in set(ranked[-int(sections):]):
         stop = headings[i + 1].start() if i + 1 < len(headings) else len(text)
         body = text[headings[i].start():stop]
-        if all(token in body for token in tokens):
+        if _names_pair_within(body, tokens, window):
             total += 1
     return total
 
@@ -94,13 +121,18 @@ def required_clusters(sd, funding_line):
 
 
 def gate_decision(cache_rows, research_mentions, planned_clusters, needed_clusters,
-                  existing_clusters=0, continue_underpowered=False):
+                  existing_clusters=0, continue_underpowered=False, band_replication=False):
     """(allowed, reasons): every check that can block is named, and none of them is a shrug.
 
     `continue_underpowered` is the one case rule 3 permits rather than forbids: an edge already
     played below the 64-cluster bar answers the same question but has not settled it, so buying the
     remaining clusters is the point of the bar. Without this mode the legal repeat is refused and
     the practical answer is to skip the gate, which is how gates die.
+
+    `band_replication` is rule 3's other permitted job: re-measuring a settled edge on a NEW seed
+    band, which is how a band-specific reading gets falsified. It needs the same bookkeeping as the
+    continuation - a declared band, and clusters bought again - so it refuses a repeat on the band
+    the edge was already read on rather than trusting the caller's word about which band is new.
     """
     reasons = []
     if continue_underpowered:
@@ -111,6 +143,13 @@ def gate_decision(cache_rows, research_mentions, planned_clusters, needed_cluste
                            % (existing_clusters, REPEAT_BAR_CLUSTERS))
         elif planned_clusters < REPEAT_BAR_CLUSTERS:
             reasons.append("a continuation must be planned to at least %d clusters, got %d"
+                           % (REPEAT_BAR_CLUSTERS, planned_clusters))
+    elif band_replication:
+        if not cache_rows:
+            reasons.append("there is nothing to replicate: this pair has no rows in the cache, so "
+                           "declare it a first reading instead")
+        elif planned_clusters < REPEAT_BAR_CLUSTERS:
+            reasons.append("a band replication must be planned to at least %d clusters, got %d"
                            % (REPEAT_BAR_CLUSTERS, planned_clusters))
     else:
         if cache_rows:
@@ -162,6 +201,9 @@ def main(argv=None):
     parser.add_argument("--continue-underpowered", action="store_true",
                         help="declare this run as completing an edge already played below %d clusters"
                              % REPEAT_BAR_CLUSTERS)
+    parser.add_argument("--declare-band-replication", action="store_true",
+                        help="declare this run as rule 3's other allowed repeat: the same edge "
+                             "re-measured on a NEW seed band")
     args = parser.parse_args(argv)
 
     sd, spread_source = args.sd, "given"
@@ -183,7 +225,8 @@ def main(argv=None):
     mentions = count_research_mentions(read_research(args.ref), [args.left, args.right], args.sections)
     allowed, reasons = gate_decision(rows, mentions, args.planned_clusters, needed,
                                      existing_clusters=clusters,
-                                     continue_underpowered=args.continue_underpowered)
+                                     continue_underpowered=args.continue_underpowered,
+                                     band_replication=args.declare_band_replication)
     print("cache rows %d | clusters %d | RESEARCH mentions in last %d sections of %s: %d"
           % (rows, clusters, args.sections, args.ref, mentions))
     for reason in reasons:

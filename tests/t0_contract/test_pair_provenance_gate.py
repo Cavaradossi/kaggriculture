@@ -18,6 +18,43 @@ from tools.pair_provenance_gate import (
 )
 
 
+def test_a_prose_list_naming_both_hashes_is_not_reported_as_the_edge_being_reported():
+    """A census paragraph that lists ten hashes must not block a genuinely new edge between two of them.
+
+    Measured 2026-09-30: the first real candidate found against v9-3 was blocked because a write-up
+    named its hash in one bullet and a different opponent's hash in another, hundreds of characters
+    apart. Section membership is not the same statement as "this pair was compared".
+    """
+    filler = "".join("- filler %02d reports its own edge with a long sentence about margins and " \
+                     "clusters and seeds so the paragraph is realistically wide\n" % i for i in range(12))
+    text = "### 4.1 census\n\n- `aaaabbbbcccc` beat the field\n\n%s\n- `ddddddddeeee` beat others\n" % filler
+    assert len(filler) > 400
+    assert count_research_mentions(text, ["aaaabbbbcccc", "ddddddddeeee"], sections=30) == 0
+
+
+def test_a_comparison_sentence_naming_both_hashes_is_reported_as_the_edge():
+    text = "### 4.1 edge\n\n`aaaabbbbcccc` 对 `ddddddddeeee` 是 +946/簇。\n"
+    assert count_research_mentions(text, ["aaaabbbbcccc", "ddddddddeeee"], sections=30) == 1
+
+
+def test_a_declared_band_replication_is_allowed():
+    """Rule 3's other permitted repeat: a settled edge re-measured on a NEW seed band.
+
+    Without this mode the sanctioned falsification of a band-specific reading is blocked by the tool
+    that exists to enforce the rules, which pushes the honest path back to skipping the gate.
+    """
+    allowed, reasons = gate_decision(cache_rows=128, research_mentions=1, planned_clusters=64,
+                                     needed_clusters=37, existing_clusters=64, band_replication=True)
+    assert allowed, reasons
+
+
+def test_a_replication_claim_on_an_unmeasured_edge_is_refused():
+    allowed, reasons = gate_decision(cache_rows=0, research_mentions=0, planned_clusters=64,
+                                     needed_clusters=37, band_replication=True)
+    assert not allowed, reasons
+    assert "nothing to replicate" in reasons[0]
+
+
 def test_continuing_an_underpowered_reading_is_allowed():
     """Rule 3 bars a *third* reading of a settled edge, not the completion of an unresolved one.
 
