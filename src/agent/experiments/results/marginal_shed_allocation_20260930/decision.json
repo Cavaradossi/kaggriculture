@@ -1,0 +1,106 @@
+{
+ "card": "CARD-MARGINAL-SHED-ALLOCATION-20260930",
+ "verdict": "DECIDED_MARGINAL_ALLOCATION_STRIPS_INPUT_STOCK",
+ "class": "PRODUCTION_CANDIDATE",
+ "candidate_bytes": [
+  "d18fcd1f7a67",
+  "aad11928a5a5"
+ ],
+ "control_bytes": "03165654e70b",
+ "examiner_bytes": "a4a563c66ea8",
+ "band": "118000-118063",
+ "clusters_per_edge": 64,
+ "seats": 2,
+ "engine_games_used": 644,
+ "waste_games": 224,
+ "edges": [
+  {
+   "clusters": 64,
+   "mean": -12753.1,
+   "sd": 34747.5,
+   "se": 4343.4,
+   "two_se": 8686.9,
+   "negative_share": 0.125,
+   "win_share": 0.0,
+   "wilson": [
+    0.0,
+    0.056626022971156334
+   ],
+   "p25": 0.0,
+   "p75": 0.0,
+   "min": -127360.0,
+   "max": 0.0,
+   "band": "118000-118063",
+   "verdict": "RESOLVED_WORSE",
+   "right": "03165654e70b",
+   "independent_recomputation_agrees": true
+  },
+  {
+   "clusters": 64,
+   "mean": -12220.7,
+   "sd": 34956.1,
+   "se": 4369.5,
+   "two_se": 8739.0,
+   "negative_share": 0.25,
+   "win_share": 0.75,
+   "wilson": [
+    0.6318349082561628,
+    0.8398520802582591
+   ],
+   "p25": -56.0,
+   "p75": 874.0,
+   "min": -127267.0,
+   "max": 2053.0,
+   "band": "118000-118063",
+   "verdict": "RESOLVED_WORSE",
+   "right": "a4a563c66ea8",
+   "independent_recomputation_agrees": true
+  },
+  {
+   "clusters": 64,
+   "mean": 0.0,
+   "sd": 0.0,
+   "se": 0.0,
+   "two_se": 0.0,
+   "negative_share": 0.0,
+   "win_share": 0.0,
+   "wilson": [
+    0.0,
+    0.056626022971156334
+   ],
+   "p25": 0.0,
+   "p75": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "band": "118000-118063",
+   "verdict": "UNRESOLVED_AT_THIS_POWER",
+   "right": "d18fcd1f7a67",
+   "independent_recomputation_agrees": true
+  }
+ ],
+ "firing": {
+  "03165654e70b": {
+   "fired": 8,
+   "clusters": 64
+  },
+  "a4a563c66ea8": {
+   "fired": 64,
+   "clusters": 64
+  },
+  "d18fcd1f7a67": {
+   "fired": 0,
+   "clusters": 64
+  }
+ },
+ "attribution_replay": {
+  "worst_seed": 118019,
+  "first_divergent_day": 18,
+  "finals": {
+   "worst/d18fcd1f7a67": 27823,
+   "worst/03165654e70b": 155183,
+   "best/d18fcd1f7a67": 24208,
+   "best/03165654e70b": 92973
+  }
+ },
+ "next_object": "reserve the coming days' consumption (item_need) before allocating the rest by marginal price"
+}
