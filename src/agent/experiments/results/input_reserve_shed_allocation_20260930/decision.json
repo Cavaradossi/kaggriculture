@@ -1,0 +1,86 @@
+{
+ "card_id": "CARD-INPUT-RESERVE-SHED-ALLOCATION-20260930",
+ "recorded_at": "2026-09-30T14:08:00Z",
+ "candidate_sha12": "10174c135aa8",
+ "candidate_bytes": "src/agent/experiments/candidates/input_reserve_shed_allocation/main.py",
+ "single_change": "_room_guard additionally reserves the input stock the next day's plan consumes (_block_requirements item_need minus what is already in hands) before ranking the disposal pool by marginal price",
+ "frozen_controls": ["03165654e70b", "aad11928a5a5", "a4a563c66ea8"],
+ "design": {
+  "seed_band": "118200-118263",
+  "clusters": 64,
+  "seats": "mirrored pair, averaged within cluster",
+  "unit": "coins per cluster (candidate minus control)",
+  "engine_games": 384,
+  "workers": 3,
+  "error_rows": 0
+ },
+ "edges": [
+  {
+   "right": "03165654e70b",
+   "role": "incumbent in-slot byte (promotion control)",
+   "clusters": 64,
+   "mean": -14339.4,
+   "sd": 36181.2,
+   "se": 4522.7,
+   "two_se": 9045.3,
+   "negative_cluster_share": 0.141,
+   "negative_clusters": 9,
+   "cluster_win_share": 0.0,
+   "wilson_95": [0.0, 0.0566],
+   "p25": 0.0,
+   "p75": 0.0,
+   "worst_cluster": -118979.5,
+   "nonzero_clusters": 9,
+   "verdict": "RESOLVED_WORSE",
+   "stop_condition_applied": "mean <= -2se => judged negative, no extra seed band"
+  },
+  {
+   "right": "a4a563c66ea8",
+   "role": "cross-family examiner (pipe18)",
+   "clusters": 64,
+   "mean": -13990.3,
+   "sd": 36658.4,
+   "se": 4582.3,
+   "two_se": 9164.6,
+   "negative_cluster_share": 0.297,
+   "negative_clusters": 19,
+   "cluster_win_share": 0.703,
+   "wilson_95": [0.5823, 0.8010],
+   "p25": -127.0,
+   "p75": 788.0,
+   "best_cluster": 2084.0,
+   "worst_cluster": -120602.5,
+   "verdict": "RESOLVED_WORSE",
+   "ruler_conflict_for_operator": "coins negative while cluster win share 0.703; 45 clusters win by <= +2,084 and 19 collapse to ~-120,000"
+  },
+  {
+   "right": "aad11928a5a5",
+   "role": "card-76 byte, mechanism isolation",
+   "clusters": 64,
+   "mean": 0.0,
+   "sd": 0.0,
+   "se": 0.0,
+   "two_se": 0.0,
+   "negative_cluster_share": 0.0,
+   "nonzero_clusters": 0,
+   "verdict": "EXACTLY_ZERO_ON_ALL_64_CLUSTERS",
+   "meaning": "the reserve block added by this card never changed a posted order in any of the 64 worlds"
+  }
+ ],
+ "retractions": [
+  {
+   "statement_retracted": "CARD-MARGINAL-SHED-ALLOCATION-20260930 attributed its loss to the marginal ordering selling the feed stock, so the herd escaped and there was nothing left to sell",
+   "why": "this card added exactly that constraint and is byte-for-byte indistinguishable in outcome (0.0 on all 64 clusters), and card 76's own recorded replay shows the candidate sold LESS wheat (427 vs 814 units) and fewer units overall (1,063 vs 2,247) in the diverging world",
+   "what_survives": "the two negative edges of card 76 (-12,753.1 and -12,220.7 coins per cluster) and of this card (-14,339.4 and -13,990.3); the cause of the ~-100,000 per firing cluster is NOT located",
+   "evidence": "src/agent/experiments/results/marginal_shed_allocation_20260930/daily_probe.json (seed 118019 sell counts)"
+  }
+ ],
+ "family_status": "DECIDED_MARGINAL_ALLOCATION_FAMILY_CLOSED_CAUSE_UNLOCATED",
+ "voucher_rows": [
+  "10174c135aa8__03165654e70b__118200__0.json cash=[102266,102266] left=candidate",
+  "10174c135aa8__a4a563c66ea8__118200__0.json cash=[101408,103002] left=candidate",
+  "10174c135aa8__aad11928a5a5__118200__0.json cash=[102266,102266] left=candidate"
+ ],
+ "ladder_cache": "D:/project/kaggriculture/.research/oss_reproduce_20260921/ladder (384 rows written by this card)",
+ "next_question_not_executed": "which step pushes the incumbent's own season-end cash below ~40,000 (tail distribution of losing worlds), not how to sell at a higher price"
+}
