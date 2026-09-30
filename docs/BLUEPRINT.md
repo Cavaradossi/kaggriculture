@@ -434,7 +434,7 @@ replay_catalog/
 | `smoke720.py` | 真入口跑满 720 回合、DONE、非全 PASS | `python tools/smoke720.py` |
 | `kaggle_cli.py` | Kaggle CLI 唯一封装（含 `NO_PROXY` 与 UTF-8 中继）；既是 API 也可当转发器 | `python tools/kaggle_cli.py competitions submissions kaggriculture --csv` |
 | `check_seed_band_free.py` | 种子带是否已被消耗（真源 `src/agent/experiments/prereg/seed_registry.json`） | `python tools/check_seed_band_free.py --strict --band <LO-HI>`（`--band` 必填） |
-| `pair_provenance_gate.py` | 开卡前的两道拒绝闸门：这条边是否已在 ladder 缓存/`RESEARCH` 近期小节里量过，以及计划簇数能否分辨资助线（散布来自 `--sd` 或 `--sd-from-edge` 实测，不用记忆值）。**跑任何配对局之前先过它**；拒绝即退出码 1 | `python tools/pair_provenance_gate.py --left <sha12> --right <sha12> --planned-clusters 128 --sd-from-edge <sha12>:<sha12>` |
+| `pair_provenance_gate.py` | 开卡前的两道拒绝闸门：这条边是否已在 ladder 缓存/`RESEARCH` 近期小节里量过，以及计划簇数能否分辨资助线（散布来自 `--sd` 或 `--sd-from-edge` 实测，不用记忆值）。**跑任何配对局之前先过它**；拒绝即退出码 1。简报必须点名对照与对象，所以那份简报一旦合进 main 就会被这条边检自己挡住——`--preregistered-section 4.112` 声明"这一节就是本测量的简报"，仅当该节**不含任何每簇数值**时才免计；缓存里的行永远照拦 | `python tools/pair_provenance_gate.py --left <sha12> --right <sha12> --planned-clusters 128 --sd-from-edge <sha12>:<sha12>` |
 | `run_episode.py` | 双 agent 引擎对跑（发布验证集里那条），按 seed 与步数跑一局并落逐拍结果 | `python tools/run_episode.py --p0 <agent-a> --p1 <agent-b> --seed <seed>` |
 | `replay_io.py` | **不是命令，是库**：录像行读取、`_seat_metrics`（末拍现金、步数、状态）等复用实现；写新脚本前先用它，别自己 parse JSON | `from tools import replay_io` |
 | `provenance_gate.py` | 外部证据可引用性门：`references/` 里每个对外观察文件必须有 `captured_at`/`source`/`kind`，声明与文件字节不符即失败 | `python tools/provenance_gate.py --check`（`--report` 打印条数与不可引清单，`--seed` 重建声明表） |

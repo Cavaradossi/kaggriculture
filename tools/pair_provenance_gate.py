@@ -56,6 +56,10 @@ def count_cache_clusters(cache_dir, left, right):
     return len(seeds)
 
 
+MARGIN_MARKERS = ("／簇", "/簇", "每簇", "per cluster")
+"""Text that only a reported margin carries, so a brief can be told apart from a result."""
+
+
 def split_sections(text):
     """The document as sections, so recency can be judged rather than guessed."""
     marks = [match.start() for match in SECTION_RE.finditer(text)]
@@ -90,7 +94,7 @@ def _names_pair_within(body, tokens, window):
     return False
 
 
-def count_research_mentions(text, tokens, sections=30, window=400):
+def count_research_mentions(text, tokens, sections=30, window=400, preregistered_section=""):
     """How many of the highest-numbered `sections` report this edge, i.e. name every token together.
 
     Number, not position: RESEARCH.md is not ascending - recent cards get inserted above older ones -
@@ -98,6 +102,12 @@ def count_research_mentions(text, tokens, sections=30, window=400):
     registered the same morning. That made this half of the gate fail open exactly where it exists to
     fire. Counting any single token would over-close it, so a section must name them all, within one
     comparison rather than anywhere in the file.
+
+    `preregistered_section` names one section (e.g. "4.112") that is this measurement's own brief. A
+    brief has to state its control and its objects, so once a brief is merged the gate would otherwise
+    refuse the very edge it announced - measured 2026-09-30 on three arrivals registered in section
+    4.112. The exemption is only granted while that section carries no per-cluster number: a section
+    that already reports a margin is a report, not a brief, and still counts.
     """
     headings = list(HEADING_RE.finditer(text))
     if not headings:
@@ -108,8 +118,13 @@ def count_research_mentions(text, tokens, sections=30, window=400):
     for i in set(ranked[-int(sections):]):
         stop = headings[i + 1].start() if i + 1 < len(headings) else len(text)
         body = text[headings[i].start():stop]
-        if _names_pair_within(body, tokens, window):
-            total += 1
+        if not _names_pair_within(body, tokens, window):
+            continue
+        number = "%s.%s" % (headings[i].group(1), headings[i].group(2) or 0)
+        if preregistered_section and number == preregistered_section \
+                and not any(marker in body for marker in MARGIN_MARKERS):
+            continue
+        total += 1
     return total
 
 
@@ -121,7 +136,8 @@ def required_clusters(sd, funding_line):
 
 
 def gate_decision(cache_rows, research_mentions, planned_clusters, needed_clusters,
-                  existing_clusters=0, continue_underpowered=False, band_replication=False):
+                  existing_clusters=0, continue_underpowered=False, band_replication=False,
+                  preregistered_section=""):
     """(allowed, reasons): every check that can block is named, and none of them is a shrug.
 
     `continue_underpowered` is the one case rule 3 permits rather than forbids: an edge already
@@ -156,8 +172,11 @@ def gate_decision(cache_rows, research_mentions, planned_clusters, needed_cluste
             reasons.append("this pair already has %d games in the ladder cache; a new reading must be "
                            "declared as a band replication or a different statistic" % cache_rows)
         if research_mentions:
-            reasons.append("RESEARCH mentions these hashes %d times in its recent sections: the edge is "
-                           "already reported, so cite it or state what is new" % research_mentions)
+            reasons.append("RESEARCH mentions these hashes %d times in its recent sections%s: the edge "
+                           "is already reported, so cite it or state what is new"
+                           % (research_mentions,
+                              "" if not preregistered_section
+                              else " outside the declared brief %s" % preregistered_section))
     if planned_clusters and needed_clusters and planned_clusters < needed_clusters:
         reasons.append("planned clusters %d is under the %d needed to resolve the funding line at 2SE"
                        % (planned_clusters, needed_clusters))
@@ -201,6 +220,10 @@ def main(argv=None):
     parser.add_argument("--continue-underpowered", action="store_true",
                         help="declare this run as completing an edge already played below %d clusters"
                              % REPEAT_BAR_CLUSTERS)
+    parser.add_argument("--preregistered-section", default="",
+                        help="section number of this measurement's own registered brief (e.g. 4.112); "
+                             "its naming of the pair is not a prior report. Refused if that section "
+                             "already carries a per-cluster margin.")
     parser.add_argument("--declare-band-replication", action="store_true",
                         help="declare this run as rule 3's other allowed repeat: the same edge "
                              "re-measured on a NEW seed band")
@@ -222,13 +245,18 @@ def main(argv=None):
 
     rows = count_cache_rows(args.cache_dir, args.left, args.right)
     clusters = count_cache_clusters(args.cache_dir, args.left, args.right)
-    mentions = count_research_mentions(read_research(args.ref), [args.left, args.right], args.sections)
+    mentions = count_research_mentions(read_research(args.ref), [args.left, args.right],
+                                  args.sections, preregistered_section=args.preregistered_section)
     allowed, reasons = gate_decision(rows, mentions, args.planned_clusters, needed,
                                      existing_clusters=clusters,
                                      continue_underpowered=args.continue_underpowered,
-                                     band_replication=args.declare_band_replication)
+                                     band_replication=args.declare_band_replication,
+                                     preregistered_section=args.preregistered_section)
     print("cache rows %d | clusters %d | RESEARCH mentions in last %d sections of %s: %d"
           % (rows, clusters, args.sections, args.ref, mentions))
+    if args.preregistered_section:
+        print("  EXEMPT: section %s is declared as this measurement's own brief; it is only believed "
+              "while that section carries no per-cluster margin" % args.preregistered_section)
     for reason in reasons:
         print("  BLOCKED: %s" % reason)
     print("GATE %s for %s x %s" % ("OPEN" if allowed else "CLOSED", args.left, args.right))

@@ -868,3 +868,12 @@ kernel 归并排队（下一卡先按作者去重再派单）。报 `NO AGENT` �
 "公开语料里没有更强的整包"这句话现在的支撑是：第71卡 11 件（5 件判负、2 件与出货字节**行为等价**、1 件未分辨、2 件空转臂、
 1 件正号 +74.3／簇但因行为等价被发布链挡住）＋本卡 12 件×2 边＝**23 件、35 条边**，其中
 **没有任何一件"既真的赢对照、又不是行为等价件"**；它的边界仍是 122 个报 `NO AGENT` 的标题里那 **100 个换遍编码配方解不出**的。
+
+2026-09-30 第74卡补量（同 kernel 第二件，3 件、单边、16 簇、带次 38821-38836，对照 `03165654e70b`）：
+
+| 字节（＝内容哈希） | 作者／kernel | 去重档（行距） | 边1 对出货字节 |
+|---|---|---|---|
+| `24d87aa0194d` | hanifnoerrofiq/pioneers-of-kaggle-town-candidate-2（第二件） | DISTINCT 2,580 | −508.4／簇 判负 |
+| `bc80b476d9f3` | prvsiyan/kaggriculture-frontier-the-soil-remembers-rain（第二件） | MODERATE 53 | −1,020.9／簇 判负 |
+| `ecbc06f5cc70` | prvsiyan/kaggriculture-frontier-the-moon-counts-melons（第二件） | DISTINCT 348 | −744.9／簇 判负 |
+

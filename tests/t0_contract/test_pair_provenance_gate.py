@@ -180,3 +180,33 @@ def test_gate_decision_refuses_a_previously_played_edge():
 def test_missing_spread_is_refused_instead_of_defaulting():
     with pytest.raises(ValueError, match="sd"):
         required_clusters(sd=None, funding_line=700.0)
+
+
+def test_a_registered_brief_is_not_counted_as_a_reported_edge():
+    """Naming a pair in a brief must not block the measurement the brief registers.
+
+    Rule 1(a) reads RESEARCH.md for prior reports, but a brief has to name its control and its
+    objects, so once a brief is merged the gate would refuse the very edge it announced.
+    """
+    text = (
+        "### 4.2 第9卡判定\n- `aaa` 对 `bbb` 的边是 +120.0／簇，判负。\n"
+        "### 4.3 第10卡简报（跑局前登记）\n- 对照冻结为 `bbb`，队列含 `aaa`，带次 900-915。\n"
+    )
+    assert count_research_mentions(text, ["aaa", "bbb"], sections=30) == 2
+    assert count_research_mentions(text, ["aaa", "bbb"], sections=30,
+                                   preregistered_section="4.3") == 1
+
+
+def test_a_section_that_reports_a_margin_is_never_treated_as_a_brief():
+    """The exemption has to stay honest: a section carrying a measured per-cluster number is a report."""
+    text = "### 4.3 第10卡简报\n- 对照 `bbb`，队列 `aaa`，实测 +120.0／簇。\n"
+    assert count_research_mentions(text, ["aaa", "bbb"], sections=30,
+                                   preregistered_section="4.3") == 1
+
+
+def test_a_prior_measurement_still_blocks_when_a_brief_is_declared():
+    """The document exemption must never override the cache, which is the real prior run."""
+    allowed, reasons = gate_decision(cache_rows=32, research_mentions=1, planned_clusters=128,
+                                     needed_clusters=8, preregistered_section="4.3")
+    assert not allowed
+    assert any("cache" in r for r in reasons)
