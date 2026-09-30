@@ -135,9 +135,21 @@ def required_clusters(sd, funding_line):
     return max(1, math.ceil((2.0 * float(sd) / float(funding_line)) ** 2))
 
 
+def required_share_clusters(share_line):
+    """Smallest n whose 2*se does not exceed a declared cluster-win-share difference.
+
+    The official score is a win/loss/draw count, and a paired cluster reading reports the share of
+    clusters the candidate wins, so this is the other ruler rule 19 asks for. Worst case p=0.5:
+    n >= 0.25 * (2 / line) ** 2.
+    """
+    if share_line is None:
+        raise ValueError("a win-share line is required: pass --share-line, no default is honest")
+    return max(1, math.ceil(0.25 * (2.0 / float(share_line)) ** 2))
+
+
 def gate_decision(cache_rows, research_mentions, planned_clusters, needed_clusters,
                   existing_clusters=0, continue_underpowered=False, band_replication=False,
-                  preregistered_section=""):
+                  preregistered_section="", share_needed_clusters=0):
     """(allowed, reasons): every check that can block is named, and none of them is a shrug.
 
     `continue_underpowered` is the one case rule 3 permits rather than forbids: an edge already
@@ -177,7 +189,13 @@ def gate_decision(cache_rows, research_mentions, planned_clusters, needed_cluste
                            % (research_mentions,
                               "" if not preregistered_section
                               else " outside the declared brief %s" % preregistered_section))
-    if planned_clusters and needed_clusters and planned_clusters < needed_clusters:
+    if share_needed_clusters:
+        # The declared statistic is the cluster win share, so the coin line is not the test; the
+        # caller still has to name the share difference it intends to resolve.
+        if planned_clusters < share_needed_clusters:
+            reasons.append("planned clusters %d is under the %d needed to resolve the declared win "
+                           "share line at 2SE" % (planned_clusters, share_needed_clusters))
+    elif planned_clusters and needed_clusters and planned_clusters < needed_clusters:
         reasons.append("planned clusters %d is under the %d needed to resolve the funding line at 2SE"
                        % (planned_clusters, needed_clusters))
     return (not reasons), reasons
@@ -216,6 +234,9 @@ def main(argv=None):
     parser.add_argument("--funding-line", type=float, default=700.0)
     parser.add_argument("--sd", type=float, default=None, help="per-cluster spread, from a measurement")
     parser.add_argument("--sd-from-edge", default="", help="take the spread from this edge, as left:right")
+    parser.add_argument("--share-line", type=float, default=None,
+                        help="declare cluster win share as the statistic and name the share "
+                             "difference it must resolve; replaces the coin funding line")
     parser.add_argument("--power-only", action="store_true", help="print the required n and stop")
     parser.add_argument("--continue-underpowered", action="store_true",
                         help="declare this run as completing an edge already played below %d clusters"
@@ -234,12 +255,18 @@ def main(argv=None):
         left, right = args.sd_from_edge.split(":", 1)
         sd, clusters, _rows = edge_spread(args.cache_dir, left, right)
         spread_source = "measured on %s x %s (%d clusters)" % (left, right, clusters)
-    if sd is None and not args.power_only:
-        raise SystemExit("refusing to plan a run without a spread: pass --sd or --sd-from-edge")
+    if sd is None and not args.power_only and args.share_line is None:
+        raise SystemExit("refusing to plan a run without a spread: pass --sd or --sd-from-edge, "
+                         "or declare the statistic with --share-line")
 
     needed = required_clusters(sd, args.funding_line) if sd is not None else 0
+    share_needed = required_share_clusters(args.share_line) if args.share_line is not None else 0
     print("spread %s from %s | funding line %.0f | clusters needed for 2SE <= line: %d"
           % ("%.1f" % sd if sd else "n/a", spread_source, args.funding_line, needed))
+    if share_needed:
+        print("declared statistic: cluster win share | share line %.3f | clusters needed for "
+              "2SE <= share line: %d (the coin line is not the test here)"
+              % (args.share_line, share_needed))
     if args.power_only:
         return 0
 
@@ -251,7 +278,8 @@ def main(argv=None):
                                      existing_clusters=clusters,
                                      continue_underpowered=args.continue_underpowered,
                                      band_replication=args.declare_band_replication,
-                                     preregistered_section=args.preregistered_section)
+                                     preregistered_section=args.preregistered_section,
+                                     share_needed_clusters=share_needed)
     print("cache rows %d | clusters %d | RESEARCH mentions in last %d sections of %s: %d"
           % (rows, clusters, args.sections, args.ref, mentions))
     if args.preregistered_section:

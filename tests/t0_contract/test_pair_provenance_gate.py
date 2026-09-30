@@ -18,6 +18,37 @@ from tools.pair_provenance_gate import (
 )
 
 
+def test_a_win_share_line_needs_clusters_from_the_binomial_not_the_coin_spread():
+    from tools import pair_provenance_gate
+    # 2 * se <= line with se = sqrt(p*(1-p)/n) at the worst case p=0.5  =>  n >= 0.25*(2/line)**2
+    assert pair_provenance_gate.required_share_clusters(0.20) == 25
+    assert pair_provenance_gate.required_share_clusters(0.10) == 100
+    assert pair_provenance_gate.required_share_clusters(0.05) == 400
+    with pytest.raises(ValueError, match="share"):
+        pair_provenance_gate.required_share_clusters(None)
+
+
+def test_a_declared_share_line_replaces_the_coin_arithmetic_and_says_which_one_decided():
+    """A card whose declared statistic is cluster win share must be judged against a share line.
+
+    Measured 2026-09-30: the incumbent-vs-pipe18 edge has a per-cluster coin spread of 36,181.2,
+    so the +700 coin line asks for 10,687 clusters (21,374 games) and the gate refuses the only
+    reading that can still settle which byte wins more often. Rule 3 allows a different statistic;
+    the power check could not express one, which silently turned "换统计量" into an illegal job.
+    """
+    from tools import pair_provenance_gate
+    allowed, reasons = pair_provenance_gate.gate_decision(
+        cache_rows=0, research_mentions=0, planned_clusters=64,
+        needed_clusters=10687, share_needed_clusters=25)
+    assert allowed and reasons == []
+
+    allowed, reasons = pair_provenance_gate.gate_decision(
+        cache_rows=0, research_mentions=0, planned_clusters=16,
+        needed_clusters=10687, share_needed_clusters=25)
+    assert not allowed
+    assert any("win share" in r for r in reasons)
+
+
 def test_a_prose_list_naming_both_hashes_is_not_reported_as_the_edge_being_reported():
     """A census paragraph that lists ten hashes must not block a genuinely new edge between two of them.
 
