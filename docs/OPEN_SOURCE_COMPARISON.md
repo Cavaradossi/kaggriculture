@@ -689,3 +689,35 @@ Solution -> controlled result -> Conclusion`：静态结构只生成待测候选
 （39 行回填，含第一名；且 `owner__slug` 形态没被拆开，全部落到 `unresolved/`）。
 
 
+
+---
+
+## 2026-09-30 操作者点名八个仓库的入库登记（第 29 条：按「作者＋版本」，身份＝内容哈希）
+
+抓取时刻 2026-09-30T03:1xZ（UTC）。克隆位置 `D:/project/kaggriculture/.research/oss_arrivals_20260930/<owner>_<slug>/`，
+**含全部分支**（`git branch -r` 逐条枚举，不是只读默认分支）。
+查重＝对每个 `.py` 取 `sha256[:12]` 与自家 345 个已持载荷（`.research/oss_reproduce_20260921/payloads/`）求交，
+**171 个入口形状的身份里 0 个已持**；再对 ladder 缓存逐哈希 `ls | grep`，**0 命中** ⇒ 全部是真新品。
+入口一律按"最后一个顶层可调用对象"取（第 30 条），不按 `def agent` 找。
+
+| 仓库（owner/slug） | 分支 | 版本（HEAD） | 提交时刻 | 这个仓库是什么 | 我方入库的可加载字节（入口＝末位可调用） |
+|---|---|---|---|---|---|
+| `Hidenori24/Kaggle_kaggriculture` | 40 条含 `baseline/score-1263/1503/1882/2161`、`submission`、`claude/*`、`codex/*` | `344107d`（main） | 2026-08-20 | 工程化最重的一个：`src/kaggriculture_agent/` 41 个策略模块、CI 提交流水线、按分数命名的基线分支 | `8f895bc539af` replay_policy（入口 `_kaggle_submission_entrypoint`）、`ab538cf523b6` frontier_strategy（`agent`） |
+| `gytdrop/KaggricultureAgent` | main | `f0127de` | 2026-08-13 | 自述"ELO focused"的多版本启发式，带 `build_submission.py`/`eval_seeds.py` | `76de10fab2f8` heuristic_policy、`909873f3000f` policy、`088cb6cab4e7` main.py、`d06705ef1300` heuristic_v7、`9b65b0035531` heuristic_v5_submitted、`0db73a3b9d9d` Phase2_v1、`f32555db6765` downloads/anotherversion/heuristic（入口均 `agent`） |
+| `bravefe/Kaggriculture` | main、`pai`、`pai_rl_agent` | `3a38e9c` | 2026-08-17 | RL 笔记本＋`observation/`＋示例提交包 | `78318d747dcd` submission_example2（入口 `melon_maxxer`） |
+| `GrigoriiIurev/Kaggriculture` | main | `62b05dc` | 2026-08-26 | 教师数据集/回放仓库/league 评估的 RL 管线，无根级 main.py | 无可整包加载入口（`src/kaggriculture/agent.py` 是工厂 `build_production_agent`，`get_last_callable` 直接拒绝） |
+| `debmalyaroy/kaggriculture-simulation` | main | `953ac86` | 2026-09-24 | **模拟器**（src-python＋src-rust），HEAD 提交正是"按官方 runner 取末位可调用当入口" | 无提交型 agent；`kaggsim/policies.py make_policy` 是模拟侧策略库 |
+| `destbreso/kaggriculture-cppsim` | main | `f0084b9` | 2026-09-14 | **C++ 模拟器**，注释按"哪个动作没被引擎执行"记账 | 无提交型 agent |
+| `diffmap/kaggicultureRL` | `refactor-policy-modes` | `ef8bb3a` | 2026-08-19 | RL＋rust 环境，`src/kag/engine/parity.py` 做引擎对齐 | 无根级提交入口 |
+| `rooklift/krobus` | main、两条 codex | `21a368e` | 2026-08-15 | **不是本赛的 agent**：JS 回放查看器（`main.js`/`renderer.html`），"Update for 1.32.7" 指 kaggle_environments 版本 | 无（已排除，不占槽不占簇） |
+
+**测量状态**：`gytdrop` 七支＋`bravefe` 一支＋`Hidenori24` 一支已在带次 **38000-38023** 对 `36812d632b18`（v9-3）
+过第 1(a) 条闸门（九条全 `GATE OPEN`、`cache rows 0`）后跑候选筛选，逐边结果与判定写在
+`docs/RESEARCH.md` §4.82；**没写在这里的边不许引用**。
+
+**这条线最值钱的一格（同一仓库里翻到的、按内容哈希确认我方没有的字节）**：
+`Hidenori24@baseline/score-2161:src/kaggriculture_agent/_vendor/public_v11_main.py.txt`
+＝ `868e095cc2c4`（327,813 B，539 行，入口按末位可调用取＝`agent`），文件第一行自称
+**"Fixed public Subin An policy from episode 89945750, seat 1"** ⇒ 它是**一整条第三方真实赛季的逐拍动作磁带**
+（`TRACE_ACTIONS` 720 步），不是策略代码。我方 345 个已持载荷里 **0 个匹配**，ladder 缓存 **0 命中**，
+第 1(a) 条闸门 `GATE OPEN`。它已经作为第 10 个字节进本轮候选筛选（带次 38000-38023 对 `36812d632b18`）。

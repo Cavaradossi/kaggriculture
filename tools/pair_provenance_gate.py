@@ -45,9 +45,14 @@ def split_sections(text):
 
 
 def count_research_mentions(text, tokens, sections=30):
-    """Occurrences of any token inside the last `sections` numbered sections of RESEARCH.md."""
+    """Sections of the last `sections` that name every token, i.e. that report this edge.
+
+    Counting any single token would close every screen against a well-documented incumbent: the
+    anchor `36812d632b18` alone is named 24 times in the recent sections, so nine never-played
+    bytes all read "already reported" on 2026-09-30 and rule 28's control edge could not open.
+    """
     tail = split_sections(text)[-int(sections):]
-    return sum(body.count(token) for body in tail for token in tokens)
+    return sum(1 for body in tail if all(token in body for token in tokens))
 
 
 def required_clusters(sd, funding_line):

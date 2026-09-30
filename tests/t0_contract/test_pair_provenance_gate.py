@@ -38,6 +38,28 @@ def test_count_research_mentions_only_reads_the_most_recent_sections():
     assert count_research_mentions(text, ["nothinghere999"], sections=3) == 0
 
 
+def test_an_anchor_alone_is_not_an_already_reported_edge():
+    """A famous incumbent named in its own sections must not close every screen against it.
+
+    Measured 2026-09-30: `36812d632b18` is named 24 times in the recent sections, so the pair check
+    reported "already reported" for nine bytes that had never been played or written about at all,
+    and rule 28's required control edge could never be opened.
+    """
+    text = "\n".join([
+        "### 4.11 recent card", "the incumbent 36812d632b18 beat three others here", "",
+        "### 4.12 recent card", "newcomer aaaaaaaaaaaa is described, unpaired",
+    ])
+    assert count_research_mentions(text, ["aaaaaaaaaaaa", "36812d632b18"], sections=2) == 0
+
+
+def test_only_a_section_naming_both_sides_counts_as_the_reported_edge():
+    text = "\n".join([
+        "### 4.12 recent card", "edge aaaaaaaaaaaa over 36812d632b18 measured +1338 per cluster", "",
+        "### 4.13 recent card", "36812d632b18 again alone",
+    ])
+    assert count_research_mentions(text, ["aaaaaaaaaaaa", "36812d632b18"], sections=3) == 1
+
+
 def test_required_clusters_follows_the_spread_and_the_line():
     # 2 * se <= line with se = sd / sqrt(n)  =>  n >= (2 * sd / line) ** 2
     assert required_clusters(sd=3872.0, funding_line=700.0) == 123  # ceil of (2*3872/700)**2 = 122.4
