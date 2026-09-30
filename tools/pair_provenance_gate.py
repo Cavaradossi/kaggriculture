@@ -149,7 +149,7 @@ def required_share_clusters(share_line):
 
 def gate_decision(cache_rows, research_mentions, planned_clusters, needed_clusters,
                   existing_clusters=0, continue_underpowered=False, band_replication=False,
-                  preregistered_section="", share_needed_clusters=0):
+                  preregistered_section="", share_needed_clusters=0, declared_first_reading=False):
     """(allowed, reasons): every check that can block is named, and none of them is a shrug.
 
     `continue_underpowered` is the one case rule 3 permits rather than forbids: an edge already
@@ -179,6 +179,11 @@ def gate_decision(cache_rows, research_mentions, planned_clusters, needed_cluste
         elif planned_clusters < REPEAT_BAR_CLUSTERS:
             reasons.append("a band replication must be planned to at least %d clusters, got %d"
                            % (REPEAT_BAR_CLUSTERS, planned_clusters))
+    elif declared_first_reading:
+        if cache_rows:
+            reasons.append("there is nothing to declare: this pair already has %d games in the cache, "
+                           "so it is a repeat, not a first reading; use the band replication or the "
+                           "continuation mode instead" % cache_rows)
     else:
         if cache_rows:
             reasons.append("this pair already has %d games in the ladder cache; a new reading must be "
@@ -245,6 +250,10 @@ def main(argv=None):
                         help="section number of this measurement's own registered brief (e.g. 4.112); "
                              "its naming of the pair is not a prior report. Refused if that section "
                              "already carries a per-cluster margin.")
+    parser.add_argument("--declare-first-reading", action="store_true",
+                        help="declare that a RESEARCH mention of the two hashes states they were "
+                             "never paired rather than reporting this edge. Refused whenever the "
+                             "cache already holds rows for the pair.")
     parser.add_argument("--declare-band-replication", action="store_true",
                         help="declare this run as rule 3's other allowed repeat: the same edge "
                              "re-measured on a NEW seed band")
@@ -279,7 +288,8 @@ def main(argv=None):
                                      continue_underpowered=args.continue_underpowered,
                                      band_replication=args.declare_band_replication,
                                      preregistered_section=args.preregistered_section,
-                                     share_needed_clusters=share_needed)
+                                     share_needed_clusters=share_needed,
+                                     declared_first_reading=args.declare_first_reading)
     print("cache rows %d | clusters %d | RESEARCH mentions in last %d sections of %s: %d"
           % (rows, clusters, args.sections, args.ref, mentions))
     if args.preregistered_section:

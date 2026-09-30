@@ -49,6 +49,27 @@ def test_a_declared_share_line_replaces_the_coin_arithmetic_and_says_which_one_d
     assert any("win share" in r for r in reasons)
 
 
+def test_a_first_reading_is_declared_only_when_the_cache_has_never_seen_the_pair():
+    """A textual mention is not a measurement, but the claim has to stay checkable.
+
+    Measured 2026-09-30: section 4.122 names 118f1ca60b4d and 03165654e70b in one sentence to say
+    they are *different objects that were never paired*, and the mentions heuristic read that as
+    "this edge is already reported". With 0 rows in the cache the job is a first reading, and the
+    tool's own docstring warns that refusing a legal job is how the gate ends up being skipped.
+    """
+    from tools import pair_provenance_gate
+    allowed, reasons = pair_provenance_gate.gate_decision(
+        cache_rows=0, research_mentions=1, planned_clusters=64, needed_clusters=0,
+        share_needed_clusters=25, declared_first_reading=True)
+    assert allowed, reasons
+
+    allowed, reasons = pair_provenance_gate.gate_decision(
+        cache_rows=16, research_mentions=0, planned_clusters=64, needed_clusters=0,
+        share_needed_clusters=25, declared_first_reading=True)
+    assert not allowed
+    assert any("nothing to declare" in r for r in reasons)
+
+
 def test_a_prose_list_naming_both_hashes_is_not_reported_as_the_edge_being_reported():
     """A census paragraph that lists ten hashes must not block a genuinely new edge between two of them.
 
