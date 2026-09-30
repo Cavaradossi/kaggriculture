@@ -111,3 +111,28 @@ def test_the_online_guard_uses_no_assertions_and_no_absolute_paths(tmp_path):
     added = source[len(BROKEN_PARENT):]
     assert 'assert ' not in added
     assert 'D:/project' not in added and 'D:\\\\project' not in added
+
+
+def test_the_probe_reports_the_package_raise_not_its_own_missing_attribute(tmp_path):
+    """Caught 2026-09-30T01:11Z: the probe called `module.kaggle_agent`, a name only the v9-3 lineage exports.
+
+    Every package whose entry is bound under another name (`agent`, `release_agent`) then looked like
+    it raised `AttributeError` on all five probes, which was our instrument, not their behaviour.
+    """
+    parent_body = '''
+def agent(observation, configuration=None):
+    if "step" not in observation:
+        raise ValueError("no step")
+    return {"farmer": ["PASS"], "hands": [], "market": []}
+'''
+    results = guard.probe_module(load(write_parent(tmp_path, parent_body), 'probe_bound_entry'))
+    assert results['step_zero']['raised'] is None              # a step is present, so it answers
+    assert results['empty_dict']['raised'] == 'ValueError'     # the package's own raise, not ours
+    assert results['none']['raised'] == 'TypeError'            # `"step" not in None`, the package's error
+    assert all('kaggle_agent' not in results[key].get('detail', '') for key in results)
+
+
+def test_the_probe_still_reaches_the_guard_after_that_change(tmp_path):
+    parent = write_parent(tmp_path, BROKEN_PARENT)
+    module = load(guard.build_entry(parent, tmp_path / 'guarded_main.py'), 'probe_after_guard')
+    assert guard.probe_module(module)['empty_dict']['legal_fallback'] is True

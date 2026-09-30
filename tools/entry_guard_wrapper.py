@@ -128,18 +128,28 @@ def main_archive(path):
 PROBES = ('empty_dict', 'step_zero', 'no_step', 'struct_without_get', 'none')
 
 
+def bound_entry(module):
+    """The platform binds the module's last callable, and that name differs across our lineages."""
+    values = [value for value in vars(module).values()
+              if callable(value) and getattr(value, '__module__', None) == module.__name__]
+    if not values:
+        raise SystemExit('%s exposes no callable defined in itself' % module.__name__)
+    return values[-1]
+
+
 def probe_module(module):
     class Struct:
         def __init__(self, values):
             self.__dict__.update(values)
 
+    entry = bound_entry(module)
     observations = {'empty_dict': {}, 'step_zero': {'step': 0},
                     'no_step': {'day': 3, 'hour': 5, 'coins': 1000},
                     'struct_without_get': Struct({'step': 10}), 'none': None}
     results = {}
     for name, observation in observations.items():
         try:
-            action = module.kaggle_agent(observation, {'stepTimeout': 2, 'actTimeout': 1})
+            action = entry(observation, {'stepTimeout': 2, 'actTimeout': 1})
             legal = (isinstance(action, dict) and action.get('farmer') == ['PASS']
                      and isinstance(action.get('hands'), list) and isinstance(action.get('market'), list))
             results[name] = {'raised': None, 'returned': repr(action)[:120], 'legal_fallback': legal}
@@ -162,12 +172,13 @@ def command_verify(args):
             tar.extractall(work)
         module = load_main(work, 'verify_candidate')
         probes = probe_module(module)
-    resolved = getattr(module, 'kaggle_agent')
+    resolved = bound_entry(module)
     report = {'kind': 'entry_guard_probe_matrix',
               'captured_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
               'source': ' '.join(sys.argv),
               'archive': str(args.archive).replace('\\', '/'),
               'archive_sha256': hashlib.sha256(pathlib.Path(args.archive).read_bytes()).hexdigest(),
+              'bound_entry_name': getattr(resolved, '__name__', None),
               'bound_entry_is_the_guard': resolved is getattr(module, 'entry_guarded_agent', None),
               'probes': probes,
               'all_legal': all(probes[name]['legal_fallback'] for name in PROBES)}

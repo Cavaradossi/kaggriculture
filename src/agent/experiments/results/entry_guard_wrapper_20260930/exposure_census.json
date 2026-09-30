@@ -1,6 +1,6 @@
 {
  "kind": "entry_observation_exposure_census",
- "captured_at": "2026-09-30T01:07:04Z",
+ "captured_at": "2026-09-30T01:14:00Z",
  "source": "python src/agent/experiments/results/entry_guard_wrapper_20260930/run_exposure_census.py",
  "probes": [
   "empty_dict",
@@ -23,15 +23,39 @@
    }
   },
   {
+   "archive": "candidate-v9-3-entry-guard-e34f8b7e43ac.tar.gz",
+   "bound_entry_name": "entry_guarded_agent",
+   "all_five_return_legally": true,
+   "raised": {
+    "empty_dict": null,
+    "step_zero": null,
+    "no_step": null,
+    "struct_without_get": null,
+    "none": null
+   }
+  },
+  {
    "archive": "candidate-e9f4024bd018.tar.gz",
    "bound_entry_name": "agent",
-   "all_five_return_legally": false,
+   "all_five_return_legally": true,
    "raised": {
-    "empty_dict": "AttributeError",
-    "step_zero": "AttributeError",
-    "no_step": "AttributeError",
-    "struct_without_get": "AttributeError",
-    "none": "AttributeError"
+    "empty_dict": null,
+    "step_zero": null,
+    "no_step": null,
+    "struct_without_get": null,
+    "none": null
+   }
+  },
+  {
+   "archive": "candidate-e9f4-entry-guard-8a1038fddd21.tar.gz",
+   "bound_entry_name": "entry_guarded_agent",
+   "all_five_return_legally": true,
+   "raised": {
+    "empty_dict": null,
+    "step_zero": null,
+    "no_step": null,
+    "struct_without_get": null,
+    "none": null
    }
   },
   {
@@ -39,28 +63,16 @@
    "bound_entry_name": "agent",
    "all_five_return_legally": false,
    "raised": {
-    "empty_dict": "AttributeError",
-    "step_zero": "AttributeError",
-    "no_step": "AttributeError",
-    "struct_without_get": "AttributeError",
-    "none": "AttributeError"
+    "empty_dict": "KeyError",
+    "step_zero": "KeyError",
+    "no_step": "KeyError",
+    "struct_without_get": "TypeError",
+    "none": "TypeError"
    }
   },
   {
    "archive": "candidate-clamp-sells-guarded-3a7dd74daeae.tar.gz",
    "bound_entry_name": "release_agent",
-   "all_five_return_legally": false,
-   "raised": {
-    "empty_dict": "KeyError",
-    "step_zero": "KeyError",
-    "no_step": "KeyError",
-    "struct_without_get": "AttributeError",
-    "none": "AttributeError"
-   }
-  },
-  {
-   "archive": "candidate-v9-3-entry-guard-e34f8b7e43ac.tar.gz",
-   "bound_entry_name": "entry_guarded_agent",
    "all_five_return_legally": true,
    "raised": {
     "empty_dict": null,

@@ -1532,11 +1532,10 @@ earlier_read_same_interface / caveats`；`stored_rows` 一栏明写"只存前 20
   **最后一个可调用体**（平台绑末位，第 30 条）。合法观测下逐位透传父策略的动作——改的只有错误路径。
 - **冻结对照（已知答案，先跑再写码）**：`dist/candidate-v9-3-36812d632b18.tar.gz`（`36812d632b18`，在槽 `56683565`）。
   00:48Z 实测五个畸形观测 `{}`／`{"step":0}`／无 `step` 的字典／不带 `get` 的 Struct／`None` 之下，
-  父入口 `ig_agent`（别名 `kaggle_agent`，三者同一对象）**全部抛** `KeyError: 'player'` 或 `AttributeError`；
-  **同一个五格探针跑在壳版 `3a7dd74daeae`（已上线 `56681645`）上抛的是同样的五个错**
-  ⇒ 已登记的"兜底壳是修它的正确形状"这半**没生效**：它的 `_SAFE_RELEASE_ACTION` 校验发生在策略调用**之后**，
-  父策略先抛就永远走不到校验。机制定位到行：`ig_agent` 的 `try` 只包住本层新增的 `_ig_close_queue`，
-  第 7,471 行那次委托调用在 `try` 外面，而第 7,468 行 `observation.get(...)` 又假定观测是字典。
+  父入口 `ig_agent`（别名 `cha20_entry_agent`/`kaggle_agent`，三者同一对象）**全部抛** ⇒ AGENTS 规则 3 不合规。
+  **⚠️ 本条登记时我还写过"同一个探针跑在已上线的壳版 `3a7dd74daeae` 上抛的是同样的五个错"，01:14Z 已撤回**：
+  那次我按**名字**取 `module.kaggle_agent`（那只是内层别名），而平台绑的是末位可调用 `release_agent`，
+  所以抛的是我的取属性错误、不是包的行为。按末位可调用重跑，**壳版五格全返回合法动作**（见下面 01:14Z 普查）。
 - **停止条件（两条，任一命中就停）**：① 壳在任何**合法观测**上改变了动作（与父逐位不等）⇒ 记
   `DECIDED_GUARD_NOT_TRANSPARENT` 并停，那已经是策略改动、不归本卡；② 发布验证跑不满 720 拍、出现非法动作、
   或最差拍超预算 ⇒ 停并把数报操作者。
@@ -1551,7 +1550,7 @@ earlier_read_same_interface / caveats`；`stored_rows` 一栏明写"只存前 20
 - `submission_capable=true`、`distance_to_upload=构建＋发布验证＋guard 三步`（都在本卡内做，做完交命令）。
 
 **2026-09-30T01:0xZ 判定收口 `DECIDED_GUARD_TRANSPARENT_BUT_NOT_A_CHALLENGER`**
-（产物 `src/agent/experiments/results/entry_guard_wrapper_20260930/{probe_incumbent.json,probe_candidate.json,transparency.json,guard_challenger.json}`；工具 `tools/entry_guard_wrapper.py`，契约测试 `tests/t0_contract/test_entry_guard_wrapper.py` 共 **7** 条，先红（收集期 `ModuleNotFoundError`）后绿）
+（产物 `src/agent/experiments/results/entry_guard_wrapper_20260930/{probe_incumbent.json,probe_candidate.json,transparency.json,guard_challenger.json,exposure_census.json,transparency_e9f4.json}`；工具 `tools/entry_guard_wrapper.py`，契约测试 `tests/t0_contract/test_entry_guard_wrapper.py` 共 **9** 条（含两处"先看着对、其实是自己仪器"的对照），先红（收集期 `ModuleNotFoundError`）后绿）
 
 - **造出来的字节**：`dist/candidate-v9-3-entry-guard-e34f8b7e43ac.tar.gz`，包 sha256 `e34f8b7e43ac…5fefc249`、
   178,561 B、单一成员 `main.py`、canonical v3 `d4e2f75ea0ec…408b6f67`。构建可复现（同输入两次同哈希，有测试钉住）。
@@ -1573,17 +1572,28 @@ earlier_read_same_interface / caveats`；`stored_rows` 一栏明写"只存前 20
   （`fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f`）。⇒ 按自家"行为等价即非新品"的去重规矩，
   **这份安全重建不能作为 challenger 上传**；`incumbent_restore` 那条路又只认真册里那行指向的档案字节（不含壳）。
   要让它上场，只有**操作者新增一行注册表并把 incumbent 指到它**这一条路，这是制度改动、归他裁定。
-- **这条暴露不是现役那一支的个别问题（普查 5 份 `dist/` 档案，读于 01:07Z）**：五个畸形探针之下
-  `candidate-v9-3-36812d632b18`（入口 `ig_agent`）、**`candidate-e9f4024bd018`（入口 `agent`＝当前第二槽）**、
-  `candidate-valve-off-75fa1c89dde4`（`agent`）、`candidate-clamp-sells-guarded-3a7dd74daeae`（`release_agent`）
-  **全部抛**，只有新做的 `candidate-v9-3-entry-guard-e34f8b7e43ac`（`entry_guarded_agent`）五格全回落合法动作。
-  ⇒ 已上线过的三份"壳/守卫"字节（含 `release_agent` 那版）都没把守卫放到最外层；**在窗口里那两支都带着这条暴露**。
-  证据 `src/agent/experiments/results/entry_guard_wrapper_20260930/exposure_census.json`
-  （`source` 就是它能重跑的那条命令：`python src/agent/experiments/results/entry_guard_wrapper_20260930/run_exposure_census.py`）。
-- **本轮仍不改榜分**：这五个探针是合成输入、不是对局，**不构成任何强弱或胜率判断**（产物里两条 caveat 已写）。
-- **本轮总账**：引擎侧＝**2 个完整赛季**（透明性探针两侧各 1 局，无配对、无胜率判据）＋固定探针跑局（每包 2 种子）；
-  浪费＝1 个自检周期（上面那条形状假阳）。**新增可用提交＝0**（被自家去重门挡住），
-  **新增已验证字节＝1**（`e34f8b7e43ac`：合法、透明、720 拍跑满、零非法）。
+- **机制定位到行**：`ig_agent` 的 `try` 只包住本层新增的 `_ig_close_queue`，第 7,471 行那次委托调用在 `try` 外面，
+  而第 7,468 行 `observation.get(...)` 又假定观测是字典。
+- **这条暴露到底覆盖哪些字节（普查 6 份 `dist/` 档案，修好探针后重跑，01:14Z）**：按**末位可调用**（第 30 条）解析入口后，
+  五格探针之下——
+  **抛的只有两支**：`candidate-v9-3-36812d632b18`（在槽 `56683565`＝队分来源，入口 `ig_agent`，3×`KeyError`＋2×`AttributeError`）
+  与 `candidate-valve-off-75fa1c89dde4`（入口 `agent`，3×`KeyError`＋2×`TypeError`）；
+  **原生合规的三支**：`candidate-e9f4024bd018`（在槽 `56682503`＝第二槽，入口 `agent`，五格全返回合法动作）、
+  `candidate-clamp-sells-guarded-3a7dd74daeae`（入口 `release_agent`，即那份已上线的壳版**确实挡住了**）、
+  以及新做的 `candidate-v9-3-entry-guard-e34f8b7e43ac`。⇒ 结论改窄：**这不是"全部已上线字节"的问题，
+  是 v9-3 与关阀这两支的问题；而第二槽本来就合规，所以给它做的 `8a1038fddd21` 没有替换理由**
+  （照样跑了透明性核对：719 拍 **0 处动作差异**、终局奖励相同、两侧 0 抛错，产物 `transparency_e9f4.json`）。
+- **这个改窄本身就是一次仪器自纠（第 5 条，本轮第二次）**：上一版普查我按名字取 `module.kaggle_agent`，
+  而只有 v9-3 那支导出这个名字 ⇒ 其余各包被整齐报成"五格全抛 `AttributeError`"。
+  修法＝探针改为解析"模块里最后一个自身定义的可调用"，并加测试
+  `test_the_probe_reports_the_package_raise_not_its_own_missing_attribute`（先红：`AttributeError`，修后绿；测试数 7→9）。
+  ⇒ **教训并入 [[kaggriculture-oss-layer-stacks]] 那条"入口按末位可调用取"**：连我自己的探针也犯过同一个错。
+- **本轮仍不改榜分**：这些探针是合成输入、不是对局，**不构成任何强弱或胜率判断**（产物里两条 caveat 已写）。
+
+- **本轮总账**：引擎侧＝**4 个完整赛季**（v9-3 与 e9f4 两组透明性探针各 2 局，无配对、无胜率判据）＋固定探针跑局（每包 2 种子）；
+  浪费＝**2 个自检周期**，两次都是我自己的仪器：①"形状等于兜底"当"壳开过火"；②按名字取入口导致整份普查反向。
+  **新增可用提交＝0**（被自家去重门挡住），**新增已验证字节＝1 有必要、1 没必要**（`e34f8b7e43ac` 补 v9-3 的错误路径；
+  `8a1038fddd21` 因第二槽原生合规而不需要，只留作否证凭证）。
   ⇒ 仍然能动官方分数的动作没有变化，且全部归操作者：上闩（§4.68/§4.72）、以及"是否为一个只修错误路径的重建
   破例登记一行"（本卡新给他的一个裁定）。
 

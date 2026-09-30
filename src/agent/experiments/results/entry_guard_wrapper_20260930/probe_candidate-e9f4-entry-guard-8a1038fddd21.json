@@ -1,0 +1,37 @@
+{
+ "kind": "entry_guard_probe_matrix",
+ "captured_at": "2026-09-30T01:14:01Z",
+ "source": "tools/entry_guard_wrapper.py verify --archive D:/project/kaggriculture/dist/candidate-e9f4-entry-guard-8a1038fddd21.tar.gz --out src/agent/experiments/results/entry_guard_wrapper_20260930/probe_candidate-e9f4-entry-guard-8a1038fddd21.json",
+ "archive": "D:/project/kaggriculture/dist/candidate-e9f4-entry-guard-8a1038fddd21.tar.gz",
+ "archive_sha256": "8a1038fddd21a8350208ea1311af40626a216bab673c992c3d69b6700dadc911",
+ "bound_entry_name": "entry_guarded_agent",
+ "bound_entry_is_the_guard": true,
+ "probes": {
+  "empty_dict": {
+   "raised": null,
+   "returned": "{'farmer': ['PASS'], 'hands': [], 'market': []}",
+   "legal_fallback": true
+  },
+  "step_zero": {
+   "raised": null,
+   "returned": "{'farmer': ['PASS'], 'hands': [], 'market': []}",
+   "legal_fallback": true
+  },
+  "no_step": {
+   "raised": null,
+   "returned": "{'farmer': ['PASS'], 'hands': [], 'market': []}",
+   "legal_fallback": true
+  },
+  "struct_without_get": {
+   "raised": null,
+   "returned": "{'farmer': ['PASS'], 'hands': [], 'market': []}",
+   "legal_fallback": true
+  },
+  "none": {
+   "raised": null,
+   "returned": "{'farmer': ['PASS'], 'hands': [], 'market': []}",
+   "legal_fallback": true
+  }
+ },
+ "all_legal": true
+}

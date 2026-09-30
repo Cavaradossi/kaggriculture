@@ -26,10 +26,11 @@ probe = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(probe)
 
 ARCHIVES = ('candidate-v9-3-36812d632b18.tar.gz',
+            'candidate-v9-3-entry-guard-e34f8b7e43ac.tar.gz',
             'candidate-e9f4024bd018.tar.gz',
+            'candidate-e9f4-entry-guard-8a1038fddd21.tar.gz',
             'candidate-valve-off-75fa1c89dde4.tar.gz',
-            'candidate-clamp-sells-guarded-3a7dd74daeae.tar.gz',
-            'candidate-v9-3-entry-guard-e34f8b7e43ac.tar.gz')
+            'candidate-clamp-sells-guarded-3a7dd74daeae.tar.gz')
 DIST = pathlib.Path('D:/project/kaggriculture/dist')
 
 
