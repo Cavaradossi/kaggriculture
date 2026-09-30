@@ -1738,7 +1738,8 @@ ladder 缓存本问不涉及成对读数（不建新边），故 `pair_provenanc
 
 **读数（全部 64 簇、镜像双座已按 `oss_ladder.cluster_margins` 平均；margin = left − right，正=left 强）**
 - `03165654e70b` 对 `36812d632b18`（v9-3）带次 38628-38691：**+749.4**/簇、中位 +690.5、sd 1,092.7、se 136.6、2se **273.2**、56胜8负，胜率份额 **0.875**（95% CI 0.772–0.935）⇒ 金币尺**过线**（+749.4 > 700 且 2se 273.2 < 700）。
-- 同一条边在第一条带次 38564-38627 上是 +529.0（中位 −755.5 反向记法见 §4.92 的 left/right 约定，此处 left=到货件）、48/64 簇同号、份额 0.844 ⇒ **新带次复现同号**，两带 sd 分别 1,530.7 与 1,092.7（带次之间存在异质性，只报同号不报"精确复制"）。
+- 同一条边在第一条带次 38564-38627 上是均值 **+529.0**、中位 **+755.5**、sd 1,530.7、se 191.3、2se **382.7**、54胜10负、份额 **0.844**（CI 0.736–0.913）⇒ 胜率尺同向且同号，金币尺均值 **未过 +700 线**（这一带是"新带次复现同号"，不是第二条过线读数）。两带 sd 分别 1,530.7 与 1,092.7，带次之间存在异质性，所以只报同号不报"精确复制"。
+  （2026-09-30T06:2xZ 就地更正：本行原写"中位 −755.5 反向记法"是错的。重算带次 38564-38627 的 64 个簇，中位数就是 **+755.5**，与均值同号；原句是我抄数时把手上另一处负号带了进来。触发更正的是我自己那条 `read_edge.py` 探针——它把 `KAG_OSS_LADDER_ROOT` 当作仓库根再拼一次相对路径，我第一次调用时传的是 ladder 目录本身，于是它返回"没有簇"。按第 5 条先审仪器、改对调用后拿到上数。）
 - `03165654e70b` 对 `e9f4024bd018`（在场那支、跨族考官）带次 38628-38691：**+1,238.8**/簇、中位 +1,235.0、sd 1,374.2、2se 343.6、59胜5负、份额 **0.922**（CI 0.830–0.966）⇒ 第 28 条要求的**两条边**齐了（对最强现役＋对跨族考官）。
 
 **为什么它赢了（同种子、同引擎、双座互换的逐金币分解，16 局，`.scratch/arrival_vs_v93_divergence.json`）**
@@ -1755,6 +1756,51 @@ ladder 缓存本问不涉及成对读数（不建新边），故 `pair_provenanc
 - 上传算术（第 22 条）：传一次挤掉较旧那槽 = `56682503`（e9f4），结果两槽 = v9-3 ＋ 本件，**不需要动第一槽、不需要 registry 手术**；榜分取 max 时队分变成本件，池化时两槽都比原来强。
 
 **跑局总账（本段，第 11 条）**：512 局（4 条边 × 64 簇 × 2 座），0 错误 0 非法；其中 **128 局（25%）是重复测量**——两支候选被证明同一行为体后才发觉应当先跑 16 局行为去重（程序已改：多于一个候选时先候选对候选 8 种子×2 座）。新增可用提交 **1** 件（过 guard 的 challenger）。
+
+### 4.94 冻结后仍在重跑的 notebook 全量普查：608 条里 12 条在 09-26 之后跑过（0 引擎局，2026-09-30T06:2xZ）
+
+**为什么单独立这节**：操作者问的是"赛事规定 9 月 26 日之后不能公布新代码，但它们是否在已上传的代码里做了更新"。
+这问的是一半可答的题：**重跑时间**可查，**代码是否变过**要拉下来比哈希。本节把可查的那一半做成全量、可重跑的数。
+
+**仪器与覆盖面（第 11 条要的身份）**：`tools/top_tier_kernel_census.py` 的分页列举，3 种排序（`dateRun`／
+`scoreDescending`／`voteCount`）× 7 页 × 100 行，每种 `reached_end: true`，合并去重后 **608 条唯一 ref**。
+基线是四份历次抓取（`kernel_list_20260920_full.csv`／`…T155723Z_live.csv`／`…_top2_audit.csv`／
+`kernels_list_20260922.json`），并集只有 **136 条**——前三份各只含 100 条，正是 09-28 记过的
+`kernels list` 单页 100 行缺陷。所以"487 条从未见过"**不能**读成"487 条新 notebook"，只能读成
+"基线残缺、无法判断"；能判的只有**重跑**这一侧（136 条基线里的 lastRunTime 对比）。
+
+**读数（`.scratch/kernel_moves_20260930.json`）**：在我们上次抓取之后被重新执行过的 **23 条**；
+其中落在**冻结日 2026-09-26 当天或之后**的 **12 条**（票数现值）：
+
+| 重跑日 | notebook | 票 |
+|---|---|---|
+| 09-26 | leoprovorov/kaggricult-man-reverse-engineering | 172 |
+| 09-27 | lynnsakurai/farmer-john-and-the-idle-seller | 50 |
+| 09-27 | guruprasaathas111/kaggriculture-top-2-master-engine-v4 | 80 |
+| 09-28 | haideptry/the-2965-master-hybrid-engine | 72 |
+| 09-28 | tetsutani/demand-preserving-turn-sale-timing | 137 |
+| 09-29 | guruprasaathas111/game-theoretic-master-discrete-optimization | 33 |
+| 09-29 | flexonafft/kaggriculture-multi-route-farming-agent | 120 |
+| 09-29 | leoprovorov/god-s-mode-hacked-stores | 92 |
+| 09-29 | georgymamarin/kaggriculture-what-2600-farms-do-differently | 54 |
+| 09-29 | ashok205/top10-replay-dataset-archive | 22 |
+| 09-29 | destbreso/x-ray-your-agent | 52 |
+| 09-30 | kunaldesale2408/kaggriculture-2026-v1 | 25 |
+
+**这 12 条里谁的字节我们还没有**：第 68 卡已解出并对打过 8 份中的 4 份（两份＝基座族行为、两份＝本次的
+`03165654e70b`/`63dde9e4f73e`、一份 `219fa8e7267d` 是榜单分析脚本不是 agent）。仍未取到 agent 字节的有
+`god-s-mode-hacked-stores`、`top-2-master-engine-v4`、`multi-route-farming-agent`、
+`game-theoretic-master-discrete-optimization`、`farmer-john-and-the-idle-seller`、`the-2965-master-hybrid-engine`
+六条，外加本节新出现的 `x-ray-your-agent`(52) 与 `what-2600-farms-do-differently`(54) 两条从未拉过。
+**重跑 ≠ 代码变更**，这条只能靠"拉下来算 sha256、与已持有载荷做哈希连接"来证，仪器是
+`tools/held_kernel_hash_join.py`。
+
+**一处当场抓到并就地更正的仪器缺陷**：`.scratch/read_edge.py` 把环境变量 `KAG_OSS_LADDER_ROOT` 当作
+**仓库根**，再拼一次 `.research/oss_reproduce_20260921/ladder`；按记忆里"带次 FREE 要设这个变量"的用法
+传入 ladder 目录本身时，它拼出一个不存在的路径、于是对一条**确实有 128 行**的边报"没有簇"。
+这不是缓存缺数据，是探测代码的路径语义有歧义。已按第 5 条改对调用（不设该变量、在仓库根运行）重取全部三条边，
+并据此修正 §4.93 第一条带次的中位数符号。留这条是因为报"没有簇"和报"没有货"只差一行路径代码，
+而后者会让人关错一条轴。
 
 ### 4.92 第68卡实验读数：两支"新整包"其实是同一个行为体，而且等于我们已量的基座（256 局，2026-09-30T05:3xZ）
 
