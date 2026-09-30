@@ -54,3 +54,33 @@ the whole window for `56470272` cost 99 episodes, 3.26 GB and about 12 minutes a
 `replay_catalog/submissions/<submission-id>.json`, whose summary separates the single two-seat-ours
 validation episode from the 98 games it rates — price that cost before promising the check for more
 than one submission. Readings on a submission still generating episodes are mid-drift — measured on `56470272`, three reads in 91 minutes went 2349.5, 2365.1, 2348.7 — so no single number from this step is a result.
+
+
+## 默认打包路径不是在场字节（2026-09-30 量出，上传前必查）
+
+根 `main.py`（`118f1ca60b4d`，258 行）与当前在槽提交 `56700358` 的载荷 `03165654e70b`（9,264 行）
+是**两份不同的程序**，且默认那份在 64 簇里输 63 簇、每簇少 9,280 金币
+（`src/agent/experiments/results/production_entry_versus_in_slot_20260930/edge_vs_in_slot.json`，`RESEARCH §4.124`）。
+`tools/submission_guard.py` 验的是"包与登记是否自洽"，验不了"你想传的是哪份字节"，所以这一步只能人做：
+
+1. **不要重建这份包。** 实测（2026-09-30T14:59Z）两条重建路都不通：
+   `tools/package.py` 不带参数打的是根 `main.py`（就是上面量出 63/64 簇更弱的那份）；
+   带 `--file-agent .research/oss_reproduce_20260921/payloads/03165654e70b.py` 会被它自己的入口检查拒：
+   "The LAST callable bound in main.py must be the entry this package was measured through"
+   （在槽载荷的入口是 `step1010_step1009_fixed_point_agent`，不是 `agent(observation, configuration)`）。
+   `tools/package_candidate.py` 是 legacy Hungarian spec 专用，也不适用。
+   ⇒ 要再传在槽血统，用**已有的那份包**（Kaggle 侧 ref `56700358`，或注册表登记的 restore 件），不要现打包。
+
+2. **失败的重建会在磁盘上留下一个"看起来像包"的残缺归档。** 上面那条被拒的命令仍然写出了
+   `sub_inslot.tar.gz`，里面**只有 `main.py`**，缺 `actions.json` 与 `LICENSE.txt`（运行时规则第 1 条要求三件都在）。
+   ⇒ 任何上传前先列归档成员，再比载荷哈希；两件事一条命令做完（只读，不上传）：
+
+   ```bash
+   .venv/Scripts/python.exe -c "import sys,tarfile,hashlib; t=tarfile.open(sys.argv[1]); names=t.getnames();    n=[m for m in names if m.endswith('main.py')][0]; print('archive members:', names);    print('payload identity', n, hashlib.sha256(t.extractfile(n).read()).hexdigest()[:12])" <归档路径>
+   ```
+
+   期望输出两行：`archive members: ['actions.json', 'LICENSE.txt', 'main.py']`（三件齐）与
+   `payload identity main.py 03165654e70b`（身份对在槽血统）。**任一不符就不要上传。**
+   比的是包内 `main.py` 的字节哈希，不是 tar 的哈希（tar 哈希随时间戳变，比不出身份）。
+
+3. 这一步之后才轮到既有的 guard／指纹／`--confirm-restore` 流程；顺序颠倒就等于让"自洽但传错"的包过关。
