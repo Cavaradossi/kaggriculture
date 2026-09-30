@@ -1,0 +1,268 @@
+{
+ "card": "CARD-BLOB-ARRIVAL-DUPLICATES-20260930",
+ "verdict": "DECIDED_BLOB_ARRIVAL_DUPLICATES_ALL_WEAKER",
+ "recorded_at_utc": "2026-09-30T12:25:00Z",
+ "control": "03165654e70b",
+ "band": "38821-38836",
+ "clusters_per_edge": 16,
+ "mirrored_seats_averaged": true,
+ "denominator": "per cluster",
+ "margin_direction": "arrival minus control; positive means the arrival earned more",
+ "games": {
+  "liveness_probe": 6,
+  "edges": 96,
+  "total": 102,
+  "instrument_waste_games": 0,
+  "dead_arms": 0,
+  "illegal": 0,
+  "errors": 0
+ },
+ "second_edge": "not measured; the brief registered no second edge and forbids calling a single-sided negative an exclusion, so these three are logged as 单边判负",
+ "pre_game_zero_game_filters": {
+  "24d87aa0194d": {
+   "census_class": "DISTINCT",
+   "line_distance": 2580,
+   "nearest_held": "35b87db520d1",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 14,
+    "comment_or_string": 2095,
+    "def_or_call_rename": 28,
+    "statement_added_removed": 361,
+    "other": 41
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  },
+  "bc80b476d9f3": {
+   "census_class": "MODERATE",
+   "line_distance": 53,
+   "nearest_held": "37d284d4d4d9",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 1,
+    "comment_or_string": 10,
+    "def_or_call_rename": 1,
+    "statement_added_removed": 31,
+    "other": 4
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  },
+  "ecbc06f5cc70": {
+   "census_class": "DISTINCT",
+   "line_distance": 348,
+   "nearest_held": "379d57ead96a",
+   "change_kinds": {
+    "identical": 0,
+    "literal_only": 10,
+    "comment_or_string": 21,
+    "def_or_call_rename": 8,
+    "statement_added_removed": 190,
+    "other": 81
+   },
+   "verdict": "HAS_STATEMENT_CHANGE"
+  }
+ },
+ "edges": [
+  {
+   "left": "24d87aa0194d",
+   "right": "03165654e70b",
+   "band": "38821-38836",
+   "clusters": 16,
+   "games": 32,
+   "seats_averaged": true,
+   "denominator": "per cluster (one seed, both mirrored seats)",
+   "mean": -508.4,
+   "sd": 585.5,
+   "se": 146.4,
+   "two_se": 292.8,
+   "p25": -1054.0,
+   "median": -467.0,
+   "p75": -288.0,
+   "negative_share": 0.875,
+   "wins": 2,
+   "ties": 0,
+   "losses": 14,
+   "win_share": 0.125,
+   "wilson_95": [
+    0.035,
+    0.36
+   ],
+   "funding_line": 700.0,
+   "verdict": "RESOLVED_WORSE",
+   "margins": [
+    -454.0,
+    -1054.0,
+    -204.0,
+    479.0,
+    895.0,
+    -867.0,
+    -1246.0,
+    -695.0,
+    -964.0,
+    -430.0,
+    -205.0,
+    -480.0,
+    -400.0,
+    -288.0,
+    -1158.5,
+    -1063.0
+   ],
+   "liveness": "LIVE",
+   "executed_entry": [
+    "pioneers_reserve_agent"
+   ],
+   "kernel": ".research\\open_source\\pulls_20260924_full\\hanifnoerrofiq__pioneers-of-kaggle-town-candidate-2\\c-e54_xxo8\\pioneers-of-kaggle-town-candidate-2.ipynb",
+   "class": "DISTINCT",
+   "line_distance": 2580
+  },
+  {
+   "left": "bc80b476d9f3",
+   "right": "03165654e70b",
+   "band": "38821-38836",
+   "clusters": 16,
+   "games": 32,
+   "seats_averaged": true,
+   "denominator": "per cluster (one seed, both mirrored seats)",
+   "mean": -1020.9,
+   "sd": 502.2,
+   "se": 125.6,
+   "two_se": 251.1,
+   "p25": -1501.0,
+   "median": -1119.5,
+   "p75": -579.0,
+   "negative_share": 1.0,
+   "wins": 0,
+   "ties": 0,
+   "losses": 16,
+   "win_share": 0.0,
+   "wilson_95": [
+    0.0,
+    0.194
+   ],
+   "funding_line": 700.0,
+   "verdict": "RESOLVED_WORSE",
+   "margins": [
+    -1042.0,
+    -1258.0,
+    -356.0,
+    -82.0,
+    -520.0,
+    -1405.0,
+    -1644.0,
+    -807.0,
+    -1763.0,
+    -1232.0,
+    -558.0,
+    -579.0,
+    -846.0,
+    -1197.0,
+    -1501.0,
+    -1544.0
+   ],
+   "liveness": "LIVE",
+   "executed_entry": [
+    "_final_submission_entrypoint"
+   ],
+   "kernel": ".research\\open_source\\pulls_20260922_new\\prvsiyan__kaggriculture-frontier-the-soil-remembers-rain\\capture-_sylqb3a\\kaggriculture-frontier-the-soil-remembers-rain.ipynb",
+   "class": "MODERATE",
+   "line_distance": 53
+  },
+  {
+   "left": "ecbc06f5cc70",
+   "right": "03165654e70b",
+   "band": "38821-38836",
+   "clusters": 16,
+   "games": 32,
+   "seats_averaged": true,
+   "denominator": "per cluster (one seed, both mirrored seats)",
+   "mean": -744.9,
+   "sd": 487.8,
+   "se": 122.0,
+   "two_se": 243.9,
+   "p25": -1085.0,
+   "median": -817.0,
+   "p75": -392.0,
+   "negative_share": 0.938,
+   "wins": 1,
+   "ties": 0,
+   "losses": 15,
+   "win_share": 0.062,
+   "wilson_95": [
+    0.011,
+    0.283
+   ],
+   "funding_line": 700.0,
+   "verdict": "RESOLVED_WORSE",
+   "margins": [
+    -407.0,
+    -1085.0,
+    -392.0,
+    289.0,
+    -279.0,
+    -991.0,
+    -1337.0,
+    -767.0,
+    -1600.0,
+    -1000.0,
+    -340.0,
+    -560.0,
+    -867.0,
+    -327.0,
+    -1271.0,
+    -984.0
+   ],
+   "liveness": "LIVE",
+   "executed_entry": [
+    "_33_knock_agent"
+   ],
+   "kernel": ".research\\competition-observer\\objects\\58aa3a8a51f84091ad4feb43f27d3e0f\\kaggriculture-frontier-the-soil-remembers-rain.ipynb",
+   "class": "DISTINCT",
+   "line_distance": 348
+  }
+ ],
+ "independent_recomputation_clean": true,
+ "vouchers": [
+  {
+   "file": "24d87aa0194d__03165654e70b__38821__0.json",
+   "raw_cash": [
+    105817,
+    106271
+   ],
+   "seat": 0,
+   "left": "24d87aa0194d",
+   "right": "03165654e70b",
+   "note": "cash[] is indexed by physical seat; left plays `seat`"
+  },
+  {
+   "file": "bc80b476d9f3__03165654e70b__38821__0.json",
+   "raw_cash": [
+    105545,
+    106587
+   ],
+   "seat": 0,
+   "left": "bc80b476d9f3",
+   "right": "03165654e70b",
+   "note": "cash[] is indexed by physical seat; left plays `seat`"
+  },
+  {
+   "file": "ecbc06f5cc70__03165654e70b__38821__0.json",
+   "raw_cash": [
+    105871,
+    106278
+   ],
+   "seat": 0,
+   "left": "ecbc06f5cc70",
+   "right": "03165654e70b",
+   "note": "cash[] is indexed by physical seat; left plays `seat`"
+  }
+ ],
+ "new_submittable_candidates": 0,
+ "corpus_lane_closed_with": {
+  "objects_measured": 26,
+  "edges": 38,
+  "playable_class_all_measured": true,
+  "not_playable_by_rule_30_addendum": 54,
+  "undecodable_notebook_titles": 100
+ },
+ "next": "CARD-SHIPPED-FACTOR-MARGIN-SCOPE-20260930 (zero-game; RESEARCH 4.114)"
+}
