@@ -1573,6 +1573,14 @@ earlier_read_same_interface / caveats`；`stored_rows` 一栏明写"只存前 20
   （`fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f`）。⇒ 按自家"行为等价即非新品"的去重规矩，
   **这份安全重建不能作为 challenger 上传**；`incumbent_restore` 那条路又只认真册里那行指向的档案字节（不含壳）。
   要让它上场，只有**操作者新增一行注册表并把 incumbent 指到它**这一条路，这是制度改动、归他裁定。
+- **这条暴露不是现役那一支的个别问题（普查 5 份 `dist/` 档案，读于 01:07Z）**：五个畸形探针之下
+  `candidate-v9-3-36812d632b18`（入口 `ig_agent`）、**`candidate-e9f4024bd018`（入口 `agent`＝当前第二槽）**、
+  `candidate-valve-off-75fa1c89dde4`（`agent`）、`candidate-clamp-sells-guarded-3a7dd74daeae`（`release_agent`）
+  **全部抛**，只有新做的 `candidate-v9-3-entry-guard-e34f8b7e43ac`（`entry_guarded_agent`）五格全回落合法动作。
+  ⇒ 已上线过的三份"壳/守卫"字节（含 `release_agent` 那版）都没把守卫放到最外层；**在窗口里那两支都带着这条暴露**。
+  证据 `src/agent/experiments/results/entry_guard_wrapper_20260930/exposure_census.json`
+  （`source` 就是它能重跑的那条命令：`python src/agent/experiments/results/entry_guard_wrapper_20260930/run_exposure_census.py`）。
+- **本轮仍不改榜分**：这五个探针是合成输入、不是对局，**不构成任何强弱或胜率判断**（产物里两条 caveat 已写）。
 - **本轮总账**：引擎侧＝**2 个完整赛季**（透明性探针两侧各 1 局，无配对、无胜率判据）＋固定探针跑局（每包 2 种子）；
   浪费＝1 个自检周期（上面那条形状假阳）。**新增可用提交＝0**（被自家去重门挡住），
   **新增已验证字节＝1**（`e34f8b7e43ac`：合法、透明、720 拍跑满、零非法）。
