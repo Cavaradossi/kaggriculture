@@ -316,3 +316,4 @@
   `replay_arm_strictly.py` 住在 `herd_stocking_plan_20260927`（曾写 `nb_gap_attribution_20260927`）。
 - 18 个分支上找不到该卡自己的 `decision.json`（判决写在 `prereg` 的 `status`、或 `results/*.md`、或别处）。
   ⇒ **别把"没有 decision.json"读成"这张卡没结论"**；`tools/replay_catalog.py` 类清点会因此漏判。
+| 市场订单槽位紧凑化（删掉不可能成交的卖单以腾出 10 槽） | `STOPPED_AT_NO_EXTRA_SELLABLE_VOLUME` | 到货件与 v9-3 同种子互换双座 16 局：被拒卖单 **71.5 对 81.0 次/局**、卖单尝试 3,305.2 对 3,299.0、逐件成交量差 <1%；"想卖却没卖"的上界＝死货上界 552 局中位 **0**／均值 **64**／最大 2,871 金币/局 ⇒ 紧凑化多卖不出任何一件货 | CARD-OSS-POSTFREEZE-ARRIVALS-20260930 | `docs/RESEARCH.md` 4.93、`.scratch/arrival_vs_v93_divergence.json` | 第 8 条第三问现算时我先用 `issued_units - sold_units` 得中位 100,320/局，是**每步重贴同一张卖单**造成的重复计数，已撤回 |
