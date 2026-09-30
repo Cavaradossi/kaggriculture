@@ -1,0 +1,50 @@
+{
+ "kind": "entry_guard_transparency_probe",
+ "captured_at": "2026-09-30T01:14:12Z",
+ "source": "src/agent/experiments/results/entry_guard_wrapper_20260930/transparency_probe.py --incumbent D:/project/kaggriculture/dist/candidate-e9f4024bd018.tar.gz --candidate D:/project/kaggriculture/dist/candidate-e9f4-entry-guard-8a1038fddd21.tar.gz --seed 424242 --out src/agent/experiments/results/entry_guard_wrapper_20260930/transparency_e9f4.json",
+ "seed": 424242,
+ "incumbent": {
+  "archive": "D:/project/kaggriculture/dist/candidate-e9f4024bd018.tar.gz",
+  "sha256": "ac0f20858fb184ea8f1136ae85e6423bb786ae0989979bd3779447704937d94d",
+  "bound_entry_name": "agent",
+  "episode": {
+   "rewards": [
+    193523.0,
+    3000.0
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "steps": 720,
+   "worst_turn_ms": 111.3,
+   "median_turn_ms": 1.29
+  }
+ },
+ "candidate": {
+  "archive": "D:/project/kaggriculture/dist/candidate-e9f4-entry-guard-8a1038fddd21.tar.gz",
+  "sha256": "8a1038fddd21a8350208ea1311af40626a216bab673c992c3d69b6700dadc911",
+  "bound_entry_name": "entry_guarded_agent",
+  "episode": {
+   "rewards": [
+    193523.0,
+    3000.0
+   ],
+   "statuses": [
+    "DONE",
+    "DONE"
+   ],
+   "steps": 720,
+   "worst_turn_ms": 144.4,
+   "median_turn_ms": 1.33
+  }
+ },
+ "replayed_steps": 719,
+ "action_mismatches": 0,
+ "first_mismatch_step": null,
+ "parent_exceptions_on_the_recorded_stream": 0,
+ "guard_exceptions_on_the_recorded_stream": 0,
+ "steps_shaped_like_the_fallback": 3,
+ "terminal_rewards_identical": true,
+ "verdict": "TRANSPARENT"
+}
