@@ -7648,3 +7648,13 @@ AGENTS.md 规定开环重放**只作归因，不作成对胜率证据**，所以
 
 **证据**：`src/agent/experiments/results/ablation_ladder_harvest_ledger_20260930/`（`arm_versus_base.json`、`voucher_first_cluster.json`）。
 **本卡 384 局、3 臂全部收敛、0 局浪费在空转臂上；不上传、不改生产策略。**
+### 4.139 第82卡简报（跑局前登记）：操作者修掉的磁带缺陷产物 `d1f1dffe6d26`（coopfix）对我们提交本体的配对边
+
+- **单一改动**：换一份字节——`dist/candidate-harvest-ledger-coopfix-d1f1dffe6d26.tar.gz`（658,084 B、archive sha256 `414032375a67f27d`、
+  唯一成员 `main.py`、载荷 sha12 `d1f1dffe6d26`）。它与 `531a423a4318` 的差**只有 3 行**（重编码的磁带块 `_R108_DATA`），
+  修的是"建造结构与预定牲畜类型不一致"。整包换整包测（第 9 条：不缝合）。
+- **冻结对照**：`531a423a4318`（我们今晚在场的那份），带次 **119100-119163**（跑前 FREE / 0 行），镜像双座同 seed 配对，
+  逐簇差用 `oss_ladder.cluster_margins`，份额＝(胜+0.5·平)/簇，区间用 `winrate_gate.wilson_ci`。
+- **停止条件**：**ci_low > 0.5 ⇒ 修复有效（过门）**；**ci_high < 0.5 ⇒ 修复有害**；跨 0.5 ⇒ 未分辨（第 10 条，不写成"已排除"）。
+  64 簇（份额线 0.15 需 45 簇；se 0.0625、2se 0.125），**128 局**。跑前活臂筛：与基座同 seed 逐位同 cash ⇒ 判空转、不花局。
+  过门只取得上线资格，仍需第 28 条第二条边与第 21 条线上确认；**上传归操作者**。
