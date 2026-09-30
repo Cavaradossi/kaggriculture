@@ -1,0 +1,43 @@
+{
+ "mcnemar": {
+  "shared_clusters": 64,
+  "candidate_only_wins": 0,
+  "baseline_only_wins": 3,
+  "discordant_pairs": 3,
+  "pairs_with_a_draw": 2,
+  "p_two_sided_exact": 0.25,
+  "sign": "baseline",
+  "note": "reported only; the gate stays wilson_ci on clusters plus the margin rule. A pair where either arm drew is excluded from the test, so b+c can be far below the number of shared clusters"
+ },
+ "paired_coin_diff": {
+  "n": 64,
+  "mean": -25.8671875,
+  "sd": 104.34680584654704,
+  "se": 13.04335073081838,
+  "two_se": 26.08670146163676,
+  "negative_share": 0.3125,
+  "min": -719.0,
+  "max": 99.0,
+  "identical_seeds": 36
+ },
+ "candidate_summary": {
+  "n": 64,
+  "wins": 51,
+  "draws": 2,
+  "losses": 11,
+  "paired_score": 0.8125,
+  "ci_low": 0.7002540844522482,
+  "ci_high": 0.889354651190779,
+  "cluster_rule": "per_game_wdl_mean_by_seed"
+ },
+ "incumbent_summary": {
+  "n": 64,
+  "wins": 54,
+  "draws": 2,
+  "losses": 8,
+  "paired_score": 0.859375,
+  "ci_low": 0.7538349160536257,
+  "ci_high": 0.9242151299358556,
+  "cluster_rule": "per_game_wdl_mean_by_seed"
+ }
+}

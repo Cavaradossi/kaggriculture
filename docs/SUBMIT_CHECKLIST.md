@@ -80,6 +80,9 @@ than one submission. Readings on a submission still generating episodes are mid-
   不是 tar 的哈希（tar 哈希随时间戳变，比不出身份）。
 - 这一步之后才轮到既有的 guard／指纹／`--confirm-restore` 流程；顺序颠倒就等于让"自洽但传错"的包过关。
 - **指纹相同不等于行为相同。** `tools/fingerprint_v1.py` 的定义是"对 `"pass"` 对手、两个 seed、
+实测过一次：两份内容哈希不同的载荷（`531a423a4318` 与 `03165654e70b`）拿到**同一个** `fingerprint_v1` digest，而它们在 64 簇镜像双座上被分开到配对得分 0.7188、Wilson 下界 0.5987（`RESEARCH §4.126`、`DECIDED_HARVEST_LEDGER_WINS_HEAD_TO_HEAD_ON_TWO_BANDS_EXAMINER_EDGE_UNRESOLVED`）。
+原因是 v1 只对 `"pass"` 对手、两个 seed 探针 ⇒ 它证明的只是"这两局里没差别"，不是"行为等价"。
+所以：指纹相同**不许**当作去重通过或不通过的理由；要判等价必须给配对读数（簇数＋胜平负＋Wilson），指纹碰撞一律**连读数一起交操作者**，不自行绕过守卫、也不自行判等价。
   取双方动作流做 sha256"，所以两份只在"面对真对手"或"季末"才分歧的字节会得到**逐字相同**的指纹，
   而它们在天梯上可以是 30 胜／15 平／3 负的关系。⇒ 指纹碰撞只能当作"这套探针分不开它们"，
   不能当作"行为等价"；去重据此拒绝一件时，**把冲突连同已有的对局读数一起交操作者裁定，不要绕过守卫**，
