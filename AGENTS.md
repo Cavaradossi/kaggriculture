@@ -29,6 +29,7 @@ Rules:
 
 ## Bootstrap reading order
 
+0. If the competition has closed, read the repository-root `ARCHIVE.md` first: it carries the final standing, what was retained or removed, where the off-repository archive lives with its checksums, and the disabled scheduled tasks. Everything below then reads as history rather than as live state.
 1. Read this file completely. If you are picking the work up cold, read `docs/HANDOVER.md` next: it is the single entry point, and it names the decided route (`docs/ROUTE.md`) and the re-test blacklist (`docs/CLOSED_AXES.md`) that every other document defers to.
 2. Read `docs/COMPETITION_OVERVIEW.md` sections 1 and 3 for the task and scoring frame.
 3. Read `docs/RESEARCH.md` sections 1 and 2 for current state and active conclusions.
