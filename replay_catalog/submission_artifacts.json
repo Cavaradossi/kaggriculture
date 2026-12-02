@@ -949,48 +949,6 @@
    "note": "Uploaded 2026-09-30T22:59:00Z, six minutes after 56720725, and publicScore 1643.0 at the 2026-10-04T16:08Z capture. Same first seed fingerprint as 56720725 and a different second seed, which is the expected shape for a coop fix that only fires in one seed band. The team score displays 56720725, so this byte never carried the score; it is registered and committed so the second latest-two slot stays identifiable and restorable.",
    "hashes_measured_at": "2026-12-02T13:45:00Z",
    "hashes_measured_by": "tools.fingerprint_v1 over the extracted member, and tools.package.canonical_content_sha256_v1/v2/v3 plus sha256 of the archive over dist/candidate-harvest-ledger-deadstock-coopfix-bf1d54998579.tar.gz"
-  },
-  {
-   "artifact_id": "ART-FIXEDPOINT-03165654E70B-20260930",
-   "submission_ids": [
-    "56700358"
-   ],
-   "canonical_sha256": null,
-   "canonical_sha256_v1": null,
-   "canonical_sha256_v2": null,
-   "canonical_sha256_v3": null,
-   "source_sha256": null,
-   "member_main_sha256": null,
-   "package_sha256": null,
-   "source": "dist/candidate-fixedpoint-03165654e70b.tar.gz",
-   "behavior_fingerprint": null,
-   "status": "UNRECOVERABLE_NO_LOCAL_ARCHIVE",
-   "restore_eligible": false,
-   "evidence": "docs/SUBMISSIONS.md 2026-09-30 row 56700358; replay_catalog/references/own-submissions-inventory-2026-10-04T1608Z.json",
-   "note": "Uploaded 2026-09-30T07:10:15Z, publicScore 1663.0 at the 2026-10-04T16:08Z capture. No archive for this upload survives in dist/ and none is tracked, so neither the archive hash nor the member hash can be re-derived here; the only identity this repository still holds is the payload hash 03165654e70b that the upload filename carries. Recorded so the upload is not invisible, explicitly not restorable.",
-   "hashes_measured_at": "2026-12-02T13:45:00Z",
-   "hashes_measured_by": "none; archive absent from dist/ and from git"
-  },
-  {
-   "artifact_id": "ART-HARVEST-LEDGER-20260930",
-   "submission_ids": [
-    "56714553"
-   ],
-   "canonical_sha256": null,
-   "canonical_sha256_v1": null,
-   "canonical_sha256_v2": null,
-   "canonical_sha256_v3": null,
-   "source_sha256": null,
-   "member_main_sha256": null,
-   "package_sha256": null,
-   "source": "dist/candidate-harvest-ledger.tar.gz",
-   "behavior_fingerprint": null,
-   "status": "UNRECOVERABLE_NO_LOCAL_ARCHIVE",
-   "restore_eligible": false,
-   "evidence": "docs/SUBMISSIONS.md 2026-09-30 row 56714553; replay_catalog/submissions/56714553.json (32 episodes, collected post-hoc from the CLI)",
-   "note": "Uploaded 2026-09-30T17:29:32Z, publicScore 1226.0 at the 2026-10-04T16:08Z capture. The archive named in the upload filename was not retained and is not tracked, and the filename carries no payload hash either, so this row can identify the upload only by submission id and timestamp. What does survive is the 32-episode replay collection at replay_catalog/submissions/56714553.json, which is why that file was kept.",
-   "hashes_measured_at": "2026-12-02T13:45:00Z",
-   "hashes_measured_by": "none; archive absent from dist/ and from git"
   }
  ],
  "current_incumbent_policy": "Named for the archived record, not for a promotion: the competition closed 2026-09-30 and no further upload follows. The named artifact is the byte that produced the displayed team score (publicScore 1681.4), its archive is committed under dist/, and its behavior fingerprint was measured on 2026-12-02, so submission_guard can verify a restore instead of refusing every request. anchor_submission_ids names the two submissions that occupied latest-two at the close; the earlier anchor reading of 2026-09-20 is superseded, not deleted.",

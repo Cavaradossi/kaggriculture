@@ -266,8 +266,16 @@ def test_artifact_registry_contains_audited_full_hashes():
     with open(path, encoding="utf-8") as handle:
         registry = json.load(handle)
     assert registry["schema_version"] == 1
-    assert registry["current_incumbent_artifact_id"] is None
-    assert "no named incumbent" in registry["current_incumbent_policy"].lower()
+    # Until 2026-12-02 these two lines pinned `None` and a policy sentence beginning "No named
+    # incumbent", which was the right pin while uploads were still live: a half-armed restore path
+    # is worse than a frozen one. The competition closed, and the operator designated the byte that
+    # produced the displayed score, so the pin moves to the property that still has to hold: whatever
+    # is named must be restorable, and the policy must say what the naming is for.
+    incumbent = registry["current_incumbent_artifact_id"]
+    assert incumbent == "ART-HARVEST-LEDGER-DEADSTOCK-547E5C2E27C4", incumbent
+    assert "no further upload follows" in registry["current_incumbent_policy"].lower()
+    named_row = next(a for a in registry["artifacts"] if a["artifact_id"] == incumbent)
+    assert named_row["restore_eligible"] is True
     assert registry["anchor_submission_ids"]
     assert registry["anchor_captured_at"]
     assert registry["artifacts"]
