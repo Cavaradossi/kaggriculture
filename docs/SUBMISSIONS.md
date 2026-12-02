@@ -545,6 +545,30 @@ canonical v1/v2/v3 `2939b35a…bc6d / 9bb445ed…4845 / 59c38bcb…8bb`，
 
 **时区约定（绑定上传与 commit 时必须遵守）**：Kaggle CLI 的时间戳是 **UTC**；本仓库 git 的 author/commit 时间是 **+0800 北京**。两者相差 8 小时，不换算会把 commit 误判为"晚于上传"而错误排除。校准锚点：`55475353` CLI `2026-08-13 05:44:23` UTC == commit `6ad08fe` 的 `2026-08-13 13:43:58 +0800`，相差 25 秒。另注意 CLI description 里的 `@<sha>` 常是打包时的 **HEAD**，往往等于"记录该候选的 docs commit"而非真正改动代码的 ship commit，两者都要记。
 
+### 2026-09-29T17:40Z 至 2026-09-30T22:59Z：最后五次上传的补登（2026-12-02 补）
+
+`PERSPECTIVES_ANALYSIS.md` §18.10 记下的缺口是：这五发当天没有台账行、没有 `sub/` tag、也没有 registry 行，
+而它们正是终评的候选与在槽。本节补齐台账行与 registry 行，不是事后编造预注册：
+
+- 时间与分数来自 CLI 事后清单 `replay_catalog/references/own-submissions-inventory-2026-10-04T1608Z.json`
+  （`captured_at = 2026-10-04T16:08:00Z`），不是回忆。
+- 字节身份在 2026-12-02 重新核验：`package`＝归档 sha256，`canonical`＝`tools.package.canonical_content_sha256_v3`，
+  `member`＝包内 `main.py` 的 sha256，指纹＝`tools/fingerprint_v1.py`（固定 seed 424242 / 777001）。
+- **两发的归档已不在本机**，因此那两行不写任何哈希：文件名里的 12 位只能证明"作者声称的载荷"，不能当字节凭据。
+- 终评两支（`56720725`、`56720825`）的归档已提交进 `dist/`，registry 置 `restore_eligible: true`，
+  并指定 `56720725` 为 `current_incumbent_artifact_id`（它是显示队分的那一件）。这是归档指定，不是晋级。
+
+| 日期 | Kaggle ID | Artifact ID | 角色 | Git/tag | 包关系 | 最终留存观测 | 复盘状态 |
+|---|---:|---|---|---|---|---|---|
+| 2026-09-29 | `56683565` | `ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929` | 原字节重传（在槽） | **无 tag**（缺口） | v9-3 `36812d632b18` 原字节；package `c98a1792`；canonical `5aba3cf0`；fingerprint_v1:8617f4b3df5e207d:71fa93bea5af8d6f | 上传 **2026-09-29T17:40:55Z**；2026-10-04T16:08Z 读到 `COMPLETE`、publicScore **1534.5**。同一条目在 09-29T20:27Z 与 09-29T23:21Z 分别读到 1626.7 与 1589.2，读数各带时刻，不跨期比较 | `UNREGISTERED_POSTHOC`：行由 2026-12-02 补记；字节已与 registry 三项哈希逐位对上 |
+| 2026-09-30 | `56700358` | `ART-FIXEDPOINT-03165654E70B-20260930` | observation challenger | **无 tag** | fixedpoint；仅文件名可证载荷前缀 `03165654e70b`；**归档未留存** | 上传 **2026-09-30T07:10:15Z**；2026-10-04T16:08Z 读到 `COMPLETE`、publicScore **1663.0** | `UNRECOVERABLE_NO_LOCAL_ARCHIVE`：无可重算哈希，不得据此 restore |
+| 2026-09-30 | `56714553` | `ART-HARVEST-LEDGER-20260930` | observation challenger | **无 tag** | harvest-ledger 基线；文件名不含哈希；**归档未留存** | 上传 **2026-09-30T17:29:32Z**；publicScore **1226.0**（同上采集） | `UNRECOVERABLE_NO_LOCAL_ARCHIVE`；唯一留存物是 32 局回放 `replay_catalog/submissions/56714553.json` |
+| 2026-09-30 | `56720725` | `ART-HARVEST-LEDGER-DEADSTOCK-547E5C2E27C4` | **终评在槽（显示队分）** | **无 tag** | deadstock 臂；package `a9c76015`；canonical `f49dae40`；member `547e5c2e27c4`；fingerprint_v1:80067b8e9ed5526f:b35163cbfb123970 | 上传 **2026-09-30T22:53:38Z**；publicScore **1681.4**；终评两支之一，队分取它 | `FINAL_ARTIFACT_RESTORABLE`：归档已提交、指纹已测，guard 可核验恢复 |
+| 2026-09-30 | `56720825` | `ART-HARVEST-LEDGER-DEADSTOCK-COOPFIX-BF1D54998579` | **终评在槽** | **无 tag** | deadstock＋coopfix；package `42acbe0c`；canonical `810cfd95`；member `bf1d54998579`；fingerprint_v1:80067b8e9ed5526f:962b58b36166e7b7 | 上传 **2026-09-30T22:59:00Z**（距上一发 6 分钟）；publicScore **1643.0** | 同上；与 `56720725` 第一 seed 指纹相同、第二 seed 不同，符合"coop 只在一个 seed 带点火" |
+
+两发包内 `main.py` 与文件名 12 位前缀逐字节相符（`547e5c2e27c4`、`bf1d54998579`），所以"文件名＝载荷哈希"这两条成立；
+`56700358` 的同名规则也成立，但归档已不在，只有前缀可引。
+
 ## 2. Artifact 复盘格式
 
 每个复盘使用以下字段：

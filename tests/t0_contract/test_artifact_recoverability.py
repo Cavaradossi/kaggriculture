@@ -91,7 +91,10 @@ def test_a_ledger_row_that_promises_package_bytes_has_a_register_row_naming_that
                 "%s: ledger records package %s but the register says %s"
                 % (row["artifact_id"], row["package_sha256_prefix"],
                    artifact["package_sha256"][:12]))
-    assert len(promised) == 15, "the hash-bearing ledger rows changed count (%d); a new upload " \
+    # 15 until 2026-12-02: the backfill of the last five uploads added three hash-bearing rows
+    # (56683565, 56720725, 56720825). The other two could not carry a hash because their archives
+    # are gone, and they are marked UNRECOVERABLE_NO_LOCAL_ARCHIVE instead of guessing one.
+    assert len(promised) == 18, "the hash-bearing ledger rows changed count (%d); a new upload " \
                                 "must get a register row, not a hashless ledger row" % len(promised)
 
 

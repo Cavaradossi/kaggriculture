@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "hash_kind": "versioned-canonical-tar-members-sha256",
- "current_incumbent_artifact_id": null,
+ "current_incumbent_artifact_id": "ART-HARVEST-LEDGER-DEADSTOCK-547E5C2E27C4",
  "artifacts": [
   {
    "artifact_id": "ART-AHMED-V46-ISOLATED",
@@ -907,12 +907,96 @@
    "note": "Uploaded 2026-09-29T16:15:06Z by the operator. Differs from ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929 by two blocks only: _SETTINGS clamp_sells False->True and a 19-line release_agent fallback wrapper, so the shipped member is 3a7dd74daeae... (495,004 B) instead of 36812d632b18... (494,061 B). The same switch measured -22,488/cluster (0/16 same-sign, past 2xSE) against the melon chassis and -1,042 (2/14) against nb3 in docs/RESEARCH.md 4.57, so this byte is a decided loss that was uploaded anyway; it is recorded here so the bytes can be identified, not promoted. Identity rests on the retained dist/ archive, which is untracked, plus the member sha256 the ledger recorded before upload; there is no committed fixture blob for this byte. It displaced 56646184 from latest-two. restore_eligible stays false: no restore without the operator naming current_incumbent_artifact_id.",
    "hashes_measured_at": "2026-09-29T21:33:57Z",
    "hashes_measured_by": "python tools/register_fingerprint_v1_backfill.py fingerprint_package + tools.package.canonical_content_sha256_v1/v2/v3 over dist/candidate-clamp-sells-guarded-3a7dd74daeae.tar.gz"
+  },
+  {
+   "artifact_id": "ART-HARVEST-LEDGER-DEADSTOCK-547E5C2E27C4",
+   "submission_ids": [
+    "56720725"
+   ],
+   "canonical_sha256": "f49dae4050c23fced0048c0d7f084e7575305b314bf179cebaa804f635caae2e",
+   "canonical_sha256_v1": "e64a22943830fa68c27c28bc389cf39c4cd70a302f509aa2305583e978047d5c",
+   "canonical_sha256_v2": "17fb322f3ab6b20249d3079f834d70934939b5b18bbb123e0d483c3cd40738f3",
+   "canonical_sha256_v3": "f49dae4050c23fced0048c0d7f084e7575305b314bf179cebaa804f635caae2e",
+   "source_sha256": "547e5c2e27c4da24e0dc2bb445697e07997a6ed395528a1b16afb509c62baca5",
+   "member_main_sha256": "547e5c2e27c4da24e0dc2bb445697e07997a6ed395528a1b16afb509c62baca5",
+   "package_sha256": "a9c760152e89db7c5882e3763bbfcb7e63e8b8f3cca5c65c3ad5fc529ec4ed51",
+   "source": "dist/candidate-harvest-ledger-deadstock-547e5c2e27c4.tar.gz",
+   "behavior_fingerprint": "fingerprint_v1:80067b8e9ed5526f:b35163cbfb123970",
+   "status": "FINAL_ARTIFACT_RESTORABLE",
+   "restore_eligible": true,
+   "evidence": "docs/SUBMISSIONS.md 2026-09-30 row 56720725; replay_catalog/references/own-submissions-inventory-2026-10-04T1608Z.json; replay_catalog/references/final-standing-2026-11-25.json",
+   "note": "Uploaded 2026-09-30T22:53:38Z by the operator; publicScore 1681.4 at the 2026-10-04T16:08Z capture, and this is the byte the team score displays (it is the higher of the final latest-two). The archive is committed so a fresh clone can rebuild it, which is what makes restore_eligible true. It replaced 56700358 from the standing slot in the 17:29Z to 22:59Z sequence covered by this section.",
+   "hashes_measured_at": "2026-12-02T13:45:00Z",
+   "hashes_measured_by": "tools.fingerprint_v1 over the extracted member, and tools.package.canonical_content_sha256_v1/v2/v3 plus sha256 of the archive over dist/candidate-harvest-ledger-deadstock-547e5c2e27c4.tar.gz"
+  },
+  {
+   "artifact_id": "ART-HARVEST-LEDGER-DEADSTOCK-COOPFIX-BF1D54998579",
+   "submission_ids": [
+    "56720825"
+   ],
+   "canonical_sha256": "810cfd959784edf6669dc94b4227ba53bd95878264a3f8f1224d882d1737e561",
+   "canonical_sha256_v1": "0739183b8eb3b86e9a1ec43788cf5b959617b3b689d9296b63409f0ef4289ca1",
+   "canonical_sha256_v2": "df0d078cfcbfeb6da963bf5c5a02f755285c7e081732fe93a042e88bd0efc024",
+   "canonical_sha256_v3": "810cfd959784edf6669dc94b4227ba53bd95878264a3f8f1224d882d1737e561",
+   "source_sha256": "bf1d54998579fccfef03098bc535c3cafd2ab42866b6dc7c8ed5a718752a5cb2",
+   "member_main_sha256": "bf1d54998579fccfef03098bc535c3cafd2ab42866b6dc7c8ed5a718752a5cb2",
+   "package_sha256": "42acbe0cbe9940b4be9befa03aa291efc07ae15ae146319a850670997eeac43c",
+   "source": "dist/candidate-harvest-ledger-deadstock-coopfix-bf1d54998579.tar.gz",
+   "behavior_fingerprint": "fingerprint_v1:80067b8e9ed5526f:962b58b36166e7b7",
+   "status": "FINAL_ARTIFACT_RESTORABLE",
+   "restore_eligible": true,
+   "evidence": "docs/SUBMISSIONS.md 2026-09-30 row 56720825; replay_catalog/references/own-submissions-inventory-2026-10-04T1608Z.json; replay_catalog/references/final-standing-2026-11-25.json",
+   "note": "Uploaded 2026-09-30T22:59:00Z, six minutes after 56720725, and publicScore 1643.0 at the 2026-10-04T16:08Z capture. Same first seed fingerprint as 56720725 and a different second seed, which is the expected shape for a coop fix that only fires in one seed band. The team score displays 56720725, so this byte never carried the score; it is registered and committed so the second latest-two slot stays identifiable and restorable.",
+   "hashes_measured_at": "2026-12-02T13:45:00Z",
+   "hashes_measured_by": "tools.fingerprint_v1 over the extracted member, and tools.package.canonical_content_sha256_v1/v2/v3 plus sha256 of the archive over dist/candidate-harvest-ledger-deadstock-coopfix-bf1d54998579.tar.gz"
+  },
+  {
+   "artifact_id": "ART-FIXEDPOINT-03165654E70B-20260930",
+   "submission_ids": [
+    "56700358"
+   ],
+   "canonical_sha256": null,
+   "canonical_sha256_v1": null,
+   "canonical_sha256_v2": null,
+   "canonical_sha256_v3": null,
+   "source_sha256": null,
+   "member_main_sha256": null,
+   "package_sha256": null,
+   "source": "dist/candidate-fixedpoint-03165654e70b.tar.gz",
+   "behavior_fingerprint": null,
+   "status": "UNRECOVERABLE_NO_LOCAL_ARCHIVE",
+   "restore_eligible": false,
+   "evidence": "docs/SUBMISSIONS.md 2026-09-30 row 56700358; replay_catalog/references/own-submissions-inventory-2026-10-04T1608Z.json",
+   "note": "Uploaded 2026-09-30T07:10:15Z, publicScore 1663.0 at the 2026-10-04T16:08Z capture. No archive for this upload survives in dist/ and none is tracked, so neither the archive hash nor the member hash can be re-derived here; the only identity this repository still holds is the payload hash 03165654e70b that the upload filename carries. Recorded so the upload is not invisible, explicitly not restorable.",
+   "hashes_measured_at": "2026-12-02T13:45:00Z",
+   "hashes_measured_by": "none; archive absent from dist/ and from git"
+  },
+  {
+   "artifact_id": "ART-HARVEST-LEDGER-20260930",
+   "submission_ids": [
+    "56714553"
+   ],
+   "canonical_sha256": null,
+   "canonical_sha256_v1": null,
+   "canonical_sha256_v2": null,
+   "canonical_sha256_v3": null,
+   "source_sha256": null,
+   "member_main_sha256": null,
+   "package_sha256": null,
+   "source": "dist/candidate-harvest-ledger.tar.gz",
+   "behavior_fingerprint": null,
+   "status": "UNRECOVERABLE_NO_LOCAL_ARCHIVE",
+   "restore_eligible": false,
+   "evidence": "docs/SUBMISSIONS.md 2026-09-30 row 56714553; replay_catalog/submissions/56714553.json (32 episodes, collected post-hoc from the CLI)",
+   "note": "Uploaded 2026-09-30T17:29:32Z, publicScore 1226.0 at the 2026-10-04T16:08Z capture. The archive named in the upload filename was not retained and is not tracked, and the filename carries no payload hash either, so this row can identify the upload only by submission id and timestamp. What does survive is the 32-episode replay collection at replay_catalog/submissions/56714553.json, which is why that file was kept.",
+   "hashes_measured_at": "2026-12-02T13:45:00Z",
+   "hashes_measured_by": "none; archive absent from dist/ and from git"
   }
  ],
- "current_incumbent_policy": "No named incumbent artifact is designated. The online safety anchor is whichever submissions currently occupy the latest-two slots; see anchor_submission_ids. submission_guard refuses every restore while this pointer is null, which is intentional: restores are frozen until an operator designates a named incumbent in the same request that names the artifact.",
+ "current_incumbent_policy": "Named for the archived record, not for a promotion: the competition closed 2026-09-30 and no further upload follows. The named artifact is the byte that produced the displayed team score (publicScore 1681.4), its archive is committed under dist/, and its behavior fingerprint was measured on 2026-12-02, so submission_guard can verify a restore instead of refusing every request. anchor_submission_ids names the two submissions that occupied latest-two at the close; the earlier anchor reading of 2026-09-20 is superseded, not deleted.",
  "anchor_submission_ids": [
-  "56383801",
-  "56380573"
+  "56720725",
+  "56720825"
  ],
- "anchor_captured_at": "2026-09-20T06:46:54.087000+00:00"
+ "anchor_captured_at": "2026-11-25T13:04:18+00:00"
 }
