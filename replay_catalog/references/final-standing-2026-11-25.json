@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "competition_final_standing",
+  "captured_at": "2026-11-25T13:04:18+00:00",
+  "source": "kaggle competitions leaderboard kaggriculture -s --format csv --page-size 200 (paged via --page-token to rank 1600); kaggle competitions leaderboard kaggriculture -d -p .scratch (public CSV); webfetch https://www.kaggle.com/competitions/kaggriculture/leaderboard",
+  "note": "Two distinct score scales. The web 'final standings' / -s paginated view is the post-deadline Bradley-Terry tournament score (leader 5890.3). The -d CSV is the public skill-rating scale (leader 3314.1). Team rank is essentially the same on both scales. OnlyFarms identity is from replay_catalog/references/operator-identity.json (TeamId 16658365, TeamName OnlyFarms, username hoowoo; display name is NOT the team name).",
+  "competition_status": "completed; web page states 'This leaderboard reflects the final standings'",
+  "our_team": {
+    "team_id": 16658365,
+    "team_name": "OnlyFarms",
+    "username": "hoowoo",
+    "final_bt_rank": 1489,
+    "final_bt_score": 4317.1,
+    "public_skill_rank": 1548,
+    "public_skill_score": 1698.5,
+    "last_submission_date": "2026-09-30 22:59:00 UTC",
+    "medal": "none",
+    "percentile_top": 0.153
+  },
+  "medal_cutoffs_public_scale": {
+    "gold_rank10_score": 5334.0,
+    "silver_rank512_score": 2089.3,
+    "bronze_rank1024_score": 1841.3,
+    "note": "cutoffs read from the -d public CSV; BT-scale cutoffs differ but medal ranks are the same"
+  },
+  "leaderboard_top10_bt": [
+    {"rank": 1, "team": "M & M & P & Q", "score": 5890.3},
+    {"rank": 2, "team": "Victor @ Tufa Labs", "score": 5823.4},
+    {"rank": 3, "team": "DSM", "score": 5580.3},
+    {"rank": 4, "team": "Farmcore", "score": 5487.4},
+    {"rank": 5, "team": "\u6709\u8fa3\u6761\u6709\u6743", "score": 5473.7},
+    {"rank": 6, "team": "CDE", "score": 5465.0},
+    {"rank": 7, "team": "DECEM", "score": 5459.9},
+    {"rank": 8, "team": "itwastony", "score": 5395.7},
+    {"rank": 9, "team": "tetsuya & yuanzhe & guoqin", "score": 5338.7},
+    {"rank": 10, "team": "KawattaTaido", "score": 5334.0}
+  ],
+  "boundaries": [
+    "Final BT rank found by paging the -s CSV view; public rank from the -d CSV. Rank 1489 (BT) vs 1548 (public) differ by ~59 places because the two scales order the full 10149-row field slightly differently; both are no-medal.",
+    "This supersedes the 2026-10-04T1532Z reading (rank 1490 / 1681.7, 'final BT not yet published'). The final BT is now published and confirms the team did not move into medal range.",
+    "Winning teams' methods are their own self-reports from published writeups/repos unless independently reproduced here; see section 19 in docs/PERSPECTIVES_ANALYSIS.md."
+  ]
+}

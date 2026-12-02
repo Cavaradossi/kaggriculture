@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "reproduction_verdict",
+  "captured_at": "2026-11-25T13:29:00+00:00",
+  "source": "winrate_gate --mode file; 8 seeds 100-107; PYTHONHASHSEED=0; IsolatedFileAgent; no mirror",
+  "target": "vmerckle (rank 2) rules.py: recovery (overflow sell) + deliver (endgame return), source-faithful port",
+  "base_chassis": "deadstock_547e5c2e27c4.py",
+  "candidate_sha12": "31afae6b6563",
+  "upstream_claim": "recovery +$350..800/game, deliver +$30..180/game",
+  "measured": {
+    "games": 8,
+    "wins": 0,
+    "draws": 8,
+    "losses": 0,
+    "verdict": "INCONCLUSIVE_ZERO_EFFECT",
+    "per_seed_cash": "byte-identical to base on all 8 seeds",
+    "telemetry": {"deliver_edits": 1, "recovery_edits": 2, "errors": 0},
+    "crashes": 0
+  },
+  "conclusion": "NOT_REPRODUCIBLE_ON_OUR_CHASSIS. The rules fire but produce exactly zero cash change because the base already implements terminal liquidation and overflow guards. Consistent with PERSPECTIVES_ANALYSIS section 17.6 zero-variance-layer and section 17.7 rule 1.",
+  "boundaries": [
+    "The upstream 37M HourFormer was not reproduced; effect is port-on-our-chassis only.",
+    "Zero effect is measured on final cash with deterministic paired seeds, not on intermediate state."
+  ]
+}

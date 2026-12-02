@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "kind": "external_solution_writeups_medal_zone",
+  "captured_at": "2026-10-04T16:00:00+00:00",
+  "source": "raw.githubusercontent.com / api.github.com via HTTPS_PROXY=http://127.0.0.1:7897; local copies under .scratch/medal/ (gitignored by design, see .gitignore:.scratch/)",
+  "note": "Extracted claims from the published write-ups of the medal-zone teams. Every entry names the repo path, the branch HEAD commit read with 'git ls-remote' at capture time, and the sha256 of the local copy of the file quoted. Only short verbatim quotes are reproduced for analysis; consult the upstream repository for the full text and licence. The `leaderboard` rows below are re-read from replay_catalog/references/leaderboard-2026-10-04T1532Z.json, NOT taken from these write-ups.",
+  "boundaries": [
+    "These are the teams' own self-reports. None of their numbers has been independently reproduced locally.",
+    "Their written method notes were published after the deadline; none of them informed decisions made during the competition.",
+    "x-window publicScore comparison between these teams and us is invalid (see source_02.bias_08_time_window)."
+  ],
+  "sources": [
+    {
+      "id": "source_01",
+      "alias": "rank1_msdsm",
+      "team": "M & M & P & Q",
+      "leaderboard": { "rank": 1, "score": 3124.8, "members": "morim3, msdsm, BergBuch, qistripute" },
+      "repo": "https://github.com/msdsm/kaggriculture-solution",
+      "head_commit_main": "84057a0fda4238ccdebc46f9bf5496c6c4b2e00d",
+      "local_files": {
+        "README.md": { "bytes": 11199, "sha256": "2ff409bf1dee6806d55c946722001217e77ee59cc90a28fa60908c8104cf72ce" },
+        "docs/architecture.md": { "bytes": 5938, "sha256": "e3ae591daaab5ee3acafab24ad0582027b0a719d13530fae92674f0e49374655" },
+        "docs/training-lineage.md": { "bytes": 5339, "sha256": "73d1c363b5b05b3bd4bc0412c5dcb151a2c3e469bd81e25898b295be6b48f440" }
+      },
+      "claims": [
+        { "id": "c101", "quote": "Both final submitted neural networks contain 10,225,070 parameters", "where": "docs/architecture.md", "fact": "network size" },
+        { "id": "c102", "quote": "Final A's retained PPO ancestry totals 8,290,767 games and 11,922,122,946 env steps", "where": "docs/training-lineage.md", "fact": "training volume" },
+        { "id": "c103", "quote": "At dawn of day 29 ... the controller switches to the C++ search planner", "where": "docs/architecture.md", "fact": "final-day handoff to a search planner; ~6 s of search budgeted" },
+        { "id": "c104", "quote": "The final BC stage mixed public replays with both seats of 300 heuristic self-play games", "where": "docs/training-lineage.md", "fact": "heuristic planner supplies BC demonstrations too" }
+      ]
+    },
+    {
+      "id": "source_02",
+      "alias": "rank26_my_second_life",
+      "team": "My second life (members include pavelsavchenkov and ttyn4519)",
+      "leaderboard": { "rank": 26, "score": 2732.3 },
+      "repo": "https://github.com/PavelSavchenkov/kaggriculture",
+      "head_commit_main": "f3b8dc914cfa9e4086508d0da5af75b223adf234",
+      "local_files": {
+        "final_handoff/README.md": { "bytes": 5166, "sha256": "e55e6be2e9e39942c7576216960b5993e27d70b9aba80c4cda71c0fe4a742926" },
+        "final_handoff/02_ARCHITECTURE.md": { "bytes": 9286, "sha256": "a060a2b2922a2fd8c69e38cfa1f363c850e5dd5c2f7460a0495f37d759a6b058" },
+        "final_handoff/03_EVALUATION.md": { "bytes": 6210, "sha256": "e855e94e8644d6f6de7c45d129588ae80a1d0b546a02651701f39126e9a87647" },
+        "final_handoff/04_LEARNINGS.md": { "bytes": 6504, "sha256": "ec97ffb2af738cb9def32b0b2a89fdb8d866bf8ce5f78fd06f8a2cb18fb1217b" },
+        "final_handoff/07_PROCESS.md": { "bytes": 5229, "sha256": "24197d39761af6e1d7e75da122a89677a562b563b582f9cd02b6464638dbc481" }
+      },
+      "claims": [
+        { "id": "c201", "quote": "Split WHAT (network DayIntent) from HOW (C++ compiler). Kaggle 1950 (best raw-action / clone agents) -> 2740 -> 2878.", "where": "final_handoff/04_LEARNINGS.md", "fact": "the single biggest gain of their project, +928 rating points" },
+        { "id": "c202", "quote": "A learned opponent-sales forecaster ... was the largest single component: removing it cost -4.21k (0/20)", "where": "final_handoff/04_LEARNINGS.md", "fact": "opponent forecaster worth ~4.2k money per game" },
+        { "id": "c203", "quote": "Raw-action BC and RL / PPO from scratch: 667-1730 live", "where": "final_handoff/04_LEARNINGS.md", "fact": "their own RL line underperformed; later banned by house rule" },
+        { "id": "c204", "quote": "Identity first. Before any comparison, the base must reproduce a recorded game exactly on the bed's binary.", "where": "final_handoff/03_EVALUATION.md", "fact": "matches our own zero-edit identity control discipline" },
+        { "id": "c205", "quote": "Lineage opponents sell late ... So any early-selling or denial change looked better locally than live.", "where": "final_handoff/03_EVALUATION.md", "fact": "bias_01: same failure mode we recorded independently in MEMORY" },
+        { "id": "c206", "quote": "Training leak. A forecaster trained on our live games gains far more on beds built from those games (+4.3k on trained worlds vs -0.8k on untrained ones).", "where": "final_handoff/03_EVALUATION.md", "fact": "bias_03" },
+        { "id": "c207", "quote": "Time-window confound live. The pool hardens within hours. The same archive (the base) rated 2807.8 on Sep 30 and restarted at 2626 that evening.", "where": "final_handoff/03_EVALUATION.md", "fact": "bias_08: cross-window publicScore comparison is invalid" },
+        { "id": "c208", "quote": "Winner's curse. Picking the best of N variants on the same 24-96 games overstates it by ~1 SE.", "where": "final_handoff/03_EVALUATION.md", "fact": "bias_09" },
+        { "id": "c209", "quote": "Mirror ties. Identical agents tie exactly in many worlds ... Seed clustering. The two seats of one seed are correlated, sometimes identical.", "where": "final_handoff/03_EVALUATION.md", "fact": "same fact our own store recorded: tape packs are seat-identical, so N seed x 2 seats yields N independent samples" }
+      ]
+    },
+    {
+      "id": "source_03",
+      "alias": "rank155_ai_is_my_doubao",
+      "team": "AI是我的豆包 (member wocenmma)",
+      "leaderboard": { "rank": 155, "score": 2399.6 },
+      "repo": "https://github.com/wangmeiwen/kaggriculture-replay-planner",
+      "head_commit_main": "3db35066c2beee416aa1b8a22f7f5541ecb1dc91",
+      "local_files": {
+        "readme.md": { "bytes": 6918, "sha256_prefix16": "2d56db7e3456f3be" },
+        "VALIDATION.json": { "bytes": 1744, "sha256_prefix16": "f9b18eb3b99d1aa3" }
+      },
+      "claims": [
+        { "id": "c301", "quote": "This repository includes 41 complete schedules, their raw task calendars, provenance, and reconstruction tools.", "where": "readme.md", "fact": "curated full production schedules, not action tapes" },
+        { "id": "c302", "quote": "We retain a longer-term supply prior and feed forecasts for seven sale-only products over the next 4, 8, and 24 steps into market simulation and selling decisions. Labels represent actual filled trades, not requested orders.", "where": "readme.md", "fact": "ACTUAL-FILL labels - same key mechanism as the rank-5 team" },
+        { "id": "c303", "quote": "The released agent does not deploy an end-to-end BC or PPO action network.", "where": "readme.md", "fact": "silver without any learned policy network" },
+        { "id": "c304", "quote": "rebuilt_programmes: 41, rebuilt_library_files_byte_identical: 44, python_files_parsed: 159", "where": "VALIDATION.json", "fact": "reproducible artifact bundle; agent runtime is ~18.8k lines of Python across 159 files plus Cython/Rust natives" },
+        { "id": "c305", "quote": "agent/top1_planner/search.py choose_programme() with stage_seconds physical_screen / physical_full / model and an explicit planning_budget", "where": "agent/top1_planner/search.py, agent/search_policy.py, agent/top1_planner/planning_budget.py", "fact": "runtime bounded plan search over a plan library, with a wall-clock budget - structurally different from a frozen tape" }
+      ]
+    },
+    {
+      "id": "source_04",
+      "alias": "rank436_eesh_saxena_shepherd",
+      "team": "Eesh saxena",
+      "leaderboard": { "rank": 436, "score": 2111.2 },
+      "repo": "https://github.com/eeshsaxena/kaggriculture-shepherds-ledger",
+      "head_commit_master": "b292efdeead4b021c03cf656c75f9f78fa920ce2",
+      "local_files": {
+        "FINDINGS.md": { "bytes": 12271, "sha256": "ab9f191b8f2094c5a41de20bb8ce3f9f1e562ac22fda85e11a3bb499ad2f6240" }
+      },
+      "claims": [
+        { "id": "c401", "quote": "The agent is the public \"Shepherd's Ledger\" tape-replay chassis (routes chosen at step 144 by the first shops unlocked) with a stack of our own layers appended.", "where": "FINDINGS.md", "fact": "SAME chassis class as our final submission" },
+        { "id": "c402", "quote": "Structural production gaps are not layerable. The teams above ~2,600 win on build structure ... Our tape chassis freezes the herd and crop plan by day 11 ... This is the real ceiling and it cannot be closed after the route is chosen.", "where": "FINDINGS.md", "fact": "DECISIVE: the author of the chassis we shipped states its own ceiling; his own team finished rank 436" },
+        { "id": "c403", "quote": "Mirror panels (a fork played against an identical fork) are invalid: identical forks tie exactly, so any perturbation \"wins\" by stealing from its twin.", "where": "FINDINGS.md", "fact": "independently arrived at the same measurement rule we store in MEMORY" },
+        { "id": "c404", "quote": "Determinism ... Every evaluation runs with PYTHONHASHSEED=0 and a monkeypatched time.perf_counter (a fixed 5 ms per call)", "where": "FINDINGS.md", "fact": "fixed-clock determinism rig" }
+      ]
+    },
+    {
+      "id": "source_05",
+      "alias": "rank12_marvintmb",
+      "team": "MarvinTMB",
+      "leaderboard": { "rank": 12, "score": 2843.4 },
+      "repo": "https://github.com/CarsonBurke/kaggriculture",
+      "head_commit_main": "ab1e8819d7bab850deb594ff17686dbc81598eca",
+      "local_files": {
+        "README.md": { "bytes": 12962, "sha256_prefix16": "deb0a4831ccac0ab" },
+        "docs/solution.md": { "bytes": 18685, "sha256_prefix16": "27696fcfe3c06b43" }
+      },
+      "claims": [
+        { "id": "c501", "quote": "I trained an ~947k parameter actor for about 10 hours on an RTX 5090. Behavioural Cloning on leaderboard data from Sept. 27/28 and then a PPO self play league.", "where": "README.md", "fact": "a ~1M-param network + one GPU day reaches rank 12 - compute is not the binding constraint at silver/gold line" },
+        { "id": "c502", "quote": "Exact native simulator. rust/kagg_env reimplements the game in Rust as a batched environment ... A parity oracle checks every public and private field after every transition.", "where": "README.md", "fact": "bit-exact native batch simulator, parity oracle per transition" },
+        { "id": "c503", "quote": "About 2 hours before submission I recognized it was buying 3/4 land plots every game, so I gave it an entropy bonus. It seemed to improve its movement and trading but did not fix its collapsed strategy in time.", "where": "README.md", "fact": "even rank 12 shipped with a known unfixed behavioural collapse" }
+      ]
+    }
+  ]
+}

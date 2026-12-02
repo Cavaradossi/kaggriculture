@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "kind": "from_scratch_reproduction",
+  "captured_at": "2026-11-26T05:55:20+00:00",
+  "source": "Kaggle Models betmyex/farmcore-kaggriculture-agent/pytorch/default/1 via KaggleApi.model_instance_version_download; official pinned engine kaggriculture 1.32.7, env.run; PYTHONHASHSEED=0",
+  "source_2": "env.run([package/main.py, starter|random]) and env.run([package/main.py, our deadstock_547e5c2e27c4.py]) with both seat orders",
+  "note": "FROM-SCRATCH reproduction of the winner's OWN submitted artifact (their main.py + their weights.pt, not transplanted into our chassis). Package sha: weights.pt 3a444ab555c7c5e23a6aba9118f1396537f997fc774918845755f73dc113f57e.",
+  "download_acceleration": {
+    "problem": "single connection ~16 kB/s (80 MB would take ~80 min)",
+    "fix": "GCS signed URL from KaggleApi (Accept-Ranges: bytes), 12 parallel HTTP range requests",
+    "result_seconds": 47,
+    "script": ".scratch/repro/farmcore/fast_download.py"
+  },
+  "verification": {
+    "vs_starter_random": {"games": 6, "done": 6, "crashes": 0, "farmcore_money": [154940,171996,152615,127529,142864,200523], "claim_approx_100k": "CONFIRMED (range 128k-200k)"},
+    "vs_our_final_chassis": {
+      "seeds": [1,2,3,4], "seat_orders": 2,
+      "farmcore_money": [139486,139516,109792,108267,128421,128540,97202,97202],
+      "our_money": [107351,107351,65781,63585,86567,86437,67273,67273],
+      "margin_per_seed": [32135,44011,42010,29929],
+      "all_eight_won_by_farmcore": true,
+      "verdict": "FARMCORE STRICTLY BETTER on all 4 seed clusters, mean margin +37,021 coins/game"
+    }
+  },
+  "boundaries": [
+    "Only rank 4 was reproduced from scratch; other winners need training compute or Linux-only artifacts.",
+    "Farmcore main.py notes market gates are sampled via environment seed; FARMCORE_SEED env var can fix it, but not used here - paired seat results happened to be identical across the two orders on these seeds.",
+    "This measures the artifact's behavior in a deterministic engine, not recreation of its training (5.5 A100-hours)."
+  ]
+}

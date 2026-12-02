@@ -1,0 +1,60 @@
+{
+ "kind": "v93_restore_path_check",
+ "captured_at": "2026-09-29T19:52:26.643692+00:00",
+ "source": "D:\\project\\kaggriculture\\.venv\\Scripts\\python.exe tools/submission_guard.py dist/candidate-v9-3-36812d632b18.tar.gz --role incumbent_restore ... --confirm-restore (read-only; the registry copies live in .scratch/, replay_catalog/submission_artifacts.json untouched)",
+ "live_slot_read_at_utc": "2026-09-29T19:51Z",
+ "latest_two_observed": [
+  {
+   "submission_id": "56683565",
+   "file": "candidate-v9-3-36812d632b18.tar.gz",
+   "publicScore": 1597.0
+  },
+  {
+   "submission_id": "56682503",
+   "file": "candidate-e9f4024bd018.tar.gz",
+   "publicScore": 1511.9
+  }
+ ],
+ "quota_read": {
+  "submissions_today": 4,
+  "remaining_today": 1,
+  "reset": "00:00 UTC"
+ },
+ "tar_file_sha256": "c98a1792fbb7a107806c536a55b883a95404b0f8019732f8ee41e688bd24dc77",
+ "canonical_hashes_recomputed_from_dist_tar": {
+  "v1": "d0e28c13e53fed74ca0419f2bc32da60ec5472e9b8f3e291e3757c7dd1684088",
+  "v2": "4f5cf7cc90510cd9c1018758a34d187d5453b352c4c36f9375d7f64f162354ba",
+  "v3": "5aba3cf0e37b945b70ee8319b4ffc5a848b52ed5ec978aec880aa39b6afb93cb"
+ },
+ "steps": [
+  {
+   "what": "registry as committed (33 rows, current_incumbent_artifact_id = null)",
+   "exit_code": 2,
+   "decision": {
+    "allowed": false,
+    "canonical_sha256": "5aba3cf0e37b945b70ee8319b4ffc5a848b52ed5ec978aec880aa39b6afb93cb",
+    "canonical_sha256_v1": "d0e28c13e53fed74ca0419f2bc32da60ec5472e9b8f3e291e3757c7dd1684088",
+    "canonical_sha256_v2": "4f5cf7cc90510cd9c1018758a34d187d5453b352c4c36f9375d7f64f162354ba",
+    "canonical_sha256_v3": "5aba3cf0e37b945b70ee8319b4ffc5a848b52ed5ec978aec880aa39b6afb93cb",
+    "reason": "restore requires registry current_incumbent_artifact_id"
+   }
+  },
+  {
+   "what": "same row set with restore_eligible true and the incumbent named, in a .scratch copy",
+   "exit_code": 0,
+   "decision": {
+    "allowed": true,
+    "artifact_id": "ART-SELF-V9-3-IG-AGENT-ONTO-V39-20260929",
+    "canonical_sha256": "5aba3cf0e37b945b70ee8319b4ffc5a848b52ed5ec978aec880aa39b6afb93cb",
+    "canonical_sha256_v3": "5aba3cf0e37b945b70ee8319b4ffc5a848b52ed5ec978aec880aa39b6afb93cb",
+    "reason": "operator-confirmed restore of registry current incumbent",
+    "role": "incumbent_restore"
+   }
+  }
+ ],
+ "reading": "the submitted v9-3 bytes are recoverable from dist/ and their canonical v3 equals the value recorded in docs/SUBMISSIONS.md; the only things between an eviction and an approved restore are the registry row and the two operator-owned fields. Nothing else on the restore path blocks.",
+ "operator_owned_fields": [
+  "current_incumbent_artifact_id",
+  "restore_eligible"
+ ]
+}

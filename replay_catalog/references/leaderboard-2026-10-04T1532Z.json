@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "captured_at": "2026-10-04T15:32:11+00:00",
+ "source": "python tools/kaggle_cli.py competitions leaderboard kaggriculture --download -p .scratch/lb_now  (member csv name: kaggriculture-publicleaderboard-2026-10-04T15:32:11.csv)",
+ "kind": "public_leaderboard_full_field",
+ "note": "Full public board (all pages via --download), not a first-page snapshot. The CLI still reports deadline 2026-10-14 23:59:00 and privateScore is empty for every submission, so the post-deadline episode window is still generating games and the final Bradley-Terry placement is NOT published. This reading is therefore mid-drift and supersedes older snapshots (e.g. docs PERSPECTIVES_ANALYSIS section 16.1 recorded 1367 / 1733.8). Team score equals the better of latest-two, which at this capture is 1681.7 = the deadstock candidate uploaded 2026-09-30 22:53:38Z, confirming the final latest-two pair.",
+ "field_size": 10246,
+ "our_row": {
+  "rank": 1490,
+  "team_id": 16658365,
+  "team_name": "OnlyFarms",
+  "member_user_names": "hoowoo",
+  "score": 1681.7,
+  "last_submission_date": "2026-09-30 22:59:00",
+  "submission_count": "2"
+ },
+ "medal_cutoffs": {
+  "bronze_top10pct": {
+   "rank": 1024,
+   "team_id": 16747408,
+   "team_name": "すずき",
+   "submission_date": "2026-09-30 22:05:40",
+   "score": 1815.8
+  },
+  "silver_top5pct": {
+   "rank": 512,
+   "team_id": 16642128,
+   "team_name": "MAC SAHO",
+   "submission_date": "2026-09-30 23:51:08",
+   "score": 2057.1
+  },
+  "note": "Kaggle default: bronze = top 10 percent, silver = top 5 percent of teams with a score."
+ },
+ "top_rows": [
+  {
+   "rank": 1,
+   "team_id": 16681125,
+   "team_name": "M & M & P & Q",
+   "submission_date": "2026-09-30 15:21:46",
+   "score": 3124.8
+  },
+  {
+   "rank": 2,
+   "team_id": 16621497,
+   "team_name": "1x5090 potato run",
+   "submission_date": "2026-09-30 23:54:28",
+   "score": 3111.9
+  },
+  {
+   "rank": 3,
+   "team_id": 16732748,
+   "team_name": "DSM",
+   "submission_date": "2026-09-30 23:26:15",
+   "score": 2987.9
+  }
+ ]
+}

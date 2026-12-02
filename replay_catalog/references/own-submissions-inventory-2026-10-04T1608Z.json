@@ -1,0 +1,428 @@
+{
+ "schema_version": 1,
+ "kind": "own_submission_inventory_with_current_scores",
+ "captured_at": "2026-10-04T16:08:00+00:00",
+ "source": "tools/kaggle_cli.py competitions submissions kaggriculture (Kaggle API); operator identity OnlyFarms / hoowoo / team_id 16658365",
+ "note": "Every public_score below is the value Kaggle displays NOW (2026-10-04). Only the latest two submissions continue to accrue games; every other row froze when it was pushed out of latest-two. These are therefore ratings taken under DIFFERENT pool strengths and MUST NOT be ranked against each other - see source_02.c207 (the rank-26 team lists exactly this as bias_08). The only valid use of this file is inventory and timeline reconstruction.",
+ "field_context": {
+  "final_latest_two": [
+   "56720725",
+   "56720825"
+  ],
+  "team_score_at_1532Z": 1681.7,
+  "bronze_cutoff_score": 1815.8,
+  "silver_cutoff_score": 2057.1
+ },
+ "counts": {
+  "total_submissions": 50,
+  "latest_two": [
+   "56720725",
+   "56720825"
+  ],
+  "first": "2026-09-05T07:32:10.340000Z",
+  "last": "2026-09-30T22:59:00.123000Z"
+ },
+ "highest_displayed_public_score": "56266203",
+ "rows": [
+  {
+   "ref": "56027559",
+   "file_name": "sub.tar.gz",
+   "submitted_at": "2026-09-05T07:32:10.340000Z",
+   "description": "CARD-LAND2-TIMING-CONFIRM 46758a6 land2 timing CVaR10 challenger",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 749.5
+  },
+  {
+   "ref": "56069010",
+   "file_name": "sub.tar.gz",
+   "submitted_at": "2026-09-07T04:44:44.493000Z",
+   "description": "CARD-DEAD-STOCK-SELL bb10558 spare-slot dead-stock sells vs hire-then-land; holdout 57/0/7 STRICTLY_BETTER",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 751.2
+  },
+  {
+   "ref": "56073606",
+   "file_name": "tschinkel_router.tar.gz",
+   "submitted_at": "2026-09-07T09:09:10.177000Z",
+   "description": "ART-PUBLIC-TSCHINKEL-ROUTER isolated public-state router file agent; safety vs PASS passed; pair vs dead_stock_sell is measurement only",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2283.7
+  },
+  {
+   "ref": "56073619",
+   "file_name": "yamakawanin_multi_route.tar.gz",
+   "submitted_at": "2026-09-07T09:09:44.157000Z",
+   "description": "ART-PUBLIC-YAMAKAWA-MULTI-ROUTE isolated public-state multi-route file agent; safety vs PASS passed; pair vs dead_stock_sell is measurement only",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1387.0
+  },
+  {
+   "ref": "56079669",
+   "file_name": "sub.tar.gz",
+   "submitted_at": "2026-09-07T15:20:22.993000Z",
+   "description": "King-v4e RC4 isolated file-agent copy",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2119.6
+  },
+  {
+   "ref": "56079695",
+   "file_name": "sub.tar.gz",
+   "submitted_at": "2026-09-07T15:21:23.147000Z",
+   "description": "Tschinkel 56073606 incumbent restore",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1996.3
+  },
+  {
+   "ref": "56114304",
+   "file_name": "sub-q32.tar.gz",
+   "submitted_at": "2026-09-09T05:14:36.993000Z",
+   "description": "CARD-KING-WHEAT-PROBE-Q Q=32 vs frozen King holdout 64/0/0 STRICTLY_BETTER; King restore follows",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1962.5
+  },
+  {
+   "ref": "56114315",
+   "file_name": "sub-king-restore.tar.gz",
+   "submitted_at": "2026-09-09T05:15:16.643000Z",
+   "description": "King 56079669 incumbent restore after wheat-probe Q=32 challenger 56114304",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1867.0
+  },
+  {
+   "ref": "56120209",
+   "file_name": "sub.tar.gz",
+   "submitted_at": "2026-09-09T10:25:05.930000Z",
+   "description": "King opening wheat buy16 hold0; keep restore 56114315",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1216.7
+  },
+  {
+   "ref": "56146840",
+   "file_name": "sub.tar.gz",
+   "submitted_at": "2026-09-10T15:07:24.593000Z",
+   "description": "CARD-OSS-0909-ISOLATED-ADOPT challenger: isolated shop-router-0909 whole package vs King buy30/sell25; holdout STRICTLY_BETTER; commit add829c canonical f63d529e",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2064.8
+  },
+  {
+   "ref": "56161972",
+   "file_name": "sub-guru-isolated-challenger.tar.gz",
+   "submitted_at": "2026-09-11T08:29:35.847000Z",
+   "description": "CARD-GURU-ISOLATED-CHALLENGER isolated Guru overlay; keep incumbent 56146840; kick 56120209",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2321.9
+  },
+  {
+   "ref": "56176853",
+   "file_name": "sub-two-coins-isolated.tar.gz",
+   "submitted_at": "2026-09-12T02:45:55.817000Z",
+   "description": "CARD-OSS-TWO-COINS-ISOLATED-ADOPT isolated two-coins wrap vs 0909; keep Guru 56161972; kick 0909 56146840; holdout H2H 16-0; fingerprint 1c5e277a canonical f5a5b6ea",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2219.8
+  },
+  {
+   "ref": "56178485",
+   "file_name": "sub-herd-safe-2700-isolated.tar.gz",
+   "submitted_at": "2026-09-12T04:29:45.643000Z",
+   "description": "CARD-OSS-HERD-SAFE-2700-ISOLATED isolated herd-safe sale_horizon=3 vs two-coins; keep Two Coins 56176853; kick Guru 56161972; fingerprint 294837d1 canonical b98b6402",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2268.3
+  },
+  {
+   "ref": "56203590",
+   "file_name": "submission-full.tar.gz",
+   "submitted_at": "2026-09-13T09:04:47.443000Z",
+   "description": "CARD-SALE-DEPTH-PRIORITY-E01 challenger",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2187.5
+  },
+  {
+   "ref": "56205001",
+   "file_name": "sub-TOP1-CAP2-55475353-6ad08fe.tar.gz",
+   "submitted_at": "2026-09-13T10:32:12.077000Z",
+   "description": "incumbent restore: ART-TOP1-CAP2 55475353 6ad08fe",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 696.3
+  },
+  {
+   "ref": "56207467",
+   "file_name": "sub-v40-isolated.tar.gz",
+   "submitted_at": "2026-09-13T13:03:07.310000Z",
+   "description": "challenger: isolated ahmedberatozer/kaggriculture-v40.",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1895.7
+  },
+  {
+   "ref": "56207479",
+   "file_name": "sub-aurax7v4-isolated.tar.gz",
+   "submitted_at": "2026-09-13T13:03:33.923000Z",
+   "description": "challenger: isolated aurax7/kaggriculture-shop-router-reactive-v4.",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2453.3
+  },
+  {
+   "ref": "56227059",
+   "file_name": "sub-v41-isolated.tar.gz",
+   "submitted_at": "2026-09-14T08:56:33.793000Z",
+   "description": "challenger: isolated ahmedberatozer/kaggriculture-v41-review-candidate; source_sha256 8951ff93 package_sha256 309f2908",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2549.1
+  },
+  {
+   "ref": "56235304",
+   "file_name": "sub-ahmed-v42-isolated.tar.gz",
+   "submitted_at": "2026-09-14T16:24:56.527000Z",
+   "description": "challenger: isolated ahmedberatozer/kaggriculture-v42-production-that-fits-the-marke; source_sha256 ffeb182b package_sha256 61551ca6; V42-vs-V41 31W8D1L seed clusters",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2675.4
+  },
+  {
+   "ref": "56246289",
+   "file_name": "sub-v43-isolated.tar.gz",
+   "submitted_at": "2026-09-15T05:21:59.153000Z",
+   "description": "CARD-OSS-V43-REPRODUCTION isolated Ahmed V43; source 919fc1d6; vs V42 36W/28D/0L seed clusters; release verified",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2649.1
+  },
+  {
+   "ref": "56258575",
+   "file_name": "sub-v44-isolated.tar.gz",
+   "submitted_at": "2026-09-15T16:07:13.717000Z",
+   "description": "CARD-OSS-V44-REPRODUCTION isolated Ahmed V44; source 797d9bca; vs V43 16W/0D/0L and vs V42 16W/0D/0L seed clusters; canonical b46d83d7",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2618.3
+  },
+  {
+   "ref": "56266203",
+   "file_name": "sub-v45-isolated.tar.gz",
+   "submitted_at": "2026-09-16T01:27:43.820000Z",
+   "description": "CARD-OSS-V45-REPRODUCTION isolated Ahmed V45; source 2536d41e; vs V44 16W/0D/0L seed clusters; canonical c6cd3dd6",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2703.5
+  },
+  {
+   "ref": "56277621",
+   "file_name": "candidate_h5.tar.gz",
+   "submitted_at": "2026-09-16T11:37:48.727000Z",
+   "description": "CARD-H5-SALE-RACE-RELEASE-CONFIRMATION self h5; confirm 13W/10D/1L; canonical 8873d224",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2398.4
+  },
+  {
+   "ref": "56280528",
+   "file_name": "sub-pipe7-repaired-isolated.tar.gz",
+   "submitted_at": "2026-09-16T14:13:57.300000Z",
+   "description": "CARD-OSS-PIPE7-REPAIRED-ISOLATED repaired pipe7; vs V45 15W1D0L seeds 5554-5569; canonical 37fed1c1",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2244.6
+  },
+  {
+   "ref": "56289850",
+   "file_name": "sub-v46-isolated.tar.gz",
+   "submitted_at": "2026-09-17T00:23:26.957000Z",
+   "description": "CARD-OSS-V46-ISOLATED Ahmed V46; vs Pipe7 16W0D0L seeds 6068-6083; canonical 4ea7b773",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2218.9
+  },
+  {
+   "ref": "56344682",
+   "file_name": "sub-v49-isolated.tar.gz",
+   "submitted_at": "2026-09-19T01:07:14.877000Z",
+   "description": "CARD-OSS-V49-ISOLATED Ahmed V49; vs V46 16W0D0L seed clusters; canonical 4f26d8ac",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2465.4
+  },
+  {
+   "ref": "56380562",
+   "file_name": "oss-peak-farm-20260920.tar.gz",
+   "submitted_at": "2026-09-20T04:38:43.027000Z",
+   "description": "CARD-OSS-20260920 Peak Farm challenger; 8-seed screen 6W2L; observation candidate",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2498.9
+  },
+  {
+   "ref": "56380573",
+   "file_name": "oss-countering-big3-20260920.tar.gz",
+   "submitted_at": "2026-09-20T04:39:17.517000Z",
+   "description": "CARD-OSS-20260920 Countering Big 3 challenger; 8-seed screen 5W3L; observation candidate",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2352.3
+  },
+  {
+   "ref": "56383801",
+   "file_name": "oss-v50-early-yarn-20260920.tar.gz",
+   "submitted_at": "2026-09-20T06:46:54.087000Z",
+   "description": "CARD-OSS-V50-EARLY-YARN-20260920; V50 vs V49 8W0D0L seed clusters, 16W0D0L games; observation challenger",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2292.2
+  },
+  {
+   "ref": "56401279",
+   "file_name": "oss-v53-opening-signature-20260921.tar.gz",
+   "submitted_at": "2026-09-20T16:33:42.113000Z",
+   "description": "CARD-OSS-V53-OPENING-SIGNATURE; V53 vs V50 8W0D0L seed clusters, 16W0D0L games; canonical 690e61d5; observation challenger",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2306.6
+  },
+  {
+   "ref": "56426854",
+   "file_name": "oss-farmer-john-idle-seller-20260921.tar.gz",
+   "submitted_at": "2026-09-21T11:06:56.610000Z",
+   "description": "OSS Farmer John idle seller; 8-seed screen 5W3L vs V53; suspected shared behavior family; observation challenger; no license file captured",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2535.0
+  },
+  {
+   "ref": "56426863",
+   "file_name": "oss-yummers-20260921.tar.gz",
+   "submitted_at": "2026-09-21T11:07:13.233000Z",
+   "description": "OSS Yummers; 8-seed screen 5W3L vs V53; suspected shared behavior family; observation challenger; Apache notice included",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2483.4
+  },
+  {
+   "ref": "56445003",
+   "file_name": "farmer-wheat.tar.gz",
+   "submitted_at": "2026-09-21T22:54:28.387000Z",
+   "description": "OSS Farmer Wheat Seller observation challenger 20260922",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2369.0
+  },
+  {
+   "ref": "56445007",
+   "file_name": "pipe18.tar.gz",
+   "submitted_at": "2026-09-21T22:54:56.927000Z",
+   "description": "OSS Pipe18 observation challenger 20260922",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2533.1
+  },
+  {
+   "ref": "56470272",
+   "file_name": "sub-v7m1-onto-pipe18-isolated.tar.gz",
+   "submitted_at": "2026-09-22T17:11:14.837000Z",
+   "description": "CARD-V7-M1-ONTO-PIPE18 self-port: reactive-v7 advance_sales->frontload onto pipe18; Wilson gate PASS (16 seeds paired 0.8125 lower 0.570) but magnitude 0.73pct below the 1.0pct floor -> operator-authorized observation challenger; canonical 2c84e108; parent pipe18 56445007",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2221.7
+  },
+  {
+   "ref": "56480046",
+   "file_name": "oss-v15-market-stack-20260923.tar.gz",
+   "submitted_at": "2026-09-23T02:30:14.830000Z",
+   "description": "OSS-Direct v15 market stack observation challenger 20260923; canonical a143cc17; source harveyel/kaggriculture-v15-market-stack",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 2347.6
+  },
+  {
+   "ref": "56506970",
+   "file_name": "sub-nb1-shepherds-ledger-isolated.tar.gz",
+   "submitted_at": "2026-09-24T00:20:27.603000Z",
+   "description": "OSS nb1 shepherds-ledger isolated challenger",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1923.0
+  },
+  {
+   "ref": "56506987",
+   "file_name": "sub-nb2-2965-hybrid-isolated.tar.gz",
+   "submitted_at": "2026-09-24T00:21:16.103000Z",
+   "description": "OSS nb2 2965-hybrid isolated challenger",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1694.1
+  },
+  {
+   "ref": "56575557",
+   "file_name": "sub-melon-chassis-population-late-takeover-isolated.tar.gz",
+   "submitted_at": "2026-09-26T09:23:24.693000Z",
+   "description": "card54 melon chassis + population late takeover at step 480; canonical cf049678",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1452.9
+  },
+  {
+   "ref": "56632891",
+   "file_name": "candidate-e9f4024bd018.tar.gz",
+   "submitted_at": "2026-09-28T07:12:36.887000Z",
+   "description": "melon chassis + base-donor family takeover at step 192; canonical 59c38bcb",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1726.5
+  },
+  {
+   "ref": "56642868",
+   "file_name": "candidate-valve-off-75fa1c89dde4.tar.gz",
+   "submitted_at": "2026-09-28T13:55:19.533000Z",
+   "description": "shepherds base 80b97ae30c0f with V9_RACEGATE_MARGIN=-1000; canonical f52d6f44",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1606.2
+  },
+  {
+   "ref": "56646184",
+   "file_name": "oss-v53-opening-signature-20260921.tar.gz",
+   "submitted_at": "2026-09-28T16:03:02.173000Z",
+   "description": "reupdate",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1463.4
+  },
+  {
+   "ref": "56662072",
+   "file_name": "candidate-v9-3-36812d632b18.tar.gz",
+   "submitted_at": "2026-09-29T04:03:58.587000Z",
+   "description": "36812d632b18",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1650.9
+  },
+  {
+   "ref": "56681645",
+   "file_name": "candidate-clamp-sells-guarded-3a7dd74daeae.tar.gz",
+   "submitted_at": "2026-09-29T16:15:06.213000Z",
+   "description": "clamp_sells on + release fallback guard (proven inert), head-to-head 0.789 vs 56662072",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1610.0
+  },
+  {
+   "ref": "56682503",
+   "file_name": "candidate-e9f4024bd018.tar.gz",
+   "submitted_at": "2026-09-29T16:52:44.943000Z",
+   "description": "melon chassis + donor takeover at 192; re-upload on two-edge evidence (local +1558 vs v9-3 at 2SE 564; live 0.643 on the strongest opponent pool)",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1479.0
+  },
+  {
+   "ref": "56683565",
+   "file_name": "candidate-v9-3-36812d632b18.tar.gz",
+   "submitted_at": "2026-09-29T17:40:55.183000Z",
+   "description": "v9-3 resubmission",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1534.5
+  },
+  {
+   "ref": "56700358",
+   "file_name": "candidate-fixedpoint-03165654e70b.tar.gz",
+   "submitted_at": "2026-09-30T07:10:15.583000Z",
+   "description": "SubmissionStatus.COMPLETE  1663.0",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1663.0
+  },
+  {
+   "ref": "56714553",
+   "file_name": "candidate-harvest-ledger.tar.gz",
+   "submitted_at": "2026-09-30T17:29:32.350000Z",
+   "description": "SubmissionStatus.COMPLETE  1226.0",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1226.0
+  },
+  {
+   "ref": "56720725",
+   "file_name": "candidate-harvest-ledger-deadstock-547e5c2e27c4.tar.gz",
+   "submitted_at": "2026-09-30T22:53:38.313000Z",
+   "description": "SubmissionStatus.COMPLETE  1681.4",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1681.4
+  },
+  {
+   "ref": "56720825",
+   "file_name": "candidate-harvest-ledger-deadstock-coopfix-bf1d54998579.tar.gz",
+   "submitted_at": "2026-09-30T22:59:00.123000Z",
+   "description": "SubmissionStatus.COMPLETE  1643.0",
+   "status": "SubmissionStatus.COMPLETE",
+   "public_score": 1643.0
+  }
+ ]
+}

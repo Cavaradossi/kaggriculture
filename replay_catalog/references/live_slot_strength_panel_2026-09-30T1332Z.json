@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "kind": "live_slot_strength_panel",
+  "captured_at": "2026-09-30T13:32:47.158940+00:00",
+  "source": "python tools/submission_episode_snapshot.py --submission-id 56683565 --submission-id 56700358 --out .scratch/snap.json ; then python tools/live_slot_strength_panel.py --submissions .scratch/subs.csv --snapshot .scratch/snap.json --dist D:/project/kaggriculture/dist --out replay_catalog/references/live_slot_strength_panel_2026-09-30T1332Z.json",
+  "team_id": 16658365,
+  "team_name": "OnlyFarms",
+  "statistic": {
+    "win_rate_held": "win rate over the last 40 public games of that submission (draw counts as half). Rating-based matchmaking means this measures the gap between the submission's current score and the strength the pool accepts, so above 0.5 means the score is still climbing and below 0.5 means it is falling.",
+    "win_rate_life": "reported for reference only: a fresh package is matched easy in its first hours",
+    "playing_now": "true when the last public episode is within 12.0 hours of captured_at",
+    "package_on_disk": "the tarball named in the registry (or the uploaded file name) exists under D:\\project\\kaggriculture\\dist; an actionability flag, not an identity proof",
+    "not_measured": "packages earned their held window on different days and in different rating bands, so this panel ranks drift direction, not absolute strength; and it cannot be compared with the local paired fixtures, which the 2026-09-23 panel card showed do not track the live board"
+  },
+  "min_public_games": 40,
+  "ranked": [
+    {
+      "submission_id": "56700358",
+      "package_file": "candidate-fixedpoint-03165654e70b.tar.gz",
+      "label": "candidate-fixedpoint-03165654e70b",
+      "uploaded_at": "2026-09-30 07:10:15.583000",
+      "status": "COMPLETE",
+      "public_score_now": 1701.8,
+      "playing_now": true,
+      "on_leaderboard_trajectory": "falling",
+      "public_games": 103,
+      "win_rate_life": 0.5533980582524272,
+      "win_rate_held": 0.4875,
+      "held_games": 40,
+      "held_standard_error": 0.07903223234858041,
+      "median_margin_held": 0.0,
+      "games_per_hour": 17.373731789032856,
+      "held_window_start": "2026-09-30T07:10:15.583000+00:00",
+      "last_public_episode": "2026-09-30T13:05:58.148000+00:00",
+      "hours_since_last_episode": 0.45,
+      "package_on_disk": false
+    },
+    {
+      "submission_id": "56683565",
+      "package_file": "candidate-v9-3-36812d632b18.tar.gz",
+      "label": "candidate-v9-3-36812d632b18",
+      "uploaded_at": "2026-09-29 17:40:55.183000",
+      "status": "COMPLETE",
+      "public_score_now": 1554.9,
+      "playing_now": true,
+      "on_leaderboard_trajectory": "falling",
+      "public_games": 110,
+      "win_rate_life": 0.509090909090909,
+      "win_rate_held": 0.325,
+      "held_games": 40,
+      "held_standard_error": 0.07405656621799313,
+      "median_margin_held": -393.5,
+      "games_per_hour": 5.607386593367362,
+      "held_window_start": "2026-09-29T17:40:55.183000+00:00",
+      "last_public_episode": "2026-09-30T13:17:56.317000+00:00",
+      "hours_since_last_episode": 0.25,
+      "package_on_disk": true
+    }
+  ]
+}
