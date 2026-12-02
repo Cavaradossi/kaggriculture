@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "reproduction_verdict",
+  "captured_at": "2026-11-25T13:26:00+00:00",
+  "source": "winrate_gate --mode file (seeds 100-103, 200-207, 208-215); PYTHONHASHSEED=0; IsolatedFileAgent; no mirror",
+  "target": "vmerckle/kag.githubusercontent.com (rank 2) W1 wheat-trading rule, source-faithful port",
+  "base_chassis": ".scratch/payloads/deadstock_547e5c2e27c4.py (submissions 56720725/56720825 lineage)",
+  "candidate": ".scratch/repro/winner_rules/candidate_deadstock_w1.py (sha12 eefb22249fe5)",
+  "upstream_claim": "+$700 per game; win rate vs rank-1 bot 9% -> 39%",
+  "measured": {
+    "games": 24,
+    "wins": 1,
+    "losses": 23,
+    "clusters": 24,
+    "verdict": "WORSE",
+    "mean_margin_per_game_approx": -1800,
+    "range": [-3000, -500],
+    "crashes": 0,
+    "w1_fires_per_game": 89,
+    "gate_note": "each 8-seed batch independently returned WORSE; combined 1W/23L"
+  },
+  "root_cause_evidence": {
+    "base_already_trades_wheat": {"buy_wheat_orders": 43, "sell_wheat_orders": 37, "seed": 300, "games": 1},
+    "explanation": "The base chassis already runs its own wheat buy/sell calendar. W1 inserts a second, worse-timed round trip on the same product, consuming order slots and pushing price. This is the documented 'external layer desynchronises the internal ledger' failure (PERSPECTIVES_ANALYSIS section 17.7 rule 1)."
+  },
+  "conclusion": "NOT_REPRODUCIBLE_ON_OUR_CHASSIS. The +$700 is conditional on the upstream 37M HourFormer, which does not schedule wheat itself. Rule portability fails across chassis; this is a negative result for cross-chassis grafting, not a refutation of the upstream claim on its own base.",
+  "boundaries": [
+    "The upstream 37M network was not reproduced (no 30 RTX5090-hours budget used).",
+    "Single-seed instrument count of base wheat orders is diagnostic, not a paired statistic.",
+    "24 independent seeds is above the 8-seed small-sample red line in MEMORY section 8."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "from_scratch_winners_comparison",
+  "captured_at": "2026-11-26T12:09:26+00:00",
+  "source": "Kaggle Models/Datasets downloads + official pinned kaggriculture 1.32.7 env.run; PYTHONHASHSEED=0; 2 seeds x 2 seat orders",
+  "note": "Winner's OWN artifact vs our final uploaded chassis deadstock_547e5c2e27c4.py. Deltas are winner_money - our_money.",
+  "reproduced": {
+    "rank2_victor": {
+      "model": "vmerckle/kaggriculture-2nd-place... (see memory)",
+      "vs_starter_seed1": 185235,
+      "sec_per_game": 130,
+      "paired_deltas": [
+        31565.0,
+        31623.0,
+        52993.0,
+        52993.0
+      ]
+    },
+    "rank3_dsm": {
+      "weights": "denden12/kaggriculture-dsm-3rd-place-weights gen70",
+      "vs_starter_seed1": 150175,
+      "sec_per_game": 68,
+      "paired_deltas": [
+        29680.0,
+        29680.0,
+        51717.0,
+        52879.0
+      ]
+    },
+    "rank4_farmcore": {
+      "vs_starter_seed1": 154940,
+      "sec_per_game": 36,
+      "paired_deltas": [
+        32135.0,
+        32165.0,
+        44011.0,
+        44682.0
+      ]
+    },
+    "rank7_decem": {
+      "vs_starter_seed1": 183267,
+      "paired_deltas": [
+        33599.0,
+        33599.0,
+        45530.0,
+        46089.0
+      ]
+    }
+  },
+  "not_reproducible": {
+    "rank1": "Weights not published (GitHub README: checkpoints supplied separately by user)",
+    "rank47_spoutop": "Published package missing weights_alt_4.npz referenced by main.py -> cannot load"
+  },
+  "verdict": "All four reproduced winners (rank2/3/4/7) beat our final chassis on both seeds and both seat orders; deltas +29.7k..+53.0k coins per game."
+}
