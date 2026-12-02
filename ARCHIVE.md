@@ -83,8 +83,15 @@
    在检出时改写成了 CRLF（blob 本身是 LF），契约测试 `test_shipped_byte_fixtures` 因此失败。
    已从 blob 还原为逐字节 LF。
 
-归档后全量测试：`1,858 passed`（四个失败项均已定位：两处是给 pytest 传仓库内 `--basetemp` 造成的路径判据假阳性，
-改到仓库外即通过；另两处即上面两条）。
+归档后全量测试：**1,857 passed / 5 skipped / 0 failed**（`--basetemp` 指向仓库外的干净目录）。
+
+五个 skip 是设计如此，不是坏掉：`test_oss_layer_graft`、`test_v45_commitment_finance`、
+`test_oss_v39_module_composition` 依赖 `.scratch` / `.research` 里的机器本地捕获，
+这些捕获已进 `research-scratch-2026-12.tar.gz`，工作区里不再有，测试按 skip 处理。
+
+归档前的四个失败项定位如下：两处是给 pytest 传仓库内 `--basetemp` 造成的路径判据假阳性
+（路径类契约测试要求临时目录在 checkout 之外），另两处即上面提到的证据闸门与 CRLF。
+复用同一个 `--basetemp` 目录重跑还会额外产生 19 个 collection error，也是同一原因，换新目录即消失。
 
 ## 6. 停机开关
 
